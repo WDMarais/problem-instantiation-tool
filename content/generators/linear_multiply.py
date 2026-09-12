@@ -44,7 +44,8 @@ def _gen_symbol(rng: Random) -> ThreeStep:
 
 
 class MultiplyGenerator(LinearGenerator):
-    title = "x / a = b  —  Multiply Both Sides"
+    form = "x/a = b"
+    title = "Multiply Both Sides"
     caption = (
         "Principle: multiply both sides by the same value "
         "to keep the equation balanced. "

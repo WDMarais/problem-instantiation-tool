@@ -63,7 +63,8 @@ def _gen_symbol(rng: Random) -> ThreeStep:
 
 
 class BalanceGenerator(LinearGenerator):
-    title = "x ± a = 0  —  Balance Method"
+    form = r"x \pm a = 0"
+    title = "Balance Method"
     caption = (
         "Principle: we add or subtract the same value on both sides to keep the "
         "equation balanced."

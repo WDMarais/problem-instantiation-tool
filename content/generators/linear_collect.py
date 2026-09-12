@@ -85,7 +85,8 @@ def _gen_symbol(rng: Random) -> SixStep:
 
 
 class CollectGenerator(LinearGenerator):
-    title = "ax + b = cx + d  —  Collect x Terms"
+    form = "ax + b = cx + d"
+    title = "Collect $x$ Terms"
     caption = (
         "When x appears on both sides, "
         "subtract the smaller x term from both sides first. "

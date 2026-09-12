@@ -38,7 +38,8 @@ body { font-family: Georgia, "Times New Roman", serif; background: #ddd; color: 
     flex-shrink: 0;
 }
 .page-header h1 { font-size: 12pt; font-weight: bold; }
-.page-header span { font-size: 9pt; color: #666; }
+.page-header h1 .katex { font-size: 1.1em; }  /* KaTeX's 1.21em dwarfs the words */
+.page-header > span { font-size: 9pt; color: #666; }  /* not the heading's maths */
 
 .balance-caption {
     font-size: 9pt; color: #444; font-style: italic;
@@ -266,12 +267,9 @@ def _render_answer_entry(i: int, ex: PracticeEx) -> str:
     )
 
 
-_STEP_LABEL = {ThreeStep: "three", FourStep: "four", FiveStep: "five", SixStep: "six"}
-
-
-def _section_a_label(data: SheetData) -> str:
-    steps = _STEP_LABEL[type(data.detailed[0])]
-    return f"A: Method: {steps} steps"
+# Not a count: the examples' lines include simplifications, so "six steps" for
+# what the caption calls three moves would contradict it.
+_SECTION_A_LABEL = "A: Worked examples: every step shown"
 
 
 def _section_b_label(note: str) -> str:
@@ -285,6 +283,10 @@ def _section_b_label(note: str) -> str:
     return f"{base} {styled}"
 
 
+def _heading(data: SheetData) -> str:
+    return f"${data.form}$ &mdash; {data.title}" if data.form else data.title
+
+
 def _page1(data: SheetData, section_b_note: str) -> str:
     detailed_html = "".join(_render_detailed(d) for d in data.detailed)
     collapsed_html = "".join(
@@ -293,11 +295,11 @@ def _page1(data: SheetData, section_b_note: str) -> str:
     return (
         '<section class="page">'
         '<div class="page-header">'
-        f"<h1>{data.title}</h1>"
+        f"<h1>{_heading(data)}</h1>"
         "<span>Page 1 of 2</span>"
         "</div>"
         f'<div class="balance-caption">{data.caption}</div>'
-        f'<div class="section-label">{_section_a_label(data)}</div>'
+        f'<div class="section-label">{_SECTION_A_LABEL}</div>'
         f'<div class="examples-grid">{detailed_html}</div>'
         f'<div class="section-label">{_section_b_label(section_b_note)}</div>'
         '<div class="collapsed-grid" '
@@ -317,7 +319,7 @@ def _page2(data: SheetData) -> str:
     return (
         '<section class="page">'
         '<div class="page-header">'
-        f"<h1>{data.title}</h1>"
+        f"<h1>{_heading(data)}</h1>"
         "<span>Page 2 of 2</span>"
         "</div>"
         '<div class="section-label">C: Your turn</div>'
@@ -354,7 +356,8 @@ def build_html(data: SheetData, *, section_b_note: str = "") -> str:
         '<html lang="en">\n'
         "<head>\n"
         '<meta charset="UTF-8">\n'
-        f"<title>{data.title}</title>\n"
+        # the head isn't prerendered: a title's lone $x$ reads fine as plain x
+        f"<title>{data.title.replace('$', '')}</title>\n"
         f"{inline_style()}\n"
         f"<style>{_CSS}</style>\n"
         "</head>\n<body>\n" + prerender_body(body) + "</body>\n</html>\n"

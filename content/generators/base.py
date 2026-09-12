@@ -40,6 +40,7 @@ class LinearGenerator(ABC):
       Section C — 24 practice problems, cycling kinds, alternating starred
     """
 
+    form: str  # the model equation (TeX), set as maths in the page heading
     title: str
     caption: str
     output_name: str
@@ -82,6 +83,7 @@ class LinearGenerator(ABC):
             practice.append(PracticeEx(s.equation, s.result if i % 2 == 0 else None))
 
         return SheetData(
+            form=self.form,
             title=self.title,
             caption=self.caption,
             output_name=self.output_name,

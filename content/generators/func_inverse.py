@@ -174,7 +174,8 @@ def _gen_vararg(rng: Random) -> tuple[FourStep, str, str, str, str]:
 
 
 class FuncInverseGenerator:
-    title = "f(x) = ax + b: Find x given f(x)"
+    form = "f(x) = ax + b"
+    title = "Find $x$ given $f(x)$"
     caption = (
         r"Stage 1 asked: <em>given $x$</em>, find $f(x)$. "
         r"This sheet asks the inverse: <em>given $f(x)$</em>, find $x$. "
@@ -238,6 +239,7 @@ class FuncInverseGenerator:
             )
 
         return SheetData(
+            form=self.form,
             title=self.title,
             caption=self.caption,
             output_name=self.output_name,

@@ -101,6 +101,9 @@ class SheetData:
     detailed: list[ThreeStep | FourStep | FiveStep | SixStep]
     collapsed: list[CollapsedEx]
     practice: list[PracticeEx]
+    # The model equation (TeX), set as maths before the title in the page heading.
+    # The title itself is text; $...$ there is fine for a lone symbol like $x$.
+    form: str = field(default="")
     output_name: str = field(default="sheet.html")
     practice_intro: str = field(default="")
     practice_cols: int = field(default=4)

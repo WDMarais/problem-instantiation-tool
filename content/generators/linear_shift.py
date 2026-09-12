@@ -69,7 +69,8 @@ def _gen_symbol(rng: Random) -> ThreeStep:
 
 
 class ShiftGenerator(LinearGenerator):
-    title = "x ± a = b  —  Non-Zero Right-Hand Side"
+    form = r"x \pm a = b"
+    title = "Non-Zero Right-Hand Side"
     caption = (
         "The 3 does not simply disappear from the left "
         "and reappear as $-3$ on the right. "

@@ -44,7 +44,8 @@ def _gen_symbol(rng: Random) -> ThreeStep:
 
 
 class DivideGenerator(LinearGenerator):
-    title = "ax = b  —  Divide Both Sides"
+    form = "ax = b"
+    title = "Divide Both Sides"
     caption = (
         "Principle: divide both sides by the same value to keep the equation balanced. "
         "Here we divide by the coefficient in front of x to leave x on its own."
