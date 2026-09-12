@@ -71,7 +71,8 @@ def _gen_symbol(rng: Random) -> FiveStep:
 
 
 class ShiftMultiplyGenerator(LinearGenerator):
-    title = "x/a ± b = 0  —  Shift, then Multiply"
+    form = r"x/a \pm b = 0"
+    title = "Shift, then Multiply"
     caption = (
         "Two moves you already know, applied in order: "
         "first undo the addition or subtraction (shift b to the right-hand side), "

@@ -71,7 +71,8 @@ def _gen_symbol(rng: Random) -> FiveStep:
 
 
 class ShiftDivideGenerator(LinearGenerator):
-    title = "ax ± b = 0  —  Shift, then Divide"
+    form = r"ax \pm b = 0"
+    title = "Shift, then Divide"
     caption = (
         "Two operations in sequence: first undo the addition or subtraction "
         "(same move as before — add or subtract on both sides), "

@@ -70,7 +70,8 @@ def _gen_symbol(rng: Random) -> SixStep:
 
 
 class ShiftXDenomGenerator(LinearGenerator):
-    title = "a/x ± b = 0  —  Shift, Multiply by x, Divide"
+    form = r"a/x \pm b = 0"
+    title = "Shift, Multiply by $x$, Divide"
     caption = (
         "Three moves in sequence: shift b to the right, "
         "then multiply both sides by x to clear the denominator, "

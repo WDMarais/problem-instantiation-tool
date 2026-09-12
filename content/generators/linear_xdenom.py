@@ -62,7 +62,8 @@ def _gen_symbol(rng: Random) -> FourStep:
 
 
 class XDenomGenerator(LinearGenerator):
-    title = "a / x = b  —  Multiply Both Sides by x"
+    form = "a/x = b"
+    title = "Multiply Both Sides by $x$"
     caption = (
         "In the previous sheet you multiplied both sides by p, r, m — "
         "x follows the same rule. "

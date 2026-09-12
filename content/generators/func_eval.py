@@ -153,11 +153,12 @@ def _gen_symbol(rng: Random) -> tuple[FourStep, str, str]:
 
 
 class FuncEvalGenerator:
-    title = "f(x) = ax + b  —  Evaluate a Function"
+    form = "f(x) = ax + b"
+    title = "Evaluate a Function"
     caption = (
         r"A function is a rule: the same input always gives the same output. "
-        r"The name ($\text{blorp}$, $f$, $g$) is arbitrary — "
-        r"it just labels which rule. "
+        r"Its name only labels the rule — $\text{blorp}$, $f$ and $g$ all work "
+        r"the same way. "
         r"To evaluate: replace every $x$ in the rule with the given input, "
         r"then simplify."
     )
@@ -211,6 +212,7 @@ class FuncEvalGenerator:
             )
 
         return SheetData(
+            form=self.form,
             title=self.title,
             caption=self.caption,
             output_name=self.output_name,
