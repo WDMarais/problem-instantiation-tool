@@ -24,7 +24,7 @@ body { font-family: Georgia, "Times New Roman", serif; background: #ddd; color: 
 
 .page {
     width: 210mm; height: 297mm;
-    margin: 8mm auto; padding: 16mm 22mm 14mm;
+    margin: 8mm auto; padding: 16mm 18mm 14mm;
     background: #fff;
     display: flex; flex-direction: column;
     overflow: hidden;
@@ -61,7 +61,7 @@ body { font-family: Georgia, "Times New Roman", serif; background: #ddd; color: 
 }
 .worked-ex {
     display: flex; flex-direction: column; gap: 1.5mm;
-    padding: 2mm 3mm; border-left: 2px solid #ddd;
+    padding: 2mm 0 2mm 3mm; border-left: 2px solid #ddd;  /* the gap pads the right */
 }
 .worked-step { font-size: 12pt; line-height: 1.4; }
 .worked-step.intermediate {
@@ -109,9 +109,10 @@ body { font-family: Georgia, "Times New Roman", serif; background: #ddd; color: 
 .practice-call {
     display: flex; align-items: center; gap: 1.5mm;
     margin-top: 1.5mm; font-size: 11pt;
+    white-space: nowrap;  /* a long call squeezes the box, never breaks */
 }
 .answer-box-inline {
-    height: 8mm; width: 20mm; flex-shrink: 0;
+    height: 8mm; width: 20mm; min-width: 14mm;
     border: 1px solid #bbb; border-radius: 1px; background: #fafafa;
 }
 
@@ -127,7 +128,10 @@ body { font-family: Georgia, "Times New Roman", serif; background: #ddd; color: 
     display: grid; grid-template-columns: repeat(4, 1fr);
     gap: 1.5mm 6mm;
 }
-.answer-entry { font-size: 11pt; display: flex; gap: 2mm; align-items: baseline; }
+.answer-entry {
+    font-size: 11pt; display: flex; gap: 2mm; align-items: baseline;
+    white-space: nowrap;
+}
 .answer-entry .n { font-weight: bold; color: #bbb; min-width: 5mm; }
 
 @media print {

@@ -8,8 +8,9 @@ these tests pin:
   tall, so any page margin Chrome adds on top pushes it onto a second sheet and
   the printout doubles to four pages, one of them blank;
 - everything fits: a ``.page`` clips its overflow, so too many problems (or maths
-  too big) would silently lose the bottom of the page, and an over-wide
-  expression would run into the next column.
+  too big) would silently lose the bottom of the page, an over-wide
+  expression would run into the next column, and a formula squeezed into a
+  narrow cell would break across lines.
 """
 
 from __future__ import annotations
@@ -94,6 +95,12 @@ addEventListener('load', () => document.fonts.ready.then(() => {
     if (right > edge + 0.5) hits.push(block.className + ' +'
       + ((right - edge) * 25.4 / 96).toFixed(1) + 'mm: '
       + block.textContent.replace(/\\s+/g, ' ').slice(0, 40));
+    // a formula broken across lines has one client rect per line it touches
+    block.querySelectorAll('.katex').forEach(k => {
+      if (k.getClientRects().length > 1) hits.push(block.className
+        + ' maths split over lines: '
+        + (k.querySelector('annotation') || k).textContent.slice(0, 40));
+    });
   });
   const pre = document.createElement('pre');
   pre.id = 'FIT';
