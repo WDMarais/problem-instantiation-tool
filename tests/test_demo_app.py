@@ -56,19 +56,12 @@ def test_sheet_is_the_generators_own_output():
     assert page.text == build_html(make_sheet(seed=7))
 
 
-def _clip_ids(html: str) -> str:
-    # render/cartesian numbers each graph's clip path from a process-wide counter,
-    # so the same paper renders "csc4" where it first rendered "csc1"
-    return re.sub(r"csc\d+", "csc", html)
-
-
 @needs_deno
 def test_paper_is_the_generators_own_output():
     spec = PAPERS["2025_mj_p1"]
     page = client.get("/paper/2025_mj_p1", params={"seed": 7})
     assert page.status_code == 200
-    own = render_paper_html(spec, build_paper(spec, seed=7), seed=7)
-    assert _clip_ids(page.text) == _clip_ids(own)
+    assert page.text == render_paper_html(spec, build_paper(spec, seed=7), seed=7)
 
 
 @pytest.mark.parametrize("path", ["/sheet/linear_balance", "/paper/2025_mj_p1"])
