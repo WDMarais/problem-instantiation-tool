@@ -104,6 +104,7 @@ class SheetData:
     output_name: str = field(default="sheet.html")
     practice_intro: str = field(default="")
     practice_cols: int = field(default=4)
+    collapsed_cols: int = field(default=3)
 
     def __post_init__(self) -> None:
         self._validate()
