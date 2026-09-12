@@ -76,10 +76,7 @@ body { font-family: Georgia, "Times New Roman", serif; background: #ddd; color: 
     border-top: 1px solid #eee; margin-top: 0.5mm; padding-top: 0.5mm;
 }
 
-.collapsed-grid {
-    display: grid; grid-template-columns: 1fr 1fr 1fr;
-    gap: 3.5mm 6mm; flex-shrink: 0;
-}
+.collapsed-grid { display: grid; gap: 3.5mm 6mm; flex-shrink: 0; }
 .collapsed-ex {
     font-size: 11.5pt; line-height: 1.55;
     display: flex; align-items: baseline;
@@ -303,7 +300,9 @@ def _page1(data: SheetData, section_b_note: str) -> str:
         f'<div class="section-label">{_section_a_label(data)}</div>'
         f'<div class="examples-grid">{detailed_html}</div>'
         f'<div class="section-label">{_section_b_label(section_b_note)}</div>'
-        f'<div class="collapsed-grid">{collapsed_html}</div>'
+        '<div class="collapsed-grid" '
+        f'style="grid-template-columns: repeat({data.collapsed_cols}, 1fr);">'
+        f"{collapsed_html}</div>"
         "</section>\n"
     )
 

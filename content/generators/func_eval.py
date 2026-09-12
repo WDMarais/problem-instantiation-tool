@@ -36,6 +36,11 @@ def _fn(name: str) -> str:
     return rf"\text{{{name}}}"
 
 
+def _find_line(call: str) -> str:
+    """Second equation line: 'find <call>' (func_inverse's 'given …, find x')."""
+    return rf"\text{{find }} {call}"
+
+
 def _fdef(fname: str, a: int, b: int, var: str = "x") -> str:
     """Format fname(var) = a·var + b."""
     av = var if a == 1 else (f"-{var}" if a == -1 else rf"{a}{var}")
@@ -67,7 +72,7 @@ def _gen_integer(rng: Random) -> tuple[FourStep, str, str]:
         mid = rf"= {ax_val} - {ab}"
     return (
         FourStep(
-            equation=rf"{defn},\quad {call}",
+            equation=defn + "\n" + _find_line(call),
             operation=op,
             intermediate=mid,
             result=rf"{call} = {result_val}",
@@ -100,7 +105,7 @@ def _gen_fraction(rng: Random) -> tuple[FourStep, str, str]:
         mid = rf"= {_fmt(ax_val)} - {ab}"
     return (
         FourStep(
-            equation=rf"{defn},\quad {call}",
+            equation=defn + "\n" + _find_line(call),
             operation=op,
             intermediate=mid,
             result=rf"{call} = {_fmt(result_val)}",
@@ -136,7 +141,7 @@ def _gen_symbol(rng: Random) -> tuple[FourStep, str, str]:
         res_rhs = rf"{a}{var}"
     return (
         FourStep(
-            equation=rf"{defn},\quad {call}",
+            equation=defn + "\n" + _find_line(call),
             operation=op,
             intermediate=mid,
             result=rf"{call} = {res_rhs}",
@@ -187,8 +192,9 @@ class FuncEvalGenerator:
 
         detailed = [self.gen(k, rng) for k in active for _ in range(shares[k])]
 
+        # 8 in two columns: a substitution line is too wide for a third of the page
         collapsed = []
-        for i in range(12):
+        for i in range(8):
             s, _, _ = self._gen_with_parts(active[i % len(active)], rng)
             collapsed.append(CollapsedEx(s.operation, s.result))
 
@@ -213,6 +219,7 @@ class FuncEvalGenerator:
             practice=practice,
             practice_intro=_PRACTICE_INTRO,
             practice_cols=3,
+            collapsed_cols=2,
         )
 
 

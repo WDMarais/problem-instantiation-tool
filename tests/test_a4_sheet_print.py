@@ -65,7 +65,9 @@ def test_sheet_prints_on_two_a4_pages(tmp_path, name):
     assert _pdf_pages(pdf) == 2
 
 
-# Clipped pages, and blocks with anything visible past their right edge. KaTeX's
+# Clipped pages, and blocks with anything visible past their own right edge or the
+# page's text edge. The second matters because a grid column widens to fit a wide
+# cell: the cell never overflows itself, the grid just spills off the page. KaTeX's
 # visually-hidden MathML copy reports phantom boxes, so it's skipped.
 _PROBE_JS = """
 <script>
@@ -79,7 +81,10 @@ addEventListener('load', () => document.fonts.ready.then(() => {
   document.querySelectorAll(
     '.worked-ex, .collapsed-ex, .practice-item, .answer-entry'
   ).forEach(block => {
-    const edge = block.getBoundingClientRect().right;
+    const page = block.closest('.page');
+    const text = page.getBoundingClientRect().right
+      - parseFloat(getComputedStyle(page).paddingRight);
+    const edge = Math.min(block.getBoundingClientRect().right, text);
     let right = edge;
     block.querySelectorAll('*').forEach(e => {
       if (e.closest('.katex-mathml') || e.ownerSVGElement) return;
