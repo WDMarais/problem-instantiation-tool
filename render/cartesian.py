@@ -27,6 +27,7 @@ a scene is orientation material, never a measurement instrument.
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 
 # One palette for the whole graph family (see render/DESIGN.md). Data is blue and
@@ -43,7 +44,9 @@ _REFERENCE_COLOR = "#6B7280"  # asymptotes, radii — muted so data reads in fro
 _ACCENT_COLOR = "#DC2626"  # reserved emphasis, only when a caller asks for it
 _HALO = "#FFFFFF"  # glyph-halo colour stroked behind every label
 
-_counter = 0
+# Where the clip path's id goes until the SVG is finished and can be named after
+# itself (see `render_scene`).
+_CLIP_SLOT = "@@clip@@"
 
 
 # ── primitives ────────────────────────────────────────────────────────────────
@@ -265,9 +268,7 @@ def render_scene(
     beyond the linear window→viewport transform. `margins` is (left, right, top,
     bottom) in pixels; a consumer that labels the plot edges (e.g. the trig graph)
     passes roomier margins."""
-    global _counter
-    _counter += 1
-    clip_id = f"csc{_counter}"
+    clip_id = _CLIP_SLOT
 
     x_min, x_max = float(scene.x_min), float(scene.x_max)
     y_min, y_max = float(scene.y_min), float(scene.y_max)
@@ -432,7 +433,13 @@ def render_scene(
             out.append(placer.place(sx(pt.x), sy(pt.y), pt.label, 13, pt.color))
 
     out.append("</svg>")
-    return "\n".join(out)
+    # the clip path is named after the graph it clips, so the same graph is always
+    # the same bytes, and two different graphs on one page never share an id. Two
+    # identical graphs do share one, which is safe only while the first is shown:
+    # Chrome won't clip with a clip path under `display: none` (a paper's hidden tab)
+    svg = "\n".join(out)
+    digest = hashlib.sha256(svg.encode()).hexdigest()[:10]
+    return svg.replace(_CLIP_SLOT, f"csc{digest}")
 
 
 def _emit_item(
