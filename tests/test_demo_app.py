@@ -1,0 +1,91 @@
+"""
+The demo site — ``demo.app``.
+
+What these pin:
+
+- a page is the generators' own output for its seed: no pool, no second
+  rendering path;
+- an unseeded URL is sent to a concrete seed, so the address always names the
+  variant it shows;
+- only listed sheets and papers are served: a name is looked up, never imported
+  as given.
+"""
+
+from __future__ import annotations
+
+import importlib
+import re
+
+import pytest
+from fastapi.testclient import TestClient
+
+from content.generators import SHEETS
+from content.renderers.a4 import build_html
+from content.renderers.katex_static import _deno_bin
+from demo.app import MAX_SEED, app
+from worksheets.paper import PAPERS, build_paper, render_paper_html
+
+
+def _have_deno() -> bool:
+    try:
+        _deno_bin()
+    except RuntimeError:
+        return False
+    return True
+
+
+needs_deno = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")
+client = TestClient(app)
+
+
+@needs_deno
+def test_index_offers_every_sheet_and_paper():
+    page = client.get("/")
+    assert page.status_code == 200
+    for name in SHEETS:
+        assert f'data-doc="sheet/{name}"' in page.text
+    for pid in PAPERS:
+        assert f'data-doc="paper/{pid}"' in page.text
+
+
+@needs_deno
+def test_sheet_is_the_generators_own_output():
+    make_sheet = importlib.import_module("content.generators.linear_balance").make_sheet
+    page = client.get("/sheet/linear_balance", params={"seed": 7})
+    assert page.status_code == 200
+    assert page.text == build_html(make_sheet(seed=7))
+
+
+def _clip_ids(html: str) -> str:
+    # render/cartesian numbers each graph's clip path from a process-wide counter,
+    # so the same paper renders "csc4" where it first rendered "csc1"
+    return re.sub(r"csc\d+", "csc", html)
+
+
+@needs_deno
+def test_paper_is_the_generators_own_output():
+    spec = PAPERS["2025_mj_p1"]
+    page = client.get("/paper/2025_mj_p1", params={"seed": 7})
+    assert page.status_code == 200
+    own = render_paper_html(spec, build_paper(spec, seed=7), seed=7)
+    assert _clip_ids(page.text) == _clip_ids(own)
+
+
+@pytest.mark.parametrize("path", ["/sheet/linear_balance", "/paper/2025_mj_p1"])
+def test_unseeded_url_is_pinned_to_a_seed(path):
+    page = client.get(path, follow_redirects=False)
+    assert page.status_code == 307
+    m = re.fullmatch(re.escape(path) + r"\?seed=(\d+)", page.headers["location"])
+    assert m and 1 <= int(m.group(1)) <= MAX_SEED
+
+
+# `base` is a real module under content.generators, just not a sheet
+@pytest.mark.parametrize("path", ["/sheet/base", "/sheet/nope", "/paper/nope"])
+def test_unlisted_document_is_404(path):
+    assert client.get(path, params={"seed": 1}).status_code == 404
+
+
+@pytest.mark.parametrize("seed", [0, MAX_SEED + 1])
+def test_seed_outside_the_id_range_is_rejected(seed):
+    page = client.get("/sheet/linear_balance", params={"seed": seed})
+    assert page.status_code == 422

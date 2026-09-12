@@ -23,24 +23,11 @@ import shutil
 
 import pytest
 
+from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import _deno_bin
 from worksheets.generate import _find_chrome, html_to_pdf, run_chrome
 from worksheets.paper import _pdf_pages
-
-_SHEETS = [
-    "func_eval",
-    "func_inverse",
-    "linear_balance",
-    "linear_collect",
-    "linear_divide",
-    "linear_multiply",
-    "linear_shift",
-    "linear_shift_divide",
-    "linear_shift_multiply",
-    "linear_shift_xdenom",
-    "linear_xdenom",
-]
 
 
 def _have_print_tools() -> bool:
@@ -57,7 +44,7 @@ def _sheet_html(name: str, seed: int) -> str:
 
 
 @pytest.mark.skipif(not _have_print_tools(), reason="needs Deno + Chrome + pdfinfo")
-@pytest.mark.parametrize("name", _SHEETS)
+@pytest.mark.parametrize("name", SHEETS)
 def test_sheet_prints_on_two_a4_pages(tmp_path, name):
     page = tmp_path / f"{name}.html"
     page.write_text(_sheet_html(name, seed=1), encoding="utf-8")
@@ -127,7 +114,7 @@ def _misfits(tmp_path, page_html: str) -> list[str]:
 
 
 @pytest.mark.skipif(not _have_print_tools(), reason="needs Deno + Chrome + pdfinfo")
-@pytest.mark.parametrize("name", _SHEETS)
+@pytest.mark.parametrize("name", SHEETS)
 @pytest.mark.parametrize("seed", [1, 2, 3])
 def test_sheet_content_fits_its_pages(tmp_path, name, seed):
     assert _misfits(tmp_path, _sheet_html(name, seed)) == []

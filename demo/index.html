@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem Instantiation Tool — live demo</title>
+<!--katex-style-->
+<link rel="stylesheet" href="/static/demo.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>Problem Instantiation Tool</h1>
+  <p>Every sheet and paper here is generated on request by the real generators.
+     Pick one, then ask for another variant: new numbers, the same method, and
+     answers that match.</p>
+</header>
+<main class="demo">
+  <nav class="picker" aria-label="Sheets and papers">
+    <!--menu-->
+  </nav>
+  <section class="viewer">
+    <div class="toolbar">
+      <label class="seed">Variant #<input id="seed" type="number" min="1" max="9999"
+             inputmode="numeric" aria-label="Variant number"></label>
+      <button id="next" type="button">New variant</button>
+      <span class="spacer"></span>
+      <span id="status" class="status" aria-live="polite"></span>
+      <button id="print" type="button">Print / PDF</button>
+      <a id="open" target="_blank" rel="noopener">Open in new tab</a>
+    </div>
+    <iframe id="frame" title="Generated sheet or paper"></iframe>
+  </section>
+</main>
+<script src="/static/demo.js"></script>
+</body>
+</html>
