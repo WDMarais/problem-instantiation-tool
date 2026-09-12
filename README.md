@@ -17,6 +17,7 @@ vocabulary cards) is a second consumer kept in view as a cross-domain check.
 | `content/` | Content definitions. `examples/` — per-topic `Problem`s and acquisition-sheet entry points; `generators/` — acquisition-sheet builders producing `SheetData`; `sheet.py` — the sheet dataclasses; `renderers/a4.py` — A4 HTML renderer. |
 | `render/` | Figures → SVG (presentation, kept out of the engine). `graph.py` (trig curves), `geometry.py` (`GeometryFigure` for Euclidean figures), demo/acquisition-sheet scripts. See `render/DESIGN.md`. |
 | `worksheets/generate.py` | Assembles instantiated problems into an HTML worksheet. |
+| `demo/` | The demo site: a FastAPI app that generates acquisition sheets and papers live, one variant per seed, behind a small picker UI. |
 | `tests/` | The behavioural test harness (red tests derived from `spec.md`). |
 | `main.py` | Smoke test exercising the engine against real content. |
 
@@ -37,6 +38,12 @@ Render previews (output HTML is git-ignored):
 uv run python render/geometry_demo.py                    # figure variety
 uv run python render/acquisition_triangle_angle_sum.py   # acquisition sheet
 uv run python render/acquisition_parallel_line_angles.py # acquisition sheet
+```
+
+Demo site (sheets and papers generated live; needs Deno for the maths):
+
+```bash
+uv run uvicorn demo.app:app --reload     # -> http://127.0.0.1:8000/
 ```
 
 ## Development

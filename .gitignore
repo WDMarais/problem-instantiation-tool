@@ -14,6 +14,8 @@ wheels/
 .ruff_cache/
 *.html
 *.pdf
+# the demo site's page template, not rendered output
+!demo/index.html
 
 # Deno-materialised deps for the static-KaTeX build tool (tools/katex/).
 # The pin lives in tools/katex/deno.json (+ deno.lock); node_modules is a
