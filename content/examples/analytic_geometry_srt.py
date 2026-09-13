@@ -14,9 +14,10 @@ The instance is searched (not clamped) so that V is rational and lies strictly
 between S and T on the segment — i.e. the foot really sits inside the drawn
 triangle, as the exam's diagram shows — while keeping the given ratio small and
 integer. The card carries a schematic, letters-only diagram (``_srt_scene`` in
-worksheets/generate.py) to orient the figure, but every part still follows from
-the line equation and the given facts. Each part's final value is engine-graded
-except 3.5, a "show that" whose point V is given; the derivations are hand-marked.
+worksheets/templates/analytic_geometry.py) to orient the figure, but every part
+still follows from the line equation and the given facts. Each part's final value
+is engine-graded except 3.5, a "show that" whose point V is given; the derivations
+are hand-marked.
 """
 
 from __future__ import annotations
