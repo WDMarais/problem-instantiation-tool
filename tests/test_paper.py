@@ -14,7 +14,7 @@ the paper's headline part-marks.
 
 import pytest
 
-from worksheets.generate import ProblemCard, SubPart
+from worksheets.cards import ProblemCard, SubPart
 from worksheets.paper import (
     _MJ2025_P1,
     PaperSlot,
