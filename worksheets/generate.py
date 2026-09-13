@@ -8,10 +8,12 @@ Usage (from project root):
     .venv/bin/python worksheets/generate.py 10 --per-page 3 --output out.html
 
 Extensibility:
-  - Add a problem type: write template_<id>(params) -> ProblemCard, register in
-    TEMPLATES and REGISTRY.
-  - When you have 3+ generators, split into _templates.py + _renderer.py;
-    the ProblemCard dataclass and build_html() signature stay the same.
+  - Add a problem type: write template_<id>(params, detail) -> ProblemCard in
+    its topic module under worksheets/templates/, then register a
+    WorksheetEntry for it in PROBLEMS (REGISTRY and TEMPLATES derive from it).
+  - The card types (ProblemCard, SubPart, WorksheetEntry) live in
+    worksheets/cards.py; formatting helpers shared across topics live in
+    worksheets/templates/_format.py.
 """
 
 from __future__ import annotations
@@ -444,7 +446,7 @@ from worksheets.templates.trigonometry import (
     template_trig_special_angles,
 )
 
-# ── problem templates ─────────────────────────────────────────────────────────
+# ── registry ──────────────────────────────────────────────────────────────────
 
 
 def _unlabeled_variant(problem, new_id: str):
