@@ -2,7 +2,8 @@
 
 Every page comes from the real generators on request, the same code the CLI runs;
 there is no pre-generated pool. A seed pins each variant (a paper prints it as its
-ID), so any variant a link names can be reproduced exactly. Run locally:
+ID), so any variant a link names can be reproduced exactly. A class set puts
+several students' variants side by side. Run locally:
 
     uv run uvicorn demo.app:app --reload     # then open http://127.0.0.1:8000/
 """
@@ -23,9 +24,19 @@ from fastapi.staticfiles import StaticFiles
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import inline_style, prerender_body
-from worksheets.paper import PAPERS, build_paper, render_paper_html
+from content.sheet import CollapsedEx
+from worksheets.paper import (
+    PAPERS,
+    PaperSpec,
+    RenderedSlot,
+    _memo_step_html,
+    _tex_html,
+    build_paper,
+    render_paper_html,
+)
 
 MAX_SEED = 9999  # a paper prints its seed as a four-digit ID
+CLASS_SIZE = 4  # students side by side in a class set
 _HERE = Path(__file__).parent
 
 log = logging.getLogger(__name__)
@@ -38,8 +49,29 @@ Seed = Annotated[int | None, Query(ge=1, le=MAX_SEED)]
 _SHEET_SECTIONS = (("Linear equations", "linear_"), ("Functions", "func_"))
 
 
+def _check_sheet(name: str) -> None:
+    # This check is what stops `name` importing an arbitrary module, so it comes
+    # before anything imports.
+    if name not in SHEETS:
+        raise HTTPException(404, f"no sheet {name!r}")
+
+
 def _make_sheet(name: str):
     return importlib.import_module(f"content.generators.{name}").make_sheet
+
+
+def _paper_spec(pid: str) -> PaperSpec:
+    spec = PAPERS.get(pid)
+    if spec is None:
+        raise HTTPException(404, f"no paper {pid!r}")
+    return spec
+
+
+def _build_paper(pid: str, spec: PaperSpec, seed: int) -> list[RenderedSlot]:
+    rendered = build_paper(spec, seed=seed)
+    for warning in (w for rs in rendered for w in rs.warnings):
+        log.warning("%s seed %d: %s", pid, seed, warning)
+    return rendered
 
 
 def _pin(path: str) -> RedirectResponse:
@@ -51,10 +83,7 @@ def _pin(path: str) -> RedirectResponse:
 
 @app.get("/sheet/{name}")
 def sheet(name: str, seed: Seed = None) -> Response:
-    # The registry check comes first: it is what stops `name` importing an
-    # arbitrary module.
-    if name not in SHEETS:
-        raise HTTPException(404, f"no sheet {name!r}")
+    _check_sheet(name)
     if seed is None:
         return _pin(f"/sheet/{name}")
     return HTMLResponse(build_html(_make_sheet(name)(seed=seed)))
@@ -62,15 +91,134 @@ def sheet(name: str, seed: Seed = None) -> Response:
 
 @app.get("/paper/{pid}")
 def paper(pid: str, seed: Seed = None) -> Response:
-    spec = PAPERS.get(pid)
-    if spec is None:
-        raise HTTPException(404, f"no paper {pid!r}")
+    spec = _paper_spec(pid)
     if seed is None:
         return _pin(f"/paper/{pid}")
-    rendered = build_paper(spec, seed=seed)
-    for warning in (w for rs in rendered for w in rs.warnings):
-        log.warning("%s seed %d: %s", pid, seed, warning)
+    rendered = _build_paper(pid, spec, seed)
     return HTMLResponse(render_paper_html(spec, rendered, seed=seed))
+
+
+# ── class sets ────────────────────────────────────────────────────────────────
+
+
+def _class_seeds(seed: int) -> list[int]:
+    """The students from `seed` on: consecutive IDs, as down a class list, wrapping
+    past the last ID back to 1."""
+    return [(seed - 1 + i) % MAX_SEED + 1 for i in range(CLASS_SIZE)]
+
+
+@app.get("/classset/sheet/{name}")
+def sheet_class_set(name: str, seed: Seed = None) -> Response:
+    _check_sheet(name)
+    if seed is None:
+        return _pin(f"/classset/sheet/{name}")
+    seeds = _class_seeds(seed)
+    sheets = [_make_sheet(name)(seed=s) for s in seeds]
+    # the shorthand examples: each is a whole problem with its answer, in one line
+    rows = [
+        (f"{i}.", [_shorthand_cell(ex) for ex in exs])
+        for i, exs in enumerate(zip(*(d.collapsed for d in sheets), strict=True), 1)
+    ]
+    first = sheets[0]
+    return HTMLResponse(
+        _class_set_page(
+            f"sheet/{name}",
+            f"${first.form}$ — {first.title}",
+            "The worked shorthand examples",
+            seeds,
+            rows,
+        )
+    )
+
+
+def _shorthand_cell(ex: CollapsedEx) -> str:
+    return (
+        f'<span class="nowrap">${ex.equation}$</span> '
+        f'<span class="nowrap">$\\Rightarrow\\; {ex.answer}$</span>'
+    )
+
+
+@app.get("/classset/paper/{pid}")
+def paper_class_set(pid: str, seed: Seed = None) -> Response:
+    spec = _paper_spec(pid)
+    if seed is None:
+        return _pin(f"/classset/paper/{pid}")
+    seeds = _class_seeds(seed)
+    # generated questions only: a static one is the same text for everyone
+    papers = [
+        [rs for rs in _build_paper(pid, spec, s) if rs.generated and not rs.is_stem]
+        for s in seeds
+    ]
+    rows = []
+    for slots in zip(*papers, strict=True):
+        number = slots[0].slot.number
+        if any(rs.slot.number != number for rs in slots):
+            raise ValueError(f"{pid}: the class set's papers disagree at Q{number}")
+        # a question worded the same for everyone is worded once, by its number
+        shared = len({rs.instruction for rs in slots}) == 1
+        label = number
+        if shared:
+            label += f'<span class="ask">{slots[0].instruction}</span>'
+        rows.append((label, [_question_cell(rs, ask=not shared) for rs in slots]))
+    return HTMLResponse(
+        _class_set_page(
+            f"paper/{pid}",
+            spec.title,
+            "Every generated question and its memo answer",
+            seeds,
+            rows,
+        )
+    )
+
+
+def _question_cell(rs: RenderedSlot, *, ask: bool) -> str:
+    ask_html = f'<div class="ask">{rs.instruction}</div>' if ask else ""
+    givens = f"<div>${_tex_html(rs.display_math)}$</div>" if rs.display_math else ""
+    answer = (
+        f'<div class="ans">{_memo_step_html(rs.memo_steps[-1])}</div>'
+        if rs.memo_steps
+        else ""
+    )
+    return ask_html + givens + answer
+
+
+def _class_set_page(
+    doc: str,
+    heading: str,
+    what: str,
+    seeds: list[int],
+    rows: list[tuple[str, list[str]]],
+) -> str:
+    kind = doc.split("/")[0]
+    heads = "".join(
+        f'<th scope="col"><a href="/?doc={doc}&amp;seed={s}" target="_top">'
+        f"Student #{s:04d}</a></th>"
+        for s in seeds
+    )
+    body = "".join(
+        f'<tr><th scope="row">{label}</th>'
+        + "".join(f"<td>{cell}</td>" for cell in cells)
+        + "</tr>"
+        for label, cells in rows
+    )
+    content = (
+        f"<h1>{heading}</h1>"
+        f'<p class="lede">{what}, for {len(seeds)} students in one class set: the '
+        "same questions and the same method, with each student's numbers drawn "
+        f"separately. Open a student for their whole {kind}.</p>"
+        f'<div class="scroll"><table><thead><tr><th></th>{heads}</tr></thead>'
+        f"<tbody>{body}</tbody></table></div>"
+    )
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+        "<title>Class set</title>"
+        f"{inline_style()}"
+        '<link rel="stylesheet" href="/static/classset.css">'
+        f"</head><body>{prerender_body(content)}</body></html>"
+    )
+
+
+# ── the picker page ───────────────────────────────────────────────────────────
 
 
 @app.get("/")

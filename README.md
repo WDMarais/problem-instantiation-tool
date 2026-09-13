@@ -17,7 +17,7 @@ vocabulary cards) is a second consumer kept in view as a cross-domain check.
 | `content/` | Content definitions. `examples/` — per-topic `Problem`s and acquisition-sheet entry points; `generators/` — acquisition-sheet builders producing `SheetData`; `sheet.py` — the sheet dataclasses; `renderers/a4.py` — A4 HTML renderer. |
 | `render/` | Figures → SVG (presentation, kept out of the engine). `graph.py` (trig curves), `geometry.py` (`GeometryFigure` for Euclidean figures), demo/acquisition-sheet scripts. See `render/DESIGN.md`. |
 | `worksheets/generate.py` | Assembles instantiated problems into an HTML worksheet. |
-| `demo/` | The demo site: a FastAPI app that generates acquisition sheets and papers live, one variant per seed, behind a small picker UI. |
+| `demo/` | The demo site: a FastAPI app that generates acquisition sheets and papers live, one variant per seed, behind a small picker UI; a class set puts four students' variants side by side. |
 | `tests/` | The behavioural test harness (red tests derived from `spec.md`). |
 | `main.py` | Smoke test exercising the engine against real content. |
 

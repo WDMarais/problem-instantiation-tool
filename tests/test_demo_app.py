@@ -8,11 +8,14 @@ What these pin:
 - an unseeded URL is sent to a concrete seed, so the address always names the
   variant it shows;
 - only listed sheets and papers are served: a name is looked up, never imported
-  as given.
+  as given;
+- a class set is consecutive students, and each column is that student's own
+  variant.
 """
 
 from __future__ import annotations
 
+import html
 import importlib
 import re
 
@@ -64,7 +67,44 @@ def test_paper_is_the_generators_own_output():
     assert page.text == render_paper_html(spec, build_paper(spec, seed=7), seed=7)
 
 
-@pytest.mark.parametrize("path", ["/sheet/linear_balance", "/paper/2025_mj_p1"])
+@needs_deno
+def test_class_set_is_consecutive_students_wrapping_past_the_last_id():
+    page = client.get("/classset/sheet/linear_balance", params={"seed": MAX_SEED - 1})
+    assert page.status_code == 200
+    students = re.findall(r"Student #(\d{4})", page.text)
+    assert students == ["9998", "9999", "0001", "0002"]
+
+
+# KaTeX keeps each formula's source, HTML-escaped, in the output it renders
+@needs_deno
+def test_sheet_class_set_shows_each_students_own_examples():
+    make_sheet = importlib.import_module("content.generators.linear_collect").make_sheet
+    page = client.get("/classset/sheet/linear_collect", params={"seed": 412})
+    for seed in range(412, 416):
+        for ex in make_sheet(seed=seed).collapsed:
+            assert html.escape(ex.equation) in page.text
+            assert html.escape(ex.answer) in page.text
+
+
+@needs_deno
+def test_paper_class_set_shows_each_students_own_questions():
+    spec = PAPERS["2025_mj_p1"]
+    page = client.get("/classset/paper/2025_mj_p1", params={"seed": 412})
+    for seed in range(412, 416):
+        for rs in build_paper(spec, seed=seed):
+            if rs.generated and not rs.is_stem and rs.display_math:
+                assert html.escape(rs.display_math) in page.text
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/sheet/linear_balance",
+        "/paper/2025_mj_p1",
+        "/classset/sheet/linear_balance",
+        "/classset/paper/2025_mj_p1",
+    ],
+)
 def test_unseeded_url_is_pinned_to_a_seed(path):
     page = client.get(path, follow_redirects=False)
     assert page.status_code == 307
@@ -73,7 +113,16 @@ def test_unseeded_url_is_pinned_to_a_seed(path):
 
 
 # `base` is a real module under content.generators, just not a sheet
-@pytest.mark.parametrize("path", ["/sheet/base", "/sheet/nope", "/paper/nope"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/sheet/base",
+        "/sheet/nope",
+        "/paper/nope",
+        "/classset/sheet/base",
+        "/classset/paper/nope",
+    ],
+)
 def test_unlisted_document_is_404(path):
     assert client.get(path, params={"seed": 1}).status_code == 404
 

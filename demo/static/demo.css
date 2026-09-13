@@ -53,6 +53,14 @@ button.doc[aria-current="true"] { background: var(--accent-soft); border-left-co
     color: var(--ink); background: #fff; border: 1px solid #ccc; border-radius: 4px;
 }
 .toolbar button:hover, .toolbar a:hover { border-color: #999; }
+.view { display: inline-flex; }
+.toolbar .view button { border-radius: 0; }
+.toolbar .view button:first-child { border-radius: 4px 0 0 4px; }
+.toolbar .view button + button { margin-left: -1px; border-radius: 0 4px 4px 0; }
+.toolbar .view button[aria-pressed="true"] {
+    position: relative; color: var(--accent);
+    background: var(--accent-soft); border-color: var(--accent);
+}
 #next { color: #fff; background: var(--accent); border-color: var(--accent); }
 #next:hover { background: #1d4fd0; }
 .seed { display: flex; align-items: center; gap: 2px; }
