@@ -1340,8 +1340,9 @@ _MJ2025_P2 = PaperSpec(
         # instance (R on the x-axis, T on the y-axis, S(m;s) left of R, line RT) drives
         # six chained sub-parts (R, length RT in surd form, m from a given RT²:SR²
         # ratio, the equation of VR ⊥ ST, the foot V, and the reflected-quadrilateral
-        # area RVTR′). No diagram — every part follows from the line equation and the
-        # given facts. The 21 headline marks split 10 engine-graded (each final value)
+        # area RVTR′). A schematic diagram (letters only) orients the figure; every
+        # part still follows from the line equation and the given facts. The 21
+        # headline marks split 10 engine-graded (each final value but 3.5's)
         # + 11 hand-marked (the intercept/distance/ratio/perp/shoelace derivations and
         # the "show that V" step).
         PaperSlot(
