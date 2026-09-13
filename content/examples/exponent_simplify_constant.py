@@ -9,8 +9,9 @@ rational constant:
 The ``aˣ`` cancels, so the value is the same for every integer ``x`` — the point of the
 NSC "prove this is constant" original, here posed as a gradable *simplify* (a proof's
 target value is given, so nothing is left to grade; a simplify's answer is not). Because
-``a ∤ aᵐ − 1``, the result is always a proper fraction in lowest terms, keeping the
-factor-and-cancel flavour. Well-posed for every draw, so no F1 scope predicate.
+``a ∤ aᵐ − 1``, the result is always a fraction in lowest terms (never an integer),
+keeping the factor-and-cancel flavour. Well-posed for every draw, so no F1 scope
+predicate.
 
 Engine-graded canonical total = 2 of the 3 headline marks: the simplified value. The
 initial factoring/cancelling set-up line is the hand-marked method mark. The value is
@@ -25,10 +26,10 @@ import sympy
 
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
-_A_CHOICES = (2, 3, 4, 5)
-# (m, k): numerator top offset m > 0, denominator offset k with k < m so the ratio is a
-# genuine reduction rather than ≥ 1 trivially; each gives a proper fraction.
-_MK_CHOICES = ((2, 1), (3, 1), (3, 2), (2, 2))
+_A_CHOICES = (2, 3, 4, 5, 6, 7)
+# (m, k): numerator top offset m > 0 and denominator offset k > 0, in either order;
+# k ≥ 1 keeps a power of a in the denominator, so the value is never an integer.
+_MK_CHOICES = tuple((m, k) for m in (1, 2, 3) for k in (1, 2, 3))
 
 
 def _gen(rng: random.Random) -> dict:

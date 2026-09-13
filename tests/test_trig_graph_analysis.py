@@ -96,6 +96,29 @@ def test_variety():
     assert len(seen) >= 12
 
 
+def test_no_interval_answer_is_fixed_by_the_construction():
+    # f may be reflected (a < 0) and g's b varies, so the increasing interval, the
+    # sign intervals and the period each take several values, not one or two
+    draws = [_params(s) for s in range(300)]
+    assert {p["b"] for p in draws} == {1, 2, 3}
+    assert {p["a"] > 0 for p in draws} == {True, False}
+    for key, at_least in (
+        ("answer_increasing", 2),
+        ("answer_prod_negative", 5),  # every (b, sign of a) but b = 1 with a < 0
+        ("answer_f_nonpositive", 6),
+        ("answer_period", 3),
+    ):
+        assert len({p[key] for p in draws}) >= at_least, key
+
+
+def test_g_f_prime_negative_always_has_a_solution():
+    # with b = 1 and a < 0, g·f′ = −a·sin²x ≥ 0 everywhere; that pair is not drawn
+    for seed in range(400):
+        p = _params(seed)
+        assert p["answer_prod_negative"] != sympy.S.EmptySet, seed
+        assert p["prod_latex"], seed
+
+
 def _rate(inst, *answers):
     return inst.verifier.rate(
         SolutionAttempt(steps=[SubmittedStep(a) for a in answers])

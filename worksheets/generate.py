@@ -2816,27 +2816,41 @@ def template_digit_count_exactly_one(params: dict, detail: str = "full") -> Prob
     carries both sub-parts: count those with exactly one digit ``t`` (11.1, casework),
     then the complement probability (11.2). No diagram. Engine-graded auto 1 + 1 = the
     canonical 2; the casework lines and the total/complement setup are hand-marked."""
-    t, start, end = params["t"], params["start"], params["end"]
+    k, t, start, end = params["k"], params["t"], params["start"], params["end"]
     total, count, prob = params["total"], params["answer_11_1"], params["answer_11_2"]
-    nine_minus = 9 - t
+    others = params["other_hundreds"]  # hundreds digits other than t
+    k00 = 100 * k
+
+    casework = [
+        rf"H \neq {t},\ T = {t},\ U \neq {t}:\ {others}\times 1\times 9 = {9 * others}",
+        rf"H \neq {t},\ T \neq {t},\ U = {t}:\ {others}\times 9\times 1 = {9 * others}",
+    ]
+    if params["hundreds_can_be_t"]:
+        opening = (
+            rf"\text{{hundreds }} H \in \{{{k}, \dots, 9\}};\ "
+            rf"\text{{count over }} [{k00}; 999]"
+        )
+        casework.insert(
+            0, rf"H = {t},\ T \neq {t},\ U \neq {t}:\ 1 \times 9 \times 9 = 81"
+        )
+        subtotal = rf"81 + 2\times {9 * others} = {81 + 18 * others}"
+    else:
+        opening = (
+            rf"\text{{hundreds }} H \in \{{{k}, \dots, 9\}},\ \text{{so }} H \neq {t};"
+            rf"\ \text{{count over }} [{k00}; 999]"
+        )
+        subtotal = rf"2\times {9 * others} = {18 * others}"
+    if params["drop_k00"]:
+        closing = rf"{subtotal};\ \text{{drop }} {k00}\ (\text{{one }} {t}):\ = {count}"
+    else:
+        closing = rf"{subtotal}\ ({k00} \text{{ is not counted, so none to drop}})"
 
     subparts = [
         SubPart(
             "1",
             f"How many of these numbers have EXACTLY one digit equal to ${t}$?",
             4,
-            [
-                rf"\text{{hundreds }} H \in \{{{t}, \dots, 9\}};\ "
-                rf"\text{{count over }} [{100 * t}; 999],\ "
-                rf"\text{{then drop }} {100 * t}",
-                rf"H = {t},\ T \neq {t},\ U \neq {t}:\ 1 \times 9 \times 9 = 81",
-                rf"H \neq {t},\ T = {t},\ U \neq {t}:\ {nine_minus}\times 1\times 9 = "
-                rf"{9 * nine_minus}",
-                rf"H \neq {t},\ T \neq {t},\ U = {t}:\ {nine_minus}\times 9\times 1 = "
-                rf"{9 * nine_minus}",
-                rf"81 + 2\times {9 * nine_minus} = {count + 1};\ "
-                rf"\text{{drop }} {100 * t}\ (\text{{one }} {t}):\ = {count}",
-            ],
+            [opening, *casework, closing],
             auto_marks=1,
         ),
         SubPart(
@@ -3238,8 +3252,17 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
     equations."""
     a, q, b = params["a"], params["q"], params["b"]
     s = params["shift_deg"]
-    qd = f" + {q}" if q > 0 else (f" - {abs(q)}" if q < 0 else "")
     c_l = sympy.latex(sympy.Rational(-q, a))
+    bx = "x" if b == 1 else f"{b}x"
+    # f′ = −a sin x; dividing by −a flips the inequality when −a < 0 (a > 0)
+    incr_rel = "<" if a > 0 else ">"
+    # g·f′ = −a·sin(bx)·sin x < 0; dividing by −a flips it when a > 0
+    prod_rel = ">" if a > 0 else "<"
+    prod_lhs = r"\sin^2 x" if b == 1 else rf"\sin {bx}\,\sin x"
+    # a·cos x ≤ −q; dividing by a flips it when a < 0
+    cos_rel = r"\le" if a > 0 else r"\ge"
+    shift_in = rf"\sin(x - {s}^\circ)" if b == 1 else rf"\sin({b}(x - {s}^\circ))"
+    shift_mid = "" if b == 1 else rf" = \sin({bx} - {b * s}^\circ)"
     graph = {
         "curves": [
             {
@@ -3283,7 +3306,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
             r"For which values of $x$ is $f$ increasing?",
             1,
             [
-                rf"f'(x) = -{a}\sin x > 0 \Rightarrow \sin x < 0 "
+                rf"f'(x) = {-a}\sin x > 0 \Rightarrow \sin x {incr_rel} 0 "
                 rf"\Rightarrow x \in {params['incr_latex']}"
             ],
             auto_marks=1,
@@ -3293,7 +3316,8 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
             r"Determine the values of $x$ for which $g(x)\cdot f'(x) < 0$.",
             2,
             [
-                rf"g\cdot f' < 0 \Rightarrow \sin({b}x)\sin x > 0",
+                rf"g\cdot f' = {-a}\,{prod_lhs} < 0 \Rightarrow {prod_lhs} "
+                rf"{prod_rel} 0",
                 rf"x \in {params['prod_latex']}",
             ],
             auto_marks=2,
@@ -3303,7 +3327,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
             r"Determine the values of $x$ for which $f(x) \le 0$.",
             3,
             [
-                rf"{a}\cos x{qd} \le 0 \Rightarrow \cos x \le {c_l}",
+                rf"{params['f_latex']} \le 0 \Rightarrow \cos x {cos_rel} {c_l}",
                 rf"x \in {params['fneg_latex']}",
             ],
             auto_marks=3,
@@ -3313,10 +3337,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
             rf"The graph of $g$ is shifted ${s}^\circ$ to the right to obtain $h$. "
             r"Determine the equation of $h$ in its simplest form.",
             2,
-            [
-                rf"h(x) = \sin({b}(x - {s}^\circ)) = \sin({b}x - {b * s}^\circ) "
-                rf"= {params['shift_latex']}"
-            ],
+            [rf"h(x) = {shift_in}{shift_mid} = {params['shift_latex']}"],
             auto_marks=2,
         ),
     ]
@@ -3496,7 +3517,7 @@ def _circle_chain_scene(params: dict) -> str:
     a = params["a"]
     ex, ey, cx, p = params["ex"], params["ey"], params["cx"], int(params["answer_p"])
     dxc = float(params["d_x"])
-    r = 5.0
+    r = float(params["radius"])
     wx, wy = cx - a, float(p)
     wlen = (wx * wx + wy * wy) ** 0.5
     tx, ty = a + r * wx / wlen, r * wy / wlen  # T = M + r·(C−M)/|C−M|
@@ -3538,7 +3559,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
     a, dx, dy = params["a"], params["dx"], params["dy"]
     ex, ey, cx = params["ex"], params["ey"], params["cx"]
     p = int(params["answer_p"])
-    delta, r_new = params["delta"], params["r_new"]
+    r, delta, r_new = params["radius"], params["delta"], params["r_new"]
     m_me = sympy.Rational(dy, dx)  # gradient of radius ME
     m_l = sympy.latex(params["tangent_gradient"])
     c_l = sympy.latex(params["tangent_c"])
@@ -3612,7 +3633,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
             r"with the necessary calculations.",
             3,
             [
-                rf"r_{{\text{{new}}}} = 5 + {delta} = {r_new}",
+                rf"r_{{\text{{new}}}} = {r} + {delta} = {r_new}",
                 rf"MS = \sqrt{{({a} - ({sx}))^2 + (0 - ({sy}))^2}} "
                 rf"= \sqrt{{{ms2}}} = {ms_l}",
                 rf"{ms_l} {reg_sign} {r_new} \Rightarrow S \text{{ lies }} "
@@ -3625,10 +3646,11 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
             r"If $ET$ is drawn, calculate the size of $\hat{ETM}$.",
             5,
             [
-                r"ME = MT = 5\ (\text{radii}) \Rightarrow \triangle EMT "
+                rf"ME = MT = {r}\ (\text{{radii}}) \Rightarrow \triangle EMT "
                 r"\text{ isosceles}",
                 rf"\cos\hat{{EMT}} = \frac{{\vec{{ME}}\cdot\vec{{MC}}}}"
-                rf"{{|\vec{{ME}}||\vec{{MC}}|}} = \frac{{{dot}}}{{5\sqrt{{{wlen2}}}}}",
+                rf"{{|\vec{{ME}}||\vec{{MC}}|}} = "
+                rf"\frac{{{dot}}}{{{r}\sqrt{{{wlen2}}}}}",
                 rf"\hat{{ETM}} = \frac{{180^\circ - \hat{{EMT}}}}{{2}} "
                 rf"\approx {ang}^\circ",
             ],
@@ -3641,7 +3663,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
 
     return ProblemCard(
         instruction=(
-            rf"$M$ is the centre of the circle $(x - {a})^2 + y^2 = 25$. "
+            rf"$M$ is the centre of the circle $(x - {a})^2 + y^2 = {r * r}$. "
             rf"$E({ex};{ey})$ and $T$ are points on the circle. $EC$ is a tangent to "
             r"the circle at $E$ and cuts the $x$-axis at $D$. $MT$ is produced to "
             rf"meet the tangent at $C({cx};p)$."
@@ -4966,6 +4988,26 @@ def template_hyperbola_from_graph(params: dict, detail: str = "full") -> Problem
     )
 
 
+def _hyperbola_props_scene(params: dict) -> CartesianScene:
+    """The P1 Q4 stem diagram: the curve and its asymptotes, then the four named
+    points M, C, D, A (by letter, no coordinates), in a window that holds all
+    four — C and D can sit well off the curve's bend."""
+    mx, my = params["m_x"], params["m_y"]
+    cx, dy = params["c_x"], params["d_y"]
+    ax, ay = params["a_x"], params["a_y"]
+    named = ((float(cx), 0.0), (0.0, float(dy)), (float(ax), float(ay)))
+    scene = hyperbola_scene(params["a"], params["p"], params["q"], hold=named)
+    marks_pts = [
+        ScenePoint(float(mx), float(my), label="M", color="#2563EB"),
+        ScenePoint(float(cx), 0.0, label="C", color="#059669"),
+        ScenePoint(0.0, float(dy), label="D", color="#059669"),
+        ScenePoint(float(ax), float(ay), label="A", droplines=True, color="#DC2626"),
+    ]
+    return scene.__class__(
+        **{**scene.__dict__, "items": scene.items + tuple(marks_pts)}
+    )
+
+
 def template_hyperbola_properties(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q4 hyperbola. The stem draws f once
     with M, C, D, A marked (positions given, coordinates asked); the six sub-parts
@@ -4977,19 +5019,9 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
     cx, dy, t = params["c_x"], params["d_y"], params["t"]
     ax, ay, aap = params["a_x"], params["a_y"], params["aa_prime"]
     denom = f"x - {mx}" if mx >= 0 else f"x + {-mx}"
-
-    # stem diagram: curve + asymptotes, then the four named points (no coordinates)
-    scene = hyperbola_scene(a, p, q)
-    marks_pts = [
-        ScenePoint(float(mx), float(my), label="M", color="#2563EB"),
-        ScenePoint(float(cx), 0.0, label="C", color="#059669"),
-        ScenePoint(0.0, float(dy), label="D", color="#059669"),
-        ScenePoint(float(ax), float(ay), label="A", droplines=True, color="#DC2626"),
-    ]
-    scene = scene.__class__(
-        **{**scene.__dict__, "items": scene.items + tuple(marks_pts)}
-    )
-    svg = render_scene(scene)
+    # h(x) = f(-x) = -a/(x + m) + q: the asymptote's sign flips with x
+    h_denom = f"x + {mx}" if mx >= 0 else f"x - {-mx}"
+    svg = render_scene(_hyperbola_props_scene(params))
 
     dy_tex, cx_tex = sympy.latex(dy), sympy.latex(cx)
     subparts = [
@@ -5049,7 +5081,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
         SubPart(
             "6",
             rf"A single transformation maps $f$ to "
-            rf"$h(x) = \dfrac{{-{a}}}{{{denom}}} + {q}$. "
+            rf"$h(x) = \dfrac{{-{a}}}{{{h_denom}}} + {q}$. "
             r"If $A'$ is the image of A, calculate the length of $AA'$.",
             2,
             [
@@ -5191,12 +5223,26 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
     m, c = params["g_slope"], params["g_intercept"]
     g_tex, ginv_tex = sympy.latex(params["g_expr"]), sympy.latex(params["ginv_expr"])
     m_tex, c_tex = sympy.latex(m), sympy.latex(c)
+    p_tex = sympy.latex(sympy.Rational(p))
+    # p^ax = n^|ax|: read off n directly when ax > 0, via the reciprocal when ax < 0
+    solve_p = (
+        rf"p^{{{-ax}}} = \frac{{1}}{{{ay - q}}} \;\Rightarrow\; p = {p_tex}"
+        if ax < 0
+        else rf"p = {p_tex}"
+    )
+    direction = (
+        r"p > 1 \Rightarrow f \text{ increases from the asymptote }"
+        if p > 1
+        else r"0 < p < 1 \Rightarrow f \text{ decreases towards the asymptote }"
+    )
 
     # stem diagram: both curves in one window that holds A, B, E, the asymptote y=q
     # and the origin. Built inline — two curves plus three named points need a
     # shared frame no single per-family scene builder sizes.
+    pf = float(p)
+
     def f(x: float) -> float:
-        return p**x + q
+        return pf**x + q
 
     ex = float(-c / m)  # E, the x-intercept of g
     x_lo, x_hi = min(0.0, float(ax), ex) - 1.0, max(0.0, float(ax), ex) + 1.0
@@ -5241,7 +5287,7 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
             [
                 rf"f(0) = 1 + q = {by} \;\Rightarrow\; q = {q}",
                 rf"f({ax}) = p^{{{ax}}} + {q} = {ay} \;\Rightarrow\; "
-                rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; p = {p}",
+                rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
             ],
             auto_marks=2,
         ),
@@ -5249,10 +5295,7 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
             "2",
             "Write down the range of $f$.",
             1,
-            [
-                rf"p > 1 \Rightarrow f \text{{ increases from the asymptote }} "
-                rf"y = {q}: \quad y > {q}"
-            ],
+            [rf"{direction} y = {q}: \quad y > {q}"],
             auto_marks=1,
         ),
         SubPart(

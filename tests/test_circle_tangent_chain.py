@@ -12,15 +12,20 @@ from __future__ import annotations
 
 import math
 import random
+from collections import Counter
+from fractions import Fraction
 
 import sympy
 
-from content.examples.circle_tangent_chain import _generate, problem
+from content.examples.circle_tangent_chain import (
+    _BY_TAN,
+    _generate,
+    _instance,
+    problem,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-
-_R = 5
 
 
 def _params(seed):
@@ -31,7 +36,7 @@ def test_E_on_circle_and_tangent_perpendicular_through_E():
     for seed in range(150):
         p = _params(seed)
         a, ex, ey = p["a"], p["ex"], p["ey"]
-        assert (ex - a) ** 2 + ey**2 == _R**2
+        assert (ex - a) ** 2 + ey**2 == p["radius"] ** 2 == p["radius_sq"]
         m_me = sympy.Rational(ey, ex - a)
         assert p["tangent_gradient"] * m_me == -1  # tangent ⊥ radius
         assert p["tangent_gradient"] * ex + p["tangent_c"] == ey  # through E
@@ -69,10 +74,11 @@ def test_angle_etm_via_triangle_vertex():
     for seed in range(200):
         p = _params(seed)
         a, ex, ey, cx, pp = p["a"], p["ex"], p["ey"], p["cx"], int(p["answer_p"])
+        r = p["radius"]
         # T = M + R·(C − M)/|C − M|  (MT is a radius produced toward C)
         wx, wy = cx - a, pp
         wlen = math.hypot(wx, wy)
-        tx, ty = a + _R * wx / wlen, _R * wy / wlen
+        tx, ty = a + r * wx / wlen, r * wy / wlen
         # angle at T in triangle E-T-M, from the two edge vectors
         e_t = (ex - tx, ey - ty)
         m_t = (a - tx, 0 - ty)
@@ -87,8 +93,20 @@ def test_variety():
     seen = set()
     for s in range(300):
         p = _params(s)
-        seen.add((p["a"], p["dx"], p["dy"], p["cx"], p["delta"]))
+        seen.add((p["radius"], p["a"], p["dx"], p["dy"], p["cx"], p["delta"]))
     assert len(seen) >= 40
+
+
+def test_angle_etm_is_not_one_of_a_few_whole_number_tangents():
+    # on one radius-5 circle, tan EM̂C was always a whole number and ÊTM one of
+    # three angles; mixed radii put it on multiples of 1/2 and 1/3 as well, and
+    # drawing the tangent evenly keeps 45° (tan 1, reached on every circle) from
+    # dominating
+    draws = [_params(s) for s in range(300)]
+    assert {p["radius"] for p in draws} == {5, 10, 13, 15}
+    angles = Counter(p["answer_angle_etm"] for p in draws)
+    assert len(angles) >= 10
+    assert max(angles.values()) <= 0.15 * len(draws)
 
 
 def test_both_regions_occur():
@@ -136,21 +154,21 @@ def test_wrong_region_and_angle_lose_only_their_marks():
     assert r.marks_awarded == 11 - 3 and not r.is_correct
 
 
-def test_source_instance_reachable():
+def test_source_instance_is_one_of_the_draws():
     # NSC 2025 M/J P2 Q4: (x−3)²+y²=25, E(−1;3), tangent 4x/3+13/3, p=−5,
-    # S(−11;−2), MS=10√2, ÊTM≈58.28°
-    for seed in range(1200):
-        p = _params(seed)
-        if (p["a"], p["dx"], p["dy"], p["cx"]) == (3, -4, 3, -7):
-            assert p["tangent_gradient"] == sympy.Rational(4, 3)
-            assert p["tangent_c"] == sympy.Rational(13, 3)
-            assert p["answer_DM"] == sympy.Rational(25, 4)
-            assert int(p["answer_p"]) == -5
-            assert (int(p["answer_Sx"]), int(p["answer_Sy"])) == (-11, -2)
-            assert p["answer_MS"] == 10 * sympy.sqrt(2)
-            assert abs(p["answer_angle_etm"] - 58.28) < 0.05
-            return
-    raise AssertionError("source instance (x−3)²+y²=25, E(−1;3), C(−7;p) not reached")
+    # S(−11;−2), MS=10√2, ÊTM≈58.28°. C(−7;p) is 2 steps from E on a g = 1
+    # circle, so tan EM̂C = 2 — one of the drawn tangents.
+    assert (3, 4, 2) in _BY_TAN[Fraction(2)]
+    p = _instance(3, -4, 3, -7, 5)
+    assert p is not None
+    assert p["radius"] == 5
+    assert p["tangent_gradient"] == sympy.Rational(4, 3)
+    assert p["tangent_c"] == sympy.Rational(13, 3)
+    assert p["answer_DM"] == sympy.Rational(25, 4)
+    assert int(p["answer_p"]) == -5
+    assert (int(p["answer_Sx"]), int(p["answer_Sy"])) == (-11, -2)
+    assert p["answer_MS"] == 10 * sympy.sqrt(2)
+    assert abs(p["answer_angle_etm"] - 58.28) < 0.05
 
 
 def test_template_is_shared_stem_compound():

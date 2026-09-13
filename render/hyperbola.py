@@ -33,11 +33,13 @@ def hyperbola_scene(
     q: int,
     *,
     point: tuple[int, int] | None = None,
+    hold: tuple[tuple[float, float], ...] = (),
     show_asymptotes: bool = True,
     width_pad: float = 1.5,
 ) -> CartesianScene:
     """Scene for ``y = a/(x + p) + q`` (vertical asymptote ``x = -p``, horizontal
-    ``y = q``). ``point`` marks one labelled lattice point on the curve.
+    ``y = q``). ``point`` marks one labelled lattice point on the curve; ``hold``
+    lists further points (ones the caller marks itself) the window must contain.
 
     The window is centred on the asymptote intersection ``(-p, q)`` so the two
     branches show symmetrically; near the asymptote the curve runs off the top /
@@ -49,9 +51,12 @@ def hyperbola_scene(
     def f(x: float) -> float:
         return a / (x + p) + q
 
-    # ── window: centre on (xa, ya), hold the origin and the labelled point ──
+    # ── window: centre on (xa, ya), hold the origin, the labelled point and ──
+    # ── the caller's points ──
     x_feat = [0.0, float(xa)] + ([float(point[0])] if point else [])
     y_feat = [0.0, float(ya)] + ([float(point[1])] if point else [])
+    x_feat += [float(x) for x, _ in hold]
+    y_feat += [float(y) for _, y in hold]
     half_x = max(max(abs(v - xa) for v in x_feat), 2.0) + width_pad
     half_y = max(max(abs(v - ya) for v in y_feat), 2.0) + 1.0
     # A steep hyperbola (large |a|) leaves the window right beside the vertical

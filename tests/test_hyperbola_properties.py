@@ -97,6 +97,25 @@ def test_A_is_a_lattice_point_off_the_y_axis():
         assert p["aa_prime"] == 2 * abs(p["a_x"]) > 0
 
 
+def test_diagram_window_holds_every_named_point():
+    # M, C, D and A are marked on the stem diagram; one outside the window is
+    # clipped away, so the question refers to a point the student cannot see
+    from worksheets.generate import _hyperbola_props_scene
+
+    eng = _eng()
+    for seed in range(120):
+        p = eng.instantiate(hyperbola_properties.id, seed=seed).params
+        s = _hyperbola_props_scene(p)
+        named = {
+            "M": (p["m_x"], p["m_y"]),
+            "C": (p["c_x"], 0),
+            "D": (0, p["d_y"]),
+            "A": (p["a_x"], p["a_y"]),
+        }
+        for name, (x, y) in named.items():
+            assert s.x_min < x < s.x_max and s.y_min < y < s.y_max, (seed, name)
+
+
 def test_draws_exercise_variety():
     eng = _eng()
     seen_a, seen_p_sign = set(), set()
@@ -196,3 +215,21 @@ def test_template_builds_six_subparts_with_a_shared_diagram():
         assert sum(sp.auto_marks for sp in card.subparts) == 9  # canonical total
     # registered as a worksheet entry so the paper layer can resolve it
     assert hyperbola_properties.id in PROBLEMS
+
+
+def test_printed_h_is_f_of_minus_x():
+    # 4.6 is graded as AA' = 2|A_x|, which holds only if the printed h is f(-x);
+    # -a/(x - m) + q (f's own denominator) is a reflection in an asymptote instead
+    import re
+
+    from worksheets.generate import template_hyperbola_properties
+
+    eng = _eng()
+    for seed in range(60):
+        p = eng.instantiate(hyperbola_properties.id, seed=seed).params
+        text = template_hyperbola_properties(p).subparts[5].instruction
+        m = re.search(r"h\(x\) = \\dfrac\{-(\d+)\}\{x ([+-]) (\d+)\} \+ (\d+)", text)
+        assert m, text
+        num, k, q = int(m[1]), int(m[3]), int(m[4])
+        h = -sympy.Integer(num) / (_x + (k if m[2] == "+" else -k)) + q
+        assert sympy.simplify(h - _f_of(p).subs(_x, -_x)) == 0, (seed, text)

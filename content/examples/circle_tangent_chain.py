@@ -2,8 +2,8 @@
 Analytical geometry — the circle/tangent chain (P2 Q4).
 
 One instance drives seven sub-parts that fan out from a circle centred on the
-x-axis at M(a; 0) with radius 5, a lattice point E on it, the tangent at E, and
-a point C on that tangent:
+x-axis at M(a; 0), a lattice point E on it, the tangent at E, and a point C on
+that tangent:
 
   4.1 the tangent-radius angle CÊM (always 90°),
   4.2 the tangent EC: y = mx + c,
@@ -13,102 +13,156 @@ a point C on that tangent:
   4.6 whether S is inside/outside the circle after the radius grows by Δ,
   4.7 the angle ÊTM, where MT (a radius toward C) is produced to C.
 
-Keeping M on the x-axis (as the source does) makes D and DM rational. The
-instance is searched so p is an integer, C sits outside the circle, x_S < 0, and
-the inside/outside comparison in 4.6 is unambiguous. Everything but 4.7 is exact
-rational/surd; 4.7 is an angle graded numerically (tolerance). A diagram orients
-the figure — points are labelled by letter only, so no answer is given away.
+Keeping M on the x-axis (as the source does) makes D and DM rational. C is a
+lattice point of the tangent (so p is an integer), and the instance is searched
+so x_S < 0 and the inside/outside comparison in 4.6 is unambiguous. Everything
+but 4.7 is exact rational/surd; 4.7 is an angle graded numerically (tolerance). A
+diagram orients the figure — points are labelled by letter only, so no answer is
+given away.
+
+The radius varies for 4.7's sake. With E − M = (dx; dy) and g = gcd(dx, dy), the
+lattice points of the tangent sit R/g apart, so C k steps from E gives
+EC = kR/g and tan EM̂C = EC/R = k/g: the angle depends on nothing else. On the
+source's radius-5 circle g = 1, so ÊTM could only be one of the few angles with a
+whole-number tangent (67.5°, 58.28°, 54.22°). The offsets below keep the radius a
+whole number (multiples of 3-4-5, and 5-12-13) with g from 1 to 3, and k/g is
+drawn evenly from the values it can take, so no one angle dominates.
 """
 
 from __future__ import annotations
 
 import math
 import random
+from fractions import Fraction
 
 import sympy
 
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
-_R = 5  # radius (integer lattice points E available in all 8 diagonal directions)
+# E − M, up to order and signs: off the axes (so the tangent has a gradient and
+# meets the x-axis), with a whole-number radius R and g = gcd(dx, dy) — see the
+# module docstring
 _OFFSETS = (
-    (3, 4),
-    (4, 3),
-    (3, -4),
-    (4, -3),
-    (-3, 4),
-    (-4, 3),
-    (-3, -4),
-    (-4, -3),
+    (3, 4),  # g = 1, R = 5 (the source's circle)
+    (5, 12),  # g = 1, R = 13
+    (6, 8),  # g = 2, R = 10
+    (9, 12),  # g = 3, R = 15
 )
-_DELTAS = (5, 6, 7, 8)  # radius increase for 4.6
+_K_MAX = 3  # C at most 3g steps from E, so tan EM̂C ≤ 3 (as on the source's circle)
+_DELTAS = range(3, 9)  # radius increase for 4.6
+
+
+def _by_tan() -> dict[Fraction, list[tuple[int, int, int]]]:
+    """Every tan EM̂C = k/g the offsets reach, with the (u, v, k) that give it."""
+    by_tan: dict[Fraction, list[tuple[int, int, int]]] = {}
+    for u, v in _OFFSETS:
+        g = math.gcd(u, v)
+        for k in range(1, _K_MAX * g + 1):
+            by_tan.setdefault(Fraction(k, g), []).append((u, v, k))
+    return by_tan
+
+
+_BY_TAN = _by_tan()
+_TANS = sorted(_BY_TAN)
+
+
+def _directions(u: int, v: int) -> tuple[tuple[int, int], ...]:
+    """E − M in every direction: both orders, every sign."""
+    return tuple(
+        sorted(
+            {
+                (sx * i, sy * j)
+                for i, j in ((u, v), (v, u))
+                for sx in (1, -1)
+                for sy in (1, -1)
+            }
+        )
+    )
+
+
+def _instance(a: int, dx: int, dy: int, cx: int, delta: int) -> dict | None:
+    """The instance with M(a; 0), E = M + (dx; dy), C at x = cx and the radius
+    grown by ``delta`` — or None when it breaks one of the conditions above."""
+    r2 = dx * dx + dy * dy
+    r = math.isqrt(r2)
+    if r * r != r2:
+        raise ValueError(f"circle_tangent_chain: ({dx}; {dy}) gives a surd radius")
+    ex, ey = a + dx, dy  # E on the circle
+
+    m = sympy.Rational(-dx, dy)  # tangent ⊥ radius
+    c = sympy.Integer(ey) - m * ex
+    d_x = -c / m  # tangent's x-intercept D = (d_x, 0)
+    dm = abs(sympy.Integer(a) - d_x)  # M and D both on the x-axis
+
+    p = m * cx + c
+    if p != int(p):
+        return None
+    p = int(p)
+    if cx == ex:  # C must differ from E
+        return None
+    if (cx - a) ** 2 + p**2 <= r2:  # C must lie outside the circle
+        return None
+    s_x, s_y = ex - a + cx, ey + p  # S = E - M + C
+    if s_x >= 0:  # the x_S < 0 branch of the parallelogram
+        return None
+
+    r_new = r + delta
+    ms2 = (a - s_x) ** 2 + s_y**2
+    if abs(ms2 - r_new**2) < 3:  # keep the comparison off the boundary
+        return None
+    region = "outside" if ms2 > r_new**2 else "inside"
+
+    # 4.7: angle ÊTM. MT is a radius toward C, so ∠EMT = ∠(E−M, C−M);
+    # ME = MT = R, so the isosceles base angle ∠ETM = (180 − ∠EMT)/2.
+    ux, uy = dx, dy  # E − M
+    wx, wy = cx - a, p  # C − M
+    cos_emt = (ux * wx + uy * wy) / (r * math.hypot(wx, wy))
+    angle_emt = math.degrees(math.acos(max(-1.0, min(1.0, cos_emt))))
+    angle_etm = (180.0 - angle_emt) / 2.0
+
+    return {
+        "radius": r,
+        "radius_sq": r2,
+        "a": a,
+        "dx": dx,
+        "dy": dy,
+        "ex": ex,
+        "ey": ey,
+        "cx": cx,
+        "delta": delta,
+        "answer_angle_cem": sympy.Integer(90),
+        "tangent_gradient": m,
+        "tangent_c": c,
+        "tangent_rhs": m * _x + c,
+        "d_x": d_x,
+        "answer_DM": dm,
+        "answer_p": sympy.Integer(p),
+        "answer_Sx": sympy.Integer(s_x),
+        "answer_Sy": sympy.Integer(s_y),
+        "answer_MS": sympy.sqrt(ms2),
+        "answer_region": region,
+        "r_new": r_new,
+        "ms2": ms2,
+        "answer_angle_etm": round(angle_etm, 2),
+    }
 
 
 def _generate(rng: random.Random) -> dict:
+    # tan EM̂C first, evenly, so the rejections below cannot skew it; then a
+    # circle and a step count that give it
+    tan = rng.choice(_TANS)
     for _ in range(4000):
+        u, v, k = rng.choice(_BY_TAN[tan])
+        dx, dy = rng.choice(_directions(u, v))
+        g = math.gcd(dx, dy)
         a = rng.randint(-3, 7)
-        dx, dy = rng.choice(_OFFSETS)
-        ex, ey = a + dx, dy  # E on the circle (M = (a, 0))
-
-        m = sympy.Rational(-dx, dy)  # tangent ⊥ radius
-        c = sympy.Integer(ey) - m * ex
-        d_x = -c / m  # tangent's x-intercept D = (d_x, 0)
-        dm = abs(sympy.Integer(a) - d_x)  # M and D both on the x-axis
-
-        cx = rng.randint(a - 14, a + 14)
-        p = m * cx + c
-        if p != int(p):
-            continue
-        p = int(p)
-        if abs(p) > 12:  # keep C (and the diagram viewport) exam-sized
-            continue
-        if cx == ex:  # C must differ from E
-            continue
-        if (cx - a) ** 2 + p**2 <= _R**2:  # C must lie outside the circle
-            continue
-        s_x, s_y = ex - a + cx, ey + p  # S = E - M + C
-        if s_x >= 0:  # the x_S < 0 branch of the parallelogram
-            continue
-
-        delta = rng.choice(_DELTAS)
-        r_new2 = (_R + delta) ** 2
-        ms2 = (a - s_x) ** 2 + s_y**2
-        if abs(ms2 - r_new2) < 3:  # keep the comparison off the boundary
-            continue
-        region = "outside" if ms2 > r_new2 else "inside"
-
-        # 4.7: angle ÊTM. MT is a radius toward C, so ∠EMT = ∠(E−M, C−M);
-        # ME = MT = R, so the isosceles base angle ∠ETM = (180 − ∠EMT)/2.
-        ux, uy = dx, dy  # E − M
-        wx, wy = cx - a, p  # C − M
-        cos_emt = (ux * wx + uy * wy) / (_R * math.hypot(wx, wy))
-        angle_emt = math.degrees(math.acos(max(-1.0, min(1.0, cos_emt))))
-        angle_etm = (180.0 - angle_emt) / 2.0
-
-        return {
-            "a": a,
-            "dx": dx,
-            "dy": dy,
-            "ex": ex,
-            "ey": ey,
-            "cx": cx,
-            "delta": delta,
-            "radius_sq": _R**2,
-            "answer_angle_cem": sympy.Integer(90),
-            "tangent_gradient": m,
-            "tangent_c": c,
-            "tangent_rhs": m * _x + c,
-            "d_x": d_x,
-            "answer_DM": dm,
-            "answer_p": sympy.Integer(p),
-            "answer_Sx": sympy.Integer(s_x),
-            "answer_Sy": sympy.Integer(s_y),
-            "answer_MS": sympy.sqrt(ms2),
-            "answer_region": region,
-            "r_new": _R + delta,
-            "ms2": ms2,
-            "answer_angle_etm": round(angle_etm, 2),
-        }
+        # C is k lattice steps (−dy/g; dx/g) from E, on either side of it
+        k *= rng.choice((1, -1))
+        cx = a + dx - k * dy // g
+        inst = _instance(a, dx, dy, cx, rng.choice(_DELTAS))
+        if inst is not None:
+            return inst
     raise RuntimeError("circle_tangent_chain: no clean instance found")
 
 
@@ -160,7 +214,7 @@ if __name__ == "__main__":
     engine = Engine(registry=InMemoryRegistry({problem.id: problem}))
     inst = engine.instantiate(problem.id, seed=42)
     p = inst.params
-    print(f"circle (x-{p['a']})^2+y^2=25  E=({p['ex']};{p['ey']})")
+    print(f"circle (x-{p['a']})^2+y^2={p['radius_sq']}  E=({p['ex']};{p['ey']})")
     print(f"C=({p['cx']};{p['answer_p']})  tangent y={sympy.latex(p['tangent_rhs'])}")
     print(f"DM={p['answer_DM']}  S=({p['answer_Sx']};{p['answer_Sy']})")
     print(f"MS={p['answer_MS']}  r_new={p['r_new']} -> {p['answer_region']}")

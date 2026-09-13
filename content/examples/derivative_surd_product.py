@@ -34,8 +34,8 @@ _x = sympy.Symbol("x")
 
 
 def _gen(rng: random.Random) -> dict:
-    c = rng.choice([-3, -2, 2, 3])  # nonzero outer coefficient
-    r = rng.choice([-2, -1, 1, 2])  # nonzero root → a genuine binomial (x − r)
+    c = rng.choice([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])  # nonzero outer coefficient
+    r = rng.choice([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5])  # nonzero root → (x − r)
 
     g = c * sympy.sqrt(_x) * (_x - r) ** 2
     expanded = sympy.expand(g)  # c·x^{5/2} − 2rc·x^{3/2} + r²c·x^{1/2}

@@ -97,7 +97,7 @@ def test_surd_product_derivative_matches_sympy():
 def test_surd_product_reproduces_source_and_memo_form():
     # NSC 8.2.2: g(x) = −2√x(x − 1)² ⇒ g′(x) = −5x^{3/2} + 6x^{1/2} − x^{−1/2}
     eng = _eng()
-    for seed in range(200):
+    for seed in range(3000):
         inst = eng.instantiate(derivative_surd_product.id, seed=seed)
         p = inst.params
         if (p["c"], p["r"]) == (-2, 1):

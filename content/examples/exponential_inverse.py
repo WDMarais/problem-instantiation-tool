@@ -7,7 +7,7 @@ and ``E`` the x-intercept of g. The whole of a real NSC Q6 works off that stem �
 four coupled sub-parts:
 
     6.1  Calculate p and q          : q = by - 1 (from B), p^ax = ay - q      (4)
-    6.2  Range of f                 : y > q  (a set, p > 1 increasing)        (1)
+    6.2  Range of f                 : y > q  (a set, for either direction)    (1)
     6.3  g through the inverse hook : g⁻¹ passes through B ⇒ g through (by, 0);
                                        with A that pins g = mx + c            (4)
     6.4  Equation of g⁻¹            : swap ⇒ y = (x - c)/m                     (2)
@@ -18,10 +18,14 @@ problems: "g⁻¹ passes through B" is only meaningful because B is the same B t
 the range set, g's slope + equation, and g⁻¹'s equation — canonical total 6 of the
 11 headline marks; the paper layer splits the rest into hand-marked method lines.
 
+f may increase (p ≥ 2, A right of the y-axis) or decrease (p = 1/n, A left of
+it); the source's f increases, but fixing that would make "A is on the right" a
+feature of the question rather than of the numbers.
+
 **F1-gated** (``exponential_inverse_in_scope``): re-deriving from the *presented*
 A and B, ``q = by - 1`` and ``p^ax = ay - q`` must give an integer base ``p ≥ 2``
-that is a genuine ``ax``-th power (a valid, increasing exponential — so the range
-is the clean ``y > q``); ``ay ≠ 0`` so g is not horizontal (g⁻¹ exists); and
+or a unit fraction ``p = 1/n`` — ``ay - q`` a genuine ``|ax|``-th power — so the
+range is the clean ``y > q``; ``ay ≠ 0`` so g is not horizontal (g⁻¹ exists); and
 ``ax ≠ by`` so g's two points (A and the swapped B) have distinct x (slope
 defined). See ``content/scope_predicates.py``.
 """
@@ -37,14 +41,20 @@ from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 _x = sympy.Symbol("x")
 
 # (base, intersection-x): the exponential base p and where f meets g. Kept small so
-# p^ax (and the plotted tail) stay legible.
-_PA_CHOICES = ((2, 2), (2, 3), (3, 2))
-_BY_CHOICES = (-6, -5, -4, -3, -2, 2, 3, 4, 5, 6)  # y-intercept of f (integer)
+# p^ax (and the plotted tail) stay legible. Each increasing f (p ≥ 2, A right of the
+# y-axis) has a decreasing mirror (p = 1/n, A left of it) with the same p^ax.
+_PA_CHOICES = tuple(
+    pair
+    for n, k in ((2, 2), (2, 3), (3, 2), (4, 2))
+    for pair in ((sympy.Integer(n), k), (sympy.Rational(1, n), -k))
+)
+# y-intercept of f (integer); not 1, which would put the asymptote on the x-axis
+_BY_CHOICES = (-6, -5, -4, -3, -2, -1, 2, 3, 4, 5, 6)
 
 
 def _gen(rng: random.Random) -> dict:
     p, ax = rng.choice(_PA_CHOICES)
-    pax = p**ax
+    pax = int(p**ax)
     # by: exclude the two degeneracies — ay = 0 (g horizontal) and ax = by (g's two
     # points share an x, slope undefined).
     by = rng.choice([b for b in _BY_CHOICES if b != ax and (pax + b - 1) != 0])
