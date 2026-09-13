@@ -9,11 +9,13 @@ real NSC Q5 off that single stem — three coupled sub-parts:
     5.2  k for which f(x) + k has no real roots : k < -q  (a set)
     5.3  reflect f over y = q → g' = 2q - f; sketch the cubic g    (hand-drawn)
 
-Only 5.1 and 5.2 have engine-gradable answers (the stretch factor + the expanded
-form; the ``k`` region via ``set_solution``). 5.3's deliverable is a *sketch* — it
-is hand-marked in full, presented with a worked memo (the reflection, that g' > 0
-so g is strictly increasing with an inflection at x = h). So the canonical
-engine-graded total is 3 of the 9 headline marks; the paper layer splits the rest.
+Only 5.1 and 5.2 have engine-gradable answers (the stretch factor ``a``; the ``k``
+region via ``set_solution``). 5.1 is a "show that", so the expanded form is printed
+in the question and not graded — only the intermediate ``a`` is. 5.3's deliverable
+is a *sketch* — it is hand-marked in full, presented with a worked memo (the
+reflection, that g' > 0 so g is strictly increasing with an inflection at x = h).
+So the canonical engine-graded total is 2 of the 9 headline marks; the paper layer
+splits the rest.
 
 **F1-gated** (``parabola_properties_in_scope``): the archetype needs a *downward*
 parabola with an integer stretch (``a < 0``, ``a`` integer) so 5.1 expands to
@@ -58,7 +60,7 @@ def _gen(rng: random.Random) -> dict:
         "p": -h,  # the (x + p) form coefficient shown to the student
         "bx": bx,
         "by": by,
-        # 5.1 — graded: the stretch found from B, and the expanded form
+        # 5.1 — graded: the stretch found from B (the expanded form is given)
         "a_coeff": a,
         "f_expanded": f_expanded,
         # 5.2 — graded: the k region (all-or-nothing set)
@@ -75,21 +77,17 @@ parabola_properties = Problem(
     name="Determine a parabola from its turning point + a point, then reflect (NSC Q5)",
     artifact_type="practice",
     problem_spec=_gen,
-    # Three answer-value steps (canonical scheme = 3): the stretch a and the
-    # expanded form (5.1), and the no-real-roots k region (5.2, via set_solution).
-    # 5.3 is a hand-drawn sketch — no engine step. The paper layer splits each
-    # sub-part's headline marks into these auto steps + hand-marked method lines.
+    # Two answer-value steps (canonical scheme = 2): the stretch a (5.1) and the
+    # no-real-roots k region (5.2, via set_solution). 5.1 "show that f(x) = …"
+    # gives the expanded form in the question, so it is not graded — only the
+    # intermediate a is. 5.3 is a hand-drawn sketch — no engine step. The paper
+    # layer splits each sub-part's headline marks into these auto steps +
+    # hand-marked method lines.
     verifier_spec=[
         {
             "kind": "symbolic_equality",
             "marks_possible": 1,
             "param_key": "a_coeff",
-            "part": "f_formula",
-        },
-        {
-            "kind": "symbolic_equality",
-            "marks_possible": 1,
-            "param_key": "f_expanded",
             "part": "f_formula",
         },
         {
@@ -120,7 +118,7 @@ if __name__ == "__main__":
         print(f"=== seed {seed}: a={p['a']} h={p['h']} q={p['q']} B={p['bx'], p['by']}")
         print(f"  f = {p['f_expanded']}   k in {p['k_set']}   g' = {p['g_prime']}")
         inst = engine.instantiate(parabola_properties.id, seed=seed)
-        keys = ["a_coeff", "f_expanded", "k_set"]
+        keys = ["a_coeff", "k_set"]
         attempt = SolutionAttempt(steps=[SubmittedStep(p[k]) for k in keys])
         r = inst.verifier.rate(attempt)
         print(f"  all-correct → {r.marks_awarded}/{r.marks_possible} ok={r.is_correct}")

@@ -5,8 +5,9 @@ The generator's arithmetic is never trusted: each instance is re-derived from th
 *presented* turning point ``C(h, q)`` and point ``B(bx, by)`` with independent
 SymPy — the stretch ``a`` by substitution, the expanded form by ``expand``, the
 no-real-roots region by requiring the (downward) maximum below the axis, and the
-reflected ``g'`` over ``y = q`` — then the three answer values are round-tripped
-through the verifier. The F1 predicate is exercised both ways: every draw is in
+reflected ``g'`` over ``y = q`` — then the graded values (``a`` and the ``k``
+region; 5.1's expanded form is given, not graded) are round-tripped through the
+verifier. The F1 predicate is exercised both ways: every draw is in
 scope, and each out-of-scope construction is individually rejected.
 """
 
@@ -21,7 +22,7 @@ from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
 _x = sympy.Symbol("x")
-_KEYS = ["a_coeff", "f_expanded", "k_set"]
+_KEYS = ["a_coeff", "k_set"]
 
 
 def _eng():
@@ -140,11 +141,11 @@ def test_predicate_rejects_non_integer_stretch():
 # --- verifier round-trips ---------------------------------------------------
 
 
-def test_all_three_correct_scores_full():
+def test_all_correct_scores_full():
     inst = _eng().instantiate(parabola_properties.id, seed=1)
     p = inst.params
     r = _rate(inst, *[p[k] for k in _KEYS])
-    assert r.is_correct and r.marks_awarded == 3
+    assert r.is_correct and r.marks_awarded == 2
 
 
 def test_wrong_stretch_drops_one_mark():
@@ -153,7 +154,7 @@ def test_wrong_stretch_drops_one_mark():
     ans = [p[k] for k in _KEYS]
     ans[_KEYS.index("a_coeff")] = p["a_coeff"] + 1  # wrong a, rest right
     r = _rate(inst, *ans)
-    assert r.marks_awarded == 2 and not r.is_correct
+    assert r.marks_awarded == 1 and not r.is_correct
 
 
 def test_wrong_k_region_openness_loses_the_set_mark():
@@ -165,12 +166,12 @@ def test_wrong_k_region_openness_loses_the_set_mark():
         sympy.S.NegativeInfinity, -p["q"], right_open=False
     )
     r = _rate(inst, *ans)
-    assert r.marks_awarded == 2 and not r.is_correct
+    assert r.marks_awarded == 1 and not r.is_correct
 
 
 def test_all_wrong_scores_zero():
     inst = _eng().instantiate(parabola_properties.id, seed=1)
-    bogus = [999, _x**2 + 1, sympy.Interval(100, 200)]
+    bogus = [999, sympy.Interval(100, 200)]
     assert _rate(inst, *bogus).marks_awarded == 0
 
 
@@ -188,6 +189,6 @@ def test_template_builds_three_subparts_with_a_shared_diagram():
         for sp in card.subparts:
             assert sp.memo_steps and 0 <= sp.auto_marks <= sp.marks
         assert sum(sp.marks for sp in card.subparts) == 9
-        assert sum(sp.auto_marks for sp in card.subparts) == 3  # canonical total
+        assert sum(sp.auto_marks for sp in card.subparts) == 2  # canonical total
     # registered as a worksheet entry so the paper layer can resolve it
     assert parabola_properties.id in PROBLEMS

@@ -149,18 +149,8 @@ problem = Problem(
             "param_key": "answer_VR_intercept",
             "part": "VR",
         },
-        {
-            "kind": "symbolic_equality",
-            "marks_possible": 1,
-            "param_key": "answer_Vx",
-            "part": "V",
-        },
-        {
-            "kind": "symbolic_equality",
-            "marks_possible": 1,
-            "param_key": "answer_Vy",
-            "part": "V",
-        },
+        # 3.5 "show that V = (…)" gives the point in the question, so there is
+        # nothing for the engine to grade — it is a hand-marked step (auto 0).
         {
             "kind": "symbolic_equality",
             "marks_possible": 2,
@@ -193,8 +183,6 @@ if __name__ == "__main__":
         "answer_m",
         "answer_VR_gradient",
         "answer_VR_intercept",
-        "answer_Vx",
-        "answer_Vy",
         "answer_area",
     ]
     attempt = SolutionAttempt(steps=[SubmittedStep(p[k]) for k in keys])

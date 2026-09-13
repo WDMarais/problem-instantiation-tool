@@ -120,9 +120,7 @@ _KEYS = [
     "answer_m",
     "answer_VR_gradient",
     "answer_VR_intercept",
-    "answer_Vx",
-    "answer_Vy",
-    "answer_area",
+    "answer_area",  # 3.5's V is a "show that" — given, not graded
 ]
 
 
@@ -132,13 +130,13 @@ def _rate(inst, *answers):
     )
 
 
-def test_verifier_grades_all_twelve():
+def test_verifier_grades_all_ten():
     eng = Engine(registry=InMemoryRegistry({problem.id: problem}))
     for seed in range(40):
         inst = eng.instantiate(problem.id, seed=seed)
         p = inst.params
         r = _rate(inst, *(p[k] for k in _KEYS))
-        assert r.marks_awarded == 12 and r.is_correct, seed
+        assert r.marks_awarded == 10 and r.is_correct, seed
 
 
 def test_wrong_area_loses_only_its_marks():
@@ -148,7 +146,7 @@ def test_wrong_area_loses_only_its_marks():
     answers = [p[k] for k in _KEYS]
     answers[-1] = p["answer_area"] + 1  # wrong area (worth 2)
     r = _rate(inst, *answers)
-    assert r.marks_awarded == 10 and not r.is_correct
+    assert r.marks_awarded == 8 and not r.is_correct
 
 
 def test_source_instance_is_one_of_the_draws():
@@ -172,7 +170,7 @@ def test_template_is_shared_stem_compound():
         card = template_analytic_geometry_srt(p, detail=detail)
         assert len(card.subparts) == 6
         assert sum(sp.marks for sp in card.subparts) == 21
-        assert sum(sp.auto_marks for sp in card.subparts) == 12
+        assert sum(sp.auto_marks for sp in card.subparts) == 10
         assert not card.worked_steps
         assert all(sp.memo_steps for sp in card.subparts)
     assert problem.id in PROBLEMS
