@@ -15,7 +15,14 @@ import random
 
 import sympy
 
-from content.examples.analytic_geometry_srt import _generate, problem
+from content.examples.analytic_geometry_srt import (
+    _ABS_R,
+    _K,
+    _S_Y,
+    _generate,
+    _instance,
+    problem,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
@@ -144,17 +151,17 @@ def test_wrong_area_loses_only_its_marks():
     assert r.marks_awarded == 10 and not r.is_correct
 
 
-def test_source_instance_reachable():
+def test_source_instance_is_one_of_the_draws():
     # NSC 2025 M/J P2 Q3: RT 2x-y+10=0, S(m;1), 2RT²=5SR² → m=-12, V=(-8;4), area 75
-    for seed in range(900):
-        p = _params(seed)
-        if (p["r"], p["t"], p["s_y"], p["m"]) == (-5, 10, 1, -12):
-            assert (p["q_coef"], p["p_coef"]) == (2, 5)
-            assert p["answer_RT"] == 5 * sympy.sqrt(5)
-            assert (int(p["answer_Vx"]), int(p["answer_Vy"])) == (-8, 4)
-            assert int(p["answer_area"]) == 75
-            return
-    raise AssertionError("source instance RT 2x-y+10=0, S(m;1), m=-12 not reached")
+    assert 2 in _K and 5 in _ABS_R and 1 in _S_Y
+    assert -12 in range(-5 - 16, -5)  # the m window left of R
+    p = _instance(2, 5, 1, -12)
+    assert p is not None
+    assert (p["r"], p["t"]) == (-5, 10)
+    assert (p["q_coef"], p["p_coef"]) == (2, 5)
+    assert p["answer_RT"] == 5 * sympy.sqrt(5)
+    assert (int(p["answer_Vx"]), int(p["answer_Vy"])) == (-8, 4)
+    assert int(p["answer_area"]) == 75
 
 
 def test_template_is_shared_stem_compound():

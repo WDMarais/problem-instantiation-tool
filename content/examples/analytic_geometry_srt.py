@@ -26,8 +26,8 @@ import sympy
 
 from problem_instantiation_tool.schemas import Problem
 
-_K = (1, 2, 3)  # gradient of RT (keeps R an integer x-intercept)
-_ABS_R = (2, 3, 4, 5, 6, 7, 8, 9, 10)  # |R_x|
+_K = (1, 2, 3, 4)  # gradient of RT (keeps R an integer x-intercept)
+_ABS_R = tuple(range(2, 13))  # |R_x|
 _S_Y = (1, 2, 3)  # height of S
 
 
@@ -44,63 +44,71 @@ def _foot(r, s_x, s_y, t):
     return vx, vy, lam
 
 
+def _instance(k: int, abs_r: int, s_y: int, m: int) -> dict | None:
+    """The instance with RT: kx − y + k·|r| = 0 (so R = (−|r|; 0)) and S(m; s_y) —
+    or None when it breaks one of the conditions above."""
+    r = -abs_r
+    t = k * abs_r  # T = (0, t); RT: y = kx + t through R(r, 0)
+    if m == 0:
+        return None
+    rt2 = r * r + t * t
+    sr2 = (m - r) ** 2 + s_y**2
+    g = gcd(rt2, sr2)
+    p_coef, q_coef = rt2 // g, sr2 // g  # q·RT² = p·SR²
+    if p_coef == q_coef or max(p_coef, q_coef) > 20:
+        return None
+    if t == s_y:  # ST would be horizontal → VR vertical, no y = mx + c
+        return None
+    vx, vy, lam = _foot(r, m, s_y, t)
+    if not (0 < lam < 1):  # V must sit inside segment ST
+        return None
+    if vx.q > 6 or vy.q > 6:  # keep V readable
+        return None
+
+    grad_st = sympy.Rational(t - s_y, -m)  # (t − s)/(0 − m)
+    vr_grad = -1 / grad_st
+    vr_c = -vr_grad * r  # through R(r, 0)
+    r_refl = -r
+    # shoelace of R, V, T, R′ (in order)
+    pts = [(r, 0), (vx, vy), (0, t), (r_refl, 0)]
+    acc = sympy.Integer(0)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        acc += x0 * y1 - x1 * y0
+    area = sympy.Rational(abs(acc), 2)
+
+    return {
+        "k": k,
+        "r": r,
+        "t": t,
+        "s_y": s_y,
+        "m": m,
+        "p_coef": p_coef,
+        "q_coef": q_coef,
+        "rt2": rt2,
+        "sr2": sr2,
+        "grad_st": grad_st,
+        "answer_R_x": sympy.Integer(r),
+        "answer_RT": sympy.sqrt(rt2),
+        "answer_m": sympy.Integer(m),
+        "answer_VR_gradient": vr_grad,
+        "answer_VR_intercept": vr_c,
+        "answer_Vx": vx,
+        "answer_Vy": vy,
+        "answer_area": area,
+        "r_refl": r_refl,
+    }
+
+
 def _generate(rng: random.Random) -> dict:
     combos = [(k, ar, sy) for k in _K for ar in _ABS_R for sy in _S_Y]
     rng.shuffle(combos)
     for k, abs_r, s_y in combos:
-        r = -abs_r
-        t = k * abs_r  # T = (0, t); RT: y = kx + t through R(r, 0)
-        m_choices = list(range(r - 16, r))  # strictly left of R
+        m_choices = list(range(-abs_r - 16, -abs_r))  # strictly left of R
         rng.shuffle(m_choices)
         for m in m_choices:
-            if m == 0:
-                continue
-            rt2 = r * r + t * t
-            sr2 = (m - r) ** 2 + s_y**2
-            g = gcd(rt2, sr2)
-            p_coef, q_coef = rt2 // g, sr2 // g  # q·RT² = p·SR²
-            if p_coef == q_coef or max(p_coef, q_coef) > 20:
-                continue
-            if t == s_y:  # ST would be horizontal → VR vertical, no y = mx + c
-                continue
-            vx, vy, lam = _foot(r, m, s_y, t)
-            if not (0 < lam < 1):  # V must sit inside segment ST
-                continue
-            if vx.q > 6 or vy.q > 6:  # keep V readable
-                continue
-
-            grad_st = sympy.Rational(t - s_y, -m)  # (t − s)/(0 − m)
-            vr_grad = -1 / grad_st
-            vr_c = -vr_grad * r  # through R(r, 0)
-            r_refl = -r
-            # shoelace of R, V, T, R′ (in order)
-            pts = [(r, 0), (vx, vy), (0, t), (r_refl, 0)]
-            acc = sympy.Integer(0)
-            for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
-                acc += x0 * y1 - x1 * y0
-            area = sympy.Rational(abs(acc), 2)
-
-            return {
-                "k": k,
-                "r": r,
-                "t": t,
-                "s_y": s_y,
-                "m": m,
-                "p_coef": p_coef,
-                "q_coef": q_coef,
-                "rt2": rt2,
-                "sr2": sr2,
-                "grad_st": grad_st,
-                "answer_R_x": sympy.Integer(r),
-                "answer_RT": sympy.sqrt(rt2),
-                "answer_m": sympy.Integer(m),
-                "answer_VR_gradient": vr_grad,
-                "answer_VR_intercept": vr_c,
-                "answer_Vx": vx,
-                "answer_Vy": vy,
-                "answer_area": area,
-                "r_refl": r_refl,
-            }
+            inst = _instance(k, abs_r, s_y, m)
+            if inst is not None:
+                return inst
     raise RuntimeError("analytic_geometry_srt: no clean instance found")
 
 

@@ -118,12 +118,12 @@ def test_partial_credit():
 
 def test_source_instance_reachable():
     # NSC 2025 M/J P2 Q5: cos θ = −5/13 with 180° < θ < 360° (⇒ Q3 here)
-    for seed in range(400):
+    for seed in range(3000):
         p = _params(seed)
         if p["cos_t"] == sympy.Rational(-5, 13) and p["quadrant"] == 3:
             assert p["answer_sin2"] == sympy.Rational(144, 169)
             return
-    raise AssertionError("source instance cos θ = −5/13, Q3 not reached in 400 seeds")
+    raise AssertionError("source instance cos θ = −5/13, Q3 not reached in 3000 seeds")
 
 
 def test_template_is_shared_stem_compound():

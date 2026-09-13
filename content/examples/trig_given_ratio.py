@@ -32,8 +32,19 @@ import sympy
 
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
-# (adjacent, opposite, hypotenuse) — real primitive right triangles
-_TRIPLES = ((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29))
+# (adjacent, opposite, hypotenuse) — real primitive right triangles. 5.1 is "without
+# a calculator", so hyp² − adj² must be a square a student can root by hand in both
+# orders (61² − 11² = 3600, 61² − 60² = 121)
+_TRIPLES = (
+    (3, 4, 5),
+    (5, 12, 13),
+    (8, 15, 17),
+    (7, 24, 25),
+    (20, 21, 29),
+    (12, 35, 37),
+    (9, 40, 41),
+    (11, 60, 61),
+)
 
 # quadrant → (cos sign, sin sign) and its exact degree range
 _QUAD = {

@@ -77,11 +77,13 @@ def test_A_and_B_lie_on_f():
         assert f.subs(_x, p["ax"]) == p["ay"]  # A is on f
 
 
-def test_base_is_an_integer_at_least_two():
+def test_base_is_an_integer_or_a_unit_fraction():
     eng = _eng()
     for seed in range(120):
         p = eng.instantiate(exponential_inverse.id, seed=seed).params
-        assert int(p["p"]) == p["p"] and p["p"] >= 2  # valid increasing exponential
+        base = sympy.Rational(p["p"])
+        n = base if p["ax"] > 0 else 1 / base  # A right of the y-axis ⇔ increasing
+        assert n.is_integer and n >= 2, seed
 
 
 def test_g_and_its_inverse_are_mutual():
@@ -109,12 +111,14 @@ def test_range_is_the_open_ray_above_the_asymptote():
 def test_draws_exercise_variety():
     eng = _eng()
     seen_p, seen_ax = set(), set()
-    for seed in range(120):
+    for seed in range(300):
         p = eng.instantiate(exponential_inverse.id, seed=seed).params
         seen_p.add(p["p"])
         seen_ax.add(p["ax"])
-    assert seen_p == {2, 3}
-    assert seen_ax == {2, 3}
+    # increasing and decreasing f, with A on either side of the y-axis
+    half, third, quarter = (sympy.Rational(1, n) for n in (2, 3, 4))
+    assert seen_p == {2, 3, 4, half, third, quarter}
+    assert seen_ax == {2, 3, -2, -3}
 
 
 # --- F1 predicate (independent, both directions) ----------------------------
@@ -148,6 +152,16 @@ def test_predicate_rejects_non_integer_base():
 def test_predicate_rejects_degenerate_base():
     # p^ax = ay - q = 3 - 0 = 3 with ax = 3 → not a perfect cube (base non-integer)
     assert exponential_inverse_in_scope(_fake(3, 3, 1))
+
+
+def test_predicate_accepts_a_unit_fraction_base():
+    # q = 2; p^-2 = ay - q = 4 → p = 1/2, a decreasing f with A left of the y-axis
+    assert exponential_inverse_in_scope(_fake(-2, 6, 3)) == []
+
+
+def test_predicate_rejects_a_non_unit_fraction_base():
+    # q = 2; p^-2 = 7 - 2 = 5 → p = 1/√5, not a unit fraction
+    assert exponential_inverse_in_scope(_fake(-2, 7, 3))
 
 
 # --- verifier round-trips ---------------------------------------------------

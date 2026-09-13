@@ -272,9 +272,9 @@ def _gen_shift_negative(rng: random.Random) -> dict:
     between T_1 and T_{2h−1} are negative" needs the interior max negative and the
     boundary non-negative:  −T_1 ≤ m < −T_2. The two thresholds are the graded
     values; the interval (closed at −T_1, open at −T_2) is the graded set."""
-    a = rng.choice([1, 2])
-    h = rng.choice([3, 4])  # window T_1..T_{2h-1}: T_1..T_5 or T_1..T_7
-    d = rng.randint(1, 6)  # the minimum term T_h, kept positive
+    a = rng.choice([1, 2, 3])
+    h = rng.choice([3, 4, 5, 6])  # window T_1..T_{2h-1}: T_1..T_5 up to T_1..T_11
+    d = rng.randint(1, 10)  # the minimum term T_h, kept positive
     last = 2 * h - 1
 
     def term(n: int) -> int:

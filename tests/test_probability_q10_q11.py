@@ -136,12 +136,14 @@ def test_digit_complement_probability():
 
 
 def test_digit_variety():
+    # the counted digit is drawn apart from the range, so it lands above, below and
+    # on the range's hundreds digit — each a different shape of casework
     eng = _eng(digit_count_exactly_one)
-    seen = {
-        eng.instantiate(digit_count_exactly_one.id, seed=s).params["t"]
-        for s in range(120)
-    }
-    assert len(seen) >= 5  # six target digits in the pool
+    draws = [
+        eng.instantiate(digit_count_exactly_one.id, seed=s).params for s in range(300)
+    ]
+    assert len({(p["k"], p["t"]) for p in draws}) >= 50
+    assert {(p["t"] > p["k"]) - (p["t"] < p["k"]) for p in draws} == {-1, 0, 1}
 
 
 def test_digit_all_correct_scores_full_two():
@@ -161,14 +163,14 @@ def test_digit_partial_credit():
 def test_digit_reproduces_source_instance():
     # NSC 2025 M/J P1 Q11: numbers 501–999, exactly one 5 → 152; P(not) = 347/499
     eng = _eng(digit_count_exactly_one)
-    for seed in range(200):
+    for seed in range(1000):
         p = eng.instantiate(digit_count_exactly_one.id, seed=seed).params
-        if p["t"] == 5:
+        if (p["k"], p["t"]) == (5, 5):
             assert (p["start"], p["end"]) == (501, 999)
             assert p["answer_11_1"] == 152
             assert p["answer_11_2"] == sympy.Rational(347, 499)
             return
-    raise AssertionError("source instance t=5 not reachable in 200 seeds")
+    raise AssertionError("source instance k=t=5 not reachable in 1000 seeds")
 
 
 # --- templates + registration -----------------------------------------------

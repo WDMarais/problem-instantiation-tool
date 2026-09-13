@@ -53,7 +53,7 @@ def test_variety():
         eng.instantiate(exponent_simplify_constant.id, seed=s).params["answer"]
         for s in range(120)
     }
-    assert len(seen) >= 8
+    assert len(seen) >= 30
 
 
 def test_verifier_grades_value_and_decimal():
@@ -68,12 +68,12 @@ def test_verifier_grades_value_and_decimal():
 def test_reproduces_source_value():
     # NSC 2025 M/J P1 Q1.3: (3^{x+2} − 3^x)/3^{x+1} = 8/3
     eng = _eng()
-    for seed in range(120):
+    for seed in range(2000):
         p = eng.instantiate(exponent_simplify_constant.id, seed=seed).params
         if (p["a"], p["m"], p["k"]) == (3, 2, 1):
             assert p["answer"] == sympy.Rational(8, 3)
             return
-    raise AssertionError("source instance (a,m,k)=(3,2,1) not reachable in 120 seeds")
+    raise AssertionError("source instance (a,m,k)=(3,2,1) not reachable in 2000 seeds")
 
 
 def test_template_builds_and_is_registered():

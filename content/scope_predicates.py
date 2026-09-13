@@ -1496,9 +1496,10 @@ def exponential_inverse_in_scope(instance: ProblemInstance) -> list[str]:
     ``f(x) = p^x + q``. Re-deriving from those two points alone, the archetype is
     well-posed only when:
 
-    - ``q = by - 1`` and ``p^ax = ay - q`` give an integer base ``p ≥ 2`` that is a
-      genuine ``ax``-th power — a valid *increasing* exponential, so 6.1 has an
-      integer answer and 6.2's range is the clean ``y > q``;
+    - ``q = by - 1`` and ``p^ax = ay - q`` give a base that is an integer ``p ≥ 2``
+      (A right of the y-axis, f increasing) or a unit fraction ``p = 1/n``, ``n ≥ 2``
+      (A left of it, f decreasing) — so ``ay - q`` must be a perfect ``|ax|``-th
+      power ``n^|ax|``, 6.1 has an exact answer, and 6.2's range is ``y > q``;
     - ``ay ≠ 0`` — g = mx + c is not horizontal, so g⁻¹ exists (6.3/6.4);
     - ``ax ≠ by`` — g's two points, A and the swapped B(by, 0), have distinct x, so
       the slope ``m = ay/(ax - by)`` is defined.
@@ -1513,14 +1514,16 @@ def exponential_inverse_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"ax = by = {ax}: g's two points share an x, slope undefined")
 
     q = by - 1
-    power = ay - q  # must equal p^ax for an integer base p ≥ 2
-    if power < 2:
-        reasons.append(f"p^ax = ay - q = {power} < 2: no valid exponential base")
-    elif ax >= 1:
-        base = round(power ** (1.0 / ax))
-        if not any(b**ax == power for b in (base - 1, base, base + 1) if b >= 2):
+    power = ay - q  # must equal n^|ax|, for p = n (ax > 0) or p = 1/n (ax < 0)
+    if power < 2 or ax == 0:
+        reasons.append(f"p^ax = ay - q = {power}: no valid exponential base")
+    else:
+        k = abs(ax)
+        root = round(power ** (1.0 / k))
+        if not any(n**k == power for n in (root - 1, root, root + 1) if n >= 2):
+            kind = "an integer" if ax > 0 else "a unit fraction"
             reasons.append(
-                f"p^ax = {power} is not a perfect {ax}-th power: p non-integer"
+                f"p^ax = {power} is not a perfect {k}-th power: p is not {kind}"
             )
     return reasons
 
