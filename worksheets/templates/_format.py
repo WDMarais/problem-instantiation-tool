@@ -1,0 +1,55 @@
+"""
+Formatting helpers used by more than one topic module: ``_signed`` and ``_par`` for
+LaTeX terms, and the ``_zar`` / ``_rand`` / ``_dec`` / ``_num`` / ``_numtex`` number
+formatters.
+"""
+
+from __future__ import annotations
+
+import sympy
+
+
+def _signed(n) -> str:
+    """'+ 5' / '- 3/2' — a signed (possibly Rational) coefficient as a LaTeX term."""
+    mag = sympy.latex(abs(n))
+    return f"- {mag}" if n < 0 else f"+ {mag}"
+
+
+def _par(n) -> str:
+    """Parenthesise a negative operand so a sum reads '3 + (-6)', not '3+-6'."""
+    return f"({n})" if n < 0 else f"{n}"
+
+
+def _zar(x: float, dp: int = 2) -> str:
+    """Rand amount as LaTeX in SA/DBE convention: space-grouped thousands and a
+    decimal comma, e.g. ``R1 500,00``. The thousands separator is a math thin
+    space; the decimal comma is braced (``{,}``) so KaTeX doesn't add the
+    punctuation space that would read as ``1 500, 00``."""
+    body = f"{x:,.{dp}f}".replace(",", r"\,").replace(".", "{,}")
+    return rf"\text{{R}}\,{body}"
+
+
+def _rand(x: float, dp: int = 2) -> str:
+    """Plain-text Rand amount in SA/DBE convention (space-grouped thousands,
+    decimal comma) for prose instructions, e.g. ``R1 500,00``."""
+    body = f"{x:,.{dp}f}".replace(",", " ").replace(".", ",")
+    return f"R{body}"
+
+
+def _dec(x: float) -> str:
+    """A decimal to at most 6 places, trailing zeros trimmed (for rates i = r/100m),
+    in SA convention: decimal comma, braced (``{,}``) so KaTeX omits the
+    punctuation space (``0{,}03375``)."""
+    return f"{x:.6f}".rstrip("0").rstrip(".").replace(".", "{,}")
+
+
+def _num(x) -> str:
+    """Plain-text number in SA convention (decimal comma) for prose, e.g. a rate
+    ``13.5`` → ``13,5``. Integers are unchanged."""
+    return f"{x}".replace(".", ",")
+
+
+def _numtex(x) -> str:
+    """A number for LaTeX math in SA convention: decimal comma braced (``{,}``) so
+    KaTeX omits the punctuation space, e.g. ``13.5`` → ``13{,}5``."""
+    return f"{x}".replace(".", "{,}")

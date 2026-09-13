@@ -26,10 +26,9 @@ import subprocess
 import sys
 import tempfile
 import time
-from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
-from typing import Callable, Iterator
+from typing import Iterator
 
 import sympy
 
@@ -308,68 +307,22 @@ from render.line import line_scene
 from render.parabola import parabola_scene, parabola_vertex_scene
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
-
-# ── data models ───────────────────────────────────────────────────────────────
-
-
-@dataclass
-class WorksheetEntry:
-    problem: object  # Problem
-    template: Callable[[dict], "ProblemCard"]
-    sequence_fn: Callable | None = None  # opt-in O(n) generation; None → retry fallback
-
-
-@dataclass
-class SubPart:
-    """One sub-question of a *compound* problem (e.g. 4.1 of a shared-stem Q4).
-
-    The parent ``ProblemCard`` carries the shared stem (instruction, display_math,
-    graph_svg — rendered once); each ``SubPart`` is a numbered item beneath it with
-    its own instruction, headline ``marks`` and memo. ``auto_marks`` is the
-    engine-graded portion (the verifier steps behind this sub-part's answer); the
-    remainder ``marks − auto_marks`` are hand-marked method lines. The sum of every
-    sub-part's ``auto_marks`` must equal the generator's canonical verifier total —
-    the paper layer enforces that, the same honest split it applies per slot.
-
-    ``part`` names the sub-part within its compound. Each verifier step it owns
-    carries the same key under ``"part"``, so its ``auto_marks`` can be traced
-    to the steps behind them."""
-
-    suffix: str  # dotted tail, e.g. "1" → renders as 4.1 under a parent numbered "4"
-    instruction: str  # plain text; inline math in $...$
-    marks: int  # headline part-mark for this sub-question
-    memo_steps: list[str]  # LaTeX bodies (no $ delimiters)
-    auto_marks: int  # engine-graded portion (0..marks)
-    display_math: str = ""  # optional per-sub-part givens (LaTeX body)
-    # key within the compound (e.g. "M", "f_le_0"); the verifier steps this
-    # sub-part owns carry the same key as "part"
-    part: str | None = None
-
-
-@dataclass
-class ProblemCard:
-    instruction: str  # plain text; inline math in $...$
-    display_math: str  # LaTeX body for the display equation (without $$ delimiters)
-    worked_steps: list[
-        str
-    ]  # LaTeX bodies for each solution step (without $ delimiters)
-    graph_svg: str | None = None  # inline SVG string; None if no graph
-    marks: int | None = None  # total marks; set by _generate_cards from the spec
-    subparts: list[SubPart] | None = None  # set → this is a compound (shared-stem)
-
+from worksheets.cards import (
+    ProblemCard,
+    SubPart,
+    WorksheetEntry,
+)
+from worksheets.templates._format import (
+    _dec,
+    _num,
+    _numtex,
+    _par,
+    _rand,
+    _signed,
+    _zar,
+)
 
 # ── problem templates ─────────────────────────────────────────────────────────
-
-
-def _signed(n) -> str:
-    """'+ 5' / '- 3/2' — a signed (possibly Rational) coefficient as a LaTeX term."""
-    mag = sympy.latex(abs(n))
-    return f"- {mag}" if n < 0 else f"+ {mag}"
-
-
-def _par(n) -> str:
-    """Parenthesise a negative operand so a sum reads '3 + (-6)', not '3+-6'."""
-    return f"({n})" if n < 0 else f"{n}"
 
 
 def _poly_latex(b: int, c: int) -> str:
@@ -1710,41 +1663,6 @@ def template_arith_series_sigma(params: dict, detail: str = "full") -> ProblemCa
 
 
 # ── finance / annuities: display helpers ────────────────────────────────────────
-
-
-def _zar(x: float, dp: int = 2) -> str:
-    """Rand amount as LaTeX in SA/DBE convention: space-grouped thousands and a
-    decimal comma, e.g. ``R1 500,00``. The thousands separator is a math thin
-    space; the decimal comma is braced (``{,}``) so KaTeX doesn't add the
-    punctuation space that would read as ``1 500, 00``."""
-    body = f"{x:,.{dp}f}".replace(",", r"\,").replace(".", "{,}")
-    return rf"\text{{R}}\,{body}"
-
-
-def _rand(x: float, dp: int = 2) -> str:
-    """Plain-text Rand amount in SA/DBE convention (space-grouped thousands,
-    decimal comma) for prose instructions, e.g. ``R1 500,00``."""
-    body = f"{x:,.{dp}f}".replace(",", " ").replace(".", ",")
-    return f"R{body}"
-
-
-def _dec(x: float) -> str:
-    """A decimal to at most 6 places, trailing zeros trimmed (for rates i = r/100m),
-    in SA convention: decimal comma, braced (``{,}``) so KaTeX omits the
-    punctuation space (``0{,}03375``)."""
-    return f"{x:.6f}".rstrip("0").rstrip(".").replace(".", "{,}")
-
-
-def _num(x) -> str:
-    """Plain-text number in SA convention (decimal comma) for prose, e.g. a rate
-    ``13.5`` → ``13,5``. Integers are unchanged."""
-    return f"{x}".replace(".", ",")
-
-
-def _numtex(x) -> str:
-    """A number for LaTeX math in SA convention: decimal comma braced (``{,}``) so
-    KaTeX omits the punctuation space, e.g. ``13.5`` → ``13{,}5``."""
-    return f"{x}".replace(".", "{,}")
 
 
 _COMP_WORD = {1: "annually", 2: "semi-annually", 4: "quarterly", 12: "monthly"}
