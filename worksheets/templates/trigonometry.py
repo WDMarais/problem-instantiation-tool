@@ -1,0 +1,711 @@
+"""
+Trigonometry templates: trig-graph properties, the R-form skills, special angles
+and CAST ratios, trig equations and simplification, and the given-ratio,
+graph-analysis and 3D-tower compounds (with the tower's wireframe scene).
+"""
+
+from __future__ import annotations
+
+import math
+
+import sympy
+
+from render.geometry import (
+    Angle,
+    Segment,
+)
+from render.graph import render_trig_graph
+from render.scene3d import Face, Guide, Point3D, Scene3D, View
+from render.scene3d import render_scene3d as _render_scene3d
+from worksheets.cards import (
+    ProblemCard,
+    SubPart,
+)
+
+
+def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
+    a, b = params["a"], params["b"]
+    svg = render_trig_graph(params["graph"])
+    return ProblemCard(
+        instruction="From the graph, state the values of a and b.",
+        display_math=r"f(x) = a\sin(nx),\quad g(x) = b\cos(nx)",
+        worked_steps=[rf"a = {a}", rf"b = {b}"],
+        graph_svg=svg,
+    )
+
+
+def template_trig_graph_range(params: dict, **_) -> ProblemCard:
+    fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
+    expr, inner = params["expr_latex"], params["inner_latex"]
+    theta = params["theta"]
+    mn, mx = int(params["answer_min"]), int(params["answer_max"])
+    period_deg = 360 // n
+    graph = {
+        "curves": [
+            {
+                "id": "f",
+                "func": fn,
+                "amplitude": a,
+                "period_deg": period_deg,
+                "phase_shift_deg": theta,
+                "offset": q,
+            }
+        ],
+        "x_domain_deg": [0, period_deg],
+    }
+    svg = render_trig_graph(graph, range_band=(mn, mx))
+    steps = [rf"-1 \leq {inner} \leq 1"]
+    if a > 1:
+        steps.append(rf"-{a} \leq {a}{inner} \leq {a}")
+    if q != 0:
+        steps.append(rf"{mn} \leq {expr} \leq {mx}")
+    steps.append(rf"\text{{range}} = [{mn};\; {mx}]")
+    return ProblemCard(
+        instruction="State the range of $f$.",
+        display_math=rf"f(x) = {expr}",
+        worked_steps=steps,
+        graph_svg=svg,
+    )
+
+
+def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
+    fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
+    expr = params["expr_latex"]
+    dl, du = params["domain_lower"], params["domain_upper"]
+    lo, hi = int(params["answer_lower"]), int(params["answer_upper"])
+    period_deg = 360 // n
+    graph = {
+        "curves": [
+            {
+                "id": "f",
+                "func": fn,
+                "amplitude": a,
+                "period_deg": period_deg,
+                "offset": q,
+            }
+        ],
+        "x_domain_deg": [dl, du],
+    }
+    svg = render_trig_graph(graph, highlight_x=(lo, hi))
+    steps = [
+        (
+            rf"f \text{{ is maximum at }} x={lo}^\circ "
+            rf"\text{{ and minimum at }} x={hi}^\circ"
+        ),
+        rf"a = {a} > 0"
+        + (rf",\; q = {q}" if q != 0 else "")
+        + r"\text{ do not change the decreasing interval}",
+        rf"f \text{{ is strictly decreasing on }} ({lo}^\circ,\; {hi}^\circ)",
+    ]
+    return ProblemCard(
+        instruction=(
+            f"For x ∈ [{dl}°, {du}°], state the interval on which f is "
+            f"strictly decreasing."
+        ),
+        display_math=rf"f(x) = {expr}",
+        worked_steps=steps,
+        graph_svg=svg,
+    )
+
+
+def template_trig_graph_solve(params: dict, **_) -> ProblemCard:
+    a, b, n, k = params["a"], params["b"], params["n"], params["k"]
+    x1, x2 = params["answer_x1"], params["answer_x2"]
+    period = params["period"]
+    R_sym = sympy.sqrt(a**2 + b**2)
+    R_latex = sympy.latex(R_sym)
+    R_val = float(R_sym)
+    phi = math.degrees(math.atan2(b, a))
+    alpha = math.degrees(math.asin(k / R_val))
+    np = "" if n == 1 else str(n)  # prefix for nx in the argument
+    a_str = "" if a == 1 else str(a)
+    b_str = "" if b == 1 else str(b)
+    svg = render_trig_graph(params["graph"])
+    steps = [
+        (
+            rf"R^2 = {a_str if a_str else 1}^2 + {b_str if b_str else 1}^2 "
+            rf"= {a**2} + {b**2} = {a**2 + b**2} "
+            rf"\;\Rightarrow\; R = {R_latex}"
+        ),
+        (
+            rf"\tan\varphi = \tfrac{{{b}}}{{{a}}} "
+            rf"\;\Rightarrow\; \varphi \approx {phi:.1f}^\circ"
+        ),
+        rf"{R_latex}\sin({np}x - {phi:.1f}^\circ) = {k}",
+        (
+            rf"\sin({np}x - {phi:.1f}^\circ) = \tfrac{{{k}}}{{{R_latex}}} "
+            rf"\;\Rightarrow\; {np}x - {phi:.1f}^\circ \approx {alpha:.1f}^\circ"
+            rf"\text{{ or }}{180 - alpha:.1f}^\circ"
+        ),
+    ]
+    if n > 1:
+        nx1, nx2 = round(x1 * n, 1), round(x2 * n, 1)
+        steps.append(
+            rf"{np}x \approx {nx1:.1f}^\circ\quad\text{{or}}\quad "
+            rf"{np}x \approx {nx2:.1f}^\circ"
+        )
+    steps.append(
+        rf"x \approx {x1:.1f}^\circ\quad\text{{or}}\quad x \approx {x2:.1f}^\circ"
+    )
+    return ProblemCard(
+        instruction=f"Solve for x ∈ [0°, {period}°]:",
+        display_math=rf"{a_str}\sin({np}x) - {b_str}\cos({np}x) = {k}"
+        if n > 1
+        else rf"{a_str}\sin x - {b_str}\cos x = {k}",
+        worked_steps=steps,
+        graph_svg=svg,
+    )
+
+
+def _ab_display(a: int, b: int) -> str:
+    """LaTeX for a·sin x − b·cos x with coefficient-1 suppressed."""
+    a_str = "" if a == 1 else str(a)
+    b_str = "" if b == 1 else str(b)
+    return rf"{a_str}\sin x - {b_str}\cos x"
+
+
+def template_rform_match_coefficients(params: dict, **_) -> ProblemCard:
+    a, b = params["a"], params["b"]
+    return ProblemCard(
+        instruction=(
+            r"Using $\sin(A-B) = \sin A\cos B - \cos A\sin B$, "
+            r"expand $R\sin(x-\varphi)$ and match coefficients. "
+            r"Fill in: $R\cos\varphi = \square$ and "
+            r"$R\sin\varphi = \square$"
+        ),
+        display_math=_ab_display(a, b),
+        worked_steps=[
+            r"R\sin(x-\varphi) = R\cos\varphi\cdot\sin x - R\sin\varphi\cdot\cos x",
+            rf"R\cos\varphi = {a},\quad R\sin\varphi = {b}",
+        ],
+    )
+
+
+def template_rform_find_R(params: dict, **_) -> ProblemCard:
+    a, b = params["a"], params["b"]
+    R_latex = sympy.latex(sympy.sqrt(a**2 + b**2))
+    return ProblemCard(
+        instruction=r"Square both equations and add them to find $R$:",
+        display_math=rf"R\cos\varphi = {a},\quad R\sin\varphi = {b}",
+        worked_steps=[
+            rf"(R\cos\varphi)^2 + (R\sin\varphi)^2 = {a}^2 + {b}^2",
+            rf"R^2(\cos^2\varphi + \sin^2\varphi) = {a**2 + b**2}",
+            rf"R^2 = {a**2 + b**2} \;\Rightarrow\; R = {R_latex}",
+        ],
+    )
+
+
+def template_rform_find_phi(params: dict, **_) -> ProblemCard:
+    a, b = params["a"], params["b"]
+    phi = math.degrees(math.atan2(b, a))
+    return ProblemCard(
+        instruction=r"Divide the second equation by the first to find $\varphi$:",
+        display_math=rf"R\cos\varphi = {a},\quad R\sin\varphi = {b}",
+        worked_steps=[
+            (
+                rf"\frac{{R\sin\varphi}}{{R\cos\varphi}} = \frac{{{b}}}{{{a}}} "
+                rf"\;\Rightarrow\; \tan\varphi = \frac{{{b}}}{{{a}}}"
+            ),
+            rf"\varphi = \arctan\frac{{{b}}}{{{a}}} \approx {phi:.1f}^\circ",
+        ],
+    )
+
+
+def template_rform_solve(params: dict, **_) -> ProblemCard:
+    phi = params["phi_deg"]
+    k = params["k"]
+    x1, x2 = params["answer_x1"], params["answer_x2"]
+    R_latex = sympy.latex(params["R_sym"])
+    R_val = float(params["R_sym"])
+    alpha = math.degrees(math.asin(k / R_val))
+    return ProblemCard(
+        instruction=r"Solve for $x \in [0°, 360°]$:",
+        display_math=rf"{R_latex}\sin(x - {phi:.1f}^\circ) = {k}",
+        worked_steps=[
+            rf"\sin(x - {phi:.1f}^\circ) = \tfrac{{{k}}}{{{R_latex}}}",
+            (
+                rf"x - {phi:.1f}^\circ \approx {alpha:.1f}^\circ"
+                rf"\text{{ or }}{180 - alpha:.1f}^\circ"
+            ),
+            rf"x \approx {x1:.1f}^\circ\quad\text{{or}}\quad x \approx {x2:.1f}^\circ",
+        ],
+    )
+
+
+def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for P2 Q5.1. One given ratio (cos θ) plus the
+    quadrant drives three sub-parts: sin²θ (5.1.1), a reduction-formula ratio (5.1.2)
+    and a compound-angle value (5.1.3). Engine-graded auto 1+1+1 = the canonical 3
+    (the final value of each); the Pythagoras/quadrant/expansion lines are hand-marked.
+    No diagram."""
+    adj, opp, hyp = params["adj"], params["opp"], params["hyp"]
+    q = params["quadrant"]
+    cos_l = sympy.latex(params["cos_t"])
+    sin_l = sympy.latex(params["sin_t"])
+    sin2_l = sympy.latex(params["answer_sin2"])
+    red_l = params["reduction_latex"]
+    red_mid = params["reduction_mid_latex"]
+    red_v = sympy.latex(params["answer_reduction"])
+    comp_l = params["compound_latex"]
+    comp_ex = params["compound_expand_latex"]
+    comp_v = sympy.latex(params["answer_compound"])
+
+    subparts = [
+        SubPart(
+            "1",
+            r"Determine, without using a calculator, the value of $\sin^2\theta$.",
+            3,
+            [
+                rf"y^2 = {hyp}^2 - {adj}^2 = {opp**2}\ \Rightarrow\ "
+                rf"\sin\theta = {sin_l}\ (\text{{quadrant }} {q})",
+                rf"\sin^2\theta = {sin2_l}",
+            ],
+            auto_marks=1,
+            part="sin2",
+        ),
+        SubPart(
+            "2",
+            rf"Determine the value of ${red_l}$.",
+            2,
+            [rf"{red_l} = {red_mid} = {red_v}"],
+            auto_marks=1,
+            part="reduction",
+        ),
+        SubPart(
+            "3",
+            rf"Determine the value of ${comp_l}$.",
+            4,
+            [
+                rf"{comp_l} = {comp_ex}",
+                rf"= {comp_v}",
+            ],
+            auto_marks=1,
+            part="compound",
+        ),
+    ]
+    if detail != "full":
+        for sp in subparts:
+            sp.memo_steps = sp.memo_steps[-1:]
+
+    return ProblemCard(
+        instruction=(
+            rf"Given: $\cos\theta = {cos_l}$ where ${params['range_latex']}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=subparts,
+    )
+
+
+def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for P2 Q7. Two curves f = a·cos x + q and
+    g = sin(bx) on [−180°;180°] drive six read-off-the-equation sub-parts (range,
+    period, increasing interval, two sign-inequality sets, a right shift). Every part
+    is engine-graded — auto 1+1+1+2+3+2 = the canonical 10, no hand-marked method.
+    Both curves are drawn for orientation; every answer still follows from the
+    equations."""
+    a, q, b = params["a"], params["q"], params["b"]
+    s = params["shift_deg"]
+    c_l = sympy.latex(sympy.Rational(-q, a))
+    bx = "x" if b == 1 else f"{b}x"
+    # f′ = −a sin x; dividing by −a flips the inequality when −a < 0 (a > 0)
+    incr_rel = "<" if a > 0 else ">"
+    # g·f′ = −a·sin(bx)·sin x < 0; dividing by −a flips it when a > 0
+    prod_rel = ">" if a > 0 else "<"
+    prod_lhs = r"\sin^2 x" if b == 1 else rf"\sin {bx}\,\sin x"
+    # a·cos x ≤ −q; dividing by a flips it when a < 0
+    cos_rel = r"\le" if a > 0 else r"\ge"
+    shift_in = rf"\sin(x - {s}^\circ)" if b == 1 else rf"\sin({b}(x - {s}^\circ))"
+    shift_mid = "" if b == 1 else rf" = \sin({bx} - {b * s}^\circ)"
+    graph = {
+        "curves": [
+            {
+                "id": "f",
+                "func": "cos",
+                "amplitude": a,
+                "period_deg": 360,
+                "phase_shift_deg": 0,
+                "offset": q,
+            },
+            {
+                "id": "g",
+                "func": "sin",
+                "amplitude": 1,
+                "period_deg": 360 // b,
+                "phase_shift_deg": 0,
+                "offset": 0,
+            },
+        ],
+        "x_domain_deg": [-180, 180],
+    }
+    svg = render_trig_graph(graph, width=500, height=250)
+
+    subparts = [
+        SubPart(
+            "1",
+            r"Write down the range of $f$.",
+            1,
+            [rf"y \in {params['range_latex']}"],
+            auto_marks=1,
+            part="range",
+        ),
+        SubPart(
+            "2",
+            r"Write down the period of $g$.",
+            1,
+            [rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {360 // b}^\circ"],
+            auto_marks=1,
+            part="period",
+        ),
+        SubPart(
+            "3",
+            r"For which values of $x$ is $f$ increasing?",
+            1,
+            [
+                rf"f'(x) = {-a}\sin x > 0 \Rightarrow \sin x {incr_rel} 0 "
+                rf"\Rightarrow x \in {params['incr_latex']}"
+            ],
+            auto_marks=1,
+            part="increasing",
+        ),
+        SubPart(
+            "4.1",
+            r"Determine the values of $x$ for which $g(x)\cdot f'(x) < 0$.",
+            2,
+            [
+                rf"g\cdot f' = {-a}\,{prod_lhs} < 0 \Rightarrow {prod_lhs} "
+                rf"{prod_rel} 0",
+                rf"x \in {params['prod_latex']}",
+            ],
+            auto_marks=2,
+            part="prod_negative",
+        ),
+        SubPart(
+            "4.2",
+            r"Determine the values of $x$ for which $f(x) \le 0$.",
+            3,
+            [
+                rf"{params['f_latex']} \le 0 \Rightarrow \cos x {cos_rel} {c_l}",
+                rf"x \in {params['fneg_latex']}",
+            ],
+            auto_marks=3,
+            part="f_le_0",
+        ),
+        SubPart(
+            "5",
+            rf"The graph of $g$ is shifted ${s}^\circ$ to the right to obtain $h$. "
+            r"Determine the equation of $h$ in its simplest form.",
+            2,
+            [rf"h(x) = {shift_in}{shift_mid} = {params['shift_latex']}"],
+            auto_marks=2,
+            part="shift",
+        ),
+    ]
+    if detail != "full":
+        for sp in subparts:
+            sp.memo_steps = sp.memo_steps[-1:]
+
+    return ProblemCard(
+        instruction=(
+            rf"The graphs of $f(x) = {params['f_latex']}$ and "
+            rf"$g(x) = {params['g_latex']}$ are drawn for "
+            r"$x \in [-180^\circ;\ 180^\circ]$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=subparts,
+        graph_svg=svg,
+    )
+
+
+def _trig_3d_scene(params: dict) -> str:
+    """Elevated-axonometric wireframe for P2 Q8: the vertical tower FT over the
+    ground triangle AFB. Not to scale — positions are schematic; only the lettered
+    points
+    and the given angles (α at A, β at B, the elevation θ at A, the right angle at
+    F) are shown, so no answer (AF, TF) is read off the figure."""
+    alpha, beta, theta = params["alpha"], params["beta"], params["theta"]
+    # AB is the front base (both on y=0); F is the back vertex the tower rises from,
+    # so from A the rays to B (flat), F (shallow) and T (steep) fan out at distinct
+    # screen angles. Positions are schematic (not to scale).
+    A, B, F, T = (-4.0, 0.0, 0.0), (4.0, 0.0, 0.0), (0.6, 3.0, 0.0), (0.6, 3.0, 5.2)
+
+    def _mesh(p0, p1, p2, n, color):
+        """A faint triangular grid over triangle p0-p1-p2: lines parallel to p0→p1
+        and to p0→p2, clipped to the triangle. The two families show the plane's
+        two in-plane directions, so which way it recedes is unambiguous."""
+
+        def q(s, t):
+            return tuple(
+                p0[i] + s * (p1[i] - p0[i]) + t * (p2[i] - p0[i]) for i in range(3)
+            )
+
+        lines = []
+        for k in range(1, n):
+            f = k / n
+            lines.append(Guide(q(f, 0.0), q(f, 1 - f), color=color, width=0.5))
+            lines.append(Guide(q(0.0, f), q(1 - f, f), color=color, width=0.5))
+        return lines
+
+    scene = Scene3D(
+        points=[
+            Point3D("A", *A, label_dir=(-0.7, -0.9)),
+            Point3D("B", *B, label_dir=(1.0, -0.3)),
+            Point3D("F", *F, label_dir=(0.5, -1.0)),
+            Point3D("T", *T, label_dir=(0.0, 1.0)),
+        ],
+        faces=[
+            # one horizontal ground plane (amber) and the two vertical tower walls
+            # (blues, a shade apart so the fold at FT reads); the tint contrast is
+            # what makes the tower stand upright out of the ground.
+            Face(("A", "B", "F"), fill="#d97706", opacity=0.13),
+            Face(("B", "F", "T"), fill="#1d4ed8", opacity=0.09),  # back wall
+            Face(("A", "F", "T"), fill="#3b82f6", opacity=0.11),  # front wall
+        ],
+        guides=(
+            _mesh(A, B, F, 4, "#b45309")  # ground grid (amber-grey)
+            + _mesh(A, F, T, 3, "#60a5fa")  # front-wall grid (blue-grey)
+            + _mesh(B, F, T, 3, "#60a5fa")  # back-wall grid
+        ),
+        segments=[
+            Segment("A", "B"),  # front base
+            Segment("A", "F"),
+            Segment("B", "F"),
+            Segment("F", "T", ticks=1),  # the vertical tower
+            Segment("A", "T"),
+            Segment("B", "T", dashed=True),  # back slant edge (depth cue)
+        ],
+        angles=[
+            Angle(vertex="F", a="A", b="T", right=True),  # FT ⟂ ground
+            # The elevated view opens the ground triangle, so FÂB and FB̂A are real
+            # wedges (~25–30° on screen), not slivers. Each degree label rides just
+            # beyond its own arc along the opening bisector (default placement) — no
+            # reverse-bisector stacking. The arcs reach well into the plane so the
+            # number has breathing room; θ's arc is nested wider than α's so the two
+            # marks at A clear each other.
+            Angle(vertex="A", a="B", b="F", label=f"{alpha}°", radius=22),  # FÂB
+            Angle(vertex="A", a="F", b="T", label=f"{theta}°", radius=38),  # elev.
+            Angle(vertex="B", a="A", b="F", label=f"{beta}°", radius=22),  # FB̂A
+        ],
+        view=View(azimuth_deg=25.0, elevation_deg=35.0),
+        width=380,
+        height=300,
+        pad=48,
+        axes=True,  # x/y/z triad to anchor the oblique projection
+    )
+    return _render_scene3d(scene)
+
+
+def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for P2 Q8. One vertical tower FT over a
+    horizontal triangle AFB drives three sub-parts: AF by the sine rule, the
+    "show that TF = AF·tan θ" relation, and the height TF. Auto 3+0+3 = the
+    canonical 6; 8.2 is a hand-marked derivation (8+... the 8-mark split)."""
+    alpha, beta, theta, d = (
+        params["alpha"],
+        params["beta"],
+        params["theta"],
+        params["d"],
+    )
+    third = params["angle_F"]
+    af = params["answer_AF"]
+    tf = params["answer_TF"]
+
+    subparts = [
+        SubPart(
+            "1",
+            r"Calculate the length of $AF$.",
+            3,
+            [
+                rf"\hat{{F}} = 180^\circ - {alpha}^\circ - {beta}^\circ "
+                rf"= {third}^\circ",
+                r"\frac{AF}{\sin\hat{B}} = \frac{AB}{\sin\hat{F}}"
+                r"\quad(\text{sine rule in } \triangle AFB)",
+                rf"AF = \frac{{{d}\sin {beta}^\circ}}{{\sin {third}^\circ}} "
+                rf"= {af}\text{{ m}}",
+            ],
+            auto_marks=3,
+            part="AF",
+        ),
+        SubPart(
+            "2",
+            r"$FT$ is vertical. Show that $TF = AF\tan\theta$, where "
+            r"$\theta$ is the angle of elevation of $T$ from $A$.",
+            2,
+            [
+                r"FT \perp \text{ horizontal plane} \Rightarrow \hat{TFA} = 90^\circ",
+                r"\tan\theta = \frac{TF}{AF} \Rightarrow TF = AF\tan\theta",
+            ],
+            auto_marks=0,
+            part="show_TF",
+        ),
+        SubPart(
+            "3",
+            r"Hence calculate the height $TF$ of the tower.",
+            3,
+            [
+                rf"TF = AF\tan {theta}^\circ = {af}\tan {theta}^\circ "
+                rf"= {tf}\text{{ m}}",
+            ],
+            auto_marks=3,
+            part="TF",
+        ),
+    ]
+    if detail != "full":
+        for sp in subparts:
+            sp.memo_steps = sp.memo_steps[-1:]
+
+    return ProblemCard(
+        instruction=(
+            r"$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points "
+            rf"in the same horizontal plane as $F$, with $AB = {d}$ m. "
+            rf"$F\hat{{A}}B = {alpha}^\circ$, $F\hat{{B}}A = {beta}^\circ$ and the "
+            rf"angle of elevation of $T$ from $A$ is ${theta}^\circ$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=subparts,
+        graph_svg=_trig_3d_scene(params),
+    )
+
+
+# ── trigonometry (ladder 9) ───────────────────────────────────────────────────
+_FN_TEX = {
+    "sin": r"\sin",
+    "cos": r"\cos",
+    "tan": r"\tan",
+    "cosec": r"\csc",
+    "cot": r"\cot",
+}
+_OP_TEX = {"+": "+", "-": "-", "*": r"\times", "/": r"\div"}
+_FN_SYMPY = {
+    "sin": sympy.sin,
+    "cos": sympy.cos,
+    "tan": sympy.tan,
+    "cosec": lambda a: 1 / sympy.sin(a),
+    "cot": lambda a: sympy.cos(a) / sympy.sin(a),
+}
+
+
+def _special_val_latex(fn: str, deg: int) -> str:
+    """Exact special-angle value of fn(deg°) as LaTeX (e.g. cos 30° → √3/2)."""
+    rad = sympy.pi * deg / 180
+    return sympy.latex(sympy.simplify(_FN_SYMPY[fn](rad)))
+
+
+def template_trig_cast_ratios(params: dict, detail: str = "full") -> ProblemCard:
+    x, y, r = params["x"], params["y"], params["hyp"]
+    sin_l = sympy.latex(params["answer_sin"])
+    cos_l = sympy.latex(params["answer_cos"])
+    tan_l = sympy.latex(params["answer_tan"])
+    full = [
+        rf"r = \sqrt{{({x})^2 + ({y})^2}} = {r}",
+        rf"\sin\theta = \dfrac{{y}}{{r}} = {sin_l}",
+        rf"\cos\theta = \dfrac{{x}}{{r}} = {cos_l}",
+        rf"\tan\theta = \dfrac{{y}}{{x}} = {tan_l}",
+    ]
+    return ProblemCard(
+        instruction=(
+            r"The point $P$ lies on the terminal arm of $\theta$. "
+            r"Determine $\sin\theta$, $\cos\theta$ and $\tan\theta$."
+        ),
+        display_math=rf"P({x};\ {y})",
+        worked_steps=full if detail == "full" else full[1:],
+    )
+
+
+def template_trig_equation(params: dict, detail: str = "full") -> ProblemCard:
+    fn, n, theta = params["trig"], params["n"], params["theta"]
+    beta = int(params["answer"])
+    rhs_l = sympy.latex(params["rhs"])
+    lhs = rf"\{fn}({n}\beta)"
+    # Domain nβ ∈ [0°, 90°] keeps the ratio monotonic → the solution is unique.
+    full = [
+        rf"{lhs} = {rhs_l} \Rightarrow {n}\beta = {theta}^\circ",
+        rf"\beta = \dfrac{{{theta}^\circ}}{{{n}}} = {beta}^\circ",
+    ]
+    return ProblemCard(
+        instruction=rf"Solve for $\beta \in [0°;\ {90 // n}°]$:",
+        display_math=rf"{lhs} = {rhs_l}",
+        worked_steps=full if detail == "full" else full[1:],
+    )
+
+
+def template_trig_special_angles(params: dict, detail: str = "full") -> ProblemCard:
+    f1, a1 = params["func1"], params["angle1"]
+    f2, a2 = params["func2"], params["angle2"]
+    op_tex = _OP_TEX[params["op"]]
+    t1 = rf"{_FN_TEX[f1]} {a1}^\circ"
+    t2 = rf"{_FN_TEX[f2]} {a2}^\circ"
+    v1 = _special_val_latex(f1, a1)
+    v2 = _special_val_latex(f2, a2)
+    ans_l = sympy.latex(params["answer"])
+    expr = rf"{t1} {op_tex} {t2}"
+    full = [
+        rf"{expr} = {v1} {op_tex} {v2}",
+        rf"= {ans_l}",
+    ]
+    return ProblemCard(
+        instruction="Evaluate without a calculator, leaving the answer in exact form:",
+        display_math=expr,
+        worked_steps=full if detail == "full" else full[1:],
+    )
+
+
+def template_trig_simplify_reduce(params: dict, detail: str = "full") -> ProblemCard:
+    from content.examples.trig_simplify import arg_latex, ratio_latex, reduced_latex
+
+    num, den = params["num"], params["den"]
+
+    def _factor(func: str, tkey: str) -> str:
+        return rf"\{func}\left({arg_latex(tkey)}\right)"
+
+    def _side(factors: list) -> str:
+        tex = [_factor(f, t) for f, t in factors]
+        if len(tex) < 3:
+            return r" \cdot ".join(tex)
+        # three factors on one line overran an A5 print column: split the side
+        # \splitfrac-style, the last factor hanging right on a second line
+        head = r" \cdot ".join(tex[:-1])
+        return rf"\begin{{aligned}}&{head}\\ &\qquad{{}}\cdot {tex[-1]}\end{{aligned}}"
+
+    num_tex = _side(num)
+    den_tex = _side(den)
+    expr = rf"\dfrac{{{num_tex}}}{{{den_tex}}}"
+
+    # the method line: replace every factor by what it reduces to, then the answer
+    rnum = r" \cdot ".join(reduced_latex(f, t) for f, t in num)
+    rden = r" \cdot ".join(reduced_latex(f, t) for f, t in den)
+    steps = [
+        rf"{expr} = \dfrac{{{rnum}}}{{{rden}}}",
+        rf"= {ratio_latex(params['answer'])}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Simplify to a single trigonometric ratio, without using a calculator:"
+        ),
+        display_math=expr,
+        worked_steps=steps if detail == "full" else steps[-1:],
+    )
+
+
+def template_trig_simplify_product(params: dict, detail: str = "full") -> ProblemCard:
+    import sympy
+
+    from content.examples.trig_simplify import special_value_latex
+
+    factors = params["factors"]
+    expr = r" \cdot ".join(rf"\{f}\,{d}^\circ" for f, d in factors)
+    values = r" \cdot ".join(
+        rf"\left({special_value_latex(f, d)}\right)" for f, d in factors
+    )
+    steps = [
+        # rewrite each ratio at its reference angle (the reduction method line)
+        rf"{expr} = {values}",
+        rf"= {sympy.latex(params['answer'])}",
+    ]
+    return ProblemCard(
+        instruction="Evaluate the following without using a calculator:",
+        display_math=expr,
+        worked_steps=steps if detail == "full" else steps[-1:],
+    )
