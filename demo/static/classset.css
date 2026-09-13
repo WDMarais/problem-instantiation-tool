@@ -1,0 +1,43 @@
+/* A class set: one row per question, one column per student. */
+* { box-sizing: border-box; }
+body {
+    margin: 0; padding: 20px 24px 32px;
+    font: 15px/1.45 Georgia, "Times New Roman", serif; color: #111; background: #fff;
+}
+h1 { margin: 0; font-size: 19px; }
+h1 .katex { font-size: 1.05em; }
+.lede { margin: 4px 0 16px; max-width: 72ch; font-size: 14px; color: #555; }
+
+.scroll { overflow-x: auto; }
+/* equal student columns that wrap, rather than one wide formula pushing the last
+   student off the side; below the minimum the frame scrolls instead */
+table { border-collapse: collapse; width: 100%; min-width: 60em; table-layout: fixed; }
+thead th:first-child { width: 10em; }
+th, td {
+    padding: 8px 14px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid #e3e3e3;
+}
+thead th {
+    font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+    white-space: nowrap; border-bottom: 2px solid #111;
+}
+thead a { color: #2563EB; text-decoration: none; }
+thead a:hover { text-decoration: underline; }
+tbody th {
+    font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #555; white-space: nowrap;
+}
+tbody tr:nth-child(even) { background: #fafaf8; }
+td .katex { font-size: 1.1em; }
+.ask {
+    display: block; max-width: 20em; white-space: normal;
+    font: 400 13px/1.35 Georgia, "Times New Roman", serif; color: #555;
+}
+td .ask { margin-bottom: 4px; }
+.ans { margin-top: 4px; color: #2563EB; }
+.nowrap { white-space: nowrap; }
+
+@media print {
+    body { padding: 0; }
+    thead a { color: inherit; }
+}
