@@ -9,6 +9,8 @@ must carry exactly its ``auto_marks``, and the flat verifier chain must run in
 sub-part order (so a picked subset can later be graded as a filtered chain).
 """
 
+import re
+
 import pytest
 from test_compound_characterization import COMPOUND_IDS
 
@@ -53,6 +55,33 @@ def test_tags_carry_the_declared_auto_marks(pid):
                 f"{pid} seed {seed} {sp.suffix} ({sp.part}): tagged steps carry "
                 f"{derived} marks, the sub-part declares auto_marks {sp.auto_marks}"
             )
+
+
+_SHOW_THAT = re.compile(r"\bshow that\b", re.IGNORECASE)
+
+# A "show that" prints its result in the question, so grading that result only
+# checks the student copied it. Such a part may grade a genuine intermediate the
+# question does not give — listed here by (compound, part) → the allowed keys.
+_SHOW_THAT_INTERMEDIATES = {("parabola_properties", "f_formula"): {"a_coeff"}}
+
+
+@pytest.mark.parametrize("pid", COMPOUND_IDS)
+def test_show_that_parts_grade_no_stated_result(pid):
+    steps = _steps(pid)
+    _, card = next(_cards(pid))
+    for sp in card.subparts:
+        if not _SHOW_THAT.search(sp.instruction):
+            continue
+        graded = {
+            s.get("param_key") or s.get("value_key")
+            for s in steps
+            if s["part"] == sp.part
+        }
+        allowed = _SHOW_THAT_INTERMEDIATES.get((pid, sp.part), set())
+        assert graded <= allowed, (
+            f"{pid} {sp.suffix} ({sp.part}) is a show-that but grades "
+            f"{graded - allowed} — the question gives that result"
+        )
 
 
 @pytest.mark.parametrize("pid", COMPOUND_IDS)

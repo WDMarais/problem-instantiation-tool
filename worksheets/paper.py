@@ -931,9 +931,10 @@ _MJ2025_P1 = PaperSpec(
         # Question 5 — parabola. A second COMPOUND slot (shared stem: one f, three
         # coupled sub-parts). 5.1 finds f from the turning point + a point; 5.2 the
         # no-real-roots k region; 5.3 reflects f and asks for a *sketch* of the cubic
-        # g — a hand-drawn deliverable. The 9 headline marks split into 3 engine-
-        # graded (a + expansion via 5.1, the k-set via 5.2) + 6 hand-marked (the
-        # show-that setup, the discriminant line, and the whole 5.3 sketch).
+        # g — a hand-drawn deliverable. The 9 headline marks split into 2 engine-
+        # graded (a via 5.1, the k-set via 5.2) + 7 hand-marked (the show-that
+        # setup and its given expansion, the discriminant line, and the whole 5.3
+        # sketch).
         PaperSlot(
             "5",
             9,
@@ -1013,8 +1014,9 @@ _MJ2025_P1 = PaperSpec(
         # f = (x−p)(x−k)² with a repeated root drives five coupled sub-parts (find k,
         # the turning points, the concavity at a point, the sketch, the maximum gap
         # to h = −2f′). No stem diagram — 9.4 asks the student to draw it. The 18
-        # headline marks split 6 engine-graded (k; x₂, y₂; concavity tag; d_max=2) +
-        # 12 hand-marked (every method line, plus 9.4's sketch in full).
+        # headline marks split 5 engine-graded (x₂, y₂; concavity tag; d_max=2) +
+        # 13 hand-marked (every method line, the "show that k" step, and 9.4's
+        # sketch in full).
         PaperSlot(
             "9",
             18,
@@ -1339,8 +1341,9 @@ _MJ2025_P2 = PaperSpec(
         # six chained sub-parts (R, length RT in surd form, m from a given RT²:SR²
         # ratio, the equation of VR ⊥ ST, the foot V, and the reflected-quadrilateral
         # area RVTR′). No diagram — every part follows from the line equation and the
-        # given facts. The 21 headline marks split 12 engine-graded (each final value)
-        # + 9 hand-marked (the intercept/distance/ratio/perp/shoelace derivations).
+        # given facts. The 21 headline marks split 10 engine-graded (each final value)
+        # + 11 hand-marked (the intercept/distance/ratio/perp/shoelace derivations and
+        # the "show that V" step).
         PaperSlot(
             "3",
             21,

@@ -239,8 +239,8 @@ def test_shipped_q5_is_one_shared_parabola_across_subparts():
 def test_shipped_q5_auto_manual_split():
     built = build_paper(_MJ2025_P1, seed=3)
     q5 = [rs for rs in built if rs.slot.number.startswith("5.")]
-    assert sum(rs.auto_marks for rs in q5) == 3  # engine-graded (canonical)
-    assert sum(rs.manual_marks for rs in q5) == 6  # hand-marked (incl. 5.3 sketch)
+    assert sum(rs.auto_marks for rs in q5) == 2  # engine-graded (canonical)
+    assert sum(rs.manual_marks for rs in q5) == 7  # hand-marked (incl. 5.3 sketch)
 
 
 def test_shipped_q6_is_two_functions_on_one_shared_stem():
@@ -292,8 +292,8 @@ def test_shipped_q9_is_one_shared_cubic_across_subparts():
 def test_shipped_q9_auto_manual_split():
     built = build_paper(_MJ2025_P1, seed=2)
     q9 = [rs for rs in built if rs.slot.number.startswith("9.")]
-    assert sum(rs.auto_marks for rs in q9) == 6  # engine-graded (canonical)
-    assert sum(rs.manual_marks for rs in q9) == 12  # method lines + 9.4 sketch
+    assert sum(rs.auto_marks for rs in q9) == 5  # engine-graded (canonical)
+    assert sum(rs.manual_marks for rs in q9) == 13  # method lines, 9.1, 9.4 sketch
 
 
 def test_shipped_q13_is_generated_and_varies():

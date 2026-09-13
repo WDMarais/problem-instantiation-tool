@@ -3424,8 +3424,9 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
     """Compound (shared-stem) card for P2 Q3. One instance of ΔSRT — R on the
     x-axis, T on the y-axis, S(m; s) left of R, line RT: kx − y + t = 0 — drives
     six sub-parts (R, length RT, m from a ratio, the equation of the ⊥ foot line
-    VR, the point V, the reflected-area RVTR′). Auto 2+2+2+(1+1)+(1+1)+2 = the
-    canonical 12; the derivation marks (2·3) are hand-marked. A schematic diagram
+    VR, the point V, the reflected-area RVTR′). Auto 2+2+2+(1+1)+0+2 = the
+    canonical 10 (V is a "show that": given, not graded); the derivation marks
+    and the whole of 3.5 are hand-marked. A schematic diagram
     orients the figure; every part still follows from the line equation and the
     given facts."""
     k, r, t = params["k"], params["r"], params["t"]
@@ -3507,7 +3508,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
                 rf"{gst}x + {t} = {vg_l}x {'+' if vc >= 0 else '-'} "
                 rf"{sympy.latex(abs(vc))} \Rightarrow V = ({vx_l};{vy_l})",
             ],
-            auto_marks=2,
+            auto_marks=0,
             part="V",
         ),
         SubPart(
@@ -5169,7 +5170,8 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
     downward parabola once with the turning point C and a second point B marked;
     the three sub-parts read/compute off it (find the equation, the no-real-roots
     ``k`` region, and the reflected cubic's sketch). 5.1/5.2 are engine-graded (auto
-    2 + 1 = the canonical 3); 5.3's sketch is hand-marked in full."""
+    1 + 1 = the canonical 2 — 5.1 is a "show that", so only the intermediate a is
+    graded, not the given f); 5.3's sketch is hand-marked in full."""
     a, h, q = params["a"], params["h"], params["q"]
     bx, by = params["bx"], params["by"]
     p = params["p"]  # (x + p) form coefficient, = -h
@@ -5217,7 +5219,7 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
                 rf" + {q} \;\Rightarrow\; a = {a}",
                 rf"f(x) = {a}(x {_signed(p)})^2 + {q} = {f_tex}",
             ],
-            auto_marks=2,
+            auto_marks=1,
             part="f_formula",
         ),
         SubPart(
@@ -5408,8 +5410,9 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
     in expanded and factored ``(x − p)(x − k)²`` form with ``k`` unknown; no diagram
     (9.4 asks the student to draw it). Five sub-parts: find k (9.1), the turning
     points (9.2), the concavity at a point (9.3), the sketch (9.4, hand-drawn) and
-    the maximum vertical gap to h = −2f′ (9.5). Engine-graded auto 1+2+1+0+2 = the
-    canonical 6; every method line and the sketch are hand-marked."""
+    the maximum vertical gap to h = −2f′ (9.5). Engine-graded auto 0+2+1+0+2 = the
+    canonical 5 (9.1 is a "show that": k is given, not graded); every method line
+    and the sketch are hand-marked."""
     xs = sympy.Symbol("x")
     p, k, q = params["p"], params["k"], params["q"]
     x2, y2 = params["x2"], params["y2"]
@@ -5437,7 +5440,7 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
                 rf"x^2\text{{-coefficient}}:\ {p} + 2k = {-b2}",
                 rf"\Rightarrow\ 2k = {-b2 - p}\ \Rightarrow\ k = {k}",
             ],
-            auto_marks=1,
+            auto_marks=0,
             part="k",
         ),
         SubPart(

@@ -18,7 +18,7 @@ from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
 _x = sympy.Symbol("x")
-_KEYS = ["k", "x2", "y2", "concavity_q", "d_max"]
+_KEYS = ["x2", "y2", "concavity_q", "d_max"]  # 9.1's k is given, not graded
 
 
 def _eng():
@@ -110,18 +110,18 @@ def test_predicate_rejects_q_on_the_inflection():
 # --- verifier round-trips ---------------------------------------------------
 
 
-def test_all_correct_scores_full_six():
+def test_all_correct_scores_full_five():
     r = _rate(_eng().instantiate(cubic_shared_analysis.id, seed=1))
-    assert r.is_correct and r.marks_awarded == 6
+    assert r.is_correct and r.marks_awarded == 5
 
 
 def test_dmax_accepts_exact_surd_and_rounded_decimal():
     inst = _eng().instantiate(cubic_shared_analysis.id, seed=1)
     approx = sympy.Float(round(float(inst.params["d_max"]), 2))
-    assert _rate(inst, {"d_max": approx}).marks_awarded == 6  # calculator decimal
+    assert _rate(inst, {"d_max": approx}).marks_awarded == 5  # calculator decimal
     # a clearly-wrong distance forfeits exactly the two d_max marks
     wrong = sympy.Float(round(float(inst.params["d_max"]) + 1.0, 2))
-    assert _rate(inst, {"d_max": wrong}).marks_awarded == 4
+    assert _rate(inst, {"d_max": wrong}).marks_awarded == 3
 
 
 def test_partial_credit_per_subpart():
@@ -130,7 +130,7 @@ def test_partial_credit_per_subpart():
     other = (
         "concave_up" if inst.params["concavity_q"] == "concave_down" else "concave_down"
     )
-    assert _rate(inst, {"concavity_q": other}).marks_awarded == 5
+    assert _rate(inst, {"concavity_q": other}).marks_awarded == 4
 
 
 # --- source reproduction ----------------------------------------------------
@@ -164,8 +164,8 @@ def test_template_builds_five_subparts_and_is_registered():
         assert [sp.suffix for sp in card.subparts] == ["1", "2", "3", "4", "5"]
         assert card.graph_svg is None  # no diagram — 9.4 is a hand-drawn sketch
         assert all(sp.memo_steps for sp in card.subparts)
-    # the sub-part auto split sums to the generator's canonical total (6)
+    # the sub-part auto split sums to the generator's canonical total (5)
     full = template_cubic_shared_analysis(p)
-    assert sum(sp.auto_marks for sp in full.subparts) == 6
+    assert sum(sp.auto_marks for sp in full.subparts) == 5
     assert sum(sp.marks for sp in full.subparts) == 18
     assert cubic_shared_analysis.id in PROBLEMS

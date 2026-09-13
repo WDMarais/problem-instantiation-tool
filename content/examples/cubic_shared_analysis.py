@@ -5,23 +5,24 @@ One cubic  f(x) = (x − p)(x − k)²  — a single root at ``p`` and a *repeat
 ``k`` (so f touches the x-axis at ``k``) — carries the whole of a real NSC Q9, five
 coupled sub-parts off that single stem:
 
-    9.1  Show that k = <value>        : compare the x² coefficient       (auto: k)
+    9.1  Show that k = <value>        : compare the x² coefficient       (hand-marked)
     9.2  Coordinates of the turning points                              (auto: x₂, y₂)
     9.3  Describe the concavity of f at x = q : sign of f″(q)            (auto: tag)
     9.4  Draw the graph, label TPs + intercepts                         (hand-drawn)
     9.5  Max vertical distance between f and h = −2f′ on (k ; x₂)        (auto: d_max)
 
 The stem is presented as  f(x) = <expanded> = (x − p)(x − k)²  with ``k`` an unknown
-the student recovers in 9.1. The two turning points are always ``(k ; 0)`` (the
+the student recovers in 9.1 (a "show that": the value is printed in the question, so
+it is not graded). The two turning points are always ``(k ; 0)`` (the
 repeated root, on the axis) and ``(x₂ ; y₂)`` where ``x₂ = (k + 2p)/3`` is the other
 root of f′(x) = 3(x − k)(x − x₂). The 9.5 interval is intrinsic — it is exactly the
 open interval between the two turning-point x-values — and the maximum of the
 vertical gap |h − f| there falls at the single interior stationary point of
 d = h − f, an irrational x in general (source: x = √5, d_max = 10√5 − 14 ≈ 8,36).
 
-Engine-graded canonical total = 6 of the 18 headline marks: k (9.1), x₂ and y₂
-(9.2), the concavity tag (9.3) and d_max (9.5). 9.4's sketch and every method line
-(expanding, differentiating, forming and solving d′ = 0) are hand-marked; the paper
+Engine-graded canonical total = 5 of the 18 headline marks: x₂ and y₂ (9.2), the
+concavity tag (9.3) and d_max (9.5). 9.1's show-that, 9.4's sketch and every method
+line (expanding, differentiating, forming and solving d′ = 0) are hand-marked; the paper
 layer splits each sub-part's headline marks into these auto steps + manual lines.
 d_max is graded with ``symbolic_equality``, which accepts either the exact surd
 ``10√5 − 14`` or the rounded ``8,36`` (numeric answers carry a decimal tolerance).
@@ -114,7 +115,7 @@ def _gen(rng: random.Random) -> dict:
 
     return {
         "p": p,
-        "k": k,  # 9.1 answer (the repeated root)
+        "k": k,  # the repeated root (9.1 shows it; given, not graded)
         "q": q,  # 9.3 concavity point
         **res,
     }
@@ -127,15 +128,11 @@ cubic_shared_analysis = Problem(
     "max gap (NSC Q9)",
     artifact_type="practice",
     problem_spec=_gen,
-    # Five answer-value steps (canonical scheme = 6): k (9.1); x₂, y₂ (9.2); the
-    # concavity tag (9.3); d_max worth 2 (9.5). 9.4 is a hand-drawn sketch — no step.
+    # Four answer-value steps (canonical scheme = 5): x₂, y₂ (9.2); the concavity
+    # tag (9.3); d_max worth 2 (9.5). 9.1 "show that k = …" gives the value in the
+    # question, so there is nothing for the engine to grade (auto 0); 9.4 is a
+    # hand-drawn sketch — no step either.
     verifier_spec=[
-        {
-            "kind": "numeric_equality",
-            "marks_possible": 1,
-            "param_key": "k",
-            "part": "k",
-        },
         {
             "kind": "numeric_equality",
             "marks_possible": 1,
@@ -191,7 +188,7 @@ if __name__ == "__main__":
             f"  9.5 on ({p['lo']};{p['hi']}): x*={p['x_star']} d_max={p['d_max']} "
             f"(~{float(p['d_max']):.3f})"
         )
-        keys = ["k", "x2", "y2", "concavity_q", "d_max"]
+        keys = ["x2", "y2", "concavity_q", "d_max"]
         attempt = SolutionAttempt(steps=[SubmittedStep(p[key]) for key in keys])
         r = inst.verifier.rate(attempt)
         print(f"  all-correct → {r.marks_awarded}/{r.marks_possible} ok={r.is_correct}")
