@@ -76,8 +76,18 @@ digit_count_exactly_one = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        {"kind": "numeric_equality", "marks_possible": 1, "param_key": "answer_11_1"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "answer_11_2"},
+        {
+            "kind": "numeric_equality",
+            "marks_possible": 1,
+            "param_key": "answer_11_1",
+            "part": "count",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "answer_11_2",
+            "part": "complement_probability",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

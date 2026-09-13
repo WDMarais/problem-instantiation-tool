@@ -96,14 +96,54 @@ hyperbola_properties = Problem(
     # the f≤0 interval via set_solution. The paper layer splits each sub-part's
     # headline marks into these auto steps + hand-marked method lines.
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "m_x"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "m_y"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "d_y"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "t"},
-        {"kind": "set_solution", "marks_possible": 2, "param_key": "solution_set"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "a_x"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "a_y"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "aa_prime"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "m_x",
+            "part": "M",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "m_y",
+            "part": "M",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "d_y",
+            "part": "D",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "t",
+            "part": "t",
+        },
+        {
+            "kind": "set_solution",
+            "marks_possible": 2,
+            "param_key": "solution_set",
+            "part": "f_le_0",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "a_x",
+            "part": "A",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "a_y",
+            "part": "A",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "aa_prime",
+            "part": "AA'",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

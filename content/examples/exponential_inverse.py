@@ -99,12 +99,42 @@ exponential_inverse = Problem(
     # (6.2), g's slope + equation (6.3), g⁻¹'s equation (6.4). The paper layer
     # splits each sub-part's headline marks into these auto steps + method lines.
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "p_val"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "q"},
-        {"kind": "set_solution", "marks_possible": 1, "param_key": "range_set"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "g_slope"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "g_expr"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "ginv_expr"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "p_val",
+            "part": "p_q",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "q",
+            "part": "p_q",
+        },
+        {
+            "kind": "set_solution",
+            "marks_possible": 1,
+            "param_key": "range_set",
+            "part": "range",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "g_slope",
+            "part": "g",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "g_expr",
+            "part": "g",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "ginv_expr",
+            "part": "g_inverse",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

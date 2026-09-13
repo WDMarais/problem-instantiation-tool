@@ -80,9 +80,24 @@ parabola_properties = Problem(
     # 5.3 is a hand-drawn sketch — no engine step. The paper layer splits each
     # sub-part's headline marks into these auto steps + hand-marked method lines.
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "a_coeff"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "f_expanded"},
-        {"kind": "set_solution", "marks_possible": 1, "param_key": "k_set"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "a_coeff",
+            "part": "f_formula",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "f_expanded",
+            "part": "f_formula",
+        },
+        {
+            "kind": "set_solution",
+            "marks_possible": 1,
+            "param_key": "k_set",
+            "part": "k_no_roots",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

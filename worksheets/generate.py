@@ -329,7 +329,11 @@ class SubPart:
     engine-graded portion (the verifier steps behind this sub-part's answer); the
     remainder ``marks − auto_marks`` are hand-marked method lines. The sum of every
     sub-part's ``auto_marks`` must equal the generator's canonical verifier total —
-    the paper layer enforces that, the same honest split it applies per slot."""
+    the paper layer enforces that, the same honest split it applies per slot.
+
+    ``part`` names the sub-part within its compound. Each verifier step it owns
+    carries the same key under ``"part"``, so its ``auto_marks`` can be traced
+    to the steps behind them."""
 
     suffix: str  # dotted tail, e.g. "1" → renders as 4.1 under a parent numbered "4"
     instruction: str  # plain text; inline math in $...$
@@ -337,6 +341,9 @@ class SubPart:
     memo_steps: list[str]  # LaTeX bodies (no $ delimiters)
     auto_marks: int  # engine-graded portion (0..marks)
     display_math: str = ""  # optional per-sub-part givens (LaTeX body)
+    # key within the compound (e.g. "M", "f_le_0"); the verifier steps this
+    # sub-part owns carry the same key as "part"
+    part: str | None = None
 
 
 @dataclass
@@ -2852,6 +2859,7 @@ def template_digit_count_exactly_one(params: dict, detail: str = "full") -> Prob
             4,
             [opening, *casework, closing],
             auto_marks=1,
+            part="count",
         ),
         SubPart(
             "2",
@@ -2865,6 +2873,7 @@ def template_digit_count_exactly_one(params: dict, detail: str = "full") -> Prob
                 rf"{sympy.latex(prob)} \approx {_numtex(round(float(prob), 2))}",
             ],
             auto_marks=1,
+            part="complement_probability",
         ),
     ]
     if detail != "full":
@@ -2987,6 +2996,7 @@ def template_premium_increase_analysis(
                 rf"= {_numtex(mean_dec)}",
             ],
             auto_marks=1,
+            part="mean",
         ),
         SubPart(
             "2",
@@ -2997,6 +3007,7 @@ def template_premium_increase_analysis(
                 + _numtex(sigma),
             ],
             auto_marks=1,
+            part="stddev",
         ),
         SubPart(
             "3",
@@ -3009,6 +3020,7 @@ def template_premium_increase_analysis(
                 rf"\text{{premiums in this interval}} = {within}",
             ],
             auto_marks=1,
+            part="within_1sd",
         ),
         SubPart(
             "4",
@@ -3027,6 +3039,7 @@ def template_premium_increase_analysis(
                 rf"\Rightarrow\ k = {k}",
             ],
             auto_marks=1,
+            part="k",
         ),
     ]
     if detail != "full":
@@ -3125,6 +3138,7 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
                 rf"\text{{ from the table}}"
             ],
             auto_marks=0,
+            part="scatter",
         ),
         SubPart(
             "2",
@@ -3138,6 +3152,7 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
                 rf"\hat{{y}} = {a} {_signed(b)}x",
             ],
             auto_marks=2,
+            part="line",
         ),
         SubPart(
             "3",
@@ -3145,6 +3160,7 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
             1,
             [rf"r = {r}"],
             auto_marks=1,
+            part="r",
         ),
         SubPart(
             "4",
@@ -3152,6 +3168,7 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
             2,
             [rf"\hat{{y}}({x_pred}) = {a} {_signed(b)}({x_pred}) = {pred}"],
             auto_marks=1,
+            part="predict",
         ),
         SubPart(
             "5",
@@ -3163,6 +3180,7 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
                 rf"\text{{ items — not meaningful}}"
             ],
             auto_marks=0,
+            part="intercept_reason",
         ),
     ]
     if detail != "full":
@@ -3210,6 +3228,7 @@ def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard
                 rf"\sin^2\theta = {sin2_l}",
             ],
             auto_marks=1,
+            part="sin2",
         ),
         SubPart(
             "2",
@@ -3217,6 +3236,7 @@ def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard
             2,
             [rf"{red_l} = {red_mid} = {red_v}"],
             auto_marks=1,
+            part="reduction",
         ),
         SubPart(
             "3",
@@ -3227,6 +3247,7 @@ def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard
                 rf"= {comp_v}",
             ],
             auto_marks=1,
+            part="compound",
         ),
     ]
     if detail != "full":
@@ -3293,6 +3314,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
             1,
             [rf"y \in {params['range_latex']}"],
             auto_marks=1,
+            part="range",
         ),
         SubPart(
             "2",
@@ -3300,6 +3322,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
             1,
             [rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {360 // b}^\circ"],
             auto_marks=1,
+            part="period",
         ),
         SubPart(
             "3",
@@ -3310,6 +3333,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
                 rf"\Rightarrow x \in {params['incr_latex']}"
             ],
             auto_marks=1,
+            part="increasing",
         ),
         SubPart(
             "4.1",
@@ -3321,6 +3345,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
                 rf"x \in {params['prod_latex']}",
             ],
             auto_marks=2,
+            part="prod_negative",
         ),
         SubPart(
             "4.2",
@@ -3331,6 +3356,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
                 rf"x \in {params['fneg_latex']}",
             ],
             auto_marks=3,
+            part="f_le_0",
         ),
         SubPart(
             "5",
@@ -3339,6 +3365,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
             2,
             [rf"h(x) = {shift_in}{shift_mid} = {params['shift_latex']}"],
             auto_marks=2,
+            part="shift",
         ),
     ]
     if detail != "full":
@@ -3430,6 +3457,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
             2,
             [rf"y = 0:\ {kc}x + {t} = 0 \Rightarrow x = {r} \Rightarrow R = ({r};0)"],
             auto_marks=2,
+            part="R",
         ),
         SubPart(
             "2",
@@ -3440,6 +3468,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
                 rf"RT = \sqrt{{({r})^2 + ({t})^2}} = \sqrt{{{rt2}}} = {rt_l}",
             ],
             auto_marks=2,
+            part="RT",
         ),
         SubPart(
             "3",
@@ -3454,6 +3483,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
                 rf"S \text{{ left of }} R \Rightarrow m = {m}",
             ],
             auto_marks=2,
+            part="m",
         ),
         SubPart(
             "4",
@@ -3466,6 +3496,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
                 rf"0 = ({vg_l})({r}) + c \Rightarrow {vr_eq}",
             ],
             auto_marks=2,
+            part="VR",
         ),
         SubPart(
             "5",
@@ -3477,6 +3508,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
                 rf"{sympy.latex(abs(vc))} \Rightarrow V = ({vx_l};{vy_l})",
             ],
             auto_marks=2,
+            part="V",
         ),
         SubPart(
             "6",
@@ -3489,6 +3521,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
                 rf"\,\right| = {area_l}",
             ],
             auto_marks=2,
+            part="area",
         ),
     ]
     if detail != "full":
@@ -3584,6 +3617,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
                 r"\Rightarrow \hat{CEM} = 90^\circ"
             ],
             auto_marks=1,
+            part="CEM",
         ),
         SubPart(
             "2",
@@ -3596,6 +3630,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
                 rf"y = {m_l}x + {c_l}",
             ],
             auto_marks=2,
+            part="tangent",
         ),
         SubPart(
             "3",
@@ -3606,6 +3641,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
                 rf"DM = \left|{a} - ({dxc_l})\right| = {dm_l}",
             ],
             auto_marks=2,
+            part="DM",
         ),
         SubPart(
             "4",
@@ -3613,6 +3649,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
             1,
             [rf"p = ({m_l})({cx}) + {c_l} = {p}"],
             auto_marks=0,
+            part="p",
         ),
         SubPart(
             "5",
@@ -3625,6 +3662,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
                 rf"S = ({sx};{sy})",
             ],
             auto_marks=2,
+            part="S",
         ),
         SubPart(
             "6",
@@ -3640,6 +3678,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
                 rf"\textbf{{{region}}} \text{{ the new circle}}",
             ],
             auto_marks=2,
+            part="S_inside",
         ),
         SubPart(
             "7",
@@ -3655,6 +3694,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
                 rf"\approx {ang}^\circ",
             ],
             auto_marks=2,
+            part="ETM",
         ),
     ]
     if detail != "full":
@@ -3782,6 +3822,7 @@ def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
                 rf"= {af}\text{{ m}}",
             ],
             auto_marks=3,
+            part="AF",
         ),
         SubPart(
             "2",
@@ -3793,6 +3834,7 @@ def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
                 r"\tan\theta = \frac{TF}{AF} \Rightarrow TF = AF\tan\theta",
             ],
             auto_marks=0,
+            part="show_TF",
         ),
         SubPart(
             "3",
@@ -3803,6 +3845,7 @@ def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
                 rf"= {tf}\text{{ m}}",
             ],
             auto_marks=3,
+            part="TF",
         ),
     ]
     if detail != "full":
@@ -3897,6 +3940,7 @@ def template_circle_geometry_angle_chase(
                 rf"\quad(\angle\text{{s in the same segment}})",
             ],
             auto_marks=2,
+            part="same_segment",
         ),
         SubPart(
             "2",
@@ -3908,6 +3952,7 @@ def template_circle_geometry_angle_chase(
                 rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
             ],
             auto_marks=2,
+            part="central",
         ),
     ]
     if detail != "full":
@@ -4007,6 +4052,7 @@ def template_tangent_chord_angle_chase(
                 rf"\quad(\text{{tan-chord angle}})",
             ],
             auto_marks=2,
+            part="tan_chord",
         ),
         SubPart(
             "2",
@@ -4018,6 +4064,7 @@ def template_tangent_chord_angle_chase(
                 rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
             ],
             auto_marks=2,
+            part="central",
         ),
     ]
     if detail != "full":
@@ -4132,6 +4179,7 @@ def template_cyclic_quad_opposite_angles(
                 rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad}})",
             ],
             auto_marks=2,
+            part="opposite",
         ),
         SubPart(
             "2",
@@ -4142,6 +4190,7 @@ def template_cyclic_quad_opposite_angles(
                 rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
             ],
             auto_marks=2,
+            part="exterior",
         ),
     ]
     if detail != "full":
@@ -5034,6 +5083,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
                 rf"M = ({mx};\ {my})"
             ],
             auto_marks=2,
+            part="M",
         ),
         SubPart(
             "2",
@@ -5044,6 +5094,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
                 rf"D = (0;\ {dy_tex})",
             ],
             auto_marks=1,
+            part="D",
         ),
         SubPart(
             "3",
@@ -5054,6 +5105,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
                 rf"{my} = {mx} + t \;\Rightarrow\; t = {t}"
             ],
             auto_marks=1,
+            part="t",
         ),
         SubPart(
             "4",
@@ -5065,6 +5117,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
                 rf"\therefore\; {cx_tex} \le x < {mx}",
             ],
             auto_marks=2,
+            part="f_le_0",
         ),
         SubPart(
             "5",
@@ -5077,6 +5130,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
                 rf"\quad A = ({ax};\ {ay})",
             ],
             auto_marks=2,
+            part="A",
         ),
         SubPart(
             "6",
@@ -5090,6 +5144,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
                 rf"AA' = 2\lvert {ax} \rvert = {aap}",
             ],
             auto_marks=1,
+            part="AA'",
         ),
     ]
     if detail != "full":
@@ -5163,6 +5218,7 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
                 rf"f(x) = {a}(x {_signed(p)})^2 + {q} = {f_tex}",
             ],
             auto_marks=2,
+            part="f_formula",
         ),
         SubPart(
             "2",
@@ -5176,6 +5232,7 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
                 rf" \;\Rightarrow\; k < {-q}",
             ],
             auto_marks=1,
+            part="k_no_roots",
         ),
         SubPart(
             "3",
@@ -5193,6 +5250,7 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
                 r"Sketch: an always-increasing cubic with $g(0) < 0$.",
             ],
             auto_marks=0,
+            part="sketch_g",
         ),
     ]
     if detail != "full":
@@ -5290,6 +5348,7 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
                 rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
             ],
             auto_marks=2,
+            part="p_q",
         ),
         SubPart(
             "2",
@@ -5297,6 +5356,7 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
             1,
             [rf"{direction} y = {q}: \quad y > {q}"],
             auto_marks=1,
+            part="range",
         ),
         SubPart(
             "3",
@@ -5311,6 +5371,7 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
                 rf"g(x) = {g_tex}",
             ],
             auto_marks=2,
+            part="g",
         ),
         SubPart(
             "4",
@@ -5322,6 +5383,7 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
                 rf"g^{{-1}}(x) = {ginv_tex}",
             ],
             auto_marks=1,
+            part="g_inverse",
         ),
     ]
     if detail != "full":
@@ -5376,6 +5438,7 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
                 rf"\Rightarrow\ 2k = {-b2 - p}\ \Rightarrow\ k = {k}",
             ],
             auto_marks=1,
+            part="k",
         ),
         SubPart(
             "2",
@@ -5388,6 +5451,7 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
                 rf"\text{{turning points: }} ({k};\ 0)\ \text{{and}}\ ({x2};\ {y2})",
             ],
             auto_marks=2,
+            part="turning_points",
         ),
         SubPart(
             "3",
@@ -5399,6 +5463,7 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
                 rf"\ \Rightarrow\ \text{{{conc_words}}}",
             ],
             auto_marks=1,
+            part="concavity",
         ),
         SubPart(
             "4",
@@ -5412,6 +5477,7 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
                 rf"\text{{turning points: }} ({k};\ 0),\ ({x2};\ {y2})",
             ],
             auto_marks=0,
+            part="sketch",
         ),
         SubPart(
             "5",
@@ -5426,6 +5492,7 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
                 rf"d({xstar_tex}) = {dmax_tex} \approx {dmax_approx}",
             ],
             auto_marks=2,
+            part="max_distance",
         ),
     ]
     if detail != "full":
