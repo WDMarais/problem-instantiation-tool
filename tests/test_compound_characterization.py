@@ -1,0 +1,187 @@
+"""
+Characterization snapshot for the compound (shared-stem) cards and the two
+2025 M/J papers — step 0 of the composable-compounds refactor
+(docs/composable-compounds-design.md).
+
+It pins today's output so every later step (tag verifier steps with ``part``,
+split templates into stem + parts, derive ``auto_marks``) is *checked* to be
+behaviour-preserving rather than asserted to be. Per compound id × seed it records
+the params, the card (stem instruction/display/memo, an SVG hash, every sub-part's
+suffix/instruction/display/marks/auto_marks/memo), the verifier steps and their
+canonicals; per paper × seed, every rendered slot.
+
+A verifier step's ``part`` key is stripped before recording: tagging steps with
+their sub-part is metadata the refactor adds, not a change in what is graded.
+
+Regenerate (only when a change is *meant* to alter output, and say so):
+
+    PYTHONPATH=. .venv/bin/python tests/test_compound_characterization.py --write
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+from problem_instantiation_tool.engine import Engine
+from problem_instantiation_tool.registry import InMemoryRegistry
+from worksheets.generate import PROBLEMS, REGISTRY
+from worksheets.paper import _MJ2025_P1, _MJ2025_P2, build_paper
+
+SNAPSHOT = Path(__file__).parent / "snapshots" / "compound_characterization.json"
+
+COMPOUND_IDS = (
+    "hyperbola_properties",
+    "parabola_properties",
+    "exponential_inverse",
+    "cubic_shared_analysis",
+    "digit_count_exactly_one",
+    "premium_increase_analysis",
+    "regression_line",
+    "analytic_geometry_srt",
+    "circle_tangent_chain",
+    "trig_given_ratio",
+    "trig_graph_analysis",
+    "trig_3d_tower",
+    "circle_geometry_angle_chase",
+    "tangent_chord_angle_chase",
+    "cyclic_quad_opposite_angles",
+)
+SEEDS = range(30)
+PAPERS = {"2025_mj_p1": _MJ2025_P1, "2025_mj_p2": _MJ2025_P2}
+PAPER_SEEDS = range(3)
+
+
+def _sha(s: str | None) -> str | None:
+    return hashlib.sha256(s.encode()).hexdigest()[:16] if s else None
+
+
+def _jsonable(x):
+    """Round-trip through JSON so the record compares equal to its stored form
+    (tuples → lists, non-JSON leaves → their str)."""
+    return json.loads(json.dumps(x, default=str, sort_keys=True))
+
+
+def _card_record(card) -> dict:
+    return {
+        "instruction": card.instruction,
+        "display_math": card.display_math,
+        "worked_steps": list(card.worked_steps),
+        "graph_svg": _sha(card.graph_svg),
+        "marks": card.marks,
+        "subparts": [
+            {
+                "suffix": sp.suffix,
+                "instruction": sp.instruction,
+                "display_math": sp.display_math,
+                "marks": sp.marks,
+                "auto_marks": sp.auto_marks,
+                "memo_steps": list(sp.memo_steps),
+            }
+            for sp in card.subparts or []
+        ],
+    }
+
+
+def _compound_record(engine: Engine, pid: str, seed: int) -> dict:
+    inst = engine.instantiate(pid, seed=seed)
+    template = PROBLEMS[pid].template
+    steps = inst.spec.verifier_spec
+    steps = steps if isinstance(steps, list) else [steps]
+    return _jsonable(
+        {
+            "params": inst.params,
+            "card": _card_record(template(inst.params, detail="full")),
+            "card_short": _card_record(template(inst.params, detail="short")),
+            "verifier_steps": [
+                {k: v for k, v in s.items() if k != "part"} for s in steps
+            ],
+            "canonicals": [str(c) for c in inst.verifier.canonicals],
+        }
+    )
+
+
+def _paper_record(spec, seed: int) -> list[dict]:
+    return _jsonable(
+        [
+            {
+                "number": rs.slot.number,
+                "marks": rs.slot.marks,
+                "topic": rs.slot.topic,
+                "problem_id": rs.slot.problem_id,
+                "instruction": rs.instruction,
+                "display_math": rs.display_math,
+                "memo_steps": rs.memo_steps,
+                "graph_svg": _sha(rs.graph_svg),
+                "generated": rs.generated,
+                "auto_marks": rs.auto_marks,
+                "warnings": rs.warnings,
+                "is_stem": rs.is_stem,
+            }
+            for rs in build_paper(spec, seed=seed)
+        ]
+    )
+
+
+def _engine() -> Engine:
+    return Engine(registry=InMemoryRegistry(REGISTRY))
+
+
+def _collect_compound(pid: str) -> dict:
+    engine = _engine()
+    return {str(seed): _compound_record(engine, pid, seed) for seed in SEEDS}
+
+
+def _collect_paper(name: str) -> dict:
+    return {str(seed): _paper_record(PAPERS[name], seed) for seed in PAPER_SEEDS}
+
+
+def _collect() -> dict:
+    return {
+        "compounds": {pid: _collect_compound(pid) for pid in COMPOUND_IDS},
+        "papers": {name: _collect_paper(name) for name in PAPERS},
+    }
+
+
+@pytest.fixture(scope="module")
+def snapshot() -> dict:
+    return json.loads(SNAPSHOT.read_text())
+
+
+def test_compound_ids_are_every_compound():
+    """The snapshot must cover every compound card, so a new one can't slip past it."""
+    engine = _engine()
+    compounds = {
+        pid
+        for pid, entry in PROBLEMS.items()
+        if entry.template(engine.instantiate(pid, seed=0).params).subparts
+    }
+    assert compounds == set(COMPOUND_IDS)
+
+
+@pytest.mark.parametrize("pid", COMPOUND_IDS)
+def test_compound_matches_snapshot(pid, snapshot):
+    want = snapshot["compounds"][pid]
+    got = _collect_compound(pid)
+    for seed in want:
+        assert got[seed] == want[seed], f"{pid} seed {seed}"
+
+
+@pytest.mark.parametrize("name", PAPERS)
+def test_paper_matches_snapshot(name, snapshot):
+    want = snapshot["papers"][name]
+    got = _collect_paper(name)
+    for seed in want:
+        assert got[seed] == want[seed], f"{name} seed {seed}"
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["--write"]:
+        sys.exit(f"usage: {sys.argv[0]} --write")
+    SNAPSHOT.parent.mkdir(exist_ok=True)
+    SNAPSHOT.write_text(json.dumps(_collect(), indent=1, sort_keys=True) + "\n")
+    print(f"wrote {SNAPSHOT} ({SNAPSHOT.stat().st_size // 1024} KiB)")
