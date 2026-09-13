@@ -100,7 +100,7 @@ def test_A_is_a_lattice_point_off_the_y_axis():
 def test_diagram_window_holds_every_named_point():
     # M, C, D and A are marked on the stem diagram; one outside the window is
     # clipped away, so the question refers to a point the student cannot see
-    from worksheets.generate import _hyperbola_props_scene
+    from worksheets.templates.functions import _hyperbola_props_scene
 
     eng = _eng()
     for seed in range(120):

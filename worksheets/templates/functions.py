@@ -1,0 +1,592 @@
+"""
+Functions & graphs templates: reading parabolas, hyperbolas, exponentials, lines
+and circles off their graphs, and the hyperbola, parabola and exponential-inverse
+compounds.
+"""
+
+from __future__ import annotations
+
+import sympy
+
+from render.cartesian import (
+    CartesianScene,
+    ConstantLine,
+    Polyline,
+    render_scene,
+)
+from render.cartesian import Point as ScenePoint
+from render.circle import circle_scene
+from render.exponential import exponential_scene
+from render.hyperbola import hyperbola_scene
+from render.line import line_scene
+from render.parabola import parabola_scene, parabola_vertex_scene
+from worksheets.cards import (
+    ProblemCard,
+    SubPart,
+)
+from worksheets.templates._format import (
+    _par,
+    _signed,
+)
+
+# ── functions & graphs (W3 renderer) ──────────────────────────────────────────
+
+
+def _factor_tex(r: int) -> str:
+    """'(x - 3)' / '(x + 2)' — a linear factor with the sign normalised."""
+    return f"(x - {r})" if r >= 0 else f"(x + {abs(r)})"
+
+
+def template_parabola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+    a, r1, r2 = params["a"], params["root1"], params["root2"]
+    c = params["y_intercept"]  # = a·r1·r2
+    prod = r1 * r2  # r1·r2 = c / a
+    factors = _factor_tex(r1) + _factor_tex(r2)
+    a_tex = "" if a == 1 else "-" if a == -1 else str(a)
+    # coefficient of `a` in f(0) = (r1·r2)·a — render ±1 as (−)a, not "±1a"
+    prod_a = "a" if prod == 1 else "-a" if prod == -1 else f"{prod}a"
+    expanded = sympy.latex(params["answer"])
+
+    svg = render_scene(parabola_scene(a, r1, r2, show_intercepts=True))
+
+    steps = [
+        # 1. read the x-intercepts off the sketch → factored form with unknown a
+        rf"x\text{{-intercepts }} x = {r1},\ x = {r2}"
+        rf"\;\Rightarrow\; f(x) = a{factors}",
+        # 2. use the y-intercept (0; c) to pin a — always shown, so a = 1 is a
+        #    value the student verifies here, never one assumed by reading roots
+        rf"f(0) = a({-r1})({-r2}) = {prod_a} = {c}"
+        rf"\;\Rightarrow\; a = {a}",
+        # 3. substitute a and expand
+        rf"f(x) = {a_tex}{factors} = {expanded}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Determine the equation of the parabola $f$ from its graph, "
+            "in the form $f(x) = ax^2 + bx + c$."
+        ),
+        display_math=r"f(x) = a(x - x_1)(x - x_2)",
+        worked_steps=steps if detail == "full" else steps[-1:],
+        graph_svg=svg,
+    )
+
+
+def template_parabola_from_turning_point(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    a, p, q = params["a"], params["vertex_x"], params["vertex_y"]
+    c = params["y_intercept"]  # = a·p² + q
+    p2 = p * p  # coefficient of a in f(0)
+    vtx = _factor_tex(p) + "^2"  # (x - p)^2, sign normalised
+    a_tex = "" if a == 1 else "-" if a == -1 else str(a)
+    # coefficient of `a` in f(0) = p²·a + q — render 1·a as "a", never "1a"
+    p2_a = "a" if p2 == 1 else f"{p2}a"
+    expanded = sympy.latex(params["answer"])
+
+    svg = render_scene(parabola_vertex_scene(a, p, q, show_vertex=True))
+
+    steps = [
+        # 1. read the turning point off the sketch → vertex form with unknown a
+        rf"\text{{turning point }} ({p};\ {q})"
+        rf"\;\Rightarrow\; f(x) = a{vtx} {_signed(q)}",
+        # 2. use the y-intercept (0; c) to pin a — always shown, so a = 1 is a
+        #    value the student verifies here, never one assumed from the vertex
+        rf"f(0) = a({-p})^2 {_signed(q)} = {p2_a} {_signed(q)} = {c}"
+        rf"\;\Rightarrow\; a = {a}",
+        # 3. substitute a and expand
+        rf"f(x) = {a_tex}{vtx} {_signed(q)} = {expanded}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Determine the equation of the parabola $f$ from its graph, "
+            "in the form $f(x) = ax^2 + bx + c$."
+        ),
+        display_math=r"f(x) = a(x - p)^2 + q",
+        worked_steps=steps if detail == "full" else steps[-1:],
+        graph_svg=svg,
+    )
+
+
+def template_hyperbola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+    a, p, q = params["a"], params["p"], params["q"]
+    x0, y0 = params["point_x"], params["point_y"]
+    xa = -p  # vertical asymptote x = -p
+    # bare denominator "x + p" (sign normalised); no parens — the fraction bar groups
+    denom = f"x + {p}" if p > 0 else f"x - {abs(p)}"
+
+    svg = render_scene(hyperbola_scene(a, p, q, point=(x0, y0)))
+
+    steps = [
+        # 1. read the asymptotes off the sketch → form with unknown a
+        rf"\text{{asymptotes }} x = {xa},\ y = {q}"
+        rf"\;\Rightarrow\; y = \dfrac{{a}}{{{denom}}} {_signed(q)}",
+        # 2. substitute the labelled point to pin a
+        rf"\text{{sub }}({x0};\ {y0}):\quad "
+        rf"a = ({y0} {_signed(-q)})({x0} {_signed(p)}) = {a}",
+        # 3. state the equation
+        rf"y = \dfrac{{{a}}}{{{denom}}} {_signed(q)}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Determine the equation of the hyperbola $f$ from its graph, "
+            r"in the form $y = \frac{a}{x + p} + q$."
+        ),
+        display_math=r"y = \dfrac{a}{x + p} + q",
+        worked_steps=steps if detail == "full" else steps[-1:],
+        graph_svg=svg,
+    )
+
+
+def _hyperbola_props_scene(params: dict) -> CartesianScene:
+    """The P1 Q4 stem diagram: the curve and its asymptotes, then the four named
+    points M, C, D, A (by letter, no coordinates), in a window that holds all
+    four — C and D can sit well off the curve's bend."""
+    mx, my = params["m_x"], params["m_y"]
+    cx, dy = params["c_x"], params["d_y"]
+    ax, ay = params["a_x"], params["a_y"]
+    named = ((float(cx), 0.0), (0.0, float(dy)), (float(ax), float(ay)))
+    scene = hyperbola_scene(params["a"], params["p"], params["q"], hold=named)
+    marks_pts = [
+        ScenePoint(float(mx), float(my), label="M", color="#2563EB"),
+        ScenePoint(float(cx), 0.0, label="C", color="#059669"),
+        ScenePoint(0.0, float(dy), label="D", color="#059669"),
+        ScenePoint(float(ax), float(ay), label="A", droplines=True, color="#DC2626"),
+    ]
+    return scene.__class__(
+        **{**scene.__dict__, "items": scene.items + tuple(marks_pts)}
+    )
+
+
+def template_hyperbola_properties(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the NSC Q4 hyperbola. The stem draws f once
+    with M, C, D, A marked (positions given, coordinates asked); the six sub-parts
+    read/compute the coupled properties off it. Marks split per sub-part into an
+    engine-graded portion (auto) + hand-marked method lines; the auto totals sum to
+    the generator's canonical 9 (paper layer enforces it)."""
+    a, p, q = params["a"], params["p"], params["q"]
+    mx, my = params["m_x"], params["m_y"]
+    cx, dy, t = params["c_x"], params["d_y"], params["t"]
+    ax, ay, aap = params["a_x"], params["a_y"], params["aa_prime"]
+    denom = f"x - {mx}" if mx >= 0 else f"x + {-mx}"
+    # h(x) = f(-x) = -a/(x + m) + q: the asymptote's sign flips with x
+    h_denom = f"x + {mx}" if mx >= 0 else f"x - {-mx}"
+    svg = render_scene(_hyperbola_props_scene(params))
+
+    dy_tex, cx_tex = sympy.latex(dy), sympy.latex(cx)
+    subparts = [
+        SubPart(
+            "1",
+            "Write down the coordinates of M.",
+            2,
+            [
+                rf"\text{{asymptotes }} x = {mx},\ y = {my}\;\Rightarrow\; "
+                rf"M = ({mx};\ {my})"
+            ],
+            auto_marks=2,
+            part="M",
+        ),
+        SubPart(
+            "2",
+            "Calculate the coordinates of D, the $y$-intercept of $f$.",
+            2,
+            [
+                rf"x = 0:\quad f(0) = \dfrac{{{a}}}{{0 {_signed(p)}}} + {q} = {dy_tex}",
+                rf"D = (0;\ {dy_tex})",
+            ],
+            auto_marks=1,
+            part="D",
+        ),
+        SubPart(
+            "3",
+            "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
+            2,
+            [
+                rf"\text{{through }} M({mx};\ {my}):\quad "
+                rf"{my} = {mx} + t \;\Rightarrow\; t = {t}"
+            ],
+            auto_marks=1,
+            part="t",
+        ),
+        SubPart(
+            "4",
+            r"Determine the values of $x$ for which $f(x) \le 0$.",
+            4,
+            [
+                rf"\dfrac{{{a}}}{{{denom}}} + {q} \le 0 \;\Rightarrow\; "
+                rf"x\text{{-intercept }} C = {cx_tex}",
+                rf"\therefore\; {cx_tex} \le x < {mx}",
+            ],
+            auto_marks=2,
+            part="f_le_0",
+        ),
+        SubPart(
+            "5",
+            "Calculate the coordinates of A, the point on $f$ closest to M.",
+            3,
+            [
+                rf"\text{{minimise }} D^2 = (x-{mx})^2 + "
+                rf"\left(\dfrac{{{a}}}{{{denom}}}\right)^2",
+                rf"u^4 = {a}^2 \;\Rightarrow\; u = {params['sqrt_a']},"
+                rf"\quad A = ({ax};\ {ay})",
+            ],
+            auto_marks=2,
+            part="A",
+        ),
+        SubPart(
+            "6",
+            rf"A single transformation maps $f$ to "
+            rf"$h(x) = \dfrac{{-{a}}}{{{h_denom}}} + {q}$. "
+            r"If $A'$ is the image of A, calculate the length of $AA'$.",
+            2,
+            [
+                r"h(x) = f(-x):\ \text{reflection in the }y\text{-axis}",
+                rf"A' = ({-ax};\ {ay}) \;\Rightarrow\; "
+                rf"AA' = 2\lvert {ax} \rvert = {aap}",
+            ],
+            auto_marks=1,
+            part="AA'",
+        ),
+    ]
+    if detail != "full":
+        for sp in subparts:
+            sp.memo_steps = sp.memo_steps[-1:]
+
+    return ProblemCard(
+        instruction=(
+            "The graph of $f$ is drawn below. M is the intersection of the "
+            "asymptotes; C and D are the $x$- and $y$-intercepts; A is the point "
+            "on $f$ closest to M."
+        ),
+        display_math=rf"f(x) = \dfrac{{{a}}}{{{denom}}} + {q}",
+        worked_steps=[],
+        graph_svg=svg,
+        subparts=subparts,
+    )
+
+
+def template_parabola_properties(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the NSC Q5 parabola. The stem draws the
+    downward parabola once with the turning point C and a second point B marked;
+    the three sub-parts read/compute off it (find the equation, the no-real-roots
+    ``k`` region, and the reflected cubic's sketch). 5.1/5.2 are engine-graded (auto
+    1 + 1 = the canonical 2 — 5.1 is a "show that", so only the intermediate a is
+    graded, not the given f); 5.3's sketch is hand-marked in full."""
+    a, h, q = params["a"], params["h"], params["q"]
+    bx, by = params["bx"], params["by"]
+    p = params["p"]  # (x + p) form coefficient, = -h
+    f_tex = sympy.latex(params["f_expanded"])
+    gp_tex = sympy.latex(params["g_prime"])
+
+    # stem diagram: the downward parabola, with C (turning point) and B marked.
+    # Built inline (not via parabola_vertex_scene) so the window is guaranteed to
+    # hold B, which need not sit inside a vertex-centred window.
+    def f(x: float) -> float:
+        return a * (x - h) ** 2 + q
+
+    x_lo, x_hi = min(h, bx, 0) - 1.5, max(h, bx, 0) + 1.5
+    curve = tuple(
+        (x_lo + (x_hi - x_lo) * i / 120, f(x_lo + (x_hi - x_lo) * i / 120))
+        for i in range(121)
+    )
+    ys = [float(q), float(by), 0.0]
+    scene = CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=min(ys) - 1.0,
+        y_max=max(ys) + 1.0,
+        items=(
+            Polyline(points=curve),
+            ScenePoint(float(h), float(q), label="C", droplines=True, color="#2563EB"),
+            ScenePoint(
+                float(bx), float(by), label="B", droplines=True, color="#DC2626"
+            ),
+        ),
+        x_ticks=tuple(float(t) for t in sorted({0, h, bx})),
+        y_ticks=tuple(float(t) for t in sorted({0, int(q), int(by)})),
+    )
+    svg = render_scene(scene)
+
+    subparts = [
+        SubPart(
+            "1",
+            rf"Show that $f(x) = {f_tex}$.",
+            3,
+            [
+                rf"\text{{turning point }} C({h};\ {q})"
+                rf"\;\Rightarrow\; f(x) = a(x {_signed(p)})^2 + {q}",
+                rf"\text{{sub }} B({bx};\ {by}):\quad {by} = a({bx} {_signed(p)})^2"
+                rf" + {q} \;\Rightarrow\; a = {a}",
+                rf"f(x) = {a}(x {_signed(p)})^2 + {q} = {f_tex}",
+            ],
+            auto_marks=1,
+            part="f_formula",
+        ),
+        SubPart(
+            "2",
+            r"Determine the value(s) of $k$ for which $h(x) = f(x) + k$ "
+            r"will have no real roots.",
+            2,
+            [
+                rf"h(x) = {f_tex} + k;\quad "
+                rf"\text{{maximum value }} = {q} + k \ (\text{{at }} x = {h})",
+                rf"\text{{downward, no real roots}} \Rightarrow {q} + k < 0"
+                rf" \;\Rightarrow\; k < {-q}",
+            ],
+            auto_marks=1,
+            part="k_no_roots",
+        ),
+        SubPart(
+            "3",
+            rf"The graph of $y = g'(x)$, the derivative of $g$, is obtained by "
+            rf"reflecting $f$ in the line $y = {q}$. Draw a sketch graph of $g$ if "
+            rf"$g(0) < 0$, clearly indicating any stationary points.",
+            4,
+            [
+                rf"\text{{reflect in }} y = {q}:\quad "
+                rf"g'(x) = 2({q}) - f(x) = {gp_tex}",
+                rf"g'(x) = {gp_tex} > 0 \text{{ for all }} x"
+                rf"\ (\text{{minimum }} = {q} > 0)",
+                rf"$\therefore g$ is strictly increasing: no stationary points, "
+                rf"inflection at $x = {h}$.",
+                r"Sketch: an always-increasing cubic with $g(0) < 0$.",
+            ],
+            auto_marks=0,
+            part="sketch_g",
+        ),
+    ]
+    if detail != "full":
+        for sp in subparts:
+            sp.memo_steps = sp.memo_steps[-1:]
+
+    return ProblemCard(
+        instruction=(
+            rf"The graph of $f(x) = a(x + p)^2 + q$ is drawn below. "
+            rf"C$({h};\ {q})$ is the turning point of $f$ and "
+            rf"B$({bx};\ {by})$ is a point on $f$."
+        ),
+        display_math=r"f(x) = a(x + p)^2 + q",
+        worked_steps=[],
+        graph_svg=svg,
+        subparts=subparts,
+    )
+
+
+def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the NSC Q6 exponential + inverse. The stem
+    draws both f (exponential) and g (line) once, meeting at A, with B (f's
+    y-intercept) and E (g's x-intercept) marked; the four sub-parts read/compute off
+    that single picture. All four have engine-graded answers (canonical 6 of the 11
+    headline marks); the paper layer splits the rest into hand-marked method lines."""
+    p, q = params["p"], params["q"]
+    ax, ay, by = params["ax"], params["ay"], params["by"]
+    m, c = params["g_slope"], params["g_intercept"]
+    g_tex, ginv_tex = sympy.latex(params["g_expr"]), sympy.latex(params["ginv_expr"])
+    m_tex, c_tex = sympy.latex(m), sympy.latex(c)
+    p_tex = sympy.latex(sympy.Rational(p))
+    # p^ax = n^|ax|: read off n directly when ax > 0, via the reciprocal when ax < 0
+    solve_p = (
+        rf"p^{{{-ax}}} = \frac{{1}}{{{ay - q}}} \;\Rightarrow\; p = {p_tex}"
+        if ax < 0
+        else rf"p = {p_tex}"
+    )
+    direction = (
+        r"p > 1 \Rightarrow f \text{ increases from the asymptote }"
+        if p > 1
+        else r"0 < p < 1 \Rightarrow f \text{ decreases towards the asymptote }"
+    )
+
+    # stem diagram: both curves in one window that holds A, B, E, the asymptote y=q
+    # and the origin. Built inline — two curves plus three named points need a
+    # shared frame no single per-family scene builder sizes.
+    pf = float(p)
+
+    def f(x: float) -> float:
+        return pf**x + q
+
+    ex = float(-c / m)  # E, the x-intercept of g
+    x_lo, x_hi = min(0.0, float(ax), ex) - 1.0, max(0.0, float(ax), ex) + 1.0
+    y_feat = [0.0, float(q), float(by), float(ay)]
+    y_lo, y_hi = min(y_feat) - 1.0, max(y_feat) + 1.0
+    yspan = y_hi - y_lo
+    clamp_lo, clamp_hi = y_lo - yspan, y_hi + yspan  # tame the exponential tail
+
+    def _xs(i: int) -> float:
+        return x_lo + (x_hi - x_lo) * i / 120
+
+    fpts = tuple((_xs(i), min(max(f(_xs(i)), clamp_lo), clamp_hi)) for i in range(121))
+    mf, cf = float(m), float(c)
+    scene = CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            Polyline(points=fpts),  # f, the exponential
+            Polyline(
+                points=((x_lo, mf * x_lo + cf), (x_hi, mf * x_hi + cf)),
+                color="#16A34A",
+            ),  # g, the line
+            ConstantLine("h", float(q), label=f"y = {q}"),  # asymptote of f
+            ScenePoint(
+                float(ax), float(ay), label="A", droplines=True, color="#2563EB"
+            ),
+            ScenePoint(0.0, float(by), label="B", color="#DC2626"),
+            ScenePoint(ex, 0.0, label="E", color="#16A34A"),
+        ),
+        x_ticks=tuple(float(t) for t in sorted({0, ax})),
+        y_ticks=tuple(float(t) for t in sorted({0, int(q), int(by), int(ay)})),
+    )
+    svg = render_scene(scene)
+
+    subparts = [
+        SubPart(
+            "1",
+            "Calculate the values of $p$ and $q$.",
+            4,
+            [
+                rf"f(0) = 1 + q = {by} \;\Rightarrow\; q = {q}",
+                rf"f({ax}) = p^{{{ax}}} + {q} = {ay} \;\Rightarrow\; "
+                rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
+            ],
+            auto_marks=2,
+            part="p_q",
+        ),
+        SubPart(
+            "2",
+            "Write down the range of $f$.",
+            1,
+            [rf"{direction} y = {q}: \quad y > {q}"],
+            auto_marks=1,
+            part="range",
+        ),
+        SubPart(
+            "3",
+            r"The graph of $g^{-1}$, the inverse of $g$, also passes through B. "
+            r"Determine the equation of $g$ in the form $y = \ldots$",
+            4,
+            [
+                rf"g^{{-1}} \text{{ through }} B(0;\ {by}) \;\Rightarrow\; "
+                rf"g \text{{ through }} ({by};\ 0)",
+                rf"m = \dfrac{{{ay} - 0}}{{{ax} - ({by})}} = {m_tex}",
+                rf"0 = {m_tex}({by}) + c \;\Rightarrow\; c = {c_tex}",
+                rf"g(x) = {g_tex}",
+            ],
+            auto_marks=2,
+            part="g",
+        ),
+        SubPart(
+            "4",
+            r"Write down the equation of $g^{-1}$ in the form $y = \ldots$",
+            2,
+            [
+                r"\text{swap } x \leftrightarrow y \text{ in } "
+                rf"y = {g_tex}, \text{{ solve for }} y",
+                rf"g^{{-1}}(x) = {ginv_tex}",
+            ],
+            auto_marks=1,
+            part="g_inverse",
+        ),
+    ]
+    if detail != "full":
+        for sp in subparts:
+            sp.memo_steps = sp.memo_steps[-1:]
+
+    return ProblemCard(
+        instruction=(
+            rf"The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. "
+            rf"A$({ax};\ {ay})$ is their point of intersection, B$(0;\ {by})$ is the "
+            rf"$y$-intercept of $f$, and E is the $x$-intercept of $g$."
+        ),
+        display_math=r"f(x) = p^x + q \qquad g(x) = mx + c",
+        worked_steps=[],
+        graph_svg=svg,
+        subparts=subparts,
+    )
+
+
+def template_exponential_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+    a, b, q = params["a"], params["b"], params["q"]
+    y0, y1 = params["y_intercept"], params["point_y"]
+    # coefficient of b in f(1) = a·b + q — render ±1·b as (−)b, never "1b"
+    a_b = "b" if a == 1 else "-b" if a == -1 else f"{a}b"
+    ans_tex = sympy.latex(params["answer"])
+
+    svg = render_scene(exponential_scene(a, b, q, points=((0, y0), (1, y1))))
+
+    steps = [
+        # 1. read the asymptote off the sketch → q, form with unknown a, b
+        rf"\text{{asymptote }} y = {q}"
+        rf"\;\Rightarrow\; y = a \cdot b^{{x}} {_signed(q)}",
+        # 2. y-intercept (0; y0) pins a, since a·b^0 = a
+        rf"f(0) = a {_signed(q)} = {y0} \;\Rightarrow\; a = {a}",
+        # 3. the neighbour (1; y1) pins b
+        rf"f(1) = {a_b} {_signed(q)} = {y1} \;\Rightarrow\; b = {b}",
+        # 4. state the equation
+        rf"y = {ans_tex}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Determine the equation of the exponential graph $f$ from its graph, "
+            r"in the form $y = a \cdot b^{x} + q$."
+        ),
+        display_math=r"y = a \cdot b^{x} + q",
+        worked_steps=steps if detail == "full" else steps[-1:],
+        graph_svg=svg,
+    )
+
+
+def template_line_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+    m, c = params["m"], params["c"]
+    x1, y1 = params["point1_x"], params["point1_y"]
+    x2, y2 = params["point2_x"], params["point2_y"]
+    ans_tex = sympy.latex(params["answer"])
+
+    svg = render_scene(line_scene(m, c, points=((x1, y1), (x2, y2))))
+
+    steps = [
+        # 1. read the two labelled points → gradient
+        rf"m = \dfrac{{{y2} - {_par(y1)}}}{{{x2} - {_par(x1)}}} = {m}",
+        # 2. substitute one point into y = mx + c to pin the y-intercept
+        rf"\text{{sub }}({x1};\ {y1}):\quad "
+        rf"{y1} = ({m})({x1}) + c \;\Rightarrow\; c = {c}",
+        # 3. state the equation
+        rf"y = {ans_tex}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Determine the equation of the straight line $f$ from its graph, "
+            r"in the form $y = mx + c$."
+        ),
+        display_math=r"y = mx + c",
+        worked_steps=steps if detail == "full" else steps[-1:],
+        graph_svg=svg,
+    )
+
+
+def template_circle_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+    a, b, r2 = params["a"], params["b"], params["radius_sq"]
+    x0, y0 = params["point_x"], params["point_y"]
+    dx, dy = x0 - a, y0 - b  # offset of the labelled point from the centre
+    # centred form (x - a)^2 + (y - b)^2: _signed(-a) renders "x - a" / "x + |a|"
+    xt, yt = rf"(x {_signed(-a)})", rf"(y {_signed(-b)})"
+
+    svg = render_scene(circle_scene(a, b, r2, point=(x0, y0)))
+
+    steps = [
+        # 1. read the centre off the sketch → form with unknown r²
+        rf"\text{{centre }}({a};\ {b}) \;\Rightarrow\; {xt}^2 + {yt}^2 = r^2",
+        # 2. distance from centre to the labelled point, squared → r²
+        rf"r^2 = ({x0} {_signed(-a)})^2 + ({y0} {_signed(-b)})^2 "
+        rf"= {_par(dx)}^2 + {_par(dy)}^2 = {r2}",
+        # 3. state the equation
+        rf"{xt}^2 + {yt}^2 = {r2}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Determine the equation of the circle from its graph, in the form "
+            r"$(x - a)^2 + (y - b)^2 = r^2$."
+        ),
+        display_math=r"(x - a)^2 + (y - b)^2 = r^2",
+        worked_steps=steps if detail == "full" else steps[-1:],
+        graph_svg=svg,
+    )
