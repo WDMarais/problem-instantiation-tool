@@ -1,5 +1,9 @@
 # Corpus crosswalk — NSC Gr-12 Maths vs p-i-t archetype coverage (2026-07-19)
 
+> **Superseded 2026-09-13** by `docs/past-paper-coverage/`, which re-classifies the six
+> non-2025-M/J papers against the current 148-id library. The numbers below measure the
+> July 32-archetype vocabulary; keep this file for history and yield estimates only.
+
 Every question in the 8 transcribed DBE papers (`nsc_papers/transcriptions/maths/`),
 classified against the fixed p-i-t archetype vocabulary (32 archetypes: 11 BUILT
 worksheet generators + 21 SPEC examples). Method: one canonical-inventory pass to fix the
