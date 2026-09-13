@@ -130,16 +130,37 @@ cubic_shared_analysis = Problem(
     # Five answer-value steps (canonical scheme = 6): k (9.1); x₂, y₂ (9.2); the
     # concavity tag (9.3); d_max worth 2 (9.5). 9.4 is a hand-drawn sketch — no step.
     verifier_spec=[
-        {"kind": "numeric_equality", "marks_possible": 1, "param_key": "k"},
-        {"kind": "numeric_equality", "marks_possible": 1, "param_key": "x2"},
-        {"kind": "numeric_equality", "marks_possible": 1, "param_key": "y2"},
+        {
+            "kind": "numeric_equality",
+            "marks_possible": 1,
+            "param_key": "k",
+            "part": "k",
+        },
+        {
+            "kind": "numeric_equality",
+            "marks_possible": 1,
+            "param_key": "x2",
+            "part": "turning_points",
+        },
+        {
+            "kind": "numeric_equality",
+            "marks_possible": 1,
+            "param_key": "y2",
+            "part": "turning_points",
+        },
         {
             "kind": "exact_equality",
             "marks_possible": 1,
             "param_key": "concavity_q",
+            "part": "concavity",
             "normalize": ["whitespace"],
         },
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "d_max"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "d_max",
+            "part": "max_distance",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

@@ -134,16 +134,23 @@ trig_given_ratio = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "answer_sin2"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "answer_sin2",
+            "part": "sin2",
+        },
         {
             "kind": "symbolic_equality",
             "marks_possible": 1,
             "param_key": "answer_reduction",
+            "part": "reduction",
         },
         {
             "kind": "symbolic_equality",
             "marks_possible": 1,
             "param_key": "answer_compound",
+            "part": "compound",
         },
     ],
     corpus_anchor=CorpusAnchor(

@@ -153,27 +153,41 @@ trig_graph_analysis = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        {"kind": "set_solution", "marks_possible": 1, "param_key": "answer_range"},
-        {"kind": "numeric_equality", "marks_possible": 1, "param_key": "answer_period"},
+        {
+            "kind": "set_solution",
+            "marks_possible": 1,
+            "param_key": "answer_range",
+            "part": "range",
+        },
+        {
+            "kind": "numeric_equality",
+            "marks_possible": 1,
+            "param_key": "answer_period",
+            "part": "period",
+        },
         {
             "kind": "set_solution",
             "marks_possible": 1,
             "param_key": "answer_increasing",
+            "part": "increasing",
         },
         {
             "kind": "set_solution",
             "marks_possible": 2,
             "param_key": "answer_prod_negative",
+            "part": "prod_negative",
         },
         {
             "kind": "set_solution",
             "marks_possible": 3,
             "param_key": "answer_f_nonpositive",
+            "part": "f_le_0",
         },
         {
             "kind": "symbolic_equality",
             "marks_possible": 2,
             "param_key": "answer_shift",
+            "part": "shift",
         },
     ],
     corpus_anchor=CorpusAnchor(

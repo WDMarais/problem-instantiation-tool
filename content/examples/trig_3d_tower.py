@@ -66,6 +66,7 @@ problem = Problem(
             "kind": "numeric_equality",
             "marks_possible": 3,
             "param_key": "answer_AF",
+            "part": "AF",
             "tolerance": 0.5,
         },
         # 8.2 "show that TF = AF·tan θ" gives the relation in the question — there is
@@ -74,6 +75,7 @@ problem = Problem(
             "kind": "numeric_equality",
             "marks_possible": 3,
             "param_key": "answer_TF",
+            "part": "TF",
             "tolerance": 0.5,
         },
     ],

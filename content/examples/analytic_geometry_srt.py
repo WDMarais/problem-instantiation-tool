@@ -119,22 +119,54 @@ problem = Problem(
     artifact_type="practice",
     problem_spec=_generate,
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "answer_R_x"},
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "answer_RT"},
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "answer_m"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "answer_R_x",
+            "part": "R",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "answer_RT",
+            "part": "RT",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "answer_m",
+            "part": "m",
+        },
         {
             "kind": "symbolic_equality",
             "marks_possible": 1,
             "param_key": "answer_VR_gradient",
+            "part": "VR",
         },
         {
             "kind": "symbolic_equality",
             "marks_possible": 1,
             "param_key": "answer_VR_intercept",
+            "part": "VR",
         },
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "answer_Vx"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "answer_Vy"},
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "answer_area"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "answer_Vx",
+            "part": "V",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "answer_Vy",
+            "part": "V",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "answer_area",
+            "part": "area",
+        },
     ],
 )
 
