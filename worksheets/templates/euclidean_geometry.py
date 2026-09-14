@@ -6,6 +6,7 @@ three circle-theorem compounds, each with its diagram builder.
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 from render.geometry import (
     Angle,
@@ -22,6 +23,7 @@ from worksheets.cards import (
     ProblemCard,
     SubPart,
 )
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
 
 def _parallelogram_pts(
@@ -342,51 +344,74 @@ def _circle_angle_chase_scene(params: dict) -> str:
 def template_circle_geometry_angle_chase(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
-    lab = params["labels"]
-    o, a, b, cc, dd = lab["O"], lab["A"], lab["B"], lab["C"], lab["D"]
-    c = params["c"]
-    central = params["central_deg"]
-
-    subparts = [
-        SubPart(
-            "1",
-            rf"Calculate, giving a reason, the size of $x = {a}\hat{{{dd}}}{b}$.",
-            2,
-            [
-                rf"x = {a}\hat{{{dd}}}{b} = {a}\hat{{{cc}}}{b} = {c}^\circ"
-                rf"\quad(\angle\text{{s in the same segment}})",
-            ],
-            auto_marks=2,
-            part="same_segment",
-        ),
-        SubPart(
-            "2",
-            rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
-            2,
-            [
-                rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
-                rf"= 2 \times {c}^\circ = {central}^\circ"
-                rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
-            ],
-            auto_marks=2,
-            part="central",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _same_segment_values(params)
+    a, b, cc, dd, o = v.a, v.b, v.cc, v.dd, v.o
     return ProblemCard(
         instruction=(
             rf"$O$ is the centre of the circle through ${a}$, ${b}$, ${cc}$ and "
-            rf"${dd}$. ${a}\hat{{{cc}}}{b} = {c}^\circ$. In the figure "
+            rf"${dd}$. ${a}\hat{{{cc}}}{b} = {v.c}^\circ$. In the figure "
             rf"${a}\hat{{{dd}}}{b} = x$ and ${a}\hat{{{o}}}{b} = y$."
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(SAME_SEGMENT_PARTS, v, detail),
         graph_svg=_circle_angle_chase_scene(params),
     )
+
+
+@dataclass(frozen=True)
+class _SameSegmentValues:
+    """The labels and angles the same-segment stem shares with its parts."""
+
+    o: str
+    a: str
+    b: str
+    cc: str
+    dd: str
+    c: int  # the given inscribed angle, degrees
+    central: int  # the angle at the centre, 2c
+
+
+def _same_segment_values(params: dict) -> _SameSegmentValues:
+    lab = params["labels"]
+    return _SameSegmentValues(
+        o=lab["O"],
+        a=lab["A"],
+        b=lab["B"],
+        cc=lab["C"],
+        dd=lab["D"],
+        c=params["c"],
+        central=params["central_deg"],
+    )
+
+
+def _same_segment_x(v: _SameSegmentValues) -> PartText:
+    a, b, cc, dd = v.a, v.b, v.cc, v.dd
+    return PartText(
+        rf"Calculate, giving a reason, the size of $x = {a}\hat{{{dd}}}{b}$.",
+        [
+            rf"x = {a}\hat{{{dd}}}{b} = {a}\hat{{{cc}}}{b} = {v.c}^\circ"
+            rf"\quad(\angle\text{{s in the same segment}})",
+        ],
+    )
+
+
+def _same_segment_central(v: _SameSegmentValues) -> PartText:
+    a, b, cc, o = v.a, v.b, v.cc, v.o
+    return PartText(
+        rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
+        [
+            rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
+            rf"= 2 \times {v.c}^\circ = {v.central}^\circ"
+            rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
+        ],
+    )
+
+
+SAME_SEGMENT_PARTS = (
+    PartSpec("same_segment", _same_segment_x, default_marks=2, auto_marks=2),
+    PartSpec("central", _same_segment_central, default_marks=2, auto_marks=2),
+)
 
 
 def _tangent_chord_scene(params: dict) -> str:
