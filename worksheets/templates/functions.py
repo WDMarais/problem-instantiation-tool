@@ -22,10 +22,7 @@ from render.exponential import exponential_scene
 from render.hyperbola import hyperbola_scene
 from render.line import line_scene
 from render.parabola import parabola_scene, parabola_vertex_scene
-from worksheets.cards import (
-    ProblemCard,
-    SubPart,
-)
+from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _par,
@@ -444,23 +441,8 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
     y-intercept) and E (g's x-intercept) marked; the four sub-parts read/compute off
     that single picture. All four have engine-graded answers (canonical 6 of the 11
     headline marks); the paper layer splits the rest into hand-marked method lines."""
-    p, q = params["p"], params["q"]
-    ax, ay, by = params["ax"], params["ay"], params["by"]
-    m, c = params["g_slope"], params["g_intercept"]
-    g_tex, ginv_tex = sympy.latex(params["g_expr"]), sympy.latex(params["ginv_expr"])
-    m_tex, c_tex = sympy.latex(m), sympy.latex(c)
-    p_tex = sympy.latex(sympy.Rational(p))
-    # p^ax = n^|ax|: read off n directly when ax > 0, via the reciprocal when ax < 0
-    solve_p = (
-        rf"p^{{{-ax}}} = \frac{{1}}{{{ay - q}}} \;\Rightarrow\; p = {p_tex}"
-        if ax < 0
-        else rf"p = {p_tex}"
-    )
-    direction = (
-        r"p > 1 \Rightarrow f \text{ increases from the asymptote }"
-        if p > 1
-        else r"0 < p < 1 \Rightarrow f \text{ decreases towards the asymptote }"
-    )
+    v = _exponential_values(params)
+    p, q, ax, ay, by, m, c = v.p, v.q, v.ax, v.ay, v.by, v.m, v.c
 
     # stem diagram: both curves in one window that holds A, B, E, the asymptote y=q
     # and the origin. Built inline — two curves plus three named points need a
@@ -505,59 +487,6 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
     )
     svg = render_scene(scene)
 
-    subparts = [
-        SubPart(
-            "1",
-            "Calculate the values of $p$ and $q$.",
-            4,
-            [
-                rf"f(0) = 1 + q = {by} \;\Rightarrow\; q = {q}",
-                rf"f({ax}) = p^{{{ax}}} + {q} = {ay} \;\Rightarrow\; "
-                rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
-            ],
-            auto_marks=2,
-            part="p_q",
-        ),
-        SubPart(
-            "2",
-            "Write down the range of $f$.",
-            1,
-            [rf"{direction} y = {q}: \quad y > {q}"],
-            auto_marks=1,
-            part="range",
-        ),
-        SubPart(
-            "3",
-            r"The graph of $g^{-1}$, the inverse of $g$, also passes through B. "
-            r"Determine the equation of $g$ in the form $y = \ldots$",
-            4,
-            [
-                rf"g^{{-1}} \text{{ through }} B(0;\ {by}) \;\Rightarrow\; "
-                rf"g \text{{ through }} ({by};\ 0)",
-                rf"m = \dfrac{{{ay} - 0}}{{{ax} - ({by})}} = {m_tex}",
-                rf"0 = {m_tex}({by}) + c \;\Rightarrow\; c = {c_tex}",
-                rf"g(x) = {g_tex}",
-            ],
-            auto_marks=2,
-            part="g",
-        ),
-        SubPart(
-            "4",
-            r"Write down the equation of $g^{-1}$ in the form $y = \ldots$",
-            2,
-            [
-                r"\text{swap } x \leftrightarrow y \text{ in } "
-                rf"y = {g_tex}, \text{{ solve for }} y",
-                rf"g^{{-1}}(x) = {ginv_tex}",
-            ],
-            auto_marks=1,
-            part="g_inverse",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
     return ProblemCard(
         instruction=(
             rf"The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. "
@@ -567,8 +496,105 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
         display_math=r"f(x) = p^x + q \qquad g(x) = mx + c",
         worked_steps=[],
         graph_svg=svg,
-        subparts=subparts,
+        subparts=compose_parts(EXPONENTIAL_PARTS, v, detail),
     )
+
+
+@dataclass(frozen=True)
+class _ExponentialValues:
+    """The values the exponential-inverse stem shares with its parts."""
+
+    p: sympy.Rational  # f(x) = p^x + q
+    q: int
+    ax: int  # A, where f and g meet
+    ay: int
+    by: int  # B = (0; by), f's y-intercept
+    m: sympy.Rational  # g(x) = mx + c
+    c: sympy.Rational
+    g: sympy.Expr  # g's right-hand side
+    g_inverse: sympy.Expr
+
+
+def _exponential_values(params: dict) -> _ExponentialValues:
+    return _ExponentialValues(
+        p=params["p"],
+        q=params["q"],
+        ax=params["ax"],
+        ay=params["ay"],
+        by=params["by"],
+        m=params["g_slope"],
+        c=params["g_intercept"],
+        g=params["g_expr"],
+        g_inverse=params["ginv_expr"],
+    )
+
+
+def _exponential_p_q(v: _ExponentialValues) -> PartText:
+    p, q, ax, ay, by = v.p, v.q, v.ax, v.ay, v.by
+    p_tex = sympy.latex(sympy.Rational(p))
+    # p^ax = n^|ax|: read off n directly when ax > 0, via the reciprocal when ax < 0
+    solve_p = (
+        rf"p^{{{-ax}}} = \frac{{1}}{{{ay - q}}} \;\Rightarrow\; p = {p_tex}"
+        if ax < 0
+        else rf"p = {p_tex}"
+    )
+    return PartText(
+        "Calculate the values of $p$ and $q$.",
+        [
+            rf"f(0) = 1 + q = {by} \;\Rightarrow\; q = {q}",
+            rf"f({ax}) = p^{{{ax}}} + {q} = {ay} \;\Rightarrow\; "
+            rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
+        ],
+    )
+
+
+def _exponential_range(v: _ExponentialValues) -> PartText:
+    q = v.q
+    direction = (
+        r"p > 1 \Rightarrow f \text{ increases from the asymptote }"
+        if v.p > 1
+        else r"0 < p < 1 \Rightarrow f \text{ decreases towards the asymptote }"
+    )
+    return PartText(
+        "Write down the range of $f$.",
+        [rf"{direction} y = {q}: \quad y > {q}"],
+    )
+
+
+def _exponential_g(v: _ExponentialValues) -> PartText:
+    ax, ay, by = v.ax, v.ay, v.by
+    m_tex, c_tex, g_tex = sympy.latex(v.m), sympy.latex(v.c), sympy.latex(v.g)
+    return PartText(
+        r"The graph of $g^{-1}$, the inverse of $g$, also passes through B. "
+        r"Determine the equation of $g$ in the form $y = \ldots$",
+        [
+            rf"g^{{-1}} \text{{ through }} B(0;\ {by}) \;\Rightarrow\; "
+            rf"g \text{{ through }} ({by};\ 0)",
+            rf"m = \dfrac{{{ay} - 0}}{{{ax} - ({by})}} = {m_tex}",
+            rf"0 = {m_tex}({by}) + c \;\Rightarrow\; c = {c_tex}",
+            rf"g(x) = {g_tex}",
+        ],
+    )
+
+
+def _exponential_g_inverse(v: _ExponentialValues) -> PartText:
+    g_tex, ginv_tex = sympy.latex(v.g), sympy.latex(v.g_inverse)
+    return PartText(
+        r"Write down the equation of $g^{-1}$ in the form $y = \ldots$",
+        [
+            r"\text{swap } x \leftrightarrow y \text{ in } "
+            rf"y = {g_tex}, \text{{ solve for }} y",
+            rf"g^{{-1}}(x) = {ginv_tex}",
+        ],
+    )
+
+
+EXPONENTIAL_PARTS = (
+    PartSpec("p_q", _exponential_p_q, default_marks=4, auto_marks=2),
+    PartSpec("range", _exponential_range, default_marks=1, auto_marks=1),
+    PartSpec("g", _exponential_g, default_marks=4, auto_marks=2),
+    PartSpec("g_inverse", _exponential_g_inverse, default_marks=2, auto_marks=1),
+)
 
 
 def template_exponential_from_graph(params: dict, detail: str = "full") -> ProblemCard:
