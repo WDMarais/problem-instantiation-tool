@@ -32,8 +32,8 @@ class SubPart:
     the paper layer enforces that, the same honest split it applies per slot.
 
     ``part`` names the sub-part within its compound. Each verifier step it owns
-    carries the same key under ``"part"``, so its ``auto_marks`` can be traced
-    to the steps behind them."""
+    carries the same key under ``"part"``, and its ``auto_marks`` is derived
+    from those steps' marks (``worksheets.templates._compound``)."""
 
     suffix: str  # dotted tail, e.g. "1" → renders as 4.1 under a parent numbered "4"
     instruction: str  # plain text; inline math in $...$

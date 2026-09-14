@@ -10,6 +10,9 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.exponential_inverse import exponential_inverse
+from content.examples.hyperbola_properties import hyperbola_properties
+from content.examples.parabola_properties import parabola_properties
 from render.cartesian import (
     CartesianScene,
     ConstantLine,
@@ -173,7 +176,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
         display_math=rf"f(x) = \dfrac{{{v.a}}}{{{v.denom}}} + {v.q}",
         worked_steps=[],
         graph_svg=render_scene(_hyperbola_props_scene(params)),
-        subparts=compose_parts(HYPERBOLA_PARTS, v, detail),
+        subparts=compose_parts(HYPERBOLA_PARTS, hyperbola_properties, v, detail),
     )
 
 
@@ -291,12 +294,12 @@ def _hyperbola_aa(v: _HyperbolaValues) -> PartText:
 
 
 HYPERBOLA_PARTS = (
-    PartSpec("M", _hyperbola_m, default_marks=2, auto_marks=2),
-    PartSpec("D", _hyperbola_d, default_marks=2, auto_marks=1),
-    PartSpec("t", _hyperbola_t, default_marks=2, auto_marks=1),
-    PartSpec("f_le_0", _hyperbola_f_le_0, default_marks=4, auto_marks=2),
-    PartSpec("A", _hyperbola_a, default_marks=3, auto_marks=2),
-    PartSpec("AA'", _hyperbola_aa, default_marks=2, auto_marks=1),
+    PartSpec("M", _hyperbola_m, default_marks=2),
+    PartSpec("D", _hyperbola_d, default_marks=2),
+    PartSpec("t", _hyperbola_t, default_marks=2),
+    PartSpec("f_le_0", _hyperbola_f_le_0, default_marks=4),
+    PartSpec("A", _hyperbola_a, default_marks=3),
+    PartSpec("AA'", _hyperbola_aa, default_marks=2),
 )
 
 
@@ -348,7 +351,7 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
         display_math=r"f(x) = a(x + p)^2 + q",
         worked_steps=[],
         graph_svg=svg,
-        subparts=compose_parts(PARABOLA_PARTS, v, detail),
+        subparts=compose_parts(PARABOLA_PARTS, parabola_properties, v, detail),
     )
 
 
@@ -429,9 +432,9 @@ def _parabola_sketch_g(v: _ParabolaValues) -> PartText:
 
 
 PARABOLA_PARTS = (
-    PartSpec("f_formula", _parabola_f_formula, default_marks=3, auto_marks=1),
-    PartSpec("k_no_roots", _parabola_k_no_roots, default_marks=2, auto_marks=1),
-    PartSpec("sketch_g", _parabola_sketch_g, default_marks=4, auto_marks=0),
+    PartSpec("f_formula", _parabola_f_formula, default_marks=3),
+    PartSpec("k_no_roots", _parabola_k_no_roots, default_marks=2),
+    PartSpec("sketch_g", _parabola_sketch_g, default_marks=4),
 )
 
 
@@ -496,7 +499,7 @@ def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemC
         display_math=r"f(x) = p^x + q \qquad g(x) = mx + c",
         worked_steps=[],
         graph_svg=svg,
-        subparts=compose_parts(EXPONENTIAL_PARTS, v, detail),
+        subparts=compose_parts(EXPONENTIAL_PARTS, exponential_inverse, v, detail),
     )
 
 
@@ -590,10 +593,10 @@ def _exponential_g_inverse(v: _ExponentialValues) -> PartText:
 
 
 EXPONENTIAL_PARTS = (
-    PartSpec("p_q", _exponential_p_q, default_marks=4, auto_marks=2),
-    PartSpec("range", _exponential_range, default_marks=1, auto_marks=1),
-    PartSpec("g", _exponential_g, default_marks=4, auto_marks=2),
-    PartSpec("g_inverse", _exponential_g_inverse, default_marks=2, auto_marks=1),
+    PartSpec("p_q", _exponential_p_q, default_marks=4),
+    PartSpec("range", _exponential_range, default_marks=1),
+    PartSpec("g", _exponential_g, default_marks=4),
+    PartSpec("g_inverse", _exponential_g_inverse, default_marks=2),
 )
 
 

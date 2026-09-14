@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.digit_count_exactly_one import digit_count_exactly_one
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -330,7 +331,7 @@ def template_digit_count_exactly_one(params: dict, detail: str = "full") -> Prob
         ),
         display_math=rf"\{{{v.start},\ {v.start + 1},\ \dots,\ {v.end}\}}",
         worked_steps=[],
-        subparts=compose_parts(DIGIT_COUNT_PARTS, v, detail),
+        subparts=compose_parts(DIGIT_COUNT_PARTS, digit_count_exactly_one, v, detail),
     )
 
 
@@ -413,11 +414,10 @@ def _digit_count_complement(v: _DigitCountValues) -> PartText:
 
 
 DIGIT_COUNT_PARTS = (
-    PartSpec("count", _digit_count_count, default_marks=4, auto_marks=1),
+    PartSpec("count", _digit_count_count, default_marks=4),
     PartSpec(
         "complement_probability",
         _digit_count_complement,
         default_marks=3,
-        auto_marks=1,
     ),
 )
