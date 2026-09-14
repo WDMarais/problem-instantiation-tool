@@ -310,11 +310,8 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
     ``k`` region, and the reflected cubic's sketch). 5.1/5.2 are engine-graded (auto
     1 + 1 = the canonical 2 — 5.1 is a "show that", so only the intermediate a is
     graded, not the given f); 5.3's sketch is hand-marked in full."""
-    a, h, q = params["a"], params["h"], params["q"]
-    bx, by = params["bx"], params["by"]
-    p = params["p"]  # (x + p) form coefficient, = -h
-    f_tex = sympy.latex(params["f_expanded"])
-    gp_tex = sympy.latex(params["g_prime"])
+    v = _parabola_values(params)
+    a, h, q, bx, by = v.a, v.h, v.q, v.bx, v.by
 
     # stem diagram: the downward parabola, with C (turning point) and B marked.
     # Built inline (not via parabola_vertex_scene) so the window is guaranteed to
@@ -345,58 +342,6 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
     )
     svg = render_scene(scene)
 
-    subparts = [
-        SubPart(
-            "1",
-            rf"Show that $f(x) = {f_tex}$.",
-            3,
-            [
-                rf"\text{{turning point }} C({h};\ {q})"
-                rf"\;\Rightarrow\; f(x) = a(x {_signed(p)})^2 + {q}",
-                rf"\text{{sub }} B({bx};\ {by}):\quad {by} = a({bx} {_signed(p)})^2"
-                rf" + {q} \;\Rightarrow\; a = {a}",
-                rf"f(x) = {a}(x {_signed(p)})^2 + {q} = {f_tex}",
-            ],
-            auto_marks=1,
-            part="f_formula",
-        ),
-        SubPart(
-            "2",
-            r"Determine the value(s) of $k$ for which $h(x) = f(x) + k$ "
-            r"will have no real roots.",
-            2,
-            [
-                rf"h(x) = {f_tex} + k;\quad "
-                rf"\text{{maximum value }} = {q} + k \ (\text{{at }} x = {h})",
-                rf"\text{{downward, no real roots}} \Rightarrow {q} + k < 0"
-                rf" \;\Rightarrow\; k < {-q}",
-            ],
-            auto_marks=1,
-            part="k_no_roots",
-        ),
-        SubPart(
-            "3",
-            rf"The graph of $y = g'(x)$, the derivative of $g$, is obtained by "
-            rf"reflecting $f$ in the line $y = {q}$. Draw a sketch graph of $g$ if "
-            rf"$g(0) < 0$, clearly indicating any stationary points.",
-            4,
-            [
-                rf"\text{{reflect in }} y = {q}:\quad "
-                rf"g'(x) = 2({q}) - f(x) = {gp_tex}",
-                rf"g'(x) = {gp_tex} > 0 \text{{ for all }} x"
-                rf"\ (\text{{minimum }} = {q} > 0)",
-                rf"$\therefore g$ is strictly increasing: no stationary points, "
-                rf"inflection at $x = {h}$.",
-                r"Sketch: an always-increasing cubic with $g(0) < 0$.",
-            ],
-            auto_marks=0,
-            part="sketch_g",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
     return ProblemCard(
         instruction=(
             rf"The graph of $f(x) = a(x + p)^2 + q$ is drawn below. "
@@ -406,8 +351,91 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
         display_math=r"f(x) = a(x + p)^2 + q",
         worked_steps=[],
         graph_svg=svg,
-        subparts=subparts,
+        subparts=compose_parts(PARABOLA_PARTS, v, detail),
     )
+
+
+@dataclass(frozen=True)
+class _ParabolaValues:
+    """The values the parabola stem shares with its parts."""
+
+    a: int  # f(x) = a(x − h)² + q
+    h: int  # C = (h; q), the turning point
+    q: int
+    p: int  # the (x + p) form coefficient, = −h
+    bx: int  # B, a second point on f
+    by: int
+    f: sympy.Expr  # f, expanded
+    g_prime: sympy.Expr  # g′, f reflected in y = q
+
+
+def _parabola_values(params: dict) -> _ParabolaValues:
+    return _ParabolaValues(
+        a=params["a"],
+        h=params["h"],
+        q=params["q"],
+        p=params["p"],
+        bx=params["bx"],
+        by=params["by"],
+        f=params["f_expanded"],
+        g_prime=params["g_prime"],
+    )
+
+
+def _parabola_f_formula(v: _ParabolaValues) -> PartText:
+    a, h, q, p, bx, by = v.a, v.h, v.q, v.p, v.bx, v.by
+    f_tex = sympy.latex(v.f)
+    return PartText(
+        rf"Show that $f(x) = {f_tex}$.",
+        [
+            rf"\text{{turning point }} C({h};\ {q})"
+            rf"\;\Rightarrow\; f(x) = a(x {_signed(p)})^2 + {q}",
+            rf"\text{{sub }} B({bx};\ {by}):\quad {by} = a({bx} {_signed(p)})^2"
+            rf" + {q} \;\Rightarrow\; a = {a}",
+            rf"f(x) = {a}(x {_signed(p)})^2 + {q} = {f_tex}",
+        ],
+    )
+
+
+def _parabola_k_no_roots(v: _ParabolaValues) -> PartText:
+    h, q = v.h, v.q
+    f_tex = sympy.latex(v.f)
+    return PartText(
+        r"Determine the value(s) of $k$ for which $h(x) = f(x) + k$ "
+        r"will have no real roots.",
+        [
+            rf"h(x) = {f_tex} + k;\quad "
+            rf"\text{{maximum value }} = {q} + k \ (\text{{at }} x = {h})",
+            rf"\text{{downward, no real roots}} \Rightarrow {q} + k < 0"
+            rf" \;\Rightarrow\; k < {-q}",
+        ],
+    )
+
+
+def _parabola_sketch_g(v: _ParabolaValues) -> PartText:
+    h, q = v.h, v.q
+    gp_tex = sympy.latex(v.g_prime)
+    return PartText(
+        rf"The graph of $y = g'(x)$, the derivative of $g$, is obtained by "
+        rf"reflecting $f$ in the line $y = {q}$. Draw a sketch graph of $g$ if "
+        rf"$g(0) < 0$, clearly indicating any stationary points.",
+        [
+            rf"\text{{reflect in }} y = {q}:\quad "
+            rf"g'(x) = 2({q}) - f(x) = {gp_tex}",
+            rf"g'(x) = {gp_tex} > 0 \text{{ for all }} x"
+            rf"\ (\text{{minimum }} = {q} > 0)",
+            rf"$\therefore g$ is strictly increasing: no stationary points, "
+            rf"inflection at $x = {h}$.",
+            r"Sketch: an always-increasing cubic with $g(0) < 0$.",
+        ],
+    )
+
+
+PARABOLA_PARTS = (
+    PartSpec("f_formula", _parabola_f_formula, default_marks=3, auto_marks=1),
+    PartSpec("k_no_roots", _parabola_k_no_roots, default_marks=2, auto_marks=1),
+    PartSpec("sketch_g", _parabola_sketch_g, default_marks=4, auto_marks=0),
+)
 
 
 def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemCard:
