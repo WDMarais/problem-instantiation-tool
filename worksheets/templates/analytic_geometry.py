@@ -6,6 +6,8 @@ compounds with their schematic diagrams.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import sympy
 
 from render.cartesian import (
@@ -19,6 +21,7 @@ from worksheets.cards import (
     ProblemCard,
     SubPart,
 )
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _par,
     _signed,
@@ -68,117 +71,155 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
     and the whole of 3.5 are hand-marked. A schematic diagram
     orients the figure; every part still follows from the line equation and the
     given facts."""
-    k, r, t = params["k"], params["r"], params["t"]
-    s_y, m = params["s_y"], params["m"]
-    p_c, q_c = params["p_coef"], params["q_coef"]
-    rt2, sr2 = params["rt2"], params["sr2"]
-    rt_l = sympy.latex(params["answer_RT"])
-    gst = sympy.latex(params["grad_st"])
-    vg, vc = params["answer_VR_gradient"], params["answer_VR_intercept"]
-    vg_l = sympy.latex(vg)
-    vx, vy = params["answer_Vx"], params["answer_Vy"]
-    vx_l, vy_l = sympy.latex(vx), sympy.latex(vy)
-    area_l = sympy.latex(params["answer_area"])
-    rr = params["r_refl"]
-    kc = "" if k == 1 else str(k)
-    # squared lengths are bracketed, (RT)^2 not RT^2 (which reads as R·T²), and a
-    # unit coefficient prints as nothing, never "1(RT)^2"
-    qc = "" if q_c == 1 else str(q_c)
-    pc = "" if p_c == 1 else str(p_c)
-    q_rt2 = str(rt2) if q_c == 1 else rf"{q_c}({rt2})"
-    diff = sr2 - s_y**2
-    other_m = 2 * r - m
-    vr_eq = rf"y = {vg_l}x {'+' if vc >= 0 else '-'} {sympy.latex(abs(vc))}"
-
-    subparts = [
-        SubPart(
-            "1",
-            r"Calculate the coordinates of $R$.",
-            2,
-            [rf"y = 0:\ {kc}x + {t} = 0 \Rightarrow x = {r} \Rightarrow R = ({r};0)"],
-            auto_marks=2,
-            part="R",
-        ),
-        SubPart(
-            "2",
-            r"Calculate the length of $RT$. Leave your answer in surd form.",
-            3,
-            [
-                rf"T = (0;{t})",
-                rf"RT = \sqrt{{({r})^2 + ({t})^2}} = \sqrt{{{rt2}}} = {rt_l}",
-            ],
-            auto_marks=2,
-            part="RT",
-        ),
-        SubPart(
-            "3",
-            rf"If it is also given that ${qc}(RT)^2 = {pc}(SR)^2$, calculate the "
-            r"value of $m$.",
-            4,
-            [
-                rf"{qc}(RT)^2 = {pc}(SR)^2:\ {q_rt2} = {pc}(SR)^2 "
-                rf"\Rightarrow (SR)^2 = {sr2}",
-                rf"(m - ({r}))^2 + {s_y}^2 = {sr2} \Rightarrow (m - ({r}))^2 = {diff}",
-                rf"m = {m} \text{{ or }} m = {other_m};\ "
-                rf"S \text{{ left of }} R \Rightarrow m = {m}",
-            ],
-            auto_marks=2,
-            part="m",
-        ),
-        SubPart(
-            "4",
-            r"$V$ lies on $ST$ such that $VR \perp ST$. Determine the equation of "
-            r"$VR$ in the form $y = mx + c$.",
-            5,
-            [
-                rf"m_{{ST}} = \frac{{{t} - {s_y}}}{{0 - ({m})}} = {gst}",
-                rf"m_{{VR}} = -\frac{{1}}{{m_{{ST}}}} = {vg_l}",
-                rf"0 = ({vg_l})({r}) + c \Rightarrow {vr_eq}",
-            ],
-            auto_marks=2,
-            part="VR",
-        ),
-        SubPart(
-            "5",
-            rf"Hence, show that the coordinates of $V$ are $({vx_l};{vy_l})$.",
-            2,
-            [
-                rf"ST:\ y = {gst}x + {t}",
-                rf"{gst}x + {t} = {vg_l}x {'+' if vc >= 0 else '-'} "
-                rf"{sympy.latex(abs(vc))} \Rightarrow V = ({vx_l};{vy_l})",
-            ],
-            auto_marks=0,
-            part="V",
-        ),
-        SubPart(
-            "6",
-            r"If $R'$ is the reflection of $R$ about the line $x = 0$, calculate "
-            r"the area of $RVTR'$.",
-            5,
-            [
-                rf"R' = ({rr};0)",
-                rf"\text{{area}} = \tfrac12\left|\,x_R(y_V - y_{{R'}}) + \cdots"
-                rf"\,\right| = {area_l}",
-            ],
-            auto_marks=2,
-            part="area",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _srt_values(params)
     return ProblemCard(
         instruction=(
             r"In $\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left "
             r"of $R$. $T$ lies on the $y$-axis and $S = "
-            rf"(m;{s_y})$. The equation of $RT$ is ${kc}x - y + {t} = 0$."
+            rf"(m;{v.s_y})$. The equation of $RT$ is ${v.kc}x - y + {v.t} = 0$."
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(SRT_PARTS, v, detail),
         graph_svg=_srt_scene(params),
     )
+
+
+@dataclass(frozen=True)
+class _SrtValues:
+    """The values the SRT stem shares with its parts."""
+
+    kc: str  # RT: kx − y + t = 0, with k printed as a coefficient (blank when 1)
+    r: int  # R = (r; 0)
+    t: int  # T = (0; t)
+    s_y: int  # S = (m; s_y)
+    m: int
+    p_c: int  # the given ratio q(RT)² = p(SR)²
+    q_c: int
+    rt2: int  # (RT)²
+    sr2: int  # (SR)²
+    rt: sympy.Expr  # RT in surd form
+    grad_st: sympy.Rational
+    vg: sympy.Rational  # VR's gradient
+    vc: sympy.Rational  # VR's y-intercept
+    vx: sympy.Rational  # V
+    vy: sympy.Rational
+    area: sympy.Rational  # area of RVTR′
+    rr: int  # x of R′, R reflected in x = 0
+
+
+def _srt_values(params: dict) -> _SrtValues:
+    k = params["k"]
+    return _SrtValues(
+        kc="" if k == 1 else str(k),
+        r=params["r"],
+        t=params["t"],
+        s_y=params["s_y"],
+        m=params["m"],
+        p_c=params["p_coef"],
+        q_c=params["q_coef"],
+        rt2=params["rt2"],
+        sr2=params["sr2"],
+        rt=params["answer_RT"],
+        grad_st=params["grad_st"],
+        vg=params["answer_VR_gradient"],
+        vc=params["answer_VR_intercept"],
+        vx=params["answer_Vx"],
+        vy=params["answer_Vy"],
+        area=params["answer_area"],
+        rr=params["r_refl"],
+    )
+
+
+def _srt_r(v: _SrtValues) -> PartText:
+    kc, r, t = v.kc, v.r, v.t
+    return PartText(
+        r"Calculate the coordinates of $R$.",
+        [rf"y = 0:\ {kc}x + {t} = 0 \Rightarrow x = {r} \Rightarrow R = ({r};0)"],
+    )
+
+
+def _srt_rt(v: _SrtValues) -> PartText:
+    r, t = v.r, v.t
+    return PartText(
+        r"Calculate the length of $RT$. Leave your answer in surd form.",
+        [
+            rf"T = (0;{t})",
+            rf"RT = \sqrt{{({r})^2 + ({t})^2}} = \sqrt{{{v.rt2}}} = "
+            rf"{sympy.latex(v.rt)}",
+        ],
+    )
+
+
+def _srt_m(v: _SrtValues) -> PartText:
+    r, m, s_y, sr2 = v.r, v.m, v.s_y, v.sr2
+    # squared lengths are bracketed, (RT)^2 not RT^2 (which reads as R·T²), and a
+    # unit coefficient prints as nothing, never "1(RT)^2"
+    qc = "" if v.q_c == 1 else str(v.q_c)
+    pc = "" if v.p_c == 1 else str(v.p_c)
+    q_rt2 = str(v.rt2) if v.q_c == 1 else rf"{v.q_c}({v.rt2})"
+    diff = sr2 - s_y**2
+    other_m = 2 * r - m
+    return PartText(
+        rf"If it is also given that ${qc}(RT)^2 = {pc}(SR)^2$, calculate the "
+        r"value of $m$.",
+        [
+            rf"{qc}(RT)^2 = {pc}(SR)^2:\ {q_rt2} = {pc}(SR)^2 "
+            rf"\Rightarrow (SR)^2 = {sr2}",
+            rf"(m - ({r}))^2 + {s_y}^2 = {sr2} \Rightarrow (m - ({r}))^2 = {diff}",
+            rf"m = {m} \text{{ or }} m = {other_m};\ "
+            rf"S \text{{ left of }} R \Rightarrow m = {m}",
+        ],
+    )
+
+
+def _srt_vr(v: _SrtValues) -> PartText:
+    gst, vg_l, vc = sympy.latex(v.grad_st), sympy.latex(v.vg), v.vc
+    vr_eq = rf"y = {vg_l}x {'+' if vc >= 0 else '-'} {sympy.latex(abs(vc))}"
+    return PartText(
+        r"$V$ lies on $ST$ such that $VR \perp ST$. Determine the equation of "
+        r"$VR$ in the form $y = mx + c$.",
+        [
+            rf"m_{{ST}} = \frac{{{v.t} - {v.s_y}}}{{0 - ({v.m})}} = {gst}",
+            rf"m_{{VR}} = -\frac{{1}}{{m_{{ST}}}} = {vg_l}",
+            rf"0 = ({vg_l})({v.r}) + c \Rightarrow {vr_eq}",
+        ],
+    )
+
+
+def _srt_v(v: _SrtValues) -> PartText:
+    gst, vg_l, vc, t = sympy.latex(v.grad_st), sympy.latex(v.vg), v.vc, v.t
+    vx_l, vy_l = sympy.latex(v.vx), sympy.latex(v.vy)
+    return PartText(
+        rf"Hence, show that the coordinates of $V$ are $({vx_l};{vy_l})$.",
+        [
+            rf"ST:\ y = {gst}x + {t}",
+            rf"{gst}x + {t} = {vg_l}x {'+' if vc >= 0 else '-'} "
+            rf"{sympy.latex(abs(vc))} \Rightarrow V = ({vx_l};{vy_l})",
+        ],
+    )
+
+
+def _srt_area(v: _SrtValues) -> PartText:
+    return PartText(
+        r"If $R'$ is the reflection of $R$ about the line $x = 0$, calculate "
+        r"the area of $RVTR'$.",
+        [
+            rf"R' = ({v.rr};0)",
+            rf"\text{{area}} = \tfrac12\left|\,x_R(y_V - y_{{R'}}) + \cdots"
+            rf"\,\right| = {sympy.latex(v.area)}",
+        ],
+    )
+
+
+SRT_PARTS = (
+    PartSpec("R", _srt_r, default_marks=2, auto_marks=2),
+    PartSpec("RT", _srt_rt, default_marks=3, auto_marks=2),
+    PartSpec("m", _srt_m, default_marks=4, auto_marks=2),
+    PartSpec("VR", _srt_vr, default_marks=5, auto_marks=2),
+    PartSpec("V", _srt_v, default_marks=2, auto_marks=0),
+    PartSpec("area", _srt_area, default_marks=5, auto_marks=2),
+)
 
 
 def _circle_chain_scene(params: dict) -> str:
