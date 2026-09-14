@@ -5,12 +5,12 @@ mutually exclusive events, expected payout and the digit-count compound.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import sympy
 
-from worksheets.cards import (
-    ProblemCard,
-    SubPart,
-)
+from worksheets.cards import ProblemCard
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _numtex,
     _rand,
@@ -323,16 +323,56 @@ def template_digit_count_exactly_one(params: dict, detail: str = "full") -> Prob
     carries both sub-parts: count those with exactly one digit ``t`` (11.1, casework),
     then the complement probability (11.2). No diagram. Engine-graded auto 1 + 1 = the
     canonical 2; the casework lines and the total/complement setup are hand-marked."""
-    k, t, start, end = params["k"], params["t"], params["start"], params["end"]
-    total, count, prob = params["total"], params["answer_11_1"], params["answer_11_2"]
-    others = params["other_hundreds"]  # hundreds digits other than t
-    k00 = 100 * k
+    v = _digit_count_values(params)
+    return ProblemCard(
+        instruction=(
+            f"Consider the three-digit numbers from ${v.start}$ up to ${v.end}$."
+        ),
+        display_math=rf"\{{{v.start},\ {v.start + 1},\ \dots,\ {v.end}\}}",
+        worked_steps=[],
+        subparts=compose_parts(DIGIT_COUNT_PARTS, v, detail),
+    )
 
+
+@dataclass(frozen=True)
+class _DigitCountValues:
+    """The values the digit-count stem shares with its parts."""
+
+    k: int  # lowest hundreds digit; the range starts at 100k
+    t: int  # the digit counted
+    start: int
+    end: int
+    total: int
+    count: int  # the 11.1 answer
+    prob: sympy.Rational  # the 11.2 answer
+    others: int  # hundreds digits other than t
+    hundreds_can_be_t: bool
+    drop_k00: bool
+
+
+def _digit_count_values(params: dict) -> _DigitCountValues:
+    return _DigitCountValues(
+        k=params["k"],
+        t=params["t"],
+        start=params["start"],
+        end=params["end"],
+        total=params["total"],
+        count=params["answer_11_1"],
+        prob=params["answer_11_2"],
+        others=params["other_hundreds"],
+        hundreds_can_be_t=params["hundreds_can_be_t"],
+        drop_k00=params["drop_k00"],
+    )
+
+
+def _digit_count_count(v: _DigitCountValues) -> PartText:
+    k, t, others = v.k, v.t, v.others
+    k00 = 100 * k
     casework = [
         rf"H \neq {t},\ T = {t},\ U \neq {t}:\ {others}\times 1\times 9 = {9 * others}",
         rf"H \neq {t},\ T \neq {t},\ U = {t}:\ {others}\times 9\times 1 = {9 * others}",
     ]
-    if params["hundreds_can_be_t"]:
+    if v.hundreds_can_be_t:
         opening = (
             rf"\text{{hundreds }} H \in \{{{k}, \dots, 9\}};\ "
             rf"\text{{count over }} [{k00}; 999]"
@@ -347,42 +387,37 @@ def template_digit_count_exactly_one(params: dict, detail: str = "full") -> Prob
             rf"\ \text{{count over }} [{k00}; 999]"
         )
         subtotal = rf"2\times {9 * others} = {18 * others}"
-    if params["drop_k00"]:
-        closing = rf"{subtotal};\ \text{{drop }} {k00}\ (\text{{one }} {t}):\ = {count}"
+    if v.drop_k00:
+        closing = (
+            rf"{subtotal};\ \text{{drop }} {k00}\ (\text{{one }} {t}):\ = {v.count}"
+        )
     else:
         closing = rf"{subtotal}\ ({k00} \text{{ is not counted, so none to drop}})"
-
-    subparts = [
-        SubPart(
-            "1",
-            f"How many of these numbers have EXACTLY one digit equal to ${t}$?",
-            4,
-            [opening, *casework, closing],
-            auto_marks=1,
-            part="count",
-        ),
-        SubPart(
-            "2",
-            "Calculate the probability that a number chosen from this range does "
-            "NOT satisfy the condition in 11.1.",
-            3,
-            [
-                rf"\text{{numbers from }} {start} \text{{ to }} {end}:\ "
-                rf"{end} - {start} + 1 = {total}",
-                rf"P(\text{{not}}) = \frac{{{total} - {count}}}{{{total}}} = "
-                rf"{sympy.latex(prob)} \approx {_numtex(round(float(prob), 2))}",
-            ],
-            auto_marks=1,
-            part="complement_probability",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
-    return ProblemCard(
-        instruction=f"Consider the three-digit numbers from ${start}$ up to ${end}$.",
-        display_math=rf"\{{{start},\ {start + 1},\ \dots,\ {end}\}}",
-        worked_steps=[],
-        subparts=subparts,
+    return PartText(
+        f"How many of these numbers have EXACTLY one digit equal to ${t}$?",
+        [opening, *casework, closing],
     )
+
+
+def _digit_count_complement(v: _DigitCountValues) -> PartText:
+    return PartText(
+        "Calculate the probability that a number chosen from this range does "
+        "NOT satisfy the condition in 11.1.",
+        [
+            rf"\text{{numbers from }} {v.start} \text{{ to }} {v.end}:\ "
+            rf"{v.end} - {v.start} + 1 = {v.total}",
+            rf"P(\text{{not}}) = \frac{{{v.total} - {v.count}}}{{{v.total}}} = "
+            rf"{sympy.latex(v.prob)} \approx {_numtex(round(float(v.prob), 2))}",
+        ],
+    )
+
+
+DIGIT_COUNT_PARTS = (
+    PartSpec("count", _digit_count_count, default_marks=4, auto_marks=1),
+    PartSpec(
+        "complement_probability",
+        _digit_count_complement,
+        default_marks=3,
+        auto_marks=1,
+    ),
+)
