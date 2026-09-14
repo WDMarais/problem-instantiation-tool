@@ -7,6 +7,7 @@ graph-analysis and 3D-tower compounds (with the tower's wireframe scene).
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 import sympy
 
@@ -21,6 +22,7 @@ from worksheets.cards import (
     ProblemCard,
     SubPart,
 )
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
 
 def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
@@ -238,63 +240,91 @@ def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard
     and a compound-angle value (5.1.3). Engine-graded auto 1+1+1 = the canonical 3
     (the final value of each); the Pythagoras/quadrant/expansion lines are hand-marked.
     No diagram."""
-    adj, opp, hyp = params["adj"], params["opp"], params["hyp"]
-    q = params["quadrant"]
-    cos_l = sympy.latex(params["cos_t"])
-    sin_l = sympy.latex(params["sin_t"])
-    sin2_l = sympy.latex(params["answer_sin2"])
-    red_l = params["reduction_latex"]
-    red_mid = params["reduction_mid_latex"]
-    red_v = sympy.latex(params["answer_reduction"])
-    comp_l = params["compound_latex"]
-    comp_ex = params["compound_expand_latex"]
-    comp_v = sympy.latex(params["answer_compound"])
-
-    subparts = [
-        SubPart(
-            "1",
-            r"Determine, without using a calculator, the value of $\sin^2\theta$.",
-            3,
-            [
-                rf"y^2 = {hyp}^2 - {adj}^2 = {opp**2}\ \Rightarrow\ "
-                rf"\sin\theta = {sin_l}\ (\text{{quadrant }} {q})",
-                rf"\sin^2\theta = {sin2_l}",
-            ],
-            auto_marks=1,
-            part="sin2",
-        ),
-        SubPart(
-            "2",
-            rf"Determine the value of ${red_l}$.",
-            2,
-            [rf"{red_l} = {red_mid} = {red_v}"],
-            auto_marks=1,
-            part="reduction",
-        ),
-        SubPart(
-            "3",
-            rf"Determine the value of ${comp_l}$.",
-            4,
-            [
-                rf"{comp_l} = {comp_ex}",
-                rf"= {comp_v}",
-            ],
-            auto_marks=1,
-            part="compound",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _given_ratio_values(params)
     return ProblemCard(
         instruction=(
-            rf"Given: $\cos\theta = {cos_l}$ where ${params['range_latex']}$."
+            rf"Given: $\cos\theta = {sympy.latex(v.cos_t)}$ where ${v.range_latex}$."
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(GIVEN_RATIO_PARTS, v, detail),
     )
+
+
+@dataclass(frozen=True)
+class _GivenRatioValues:
+    """The values the given-ratio stem shares with its parts."""
+
+    adj: int  # the reference triangle's sides
+    opp: int
+    hyp: int
+    quadrant: int
+    range_latex: str  # θ's interval, as printed in the stem
+    cos_t: sympy.Rational
+    sin_t: sympy.Rational
+    sin2: sympy.Rational  # the 5.1.1 answer
+    reduction_latex: str  # the 5.1.2 expression
+    reduction_mid_latex: str  # its reduced form
+    reduction: sympy.Rational  # the 5.1.2 answer
+    compound_latex: str  # the 5.1.3 expression
+    compound_expand_latex: str  # its expansion
+    compound: sympy.Expr  # the 5.1.3 answer
+
+
+def _given_ratio_values(params: dict) -> _GivenRatioValues:
+    return _GivenRatioValues(
+        adj=params["adj"],
+        opp=params["opp"],
+        hyp=params["hyp"],
+        quadrant=params["quadrant"],
+        range_latex=params["range_latex"],
+        cos_t=params["cos_t"],
+        sin_t=params["sin_t"],
+        sin2=params["answer_sin2"],
+        reduction_latex=params["reduction_latex"],
+        reduction_mid_latex=params["reduction_mid_latex"],
+        reduction=params["answer_reduction"],
+        compound_latex=params["compound_latex"],
+        compound_expand_latex=params["compound_expand_latex"],
+        compound=params["answer_compound"],
+    )
+
+
+def _given_ratio_sin2(v: _GivenRatioValues) -> PartText:
+    return PartText(
+        r"Determine, without using a calculator, the value of $\sin^2\theta$.",
+        [
+            rf"y^2 = {v.hyp}^2 - {v.adj}^2 = {v.opp**2}\ \Rightarrow\ "
+            rf"\sin\theta = {sympy.latex(v.sin_t)}\ (\text{{quadrant }} {v.quadrant})",
+            rf"\sin^2\theta = {sympy.latex(v.sin2)}",
+        ],
+    )
+
+
+def _given_ratio_reduction(v: _GivenRatioValues) -> PartText:
+    red_l = v.reduction_latex
+    return PartText(
+        rf"Determine the value of ${red_l}$.",
+        [rf"{red_l} = {v.reduction_mid_latex} = {sympy.latex(v.reduction)}"],
+    )
+
+
+def _given_ratio_compound(v: _GivenRatioValues) -> PartText:
+    comp_l = v.compound_latex
+    return PartText(
+        rf"Determine the value of ${comp_l}$.",
+        [
+            rf"{comp_l} = {v.compound_expand_latex}",
+            rf"= {sympy.latex(v.compound)}",
+        ],
+    )
+
+
+GIVEN_RATIO_PARTS = (
+    PartSpec("sin2", _given_ratio_sin2, default_marks=3, auto_marks=1),
+    PartSpec("reduction", _given_ratio_reduction, default_marks=2, auto_marks=1),
+    PartSpec("compound", _given_ratio_compound, default_marks=4, auto_marks=1),
+)
 
 
 def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
