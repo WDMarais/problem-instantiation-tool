@@ -18,10 +18,7 @@ from render.geometry import (
 from render.graph import render_trig_graph
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
-from worksheets.cards import (
-    ProblemCard,
-    SubPart,
-)
+from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
 
@@ -334,19 +331,8 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
     is engine-graded — auto 1+1+1+2+3+2 = the canonical 10, no hand-marked method.
     Both curves are drawn for orientation; every answer still follows from the
     equations."""
-    a, q, b = params["a"], params["q"], params["b"]
-    s = params["shift_deg"]
-    c_l = sympy.latex(sympy.Rational(-q, a))
-    bx = "x" if b == 1 else f"{b}x"
-    # f′ = −a sin x; dividing by −a flips the inequality when −a < 0 (a > 0)
-    incr_rel = "<" if a > 0 else ">"
-    # g·f′ = −a·sin(bx)·sin x < 0; dividing by −a flips it when a > 0
-    prod_rel = ">" if a > 0 else "<"
-    prod_lhs = r"\sin^2 x" if b == 1 else rf"\sin {bx}\,\sin x"
-    # a·cos x ≤ −q; dividing by a flips it when a < 0
-    cos_rel = r"\le" if a > 0 else r"\ge"
-    shift_in = rf"\sin(x - {s}^\circ)" if b == 1 else rf"\sin({b}(x - {s}^\circ))"
-    shift_mid = "" if b == 1 else rf" = \sin({bx} - {b * s}^\circ)"
+    v = _trig_graph_values(params)
+    a, q, b = v.a, v.q, v.b
     graph = {
         "curves": [
             {
@@ -370,82 +356,168 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
     }
     svg = render_trig_graph(graph, width=500, height=250)
 
-    subparts = [
-        SubPart(
-            "1",
-            r"Write down the range of $f$.",
-            1,
-            [rf"y \in {params['range_latex']}"],
-            auto_marks=1,
-            part="range",
-        ),
-        SubPart(
-            "2",
-            r"Write down the period of $g$.",
-            1,
-            [rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {360 // b}^\circ"],
-            auto_marks=1,
-            part="period",
-        ),
-        SubPart(
-            "3",
-            r"For which values of $x$ is $f$ increasing?",
-            1,
-            [
-                rf"f'(x) = {-a}\sin x > 0 \Rightarrow \sin x {incr_rel} 0 "
-                rf"\Rightarrow x \in {params['incr_latex']}"
-            ],
-            auto_marks=1,
-            part="increasing",
-        ),
-        SubPart(
-            "4.1",
-            r"Determine the values of $x$ for which $g(x)\cdot f'(x) < 0$.",
-            2,
-            [
-                rf"g\cdot f' = {-a}\,{prod_lhs} < 0 \Rightarrow {prod_lhs} "
-                rf"{prod_rel} 0",
-                rf"x \in {params['prod_latex']}",
-            ],
-            auto_marks=2,
-            part="prod_negative",
-        ),
-        SubPart(
-            "4.2",
-            r"Determine the values of $x$ for which $f(x) \le 0$.",
-            3,
-            [
-                rf"{params['f_latex']} \le 0 \Rightarrow \cos x {cos_rel} {c_l}",
-                rf"x \in {params['fneg_latex']}",
-            ],
-            auto_marks=3,
-            part="f_le_0",
-        ),
-        SubPart(
-            "5",
-            rf"The graph of $g$ is shifted ${s}^\circ$ to the right to obtain $h$. "
-            r"Determine the equation of $h$ in its simplest form.",
-            2,
-            [rf"h(x) = {shift_in}{shift_mid} = {params['shift_latex']}"],
-            auto_marks=2,
-            part="shift",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
     return ProblemCard(
         instruction=(
-            rf"The graphs of $f(x) = {params['f_latex']}$ and "
-            rf"$g(x) = {params['g_latex']}$ are drawn for "
+            rf"The graphs of $f(x) = {v.f_latex}$ and "
+            rf"$g(x) = {v.g_latex}$ are drawn for "
             r"$x \in [-180^\circ;\ 180^\circ]$."
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(TRIG_GRAPH_PARTS, v, detail),
         graph_svg=svg,
     )
+
+
+@dataclass(frozen=True)
+class _TrigGraphValues:
+    """The values the trig-graph stem shares with its parts."""
+
+    a: int  # f(x) = a·cos x + q
+    q: int
+    b: int  # g(x) = sin(bx)
+    bx: str  # g's argument as printed, "x" / "bx"
+    shift: int  # h is g shifted this many degrees to the right
+    f_latex: str
+    g_latex: str
+    range_latex: str  # the part answers, as printed
+    incr_latex: str
+    prod_latex: str
+    fneg_latex: str
+    shift_latex: str
+
+
+def _trig_graph_values(params: dict) -> _TrigGraphValues:
+    b = params["b"]
+    return _TrigGraphValues(
+        a=params["a"],
+        q=params["q"],
+        b=b,
+        bx="x" if b == 1 else f"{b}x",
+        shift=params["shift_deg"],
+        f_latex=params["f_latex"],
+        g_latex=params["g_latex"],
+        range_latex=params["range_latex"],
+        incr_latex=params["incr_latex"],
+        prod_latex=params["prod_latex"],
+        fneg_latex=params["fneg_latex"],
+        shift_latex=params["shift_latex"],
+    )
+
+
+def _trig_graph_range(v: _TrigGraphValues) -> PartText:
+    return PartText(
+        r"Write down the range of $f$.",
+        [rf"y \in {v.range_latex}"],
+    )
+
+
+def _trig_graph_period(v: _TrigGraphValues) -> PartText:
+    b = v.b
+    return PartText(
+        r"Write down the period of $g$.",
+        [rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {360 // b}^\circ"],
+    )
+
+
+def _trig_graph_increasing(v: _TrigGraphValues) -> PartText:
+    a = v.a
+    # f′ = −a sin x; dividing by −a flips the inequality when −a < 0 (a > 0)
+    incr_rel = "<" if a > 0 else ">"
+    return PartText(
+        r"For which values of $x$ is $f$ increasing?",
+        [
+            rf"f'(x) = {-a}\sin x > 0 \Rightarrow \sin x {incr_rel} 0 "
+            rf"\Rightarrow x \in {v.incr_latex}"
+        ],
+    )
+
+
+def _trig_graph_prod_negative(v: _TrigGraphValues) -> PartText:
+    a, b, bx = v.a, v.b, v.bx
+    # g·f′ = −a·sin(bx)·sin x < 0; dividing by −a flips it when a > 0
+    prod_rel = ">" if a > 0 else "<"
+    prod_lhs = r"\sin^2 x" if b == 1 else rf"\sin {bx}\,\sin x"
+    return PartText(
+        r"Determine the values of $x$ for which $g(x)\cdot f'(x) < 0$.",
+        [
+            rf"g\cdot f' = {-a}\,{prod_lhs} < 0 \Rightarrow {prod_lhs} "
+            rf"{prod_rel} 0",
+            rf"x \in {v.prod_latex}",
+        ],
+    )
+
+
+def _trig_graph_f_le_0(v: _TrigGraphValues) -> PartText:
+    a = v.a
+    c_l = sympy.latex(sympy.Rational(-v.q, a))
+    # a·cos x ≤ −q; dividing by a flips it when a < 0
+    cos_rel = r"\le" if a > 0 else r"\ge"
+    return PartText(
+        r"Determine the values of $x$ for which $f(x) \le 0$.",
+        [
+            rf"{v.f_latex} \le 0 \Rightarrow \cos x {cos_rel} {c_l}",
+            rf"x \in {v.fneg_latex}",
+        ],
+    )
+
+
+def _trig_graph_shift(v: _TrigGraphValues) -> PartText:
+    s, b, bx = v.shift, v.b, v.bx
+    shift_in = rf"\sin(x - {s}^\circ)" if b == 1 else rf"\sin({b}(x - {s}^\circ))"
+    shift_mid = "" if b == 1 else rf" = \sin({bx} - {b * s}^\circ)"
+    return PartText(
+        rf"The graph of $g$ is shifted ${s}^\circ$ to the right to obtain $h$. "
+        r"Determine the equation of $h$ in its simplest form.",
+        [rf"h(x) = {shift_in}{shift_mid} = {v.shift_latex}"],
+    )
+
+
+# P2 Q7 numbers its parts 1, 2, 3, 4.1, 4.2, 5, so each states its suffix
+TRIG_GRAPH_PARTS = (
+    PartSpec(
+        "range",
+        _trig_graph_range,
+        default_marks=1,
+        auto_marks=1,
+        suffix="1",
+    ),
+    PartSpec(
+        "period",
+        _trig_graph_period,
+        default_marks=1,
+        auto_marks=1,
+        suffix="2",
+    ),
+    PartSpec(
+        "increasing",
+        _trig_graph_increasing,
+        default_marks=1,
+        auto_marks=1,
+        suffix="3",
+    ),
+    PartSpec(
+        "prod_negative",
+        _trig_graph_prod_negative,
+        default_marks=2,
+        auto_marks=2,
+        suffix="4.1",
+    ),
+    PartSpec(
+        "f_le_0",
+        _trig_graph_f_le_0,
+        default_marks=3,
+        auto_marks=3,
+        suffix="4.2",
+    ),
+    PartSpec(
+        "shift",
+        _trig_graph_shift,
+        default_marks=2,
+        auto_marks=2,
+        suffix="5",
+    ),
+)
 
 
 def _trig_3d_scene(params: dict) -> str:
