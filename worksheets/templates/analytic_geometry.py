@@ -17,10 +17,7 @@ from render.cartesian import (
     render_scene,
 )
 from render.cartesian import Point as ScenePoint
-from worksheets.cards import (
-    ProblemCard,
-    SubPart,
-)
+from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _par,
@@ -270,118 +267,8 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
     after the radius grows, and the isosceles angle ÊTM. Auto 1+2+2+0+2+2+2 = the
     canonical 11; the derivations and the "show that p" (11+9-mark split) are
     hand-marked."""
-    a, dx, dy = params["a"], params["dx"], params["dy"]
-    ex, ey, cx = params["ex"], params["ey"], params["cx"]
-    p = int(params["answer_p"])
-    r, delta, r_new = params["radius"], params["delta"], params["r_new"]
-    m_me = sympy.Rational(dy, dx)  # gradient of radius ME
-    m_l = sympy.latex(params["tangent_gradient"])
-    c_l = sympy.latex(params["tangent_c"])
-    dxc_l = sympy.latex(params["d_x"])
-    dm_l = sympy.latex(params["answer_DM"])
-    ms_l = sympy.latex(params["answer_MS"])
-    ms2 = params["ms2"]
-    sx, sy = int(params["answer_Sx"]), int(params["answer_Sy"])
-    region = params["answer_region"]
-    ang = params["answer_angle_etm"]
-    dot = dx * (cx - a) + dy * p
-    wlen2 = (cx - a) ** 2 + p**2
-    reg_sign = ">" if region == "outside" else "<"
-
-    subparts = [
-        SubPart(
-            "1",
-            r"Write down the size of $\hat{CEM}$.",
-            1,
-            [
-                r"EC \text{ tangent},\ ME \text{ radius} \Rightarrow ME \perp EC "
-                r"\Rightarrow \hat{CEM} = 90^\circ"
-            ],
-            auto_marks=1,
-            part="CEM",
-        ),
-        SubPart(
-            "2",
-            r"Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
-            4,
-            [
-                rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {a}}} = {sympy.latex(m_me)}"
-                rf"\Rightarrow m_{{EC}} = {m_l}",
-                rf"{ey} = ({m_l})({ex}) + c \Rightarrow c = {c_l}",
-                rf"y = {m_l}x + {c_l}",
-            ],
-            auto_marks=2,
-            part="tangent",
-        ),
-        SubPart(
-            "3",
-            r"Calculate the length of $DM$.",
-            3,
-            [
-                rf"y = 0:\ {m_l}x + {c_l} = 0 \Rightarrow D = ({dxc_l};0)",
-                rf"DM = \left|{a} - ({dxc_l})\right| = {dm_l}",
-            ],
-            auto_marks=2,
-            part="DM",
-        ),
-        SubPart(
-            "4",
-            rf"$C({cx};p)$ lies on the tangent. Show that $p = {p}$.",
-            1,
-            [rf"p = ({m_l})({cx}) + {c_l} = {p}"],
-            auto_marks=0,
-            part="p",
-        ),
-        SubPart(
-            "5",
-            r"Calculate the coordinates of $S$ if $SEMC$ is a parallelogram and "
-            r"$x_S < 0$.",
-            3,
-            [
-                rf"\vec{{S}} = \vec{{E}} - \vec{{M}} + \vec{{C}} "
-                rf"= ({ex} - {a} + {_par(cx)};\ {ey} + {_par(p)})",
-                rf"S = ({sx};{sy})",
-            ],
-            auto_marks=2,
-            part="S",
-        ),
-        SubPart(
-            "6",
-            rf"If the radius of the circle is increased by {delta} units, determine "
-            r"whether $S$ lies inside or outside the new circle. Support your answer "
-            r"with the necessary calculations.",
-            3,
-            [
-                rf"r_{{\text{{new}}}} = {r} + {delta} = {r_new}",
-                rf"MS = \sqrt{{({a} - ({sx}))^2 + (0 - ({sy}))^2}} "
-                rf"= \sqrt{{{ms2}}} = {ms_l}",
-                rf"{ms_l} {reg_sign} {r_new} \Rightarrow S \text{{ lies }} "
-                rf"\textbf{{{region}}} \text{{ the new circle}}",
-            ],
-            auto_marks=2,
-            part="S_inside",
-        ),
-        SubPart(
-            "7",
-            r"If $ET$ is drawn, calculate the size of $\hat{ETM}$.",
-            5,
-            [
-                rf"ME = MT = {r}\ (\text{{radii}}) \Rightarrow \triangle EMT "
-                r"\text{ isosceles}",
-                rf"\cos\hat{{EMT}} = \frac{{\vec{{ME}}\cdot\vec{{MC}}}}"
-                rf"{{|\vec{{ME}}||\vec{{MC}}|}} = "
-                rf"\frac{{{dot}}}{{{r}\sqrt{{{wlen2}}}}}",
-                rf"\hat{{ETM}} = \frac{{180^\circ - \hat{{EMT}}}}{{2}} "
-                rf"\approx {ang}^\circ",
-            ],
-            auto_marks=2,
-            part="ETM",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _circle_chain_values(params)
+    a, r, ex, ey, cx = v.a, v.r, v.ex, v.ey, v.cx
     return ProblemCard(
         instruction=(
             rf"$M$ is the centre of the circle $(x - {a})^2 + y^2 = {r * r}$. "
@@ -391,9 +278,169 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(CIRCLE_CHAIN_PARTS, v, detail),
         graph_svg=_circle_chain_scene(params),
     )
+
+
+@dataclass(frozen=True)
+class _CircleChainValues:
+    """The values the circle-and-tangent stem shares with its parts."""
+
+    a: int  # M = (a; 0), the centre
+    r: int  # the radius
+    dx: int  # ME = (dx; dy), the radius to E
+    dy: int
+    ex: int  # E, the point of tangency
+    ey: int
+    cx: int  # C = (cx; p), on the tangent
+    p: int
+    m: sympy.Rational  # the tangent EC: y = mx + c
+    c: sympy.Rational
+    d_x: sympy.Rational  # D, where the tangent cuts the x-axis
+    dm: sympy.Rational  # the length DM
+    sx: int  # S, the parallelogram point
+    sy: int
+    delta: int  # the radius grows by delta, to r_new
+    r_new: int
+    ms2: int  # (MS)²
+    ms: sympy.Expr  # MS in surd form
+    region: str  # S lies "inside" / "outside" the new circle
+    angle_etm: float  # ÊTM, in degrees
+
+
+def _circle_chain_values(params: dict) -> _CircleChainValues:
+    return _CircleChainValues(
+        a=params["a"],
+        r=params["radius"],
+        dx=params["dx"],
+        dy=params["dy"],
+        ex=params["ex"],
+        ey=params["ey"],
+        cx=params["cx"],
+        p=int(params["answer_p"]),
+        m=params["tangent_gradient"],
+        c=params["tangent_c"],
+        d_x=params["d_x"],
+        dm=params["answer_DM"],
+        sx=int(params["answer_Sx"]),
+        sy=int(params["answer_Sy"]),
+        delta=params["delta"],
+        r_new=params["r_new"],
+        ms2=params["ms2"],
+        ms=params["answer_MS"],
+        region=params["answer_region"],
+        angle_etm=params["answer_angle_etm"],
+    )
+
+
+def _circle_chain_cem(v: _CircleChainValues) -> PartText:
+    return PartText(
+        r"Write down the size of $\hat{CEM}$.",
+        [
+            r"EC \text{ tangent},\ ME \text{ radius} \Rightarrow ME \perp EC "
+            r"\Rightarrow \hat{CEM} = 90^\circ"
+        ],
+    )
+
+
+def _circle_chain_tangent(v: _CircleChainValues) -> PartText:
+    a, ex, ey = v.a, v.ex, v.ey
+    m_me = sympy.Rational(v.dy, v.dx)  # gradient of radius ME
+    m_l, c_l = sympy.latex(v.m), sympy.latex(v.c)
+    return PartText(
+        r"Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
+        [
+            rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {a}}} = {sympy.latex(m_me)}"
+            rf"\Rightarrow m_{{EC}} = {m_l}",
+            rf"{ey} = ({m_l})({ex}) + c \Rightarrow c = {c_l}",
+            rf"y = {m_l}x + {c_l}",
+        ],
+    )
+
+
+def _circle_chain_dm(v: _CircleChainValues) -> PartText:
+    a = v.a
+    m_l, c_l = sympy.latex(v.m), sympy.latex(v.c)
+    dxc_l, dm_l = sympy.latex(v.d_x), sympy.latex(v.dm)
+    return PartText(
+        r"Calculate the length of $DM$.",
+        [
+            rf"y = 0:\ {m_l}x + {c_l} = 0 \Rightarrow D = ({dxc_l};0)",
+            rf"DM = \left|{a} - ({dxc_l})\right| = {dm_l}",
+        ],
+    )
+
+
+def _circle_chain_p(v: _CircleChainValues) -> PartText:
+    cx, p = v.cx, v.p
+    m_l, c_l = sympy.latex(v.m), sympy.latex(v.c)
+    return PartText(
+        rf"$C({cx};p)$ lies on the tangent. Show that $p = {p}$.",
+        [rf"p = ({m_l})({cx}) + {c_l} = {p}"],
+    )
+
+
+def _circle_chain_s(v: _CircleChainValues) -> PartText:
+    a, ex, ey, cx, p, sx, sy = v.a, v.ex, v.ey, v.cx, v.p, v.sx, v.sy
+    return PartText(
+        r"Calculate the coordinates of $S$ if $SEMC$ is a parallelogram and "
+        r"$x_S < 0$.",
+        [
+            rf"\vec{{S}} = \vec{{E}} - \vec{{M}} + \vec{{C}} "
+            rf"= ({ex} - {a} + {_par(cx)};\ {ey} + {_par(p)})",
+            rf"S = ({sx};{sy})",
+        ],
+    )
+
+
+def _circle_chain_s_inside(v: _CircleChainValues) -> PartText:
+    a, r, delta, r_new, sx, sy = v.a, v.r, v.delta, v.r_new, v.sx, v.sy
+    ms2, region = v.ms2, v.region
+    ms_l = sympy.latex(v.ms)
+    reg_sign = ">" if region == "outside" else "<"
+    return PartText(
+        rf"If the radius of the circle is increased by {delta} units, determine "
+        r"whether $S$ lies inside or outside the new circle. Support your answer "
+        r"with the necessary calculations.",
+        [
+            rf"r_{{\text{{new}}}} = {r} + {delta} = {r_new}",
+            rf"MS = \sqrt{{({a} - ({sx}))^2 + (0 - ({sy}))^2}} "
+            rf"= \sqrt{{{ms2}}} = {ms_l}",
+            rf"{ms_l} {reg_sign} {r_new} \Rightarrow S \text{{ lies }} "
+            rf"\textbf{{{region}}} \text{{ the new circle}}",
+        ],
+    )
+
+
+def _circle_chain_etm(v: _CircleChainValues) -> PartText:
+    a, r, cx, p = v.a, v.r, v.cx, v.p
+    dot = v.dx * (cx - a) + v.dy * p
+    wlen2 = (cx - a) ** 2 + p**2
+    ang = v.angle_etm
+    return PartText(
+        r"If $ET$ is drawn, calculate the size of $\hat{ETM}$.",
+        [
+            rf"ME = MT = {r}\ (\text{{radii}}) \Rightarrow \triangle EMT "
+            r"\text{ isosceles}",
+            rf"\cos\hat{{EMT}} = \frac{{\vec{{ME}}\cdot\vec{{MC}}}}"
+            rf"{{|\vec{{ME}}||\vec{{MC}}|}} = "
+            rf"\frac{{{dot}}}{{{r}\sqrt{{{wlen2}}}}}",
+            rf"\hat{{ETM}} = \frac{{180^\circ - \hat{{EMT}}}}{{2}} "
+            rf"\approx {ang}^\circ",
+        ],
+    )
+
+
+CIRCLE_CHAIN_PARTS = (
+    PartSpec("CEM", _circle_chain_cem, default_marks=1, auto_marks=1),
+    PartSpec("tangent", _circle_chain_tangent, default_marks=4, auto_marks=2),
+    PartSpec("DM", _circle_chain_dm, default_marks=3, auto_marks=2),
+    PartSpec("p", _circle_chain_p, default_marks=1, auto_marks=0),
+    PartSpec("S", _circle_chain_s, default_marks=3, auto_marks=2),
+    PartSpec("S_inside", _circle_chain_s_inside, default_marks=3, auto_marks=2),
+    PartSpec("ETM", _circle_chain_etm, default_marks=5, auto_marks=2),
+)
 
 
 # ── analytic geometry (ladder 7) ──────────────────────────────────────────────
