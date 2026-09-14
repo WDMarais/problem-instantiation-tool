@@ -28,26 +28,30 @@ class PartText:
 @dataclass(frozen=True)
 class PartSpec:
     """One sub-part of a compound. ``key`` is the ``"part"`` tag its verifier steps
-    carry; ``render`` turns the compound's shared values into its text."""
+    carry; ``render`` turns the compound's shared values into its text. ``suffix``
+    numbers it explicitly (e.g. ``"4.1"``); left unset, it is numbered by
+    position."""
 
     key: str
     render: Callable[[Any], PartText]
     default_marks: int  # headline marks
     auto_marks: int  # engine-graded portion (0..default_marks)
+    suffix: str | None = None  # printed number; None → its 1-based position
 
 
 def compose_parts(
     parts: tuple[PartSpec, ...], values: Any, detail: str
 ) -> list[SubPart]:
-    """Render ``parts`` in order, numbered 1, 2, …; a ``detail`` other than
-    ``"full"`` keeps only each part's last memo step."""
+    """Render ``parts`` in order, each numbered by its ``suffix`` or else its
+    1-based position; a ``detail`` other than ``"full"`` keeps only each part's
+    last memo step."""
     subparts = []
     for i, spec in enumerate(parts, start=1):
         text = spec.render(values)
         memo = text.memo_steps if detail == "full" else text.memo_steps[-1:]
         subparts.append(
             SubPart(
-                str(i),
+                spec.suffix if spec.suffix is not None else str(i),
                 text.instruction,
                 spec.default_marks,
                 memo,
