@@ -36,10 +36,10 @@ import subprocess
 import tempfile
 from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from problem_instantiation_tool.engine import Engine
+from problem_instantiation_tool.engine import Engine, select_part_steps
 from problem_instantiation_tool.registry import InMemoryRegistry
 from render.euclid_theorems import svg_for as _theorem_svg
 from worksheets.generate import (
@@ -94,8 +94,25 @@ class StaticPool:
 
 
 @dataclass(frozen=True)
+class PartPick:
+    """One sub-part a compound slot asks for. ``key`` names the part (its verifier
+    steps' ``"part"`` tag). ``marks`` is this paper's headline for it — another
+    year may give 3 where 2025 gave 2 — defaulting to the part's own; ``suffix``
+    numbers it (e.g. ``"4.1"``), defaulting to its 1-based position among the
+    picks."""
+
+    key: str
+    marks: int | None = None
+    suffix: str | None = None
+
+
+@dataclass(frozen=True)
 class PaperSlot:
     """One numbered exam item. Exactly one of ``problem_id`` / ``static`` is set.
+
+    On a compound slot, ``parts`` picks which sub-parts the paper asks, in its
+    order — each a bare key or a ``PartPick``. ``None`` asks every part in the
+    compound's default order and numbering.
 
     ``marks`` is the paper's headline part-mark — the number the page prints. The
     generator's own ``verifier_spec`` total is the *canonical* marking scheme: the
@@ -120,12 +137,22 @@ class PaperSlot:
     )
     static: StaticContent | StaticPool | None = None  # resistant passthrough (or pool)
     auto_marks: int | None = None  # engine-graded portion; None → = generator total
+    parts: tuple[str | PartPick, ...] | None = None  # compound pick; None → all
 
     def __post_init__(self) -> None:
         if (self.problem_id is None) == (self.static is None):
             raise ValueError(
                 f"slot {self.number}: set exactly one of problem_id / static"
             )
+        if self.parts is not None:
+            if self.static is not None:
+                raise ValueError(
+                    f"slot {self.number}: parts is meaningless on a static slot"
+                )
+            if not self.parts:
+                raise ValueError(
+                    f"slot {self.number}: parts, when given, picks at least one"
+                )
         if self.auto_marks is not None:
             if self.static is not None:
                 raise ValueError(
@@ -178,15 +205,75 @@ class RenderedSlot:
         return self.slot.marks - self.auto_marks
 
 
+def _picks(slot) -> list[PartPick]:
+    """``slot.parts`` with each bare key read as a default ``PartPick``."""
+    return [PartPick(p) if isinstance(p, str) else p for p in slot.parts]
+
+
+def _pick_subparts(slot, subparts) -> list:
+    """The sub-parts ``slot.parts`` asks for, in its order, each with the pick's
+    marks (default: the part's own) and number (default: its 1-based position
+    among the picks — a part's own suffix is its default paper's numbering, not
+    this one's). Raises for a repeated or unknown key, a pick worth no marks, or
+    one worth fewer marks than the engine grades."""
+    by_key = {sp.part: sp for sp in subparts}
+    keys = [p.key for p in _picks(slot)]
+    repeated = sorted({k for k in keys if keys.count(k) > 1})
+    if repeated:
+        raise ValueError(f"slot {slot.number}: parts {repeated} picked more than once")
+    unknown = [k for k in keys if k not in by_key]
+    if unknown:
+        raise ValueError(
+            f"slot {slot.number}: {slot.problem_id} has no parts {unknown}; its "
+            f"parts are {list(by_key)}"
+        )
+    picked = []
+    for i, pick in enumerate(_picks(slot), start=1):
+        sp = by_key[pick.key]
+        marks = sp.marks if pick.marks is None else pick.marks
+        if marks <= 0:
+            raise ValueError(
+                f"slot {slot.number}: part {pick.key!r} picked for {marks} marks — "
+                f"a pick must be worth something"
+            )
+        if marks < sp.auto_marks:
+            raise ValueError(
+                f"slot {slot.number}: part {pick.key!r} picked for {marks} marks, "
+                f"but the engine grades {sp.auto_marks} of it"
+            )
+        suffix = pick.suffix if pick.suffix is not None else str(i)
+        picked.append(replace(sp, suffix=suffix, marks=marks))
+    return picked
+
+
+def _picked_marks(problem, slot) -> int:
+    """The canonical total over ``slot``'s picked parts: the marks on the verifier
+    steps the engine keeps for them (``select_part_steps``). A picked part with no
+    steps — wholly hand-marked — adds nothing."""
+    spec = problem.verifier_spec
+    tagged = {s.get("part") for s in (spec if isinstance(spec, list) else [spec])}
+    graded = list(dict.fromkeys(p.key for p in _picks(slot) if p.key in tagged))
+    if not graded:
+        return 0
+    return sum(
+        int(s.get("marks_possible", 1)) for s in select_part_steps(problem, graded)
+    )
+
+
 def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
     """Expand one compound (shared-stem) slot into a stem RenderedSlot (instruction +
     diagram, no marks) followed by one RenderedSlot per sub-part, all from the single
-    instantiation ``card``. The honest mark split is enforced across the sub-parts:
-    every sub-part's ``auto_marks`` sums to the generator's canonical verifier total
-    (a checkable claim about what the engine grades), and the headline ``marks`` sum
-    to the slot's declared total — the compound analogue of the per-slot check."""
-    auto_sum = sum(sp.auto_marks for sp in card.subparts)
-    marks_sum = sum(sp.marks for sp in card.subparts)
+    instantiation ``card``. ``slot.parts`` picks which sub-parts appear
+    (``_pick_subparts``); ``gen_marks`` is then the picked parts' canonical total.
+    The honest mark split is enforced across the sub-parts: every sub-part's
+    ``auto_marks`` sums to the generator's canonical verifier total (a checkable
+    claim about what the engine grades), and the headline ``marks`` sum to the
+    slot's declared total — the compound analogue of the per-slot check."""
+    subparts = card.subparts
+    if slot.parts is not None:
+        subparts = _pick_subparts(slot, subparts)
+    auto_sum = sum(sp.auto_marks for sp in subparts)
+    marks_sum = sum(sp.marks for sp in subparts)
     if gen_marks is not None and auto_sum != gen_marks:
         raise ValueError(
             f"slot {slot.number}: sub-part auto_marks sum {auto_sum} ≠ generator's "
@@ -208,7 +295,7 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
         is_stem=True,
     )
     rendered = [stem]
-    for sp in card.subparts:
+    for sp in subparts:
         rendered.append(
             RenderedSlot(
                 slot=PaperSlot(
@@ -254,8 +341,15 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
             card = _generate_cards(engine, entry, rng, 1, 1)[0]
             gen_marks = _problem_marks(entry.problem)
             if card.subparts:  # compound (shared stem) → expand into stem + sub-slots
+                if slot.parts is not None:
+                    gen_marks = _picked_marks(entry.problem, slot)
                 out.extend(_expand_compound(slot, card, gen_marks))
                 continue
+            if slot.parts is not None:
+                raise ValueError(
+                    f"slot {slot.number}: {slot.problem_id} is not a compound, so it "
+                    f"has no parts to pick"
+                )
             warn = None
             if slot.auto_marks is not None:
                 if gen_marks is not None and slot.auto_marks != gen_marks:
