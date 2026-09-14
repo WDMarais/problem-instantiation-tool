@@ -59,6 +59,20 @@ class ScopeViolationError(ProblemEngineError):
         self.seed = seed
 
 
+class PartFilterError(ProblemEngineError):
+    """An instance was asked to grade only some parts of a compound, but its
+    verifier steps can't be filtered to them: no parts were asked for, a part was
+    asked for twice or tags no step, a step carries no ``"part"`` tag, or a step
+    refers to others by index (``depends_on``, gap-fill ``blank_steps``), which a
+    filter would break. The fix is in the request or the step tags; the filter
+    never guesses which steps a part owns."""
+
+    def __init__(self, problem_id: str, reason: str) -> None:
+        super().__init__(f"{problem_id}: {reason}")
+        self.problem_id = problem_id
+        self.reason = reason
+
+
 class CanonicalResolutionError(ProblemEngineError):
     """A verifier step could not determine its canonical answer from the params:
     no ``param_key``, no conventional answer key (``answer``/``correct``), and the
