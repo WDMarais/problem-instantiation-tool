@@ -10,6 +10,8 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.analytic_geometry_srt import problem as analytic_geometry_srt
+from content.examples.circle_tangent_chain import problem as circle_tangent_chain
 from render.cartesian import (
     CartesianScene,
     Circle,
@@ -77,7 +79,7 @@ def template_analytic_geometry_srt(params: dict, detail: str = "full") -> Proble
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(SRT_PARTS, v, detail),
+        subparts=compose_parts(SRT_PARTS, analytic_geometry_srt, v, detail),
         graph_svg=_srt_scene(params),
     )
 
@@ -210,12 +212,12 @@ def _srt_area(v: _SrtValues) -> PartText:
 
 
 SRT_PARTS = (
-    PartSpec("R", _srt_r, default_marks=2, auto_marks=2),
-    PartSpec("RT", _srt_rt, default_marks=3, auto_marks=2),
-    PartSpec("m", _srt_m, default_marks=4, auto_marks=2),
-    PartSpec("VR", _srt_vr, default_marks=5, auto_marks=2),
-    PartSpec("V", _srt_v, default_marks=2, auto_marks=0),
-    PartSpec("area", _srt_area, default_marks=5, auto_marks=2),
+    PartSpec("R", _srt_r, default_marks=2),
+    PartSpec("RT", _srt_rt, default_marks=3),
+    PartSpec("m", _srt_m, default_marks=4),
+    PartSpec("VR", _srt_vr, default_marks=5),
+    PartSpec("V", _srt_v, default_marks=2),
+    PartSpec("area", _srt_area, default_marks=5),
 )
 
 
@@ -278,7 +280,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(CIRCLE_CHAIN_PARTS, v, detail),
+        subparts=compose_parts(CIRCLE_CHAIN_PARTS, circle_tangent_chain, v, detail),
         graph_svg=_circle_chain_scene(params),
     )
 
@@ -433,13 +435,13 @@ def _circle_chain_etm(v: _CircleChainValues) -> PartText:
 
 
 CIRCLE_CHAIN_PARTS = (
-    PartSpec("CEM", _circle_chain_cem, default_marks=1, auto_marks=1),
-    PartSpec("tangent", _circle_chain_tangent, default_marks=4, auto_marks=2),
-    PartSpec("DM", _circle_chain_dm, default_marks=3, auto_marks=2),
-    PartSpec("p", _circle_chain_p, default_marks=1, auto_marks=0),
-    PartSpec("S", _circle_chain_s, default_marks=3, auto_marks=2),
-    PartSpec("S_inside", _circle_chain_s_inside, default_marks=3, auto_marks=2),
-    PartSpec("ETM", _circle_chain_etm, default_marks=5, auto_marks=2),
+    PartSpec("CEM", _circle_chain_cem, default_marks=1),
+    PartSpec("tangent", _circle_chain_tangent, default_marks=4),
+    PartSpec("DM", _circle_chain_dm, default_marks=3),
+    PartSpec("p", _circle_chain_p, default_marks=1),
+    PartSpec("S", _circle_chain_s, default_marks=3),
+    PartSpec("S_inside", _circle_chain_s_inside, default_marks=3),
+    PartSpec("ETM", _circle_chain_etm, default_marks=5),
 )
 
 

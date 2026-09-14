@@ -9,6 +9,8 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.premium_increase_analysis import premium_increase_analysis
+from content.examples.regression_line import regression_line
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -109,7 +111,9 @@ def template_premium_increase_analysis(
         ),
         display_math=_dataset_latex(params["data"], per_row=5),  # 3 × 5: fits A5
         worked_steps=[],
-        subparts=compose_parts(PREMIUM_PARTS, _premium_values(params), detail),
+        subparts=compose_parts(
+            PREMIUM_PARTS, premium_increase_analysis, _premium_values(params), detail
+        ),
     )
 
 
@@ -209,10 +213,10 @@ def _premium_k(v: _PremiumValues) -> PartText:
 
 
 PREMIUM_PARTS = (
-    PartSpec("mean", _premium_mean, default_marks=2, auto_marks=1),
-    PartSpec("stddev", _premium_stddev, default_marks=1, auto_marks=1),
-    PartSpec("within_1sd", _premium_within_1sd, default_marks=2, auto_marks=1),
-    PartSpec("k", _premium_k, default_marks=4, auto_marks=1),
+    PartSpec("mean", _premium_mean, default_marks=2),
+    PartSpec("stddev", _premium_stddev, default_marks=1),
+    PartSpec("within_1sd", _premium_within_1sd, default_marks=2),
+    PartSpec("k", _premium_k, default_marks=4),
 )
 
 
@@ -289,7 +293,7 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math=params["table_latex"],
         worked_steps=[],
-        subparts=compose_parts(REGRESSION_PARTS, v, detail),
+        subparts=compose_parts(REGRESSION_PARTS, regression_line, v, detail),
     )
 
 
@@ -365,14 +369,13 @@ def _regression_intercept_reason(v: _RegressionValues) -> PartText:
 
 
 REGRESSION_PARTS = (
-    PartSpec("scatter", _regression_scatter, default_marks=3, auto_marks=0),
-    PartSpec("line", _regression_line_part, default_marks=3, auto_marks=2),
-    PartSpec("r", _regression_r, default_marks=1, auto_marks=1),
-    PartSpec("predict", _regression_predict, default_marks=2, auto_marks=1),
+    PartSpec("scatter", _regression_scatter, default_marks=3),
+    PartSpec("line", _regression_line_part, default_marks=3),
+    PartSpec("r", _regression_r, default_marks=1),
+    PartSpec("predict", _regression_predict, default_marks=2),
     PartSpec(
         "intercept_reason",
         _regression_intercept_reason,
         default_marks=1,
-        auto_marks=0,
     ),
 )

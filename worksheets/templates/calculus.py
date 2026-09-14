@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.cubic_shared_analysis import cubic_shared_analysis
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -242,7 +243,7 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
             r"\end{aligned}"
         ),
         worked_steps=[],
-        subparts=compose_parts(CUBIC_PARTS, v, detail),
+        subparts=compose_parts(CUBIC_PARTS, cubic_shared_analysis, v, detail),
     )
 
 
@@ -361,9 +362,9 @@ def _cubic_max_distance(v: _CubicValues) -> PartText:
 
 
 CUBIC_PARTS = (
-    PartSpec("k", _cubic_k, default_marks=2, auto_marks=0),
-    PartSpec("turning_points", _cubic_turning_points, default_marks=4, auto_marks=2),
-    PartSpec("concavity", _cubic_concavity, default_marks=2, auto_marks=1),
-    PartSpec("sketch", _cubic_sketch, default_marks=4, auto_marks=0),
-    PartSpec("max_distance", _cubic_max_distance, default_marks=6, auto_marks=2),
+    PartSpec("k", _cubic_k, default_marks=2),
+    PartSpec("turning_points", _cubic_turning_points, default_marks=4),
+    PartSpec("concavity", _cubic_concavity, default_marks=2),
+    PartSpec("sketch", _cubic_sketch, default_marks=4),
+    PartSpec("max_distance", _cubic_max_distance, default_marks=6),
 )

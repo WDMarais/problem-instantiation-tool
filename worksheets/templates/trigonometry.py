@@ -11,6 +11,9 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.trig_3d_tower import problem as trig_3d_tower
+from content.examples.trig_given_ratio import trig_given_ratio
+from content.examples.trig_graph_analysis import trig_graph_analysis
 from render.geometry import (
     Angle,
     Segment,
@@ -244,7 +247,7 @@ def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(GIVEN_RATIO_PARTS, v, detail),
+        subparts=compose_parts(GIVEN_RATIO_PARTS, trig_given_ratio, v, detail),
     )
 
 
@@ -318,9 +321,9 @@ def _given_ratio_compound(v: _GivenRatioValues) -> PartText:
 
 
 GIVEN_RATIO_PARTS = (
-    PartSpec("sin2", _given_ratio_sin2, default_marks=3, auto_marks=1),
-    PartSpec("reduction", _given_ratio_reduction, default_marks=2, auto_marks=1),
-    PartSpec("compound", _given_ratio_compound, default_marks=4, auto_marks=1),
+    PartSpec("sin2", _given_ratio_sin2, default_marks=3),
+    PartSpec("reduction", _given_ratio_reduction, default_marks=2),
+    PartSpec("compound", _given_ratio_compound, default_marks=4),
 )
 
 
@@ -364,7 +367,7 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(TRIG_GRAPH_PARTS, v, detail),
+        subparts=compose_parts(TRIG_GRAPH_PARTS, trig_graph_analysis, v, detail),
         graph_svg=svg,
     )
 
@@ -479,42 +482,36 @@ TRIG_GRAPH_PARTS = (
         "range",
         _trig_graph_range,
         default_marks=1,
-        auto_marks=1,
         suffix="1",
     ),
     PartSpec(
         "period",
         _trig_graph_period,
         default_marks=1,
-        auto_marks=1,
         suffix="2",
     ),
     PartSpec(
         "increasing",
         _trig_graph_increasing,
         default_marks=1,
-        auto_marks=1,
         suffix="3",
     ),
     PartSpec(
         "prod_negative",
         _trig_graph_prod_negative,
         default_marks=2,
-        auto_marks=2,
         suffix="4.1",
     ),
     PartSpec(
         "f_le_0",
         _trig_graph_f_le_0,
         default_marks=3,
-        auto_marks=3,
         suffix="4.2",
     ),
     PartSpec(
         "shift",
         _trig_graph_shift,
         default_marks=2,
-        auto_marks=2,
         suffix="5",
     ),
 )
@@ -614,7 +611,7 @@ def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(TOWER_PARTS, v, detail),
+        subparts=compose_parts(TOWER_PARTS, trig_3d_tower, v, detail),
         graph_svg=_trig_3d_scene(params),
     )
 
@@ -682,9 +679,9 @@ def _tower_tf(v: _TowerValues) -> PartText:
 
 
 TOWER_PARTS = (
-    PartSpec("AF", _tower_af, default_marks=3, auto_marks=3),
-    PartSpec("show_TF", _tower_show_tf, default_marks=2, auto_marks=0),
-    PartSpec("TF", _tower_tf, default_marks=3, auto_marks=3),
+    PartSpec("AF", _tower_af, default_marks=3),
+    PartSpec("show_TF", _tower_show_tf, default_marks=2),
+    PartSpec("TF", _tower_tf, default_marks=3),
 )
 
 

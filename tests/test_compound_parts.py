@@ -1,15 +1,17 @@
 """
-Compound sub-parts own their verifier steps — step 1 of the composable-compounds
-refactor (docs/composable-compounds-design.md).
+Compound sub-parts own their verifier steps (docs/composable-compounds-design.md).
 
 Every verifier step of a compound generator carries the key of the sub-part it
-grades (``"part"``), and every compound ``SubPart`` names its key. These tests hold
-the tags to today's hand-declared split: over many seeds, a sub-part's tagged steps
-must carry exactly its ``auto_marks``, and the flat verifier chain must run in
-sub-part order (so a picked subset can later be graded as a filtered chain).
+grades (``"part"``), and every compound ``SubPart`` names its key. A sub-part's
+``auto_marks`` is derived from its tagged steps (``part_auto_marks``); the
+compound characterization snapshot pins the resulting split. These tests check
+the derivation and its loud errors, that show-that parts grade nothing the
+question states, and that the flat verifier chain runs in sub-part order (so a
+picked subset can later be graded as a filtered chain).
 """
 
 import re
+from types import SimpleNamespace
 
 import pytest
 from test_compound_characterization import COMPOUND_IDS
@@ -17,6 +19,12 @@ from test_compound_characterization import COMPOUND_IDS
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from worksheets.generate import PROBLEMS, REGISTRY
+from worksheets.templates._compound import (
+    PartSpec,
+    PartTagError,
+    PartText,
+    part_auto_marks,
+)
 
 SEEDS = range(30)
 
@@ -38,23 +46,38 @@ def test_every_step_names_its_part(pid):
     assert not untagged, f"{pid}: verifier steps {untagged} have no part"
 
 
-@pytest.mark.parametrize("pid", COMPOUND_IDS)
-def test_tags_carry_the_declared_auto_marks(pid):
-    steps = _steps(pid)
-    for seed, card in _cards(pid):
-        keys = [sp.part for sp in card.subparts]
-        assert all(keys), f"{pid} seed {seed}: a sub-part has no part key: {keys}"
-        assert len(set(keys)) == len(keys), f"{pid}: duplicate part keys {keys}"
-        orphans = {s["part"] for s in steps} - set(keys)
-        assert not orphans, f"{pid}: steps tagged with no sub-part: {orphans}"
-        for sp in card.subparts:
-            derived = sum(
-                int(s.get("marks_possible", 1)) for s in steps if s["part"] == sp.part
-            )
-            assert derived == sp.auto_marks, (
-                f"{pid} seed {seed} {sp.suffix} ({sp.part}): tagged steps carry "
-                f"{derived} marks, the sub-part declares auto_marks {sp.auto_marks}"
-            )
+def _toy_parts(*keys: str) -> tuple[PartSpec, ...]:
+    return tuple(PartSpec(k, lambda v: PartText("", []), default_marks=3) for k in keys)
+
+
+def _toy_problem(*steps: dict) -> SimpleNamespace:
+    return SimpleNamespace(id="toy", verifier_spec=list(steps))
+
+
+def test_auto_marks_sum_each_parts_tagged_steps():
+    problem = _toy_problem(
+        {"part": "a"},
+        {"part": "a", "marks_possible": 2},
+        {"part": "c", "marks_possible": 1},
+    )
+    assert part_auto_marks(_toy_parts("a", "b", "c"), problem) == {
+        "a": 3,
+        "b": 0,
+        "c": 1,
+    }
+
+
+@pytest.mark.parametrize(
+    "step", [{"part": "z"}, {"kind": "symbolic_equality"}], ids=["orphan", "untagged"]
+)
+def test_a_step_outside_every_part_is_loud(step):
+    with pytest.raises(PartTagError, match="verifier step 1"):
+        part_auto_marks(_toy_parts("a"), _toy_problem({"part": "a"}, step))
+
+
+def test_duplicate_part_keys_are_loud():
+    with pytest.raises(PartTagError, match="duplicate part keys"):
+        part_auto_marks(_toy_parts("a", "a"), _toy_problem({"part": "a"}))
 
 
 _SHOW_THAT = re.compile(r"\bshow that\b", re.IGNORECASE)

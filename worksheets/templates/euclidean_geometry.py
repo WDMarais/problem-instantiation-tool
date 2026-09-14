@@ -8,6 +8,15 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from content.examples.circle_geometry_angle_chase import (
+    problem as circle_geometry_angle_chase,
+)
+from content.examples.cyclic_quad_opposite_angles import (
+    problem as cyclic_quad_opposite_angles,
+)
+from content.examples.tangent_chord_angle_chase import (
+    problem as tangent_chord_angle_chase,
+)
 from render.geometry import (
     Angle,
     GeometryFigure,
@@ -351,7 +360,9 @@ def template_circle_geometry_angle_chase(
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(SAME_SEGMENT_PARTS, v, detail),
+        subparts=compose_parts(
+            SAME_SEGMENT_PARTS, circle_geometry_angle_chase, v, detail
+        ),
         graph_svg=_circle_angle_chase_scene(params),
     )
 
@@ -406,8 +417,8 @@ def _same_segment_central(v: _SameSegmentValues) -> PartText:
 
 
 SAME_SEGMENT_PARTS = (
-    PartSpec("same_segment", _same_segment_x, default_marks=2, auto_marks=2),
-    PartSpec("central", _same_segment_central, default_marks=2, auto_marks=2),
+    PartSpec("same_segment", _same_segment_x, default_marks=2),
+    PartSpec("central", _same_segment_central, default_marks=2),
 )
 
 
@@ -487,7 +498,9 @@ def template_tangent_chord_angle_chase(
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(TANGENT_CHORD_PARTS, v, detail),
+        subparts=compose_parts(
+            TANGENT_CHORD_PARTS, tangent_chord_angle_chase, v, detail
+        ),
         graph_svg=_tangent_chord_scene(params),
     )
 
@@ -542,8 +555,8 @@ def _tangent_chord_central(v: _TangentChordValues) -> PartText:
 
 
 TANGENT_CHORD_PARTS = (
-    PartSpec("tan_chord", _tangent_chord_x, default_marks=2, auto_marks=2),
-    PartSpec("central", _tangent_chord_central, default_marks=2, auto_marks=2),
+    PartSpec("tan_chord", _tangent_chord_x, default_marks=2),
+    PartSpec("central", _tangent_chord_central, default_marks=2),
 )
 
 
@@ -636,7 +649,9 @@ def template_cyclic_quad_opposite_angles(
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(CYCLIC_QUAD_PARTS, v, detail),
+        subparts=compose_parts(
+            CYCLIC_QUAD_PARTS, cyclic_quad_opposite_angles, v, detail
+        ),
         graph_svg=_cyclic_quad_scene(params),
     )
 
@@ -692,6 +707,6 @@ def _cyclic_quad_exterior(v: _CyclicQuadValues) -> PartText:
 
 
 CYCLIC_QUAD_PARTS = (
-    PartSpec("opposite", _cyclic_quad_opposite, default_marks=2, auto_marks=2),
-    PartSpec("exterior", _cyclic_quad_exterior, default_marks=2, auto_marks=2),
+    PartSpec("opposite", _cyclic_quad_opposite, default_marks=2),
+    PartSpec("exterior", _cyclic_quad_exterior, default_marks=2),
 )
