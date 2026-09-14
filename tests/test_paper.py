@@ -19,6 +19,7 @@ from worksheets.paper import (
     _MJ2025_P1,
     PaperSlot,
     PaperSpec,
+    PartPick,
     StaticContent,
     _expand_compound,
     build_paper,
@@ -202,6 +203,94 @@ def test_expand_rejects_headline_sum_not_matching_slot():
     card = _compound_card([_sp("1", 2, 2), _sp("2", 3, 1)])  # sub-parts sum 5
     with pytest.raises(ValueError, match="marks sum 5 ≠ slot marks 6"):
         _expand_compound(slot, card, gen_marks=3)
+
+
+# --- compound part picks (composable compounds, step 4) ---------------------
+
+
+def _keyed_card():
+    # parts a (2 marks, 2 auto), b (3, 1), c (1, 0), in that default order
+    return _compound_card(
+        [
+            SubPart(str(i), f"do {k}", m, [f"memo {k}"], auto_marks=a, part=k)
+            for i, (k, m, a) in enumerate([("a", 2, 2), ("b", 3, 1), ("c", 1, 0)], 1)
+        ]
+    )
+
+
+def test_picks_choose_reorder_and_renumber_the_parts():
+    slot = PaperSlot("4", 3, "compound", problem_id="x", parts=("c", "a"))
+    out = _expand_compound(slot, _keyed_card(), gen_marks=2)
+    assert [rs.slot.number for rs in out] == ["4", "4.1", "4.2"]
+    assert [rs.instruction for rs in out[1:]] == ["do c", "do a"]
+    assert [(rs.slot.marks, rs.auto_marks) for rs in out[1:]] == [(1, 0), (2, 2)]
+
+
+def test_a_pick_can_restate_its_marks_and_number():
+    parts = (PartPick("a", marks=4, suffix="3.1"), "c")
+    slot = PaperSlot("4", 5, "compound", problem_id="x", parts=parts)
+    out = _expand_compound(slot, _keyed_card(), gen_marks=2)
+    assert [rs.slot.number for rs in out] == ["4", "4.3.1", "4.2"]
+    assert (out[1].slot.marks, out[1].auto_marks, out[1].manual_marks) == (4, 2, 2)
+
+
+@pytest.mark.parametrize(
+    "parts, match",
+    [
+        (("a", "a"), "picked more than once"),
+        (("a", "z"), r"has no parts \['z'\]"),
+        ((PartPick("a", marks=1),), "engine grades 2"),
+        ((PartPick("c", marks=0),), "worth something"),
+    ],
+    ids=["repeated", "unknown", "below-auto", "worthless"],
+)
+def test_a_pick_the_compound_cannot_honour_is_loud(parts, match):
+    slot = PaperSlot("4", 4, "compound", problem_id="x", parts=parts)
+    with pytest.raises(ValueError, match=match):
+        _expand_compound(slot, _keyed_card(), gen_marks=2)
+
+
+def test_parts_are_meaningless_on_a_static_slot():
+    with pytest.raises(ValueError, match="static"):
+        PaperSlot("1", 3, "t", static=_STATIC, parts=("a",))
+
+
+def test_parts_when_given_pick_at_least_one():
+    with pytest.raises(ValueError, match="at least one"):
+        PaperSlot("1", 3, "t", problem_id="x", parts=())
+
+
+def test_parts_on_a_non_compound_slot_are_loud():
+    spec = _spec(PaperSlot("1", 2, "t", problem_id="quadratic_formula", parts=("a",)))
+    with pytest.raises(ValueError, match="not a compound"):
+        build_paper(spec, seed=0)
+
+
+def test_a_real_compound_slot_asks_a_subset_of_its_parts():
+    # regression_line in another year's Q1 shape: line, predict, r — without the
+    # scatter plot or the intercept reason. Picking changes neither the draw nor
+    # any part's text, marks or memo; only which parts appear, and their numbers.
+    full_slot = PaperSlot("1", 10, "t", problem_id="regression_line")
+    full = build_paper(_spec(full_slot), seed=5)
+    parts = ("line", "predict", "r")
+    slot = PaperSlot("1", 6, "t", problem_id="regression_line", parts=parts)
+    picked = build_paper(_spec(slot), seed=5)
+    assert picked[0].is_stem and picked[0].instruction == full[0].instruction
+    assert [rs.slot.number for rs in picked] == ["1", "1.1", "1.2", "1.3"]
+    twins = {rs.instruction: rs for rs in full[1:]}
+    for rs in picked[1:]:
+        twin = twins[rs.instruction]
+        assert (rs.slot.marks, rs.auto_marks, rs.memo_steps) == (
+            twin.slot.marks,
+            twin.auto_marks,
+            twin.memo_steps,
+        )
+
+
+def test_a_wholly_hand_marked_pick_grades_nothing():
+    slot = PaperSlot("1", 3, "t", problem_id="regression_line", parts=("scatter",))
+    rs = build_paper(_spec(slot), seed=5)[1]
+    assert (rs.slot.number, rs.auto_marks, rs.manual_marks) == ("1.1", 0, 3)
 
 
 def test_shipped_q4_is_one_shared_hyperbola_across_subparts():
