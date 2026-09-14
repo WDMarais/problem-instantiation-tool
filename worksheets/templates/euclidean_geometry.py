@@ -19,10 +19,7 @@ from render.geometry import (
     tangent_point,
 )
 from render.geometry import Circle as EuclidCircle
-from worksheets.cards import (
-    ProblemCard,
-    SubPart,
-)
+from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
 
@@ -628,49 +625,73 @@ def _cyclic_quad_scene(params: dict) -> str:
 def template_cyclic_quad_opposite_angles(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
-    lab = params["labels"]
-    aa, bb, cc, dd, ee = lab["A"], lab["B"], lab["C"], lab["D"], lab["E"]
-    a = params["given_deg"]
-    opp = 180 - a
-
-    subparts = [
-        SubPart(
-            "1",
-            rf"Calculate, giving a reason, the size of $x = {bb}\hat{{{cc}}}{dd}$.",
-            2,
-            [
-                rf"x = {bb}\hat{{{cc}}}{dd} = 180^\circ - {dd}\hat{{{aa}}}{bb} "
-                rf"= 180^\circ - {a}^\circ = {opp}^\circ"
-                rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad}})",
-            ],
-            auto_marks=2,
-            part="opposite",
-        ),
-        SubPart(
-            "2",
-            rf"Calculate, giving a reason, the size of $y = {dd}\hat{{{cc}}}{ee}$.",
-            2,
-            [
-                rf"y = {dd}\hat{{{cc}}}{ee} = {dd}\hat{{{aa}}}{bb} = {a}^\circ"
-                rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
-            ],
-            auto_marks=2,
-            part="exterior",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _cyclic_quad_values(params)
+    aa, bb, cc, dd, ee = v.aa, v.bb, v.cc, v.dd, v.ee
     return ProblemCard(
         instruction=(
             rf"${aa}$, ${bb}$, ${cc}$ and ${dd}$ are points on a circle. "
             rf"${bb}{cc}$ is produced to ${ee}$, and ${dd}\hat{{{aa}}}{bb} "
-            rf"= {a}^\circ$. In the figure ${bb}\hat{{{cc}}}{dd} = x$ and "
+            rf"= {v.a}^\circ$. In the figure ${bb}\hat{{{cc}}}{dd} = x$ and "
             rf"${dd}\hat{{{cc}}}{ee} = y$."
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(CYCLIC_QUAD_PARTS, v, detail),
         graph_svg=_cyclic_quad_scene(params),
     )
+
+
+@dataclass(frozen=True)
+class _CyclicQuadValues:
+    """The labels and angles the cyclic-quad stem shares with its parts."""
+
+    aa: str
+    bb: str
+    cc: str
+    dd: str
+    ee: str  # BC produced
+    a: int  # the given angle at A, degrees
+    opp: int  # the opposite angle at C, 180 − a
+
+
+def _cyclic_quad_values(params: dict) -> _CyclicQuadValues:
+    lab = params["labels"]
+    a = params["given_deg"]
+    return _CyclicQuadValues(
+        aa=lab["A"],
+        bb=lab["B"],
+        cc=lab["C"],
+        dd=lab["D"],
+        ee=lab["E"],
+        a=a,
+        opp=180 - a,
+    )
+
+
+def _cyclic_quad_opposite(v: _CyclicQuadValues) -> PartText:
+    aa, bb, cc, dd = v.aa, v.bb, v.cc, v.dd
+    return PartText(
+        rf"Calculate, giving a reason, the size of $x = {bb}\hat{{{cc}}}{dd}$.",
+        [
+            rf"x = {bb}\hat{{{cc}}}{dd} = 180^\circ - {dd}\hat{{{aa}}}{bb} "
+            rf"= 180^\circ - {v.a}^\circ = {v.opp}^\circ"
+            rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad}})",
+        ],
+    )
+
+
+def _cyclic_quad_exterior(v: _CyclicQuadValues) -> PartText:
+    aa, bb, cc, dd, ee = v.aa, v.bb, v.cc, v.dd, v.ee
+    return PartText(
+        rf"Calculate, giving a reason, the size of $y = {dd}\hat{{{cc}}}{ee}$.",
+        [
+            rf"y = {dd}\hat{{{cc}}}{ee} = {dd}\hat{{{aa}}}{bb} = {v.a}^\circ"
+            rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
+        ],
+    )
+
+
+CYCLIC_QUAD_PARTS = (
+    PartSpec("opposite", _cyclic_quad_opposite, default_marks=2, auto_marks=2),
+    PartSpec("exterior", _cyclic_quad_exterior, default_marks=2, auto_marks=2),
+)
