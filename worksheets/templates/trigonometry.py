@@ -531,60 +531,8 @@ def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
     horizontal triangle AFB drives three sub-parts: AF by the sine rule, the
     "show that TF = AF·tan θ" relation, and the height TF. Auto 3+0+3 = the
     canonical 6; 8.2 is a hand-marked derivation (8+... the 8-mark split)."""
-    alpha, beta, theta, d = (
-        params["alpha"],
-        params["beta"],
-        params["theta"],
-        params["d"],
-    )
-    third = params["angle_F"]
-    af = params["answer_AF"]
-    tf = params["answer_TF"]
-
-    subparts = [
-        SubPart(
-            "1",
-            r"Calculate the length of $AF$.",
-            3,
-            [
-                rf"\hat{{F}} = 180^\circ - {alpha}^\circ - {beta}^\circ "
-                rf"= {third}^\circ",
-                r"\frac{AF}{\sin\hat{B}} = \frac{AB}{\sin\hat{F}}"
-                r"\quad(\text{sine rule in } \triangle AFB)",
-                rf"AF = \frac{{{d}\sin {beta}^\circ}}{{\sin {third}^\circ}} "
-                rf"= {af}\text{{ m}}",
-            ],
-            auto_marks=3,
-            part="AF",
-        ),
-        SubPart(
-            "2",
-            r"$FT$ is vertical. Show that $TF = AF\tan\theta$, where "
-            r"$\theta$ is the angle of elevation of $T$ from $A$.",
-            2,
-            [
-                r"FT \perp \text{ horizontal plane} \Rightarrow \hat{TFA} = 90^\circ",
-                r"\tan\theta = \frac{TF}{AF} \Rightarrow TF = AF\tan\theta",
-            ],
-            auto_marks=0,
-            part="show_TF",
-        ),
-        SubPart(
-            "3",
-            r"Hence calculate the height $TF$ of the tower.",
-            3,
-            [
-                rf"TF = AF\tan {theta}^\circ = {af}\tan {theta}^\circ "
-                rf"= {tf}\text{{ m}}",
-            ],
-            auto_marks=3,
-            part="TF",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _tower_values(params)
+    alpha, beta, theta, d = v.alpha, v.beta, v.theta, v.d
     return ProblemCard(
         instruction=(
             r"$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points "
@@ -594,9 +542,78 @@ def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(TOWER_PARTS, v, detail),
         graph_svg=_trig_3d_scene(params),
     )
+
+
+@dataclass(frozen=True)
+class _TowerValues:
+    """The values the 3D-tower stem shares with its parts."""
+
+    alpha: int  # FÂB
+    beta: int  # FB̂A
+    theta: int  # the angle of elevation of T from A
+    d: int  # AB, in metres
+    angle_f: int  # AF̂B, the ground triangle's third angle
+    af: float  # AF, in metres
+    tf: float  # TF, the tower's height in metres
+
+
+def _tower_values(params: dict) -> _TowerValues:
+    return _TowerValues(
+        alpha=params["alpha"],
+        beta=params["beta"],
+        theta=params["theta"],
+        d=params["d"],
+        angle_f=params["angle_F"],
+        af=params["answer_AF"],
+        tf=params["answer_TF"],
+    )
+
+
+def _tower_af(v: _TowerValues) -> PartText:
+    alpha, beta, d, third, af = v.alpha, v.beta, v.d, v.angle_f, v.af
+    return PartText(
+        r"Calculate the length of $AF$.",
+        [
+            rf"\hat{{F}} = 180^\circ - {alpha}^\circ - {beta}^\circ "
+            rf"= {third}^\circ",
+            r"\frac{AF}{\sin\hat{B}} = \frac{AB}{\sin\hat{F}}"
+            r"\quad(\text{sine rule in } \triangle AFB)",
+            rf"AF = \frac{{{d}\sin {beta}^\circ}}{{\sin {third}^\circ}} "
+            rf"= {af}\text{{ m}}",
+        ],
+    )
+
+
+def _tower_show_tf(v: _TowerValues) -> PartText:
+    return PartText(
+        r"$FT$ is vertical. Show that $TF = AF\tan\theta$, where "
+        r"$\theta$ is the angle of elevation of $T$ from $A$.",
+        [
+            r"FT \perp \text{ horizontal plane} \Rightarrow \hat{TFA} = 90^\circ",
+            r"\tan\theta = \frac{TF}{AF} \Rightarrow TF = AF\tan\theta",
+        ],
+    )
+
+
+def _tower_tf(v: _TowerValues) -> PartText:
+    theta, af, tf = v.theta, v.af, v.tf
+    return PartText(
+        r"Hence calculate the height $TF$ of the tower.",
+        [
+            rf"TF = AF\tan {theta}^\circ = {af}\tan {theta}^\circ "
+            rf"= {tf}\text{{ m}}",
+        ],
+    )
+
+
+TOWER_PARTS = (
+    PartSpec("AF", _tower_af, default_marks=3, auto_marks=3),
+    PartSpec("show_TF", _tower_show_tf, default_marks=2, auto_marks=0),
+    PartSpec("TF", _tower_tf, default_marks=3, auto_marks=3),
+)
 
 
 # ── trigonometry (ladder 9) ───────────────────────────────────────────────────
