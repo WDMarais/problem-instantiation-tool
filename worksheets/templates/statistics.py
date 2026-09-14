@@ -301,7 +301,7 @@ class _RegressionValues:
     b: float  # gradient, 2 dp
     a: float  # intercept, 2 dp
     r: float
-    x_pred: float
+    x_pred: int
     pred: float  # ŷ(x_pred), 2 dp
 
 
