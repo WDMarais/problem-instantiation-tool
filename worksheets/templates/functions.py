@@ -6,6 +6,8 @@ compounds.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import sympy
 
 from render.cartesian import (
@@ -24,6 +26,7 @@ from worksheets.cards import (
     ProblemCard,
     SubPart,
 )
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _par,
     _signed,
@@ -163,105 +166,141 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
     read/compute the coupled properties off it. Marks split per sub-part into an
     engine-graded portion (auto) + hand-marked method lines; the auto totals sum to
     the generator's canonical 9 (paper layer enforces it)."""
-    a, p, q = params["a"], params["p"], params["q"]
-    mx, my = params["m_x"], params["m_y"]
-    cx, dy, t = params["c_x"], params["d_y"], params["t"]
-    ax, ay, aap = params["a_x"], params["a_y"], params["aa_prime"]
-    denom = f"x - {mx}" if mx >= 0 else f"x + {-mx}"
-    # h(x) = f(-x) = -a/(x + m) + q: the asymptote's sign flips with x
-    h_denom = f"x + {mx}" if mx >= 0 else f"x - {-mx}"
-    svg = render_scene(_hyperbola_props_scene(params))
-
-    dy_tex, cx_tex = sympy.latex(dy), sympy.latex(cx)
-    subparts = [
-        SubPart(
-            "1",
-            "Write down the coordinates of M.",
-            2,
-            [
-                rf"\text{{asymptotes }} x = {mx},\ y = {my}\;\Rightarrow\; "
-                rf"M = ({mx};\ {my})"
-            ],
-            auto_marks=2,
-            part="M",
-        ),
-        SubPart(
-            "2",
-            "Calculate the coordinates of D, the $y$-intercept of $f$.",
-            2,
-            [
-                rf"x = 0:\quad f(0) = \dfrac{{{a}}}{{0 {_signed(p)}}} + {q} = {dy_tex}",
-                rf"D = (0;\ {dy_tex})",
-            ],
-            auto_marks=1,
-            part="D",
-        ),
-        SubPart(
-            "3",
-            "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
-            2,
-            [
-                rf"\text{{through }} M({mx};\ {my}):\quad "
-                rf"{my} = {mx} + t \;\Rightarrow\; t = {t}"
-            ],
-            auto_marks=1,
-            part="t",
-        ),
-        SubPart(
-            "4",
-            r"Determine the values of $x$ for which $f(x) \le 0$.",
-            4,
-            [
-                rf"\dfrac{{{a}}}{{{denom}}} + {q} \le 0 \;\Rightarrow\; "
-                rf"x\text{{-intercept }} C = {cx_tex}",
-                rf"\therefore\; {cx_tex} \le x < {mx}",
-            ],
-            auto_marks=2,
-            part="f_le_0",
-        ),
-        SubPart(
-            "5",
-            "Calculate the coordinates of A, the point on $f$ closest to M.",
-            3,
-            [
-                rf"\text{{minimise }} D^2 = (x-{mx})^2 + "
-                rf"\left(\dfrac{{{a}}}{{{denom}}}\right)^2",
-                rf"u^4 = {a}^2 \;\Rightarrow\; u = {params['sqrt_a']},"
-                rf"\quad A = ({ax};\ {ay})",
-            ],
-            auto_marks=2,
-            part="A",
-        ),
-        SubPart(
-            "6",
-            rf"A single transformation maps $f$ to "
-            rf"$h(x) = \dfrac{{-{a}}}{{{h_denom}}} + {q}$. "
-            r"If $A'$ is the image of A, calculate the length of $AA'$.",
-            2,
-            [
-                r"h(x) = f(-x):\ \text{reflection in the }y\text{-axis}",
-                rf"A' = ({-ax};\ {ay}) \;\Rightarrow\; "
-                rf"AA' = 2\lvert {ax} \rvert = {aap}",
-            ],
-            auto_marks=1,
-            part="AA'",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _hyperbola_values(params)
     return ProblemCard(
         instruction=(
             "The graph of $f$ is drawn below. M is the intersection of the "
             "asymptotes; C and D are the $x$- and $y$-intercepts; A is the point "
             "on $f$ closest to M."
         ),
-        display_math=rf"f(x) = \dfrac{{{a}}}{{{denom}}} + {q}",
+        display_math=rf"f(x) = \dfrac{{{v.a}}}{{{v.denom}}} + {v.q}",
         worked_steps=[],
-        graph_svg=svg,
-        subparts=subparts,
+        graph_svg=render_scene(_hyperbola_props_scene(params)),
+        subparts=compose_parts(HYPERBOLA_PARTS, v, detail),
     )
+
+
+@dataclass(frozen=True)
+class _HyperbolaValues:
+    """The values the hyperbola stem shares with its parts."""
+
+    a: int  # f(x) = a/(x − p) + q
+    p: int
+    q: int
+    mx: int  # M, the asymptotes' intersection
+    my: int
+    cx: sympy.Integer  # C, the x-intercept
+    dy: sympy.Rational  # D, the y-intercept
+    t: int  # the symmetry axis y = x + t
+    ax: int  # A, the point on f closest to M
+    ay: int
+    sqrt_a: int
+    aap: int  # the length AA′
+    denom: str  # f's denominator as printed, "x - m" / "x + m"
+
+
+def _hyperbola_values(params: dict) -> _HyperbolaValues:
+    mx = params["m_x"]
+    return _HyperbolaValues(
+        a=params["a"],
+        p=params["p"],
+        q=params["q"],
+        mx=mx,
+        my=params["m_y"],
+        cx=params["c_x"],
+        dy=params["d_y"],
+        t=params["t"],
+        ax=params["a_x"],
+        ay=params["a_y"],
+        sqrt_a=params["sqrt_a"],
+        aap=params["aa_prime"],
+        denom=f"x - {mx}" if mx >= 0 else f"x + {-mx}",
+    )
+
+
+def _hyperbola_m(v: _HyperbolaValues) -> PartText:
+    mx, my = v.mx, v.my
+    return PartText(
+        "Write down the coordinates of M.",
+        [
+            rf"\text{{asymptotes }} x = {mx},\ y = {my}\;\Rightarrow\; "
+            rf"M = ({mx};\ {my})"
+        ],
+    )
+
+
+def _hyperbola_d(v: _HyperbolaValues) -> PartText:
+    a, p, q = v.a, v.p, v.q
+    dy_tex = sympy.latex(v.dy)
+    return PartText(
+        "Calculate the coordinates of D, the $y$-intercept of $f$.",
+        [
+            rf"x = 0:\quad f(0) = \dfrac{{{a}}}{{0 {_signed(p)}}} + {q} = {dy_tex}",
+            rf"D = (0;\ {dy_tex})",
+        ],
+    )
+
+
+def _hyperbola_t(v: _HyperbolaValues) -> PartText:
+    mx, my = v.mx, v.my
+    return PartText(
+        "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
+        [
+            rf"\text{{through }} M({mx};\ {my}):\quad "
+            rf"{my} = {mx} + t \;\Rightarrow\; t = {v.t}"
+        ],
+    )
+
+
+def _hyperbola_f_le_0(v: _HyperbolaValues) -> PartText:
+    cx_tex = sympy.latex(v.cx)
+    return PartText(
+        r"Determine the values of $x$ for which $f(x) \le 0$.",
+        [
+            rf"\dfrac{{{v.a}}}{{{v.denom}}} + {v.q} \le 0 \;\Rightarrow\; "
+            rf"x\text{{-intercept }} C = {cx_tex}",
+            rf"\therefore\; {cx_tex} \le x < {v.mx}",
+        ],
+    )
+
+
+def _hyperbola_a(v: _HyperbolaValues) -> PartText:
+    a = v.a
+    return PartText(
+        "Calculate the coordinates of A, the point on $f$ closest to M.",
+        [
+            rf"\text{{minimise }} D^2 = (x-{v.mx})^2 + "
+            rf"\left(\dfrac{{{a}}}{{{v.denom}}}\right)^2",
+            rf"u^4 = {a}^2 \;\Rightarrow\; u = {v.sqrt_a},"
+            rf"\quad A = ({v.ax};\ {v.ay})",
+        ],
+    )
+
+
+def _hyperbola_aa(v: _HyperbolaValues) -> PartText:
+    mx, ax = v.mx, v.ax
+    # h(x) = f(-x) = -a/(x + m) + q: the asymptote's sign flips with x
+    h_denom = f"x + {mx}" if mx >= 0 else f"x - {-mx}"
+    return PartText(
+        rf"A single transformation maps $f$ to "
+        rf"$h(x) = \dfrac{{-{v.a}}}{{{h_denom}}} + {v.q}$. "
+        r"If $A'$ is the image of A, calculate the length of $AA'$.",
+        [
+            r"h(x) = f(-x):\ \text{reflection in the }y\text{-axis}",
+            rf"A' = ({-ax};\ {v.ay}) \;\Rightarrow\; "
+            rf"AA' = 2\lvert {ax} \rvert = {v.aap}",
+        ],
+    )
+
+
+HYPERBOLA_PARTS = (
+    PartSpec("M", _hyperbola_m, default_marks=2, auto_marks=2),
+    PartSpec("D", _hyperbola_d, default_marks=2, auto_marks=1),
+    PartSpec("t", _hyperbola_t, default_marks=2, auto_marks=1),
+    PartSpec("f_le_0", _hyperbola_f_le_0, default_marks=4, auto_marks=2),
+    PartSpec("A", _hyperbola_a, default_marks=3, auto_marks=2),
+    PartSpec("AA'", _hyperbola_aa, default_marks=2, auto_marks=1),
+)
 
 
 def template_parabola_properties(params: dict, detail: str = "full") -> ProblemCard:
