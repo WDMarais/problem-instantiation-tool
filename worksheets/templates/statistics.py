@@ -9,10 +9,7 @@ from dataclasses import dataclass
 
 import sympy
 
-from worksheets.cards import (
-    ProblemCard,
-    SubPart,
-)
+from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _num,
@@ -105,88 +102,118 @@ def template_premium_increase_analysis(
     premiums; four sub-parts: the mean (1.1), the standard deviation (1.2), the count
     within one σ (1.3) and a weighted-increase inverse for k (1.4). No diagram.
     Engine-graded auto 1+1+1+1 = the canonical 4; the method lines are hand-marked."""
-    data, n = params["data"], params["n"]
-    mean_dec = round(float(params["mean"]), 2)
-    sigma = round(float(params["stddev"]), 2)
-    within = params["within_1sd"]
-    lo = round(mean_dec - sigma, 2)
-    hi = round(mean_dec + sigma, 2)
-    thr = params["threshold"]
-    p, k = params["low_pct"], params["k"]
-    low_c, high_c = params["low_count"], params["high_count"]
-    low_s, high_s = params["low_sum"], params["high_sum"]
-    low_inc = params["low_increased"]
-    new_mean = params["new_mean_presented"]
-
-    subparts = [
-        SubPart(
-            "1",
-            "Calculate the mean of the data.",
-            2,
-            [
-                rf"\bar{{x}} = \frac{{\sum x}}{{n}} = \frac{{{sum(data)}}}{{{n}}} "
-                rf"= {_numtex(mean_dec)}",
-            ],
-            auto_marks=1,
-            part="mean",
-        ),
-        SubPart(
-            "2",
-            "Write down the standard deviation of the data.",
-            1,
-            [
-                r"\sigma = \sqrt{\frac{\sum (x - \bar{x})^2}{n}} \approx "
-                + _numtex(sigma),
-            ],
-            auto_marks=1,
-            part="stddev",
-        ),
-        SubPart(
-            "3",
-            "Calculate how many of the premiums are within ONE standard deviation "
-            "of the mean.",
-            2,
-            [
-                rf"(\bar{{x}} - \sigma;\ \bar{{x}} + \sigma) "
-                rf"= ({_numtex(lo)};\ {_numtex(hi)})",
-                rf"\text{{premiums in this interval}} = {within}",
-            ],
-            auto_marks=1,
-            part="within_1sd",
-        ),
-        SubPart(
-            "4",
-            (
-                f"The company increased the premiums: those below R{thr} by {p}%, and "
-                f"those equal to or above R{thr} by $k$%. The new mean premium was "
-                f"R{_num(new_mean)}. Calculate the value of $k$."
-            ),
-            4,
-            [
-                rf"\text{{below R{thr} ({low_c} values): }} {low_s}\times "
-                rf"(1 + \tfrac{{{p}}}{{100}}) = {_numtex(low_inc)}",
-                rf"\text{{at/above R{thr} ({high_c} values): sum }} = {high_s}",
-                rf"\frac{{{_numtex(low_inc)} + {high_s}\left(1 + "
-                rf"\tfrac{{k}}{{100}}\right)}}{{{n}}} = {_numtex(new_mean)}",
-                rf"\Rightarrow\ k = {k}",
-            ],
-            auto_marks=1,
-            part="k",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
     return ProblemCard(
         instruction=(
             "An insurance broker signed contracts with 15 people. The monthly premium "
             "(in rands) payable on each contract is given below."
         ),
-        display_math=_dataset_latex(data, per_row=5),  # 3 × 5: fits an A5 column
+        display_math=_dataset_latex(params["data"], per_row=5),  # 3 × 5: fits A5
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(PREMIUM_PARTS, _premium_values(params), detail),
     )
+
+
+@dataclass(frozen=True)
+class _PremiumValues:
+    """The values the premium stem shares with its parts."""
+
+    data: list[int]
+    n: int
+    mean_dec: float  # 2 dp
+    sigma: float  # 2 dp
+    within: int  # premiums within one σ of the mean
+    lo: float  # x̄ − σ, 2 dp
+    hi: float  # x̄ + σ, 2 dp
+    thr: int  # the R threshold that splits the increase
+    p: int  # % increase below thr
+    k: int  # % increase at/above thr (the unknown)
+    low_c: int
+    high_c: int
+    low_s: int
+    high_s: int
+    low_inc: float  # low_s after the p% increase
+    new_mean: float
+
+
+def _premium_values(params: dict) -> _PremiumValues:
+    mean_dec = round(float(params["mean"]), 2)
+    sigma = round(float(params["stddev"]), 2)
+    return _PremiumValues(
+        data=params["data"],
+        n=params["n"],
+        mean_dec=mean_dec,
+        sigma=sigma,
+        within=params["within_1sd"],
+        lo=round(mean_dec - sigma, 2),
+        hi=round(mean_dec + sigma, 2),
+        thr=params["threshold"],
+        p=params["low_pct"],
+        k=params["k"],
+        low_c=params["low_count"],
+        high_c=params["high_count"],
+        low_s=params["low_sum"],
+        high_s=params["high_sum"],
+        low_inc=params["low_increased"],
+        new_mean=params["new_mean_presented"],
+    )
+
+
+def _premium_mean(v: _PremiumValues) -> PartText:
+    return PartText(
+        "Calculate the mean of the data.",
+        [
+            rf"\bar{{x}} = \frac{{\sum x}}{{n}} = \frac{{{sum(v.data)}}}{{{v.n}}} "
+            rf"= {_numtex(v.mean_dec)}",
+        ],
+    )
+
+
+def _premium_stddev(v: _PremiumValues) -> PartText:
+    return PartText(
+        "Write down the standard deviation of the data.",
+        [
+            r"\sigma = \sqrt{\frac{\sum (x - \bar{x})^2}{n}} \approx "
+            + _numtex(v.sigma),
+        ],
+    )
+
+
+def _premium_within_1sd(v: _PremiumValues) -> PartText:
+    return PartText(
+        "Calculate how many of the premiums are within ONE standard deviation "
+        "of the mean.",
+        [
+            rf"(\bar{{x}} - \sigma;\ \bar{{x}} + \sigma) "
+            rf"= ({_numtex(v.lo)};\ {_numtex(v.hi)})",
+            rf"\text{{premiums in this interval}} = {v.within}",
+        ],
+    )
+
+
+def _premium_k(v: _PremiumValues) -> PartText:
+    return PartText(
+        (
+            f"The company increased the premiums: those below R{v.thr} by {v.p}%, and "
+            f"those equal to or above R{v.thr} by $k$%. The new mean premium was "
+            f"R{_num(v.new_mean)}. Calculate the value of $k$."
+        ),
+        [
+            rf"\text{{below R{v.thr} ({v.low_c} values): }} {v.low_s}\times "
+            rf"(1 + \tfrac{{{v.p}}}{{100}}) = {_numtex(v.low_inc)}",
+            rf"\text{{at/above R{v.thr} ({v.high_c} values): sum }} = {v.high_s}",
+            rf"\frac{{{_numtex(v.low_inc)} + {v.high_s}\left(1 + "
+            rf"\tfrac{{k}}{{100}}\right)}}{{{v.n}}} = {_numtex(v.new_mean)}",
+            rf"\Rightarrow\ k = {v.k}",
+        ],
+    )
+
+
+PREMIUM_PARTS = (
+    PartSpec("mean", _premium_mean, default_marks=2, auto_marks=1),
+    PartSpec("stddev", _premium_stddev, default_marks=1, auto_marks=1),
+    PartSpec("within_1sd", _premium_within_1sd, default_marks=2, auto_marks=1),
+    PartSpec("k", _premium_k, default_marks=4, auto_marks=1),
+)
 
 
 def template_stats_one_var(params: dict, detail: str = "full") -> ProblemCard:
