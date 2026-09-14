@@ -5,12 +5,15 @@ and the premium-increase and regression-line compounds.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import sympy
 
 from worksheets.cards import (
     ProblemCard,
     SubPart,
 )
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _num,
     _numtex,
@@ -250,79 +253,99 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
     intercept is meaningless" reason (2.5, hand-marked). Engine-graded auto
     2+1+1 = the canonical 4 (gradient, intercept, r, prediction); the scatter-plot
     draw and the intercept explanation are the hand-marked marks. No diagram."""
-    n = params["n"]
-    b = round(float(params["gradient"]), 2)
-    a = round(float(params["intercept"]), 2)
-    r = params["correlation"]
-    x_pred = params["x_pred"]
-    pred = round(float(params["prediction"]), 2)
-
-    subparts = [
-        SubPart(
-            "1",
-            "Draw a scatter plot of the data on the grid provided.",
-            3,
-            [
-                rf"\text{{plot the }} {n} \text{{ points }} (x_i,\ y_i) "
-                rf"\text{{ from the table}}"
-            ],
-            auto_marks=0,
-            part="scatter",
-        ),
-        SubPart(
-            "2",
-            r"Determine the equation of the least-squares regression line "
-            r"$\hat{y} = A + Bx$.",
-            3,
-            [
-                r"\text{enter the }(x,y)\text{ pairs in STAT mode and read off }A,B",
-                rf"B = \frac{{\sum(x-\bar{{x}})(y-\bar{{y}})}}{{\sum(x-\bar{{x}})^2}} "
-                rf"= {b},\quad A = \bar{{y}} - B\bar{{x}} = {a}",
-                rf"\hat{{y}} = {a} {_signed(b)}x",
-            ],
-            auto_marks=2,
-            part="line",
-        ),
-        SubPart(
-            "3",
-            "Write down the correlation coefficient of the data.",
-            1,
-            [rf"r = {r}"],
-            auto_marks=1,
-            part="r",
-        ),
-        SubPart(
-            "4",
-            rf"Use the regression line to predict $\hat{{y}}$ when $x = {x_pred}$.",
-            2,
-            [rf"\hat{{y}}({x_pred}) = {a} {_signed(b)}({x_pred}) = {pred}"],
-            auto_marks=1,
-            part="predict",
-        ),
-        SubPart(
-            "5",
-            "Explain why the y-intercept of the regression line does NOT make sense "
-            "in this context.",
-            1,
-            [
-                rf"\text{{at }} x=0:\ \hat{{y}} = {a}\ \text{{min for }} 0 "
-                rf"\text{{ items — not meaningful}}"
-            ],
-            auto_marks=0,
-            part="intercept_reason",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _regression_values(params)
     return ProblemCard(
         instruction=(
-            rf"A supermarket recorded, for each of {n} online orders, the number of "
+            rf"A supermarket recorded, for each of {v.n} online orders, the number of "
             r"items $x$ in the order and the time $y$ (in minutes) a packer took to "
             r"prepare it for delivery. The data are shown below."
         ),
         display_math=params["table_latex"],
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(REGRESSION_PARTS, v, detail),
     )
+
+
+@dataclass(frozen=True)
+class _RegressionValues:
+    """The values the regression stem shares with its parts."""
+
+    n: int
+    b: float  # gradient, 2 dp
+    a: float  # intercept, 2 dp
+    r: float
+    x_pred: float
+    pred: float  # ŷ(x_pred), 2 dp
+
+
+def _regression_values(params: dict) -> _RegressionValues:
+    return _RegressionValues(
+        n=params["n"],
+        b=round(float(params["gradient"]), 2),
+        a=round(float(params["intercept"]), 2),
+        r=params["correlation"],
+        x_pred=params["x_pred"],
+        pred=round(float(params["prediction"]), 2),
+    )
+
+
+def _regression_scatter(v: _RegressionValues) -> PartText:
+    return PartText(
+        "Draw a scatter plot of the data on the grid provided.",
+        [
+            rf"\text{{plot the }} {v.n} \text{{ points }} (x_i,\ y_i) "
+            rf"\text{{ from the table}}"
+        ],
+    )
+
+
+def _regression_line_part(v: _RegressionValues) -> PartText:
+    return PartText(
+        r"Determine the equation of the least-squares regression line "
+        r"$\hat{y} = A + Bx$.",
+        [
+            r"\text{enter the }(x,y)\text{ pairs in STAT mode and read off }A,B",
+            rf"B = \frac{{\sum(x-\bar{{x}})(y-\bar{{y}})}}{{\sum(x-\bar{{x}})^2}} "
+            rf"= {v.b},\quad A = \bar{{y}} - B\bar{{x}} = {v.a}",
+            rf"\hat{{y}} = {v.a} {_signed(v.b)}x",
+        ],
+    )
+
+
+def _regression_r(v: _RegressionValues) -> PartText:
+    return PartText(
+        "Write down the correlation coefficient of the data.",
+        [rf"r = {v.r}"],
+    )
+
+
+def _regression_predict(v: _RegressionValues) -> PartText:
+    return PartText(
+        rf"Use the regression line to predict $\hat{{y}}$ when $x = {v.x_pred}$.",
+        [rf"\hat{{y}}({v.x_pred}) = {v.a} {_signed(v.b)}({v.x_pred}) = {v.pred}"],
+    )
+
+
+def _regression_intercept_reason(v: _RegressionValues) -> PartText:
+    return PartText(
+        "Explain why the y-intercept of the regression line does NOT make sense "
+        "in this context.",
+        [
+            rf"\text{{at }} x=0:\ \hat{{y}} = {v.a}\ \text{{min for }} 0 "
+            rf"\text{{ items — not meaningful}}"
+        ],
+    )
+
+
+REGRESSION_PARTS = (
+    PartSpec("scatter", _regression_scatter, default_marks=3, auto_marks=0),
+    PartSpec("line", _regression_line_part, default_marks=3, auto_marks=2),
+    PartSpec("r", _regression_r, default_marks=1, auto_marks=1),
+    PartSpec("predict", _regression_predict, default_marks=2, auto_marks=1),
+    PartSpec(
+        "intercept_reason",
+        _regression_intercept_reason,
+        default_marks=1,
+        auto_marks=0,
+    ),
+)
