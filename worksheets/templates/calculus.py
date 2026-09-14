@@ -5,12 +5,12 @@ points, optimisation, motion and concavity, and the shared-stem cubic compound.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import sympy
 
-from worksheets.cards import (
-    ProblemCard,
-    SubPart,
-)
+from worksheets.cards import ProblemCard
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _numtex,
     _signed,
@@ -232,102 +232,138 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
     the maximum vertical gap to h = −2f′ (9.5). Engine-graded auto 0+2+1+0+2 = the
     canonical 5 (9.1 is a "show that": k is given, not graded); every method line
     and the sketch are hand-marked."""
-    xs = sympy.Symbol("x")
-    p, k, q = params["p"], params["k"], params["q"]
-    x2, y2 = params["x2"], params["y2"]
-    lo, hi = params["lo"], params["hi"]
-    fe = sympy.latex(params["f_expanded"])
-    fp = sympy.latex(params["f_prime"])
-    fpp = sympy.latex(params["f_double"])
-    b2 = int(params["f_expanded"].coeff(xs, 2))  # x²-coefficient = −(p + 2k)
-    conc_words = params["concavity_q"].replace("_", " ")
-    conc_sign = "<" if params["f_double_q"] < 0 else ">"
-
-    h_tex = sympy.latex(params["h"])
-    d_tex = sympy.latex(params["d"])
-    dp_tex = sympy.latex(sympy.diff(params["d"], xs))
-    xstar_tex = sympy.latex(params["x_star"])
-    dmax_tex = sympy.latex(params["d_max"])
-    dmax_approx = _numtex(round(float(params["d_max"]), 2))
-
-    subparts = [
-        SubPart(
-            "1",
-            rf"Show that $k = {k}$.",
-            2,
-            [
-                rf"x^2\text{{-coefficient}}:\ {p} + 2k = {-b2}",
-                rf"\Rightarrow\ 2k = {-b2 - p}\ \Rightarrow\ k = {k}",
-            ],
-            auto_marks=0,
-            part="k",
-        ),
-        SubPart(
-            "2",
-            "Calculate the coordinates of the turning points of $f$.",
-            4,
-            [
-                rf"f'(x) = {fp} = 3(x {_signed(-k)})(x {_signed(-x2)})",
-                rf"f'(x) = 0\ \Rightarrow\ x = {k}\ \text{{or}}\ x = {x2}",
-                rf"f({k}) = 0,\quad f({x2}) = {y2}",
-                rf"\text{{turning points: }} ({k};\ 0)\ \text{{and}}\ ({x2};\ {y2})",
-            ],
-            auto_marks=2,
-            part="turning_points",
-        ),
-        SubPart(
-            "3",
-            rf"Describe the concavity of $f$ at $x = {q}$.",
-            2,
-            [
-                rf"f''(x) = {fpp}",
-                rf"f''({q}) = {params['f_double_q']} {conc_sign} 0"
-                rf"\ \Rightarrow\ \text{{{conc_words}}}",
-            ],
-            auto_marks=1,
-            part="concavity",
-        ),
-        SubPart(
-            "4",
-            "Draw the graph of $f$. Label ALL turning points and intercepts "
-            "with the axes.",
-            4,
-            [
-                rf"x\text{{-intercepts: }} x = {p}\ (\text{{single}}),\ "
-                rf"x = {k}\ (\text{{double — touches the axis}})",
-                rf"y\text{{-intercept: }} f(0) = {params['y_intercept']}",
-                rf"\text{{turning points: }} ({k};\ 0),\ ({x2};\ {y2})",
-            ],
-            auto_marks=0,
-            part="sketch",
-        ),
-        SubPart(
-            "5",
-            rf"Calculate the maximum vertical distance between $f$ and $h$ for "
-            rf"${lo} < x < {hi}$, if $h(x) = -2f'(x)$.",
-            6,
-            [
-                rf"h(x) = -2f'(x) = {h_tex}",
-                rf"d(x) = h(x) - f(x) = {d_tex}",
-                rf"d'(x) = {dp_tex} = 0\ \Rightarrow\ x = {xstar_tex}"
-                rf"\in ({lo};\ {hi})",
-                rf"d({xstar_tex}) = {dmax_tex} \approx {dmax_approx}",
-            ],
-            auto_marks=2,
-            part="max_distance",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _cubic_values(params)
+    fe = sympy.latex(v.f_expanded)
     return ProblemCard(
         instruction=("Given the cubic below, with $k$ a constant to be determined:"),
         # aligned on "=" over two lines: one line overran an A5 print column
         display_math=(
-            rf"\begin{{aligned}} f(x) &= {fe} \\ &= (x {_signed(-p)})(x - k)^2"
+            rf"\begin{{aligned}} f(x) &= {fe} \\ &= (x {_signed(-v.p)})(x - k)^2"
             r"\end{aligned}"
         ),
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(CUBIC_PARTS, v, detail),
     )
+
+
+_X = sympy.Symbol("x")
+
+
+@dataclass(frozen=True)
+class _CubicValues:
+    """The values the cubic stem shares with its parts."""
+
+    p: int  # the single root
+    k: int  # the double root (9.1 shows it)
+    q: int  # where 9.3 asks the concavity
+    x2: int  # the other turning point (x2; y2)
+    y2: int
+    lo: int  # 9.5's open interval (lo; hi)
+    hi: int
+    f_expanded: sympy.Expr
+    f_prime: sympy.Expr
+    f_double: sympy.Expr
+    f_double_q: int  # f''(q)
+    concavity_q: str  # "concave_up" / "concave_down"
+    y_intercept: int
+    h: sympy.Expr  # −2f′
+    d: sympy.Expr  # h − f
+    x_star: sympy.Expr  # where d peaks
+    d_max: sympy.Expr
+
+
+def _cubic_values(params: dict) -> _CubicValues:
+    return _CubicValues(
+        p=params["p"],
+        k=params["k"],
+        q=params["q"],
+        x2=params["x2"],
+        y2=params["y2"],
+        lo=params["lo"],
+        hi=params["hi"],
+        f_expanded=params["f_expanded"],
+        f_prime=params["f_prime"],
+        f_double=params["f_double"],
+        f_double_q=params["f_double_q"],
+        concavity_q=params["concavity_q"],
+        y_intercept=params["y_intercept"],
+        h=params["h"],
+        d=params["d"],
+        x_star=params["x_star"],
+        d_max=params["d_max"],
+    )
+
+
+def _cubic_k(v: _CubicValues) -> PartText:
+    b2 = int(v.f_expanded.coeff(_X, 2))  # x²-coefficient = −(p + 2k)
+    return PartText(
+        rf"Show that $k = {v.k}$.",
+        [
+            rf"x^2\text{{-coefficient}}:\ {v.p} + 2k = {-b2}",
+            rf"\Rightarrow\ 2k = {-b2 - v.p}\ \Rightarrow\ k = {v.k}",
+        ],
+    )
+
+
+def _cubic_turning_points(v: _CubicValues) -> PartText:
+    k, x2, y2 = v.k, v.x2, v.y2
+    return PartText(
+        "Calculate the coordinates of the turning points of $f$.",
+        [
+            rf"f'(x) = {sympy.latex(v.f_prime)} = 3(x {_signed(-k)})(x {_signed(-x2)})",
+            rf"f'(x) = 0\ \Rightarrow\ x = {k}\ \text{{or}}\ x = {x2}",
+            rf"f({k}) = 0,\quad f({x2}) = {y2}",
+            rf"\text{{turning points: }} ({k};\ 0)\ \text{{and}}\ ({x2};\ {y2})",
+        ],
+    )
+
+
+def _cubic_concavity(v: _CubicValues) -> PartText:
+    conc_words = v.concavity_q.replace("_", " ")
+    conc_sign = "<" if v.f_double_q < 0 else ">"
+    return PartText(
+        rf"Describe the concavity of $f$ at $x = {v.q}$.",
+        [
+            rf"f''(x) = {sympy.latex(v.f_double)}",
+            rf"f''({v.q}) = {v.f_double_q} {conc_sign} 0"
+            rf"\ \Rightarrow\ \text{{{conc_words}}}",
+        ],
+    )
+
+
+def _cubic_sketch(v: _CubicValues) -> PartText:
+    return PartText(
+        "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+        [
+            rf"x\text{{-intercepts: }} x = {v.p}\ (\text{{single}}),\ "
+            rf"x = {v.k}\ (\text{{double — touches the axis}})",
+            rf"y\text{{-intercept: }} f(0) = {v.y_intercept}",
+            rf"\text{{turning points: }} ({v.k};\ 0),\ ({v.x2};\ {v.y2})",
+        ],
+    )
+
+
+def _cubic_max_distance(v: _CubicValues) -> PartText:
+    lo, hi = v.lo, v.hi
+    xstar_tex = sympy.latex(v.x_star)
+    return PartText(
+        rf"Calculate the maximum vertical distance between $f$ and $h$ for "
+        rf"${lo} < x < {hi}$, if $h(x) = -2f'(x)$.",
+        [
+            rf"h(x) = -2f'(x) = {sympy.latex(v.h)}",
+            rf"d(x) = h(x) - f(x) = {sympy.latex(v.d)}",
+            rf"d'(x) = {sympy.latex(sympy.diff(v.d, _X))} = 0\ \Rightarrow\ "
+            rf"x = {xstar_tex}\in ({lo};\ {hi})",
+            rf"d({xstar_tex}) = {sympy.latex(v.d_max)} \approx "
+            rf"{_numtex(round(float(v.d_max), 2))}",
+        ],
+    )
+
+
+CUBIC_PARTS = (
+    PartSpec("k", _cubic_k, default_marks=2, auto_marks=0),
+    PartSpec("turning_points", _cubic_turning_points, default_marks=4, auto_marks=2),
+    PartSpec("concavity", _cubic_concavity, default_marks=2, auto_marks=1),
+    PartSpec("sketch", _cubic_sketch, default_marks=4, auto_marks=0),
+    PartSpec("max_distance", _cubic_max_distance, default_marks=6, auto_marks=2),
+)
