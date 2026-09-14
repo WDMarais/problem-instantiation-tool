@@ -479,52 +479,75 @@ def _tangent_chord_scene(params: dict) -> str:
 def template_tangent_chord_angle_chase(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
-    lab = params["labels"]
-    o, a, b, cc, m = lab["O"], lab["A"], lab["B"], lab["C"], lab["M"]
-    t = params["t"]
-    central = params["central_deg"]
-
-    subparts = [
-        SubPart(
-            "1",
-            rf"Calculate, giving a reason, the size of $x = {a}\hat{{{cc}}}{b}$.",
-            2,
-            [
-                rf"x = {a}\hat{{{cc}}}{b} = {m}\hat{{{a}}}{b} = {t}^\circ"
-                rf"\quad(\text{{tan-chord angle}})",
-            ],
-            auto_marks=2,
-            part="tan_chord",
-        ),
-        SubPart(
-            "2",
-            rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
-            2,
-            [
-                rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
-                rf"= 2 \times {t}^\circ = {central}^\circ"
-                rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
-            ],
-            auto_marks=2,
-            part="central",
-        ),
-    ]
-    if detail != "full":
-        for sp in subparts:
-            sp.memo_steps = sp.memo_steps[-1:]
-
+    v = _tangent_chord_values(params)
+    a, b, cc, m, o = v.a, v.b, v.cc, v.m, v.o
     return ProblemCard(
         instruction=(
             rf"${a}$, ${b}$ and ${cc}$ are points on the circle with centre ${o}$. "
             rf"${m}{a}$ is a tangent to the circle at ${a}$, and "
-            rf"${m}\hat{{{a}}}{b} = {t}^\circ$. In the figure "
+            rf"${m}\hat{{{a}}}{b} = {v.t}^\circ$. In the figure "
             rf"${a}\hat{{{cc}}}{b} = x$ and ${a}\hat{{{o}}}{b} = y$."
         ),
         display_math="",
         worked_steps=[],
-        subparts=subparts,
+        subparts=compose_parts(TANGENT_CHORD_PARTS, v, detail),
         graph_svg=_tangent_chord_scene(params),
     )
+
+
+@dataclass(frozen=True)
+class _TangentChordValues:
+    """The labels and angles the tangent-chord stem shares with its parts."""
+
+    o: str
+    a: str
+    b: str
+    cc: str
+    m: str  # the far end of the tangent at A
+    t: int  # the given tangent-chord angle, degrees
+    central: int  # the angle at the centre, 2t
+
+
+def _tangent_chord_values(params: dict) -> _TangentChordValues:
+    lab = params["labels"]
+    return _TangentChordValues(
+        o=lab["O"],
+        a=lab["A"],
+        b=lab["B"],
+        cc=lab["C"],
+        m=lab["M"],
+        t=params["t"],
+        central=params["central_deg"],
+    )
+
+
+def _tangent_chord_x(v: _TangentChordValues) -> PartText:
+    a, b, cc, m = v.a, v.b, v.cc, v.m
+    return PartText(
+        rf"Calculate, giving a reason, the size of $x = {a}\hat{{{cc}}}{b}$.",
+        [
+            rf"x = {a}\hat{{{cc}}}{b} = {m}\hat{{{a}}}{b} = {v.t}^\circ"
+            rf"\quad(\text{{tan-chord angle}})",
+        ],
+    )
+
+
+def _tangent_chord_central(v: _TangentChordValues) -> PartText:
+    a, b, cc, o = v.a, v.b, v.cc, v.o
+    return PartText(
+        rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
+        [
+            rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
+            rf"= 2 \times {v.t}^\circ = {v.central}^\circ"
+            rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
+        ],
+    )
+
+
+TANGENT_CHORD_PARTS = (
+    PartSpec("tan_chord", _tangent_chord_x, default_marks=2, auto_marks=2),
+    PartSpec("central", _tangent_chord_central, default_marks=2, auto_marks=2),
+)
 
 
 def _cyclic_quad_scene(params: dict) -> str:
