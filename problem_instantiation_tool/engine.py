@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import random
+from collections.abc import Sequence
 from typing import Any
 
 from .exceptions import (
     AttemptValidationError,
     InstantiationError,
     ParamsIncompatibleError,
+    PartFilterError,
 )
 from .schemas import (
     ArtifactType,
@@ -48,6 +50,36 @@ def _dict_generator(spec_dict: dict, rng: random.Random) -> dict:
     return params
 
 
+def select_part_steps(spec: Problem, parts: Sequence[str]) -> list[dict]:
+    """The verifier steps that grade ``parts`` of a compound, grouped in the order
+    the parts are given (each part's steps in their spec order).
+
+    Raises ``PartFilterError`` rather than guess: for an empty or repeated request,
+    a part that tags no step, an untagged step, or a step that refers to others by
+    index (``depends_on``), which filtering and regrouping would break."""
+    if not parts:
+        raise PartFilterError(spec.id, "no parts asked for")
+    repeated = sorted({p for p in parts if list(parts).count(p) > 1})
+    if repeated:
+        raise PartFilterError(spec.id, f"parts {repeated} asked for more than once")
+    steps = spec.verifier_spec
+    steps = steps if isinstance(steps, list) else [steps]
+    for i, step in enumerate(steps):
+        if not step.get("part"):
+            raise PartFilterError(spec.id, f"verifier step {i} has no part tag")
+        if step.get("depends_on") is not None:
+            raise PartFilterError(
+                spec.id, f"verifier step {i} refers to other steps by depends_on"
+            )
+    tags = [s["part"] for s in steps]
+    for p in parts:
+        if p not in tags:
+            raise PartFilterError(
+                spec.id, f"part {p!r} tags no step (tags: {sorted(set(tags))})"
+            )
+    return [s for p in parts for s in steps if s["part"] == p]
+
+
 class Engine:
     def __init__(self, registry) -> None:
         self._registry = registry
@@ -69,7 +101,11 @@ class Engine:
         *,
         seed: int | None = None,
         params: dict[str, Any] | None = None,
+        parts: Sequence[str] | None = None,
     ) -> ProblemInstance:
+        """``parts`` grades only those parts of a compound: the verifier keeps just
+        their tagged steps, in the order given (``select_part_steps``). It does not
+        change the draw, so a seed gives the same params either way."""
         from .verifier import build_verifier_chain
 
         # 1. Resolve spec
@@ -77,6 +113,16 @@ class Engine:
             spec = self._registry.get(spec_or_id)
         else:
             spec = spec_or_id
+
+        # 1b. Part filter (a compound graded on a subset of its parts)
+        if parts is not None:
+            if spec.artifact_type == ArtifactType.gap_fill:
+                raise PartFilterError(
+                    spec.id, "gap-fill blank_steps index the full chain"
+                )
+            spec = spec.model_copy(
+                update={"verifier_spec": select_part_steps(spec, parts)}
+            )
 
         # 2. Mutual exclusion
         if seed is not None and params is not None:
