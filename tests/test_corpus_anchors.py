@@ -67,6 +67,7 @@ from content.examples.present_value_annuity import (
 )
 from content.examples.quadratic_inequality import quadratic_inequality
 from content.examples.regression_line import regression_line
+from content.examples.started_block_charge import started_block_charge
 from content.examples.surd_equation import surd_equation
 from content.examples.tangent_line import tangent_line
 from content.examples.tree_probability import (
@@ -119,6 +120,7 @@ ANCHORED = [
     tree_total_probability,
     tree_draw_both,
     tree_draw_one_each,
+    started_block_charge,
 ]
 
 

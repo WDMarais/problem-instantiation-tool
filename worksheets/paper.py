@@ -1692,7 +1692,7 @@ _MJ2025_P2 = PaperSpec(
     ),
 )
 
-# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 34
+# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 36
 # of the source's 150 marks. The rest of the paper is triaged in
 # docs/past-paper-coverage/2024_nov_p2.md ("After part picks").
 _NOV2024_P2 = PaperSpec(
@@ -1710,6 +1710,14 @@ _NOV2024_P2 = PaperSpec(
             "regression — least-squares line, correlation, predict",
             problem_id="regression_line",
             parts=("line", "r", "predict"),
+        ),
+        # 2.6 — a step rule on its own card: a charge per started block after a free
+        # period. Both marks engine-graded.
+        PaperSlot(
+            "2.6",
+            2,
+            "a step rule — charge per started block after a free period",
+            problem_id="started_block_charge",
         ),
         # Questions 4.2, 4.3 and 4.5 are STAND-INS: flat cards, each on its own
         # circle or lines, where the source asks them all about one drawn circle. A
