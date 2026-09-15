@@ -17,6 +17,8 @@ import pytest
 from worksheets.cards import ProblemCard, SubPart
 from worksheets.paper import (
     _MJ2025_P1,
+    DRAFT_PAPERS,
+    PAPERS,
     PaperSlot,
     PaperSpec,
     PartPick,
@@ -291,6 +293,32 @@ def test_a_wholly_hand_marked_pick_grades_nothing():
     slot = PaperSlot("1", 3, "t", problem_id="regression_line", parts=("scatter",))
     rs = build_paper(_spec(slot), seed=5)[1]
     assert (rs.slot.number, rs.auto_marks, rs.manual_marks) == ("1.1", 0, 3)
+
+
+@pytest.mark.parametrize("seed", [1, 7, 412])
+def test_the_2024_nov_p2_draft_fills_its_as_is_slots(seed):
+    rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=seed)
+    asked = [
+        (rs.slot.number, rs.slot.marks, rs.auto_marks)
+        for rs in rendered
+        if not rs.is_stem
+    ]
+    assert asked == [
+        ("1.1", 3, 2),
+        ("1.2", 1, 1),
+        ("1.3", 2, 1),
+        ("4.2", 4, 3),
+        ("4.3", 4, 3),
+        ("4.5", 5, 3),
+        ("7.3.1", 1, 1),
+        ("10.1", 6, None),
+    ]
+    assert not [w for rs in rendered for w in rs.warnings]
+
+
+def test_draft_papers_stay_off_the_demo_site():
+    # the demo lists PAPERS only, so a draft id there would put it on the site
+    assert not set(DRAFT_PAPERS) & set(PAPERS)
 
 
 def test_shipped_q4_is_one_shared_hyperbola_across_subparts():

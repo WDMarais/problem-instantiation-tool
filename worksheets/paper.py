@@ -1360,6 +1360,25 @@ _Q10_CIRCLE_PROOFS = StaticPool(
     )
 )
 
+# The proportionality theorem on its own, for a paper that asks exactly this proof.
+_BPT_PROOF = StaticContent(
+    instruction=(
+        "Prove the theorem which states that a line drawn parallel to one "
+        "side of a triangle divides the other two sides in proportion."
+    ),
+    figure_svg=_theorem_svg("basic_proportionality"),
+    memo_steps=(
+        r"Given: $\triangle ABC$ with $DE\parallel BC$, $D$ on $AB$ and $E$ "
+        r"on $AC$.",
+        r"Construction: join $BE$ and $CD$.",
+        r"$\dfrac{\text{area }\triangle ADE}{\text{area }\triangle BDE}"
+        r"=\dfrac{AD}{DB}$ and $\dfrac{\text{area }\triangle ADE}"
+        r"{\text{area }\triangle CED}=\dfrac{AE}{EC}$ (equal heights).",
+        r"$\triangle BDE$ and $\triangle CED$ have equal areas (same base "
+        r"$DE$, $DE\parallel BC$), so $\dfrac{AD}{DB}=\dfrac{AE}{EC}$.",
+    ),
+)
+
 _Q11_SIMILARITY_PROOFS = StaticPool(
     (
         StaticContent(
@@ -1379,23 +1398,7 @@ _Q11_SIMILARITY_PROOFS = StaticPool(
                 r"$\dfrac{AB}{DE}=\dfrac{AC}{DF}=\dfrac{BC}{EF}$.",
             ),
         ),
-        StaticContent(
-            instruction=(
-                "Prove the theorem which states that a line drawn parallel to one "
-                "side of a triangle divides the other two sides in proportion."
-            ),
-            figure_svg=_theorem_svg("basic_proportionality"),
-            memo_steps=(
-                r"Given: $\triangle ABC$ with $DE\parallel BC$, $D$ on $AB$ and $E$ "
-                r"on $AC$.",
-                r"Construction: join $BE$ and $CD$.",
-                r"$\dfrac{\text{area }\triangle ADE}{\text{area }\triangle BDE}"
-                r"=\dfrac{AD}{DB}$ and $\dfrac{\text{area }\triangle ADE}"
-                r"{\text{area }\triangle CED}=\dfrac{AE}{EC}$ (equal heights).",
-                r"$\triangle BDE$ and $\triangle CED$ have equal areas (same base "
-                r"$DE$, $DE\parallel BC$), so $\dfrac{AD}{DB}=\dfrac{AE}{EC}$.",
-            ),
-        ),
+        _BPT_PROOF,
     )
 )
 
@@ -1606,9 +1609,85 @@ _MJ2025_P2 = PaperSpec(
     ),
 )
 
+# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today with no
+# code change, so 26 of the source's 150 marks. The rest of the paper is triaged in
+# docs/past-paper-coverage/2024_nov_p2.md ("After part picks").
+_NOV2024_P2 = PaperSpec(
+    title="Mathematics P2 — Practice (draft)",
+    source="2024 November P2 (partial)",
+    slots=(
+        # Question 1 — regression. A COMPOUND slot asking three of regression_line's
+        # five parts in the source's order (least-squares line, r, a prediction), so
+        # no scatter plot or intercept reason. The generator's association is always
+        # positive where the source's is negative: same shape, other sign. The 6
+        # headline marks split 4 engine-graded + 2 hand-marked (the method lines).
+        PaperSlot(
+            "1",
+            6,
+            "regression — least-squares line, correlation, predict",
+            problem_id="regression_line",
+            parts=("line", "r", "predict"),
+        ),
+        # Questions 4.2, 4.3 and 4.5 are STAND-INS: flat cards, each on its own
+        # circle or lines, where the source asks them all about one drawn circle. A
+        # circle compound with a general centre would link them.
+        # 4.2 — the tangent at a given point: 3 engine-graded (gradient, equation)
+        # + 1 hand-marked (the radius gradient).
+        PaperSlot(
+            "4.2",
+            4,
+            "tangent to a circle at a given point",
+            problem_id="circle_tangent",
+            auto_marks=3,
+        ),
+        # 4.3 — the source's show-that, asked as the calculation behind it: the
+        # circle's equation from its centre and a point on it (the expanded form is
+        # accepted). 3 engine-graded + 1 hand-marked (the expansion).
+        PaperSlot(
+            "4.3",
+            4,
+            "equation of a circle from its centre and a point on it",
+            problem_id="circle_from_graph",
+            auto_marks=3,
+        ),
+        # 4.5 — the angle between two lines from their inclinations: 3 engine-graded
+        # (both inclinations, the angle) + 2 hand-marked (the gradients).
+        PaperSlot(
+            "4.5",
+            5,
+            "angle between two lines from their inclinations",
+            problem_id="angle_between_lines",
+            auto_marks=3,
+        ),
+        # 7.3.1 — a STAND-IN pick: the period of g = sin(bx) from trig_graph_analysis
+        # (the source's g is cos(bx) + q; the period is 360°/b either way). Its stem
+        # also gives and draws f, which nothing here asks about.
+        PaperSlot(
+            "7.3",
+            1,
+            "period of a trig graph",
+            problem_id="trig_graph_analysis",
+            parts=("period",),
+        ),
+        # Question 10.1 — the proportionality-theorem proof (hand-marked, static).
+        PaperSlot(
+            "10.1",
+            6,
+            "prove the proportionality theorem "
+            "(hand-marked — outside the variable set)",
+            static=_BPT_PROOF,
+        ),
+    ),
+)
+
 PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
+}
+
+# Specs still being filled in: the CLI reaches them, the demo site does not.
+DRAFT_PAPERS: dict[str, PaperSpec] = {
+    "2024_nov_p2": _NOV2024_P2,
 }
 
 
@@ -1617,7 +1696,8 @@ PAPERS: dict[str, PaperSpec] = {
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Render a variable NSC-style paper.")
-    ap.add_argument("--paper", default="2025_mj_p1", choices=list(PAPERS))
+    papers = {**PAPERS, **DRAFT_PAPERS}
+    ap.add_argument("--paper", default="2025_mj_p1", choices=list(papers))
     ap.add_argument(
         "--seed",
         type=int,
@@ -1652,7 +1732,7 @@ def main() -> None:
     if args.compact and args.class_set is None:
         ap.error("--compact needs --class-set (use --class-set 1 for one paper)")
 
-    spec = PAPERS[args.paper]
+    spec = papers[args.paper]
     # Always pin a concrete seed: it is the paper's printed ID, so a paper can be
     # matched to its memo and regenerated (Random(None) would be unrepeatable).
     seed = args.seed
