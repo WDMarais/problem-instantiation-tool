@@ -296,7 +296,7 @@ def test_a_wholly_hand_marked_pick_grades_nothing():
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
-def test_the_2024_nov_p2_draft_fills_its_as_is_slots(seed):
+def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=seed)
     asked = [
         (rs.slot.number, rs.slot.marks, rs.auto_marks)
@@ -310,6 +310,8 @@ def test_the_2024_nov_p2_draft_fills_its_as_is_slots(seed):
         ("4.2", 4, 3),
         ("4.3", 4, 3),
         ("4.5", 5, 3),
+        ("6.1.1", 2, None),
+        ("6.1.2", 6, None),
         ("7.3.1", 1, 1),
         ("10.1", 6, None),
     ]

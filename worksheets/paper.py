@@ -1213,6 +1213,89 @@ _Q6_IDENTITY_PROOFS = StaticPool(
     )
 )
 
+# Compound angles, hand-marked like the pool above: a short derivation of one
+# expansion from another, and identities that collapse through the reduction
+# formulas and the compound-angle expansions. Our own wording, standard results.
+_COMPOUND_ANGLE_DERIVATIONS = StaticPool(
+    (
+        StaticContent(
+            instruction=(
+                r"Use the expansion of $\cos(\alpha-\beta)$ below to derive a formula "
+                r"for $\cos(\alpha+\beta)$."
+            ),
+            display_math=r"\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta",
+            memo_steps=(
+                r"\cos(\alpha+\beta)=\cos\big(\alpha-(-\beta)\big)"
+                r"=\cos\alpha\cos(-\beta)+\sin\alpha\sin(-\beta)",
+                r"=\cos\alpha\cos\beta-\sin\alpha\sin\beta",
+            ),
+        ),
+        StaticContent(
+            instruction=(
+                r"Use the expansion of $\sin(\alpha+\beta)$ below to derive a formula "
+                r"for $\sin(\alpha-\beta)$."
+            ),
+            display_math=r"\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta",
+            memo_steps=(
+                r"\sin(\alpha-\beta)=\sin\big(\alpha+(-\beta)\big)"
+                r"=\sin\alpha\cos(-\beta)+\cos\alpha\sin(-\beta)",
+                r"=\sin\alpha\cos\beta-\cos\alpha\sin\beta",
+            ),
+        ),
+        StaticContent(
+            instruction=(
+                r"Use the expansion of $\cos(\alpha+\beta)$ below to derive a formula "
+                r"for $\cos 2\alpha$ in terms of $\sin\alpha$ and $\cos\alpha$."
+            ),
+            display_math=r"\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta",
+            memo_steps=(
+                r"\cos 2\alpha=\cos(\alpha+\alpha)"
+                r"=\cos\alpha\cos\alpha-\sin\alpha\sin\alpha",
+                r"=\cos^2\alpha-\sin^2\alpha",
+            ),
+        ),
+    )
+)
+
+_COMPOUND_ANGLE_IDENTITY_PROOFS = StaticPool(
+    (
+        StaticContent(
+            instruction="Prove the following identity:",
+            display_math=(
+                r"\dfrac{\sin(180^\circ-x)\cos y+\cos(360^\circ-x)\sin y}"
+                r"{\cos(-x)\cos y+\sin(180^\circ+x)\sin y}=\tan(x+y)"
+            ),
+            memo_steps=(
+                r"\text{LHS}=\dfrac{\sin x\cos y+\cos x\sin y}"
+                r"{\cos x\cos y-\sin x\sin y}",
+                r"=\dfrac{\sin(x+y)}{\cos(x+y)}=\tan(x+y)=\text{RHS}",
+            ),
+        ),
+        StaticContent(
+            instruction="Prove the following identity:",
+            display_math=(
+                r"\dfrac{\cos(90^\circ-x)\cos y-\sin(90^\circ+x)\sin y}"
+                r"{\cos(360^\circ+x)\cos y-\sin(-x)\sin y}=\tan(x-y)"
+            ),
+            memo_steps=(
+                r"\text{LHS}=\dfrac{\sin x\cos y-\cos x\sin y}"
+                r"{\cos x\cos y+\sin x\sin y}",
+                r"=\dfrac{\sin(x-y)}{\cos(x-y)}=\tan(x-y)=\text{RHS}",
+            ),
+        ),
+        StaticContent(
+            instruction="Prove the following identity:",
+            display_math=r"\cos(x+y)\cos(x-y)=\cos^2 x-\sin^2 y",
+            memo_steps=(
+                r"\text{LHS}=(\cos x\cos y-\sin x\sin y)(\cos x\cos y+\sin x\sin y)",
+                r"=\cos^2 x\cos^2 y-\sin^2 x\sin^2 y",
+                r"=\cos^2 x\,(1-\sin^2 y)-(1-\cos^2 x)\sin^2 y",
+                r"=\cos^2 x-\sin^2 y=\text{RHS}",
+            ),
+        ),
+    )
+)
+
 
 # The Euclidean-geometry proof blocks (P2 Q9.3 / Q10.3 / Q11.3). The real paper's
 # Q9–Q10 are ~40 marks of circle-theorem and similarity PROOFS — the resistant wall
@@ -1609,8 +1692,8 @@ _MJ2025_P2 = PaperSpec(
     ),
 )
 
-# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today with no
-# code change, so 26 of the source's 150 marks. The rest of the paper is triaged in
+# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 34
+# of the source's 150 marks. The rest of the paper is triaged in
 # docs/past-paper-coverage/2024_nov_p2.md ("After part picks").
 _NOV2024_P2 = PaperSpec(
     title="Mathematics P2 — Practice (draft)",
@@ -1658,6 +1741,21 @@ _NOV2024_P2 = PaperSpec(
             "angle between two lines from their inclinations",
             problem_id="angle_between_lines",
             auto_marks=3,
+        ),
+        # Question 6.1 — compound angles, two hand-marked static pools (see above):
+        # 6.1.1 derives one expansion from another, 6.1.2 proves an identity through
+        # the reduction formulas and the compound-angle expansions.
+        PaperSlot(
+            "6.1.1",
+            2,
+            "derive a compound-angle formula (hand-marked — outside the variable set)",
+            static=_COMPOUND_ANGLE_DERIVATIONS,
+        ),
+        PaperSlot(
+            "6.1.2",
+            6,
+            "prove a compound-angle identity (hand-marked — outside the variable set)",
+            static=_COMPOUND_ANGLE_IDENTITY_PROOFS,
         ),
         # 7.3.1 — a STAND-IN pick: the period of g = sin(bx) from trig_graph_analysis
         # (the source's g is cos(bx) + q; the period is 360°/b either way). Its stem
