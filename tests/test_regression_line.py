@@ -14,6 +14,7 @@ from __future__ import annotations
 import math
 import random
 import statistics
+from fractions import Fraction
 
 import sympy
 
@@ -236,3 +237,32 @@ def test_sd_shift_part_names_the_change_and_ends_on_the_effect():
         assert part.part == "sd_shift"
         assert part.instruction.startswith("Suppose every order had taken the packer")
         assert part.memo_steps[-1].endswith(rf"would {p['sd_effect']}}}"), seed
+
+
+def _terminates(q: Fraction) -> bool:
+    d = q.denominator
+    for p in (2, 5):
+        while d % p == 0:
+            d //= p
+    return d == 1
+
+
+def test_mean_y_memo_is_exact_when_the_mean_terminates():
+    # a terminating mean like 497/8 printed to 2 dp shows Python's half-to-even
+    # 62.12, which reads as a rounding slip; exact, it can't be misread
+    from worksheets.generate import template_regression_line
+
+    seen = set()
+    for seed in range(200):
+        p = _params(seed)
+        memo = next(
+            sp for sp in template_regression_line(p).subparts if sp.part == "mean_y"
+        ).memo_steps[-1]
+        mean = Fraction(sum(p["ys"]), p["n"])
+        if _terminates(mean):
+            assert Fraction(memo.rsplit("= ", 1)[1]) == mean, seed
+        else:
+            shown = Fraction(memo.rsplit(r"\approx ", 1)[1])
+            assert abs(shown - mean) <= Fraction(1, 200), seed  # right to 2 dp
+        seen.add(_terminates(mean))
+    assert seen == {True, False}
