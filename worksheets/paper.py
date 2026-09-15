@@ -1509,12 +1509,14 @@ _MJ2025_P2 = PaperSpec(
         # scatter plot, the least-squares line, the correlation r, a prediction, and
         # the "why the intercept is meaningless" reason). No diagram. The 10 headline
         # marks split 4 engine-graded (gradient; intercept; r; prediction) + 6
-        # hand-marked (the scatter draw and the intercept explanation).
+        # hand-marked (the scatter draw and the intercept explanation). The five are
+        # picked by name, so a part added to the card later doesn't reach this paper.
         PaperSlot(
             "2",
             10,
             "regression — scatter, least-squares line, correlation, predict, reason",
             problem_id="regression_line",
+            parts=("scatter", "line", "r", "predict", "intercept_reason"),
         ),
         # Question 3 — analytical geometry: ΔSRT. A COMPOUND (shared-stem) slot: one
         # instance (R on the x-axis, T on the y-axis, S(m;s) left of R, line RT) drives
