@@ -543,7 +543,7 @@ def template_circle_tangent(params: dict, detail: str = "full") -> ProblemCard:
     ]
     return ProblemCard(
         instruction=(
-            rf"$P{params['point_latex']}$ lies on the circle with centre "
+            rf"${params['point_latex']}$ lies on the circle with centre "
             rf"${params['centre_latex']}$. Find the equation of the tangent to the "
             rf"circle at $P$."
         ),

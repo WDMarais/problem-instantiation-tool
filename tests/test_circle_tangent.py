@@ -16,6 +16,7 @@ from content.examples.circle_tangent import circle_tangent
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
+from worksheets.templates.analytic_geometry import template_circle_tangent
 
 _x, _y = sympy.symbols("x y")
 
@@ -27,6 +28,15 @@ def _eng():
 def _rate(inst, *answers):
     steps = [SubmittedStep(a) for a in answers]
     return inst.verifier.rate(SolutionAttempt(steps=steps))
+
+
+# --- card text --------------------------------------------------------------
+
+
+def test_instruction_names_the_point_once():
+    p = _eng().instantiate(circle_tangent.id, seed=1).params
+    card = template_circle_tangent(p)
+    assert card.instruction.startswith(rf"$P({p['px']},\,{p['py']})$ lies on")
 
 
 # --- generator correctness (independent oracle) -----------------------------
