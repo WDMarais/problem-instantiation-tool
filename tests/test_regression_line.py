@@ -2,13 +2,16 @@
 Independent-oracle tests for ``regression_line``.
 
 The generator fits the line with the deviation formulas (Sxy/Sxx, ȳ − Bx̄) in
-exact SymPy rationals. The oracle here recomputes the same three quantities with
+exact SymPy rationals. The oracle here recomputes the same quantities with
 Python's stdlib ``statistics`` module — a completely separate implementation — so
-agreement is a real cross-check, not the same arithmetic run twice.
+agreement is a real cross-check, not the same arithmetic run twice. The
+standard-deviation part is checked the same way: change every y, recompute the
+standard deviation, and compare.
 """
 
 from __future__ import annotations
 
+import math
 import random
 import statistics
 
@@ -22,6 +25,10 @@ from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
 def _params(seed):
     return _gen(random.Random(seed))
+
+
+def _engine():
+    return Engine(registry=InMemoryRegistry({regression_line.id: regression_line}))
 
 
 # --- the oracle: stdlib statistics reproduces the stored coefficients --------
@@ -42,6 +49,33 @@ def test_prediction_is_the_line_evaluated_at_x_pred():
         p = _params(seed)
         slope, intercept = statistics.linear_regression(p["xs"], p["ys"])
         assert abs(float(p["prediction"]) - (intercept + slope * p["x_pred"])) < 1e-9
+
+
+def test_mean_y_matches_stdlib():
+    for seed in range(200):
+        p = _params(seed)
+        assert abs(float(p["mean_y"]) - statistics.fmean(p["ys"])) < 1e-9, seed
+
+
+_CHANGE = {
+    "add": lambda y, k: y + k,
+    "subtract": lambda y, k: y - k,
+    "multiply": lambda y, k: y * k,
+    "divide": lambda y, k: y / k,
+}
+
+
+def test_sd_effect_matches_the_changed_data():
+    for seed in range(300):
+        p = _params(seed)
+        changed = [_CHANGE[p["y_shift_kind"]](y, p["y_shift_by"]) for y in p["ys"]]
+        before, after = statistics.pstdev(p["ys"]), statistics.pstdev(changed)
+        if math.isclose(before, after):
+            want = "stay the same"
+        else:
+            want = "increase" if after > before else "decrease"
+        assert p["sd_effect"] == want, seed
+        assert min(changed) > 0, seed  # a packing time stays positive
 
 
 # --- the two least-squares formulas agree (deviation vs raw-sum) -------------
@@ -95,6 +129,12 @@ def test_coefficients_are_not_stuck():
     assert ns == {7, 8, 9, 10}  # all dataset sizes appear
 
 
+def test_sd_effect_takes_every_answer_and_every_change():
+    ps = [_params(seed) for seed in range(100)]
+    assert {p["sd_effect"] for p in ps} == {"increase", "decrease", "stay the same"}
+    assert {p["y_shift_kind"] for p in ps} == set(_CHANGE)
+
+
 # --- verifier round-trips ----------------------------------------------------
 
 
@@ -104,50 +144,71 @@ def _rate(inst, *answers):
 
 
 def _calc_2dp(p):
-    return (
+    return [
         round(float(p["gradient"]), 2),
         round(float(p["intercept"]), 2),
         p["correlation"],
         round(float(p["prediction"]), 2),
-    )
+        round(float(p["mean_y"]), 2),
+        p["sd_effect"],
+    ]
 
 
 def test_two_dp_calculator_answers_score_full():
-    engine = Engine(registry=InMemoryRegistry({regression_line.id: regression_line}))
+    engine = _engine()
     for seed in range(40):
         inst = engine.instantiate(regression_line.id, seed=seed)
-        b, a, r, pred = _calc_2dp(inst.params)
-        res = _rate(inst, b, a, r, pred)
-        assert res.marks_awarded == 4 and res.is_correct, seed
+        res = _rate(inst, *_calc_2dp(inst.params))
+        assert res.marks_awarded == 6 and res.is_correct, seed
 
 
 def test_wrong_correlation_loses_only_its_mark():
-    engine = Engine(registry=InMemoryRegistry({regression_line.id: regression_line}))
+    engine = _engine()
     for seed in range(30):
         inst = engine.instantiate(regression_line.id, seed=seed)
-        b, a, r, pred = _calc_2dp(inst.params)
-        res = _rate(inst, b, a, r - 0.4, pred)  # r off by 0.4
-        assert res.marks_awarded == 3 and not res.is_correct, seed
+        answers = _calc_2dp(inst.params)
+        answers[2] -= 0.4  # r off by 0.4
+        res = _rate(inst, *answers)
+        assert res.marks_awarded == 5 and not res.is_correct, seed
 
 
 def test_x_on_y_gradient_confusion_misses_the_gradient_mark():
     # Regressing x on y gives Sxy/Syy, not Sxy/Sxx — a different, wrong slope.
-    engine = Engine(registry=InMemoryRegistry({regression_line.id: regression_line}))
+    engine = _engine()
     caught = 0
     for seed in range(60):
         inst = engine.instantiate(regression_line.id, seed=seed)
         p = inst.params
         fit = _fit(p["xs"], p["ys"])
-        wrong_b = fit["sxy"] / fit["syy"]
-        b, a, r, pred = _calc_2dp(p)
-        res = _rate(inst, float(wrong_b), a, r, pred)
-        # the swapped gradient is far outside the 0.05 band ⇒ at most 3/4
-        if res.marks_awarded < 4:
+        answers = _calc_2dp(p)
+        answers[0] = float(fit["sxy"] / fit["syy"])
+        res = _rate(inst, *answers)
+        # the swapped gradient is far outside the 0.05 band ⇒ at most 5/6
+        if res.marks_awarded < 6:
             caught += 1
     assert caught == 60
 
 
-# --- P2 Q2 compound template -------------------------------------------------
+def test_sd_effect_answer_ignores_case_and_spacing():
+    engine = _engine()
+    for seed in range(20):
+        inst = engine.instantiate(regression_line.id, seed=seed)
+        answers = _calc_2dp(inst.params)
+        answers[-1] = " " + answers[-1].upper().replace(" ", "  ") + " "
+        assert _rate(inst, *answers).marks_awarded == 6, seed
+
+
+def test_a_wrong_sd_effect_loses_only_its_mark():
+    engine = _engine()
+    for seed in range(20):
+        inst = engine.instantiate(regression_line.id, seed=seed)
+        answers = _calc_2dp(inst.params)
+        answers[-1] = "increase" if answers[-1] != "increase" else "decrease"
+        res = _rate(inst, *answers)
+        assert res.marks_awarded == 5 and not res.is_correct, seed
+
+
+# --- the compound template ----------------------------------------------------
 
 
 def test_template_is_shared_stem_compound():
@@ -156,10 +217,22 @@ def test_template_is_shared_stem_compound():
     p = _params(1)
     for detail in ("full", "short"):
         card = template_regression_line(p, detail=detail)
-        assert len(card.subparts) == 5  # scatter, line, r, predict, reason
-        assert sum(sp.marks for sp in card.subparts) == 10  # NSC headline
-        assert sum(sp.auto_marks for sp in card.subparts) == 4  # canonical total
+        # scatter, line, r, predict, reason, mean of y, effect on the SD
+        assert len(card.subparts) == 7
+        assert sum(sp.marks for sp in card.subparts) == 12
+        assert sum(sp.auto_marks for sp in card.subparts) == 6
         assert card.display_math  # the data table lives on the stem
         assert not card.worked_steps  # a compound stem carries no worked steps
         assert all(sp.memo_steps for sp in card.subparts)
     assert regression_line.id in PROBLEMS
+
+
+def test_sd_shift_part_names_the_change_and_ends_on_the_effect():
+    from worksheets.generate import template_regression_line
+
+    for seed in range(40):
+        p = _params(seed)
+        part = template_regression_line(p).subparts[-1]
+        assert part.part == "sd_shift"
+        assert part.instruction.startswith("Suppose every order had taken the packer")
+        assert part.memo_steps[-1].endswith(rf"would {p['sd_effect']}}}"), seed
