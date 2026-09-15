@@ -229,6 +229,7 @@ from content.examples.series import (
 from content.examples.series import (
     sigma_evaluate as arith_series_sigma,
 )
+from content.examples.started_block_charge import started_block_charge
 from content.examples.statistics_grouped import problem as stats_grouped
 from content.examples.statistics_one_var import problem as stats_one_var
 from content.examples.surd_equation import surd_equation
@@ -424,6 +425,7 @@ from worksheets.templates.statistics import (
     template_mean_stddev,
     template_premium_increase_analysis,
     template_regression_line,
+    template_started_block_charge,
     template_stats_grouped,
     template_stats_one_var,
 )
@@ -971,6 +973,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     regression_line.id: WorksheetEntry(
         problem=regression_line,
         template=template_regression_line,
+    ),
+    started_block_charge.id: WorksheetEntry(
+        problem=started_block_charge,
+        template=template_started_block_charge,
     ),
     trig_given_ratio.id: WorksheetEntry(
         problem=trig_given_ratio,

@@ -16,7 +16,9 @@ from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _num,
     _numtex,
+    _rand,
     _signed,
+    _zar,
 )
 
 # ── statistics (ladder 6) ───────────────────────────────────────────────────────
@@ -379,3 +381,28 @@ REGRESSION_PARTS = (
         default_marks=1,
     ),
 )
+
+
+# ── a step rule (the context calculation that can close a P2 statistics question) ─
+
+
+def template_started_block_charge(params: dict, detail: str = "full") -> ProblemCard:
+    free, block, rate = params["free"], params["block"], params["rate"]
+    minutes, whole, extra = params["minutes"], params["whole"], params["extra"]
+    started, charge = params["started"], params["charge"]
+    over = minutes - free
+    full = [
+        rf"{minutes} - {free} = {over}\ \text{{minutes after the free period}}",
+        rf"{over} = {whole} \times {block} + {extra} \;\Rightarrow\; "
+        rf"{started}\ \text{{blocks started}}",
+        rf"\text{{charge}} = {started} \times {_zar(rate, 0)} = {_zar(charge, 0)}",
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A parking garage charges nothing for the first {free} minutes, then "
+            f"{_rand(rate, 0)} for every {block} minutes or part thereof after that. "
+            f"Calculate the charge for a car parked for {minutes} minutes."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
