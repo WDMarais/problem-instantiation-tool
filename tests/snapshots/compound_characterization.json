@@ -52755,7 +52755,9 @@
      "7898/2281",
      "50213/2281",
      "0.9781",
-     "137091/2281"
+     "137091/2281",
+     "278/5",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{gathered}",
@@ -52814,6 +52816,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 22.01\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{556}{10} = 55.6"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 2:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -52873,6 +52896,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 22.01\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{556}{10} = 55.6"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -52881,8 +52924,10 @@
      "correlation": 0.9781,
      "gradient": "7898/2281",
      "intercept": "50213/2281",
+     "mean_y": "278/5",
      "n": 10,
      "prediction": "137091/2281",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{gathered}",
      "x_pred": 11,
      "xs": [
@@ -52897,6 +52942,8 @@
       16,
       17
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "add",
      "ys": [
       28,
       39,
@@ -52934,6 +52981,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -52942,7 +53003,9 @@
      "39/7",
      "397/14",
      "0.9972",
-     "1723/14"
+     "1723/14",
+     "353/4",
+     "increase"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{gathered}",
@@ -53001,6 +53064,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 28.36\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{706}{8} = 88.25"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer twice as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to 2y:\\ \\text{each deviation } y - \\bar{y} \\text{ is multiplied by } 2",
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53060,6 +53144,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 28.36\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{706}{8} = 88.25"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer twice as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53068,8 +53172,10 @@
      "correlation": 0.9972,
      "gradient": "39/7",
      "intercept": "397/14",
+     "mean_y": "353/4",
      "n": 8,
      "prediction": "1723/14",
+     "sd_effect": "increase",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{gathered}",
      "x_pred": 17,
      "xs": [
@@ -53082,6 +53188,8 @@
       16,
       19
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "multiply",
      "ys": [
       47,
       50,
@@ -53117,6 +53225,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -53125,7 +53247,9 @@
      "3335/888",
      "9421/296",
      "0.9867",
-     "22761/296"
+     "22761/296",
+     "527/7",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{gathered}",
@@ -53184,6 +53308,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 31.83\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{527}{7} = 75.29"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 5 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 5:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53243,6 +53388,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 31.83\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{527}{7} = 75.29"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 5 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53251,8 +53416,10 @@
      "correlation": 0.9867,
      "gradient": "3335/888",
      "intercept": "9421/296",
+     "mean_y": "527/7",
      "n": 7,
      "prediction": "22761/296",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{gathered}",
      "x_pred": 12,
      "xs": [
@@ -53264,6 +53431,8 @@
       16,
       20
      ],
+     "y_shift_by": 5,
+     "y_shift_kind": "add",
      "ys": [
       40,
       54,
@@ -53298,6 +53467,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -53306,7 +53489,9 @@
      "29/9",
      "161/15",
      "0.9711",
-     "1208/45"
+     "1208/45",
+     "247/5",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{gathered}",
@@ -53365,6 +53550,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 10.73\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{494}{10} = 49.4"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 2:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53424,6 +53630,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 10.73\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{494}{10} = 49.4"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53432,8 +53658,10 @@
      "correlation": 0.9711,
      "gradient": "29/9",
      "intercept": "161/15",
+     "mean_y": "247/5",
      "n": 10,
      "prediction": "1208/45",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{gathered}",
      "x_pred": 5,
      "xs": [
@@ -53448,6 +53676,8 @@
       18,
       19
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "add",
      "ys": [
       23,
       32,
@@ -53485,6 +53715,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -53493,7 +53737,9 @@
      "12980/2709",
      "91040/2709",
      "0.9918",
-     "181900/2709"
+     "181900/2709",
+     "82",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{gathered}",
@@ -53552,6 +53798,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 33.61\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{820}{10} = 82.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 3:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53611,6 +53878,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 33.61\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{820}{10} = 82.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53619,8 +53906,10 @@
      "correlation": 0.9918,
      "gradient": "12980/2709",
      "intercept": "91040/2709",
+     "mean_y": "82",
      "n": 10,
      "prediction": "181900/2709",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{gathered}",
      "x_pred": 7,
      "xs": [
@@ -53635,6 +53924,8 @@
       17,
       19
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "add",
      "ys": [
       40,
       54,
@@ -53672,6 +53963,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -53680,7 +53985,9 @@
      "2857/1532",
      "20905/766",
      "0.9",
-     "61809/1532"
+     "61809/1532",
+     "406/9",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{gathered}",
@@ -53739,6 +54046,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 27.29\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{406}{9} = 45.11"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 4 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 4:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53798,6 +54126,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 27.29\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{406}{9} = 45.11"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 4 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53806,8 +54154,10 @@
      "correlation": 0.9,
      "gradient": "2857/1532",
      "intercept": "20905/766",
+     "mean_y": "406/9",
      "n": 9,
      "prediction": "61809/1532",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{gathered}",
      "x_pred": 7,
      "xs": [
@@ -53821,6 +54171,8 @@
       13,
       18
      ],
+     "y_shift_by": 4,
+     "y_shift_kind": "add",
      "ys": [
       30,
       42,
@@ -53857,6 +54209,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -53865,7 +54231,9 @@
      "1579/724",
      "10897/362",
      "0.9817",
-     "42321/724"
+     "42321/724",
+     "407/7",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{gathered}",
@@ -53924,6 +54292,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 30.1\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{407}{7} = 58.14"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 4 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y - 4:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53983,6 +54372,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 30.1\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{407}{7} = 58.14"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 4 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -53991,8 +54400,10 @@
      "correlation": 0.9817,
      "gradient": "1579/724",
      "intercept": "10897/362",
+     "mean_y": "407/7",
      "n": 7,
      "prediction": "42321/724",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{gathered}",
      "x_pred": 13,
      "xs": [
@@ -54004,6 +54415,8 @@
       19,
       20
      ],
+     "y_shift_by": 4,
+     "y_shift_kind": "subtract",
      "ys": [
       42,
       45,
@@ -54038,6 +54451,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -54046,7 +54473,9 @@
      "2109/695",
      "25469/695",
      "0.9866",
-     "8890/139"
+     "8890/139",
+     "271/4",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{gathered}",
@@ -54105,6 +54534,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 36.65\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{542}{8} = 67.75"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54164,6 +54614,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 36.65\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{542}{8} = 67.75"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54172,8 +54642,10 @@
      "correlation": 0.9866,
      "gradient": "2109/695",
      "intercept": "25469/695",
+     "mean_y": "271/4",
      "n": 8,
      "prediction": "8890/139",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{gathered}",
      "x_pred": 9,
      "xs": [
@@ -54186,6 +54658,8 @@
       17,
       20
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       45,
       42,
@@ -54221,6 +54695,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -54229,7 +54717,9 @@
      "11017/2696",
      "20795/1348",
      "0.988",
-     "140743/2696"
+     "140743/2696",
+     "572/9",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{gathered}",
@@ -54288,6 +54778,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 15.43\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{572}{9} = 63.56"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 3:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54347,6 +54858,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 15.43\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{572}{9} = 63.56"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54355,8 +54886,10 @@
      "correlation": 0.988,
      "gradient": "11017/2696",
      "intercept": "20795/1348",
+     "mean_y": "572/9",
      "n": 9,
      "prediction": "140743/2696",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{gathered}",
      "x_pred": 9,
      "xs": [
@@ -54370,6 +54903,8 @@
       19,
       20
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "add",
      "ys": [
       25,
       42,
@@ -54406,6 +54941,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -54414,7 +54963,9 @@
      "1397/382",
      "78857/1910",
      "0.9909",
-     "56891/955"
+     "56891/955",
+     "371/5",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{gathered}",
@@ -54473,6 +55024,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 41.29\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{742}{10} = 74.2"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y - 3:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54532,6 +55104,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 41.29\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{742}{10} = 74.2"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54540,8 +55132,10 @@
      "correlation": 0.9909,
      "gradient": "1397/382",
      "intercept": "78857/1910",
+     "mean_y": "371/5",
      "n": 10,
      "prediction": "56891/955",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{gathered}",
      "x_pred": 5,
      "xs": [
@@ -54556,6 +55150,8 @@
       19,
       20
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "subtract",
      "ys": [
       43,
       51,
@@ -54593,6 +55189,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -54601,7 +55211,9 @@
      "5432/1791",
      "4670/199",
      "0.9851",
-     "10102/199"
+     "10102/199",
+     "61",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{gathered}",
@@ -54660,6 +55272,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 23.47\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{488}{8} = 61.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y - 3:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54719,6 +55352,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 23.47\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{488}{8} = 61.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54727,8 +55380,10 @@
      "correlation": 0.9851,
      "gradient": "5432/1791",
      "intercept": "4670/199",
+     "mean_y": "61",
      "n": 8,
      "prediction": "10102/199",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{gathered}",
      "x_pred": 9,
      "xs": [
@@ -54741,6 +55396,8 @@
       18,
       19
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "subtract",
      "ys": [
       35,
       47,
@@ -54776,6 +55433,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -54784,7 +55455,9 @@
      "6131/1504",
      "9625/376",
      "0.9944",
-     "14009/188"
+     "14009/188",
+     "489/7",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{gathered}",
@@ -54843,6 +55516,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 25.6\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{489}{7} = 69.86"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 4 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 4:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54902,6 +55596,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 25.6\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{489}{7} = 69.86"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 4 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -54910,8 +55624,10 @@
      "correlation": 0.9944,
      "gradient": "6131/1504",
      "intercept": "9625/376",
+     "mean_y": "489/7",
      "n": 7,
      "prediction": "14009/188",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{gathered}",
      "x_pred": 12,
      "xs": [
@@ -54923,6 +55639,8 @@
       17,
       20
      ],
+     "y_shift_by": 4,
+     "y_shift_kind": "add",
      "ys": [
       40,
       55,
@@ -54957,6 +55675,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -54965,7 +55697,9 @@
      "5061/1606",
      "22152/803",
      "0.9813",
-     "140463/1606"
+     "140463/1606",
+     "60",
+     "increase"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{gathered}",
@@ -55024,6 +55758,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 27.59\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{420}{7} = 60.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer three times as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to 3y:\\ \\text{each deviation } y - \\bar{y} \\text{ is multiplied by } 3",
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55083,6 +55838,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 27.59\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{420}{7} = 60.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer three times as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55091,8 +55866,10 @@
      "correlation": 0.9813,
      "gradient": "5061/1606",
      "intercept": "22152/803",
+     "mean_y": "60",
      "n": 7,
      "prediction": "140463/1606",
+     "sd_effect": "increase",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{gathered}",
      "x_pred": 19,
      "xs": [
@@ -55104,6 +55881,8 @@
       16,
       20
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "multiply",
      "ys": [
       32,
       47,
@@ -55138,6 +55917,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -55146,7 +55939,9 @@
      "2195/1239",
      "18827/1239",
      "0.9783",
-     "6766/177"
+     "6766/177",
+     "219/8",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{gathered}",
@@ -55205,6 +56000,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 15.2\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{219}{8} = 27.38"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55264,6 +56080,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 15.2\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{219}{8} = 27.38"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55272,8 +56108,10 @@
      "correlation": 0.9783,
      "gradient": "2195/1239",
      "intercept": "18827/1239",
+     "mean_y": "219/8",
      "n": 8,
      "prediction": "6766/177",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{gathered}",
      "x_pred": 13,
      "xs": [
@@ -55286,6 +56124,8 @@
       11,
       15
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       15,
       19,
@@ -55321,6 +56161,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -55329,7 +56183,9 @@
      "3072/1063",
      "28480/1063",
      "0.9475",
-     "56128/1063"
+     "56128/1063",
+     "64",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{gathered}",
@@ -55388,6 +56244,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 26.79\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{512}{8} = 64.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y - 3:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55447,6 +56324,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 26.79\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{512}{8} = 64.0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55455,8 +56352,10 @@
      "correlation": 0.9475,
      "gradient": "3072/1063",
      "intercept": "28480/1063",
+     "mean_y": "64",
      "n": 8,
      "prediction": "56128/1063",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{gathered}",
      "x_pred": 9,
      "xs": [
@@ -55469,6 +56368,8 @@
       16,
       20
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "subtract",
      "ys": [
       49,
       47,
@@ -55504,6 +56405,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -55512,7 +56427,9 @@
      "2123/846",
      "10501/846",
      "0.9796",
-     "40223/846"
+     "40223/846",
+     "285/8",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{gathered}",
@@ -55571,6 +56488,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 12.41\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{285}{8} = 35.62"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 2:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55630,6 +56568,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 12.41\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{285}{8} = 35.62"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55638,8 +56596,10 @@
      "correlation": 0.9796,
      "gradient": "2123/846",
      "intercept": "10501/846",
+     "mean_y": "285/8",
      "n": 8,
      "prediction": "40223/846",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{gathered}",
      "x_pred": 14,
      "xs": [
@@ -55652,6 +56612,8 @@
       15,
       17
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "add",
      "ys": [
       17,
       19,
@@ -55687,6 +56649,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -55695,7 +56671,9 @@
      "1563/496",
      "921/62",
      "0.9761",
-     "4047/62"
+     "4047/62",
+     "137/3",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{gathered}",
@@ -55754,6 +56732,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 14.85\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{411}{9} = 45.67"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55813,6 +56812,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 14.85\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{411}{9} = 45.67"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55821,8 +56840,10 @@
      "correlation": 0.9761,
      "gradient": "1563/496",
      "intercept": "921/62",
+     "mean_y": "137/3",
      "n": 9,
      "prediction": "4047/62",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{gathered}",
      "x_pred": 16,
      "xs": [
@@ -55836,6 +56857,8 @@
       14,
       20
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       22,
       21,
@@ -55872,6 +56895,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -55880,7 +56917,9 @@
      "436/115",
      "176/5",
      "0.985",
-     "2292/23"
+     "2292/23",
+     "394/5",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{gathered}",
@@ -55939,6 +56978,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 35.2\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{788}{10} = 78.8"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -55998,6 +57058,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 35.2\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{788}{10} = 78.8"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56006,8 +57086,10 @@
      "correlation": 0.985,
      "gradient": "436/115",
      "intercept": "176/5",
+     "mean_y": "394/5",
      "n": 10,
      "prediction": "2292/23",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{gathered}",
      "x_pred": 17,
      "xs": [
@@ -56022,6 +57104,8 @@
       19,
       20
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       47,
       39,
@@ -56059,6 +57143,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -56067,7 +57165,9 @@
      "18384/3641",
      "51679/3641",
      "0.994",
-     "161983/3641"
+     "161983/3641",
+     "331/5",
+     "increase"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{gathered}",
@@ -56126,6 +57226,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 14.19\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{662}{10} = 66.2"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer three times as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to 3y:\\ \\text{each deviation } y - \\bar{y} \\text{ is multiplied by } 3",
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56185,6 +57306,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 14.19\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{662}{10} = 66.2"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer three times as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56193,8 +57334,10 @@
      "correlation": 0.994,
      "gradient": "18384/3641",
      "intercept": "51679/3641",
+     "mean_y": "331/5",
      "n": 10,
      "prediction": "161983/3641",
+     "sd_effect": "increase",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{gathered}",
      "x_pred": 6,
      "xs": [
@@ -56209,6 +57352,8 @@
       16,
       20
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "multiply",
      "ys": [
       21,
       18,
@@ -56246,6 +57391,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -56254,7 +57413,9 @@
      "1681/862",
      "15036/431",
      "0.9548",
-     "45201/862"
+     "45201/862",
+     "439/8",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{gathered}",
@@ -56313,6 +57474,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 34.89\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{439}{8} = 54.88"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y - 3:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56372,6 +57554,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 34.89\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{439}{8} = 54.88"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 3 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56380,8 +57582,10 @@
      "correlation": 0.9548,
      "gradient": "1681/862",
      "intercept": "15036/431",
+     "mean_y": "439/8",
      "n": 8,
      "prediction": "45201/862",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{gathered}",
      "x_pred": 9,
      "xs": [
@@ -56394,6 +57598,8 @@
       15,
       18
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "subtract",
      "ys": [
       41,
       46,
@@ -56429,6 +57635,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -56437,7 +57657,9 @@
      "6427/1432",
      "44429/1432",
      "0.9951",
-     "147261/1432"
+     "147261/1432",
+     "393/5",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{gathered}",
@@ -56496,6 +57718,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 31.03\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{786}{10} = 78.6"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56555,6 +57798,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 31.03\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{786}{10} = 78.6"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56563,8 +57826,10 @@
      "correlation": 0.9951,
      "gradient": "6427/1432",
      "intercept": "44429/1432",
+     "mean_y": "393/5",
      "n": 10,
      "prediction": "147261/1432",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{gathered}",
      "x_pred": 16,
      "xs": [
@@ -56579,6 +57844,8 @@
       17,
       20
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       48,
       52,
@@ -56616,6 +57883,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -56624,7 +57905,9 @@
      "2029/397",
      "4967/397",
      "0.9966",
-     "29315/397"
+     "29315/397",
+     "522/7",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{gathered}",
@@ -56683,6 +57966,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 12.51\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{522}{7} = 74.57"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 2:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56742,6 +58046,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 12.51\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{522}{7} = 74.57"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56750,8 +58074,10 @@
      "correlation": 0.9966,
      "gradient": "2029/397",
      "intercept": "4967/397",
+     "mean_y": "522/7",
      "n": 7,
      "prediction": "29315/397",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{gathered}",
      "x_pred": 12,
      "xs": [
@@ -56763,6 +58089,8 @@
       18,
       20
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "add",
      "ys": [
       38,
       42,
@@ -56797,6 +58125,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -56805,7 +58147,9 @@
      "421/208",
      "3743/364",
      "0.9403",
-     "34009/728"
+     "34009/728",
+     "242/7",
+     "increase"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{gathered}",
@@ -56864,6 +58208,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 10.28\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{242}{7} = 34.57"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer three times as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to 3y:\\ \\text{each deviation } y - \\bar{y} \\text{ is multiplied by } 3",
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56923,6 +58288,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 10.28\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{242}{7} = 34.57"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer three times as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -56931,8 +58316,10 @@
      "correlation": 0.9403,
      "gradient": "421/208",
      "intercept": "3743/364",
+     "mean_y": "242/7",
      "n": 7,
      "prediction": "34009/728",
+     "sd_effect": "increase",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{gathered}",
      "x_pred": 18,
      "xs": [
@@ -56944,6 +58331,8 @@
       17,
       20
      ],
+     "y_shift_by": 3,
+     "y_shift_kind": "multiply",
      "ys": [
       12,
       26,
@@ -56978,6 +58367,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -56986,7 +58389,9 @@
      "4415/2031",
      "25289/677",
      "0.9805",
-     "150922/2031"
+     "150922/2031",
+     "501/8",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{gathered}",
@@ -57045,6 +58450,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 37.35\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{501}{8} = 62.62"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57104,6 +58530,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 37.35\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{501}{8} = 62.62"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57112,8 +58558,10 @@
      "correlation": 0.9805,
      "gradient": "4415/2031",
      "intercept": "25289/677",
+     "mean_y": "501/8",
      "n": 8,
      "prediction": "150922/2031",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{gathered}",
      "x_pred": 17,
      "xs": [
@@ -57126,6 +58574,8 @@
       18,
       19
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       44,
       47,
@@ -57161,6 +58611,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -57169,7 +58633,9 @@
      "2477/503",
      "14146/503",
      "0.9898",
-     "36439/503"
+     "36439/503",
+     "275/4",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{gathered}",
@@ -57228,6 +58694,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 28.12\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{550}{8} = 68.75"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y - 2:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57287,6 +58774,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 28.12\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{550}{8} = 68.75"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 2 minutes less. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57295,8 +58802,10 @@
      "correlation": 0.9898,
      "gradient": "2477/503",
      "intercept": "14146/503",
+     "mean_y": "275/4",
      "n": 8,
      "prediction": "36439/503",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{gathered}",
      "x_pred": 9,
      "xs": [
@@ -57309,6 +58818,8 @@
       15,
       16
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "subtract",
      "ys": [
       30,
       43,
@@ -57344,6 +58855,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -57352,7 +58877,9 @@
      "4073/1020",
      "73303/3060",
      "0.9896",
-     "244369/3060"
+     "244369/3060",
+     "563/9",
+     "increase"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{gathered}",
@@ -57411,6 +58938,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 23.96\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{563}{9} = 62.56"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer twice as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to 2y:\\ \\text{each deviation } y - \\bar{y} \\text{ is multiplied by } 2",
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57470,6 +59018,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 23.96\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{563}{9} = 62.56"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer twice as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would increase}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57478,8 +59046,10 @@
      "correlation": 0.9896,
      "gradient": "4073/1020",
      "intercept": "73303/3060",
+     "mean_y": "563/9",
      "n": 9,
      "prediction": "244369/3060",
+     "sd_effect": "increase",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{gathered}",
      "x_pred": 14,
      "xs": [
@@ -57493,6 +59063,8 @@
       17,
       18
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "multiply",
      "ys": [
       26,
       33,
@@ -57529,6 +59101,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -57537,7 +59123,9 @@
      "179/40",
      "901/20",
      "0.9879",
-     "611/8"
+     "611/8",
+     "557/7",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{gathered}",
@@ -57596,6 +59184,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 45.05\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{557}{7} = 79.57"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57655,6 +59264,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 45.05\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{557}{7} = 79.57"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57663,8 +59292,10 @@
      "correlation": 0.9879,
      "gradient": "179/40",
      "intercept": "901/20",
+     "mean_y": "557/7",
      "n": 7,
      "prediction": "611/8",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{gathered}",
      "x_pred": 7,
      "xs": [
@@ -57676,6 +59307,8 @@
       11,
       16
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       51,
       55,
@@ -57710,6 +59343,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -57718,7 +59365,9 @@
      "869/290",
      "2487/290",
      "0.971",
-     "6023/145"
+     "6023/145",
+     "236/9",
+     "stay the same"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{gathered}",
@@ -57777,6 +59426,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 8.58\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{236}{9} = 26.22"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 5 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to y + 5:\\ \\text{each deviation } y - \\bar{y} \\text{ is unchanged}",
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57836,6 +59506,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 8.58\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{236}{9} = 26.22"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer 5 minutes longer. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would stay the same}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -57844,8 +59534,10 @@
      "correlation": 0.971,
      "gradient": "869/290",
      "intercept": "2487/290",
+     "mean_y": "236/9",
      "n": 9,
      "prediction": "6023/145",
+     "sd_effect": "stay the same",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{gathered}",
      "x_pred": 11,
      "xs": [
@@ -57859,6 +59551,8 @@
       10,
       13
      ],
+     "y_shift_by": 5,
+     "y_shift_kind": "add",
      "ys": [
       9,
       17,
@@ -57895,6 +59589,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -57903,7 +59611,9 @@
      "2411/766",
      "16455/766",
      "0.9851",
-     "26310/383"
+     "26310/383",
+     "367/8",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{gathered}",
@@ -57962,6 +59672,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 21.48\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{367}{8} = 45.88"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -58021,6 +59752,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 21.48\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{367}{8} = 45.88"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -58029,8 +59780,10 @@
      "correlation": 0.9851,
      "gradient": "2411/766",
      "intercept": "16455/766",
+     "mean_y": "367/8",
      "n": 8,
      "prediction": "26310/383",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{gathered}",
      "x_pred": 15,
      "xs": [
@@ -58043,6 +59796,8 @@
       13,
       16
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       32,
       25,
@@ -58078,6 +59833,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    },
@@ -58086,7 +59855,9 @@
      "8123/1648",
      "8033/206",
      "0.9909",
-     "186109/1648"
+     "186109/1648",
+     "471/5",
+     "decrease"
     ],
     "card": {
      "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{gathered}",
@@ -58145,6 +59916,27 @@
         "\\text{at } x=0:\\ \\hat{y} = 39.0\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{942}{10} = 94.2"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "y \\to \\tfrac{1}{2}y:\\ \\text{each deviation } y - \\bar{y} \\text{ is halved}",
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -58204,6 +59996,26 @@
         "\\text{at } x=0:\\ \\hat{y} = 39.0\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
        ],
        "suffix": "5"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the mean of the $y$-data.",
+       "marks": 1,
+       "memo_steps": [
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{942}{10} = 94.2"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Suppose every order had taken the packer half as long. Would the standard deviation of the packing times increase, decrease or stay the same?",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{the standard deviation would decrease}"
+       ],
+       "suffix": "7"
       }
      ],
      "worked_steps": []
@@ -58212,8 +60024,10 @@
      "correlation": 0.9909,
      "gradient": "8123/1648",
      "intercept": "8033/206",
+     "mean_y": "471/5",
      "n": 10,
      "prediction": "186109/1648",
+     "sd_effect": "decrease",
      "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{gathered}",
      "x_pred": 15,
      "xs": [
@@ -58228,6 +60042,8 @@
       18,
       20
      ],
+     "y_shift_by": 2,
+     "y_shift_kind": "divide",
      "ys": [
       46,
       58,
@@ -58265,6 +60081,20 @@
       "marks_possible": 1,
       "param_key": "prediction",
       "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "mean_y",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "sd_effect"
      }
     ]
    }

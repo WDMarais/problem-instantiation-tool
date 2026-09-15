@@ -272,7 +272,7 @@ def test_a_real_compound_slot_asks_a_subset_of_its_parts():
     # regression_line in another year's Q1 shape: line, predict, r — without the
     # scatter plot or the intercept reason. Picking changes neither the draw nor
     # any part's text, marks or memo; only which parts appear, and their numbers.
-    full_slot = PaperSlot("1", 10, "t", problem_id="regression_line")
+    full_slot = PaperSlot("1", 12, "t", problem_id="regression_line")
     full = build_paper(_spec(full_slot), seed=5)
     parts = ("line", "predict", "r")
     slot = PaperSlot("1", 6, "t", problem_id="regression_line", parts=parts)

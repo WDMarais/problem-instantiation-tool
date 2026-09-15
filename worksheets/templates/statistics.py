@@ -279,13 +279,14 @@ def template_stats_grouped(params: dict, detail: str = "full") -> ProblemCard:
 
 
 def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
-    """Compound (shared-stem) card for the P2 Q2 regression block. One bivariate
-    dataset (x = number of items in an order, y = minutes a packer took) drives five
-    sub-parts: the scatter plot (2.1, hand-marked), the least-squares line ŷ = A + Bx
-    (2.2), the correlation r (2.3), a prediction (2.4) and the always-true "why the
-    intercept is meaningless" reason (2.5, hand-marked). Engine-graded auto
-    2+1+1 = the canonical 4 (gradient, intercept, r, prediction); the scatter-plot
-    draw and the intercept explanation are the hand-marked marks. No diagram."""
+    """Compound (shared-stem) card for the P2 regression block. One bivariate
+    dataset (x = number of items in an order, y = minutes a packer took) drives seven
+    sub-parts: the scatter plot (hand-marked), the least-squares line ŷ = A + Bx, the
+    correlation r, a prediction, the always-true "why the intercept is meaningless"
+    reason (hand-marked), the mean ȳ, and whether changing every y moves the standard
+    deviation. Engine-graded 2+1+1+1+1 = 6 (gradient, intercept, r, prediction, ȳ,
+    the effect on the standard deviation). A paper picks the parts it asks. No
+    diagram."""
     v = _regression_values(params)
     return ProblemCard(
         instruction=(
@@ -309,6 +310,11 @@ class _RegressionValues:
     r: float
     x_pred: int
     pred: float  # ŷ(x_pred), 2 dp
+    y_sum: int  # Σy
+    ybar: float  # ȳ, 2 dp
+    shift_kind: str  # how every y changes: add | subtract | multiply | divide
+    shift_by: int
+    sd_effect: str  # increase | decrease | stay the same
 
 
 def _regression_values(params: dict) -> _RegressionValues:
@@ -319,6 +325,11 @@ def _regression_values(params: dict) -> _RegressionValues:
         r=params["correlation"],
         x_pred=params["x_pred"],
         pred=round(float(params["prediction"]), 2),
+        y_sum=sum(params["ys"]),
+        ybar=round(float(params["mean_y"]), 2),
+        shift_kind=params["y_shift_kind"],
+        shift_by=params["y_shift_by"],
+        sd_effect=params["sd_effect"],
     )
 
 
@@ -370,6 +381,46 @@ def _regression_intercept_reason(v: _RegressionValues) -> PartText:
     )
 
 
+def _regression_mean_y(v: _RegressionValues) -> PartText:
+    return PartText(
+        r"Calculate the mean of the $y$-data.",
+        [rf"\bar{{y}} = \frac{{\sum y}}{{n}} = \frac{{{v.y_sum}}}{{{v.n}}} = {v.ybar}"],
+    )
+
+
+_TIMES = {2: "twice", 3: "three times"}
+
+
+def _regression_sd_shift(v: _RegressionValues) -> PartText:
+    by = v.shift_by
+    if v.shift_kind in ("add", "subtract"):
+        sign, change = ("+", "longer") if v.shift_kind == "add" else ("-", "less")
+        phrase = f"{by} minutes {change}"
+        why = (
+            rf"y \to y {sign} {by}:\ \text{{each deviation }} y - \bar{{y}} "
+            r"\text{ is unchanged}"
+        )
+    elif v.shift_kind == "multiply":
+        phrase = f"{_TIMES[by]} as long"
+        why = (
+            rf"y \to {by}y:\ \text{{each deviation }} y - \bar{{y}} "
+            rf"\text{{ is multiplied by }} {by}"
+        )
+    elif v.shift_kind == "divide" and by == 2:
+        phrase = "half as long"
+        why = (
+            r"y \to \tfrac{1}{2}y:\ \text{each deviation } y - \bar{y} "
+            r"\text{ is halved}"
+        )
+    else:
+        raise ValueError(f"no wording for changing every y by {v.shift_kind} {by}")
+    return PartText(
+        f"Suppose every order had taken the packer {phrase}. Would the standard "
+        "deviation of the packing times increase, decrease or stay the same?",
+        [why, rf"\text{{the standard deviation would {v.sd_effect}}}"],
+    )
+
+
 REGRESSION_PARTS = (
     PartSpec("scatter", _regression_scatter, default_marks=3),
     PartSpec("line", _regression_line_part, default_marks=3),
@@ -380,6 +431,8 @@ REGRESSION_PARTS = (
         _regression_intercept_reason,
         default_marks=1,
     ),
+    PartSpec("mean_y", _regression_mean_y, default_marks=1),
+    PartSpec("sd_shift", _regression_sd_shift, default_marks=1),
 )
 
 
