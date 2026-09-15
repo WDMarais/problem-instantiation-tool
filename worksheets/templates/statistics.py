@@ -6,6 +6,7 @@ and the premium-increase and regression-line compounds.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 
 import sympy
 
@@ -311,7 +312,7 @@ class _RegressionValues:
     x_pred: int
     pred: float  # ŷ(x_pred), 2 dp
     y_sum: int  # Σy
-    ybar: float  # ȳ, 2 dp
+    ybar_tex: str  # "= ȳ" exactly when it terminates, else "≈ ȳ" to 2 dp
     shift_kind: str  # how every y changes: add | subtract | multiply | divide
     shift_by: int
     sd_effect: str  # increase | decrease | stay the same
@@ -326,7 +327,7 @@ def _regression_values(params: dict) -> _RegressionValues:
         x_pred=params["x_pred"],
         pred=round(float(params["prediction"]), 2),
         y_sum=sum(params["ys"]),
-        ybar=round(float(params["mean_y"]), 2),
+        ybar_tex=_mean_tex(params["mean_y"]),
         shift_kind=params["y_shift_kind"],
         shift_by=params["y_shift_by"],
         sd_effect=params["sd_effect"],
@@ -381,10 +382,26 @@ def _regression_intercept_reason(v: _RegressionValues) -> PartText:
     )
 
 
+def _mean_tex(q: sympy.Rational) -> str:
+    """``= 62.125`` when a mean terminates, else ``\\approx 70.43`` (2 dp). Rounding
+    a terminating mean like 497/8 to 2 dp prints Python's half-to-even 62.12, which
+    reads as a rounding slip; printed exactly it can't be misread."""
+    d = int(q.q)
+    for p in (2, 5):
+        while d % p == 0:
+            d //= p
+    if d == 1:
+        return f"= {Decimal(int(q.p)) / Decimal(int(q.q))}"
+    return rf"\approx {round(float(q), 2)}"
+
+
 def _regression_mean_y(v: _RegressionValues) -> PartText:
     return PartText(
         r"Calculate the mean of the $y$-data.",
-        [rf"\bar{{y}} = \frac{{\sum y}}{{n}} = \frac{{{v.y_sum}}}{{{v.n}}} = {v.ybar}"],
+        [
+            rf"\bar{{y}} = \frac{{\sum y}}{{n}} "
+            rf"= \frac{{{v.y_sum}}}{{{v.n}}} {v.ybar_tex}"
+        ],
     )
 
 

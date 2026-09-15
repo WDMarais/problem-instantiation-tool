@@ -53315,7 +53315,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{527}{7} = 75.29"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{527}{7} \\approx 75.29"
        ],
        "suffix": "6"
       },
@@ -53395,7 +53395,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{527}{7} = 75.29"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{527}{7} \\approx 75.29"
        ],
        "suffix": "6"
       },
@@ -53805,7 +53805,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{820}{10} = 82.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{820}{10} = 82"
        ],
        "suffix": "6"
       },
@@ -53885,7 +53885,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{820}{10} = 82.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{820}{10} = 82"
        ],
        "suffix": "6"
       },
@@ -54053,7 +54053,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{406}{9} = 45.11"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{406}{9} \\approx 45.11"
        ],
        "suffix": "6"
       },
@@ -54133,7 +54133,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{406}{9} = 45.11"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{406}{9} \\approx 45.11"
        ],
        "suffix": "6"
       },
@@ -54299,7 +54299,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{407}{7} = 58.14"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{407}{7} \\approx 58.14"
        ],
        "suffix": "6"
       },
@@ -54379,7 +54379,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{407}{7} = 58.14"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{407}{7} \\approx 58.14"
        ],
        "suffix": "6"
       },
@@ -54785,7 +54785,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{572}{9} = 63.56"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{572}{9} \\approx 63.56"
        ],
        "suffix": "6"
       },
@@ -54865,7 +54865,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{572}{9} = 63.56"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{572}{9} \\approx 63.56"
        ],
        "suffix": "6"
       },
@@ -55279,7 +55279,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{488}{8} = 61.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{488}{8} = 61"
        ],
        "suffix": "6"
       },
@@ -55359,7 +55359,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{488}{8} = 61.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{488}{8} = 61"
        ],
        "suffix": "6"
       },
@@ -55523,7 +55523,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{489}{7} = 69.86"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{489}{7} \\approx 69.86"
        ],
        "suffix": "6"
       },
@@ -55603,7 +55603,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{489}{7} = 69.86"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{489}{7} \\approx 69.86"
        ],
        "suffix": "6"
       },
@@ -55765,7 +55765,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{420}{7} = 60.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{420}{7} = 60"
        ],
        "suffix": "6"
       },
@@ -55845,7 +55845,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{420}{7} = 60.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{420}{7} = 60"
        ],
        "suffix": "6"
       },
@@ -56007,7 +56007,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{219}{8} = 27.38"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{219}{8} = 27.375"
        ],
        "suffix": "6"
       },
@@ -56087,7 +56087,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{219}{8} = 27.38"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{219}{8} = 27.375"
        ],
        "suffix": "6"
       },
@@ -56251,7 +56251,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{512}{8} = 64.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{512}{8} = 64"
        ],
        "suffix": "6"
       },
@@ -56331,7 +56331,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{512}{8} = 64.0"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{512}{8} = 64"
        ],
        "suffix": "6"
       },
@@ -56495,7 +56495,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{285}{8} = 35.62"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{285}{8} = 35.625"
        ],
        "suffix": "6"
       },
@@ -56575,7 +56575,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{285}{8} = 35.62"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{285}{8} = 35.625"
        ],
        "suffix": "6"
       },
@@ -56739,7 +56739,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{411}{9} = 45.67"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{411}{9} \\approx 45.67"
        ],
        "suffix": "6"
       },
@@ -56819,7 +56819,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{411}{9} = 45.67"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{411}{9} \\approx 45.67"
        ],
        "suffix": "6"
       },
@@ -57481,7 +57481,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{439}{8} = 54.88"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{439}{8} = 54.875"
        ],
        "suffix": "6"
       },
@@ -57561,7 +57561,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{439}{8} = 54.88"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{439}{8} = 54.875"
        ],
        "suffix": "6"
       },
@@ -57973,7 +57973,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{522}{7} = 74.57"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{522}{7} \\approx 74.57"
        ],
        "suffix": "6"
       },
@@ -58053,7 +58053,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{522}{7} = 74.57"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{522}{7} \\approx 74.57"
        ],
        "suffix": "6"
       },
@@ -58215,7 +58215,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{242}{7} = 34.57"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{242}{7} \\approx 34.57"
        ],
        "suffix": "6"
       },
@@ -58295,7 +58295,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{242}{7} = 34.57"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{242}{7} \\approx 34.57"
        ],
        "suffix": "6"
       },
@@ -58457,7 +58457,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{501}{8} = 62.62"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{501}{8} = 62.625"
        ],
        "suffix": "6"
       },
@@ -58537,7 +58537,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{501}{8} = 62.62"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{501}{8} = 62.625"
        ],
        "suffix": "6"
       },
@@ -58945,7 +58945,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{563}{9} = 62.56"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{563}{9} \\approx 62.56"
        ],
        "suffix": "6"
       },
@@ -59025,7 +59025,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{563}{9} = 62.56"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{563}{9} \\approx 62.56"
        ],
        "suffix": "6"
       },
@@ -59191,7 +59191,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{557}{7} = 79.57"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{557}{7} \\approx 79.57"
        ],
        "suffix": "6"
       },
@@ -59271,7 +59271,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{557}{7} = 79.57"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{557}{7} \\approx 79.57"
        ],
        "suffix": "6"
       },
@@ -59433,7 +59433,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{236}{9} = 26.22"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{236}{9} \\approx 26.22"
        ],
        "suffix": "6"
       },
@@ -59513,7 +59513,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{236}{9} = 26.22"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{236}{9} \\approx 26.22"
        ],
        "suffix": "6"
       },
@@ -59679,7 +59679,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{367}{8} = 45.88"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{367}{8} = 45.875"
        ],
        "suffix": "6"
       },
@@ -59759,7 +59759,7 @@
        "instruction": "Calculate the mean of the $y$-data.",
        "marks": 1,
        "memo_steps": [
-        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{367}{8} = 45.88"
+        "\\bar{y} = \\frac{\\sum y}{n} = \\frac{367}{8} = 45.875"
        ],
        "suffix": "6"
       },
