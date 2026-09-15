@@ -1694,24 +1694,25 @@ _MJ2025_P2 = PaperSpec(
     ),
 )
 
-# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 36
+# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 38
 # of the source's 150 marks. The rest of the paper is triaged in
 # docs/past-paper-coverage/2024_nov_p2.md ("After part picks").
 _NOV2024_P2 = PaperSpec(
     title="Mathematics P2 — Practice (draft)",
     source="2024 November P2 (partial)",
     slots=(
-        # Question 1 — regression. A COMPOUND slot asking three of regression_line's
-        # five parts in the source's order (least-squares line, r, a prediction), so
-        # no scatter plot or intercept reason. The generator's association is always
-        # positive where the source's is negative: same shape, other sign. The 6
-        # headline marks split 4 engine-graded + 2 hand-marked (the method lines).
+        # Question 1 — regression. A COMPOUND slot asking five of regression_line's
+        # seven parts in the source's order (least-squares line, r, a prediction, the
+        # mean of y, the effect on the standard deviation of changing every y), so no
+        # scatter plot or intercept reason. The generator's association is always
+        # positive where the source's is negative: same shape, other sign. The 8
+        # headline marks split 6 engine-graded + 2 hand-marked (the method lines).
         PaperSlot(
             "1",
-            6,
-            "regression — least-squares line, correlation, predict",
+            8,
+            "regression — line, correlation, predict, mean of y, effect on the SD",
             problem_id="regression_line",
-            parts=("line", "r", "predict"),
+            parts=("line", "r", "predict", "mean_y", "sd_shift"),
         ),
         # 2.6 — a step rule on its own card: a charge per started block after a free
         # period. Both marks engine-graded.
