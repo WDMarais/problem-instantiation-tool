@@ -1435,6 +1435,9 @@ body {
     .page          { margin: 0; }
     .answer-key    { margin: 0; }
     .formula-sheet { margin: 0; }
+    /* a compound's sheets take their margins and header from its named @page */
+    .compound-page { width: auto; padding: 0; min-height: 0; }
+    .compound-page > .page-header { display: none; }
 }
 """
 
@@ -1530,14 +1533,36 @@ def _equation_html(display_math: str) -> str:
 def _compound_page_html(n: int, card: ProblemCard, title: str) -> str:
     """A compound's own section: it grows with its parts (and breaks across printed
     sheets between parts) where a fixed page would clip them."""
+    header = f"<h1>{title}</h1><span>Question {n}</span>"
     return (
-        '<section class="page compound-page">'
-        '<div class="page-header">'
-        f"<h1>{title}</h1>"
-        f"<span>Question {n}</span>"
-        "</div>"
+        f"<style>{_compound_sheet_css(n, title)}</style>"
+        f'<section class="page compound-page" style="page: compound-{n}">'
+        f'<div class="page-header">{header}</div>'
         f'<div class="problems">{_problem_html(n, card)}</div>'
         "</section>\n"
+    )
+
+
+def _css_string(text: str) -> str:
+    """``text`` as a quoted CSS string."""
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\a ")
+    return f'"{escaped}"'
+
+
+def _compound_sheet_css(n: int, title: str) -> str:
+    """The printed sheets of compound ``n``: each, not just the first, carries the
+    page header in its top margin, and each has the page's margins. Screen shows
+    the section's own header instead (see the print rules in ``_CSS``)."""
+    box = (
+        "vertical-align: bottom; padding-bottom: 3.5mm; margin-bottom: 6mm;"
+        " border-bottom: 1.5px solid #444;"
+    )
+    return (
+        f"@page compound-{n} {{ size: A4; margin: 37mm 24mm 18mm;"
+        f" @top-left {{ content: {_css_string(title)}; {box}"
+        ' font: bold 12.5pt Georgia, "Times New Roman", serif; color: #111; }'
+        f" @top-right {{ content: {_css_string(f'Question {n}')}; {box}"
+        ' font: 9pt Georgia, "Times New Roman", serif; color: #666; } }'
     )
 
 

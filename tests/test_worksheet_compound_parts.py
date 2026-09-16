@@ -12,7 +12,12 @@ from __future__ import annotations
 
 import random
 import re
+import shutil
+import subprocess
 
+import pytest
+
+from content.renderers.katex_static import _deno_bin
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from worksheets.cards import ProblemCard, SubPart
@@ -20,9 +25,12 @@ from worksheets.generate import (
     PROBLEMS,
     REGISTRY,
     _answer_key_html,
+    _find_chrome,
     _generate_cards,
     _memo_step_html,
     _sections_html,
+    build_html,
+    html_to_pdf,
 )
 
 _ENGINE = Engine(registry=InMemoryRegistry(REGISTRY))
@@ -103,3 +111,40 @@ def test_a_compound_takes_a_growing_section_between_fixed_pages():
 def test_a_flat_only_sheet_has_no_compound_section():
     html = _sections_html([_flat(), _flat()], per_page=2, title="T")
     assert "compound" not in html
+
+
+def test_a_compound_names_the_printed_page_its_sheets_take():
+    html = _sections_html([_flat(), _compound()], per_page=2, title='A "B"')
+    assert '<section class="page compound-page" style="page: compound-2">' in html
+    (rule,) = re.findall(r"@page compound-2 \{.*?\} \}", html)
+    assert r'@top-left { content: "A \"B\"";' in rule
+    assert '@top-right { content: "Question 2";' in rule
+
+
+def _have_print_tools() -> bool:
+    try:
+        _deno_bin()
+    except RuntimeError:
+        return False
+    return bool(_find_chrome() and shutil.which("pdftotext"))
+
+
+@pytest.mark.skipif(not _have_print_tools(), reason="needs Deno + Chrome + pdftotext")
+def test_every_printed_sheet_of_a_compound_carries_the_header(tmp_path):
+    page = tmp_path / "acd.html"
+    page.write_text(build_html("Triangle ACD", _cards("analytic_geometry_acd", n=2)))
+    pdf = tmp_path / "acd.pdf"
+    html_to_pdf(page, pdf)
+    text = subprocess.run(
+        ["pdftotext", "-layout", str(pdf), "-"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    sheets = text.split("\f")[:-1]
+    questions = sheets[: next(i for i, s in enumerate(sheets) if "Worked Answers" in s)]
+    headers = [re.match(r"\s*Triangle ACD\s+Question (\d)\n", s) for s in questions]
+    assert all(headers), [s[:80] for s, h in zip(questions, headers) if not h]
+    numbers = [h.group(1) for h in headers]
+    # each card runs onto more than one sheet, and every one of them is headed
+    assert numbers == sorted(numbers) and all(numbers.count(q) > 1 for q in "12")
