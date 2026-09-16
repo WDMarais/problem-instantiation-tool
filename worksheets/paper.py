@@ -1694,7 +1694,7 @@ _MJ2025_P2 = PaperSpec(
     ),
 )
 
-# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 38
+# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 57
 # of the source's 150 marks. The rest of the paper is triaged in
 # docs/past-paper-coverage/2024_nov_p2.md ("After part picks").
 _NOV2024_P2 = PaperSpec(
@@ -1721,6 +1721,19 @@ _NOV2024_P2 = PaperSpec(
             2,
             "a step rule — charge per started block after a free period",
             problem_id="started_block_charge",
+        ),
+        # Question 3 — triangle ACD. A COMPOUND slot asking all seven of
+        # analytic_geometry_acd's parts in the source's order. Two differences: 3.3
+        # asks k outright where the source has the student show its value, and 3.7
+        # places A above or below the x-axis where the source names a quadrant. The
+        # 19 headline marks split 8 engine-graded (each final value, A's two
+        # coordinates a mark each) + 11 hand-marked (the derivations).
+        PaperSlot(
+            "3",
+            19,
+            "triangle ACD — side DC, k, DB/DC, an area ratio, the vertex A",
+            problem_id="analytic_geometry_acd",
+            parts=("grad_DC", "line_DC", "k", "DC", "DB_DC", "area_ratio", "A"),
         ),
         # Questions 4.2, 4.3 and 4.5 are STAND-INS: flat cards, each on its own
         # circle or lines, where the source asks them all about one drawn circle. A
