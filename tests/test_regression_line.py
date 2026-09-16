@@ -266,3 +266,19 @@ def test_mean_y_memo_is_exact_when_the_mean_terminates():
             assert abs(shown - mean) <= Fraction(1, 200), seed  # right to 2 dp
         seen.add(_terminates(mean))
     assert seen == {True, False}
+
+
+def test_line_and_prediction_round_a_half_up():
+    # B = 179/40 = 4.475 is 4.48 to 2 dp; Python's round(4.475, 2) gives 4.47, which
+    # reads as a rounding slip. Seeds 6, 33 and 899 hit a half in B, ŷ and A.
+    from worksheets.templates.statistics import _regression_values
+
+    def half_up(q):  # positive values: floor(100q + 1/2) / 100, in exact fractions
+        return math.floor(Fraction(int(q.p), int(q.q)) * 100 + Fraction(1, 2)) / 100
+
+    for seed in (6, 33, 899, *range(100)):
+        p = _params(seed)
+        v = _regression_values(p)
+        assert (v.b, v.a, v.pred) == tuple(
+            half_up(p[k]) for k in ("gradient", "intercept", "prediction")
+        ), seed

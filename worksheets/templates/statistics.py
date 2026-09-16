@@ -15,6 +15,7 @@ from content.examples.regression_line import regression_line
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
+    _half_up,
     _num,
     _numtex,
     _rand,
@@ -321,11 +322,11 @@ class _RegressionValues:
 def _regression_values(params: dict) -> _RegressionValues:
     return _RegressionValues(
         n=params["n"],
-        b=round(float(params["gradient"]), 2),
-        a=round(float(params["intercept"]), 2),
+        b=_half_up(params["gradient"]),
+        a=_half_up(params["intercept"]),
         r=params["correlation"],
         x_pred=params["x_pred"],
-        pred=round(float(params["prediction"]), 2),
+        pred=_half_up(params["prediction"]),
         y_sum=sum(params["ys"]),
         ybar_tex=_mean_tex(params["mean_y"]),
         shift_kind=params["y_shift_kind"],
