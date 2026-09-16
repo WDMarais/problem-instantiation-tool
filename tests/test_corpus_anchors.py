@@ -19,6 +19,7 @@ import math
 
 import pytest
 
+from content.examples.analytic_geometry_acd import problem as analytic_geometry_acd
 from content.examples.angle_between_lines import angle_between_lines
 from content.examples.circle_equation import circle_equation
 from content.examples.circle_tangent import circle_tangent
@@ -121,6 +122,7 @@ ANCHORED = [
     tree_draw_both,
     tree_draw_one_each,
     started_block_charge,
+    analytic_geometry_acd,
 ]
 
 

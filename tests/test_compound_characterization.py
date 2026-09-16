@@ -43,6 +43,7 @@ COMPOUND_IDS = (
     "premium_increase_analysis",
     "regression_line",
     "analytic_geometry_srt",
+    "analytic_geometry_acd",
     "circle_tangent_chain",
     "trig_given_ratio",
     "trig_graph_analysis",

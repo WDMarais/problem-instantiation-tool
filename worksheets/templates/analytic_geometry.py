@@ -1,7 +1,7 @@
 """
 Analytical geometry templates: lines, circles, tangents, inclination, the
-perpendicular foot and circumcentre, and the triangle-SRT and circle-and-tangent
-compounds with their schematic diagrams.
+perpendicular foot and circumcentre, and the triangle-SRT, triangle-ACD and
+circle-and-tangent compounds with their schematic diagrams.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.analytic_geometry_acd import problem as analytic_geometry_acd
 from content.examples.analytic_geometry_srt import problem as analytic_geometry_srt
 from content.examples.circle_tangent_chain import problem as circle_tangent_chain
 from render.cartesian import (
@@ -218,6 +219,224 @@ SRT_PARTS = (
     PartSpec("VR", _srt_vr, default_marks=5),
     PartSpec("V", _srt_v, default_marks=2),
     PartSpec("area", _srt_area, default_marks=5),
+)
+
+
+def _acd_scene(params: dict) -> str:
+    """A schematic (not-to-scale) diagram of ΔACD with B on DC and E on AD: axes,
+    the five points labelled by letter only (no coordinates — k and A are what the
+    parts ask for), the triangle and the parallel BE. Points sit at their true
+    positions, so the configuration (B between D and C, A on its stated side of
+    the x-axis) is faithful."""
+    A = (float(params["answer_Ax"]), float(params["answer_Ay"]))
+    C = (float(params["c_x"]), 0.0)
+    D = (float(params["d_x"]), float(params["d_y"]))
+    B = (float(params["b_x"]), float(params["answer_k"]))
+    E = (float(params["e_x"]), float(params["e_y"]))
+    xs = [A[0], C[0], D[0], 0.0]  # the origin too, so both axes show
+    ys = [A[1], C[1], D[1], 0.0]
+    padx = max((max(xs) - min(xs)) * 0.12, 1.0)
+    pady = max((max(ys) - min(ys)) * 0.12, 1.0)
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Polyline(points=(A, C, D, A), color=_AG_TRI_COLOR),  # triangle ACD
+            Polyline(points=(B, E), color=_AG_PERP_COLOR),  # BE ∥ CA
+            ScenePoint(*A, label="A"),
+            ScenePoint(*C, label="C"),
+            ScenePoint(*D, label="D"),
+            ScenePoint(*B, label="B"),
+            ScenePoint(*E, label="E"),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=440, height=352)
+
+
+def template_analytic_geometry_acd(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for P2 Q3 in another year's shape. One ΔACD —
+    C(c; 0) on the x-axis, D given, B(b; k) on DC — drives seven sub-parts: DC's
+    gradient, its equation, k, the length DC, DB/DC, an area ratio cut off by
+    BE ∥ CA, and the vertex A from AC's gradient and length. Auto 1+1+1+1+1+1+2 =
+    the canonical 8 of 19; the derivations are hand-marked."""
+    v = _acd_values(params)
+    return ProblemCard(
+        instruction=(
+            rf"In $\triangle ACD$, $C({v.c};0)$ lies on the $x$-axis, $D$ is the "
+            rf"point $({v.d_x};{v.d_y})$ and $B({v.b_x};k)$ lies on $DC$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(ACD_PARTS, analytic_geometry_acd, v, detail),
+        graph_svg=_acd_scene(params),
+    )
+
+
+@dataclass(frozen=True)
+class _AcdValues:
+    """The values the ACD stem shares with its parts."""
+
+    c: int  # C = (c; 0)
+    d_x: int  # D
+    d_y: int
+    b_x: int  # B = (b_x; k), on DC
+    k: int
+    m_dc: sympy.Rational  # DC: y = m_dc·x + c_dc
+    c_dc: sympy.Rational
+    dc2: int  # (DC)²
+    dc: sympy.Expr  # DC in surd form
+    db2: int  # (DB)²
+    db: sympy.Expr
+    ratio: sympy.Rational  # DB/DC
+    area_ask: str  # ΔDBE against ΔDCA ("triangle") or BCAE ("quad")
+    area_ratio: sympy.Rational
+    m_ac: sympy.Rational  # AC's gradient
+    ac2: int  # (AC)²
+    side: str  # A lies "above" / "below" the x-axis
+    a_x: int
+    a_y: int
+
+
+def _acd_values(params: dict) -> _AcdValues:
+    return _AcdValues(
+        c=params["c_x"],
+        d_x=params["d_x"],
+        d_y=params["d_y"],
+        b_x=params["b_x"],
+        k=int(params["answer_k"]),
+        m_dc=params["answer_grad_DC"],
+        c_dc=params["answer_c_DC"],
+        dc2=params["dc2"],
+        dc=params["answer_DC"],
+        db2=params["db2"],
+        db=sympy.sqrt(params["db2"]),
+        ratio=params["answer_DB_DC"],
+        area_ask=params["area_ask"],
+        area_ratio=params["answer_area_ratio"],
+        m_ac=params["grad_ac"],
+        ac2=params["ac2"],
+        side=params["side"],
+        a_x=int(params["answer_Ax"]),
+        a_y=int(params["answer_Ay"]),
+    )
+
+
+def _coef(m) -> str:
+    """A coefficient as LaTeX, a unit one printed bare: '', '-', '\\frac{3}{4}'."""
+    return {1: "", -1: "-"}.get(m, sympy.latex(m))
+
+
+def _acd_grad_dc(v: _AcdValues) -> PartText:
+    return PartText(
+        r"Calculate the gradient of $DC$.",
+        [
+            rf"m_{{DC}} = \frac{{{v.d_y} - 0}}{{{v.d_x} - {_par(v.c)}}} = "
+            rf"{sympy.latex(v.m_dc)}"
+        ],
+    )
+
+
+def _acd_line_dc(v: _AcdValues) -> PartText:
+    m_l = sympy.latex(v.m_dc)
+    return PartText(
+        r"Determine the equation of $DC$ in the form $y = mx + c$.",
+        [
+            rf"0 = ({m_l})({v.c}) + c \Rightarrow c = {sympy.latex(v.c_dc)}",
+            rf"DC:\ y = {_coef(v.m_dc)}x {_signed(v.c_dc)}",
+        ],
+    )
+
+
+def _acd_k(v: _AcdValues) -> PartText:
+    return PartText(
+        r"Calculate the value of $k$.",
+        [rf"k = ({sympy.latex(v.m_dc)})({v.b_x}) {_signed(v.c_dc)} = {v.k}"],
+    )
+
+
+def _acd_dc(v: _AcdValues) -> PartText:
+    surd = "" if v.dc.is_integer else " Leave your answer in simplest surd form."
+    return PartText(
+        rf"Calculate the length of $DC$.{surd}",
+        [
+            rf"DC = \sqrt{{({v.d_x} - {_par(v.c)})^2 + ({v.d_y} - 0)^2}} = "
+            rf"\sqrt{{{v.dc2}}} = {sympy.latex(v.dc)}"
+        ],
+    )
+
+
+def _acd_db_dc(v: _AcdValues) -> PartText:
+    db_l, dc_l = sympy.latex(v.db), sympy.latex(v.dc)
+    return PartText(
+        r"Calculate the value of $\dfrac{DB}{DC}$.",
+        [
+            rf"DB = \sqrt{{({v.d_x} - {_par(v.b_x)})^2 + ({v.d_y} - {_par(v.k)})^2}}"
+            rf" = \sqrt{{{v.db2}}} = {db_l}",
+            rf"\frac{{DB}}{{DC}} = \frac{{{db_l}}}{{{dc_l}}} = {sympy.latex(v.ratio)}",
+        ],
+    )
+
+
+def _acd_area_ratio(v: _AcdValues) -> PartText:
+    r_l, r2 = sympy.latex(v.ratio), v.ratio**2
+    dbe, dca, bcae = (
+        r"\text{area of }\triangle DBE",
+        r"\text{area of }\triangle DCA",
+        r"\text{area of } BCAE",
+    )
+    memo = [
+        rf"\frac{{DE}}{{DA}} = \frac{{DB}}{{DC}} = {r_l}\quad"
+        r"(\text{line} \parallel \text{one side of } \triangle)",
+        rf"\frac{{{dbe}}}{{{dca}}} = \frac{{\frac12 \cdot DB \cdot DE \sin\hat{{D}}}}"
+        rf"{{\frac12 \cdot DC \cdot DA \sin\hat{{D}}}} = {r_l} \times {r_l} = "
+        rf"{sympy.latex(r2)}",
+    ]
+    if v.area_ask == "quad":
+        memo.append(
+            rf"{bcae} = \left(1 - {sympy.latex(r2)}\right) \times {dca} \Rightarrow "
+            rf"\frac{{{dbe}}}{{{bcae}}} = \frac{{{sympy.latex(r2)}}}"
+            rf"{{{sympy.latex(1 - r2)}}} = {sympy.latex(v.area_ratio)}"
+        )
+    other = dca if v.area_ask == "triangle" else bcae
+    return PartText(
+        rf"$E$ is the point on $AD$ such that $BE \parallel CA$. Calculate the value "
+        rf"of $\dfrac{{{dbe}}}{{{other}}}$.",
+        memo,
+    )
+
+
+def _acd_a(v: _AcdValues) -> PartText:
+    m_l, c = sympy.latex(v.m_ac), v.c
+    shift = rf"\left(x_A {_signed(-c)}\right)"
+    step = abs(v.a_x - c)  # |x_A − c|, the same for both candidates
+    rise = v.m_ac * step
+    return PartText(
+        rf"The gradient of $AC$ is ${m_l}$ and $AC = {sympy.latex(sympy.sqrt(v.ac2))}$."
+        rf" If $A$ lies {v.side} the $x$-axis, calculate the coordinates of $A$.",
+        [
+            rf"y_A = {_coef(v.m_ac)}{shift}",
+            rf"(AC)^2 = {shift}^2 + y_A^2 = {v.ac2}",
+            rf"\left(1 + {sympy.latex(v.m_ac**2)}\right){shift}^2 = {v.ac2} "
+            rf"\Rightarrow {shift}^2 = {step * step}",
+            rf"x_A = {c} \pm {step} \Rightarrow A = ({c + step};{rise}) "
+            rf"\text{{ or }} ({c - step};{-rise})",
+            rf"A \text{{ {v.side} the }} x\text{{-axis}} \Rightarrow "
+            rf"A = ({v.a_x};{v.a_y})",
+        ],
+    )
+
+
+ACD_PARTS = (
+    PartSpec("grad_DC", _acd_grad_dc, default_marks=2),
+    PartSpec("line_DC", _acd_line_dc, default_marks=2),
+    PartSpec("k", _acd_k, default_marks=1),
+    PartSpec("DC", _acd_dc, default_marks=2),
+    PartSpec("DB_DC", _acd_db_dc, default_marks=2),
+    PartSpec("area_ratio", _acd_area_ratio, default_marks=4),
+    PartSpec("A", _acd_a, default_marks=6),
 )
 
 

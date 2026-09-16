@@ -34,6 +34,7 @@ from typing import Iterator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from content.examples.analytic_geometry_acd import problem as analytic_geometry_acd
 from content.examples.analytic_geometry_srt import problem as analytic_geometry_srt
 from content.examples.analytic_geometry_triangle import (
     problem as analytic_geometry_triangle,
@@ -303,6 +304,7 @@ from worksheets.templates.algebra import (
     template_zero_product_standard,
 )
 from worksheets.templates.analytic_geometry import (
+    template_analytic_geometry_acd,
     template_analytic_geometry_srt,
     template_analytic_geometry_triangle,
     template_angle_between_lines,
@@ -990,6 +992,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     analytic_geometry_srt.id: WorksheetEntry(
         problem=analytic_geometry_srt,
         template=template_analytic_geometry_srt,
+    ),
+    analytic_geometry_acd.id: WorksheetEntry(
+        problem=analytic_geometry_acd,
+        template=template_analytic_geometry_acd,
     ),
     circle_tangent_chain.id: WorksheetEntry(
         problem=circle_tangent_chain,
