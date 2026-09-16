@@ -21,7 +21,6 @@ from __future__ import annotations
 import argparse
 import contextlib
 import fcntl
-import math
 import os
 import random
 import subprocess
@@ -1401,6 +1400,33 @@ body {
 .problem-graph-side svg { width: 100%; height: auto; }
 .problem-body .working-space { min-height: 0; }
 
+/* ── compound: a section of its own that grows with its parts; a printed sheet
+   breaks between parts, never inside one ── */
+.compound-page {
+    display: block;             /* a flex column would shrink the box to fit */
+    height: auto;
+    min-height: 297mm;
+    overflow: visible;
+    padding-bottom: 0;          /* else parts ending low push out a blank sheet */
+}
+.compound-page .problems { display: block; }
+.problem.compound {
+    display: block;
+    break-inside: auto;
+    page-break-inside: auto;
+    box-decoration-break: clone;   /* the border closes and reopens across sheets */
+    -webkit-box-decoration-break: clone;
+}
+.part {
+    margin-top: 5mm;
+    padding-top: 3.5mm;
+    border-top: 1px solid #ddd;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+.answer-row.compound { grid-column: 1 / -1; }
+.answer-part { font-weight: bold; color: #777; margin-top: 1.5mm; }
+
 @media print {
     /* map each fixed 297mm .page onto exactly one physical sheet: no @page
        margin (the .page padding is the margin), no browser-added splitting. */
@@ -1437,7 +1463,21 @@ def _tex_html(body: str) -> str:
     return body.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def _memo_step_html(s: str) -> str:
+    """One memo line. A bare-LaTeX step (the common case) is the whole line's math,
+    wrapped in ``$…$``. A step that already carries ``$…$`` delimiters is mixed
+    prose + inline math: the prose is left as HTML so it *wraps* (proof "Given:" /
+    "Construction:" lines would otherwise be one non-wrapping ``\\text{}`` box that
+    overflows the column), and KaTeX renders the ``$…$`` islands in place."""
+    if "$" in s:
+        return s
+    return f"${_tex_html(s)}$"
+
+
 def _problem_html(n: int, card: ProblemCard) -> str:
+    """One question box. A compound's box holds its stem (and figure) once, then
+    each numbered part with its own marks, givens and working space; its stem
+    gets working space only beside a figure."""
     if card.graph_svg:
         body = (
             '<div class="problem-body">'
@@ -1445,30 +1485,59 @@ def _problem_html(n: int, card: ProblemCard) -> str:
             '<div class="working-space"></div>'
             "</div>"
         )
+    elif card.subparts:
+        body = ""
     else:
         h = _working_height_mm(card.marks)
         body = f'<div class="working-space" style="height:{h}mm"></div>'
-    marks = (
-        f'<span class="problem-marks">({card.marks} '
-        f"{'mark' if card.marks == 1 else 'marks'})</span>"
-        if card.marks
-        else ""
+    parts = "".join(
+        '<div class="part">'
+        f'<div class="problem-label">{n}.{sp.suffix}{_marks_html(sp.marks)}</div>'
+        f'<div class="problem-instruction">{sp.instruction}</div>'
+        f"{_equation_html(sp.display_math)}"
+        f'<div class="working-space" style="height:{_working_height_mm(sp.marks)}mm">'
+        "</div></div>"
+        for sp in card.subparts or []
     )
+    return (
+        f'<div class="{"problem compound" if card.subparts else "problem"}">'
+        f'<div class="problem-label">Question {n}{_marks_html(card.marks)}</div>'
+        f'<div class="problem-instruction">{card.instruction}</div>'
+        f"{_equation_html(card.display_math)}"
+        f"{body}{parts}"
+        "</div>"
+    )
+
+
+def _marks_html(marks: int | None) -> str:
+    if not marks:
+        return ""
+    return (
+        f'<span class="problem-marks">({marks} '
+        f"{'mark' if marks == 1 else 'marks'})</span>"
+    )
+
+
+def _equation_html(display_math: str) -> str:
     # display_math is the problem's givens for sequences/algebra/geometry, but is
     # blank for finance (the stem is self-contained; the formula lives on the
     # front sheet), so the equation row is omitted when there's nothing to show.
-    equation = (
-        f'<div class="problem-equation">$${_tex_html(card.display_math)}$$</div>'
-        if card.display_math
-        else ""
-    )
+    if not display_math:
+        return ""
+    return f'<div class="problem-equation">$${_tex_html(display_math)}$$</div>'
+
+
+def _compound_page_html(n: int, card: ProblemCard, title: str) -> str:
+    """A compound's own section: it grows with its parts (and breaks across printed
+    sheets between parts) where a fixed page would clip them."""
     return (
-        '<div class="problem">'
-        f'<div class="problem-label">Question {n}{marks}</div>'
-        f'<div class="problem-instruction">{card.instruction}</div>'
-        f"{equation}"
-        f"{body}"
+        '<section class="page compound-page">'
+        '<div class="page-header">'
+        f"<h1>{title}</h1>"
+        f"<span>Question {n}</span>"
         "</div>"
+        f'<div class="problems">{_problem_html(n, card)}</div>'
+        "</section>\n"
     )
 
 
@@ -1514,18 +1583,26 @@ def _formula_sheet_html(title: str, rows: list[tuple[str, str]]) -> str:
 
 def _answer_key_html(cards: list[ProblemCard]) -> str:
     def _steps_html(steps: list[str]) -> str:
-        return "".join(f"<div>${_tex_html(s)}$</div>" for s in steps)
+        return "".join(f"<div>{_memo_step_html(s)}</div>" for s in steps)
 
-    def _marks_html(card: ProblemCard) -> str:
+    def _card_steps_html(n: int, card: ProblemCard) -> str:
+        # a compound's memo is each part's, under the part's number
+        return _steps_html(card.worked_steps) + "".join(
+            f'<div class="answer-part">{n}.{sp.suffix}</div>'
+            f"{_steps_html(sp.memo_steps)}"
+            for sp in card.subparts or []
+        )
+
+    def _key_marks_html(card: ProblemCard) -> str:
         if not card.marks:
             return ""
         return f'<span class="answer-marks">[{card.marks}]</span>'
 
     rows = "".join(
-        f'<div class="answer-row">'
+        f'<div class="{"answer-row compound" if c.subparts else "answer-row"}">'
         f'<span class="answer-num">{i + 1}.</span>'
-        f'<div class="answer-steps">{_steps_html(c.worked_steps)}</div>'
-        f"{_marks_html(c)}"
+        f'<div class="answer-steps">{_card_steps_html(i + 1, c)}</div>'
+        f"{_key_marks_html(c)}"
         f"</div>"
         for i, c in enumerate(cards)
     )
@@ -1543,6 +1620,33 @@ def _answer_key_html(cards: list[ProblemCard]) -> str:
 _MAX_PER_PAGE = 3
 
 
+def _sections_html(cards: list[ProblemCard], per_page: int, title: str) -> str:
+    """The question sections in card order. Each run of flat cards fills fixed
+    pages ``per_page`` at a time, numbered among the fixed pages; a compound takes
+    a growing section of its own, since its parts would overflow a fixed page."""
+    # (offset, cards) per fixed page, or (offset, None) for a compound's section
+    blocks: list[tuple[int, list[ProblemCard] | None]] = []
+    run_start = 0
+    for i, card in enumerate([*cards, None]):
+        if card is None or card.subparts:
+            blocks.extend(
+                (p, cards[p : min(p + per_page, i)])
+                for p in range(run_start, i, per_page)
+            )
+            if card is not None:
+                blocks.append((i, None))
+            run_start = i + 1
+    n_pages = sum(1 for _, page in blocks if page is not None)
+    html, page_n = [], 0
+    for offset, page in blocks:
+        if page is None:
+            html.append(_compound_page_html(offset + 1, cards[offset], title))
+        else:
+            page_n += 1
+            html.append(_page_html(page, offset, page_n, n_pages, title))
+    return "".join(html)
+
+
 def build_html(
     title: str,
     cards: list[ProblemCard],
@@ -1556,19 +1660,8 @@ def build_html(
             f"Use --per-page {_MAX_PER_PAGE} or fewer.",
             file=sys.stderr,
         )
-    n_pages = math.ceil(len(cards) / per_page)
-    pages = [
-        _page_html(
-            cards[p * per_page : (p + 1) * per_page],
-            p * per_page,
-            p + 1,
-            n_pages,
-            title,
-        )
-        for p in range(n_pages)
-    ]
     sheet = _formula_sheet_html(title, formula_sheet) if formula_sheet else ""
-    body = sheet + "".join(pages) + _answer_key_html(cards)
+    body = sheet + _sections_html(cards, per_page, title) + _answer_key_html(cards)
     return (
         "<!DOCTYPE html>\n"
         '<html lang="en">\n'
@@ -1601,7 +1694,10 @@ def _generate_cards(
         card = entry.template(
             params_list[i], detail="full" if i < long_count else "short"
         )
-        if card.marks is None:
+        if card.subparts:
+            # a compound is worth its parts' headline marks, not just the graded ones
+            card.marks = sum(sp.marks for sp in card.subparts)
+        elif card.marks is None:
             card.marks = marks
         cards.append(card)
     return cards
