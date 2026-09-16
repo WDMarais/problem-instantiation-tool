@@ -66669,8 +66669,8 @@
        "marks": 3,
        "memo_steps": [
         "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
-        "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.47,\\quad A = \\bar{y} - B\\bar{x} = 45.05",
-        "\\hat{y} = 45.05 + 4.47x"
+        "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.48,\\quad A = \\bar{y} - B\\bar{x} = 45.05",
+        "\\hat{y} = 45.05 + 4.48x"
        ],
        "suffix": "2"
       },
@@ -66690,7 +66690,7 @@
        "instruction": "Use the regression line to predict $\\hat{y}$ when $x = 7$.",
        "marks": 2,
        "memo_steps": [
-        "\\hat{y}(7) = 45.05 + 4.47(7) = 76.38"
+        "\\hat{y}(7) = 45.05 + 4.48(7) = 76.38"
        ],
        "suffix": "4"
       },
@@ -66750,7 +66750,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\hat{y} = 45.05 + 4.47x"
+        "\\hat{y} = 45.05 + 4.48x"
        ],
        "suffix": "2"
       },
@@ -66770,7 +66770,7 @@
        "instruction": "Use the regression line to predict $\\hat{y}$ when $x = 7$.",
        "marks": 2,
        "memo_steps": [
-        "\\hat{y}(7) = 45.05 + 4.47(7) = 76.38"
+        "\\hat{y}(7) = 45.05 + 4.48(7) = 76.38"
        ],
        "suffix": "4"
       },

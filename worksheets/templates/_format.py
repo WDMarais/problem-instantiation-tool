@@ -1,10 +1,12 @@
 """
 Formatting helpers used by more than one topic module: ``_signed`` and ``_par`` for
-LaTeX terms, and the ``_zar`` / ``_rand`` / ``_dec`` / ``_num`` / ``_numtex`` number
-formatters.
+LaTeX terms, ``_half_up`` for rounding, and the ``_zar`` / ``_rand`` / ``_dec`` /
+``_num`` / ``_numtex`` number formatters.
 """
 
 from __future__ import annotations
+
+from decimal import ROUND_HALF_UP, Decimal
 
 import sympy
 
@@ -18,6 +20,14 @@ def _signed(n) -> str:
 def _par(n) -> str:
     """Parenthesise a negative operand so a sum reads '3 + (-6)', not '3+-6'."""
     return f"({n})" if n < 0 else f"{n}"
+
+
+def _half_up(q: sympy.Rational, dp: int = 2) -> float:
+    """An exact rational rounded to ``dp`` places the way a calculator and a memo do,
+    a half up: 179/40 = 4.475 → 4.48. ``round(float(q), dp)`` rounds a half to even
+    and works on the float, so it prints 4.47, which reads as a rounding slip."""
+    exact = Decimal(int(q.p)) / Decimal(int(q.q))
+    return float(exact.quantize(Decimal(1).scaleb(-dp), ROUND_HALF_UP))
 
 
 def _zar(x: float, dp: int = 2) -> str:
