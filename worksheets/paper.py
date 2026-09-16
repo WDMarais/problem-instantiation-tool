@@ -46,6 +46,7 @@ from worksheets.generate import (
     PROBLEMS,
     REGISTRY,
     _generate_cards,
+    _memo_step_html,
     _problem_marks,
     _tex_html,
     _working_height_mm,
@@ -591,17 +592,6 @@ def _slot_html(rs: RenderedSlot) -> str:
         f'<span class="slot-marks">({rs.slot.marks})</span>'
         f"</div>"
     )
-
-
-def _memo_step_html(s: str) -> str:
-    """One memo line. A bare-LaTeX step (the common case) is the whole line's math,
-    wrapped in ``$…$``. A step that already carries ``$…$`` delimiters is mixed
-    prose + inline math: the prose is left as HTML so it *wraps* (proof "Given:" /
-    "Construction:" lines would otherwise be one non-wrapping ``\\text{}`` box that
-    overflows the column), and KaTeX renders the ``$…$`` islands in place."""
-    if "$" in s:
-        return s
-    return f"${_tex_html(s)}$"
 
 
 def _memo_row_html(rs: RenderedSlot) -> str:
