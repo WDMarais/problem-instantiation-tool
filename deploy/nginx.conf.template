@@ -1,0 +1,53 @@
+# The demo site's vhost. box.py renders it (only ${PIT_DOMAIN} is substituted, so
+# nginx's own $variables survive) and certbot never edits it: certificates are fetched
+# with `certonly --webroot`, so an update is render, test, reload.
+
+# Every page is generated live (a sympy build plus a Deno KaTeX pass, ~0.2-0.6 s), so a
+# client asking for fresh variants as fast as it can costs real CPU. One page a second
+# per address, with room for a burst of clicking through variants; past that, 429.
+limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=1r/s;
+limit_req_status 429;
+
+server {
+    listen 80;
+    server_name ${PIT_DOMAIN};
+
+    # certbot.timer renews through this path, so it stays on port 80 unredirected
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${PIT_DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${PIT_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${PIT_DOMAIN}/privkey.pem;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    # A paper page is ~0.9 MB of HTML (KaTeX fonts inlined); it compresses well.
+    gzip on;
+    gzip_types text/css application/javascript text/plain;
+
+    location / {
+        limit_req zone=pit_generate burst=10 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    # Cheap: files, and a health check that generates nothing.
+    location /static/ {
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /healthz {
+        proxy_pass http://127.0.0.1:8000;
+    }
+}
