@@ -268,17 +268,36 @@ def test_mean_y_memo_is_exact_when_the_mean_terminates():
     assert seen == {True, False}
 
 
-def test_line_and_prediction_round_a_half_up():
+def test_the_line_rounds_a_half_up():
     # B = 179/40 = 4.475 is 4.48 to 2 dp; Python's round(4.475, 2) gives 4.47, which
-    # reads as a rounding slip. Seeds 6, 33 and 899 hit a half in B, ŷ and A.
+    # reads as a rounding slip. Seeds 6 and 899 hit a half in B and A.
     from worksheets.templates.statistics import _regression_values
 
     def half_up(q):  # positive values: floor(100q + 1/2) / 100, in exact fractions
         return math.floor(Fraction(int(q.p), int(q.q)) * 100 + Fraction(1, 2)) / 100
 
-    for seed in (6, 33, 899, *range(100)):
+    for seed in (6, 899, *range(100)):
         p = _params(seed)
         v = _regression_values(p)
-        assert (v.b, v.a, v.pred) == tuple(
-            half_up(p[k]) for k in ("gradient", "intercept", "prediction")
-        ), seed
+        assert (v.b, v.a) == (half_up(p["gradient"]), half_up(p["intercept"])), seed
+
+
+def test_the_prediction_memo_works_out_the_line_it_substitutes():
+    # ŷ(7) = 45.05 + 4.48(7) must equal what it prints (76.41), not the unrounded
+    # line's 76.38, which reads as an arithmetic slip; both are within the band
+    import re
+
+    from worksheets.generate import template_regression_line
+
+    for seed in range(200):
+        p = _params(seed)
+        (memo,) = next(
+            sp for sp in template_regression_line(p).subparts if sp.part == "predict"
+        ).memo_steps
+        a, sign, b, x, shown = re.fullmatch(
+            r"\\hat\{y\}\(\d+\) = (-?[\d.]+) ([+-]) ([\d.]+)\((\d+)\) = (-?[\d.]+)",
+            memo,
+        ).groups()
+        b = Fraction(b) if sign == "+" else -Fraction(b)
+        assert Fraction(a) + b * int(x) == Fraction(shown), (seed, memo)
+        assert abs(Fraction(shown) - Fraction(str(p["prediction"]))) < 1, seed

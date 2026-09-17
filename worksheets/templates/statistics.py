@@ -311,7 +311,7 @@ class _RegressionValues:
     a: float  # intercept, 2 dp
     r: float
     x_pred: int
-    pred: float  # ŷ(x_pred), 2 dp
+    pred: float  # ŷ(x_pred) on the 2-dp line A + Bx, 2 dp
     y_sum: int  # Σy
     ybar_tex: str  # "= ȳ" exactly when it terminates, else "≈ ȳ" to 2 dp
     shift_kind: str  # how every y changes: add | subtract | multiply | divide
@@ -320,13 +320,17 @@ class _RegressionValues:
 
 
 def _regression_values(params: dict) -> _RegressionValues:
+    b, a = _half_up(params["gradient"]), _half_up(params["intercept"])
     return _RegressionValues(
         n=params["n"],
-        b=_half_up(params["gradient"]),
-        a=_half_up(params["intercept"]),
+        b=b,
+        a=a,
         r=params["correlation"],
         x_pred=params["x_pred"],
-        pred=_half_up(params["prediction"]),
+        # worked from the 2-dp line the memo substitutes, so its arithmetic checks
+        pred=_half_up(
+            sympy.Rational(str(a)) + sympy.Rational(str(b)) * params["x_pred"]
+        ),
         y_sum=sum(params["ys"]),
         ybar_tex=_mean_tex(params["mean_y"]),
         shift_kind=params["y_shift_kind"],
@@ -339,7 +343,7 @@ def _regression_scatter(v: _RegressionValues) -> PartText:
     return PartText(
         "Draw a scatter plot of the data on the grid provided.",
         [
-            rf"\text{{plot the }} {v.n} \text{{ points }} (x_i,\ y_i) "
+            rf"\text{{plot the }} {v.n} \text{{ points }} (x_i;\ y_i) "
             rf"\text{{ from the table}}"
         ],
     )
