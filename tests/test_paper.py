@@ -81,6 +81,17 @@ def test_false_auto_marks_claim_raises():
         build_paper(spec, seed=0)
 
 
+def test_auto_marks_on_a_compound_slot_raises():
+    # a compound's engine-graded marks come from its parts, so a slot-level claim
+    # would be ignored; declaring one is a misconfiguration, not a no-op
+    for auto in (6, 3):
+        spec = _spec(
+            PaperSlot("1", 12, "t", problem_id="regression_line", auto_marks=auto)
+        )
+        with pytest.raises(ValueError, match="compound"):
+            build_paper(spec, seed=0)
+
+
 def test_correct_auto_marks_resolves_manual_split():
     spec = _spec(PaperSlot("1", 3, "t", problem_id="quadratic_formula", auto_marks=2))
     rs = build_paper(spec, seed=0)[0]
