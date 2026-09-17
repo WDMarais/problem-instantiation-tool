@@ -49,6 +49,8 @@ def test_index_offers_every_sheet_and_paper():
         assert f'data-doc="sheet/{name}"' in page.text
     for pid in PAPERS:
         assert f'data-doc="paper/{pid}"' in page.text
+    # the papers are named after real DBE exams
+    assert "not affiliated with or endorsed by" in page.text
 
 
 @needs_deno
@@ -131,3 +133,21 @@ def test_unlisted_document_is_404(path):
 def test_seed_outside_the_id_range_is_rejected(seed):
     page = client.get("/sheet/linear_balance", params={"seed": seed})
     assert page.status_code == 422
+
+
+# ── serving it ────────────────────────────────────────────────────────────────
+
+
+def test_health_check_answers_without_generating_anything():
+    page = client.get("/healthz")
+    assert page.status_code == 200
+    assert page.text == "ok"
+
+
+def test_the_site_asks_not_to_be_indexed():
+    robots = client.get("/robots.txt")
+    assert robots.status_code == 200
+    assert robots.text.splitlines() == ["User-agent: *", "Disallow: /"]
+    # a crawler that skips robots.txt still sees the header on every page
+    for path in ("/healthz", "/robots.txt", "/sheet/nope", "/static/demo.css"):
+        assert client.get(path).headers["x-robots-tag"] == "noindex, nofollow"

@@ -18,7 +18,12 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.responses import (
+    HTMLResponse,
+    PlainTextResponse,
+    RedirectResponse,
+    Response,
+)
 from fastapi.staticfiles import StaticFiles
 
 from content.generators import SHEETS
@@ -44,6 +49,27 @@ app = FastAPI(title="problem-instantiation-tool demo", docs_url=None, redoc_url=
 app.mount("/static", StaticFiles(directory=_HERE / "static"), name="static")
 
 Seed = Annotated[int | None, Query(ge=1, le=MAX_SEED)]
+
+
+@app.middleware("http")
+async def _noindex(request, call_next):
+    # The demo is shared by link, not found by search: every response says so, for
+    # crawlers that never read robots.txt.
+    response = await call_next(request)
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return response
+
+
+@app.get("/healthz")
+def healthz() -> PlainTextResponse:
+    """For the box's own checks: answers without generating, so it stays cheap."""
+    return PlainTextResponse("ok")
+
+
+@app.get("/robots.txt")
+def robots() -> PlainTextResponse:
+    return PlainTextResponse("User-agent: *\nDisallow: /\n")
+
 
 # Menu sections for the sheets, each in the registry's ladder order.
 _SHEET_SECTIONS = (("Linear equations", "linear_"), ("Functions", "func_"))
