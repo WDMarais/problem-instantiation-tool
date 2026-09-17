@@ -350,7 +350,7 @@ def _regression_line_part(v: _RegressionValues) -> PartText:
         r"Determine the equation of the least-squares regression line "
         r"$\hat{y} = A + Bx$.",
         [
-            r"\text{enter the }(x,y)\text{ pairs in STAT mode and read off }A,B",
+            r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
             rf"B = \frac{{\sum(x-\bar{{x}})(y-\bar{{y}})}}{{\sum(x-\bar{{x}})^2}} "
             rf"= {v.b},\quad A = \bar{{y}} - B\bar{{x}} = {v.a}",
             rf"\hat{{y}} = {v.a} {_signed(v.b)}x",

@@ -679,8 +679,8 @@ def template_analytic_geometry_triangle(
     area = sympy.latex(params["area"])
     area2 = x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)
     full = [
-        rf"M_{{BC}} = \left(\frac{{{x2} + {_par(x3)}}}{{2}},\ "
-        rf"\frac{{{y2} + {_par(y3)}}}{{2}}\right) = ({mx},\ {my})",
+        rf"M_{{BC}} = \left(\frac{{{x2} + {_par(x3)}}}{{2}};\ "
+        rf"\frac{{{y2} + {_par(y3)}}}{{2}}\right) = ({mx};\ {my})",
         rf"m_{{AC}} = \frac{{{y3} - {_par(y1)}}}{{{x3} - {_par(x1)}}} = {grad}",
         rf"BC = \sqrt{{({x3} - {_par(x2)})^2 + ({y3} - {_par(y2)})^2}} "
         rf"= \sqrt{{{dist_sq}}}"
@@ -737,8 +737,8 @@ def template_circle_equation(params: dict, detail: str = "full") -> ProblemCard:
         rf"(x^2 {_signed(D)}x) + (y^2 {_signed(E)}y) = {-F}",
         rf"\left(x {_signed(hh)}\right)^2 + "
         rf"\left(y {_signed(ee)}\right)^2 = {rsq}",
-        rf"\text{{centre}} = \left(-\tfrac{{{D}}}{{2}},\ -\tfrac{{{E}}}{{2}}\right) "
-        rf"= ({h},\ {k})",
+        rf"\text{{centre}} = \left(-\tfrac{{{D}}}{{2}};\ -\tfrac{{{E}}}{{2}}\right) "
+        rf"= ({h};\ {k})",
         rf"r = \sqrt{{{rsq}}} = {r}",
     ]
     return ProblemCard(
@@ -839,7 +839,7 @@ def template_perpendicular_foot(params: dict, detail: str = "full") -> ProblemCa
         rf"m_\perp = -\frac{{1}}{{m_L}} = {sympy.latex(m_perp)}",
         rf"\text{{perpendicular through }} P:\ y - ({py}) = "
         rf"{sympy.latex(m_perp)}\,(x - ({px}))",
-        rf"\text{{solve with }} L\ \Rightarrow\ F = ({fx},\ {fy})",
+        rf"\text{{solve with }} L\ \Rightarrow\ F = ({fx};\ {fy})",
     ]
     return ProblemCard(
         instruction=(
@@ -865,7 +865,7 @@ def template_circumcentre(params: dict, detail: str = "full") -> ProblemCard:
         r"\text{let } P(x;\ y),\ \text{ then } |PA|^2 = |PB|^2 = |PC|^2",
         rf"|PA|^2 = |PB|^2:\quad {a1}x {_signed(b1)}y = {c1}\quad(1)",
         rf"|PB|^2 = |PC|^2:\quad {a2}x {_signed(b2)}y = {c2}\quad(2)",
-        rf"\text{{solve (1) and (2)}}\ \Rightarrow\ P = ({h},\ {k})",
+        rf"\text{{solve (1) and (2)}}\ \Rightarrow\ P = ({h};\ {k})",
     ]
     return ProblemCard(
         instruction=(
