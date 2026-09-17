@@ -476,7 +476,7 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
         rf"x^2 {_add_term(p - m, 'x')} {_add_const(q - k)} = 0",
         rf"x = {x1} \;\text{{ or }}\; x = {x2}",
         rf"\text{{substitute into }} y = {_term(m, 'x')} {_add_const(k)}:\; "
-        rf"({x1},\, {y1}) \;\text{{ and }}\; ({x2},\, {y2})",
+        rf"({x1};\ {y1}) \;\text{{ and }}\; ({x2};\ {y2})",
     ]
     return ProblemCard(
         instruction="Solve the system simultaneously:",

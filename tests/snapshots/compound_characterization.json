@@ -86392,7 +86392,7 @@
       "\\text{equate: } x^2 + 5x + 3 = -x - 2",
       "x^2 + 6x + 5 = 0",
       "x = -5 \\;\\text{ or }\\; x = -1",
-      "\\text{substitute into } y = -x - 2:\\; (-5,\\, 3) \\;\\text{ and }\\; (-1,\\, -1)"
+      "\\text{substitute into } y = -x - 2:\\; (-5;\\ 3) \\;\\text{ and }\\; (-1;\\ -1)"
      ],
      "number": "1.2",
      "problem_id": "nonlinear_simultaneous",
@@ -87296,7 +87296,7 @@
       "\\text{equate: } x^2  + 1 = 2x + 1",
       "x^2 - 2x  = 0",
       "x = 0 \\;\\text{ or }\\; x = 2",
-      "\\text{substitute into } y = 2x + 1:\\; (0,\\, 1) \\;\\text{ and }\\; (2,\\, 5)"
+      "\\text{substitute into } y = 2x + 1:\\; (0;\\ 1) \\;\\text{ and }\\; (2;\\ 5)"
      ],
      "number": "1.2",
      "problem_id": "nonlinear_simultaneous",
@@ -88200,7 +88200,7 @@
       "\\text{equate: } x^2 - 2x - 4 = -x + 2",
       "x^2 - x - 6 = 0",
       "x = -2 \\;\\text{ or }\\; x = 3",
-      "\\text{substitute into } y = -x + 2:\\; (-2,\\, 4) \\;\\text{ and }\\; (3,\\, -1)"
+      "\\text{substitute into } y = -x + 2:\\; (-2;\\ 4) \\;\\text{ and }\\; (3;\\ -1)"
      ],
      "number": "1.2",
      "problem_id": "nonlinear_simultaneous",

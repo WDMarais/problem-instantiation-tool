@@ -692,7 +692,7 @@ def template_analytic_geometry_triangle(
             r"$BC$, the gradient of $AC$, the length of $BC$, and the area of the "
             r"triangle."
         ),
-        display_math=(rf"A({x1},\,{y1}),\quad B({x2},\,{y2}),\quad C({x3},\,{y3})"),
+        display_math=(rf"A({x1};\ {y1}),\quad B({x2};\ {y2}),\quad C({x3};\ {y3})"),
         worked_steps=full if detail == "full" else full[1:],
     )
 
@@ -859,7 +859,7 @@ def template_circumcentre(params: dict, detail: str = "full") -> ProblemCard:
     a2, b2 = 2 * (cx - bx), 2 * (cy - by)
     c2 = (cx**2 + cy**2) - (bx**2 + by**2)
     full = [
-        r"\text{let } P(x, y),\ \text{ then } |PA|^2 = |PB|^2 = |PC|^2",
+        r"\text{let } P(x;\ y),\ \text{ then } |PA|^2 = |PB|^2 = |PC|^2",
         rf"|PA|^2 = |PB|^2:\quad {a1}x {_signed(b1)}y = {c1}\quad(1)",
         rf"|PB|^2 = |PC|^2:\quad {a2}x {_signed(b2)}y = {c2}\quad(2)",
         rf"\text{{solve (1) and (2)}}\ \Rightarrow\ P = ({h},\ {k})",

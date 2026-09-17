@@ -36,7 +36,7 @@ def _rate(inst, *answers):
 def test_instruction_names_the_point_once():
     p = _eng().instantiate(circle_tangent.id, seed=1).params
     card = template_circle_tangent(p)
-    assert card.instruction.startswith(rf"$P({p['px']},\,{p['py']})$ lies on")
+    assert card.instruction.startswith(rf"$P({p['px']};\ {p['py']})$ lies on")
 
 
 # --- generator correctness (independent oracle) -----------------------------

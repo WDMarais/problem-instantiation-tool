@@ -52,8 +52,8 @@ def _gen(rng: random.Random) -> dict:
         "tangent_gradient": tangent_gradient,
         "c": c,
         "tangent_rhs": tangent_rhs,
-        "centre_latex": rf"C({h},\,{k})",
-        "point_latex": rf"P({px},\,{py})",
+        "centre_latex": rf"C({h};\ {k})",
+        "point_latex": rf"P({px};\ {py})",
         "tangent_latex": rf"y = {sympy.latex(tangent_rhs)}",
     }
 

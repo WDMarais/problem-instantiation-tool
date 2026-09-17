@@ -70,7 +70,7 @@ def _gen(rng: random.Random) -> dict:
         "centre_y": k,
         "radius_sq": r_sq,
         "points_latex": (
-            rf"A({ax},\,{ay}),\ B({bx},\,{by})\text{{ and }}C({cx},\,{cy})"
+            rf"A({ax};\ {ay}),\ B({bx};\ {by})\text{{ and }}C({cx};\ {cy})"
         ),
     }
 
