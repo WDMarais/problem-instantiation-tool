@@ -33,7 +33,7 @@ _POINT_CARDS = (
     "regression_line",
 )
 
-_NUMBER = r"-?\s*(?:\\t?frac\{[^{}]*\}\{[^{}]*\}|\d+|[a-z])"
+_NUMBER = r"-?\s*(?:\\t?frac\{[^{}]*\}\{[^{}]*\}|\d+|[a-z](?:_[a-z0-9])?)"
 _GAP = r"(?:\\,|\\ |\s)*"
 _COMMA_POINT = re.compile(rf"\(\s*{_NUMBER}\s*,{_GAP}{_NUMBER}\s*\)")
 _SEMICOLON_POINT = re.compile(rf"\(\s*{_NUMBER}\s*;{_GAP}{_NUMBER}\s*\)")
