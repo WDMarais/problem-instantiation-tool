@@ -65,8 +65,8 @@ def _gen(rng: random.Random) -> dict:
         "required_gradient": gradient,
         "c": c,
         "equation_rhs": equation_rhs,
-        "given_line_latex": rf"({gx1},\,{gy1})\text{{ and }}({gx2},\,{gy2})",
-        "point_latex": rf"({px},\,{py})",
+        "given_line_latex": rf"({gx1};\ {gy1})\text{{ and }}({gx2};\ {gy2})",
+        "point_latex": rf"({px};\ {py})",
         "equation_latex": rf"y = {sympy.latex(equation_rhs)}",
     }
 

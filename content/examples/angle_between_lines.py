@@ -70,8 +70,8 @@ def _gen(rng: random.Random) -> dict:
         "theta1": round(theta1, 2),
         "theta2": round(theta2, 2),
         "angle_between": round(angle_between, 2),
-        "line_ab_latex": rf"A({ax},\,{ay})\text{{ and }}B({bx},\,{by})",
-        "line_cd_latex": rf"C({cx},\,{cy})\text{{ and }}D({dx},\,{dy})",
+        "line_ab_latex": rf"A({ax};\ {ay})\text{{ and }}B({bx};\ {by})",
+        "line_cd_latex": rf"C({cx};\ {cy})\text{{ and }}D({dx};\ {dy})",
     }
 
 

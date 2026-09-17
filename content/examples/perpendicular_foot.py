@@ -65,7 +65,7 @@ def _gen(rng: random.Random) -> dict:
         "foot_y": fy,
         "gradient": gradient,
         "line_latex": rf"{sympy.latex(line_expr)} = 0",
-        "point_latex": rf"P({px},\,{py})",
+        "point_latex": rf"P({px};\ {py})",
     }
 
 

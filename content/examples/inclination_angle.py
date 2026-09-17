@@ -56,7 +56,7 @@ def _gen(rng: random.Random) -> dict:
         "gradient": gradient,
         "inclination": round(theta, 2),
         "gradient_latex": sympy.latex(gradient),
-        "points_latex": rf"A({x1},\,{y1})\text{{ and }}B({x2},\,{y2})",
+        "points_latex": rf"A({x1};\ {y1})\text{{ and }}B({x2};\ {y2})",
     }
 
 
