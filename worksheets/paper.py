@@ -138,6 +138,7 @@ class PaperSlot:
     )
     static: StaticContent | StaticPool | None = None  # resistant passthrough (or pool)
     auto_marks: int | None = None  # engine-graded portion; None → = generator total
+    # (a compound slot never sets auto_marks: its parts carry their own)
     parts: tuple[str | PartPick, ...] | None = None  # compound pick; None → all
 
     def __post_init__(self) -> None:
@@ -342,6 +343,12 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
             card = _generate_cards(engine, entry, rng, 1, 1)[0]
             gen_marks = _problem_marks(entry.problem)
             if card.subparts:  # compound (shared stem) → expand into stem + sub-slots
+                if slot.auto_marks is not None:
+                    raise ValueError(
+                        f"slot {slot.number}: auto_marks is meaningless on a compound "
+                        f"slot ({slot.problem_id}) — each of its parts declares the "
+                        f"marks the engine grades"
+                    )
                 if slot.parts is not None:
                     gen_marks = _picked_marks(entry.problem, slot)
                 out.extend(_expand_compound(slot, card, gen_marks))
