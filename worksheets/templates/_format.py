@@ -1,5 +1,6 @@
 """
-Formatting helpers used by more than one topic module: ``_signed`` and ``_par`` for
+Formatting helpers used by more than one topic module: ``_signed``, ``_par`` and
+``_par_tex`` for
 LaTeX terms, ``_half_up`` for rounding, and the ``_zar`` / ``_rand`` / ``_dec`` /
 ``_num`` / ``_numtex`` number formatters.
 """
@@ -32,6 +33,12 @@ def _half_up(q: sympy.Rational | float, dp: int = 2) -> float:
     else:
         exact = Decimal(int(q.p)) / Decimal(int(q.q))
     return float(exact.quantize(Decimal(1).scaleb(-dp), ROUND_HALF_UP))
+
+
+def _par_tex(n) -> str:
+    """``_par`` for a possibly Rational number, as LaTeX: '5', '(-\\frac{1}{5})'."""
+    tex = sympy.latex(n)
+    return f"({tex})" if n < 0 else tex
 
 
 def _zar(x: float, dp: int = 2) -> str:

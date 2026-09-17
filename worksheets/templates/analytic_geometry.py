@@ -24,6 +24,7 @@ from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _par,
+    _par_tex,
     _signed,
 )
 
@@ -680,11 +681,13 @@ def template_analytic_geometry_triangle(
     full = [
         rf"M_{{BC}} = \left(\frac{{{x2} + {_par(x3)}}}{{2}},\ "
         rf"\frac{{{y2} + {_par(y3)}}}{{2}}\right) = ({mx},\ {my})",
-        rf"m_{{AC}} = \frac{{{y3}-({y1})}}{{{x3}-({x1})}} = {grad}",
-        rf"BC = \sqrt{{({x3}-({x2}))^2 + ({y3}-({y2}))^2}} "
-        rf"= \sqrt{{{dist_sq}}} = {dist}",
-        rf"\text{{area}} = \tfrac12\left|{x1}({y2}-({y3})) + {x2}({y3}-({y1})) "
-        rf"+ {x3}({y1}-({y2}))\right| = \tfrac12\left|{area2}\right| = {area}",
+        rf"m_{{AC}} = \frac{{{y3} - {_par(y1)}}}{{{x3} - {_par(x1)}}} = {grad}",
+        rf"BC = \sqrt{{({x3} - {_par(x2)})^2 + ({y3} - {_par(y2)})^2}} "
+        rf"= \sqrt{{{dist_sq}}}"
+        + ("" if dist == rf"\sqrt{{{dist_sq}}}" else f" = {dist}"),
+        rf"\text{{area}} = \tfrac12\left|{x1}({y2} - {_par(y3)}) "
+        rf"{_signed(x2)}({y3} - {_par(y1)}) {_signed(x3)}({y1} - {_par(y2)})\right| "
+        rf"= \tfrac12\left|{area2}\right| = {area}",
     ]
     return ProblemCard(
         instruction=(
@@ -755,9 +758,9 @@ def template_circle_tangent(params: dict, detail: str = "full") -> ProblemCard:
     tg = sympy.latex(params["tangent_gradient"])
     c = sympy.latex(params["c"])
     full = [
-        rf"m_{{CP}} = \frac{{{py}-({k})}}{{{px}-({h})}} = {rg}",
+        rf"m_{{CP}} = \frac{{{py} - {_par(k)}}}{{{px} - {_par(h)}}} = {rg}",
         rf"m_{{\text{{tan}}}} = -\frac{{1}}{{m_{{CP}}}} = {tg}",
-        rf"c = {py} - ({tg})({px}) = {c}",
+        rf"c = {py} - {_par_tex(params['tangent_gradient'])}({px}) = {c}",
         params["tangent_latex"],
     ]
     return ProblemCard(
