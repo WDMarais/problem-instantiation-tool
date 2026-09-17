@@ -85,7 +85,8 @@ becomes a list of sub-part names over a shared triangle.
 - `hyperbola_properties` 4.6 printed h(x) = −a/(x − m) + q, which is a reflection in an
   asymptote, while the memo and grader assume f(−x). **Fixed 2026-09-13**: the printed h
   is now −a/(x + m) + q; test `test_printed_h_is_f_of_minus_x`.
-- `finance_effective_to_nominal` prints its given rate to 15 decimals.
+- `finance_effective_to_nominal` printed its given rate to 15 decimals. **Fixed
+  2026-09-17** (2e65458): the given rate is 2 dp and both rate memos end on 2 dp.
 - `trig_equation` (fills 2025 M/J P2 6.2) only asks for one angle in a small fixed
   interval, never a general solution. Still to check against the source slot.
 - The 2025 Nov P1 Q6 transcription contradicts itself (the 6.4 memo's tangent can't exist
