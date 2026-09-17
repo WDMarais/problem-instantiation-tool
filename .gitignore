@@ -21,3 +21,7 @@ wheels/
 # The pin lives in tools/katex/deno.json (+ deno.lock); node_modules is a
 # reproducible local cache, not committed.
 node_modules/
+
+# Deploy settings that tie the scripts to one AWS account and one hostname.
+# deploy/box.env.example is the tracked template.
+/deploy/box.env
