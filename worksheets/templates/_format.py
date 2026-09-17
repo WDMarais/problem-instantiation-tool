@@ -22,11 +22,15 @@ def _par(n) -> str:
     return f"({n})" if n < 0 else f"{n}"
 
 
-def _half_up(q: sympy.Rational, dp: int = 2) -> float:
-    """An exact rational rounded to ``dp`` places the way a calculator and a memo do,
-    a half up: 179/40 = 4.475 → 4.48. ``round(float(q), dp)`` rounds a half to even
-    and works on the float, so it prints 4.47, which reads as a rounding slip."""
-    exact = Decimal(int(q.p)) / Decimal(int(q.q))
+def _half_up(q: sympy.Rational | float, dp: int = 2) -> float:
+    """A number rounded to ``dp`` places the way a calculator and a memo do, a half
+    up: 179/40 = 4.475 → 4.48. ``round(float(q), dp)`` rounds a half to even and
+    works on the float's binary value, so it prints 4.47, which reads as a rounding
+    slip. A float is taken at its shortest repr (4.475, not 4.47499...)."""
+    if isinstance(q, float):
+        exact = Decimal(repr(q))
+    else:
+        exact = Decimal(int(q.p)) / Decimal(int(q.q))
     return float(exact.quantize(Decimal(1).scaleb(-dp), ROUND_HALF_UP))
 
 

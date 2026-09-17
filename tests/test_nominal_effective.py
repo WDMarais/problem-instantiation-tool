@@ -83,3 +83,34 @@ def test_rejects_wrong_by_a_tenth_of_a_percent():
 
 # The 2023 Q6.1.2 → 9.06% memo check now lives in the corpus-anchor sweep
 # (tests/test_corpus_anchors.py), driven by nominal_to_effective's corpus_anchor.
+
+
+# --- what the card prints ---------------------------------------------------
+
+
+@pytest.mark.parametrize("seed", range(25))
+def test_the_given_effective_rate_is_to_two_decimal_places(seed):
+    # a DBE paper gives an effective rate like 9,06%, never 9,055...%; the nominal
+    # answer is then worked from the rate as given
+    p = _eng().instantiate(effective_to_nominal.id, seed=seed).params
+    assert round(p["effective_rate"], 2) == p["effective_rate"]
+    grown = ((1 + p["answer"] / 100 / p["compounding"]) ** p["compounding"] - 1) * 100
+    assert math.isclose(grown, p["effective_rate"], rel_tol=1e-9)
+
+
+def test_both_cards_print_rates_to_at_most_two_decimal_places():
+    import random
+    import re
+
+    from worksheets.generate import PROBLEMS, REGISTRY, _generate_cards
+
+    eng = Engine(registry=InMemoryRegistry(REGISTRY))
+    for prob in _ALL:
+        for seed in range(20):
+            (card,) = _generate_cards(eng, PROBLEMS[prob.id], random.Random(seed), 1, 1)
+            for text in (card.instruction, card.worked_steps[-1]):
+                rates = re.findall(r"(\d+(?:,|\{,\})(\d+))\\?%", text)
+                assert all(len(dp) <= 2 for _, dp in rates), text
+            # a rate as a decimal (0,1255) keeps its 4 places, with no float tail
+            for step in card.worked_steps:
+                assert not re.search(r"\{,\}\d{7}", step), step

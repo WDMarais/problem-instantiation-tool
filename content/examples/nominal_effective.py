@@ -22,6 +22,7 @@ Anchor: 2023 Nov Q6.1.2 (8.7% monthly → 9.06%), 2025 M/J Q7.1.
 from __future__ import annotations
 
 import random
+from decimal import ROUND_HALF_UP, Decimal
 
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
@@ -77,16 +78,19 @@ nominal_to_effective = Problem(
 
 
 def _gen_effective_to_nominal(rng: random.Random) -> dict:
-    """Present the effective rate, ask for the nominal one. The effective rate
-    is produced by growing a known nominal rate, so the canonical is that exact
-    nominal rate:  i_nom = m·[(1 + i_eff)^(1/m) − 1]."""
+    """Present the effective rate, ask for the nominal one. The effective rate is
+    produced by growing a pool nominal rate and is given to 2 dp, the way a paper
+    gives it (9,06%, not 9,0554...%). The canonical is worked from the rate as
+    given, i_nom = m·[(1 + i_eff)^(1/m) − 1], so it lies near the pool rate but
+    need not equal it."""
     i_nom = rng.choice(_NOMINAL_RATES)
     m = rng.choice(_M)
-    i_eff = ((1 + (i_nom / 100) / m) ** m - 1) * 100
+    grown = ((1 + (i_nom / 100) / m) ** m - 1) * 100
+    i_eff = float(Decimal(repr(grown)).quantize(Decimal("0.01"), ROUND_HALF_UP))
     return {
-        "effective_rate": i_eff,
+        "effective_rate": i_eff,  # as a percentage, 2 dp
         "compounding": m,
-        "answer": i_nom,  # nominal annual rate, as a percentage
+        "answer": m * ((1 + i_eff / 100) ** (1 / m) - 1) * 100,  # nominal, as a %
         "variant": f"eff2nom:{i_nom}:{m}",
     }
 

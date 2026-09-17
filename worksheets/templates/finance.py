@@ -12,6 +12,7 @@ from worksheets.cards import (
 )
 from worksheets.templates._format import (
     _dec,
+    _half_up,
     _num,
     _numtex,
     _rand,
@@ -140,13 +141,18 @@ def template_appreciation(params: dict, detail: str = "full") -> ProblemCard:
 # ── finance / annuities: nominal ↔ effective templates ──────────────────────────
 
 
+def _rate2(pct: float) -> str:
+    """A worked rate as the memo writes it, to 2 dp: 12,550881...% → 12{,}55."""
+    return _numtex(f"{_half_up(pct):.2f}")
+
+
 def template_nominal_to_effective(params: dict, detail: str = "full") -> ProblemCard:
     i_nom, m, ans = params["nominal_rate"], params["compounding"], params["answer"]
     full = [
         r"1 + i_{\text{eff}} = \left(1 + \frac{i^{(m)}}{m}\right)^{m}",
         rf"1 + i_{{\text{{eff}}}} = "
         rf"\left(1 + \frac{{{_numtex(i_nom)}\%}}{{{m}}}\right)^{{{m}}}",
-        rf"i_{{\text{{eff}}}} = {_numtex(ans)}\%",
+        rf"i_{{\text{{eff}}}} = {_rate2(ans)}\%",
     ]
     return ProblemCard(
         instruction=(
@@ -156,7 +162,7 @@ def template_nominal_to_effective(params: dict, detail: str = "full") -> Problem
         display_math="",
         worked_steps=full
         if detail == "full"
-        else [rf"i_{{\text{{eff}}}} = {_numtex(ans)}\%"],
+        else [rf"i_{{\text{{eff}}}} = {_rate2(ans)}\%"],
     )
 
 
@@ -164,8 +170,8 @@ def template_effective_to_nominal(params: dict, detail: str = "full") -> Problem
     i_eff, m, ans = params["effective_rate"], params["compounding"], params["answer"]
     full = [
         r"1 + i_{\text{eff}} = \left(1 + \frac{i^{(m)}}{m}\right)^{m}",
-        rf"i^{{(m)}} = {m}\left[(1 + {_numtex(i_eff / 100)})^{{1/{m}}} - 1\right]",
-        rf"i^{{(m)}} = {_numtex(ans)}\%",
+        rf"i^{{(m)}} = {m}\left[(1 + {_dec(i_eff / 100)})^{{1/{m}}} - 1\right]",
+        rf"i^{{(m)}} = {_rate2(ans)}\%",
     ]
     return ProblemCard(
         instruction=(
@@ -173,7 +179,7 @@ def template_effective_to_nominal(params: dict, detail: str = "full") -> Problem
             f"compounded {_COMP_WORD[m]}."
         ),
         display_math="",
-        worked_steps=full if detail == "full" else [rf"i^{{(m)}} = {_numtex(ans)}\%"],
+        worked_steps=full if detail == "full" else [rf"i^{{(m)}} = {_rate2(ans)}\%"],
     )
 
 
