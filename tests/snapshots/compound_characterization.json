@@ -60300,7 +60300,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.46,\\quad A = \\bar{y} - B\\bar{x} = 22.01",
         "\\hat{y} = 22.01 + 3.46x"
        ],
@@ -60548,7 +60548,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 5.57,\\quad A = \\bar{y} - B\\bar{x} = 28.36",
         "\\hat{y} = 28.36 + 5.57x"
        ],
@@ -60792,7 +60792,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.76,\\quad A = \\bar{y} - B\\bar{x} = 31.83",
         "\\hat{y} = 31.83 + 3.76x"
        ],
@@ -61034,7 +61034,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.22,\\quad A = \\bar{y} - B\\bar{x} = 10.73",
         "\\hat{y} = 10.73 + 3.22x"
        ],
@@ -61282,7 +61282,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.79,\\quad A = \\bar{y} - B\\bar{x} = 33.61",
         "\\hat{y} = 33.61 + 4.79x"
        ],
@@ -61530,7 +61530,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 1.86,\\quad A = \\bar{y} - B\\bar{x} = 27.29",
         "\\hat{y} = 27.29 + 1.86x"
        ],
@@ -61776,7 +61776,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 2.18,\\quad A = \\bar{y} - B\\bar{x} = 30.1",
         "\\hat{y} = 30.1 + 2.18x"
        ],
@@ -62018,7 +62018,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.03,\\quad A = \\bar{y} - B\\bar{x} = 36.65",
         "\\hat{y} = 36.65 + 3.03x"
        ],
@@ -62262,7 +62262,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.09,\\quad A = \\bar{y} - B\\bar{x} = 15.43",
         "\\hat{y} = 15.43 + 4.09x"
        ],
@@ -62508,7 +62508,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.66,\\quad A = \\bar{y} - B\\bar{x} = 41.29",
         "\\hat{y} = 41.29 + 3.66x"
        ],
@@ -62756,7 +62756,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.03,\\quad A = \\bar{y} - B\\bar{x} = 23.47",
         "\\hat{y} = 23.47 + 3.03x"
        ],
@@ -63000,7 +63000,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.08,\\quad A = \\bar{y} - B\\bar{x} = 25.6",
         "\\hat{y} = 25.6 + 4.08x"
        ],
@@ -63242,7 +63242,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.15,\\quad A = \\bar{y} - B\\bar{x} = 27.59",
         "\\hat{y} = 27.59 + 3.15x"
        ],
@@ -63484,7 +63484,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 1.77,\\quad A = \\bar{y} - B\\bar{x} = 15.2",
         "\\hat{y} = 15.2 + 1.77x"
        ],
@@ -63728,7 +63728,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 2.89,\\quad A = \\bar{y} - B\\bar{x} = 26.79",
         "\\hat{y} = 26.79 + 2.89x"
        ],
@@ -63972,7 +63972,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 2.51,\\quad A = \\bar{y} - B\\bar{x} = 12.41",
         "\\hat{y} = 12.41 + 2.51x"
        ],
@@ -64216,7 +64216,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.15,\\quad A = \\bar{y} - B\\bar{x} = 14.85",
         "\\hat{y} = 14.85 + 3.15x"
        ],
@@ -64462,7 +64462,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.79,\\quad A = \\bar{y} - B\\bar{x} = 35.2",
         "\\hat{y} = 35.2 + 3.79x"
        ],
@@ -64710,7 +64710,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 5.05,\\quad A = \\bar{y} - B\\bar{x} = 14.19",
         "\\hat{y} = 14.19 + 5.05x"
        ],
@@ -64958,7 +64958,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 1.95,\\quad A = \\bar{y} - B\\bar{x} = 34.89",
         "\\hat{y} = 34.89 + 1.95x"
        ],
@@ -65202,7 +65202,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.49,\\quad A = \\bar{y} - B\\bar{x} = 31.03",
         "\\hat{y} = 31.03 + 4.49x"
        ],
@@ -65450,7 +65450,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 5.11,\\quad A = \\bar{y} - B\\bar{x} = 12.51",
         "\\hat{y} = 12.51 + 5.11x"
        ],
@@ -65692,7 +65692,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 2.02,\\quad A = \\bar{y} - B\\bar{x} = 10.28",
         "\\hat{y} = 10.28 + 2.02x"
        ],
@@ -65934,7 +65934,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 2.17,\\quad A = \\bar{y} - B\\bar{x} = 37.35",
         "\\hat{y} = 37.35 + 2.17x"
        ],
@@ -66178,7 +66178,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.92,\\quad A = \\bar{y} - B\\bar{x} = 28.12",
         "\\hat{y} = 28.12 + 4.92x"
        ],
@@ -66422,7 +66422,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.99,\\quad A = \\bar{y} - B\\bar{x} = 23.96",
         "\\hat{y} = 23.96 + 3.99x"
        ],
@@ -66668,7 +66668,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.48,\\quad A = \\bar{y} - B\\bar{x} = 45.05",
         "\\hat{y} = 45.05 + 4.48x"
        ],
@@ -66910,7 +66910,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.0,\\quad A = \\bar{y} - B\\bar{x} = 8.58",
         "\\hat{y} = 8.58 + 3.0x"
        ],
@@ -67156,7 +67156,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.15,\\quad A = \\bar{y} - B\\bar{x} = 21.48",
         "\\hat{y} = 21.48 + 3.15x"
        ],
@@ -67400,7 +67400,7 @@
        "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
        "marks": 3,
        "memo_steps": [
-        "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
         "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.93,\\quad A = \\bar{y} - B\\bar{x} = 39.0",
         "\\hat{y} = 39.0 + 4.93x"
        ],
@@ -89124,7 +89124,7 @@
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
-      "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+      "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
       "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3.77,\\quad A = \\bar{y} - B\\bar{x} = 41.71",
       "\\hat{y} = 41.71 + 3.77x"
      ],
@@ -90059,7 +90059,7 @@
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
-      "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+      "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
       "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 2.44,\\quad A = \\bar{y} - B\\bar{x} = 16.82",
       "\\hat{y} = 16.82 + 2.44x"
      ],
@@ -90994,7 +90994,7 @@
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
-      "\\text{enter the }(x,y)\\text{ pairs in STAT mode and read off }A,B",
+      "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
       "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4.89,\\quad A = \\bar{y} - B\\bar{x} = 36.19",
       "\\hat{y} = 36.19 + 4.89x"
      ],

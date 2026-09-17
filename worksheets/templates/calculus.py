@@ -146,7 +146,7 @@ def template_cubic_stationary_points(params: dict, detail: str = "full") -> Prob
     coords = sorted(params["tp_coords"])
     labels = dict(params["classification"])
     x_str = r",\ ".join(str(xv) for xv in xs)
-    coord_str = r",\quad ".join(rf"({xv},\ {yv})" for xv, yv in coords)
+    coord_str = r",\quad ".join(rf"({xv};\ {yv})" for xv, yv in coords)
     class_str = r",\quad ".join(
         rf"f''({xv}) {'<' if labels[xv] == 'local_max' else '>'} 0 "
         rf"\Rightarrow \text{{{labels[xv].replace('_', ' ')}}}"
@@ -213,7 +213,7 @@ def template_concavity_inflection(params: dict, detail: str = "full") -> Problem
     full = [
         rf"f''(x) = {fpp}",
         rf"f''(x) = 0 \Rightarrow x = {xi}",
-        rf"\text{{inflection point}}\ ({xi},\ {yi})",
+        rf"\text{{inflection point}}\ ({xi};\ {yi})",
         rf"x > {xi}:\ f''(x) {rel} 0 \Rightarrow \text{{{word}}}",
     ]
     return ProblemCard(
