@@ -22,8 +22,9 @@ server {
 }
 
 server {
-    listen 443 ssl;
-    http2 on;
+    # `http2 on;` is the 1.25+ spelling; Ubuntu 24.04 ships nginx 1.24, where HTTP/2
+    # is a listen parameter.
+    listen 443 ssl http2;
     server_name ${PIT_DOMAIN};
 
     ssl_certificate     /etc/letsencrypt/live/${PIT_DOMAIN}/fullchain.pem;
