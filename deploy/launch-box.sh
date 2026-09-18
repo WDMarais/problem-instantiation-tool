@@ -126,9 +126,10 @@ cat <<NEXT
 
 Next:
   1. DNS: an A record  $PIT_DOMAIN  ->  $EIP
-  2. Copy box.env over and run setup (see deploy/README.md):
+  2. bash deploy/add-deploy-key.sh   (the repo is private)
+  3. Clone and bring it up (see deploy/README.md):
        scp deploy/box.env pit:/tmp/box.env
-       ssh pit 'git clone https://github.com/WDMarais/problem-instantiation-tool.git \\
+       ssh pit 'git clone git@github.com:WDMarais/problem-instantiation-tool.git \\
                 && mv /tmp/box.env problem-instantiation-tool/deploy/box.env \\
-                && bash problem-instantiation-tool/deploy/setup.sh'
+                && bash problem-instantiation-tool/deploy/bootstrap.sh'
 NEXT
