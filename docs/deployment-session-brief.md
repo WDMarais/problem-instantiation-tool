@@ -1,5 +1,11 @@
 # Deployment / Distribution / Website-MVP — session brief
 
+> **Status 2026-09-17 — partly overtaken.** The demo site (`demo/`) and the class-set
+> view exist, `--pdf` and `--class-set` ship, and the deploy itself now lives in
+> `deploy/` (see `deploy/README.md`): launch, bootstrap, `box.py`, nginx, systemd. What
+> is still open here is the third section, distribution: who the first channel is and
+> what format they want. Read the product state below as of September 5, not today.
+
 Seed doc for a **separate interactive session** (open a new tmux pane, `cd` to this
 repo, run `claude`, then `@docs/deployment-session-brief.md`). Re-enter it later with
 `claude --resume` (pick it from the list) or `claude --continue` (most recent in this
