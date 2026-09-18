@@ -49,6 +49,7 @@ def test_index_offers_every_sheet_and_paper():
         assert f'data-doc="sheet/{name}"' in page.text
     for pid in PAPERS:
         assert f'data-doc="paper/{pid}"' in page.text
+    assert "Chunking Tools" in page.text  # the demo goes out under the brand
     # the papers are named after real DBE exams
     assert "not affiliated with or endorsed by" in page.text
 
