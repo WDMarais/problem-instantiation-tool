@@ -10,6 +10,7 @@ Two machines, as in lang-pages: this one launches and drives, the box only serve
 |---|---|---|
 | `box.env` | both | the untracked settings (account ids, hostname); copy `box.env.example` |
 | `launch-box.sh` | dev machine | creates the EC2 box: security group, SSM, Elastic IP, `ssh pit` |
+| `add-deploy-key.sh` | dev machine | gives the box a read-only deploy key for the private repo |
 | `bootstrap.sh` | box, once | installs nginx, certbot, uv and Deno, then hands over to `box.py setup` |
 | `box.py` | box | `setup` / `update` / `check` — everything that decides anything |
 | `deploy.sh` | dev machine | push main, then run `box.py update` over `ssh pit` |
@@ -30,18 +31,19 @@ runs it), raises named exceptions, and whose checks are themselves tested by
    It prints the Elastic IP and appends a `Host pit` block to `~/.ssh/config`.
 3. Add the DNS A record `PIT_DOMAIN` → that IP, and wait for it to resolve;
    certbot's challenge needs it.
-4. On the box:
+4. `bash deploy/add-deploy-key.sh` — the repo is private, so the box needs its own
+   read-only key before it can clone.
+5. On the box:
 
    ```bash
    scp deploy/box.env pit:/tmp/box.env
-   ssh pit 'git clone https://github.com/WDMarais/problem-instantiation-tool.git \
+   ssh pit 'git clone git@github.com:WDMarais/problem-instantiation-tool.git \
             && mv /tmp/box.env problem-instantiation-tool/deploy/box.env \
             && bash problem-instantiation-tool/deploy/bootstrap.sh'
    ```
 
 `box.py setup` then fetches the certificate with `certonly --webroot`, installs the
-vhost and the service, and finishes by checking the live URL. If the repo is made
-private, the clone needs a deploy key on the box; nothing else changes.
+vhost and the service, and finishes by checking the live URL.
 
 ## Updating
 
