@@ -162,11 +162,20 @@ complete pass over eight questions beats a skim over all of them.
 
 ## Context, if you want it
 
-The site generates everything on request from a library of ~150 parameterised problem
-types; nothing is pre-made, and no two visitors get the same numbers. Each problem type
-carries its own memo logic, so the memo is derived from the same numbers the question was
-built from rather than written out by hand — which means a mistake in one is a mistake in
-every variant of it, and finding one on any seed is worth far more than it looks. The
-other half of the job exists because a generator can be mathematically right and still
-produce something that doesn't *look* like an exam question, and only a person reading it
-can tell.
+The site draws on a library of about 150 problem types. Each one is **written by hand,
+once**: its shape, what it gives and asks, the method, and the logic that produces the
+memo. None of that is improvised at the moment you load the page. What *is* decided at
+that moment is the **values** — each request draws a fresh set, and the memo is then
+computed from those same values rather than transcribed. So two students get the same
+question and a different arithmetic path through it.
+
+That's why a single finding is worth more than it looks: a mistake in a problem type is a
+mistake in every variant of it, on every seed, forever, and a mistake in the memo logic
+ships a wrong answer to everyone who ever draws that question. You are checking the type,
+through one of its instances.
+
+The other half of the job exists because a problem type can be mathematically correct and
+still produce something that doesn't *look* like an exam question on a particular draw —
+numbers that land badly, an answer that comes out degenerate, a layout that only breaks
+at certain values. No amount of testing the logic catches that; only a person reading the
+page does.
