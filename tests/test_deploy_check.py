@@ -34,7 +34,10 @@ needs_deno = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")
 
 
 @needs_deno
-def test_every_deploy_check_passes_against_the_app():
+def test_every_deploy_check_passes_against_the_app(monkeypatch):
+    # as the box is configured: box.env carries the API's tokens, so a check there
+    # meets a route that refuses for want of one, not one that is switched off
+    monkeypatch.setenv("PIT_API_TOKENS", "check:unused-by-this-test")
     client = TestClient(app)
 
     def get(path: str) -> tuple[int, str]:

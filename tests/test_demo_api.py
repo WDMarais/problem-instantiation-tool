@@ -1,0 +1,146 @@
+"""
+The JSON API — ``demo.api``.
+
+What these pin:
+
+- it is off unless tokens are configured, and every route needs one;
+- the memo is withheld unless asked for, so a blind solve is the default;
+- a seed range is bounded, because every seed in it is a live generation;
+- a variant comes back as the generators' own values, with what has no JSON form
+  written as its own text rather than crashing the request.
+"""
+
+from __future__ import annotations
+
+import pytest
+from fastapi.testclient import TestClient
+
+from demo.api import MAX_SEEDS, _catalogue, _jsonable
+from demo.app import app
+from worksheets.generate import PROBLEMS
+from worksheets.variants import variant
+
+FLAT = "quadratic_inequality"
+COMPOUND = "hyperbola_properties"
+SYMPY_PARAMS = "trig_graph_analysis"  # draws SymPy sets, which have no JSON form
+
+client = TestClient(app)
+
+
+@pytest.fixture
+def token(monkeypatch):
+    monkeypatch.setenv("PIT_API_TOKENS", "sam:s3cret,pipeline:other")
+    return {"Authorization": "Bearer s3cret"}
+
+
+@pytest.fixture
+def off(monkeypatch):
+    monkeypatch.delenv("PIT_API_TOKENS", raising=False)
+
+
+ROUTES = ["/api/problems", f"/api/variants/{FLAT}?seeds=1"]
+
+
+@pytest.mark.parametrize("route", ROUTES)
+def test_the_api_is_off_where_no_token_is_configured(off, route):
+    # a box that was never meant to serve this must not quietly do so
+    assert client.get(route).status_code == 503
+
+
+@pytest.mark.parametrize("route", ROUTES)
+def test_every_route_wants_a_token(token, route):
+    assert client.get(route).status_code == 401
+    assert (
+        client.get(route, headers={"Authorization": "Basic s3cret"}).status_code == 401
+    )
+    assert (
+        client.get(route, headers={"Authorization": "Bearer nope"}).status_code == 403
+    )
+    assert client.get(route, headers=token).status_code == 200
+
+
+def test_the_catalogue_lists_the_whole_library(token):
+    body = client.get("/api/problems", headers=token).json()
+    assert body["count"] == len(PROBLEMS)
+    assert {p["problem_id"] for p in body["problems"]} == set(PROBLEMS)
+
+
+def test_the_catalogue_says_where_a_type_is_used(token):
+    listing = {p["problem_id"]: p for p in _catalogue()}
+    assert any(p["used_in"] for p in listing.values())
+    compound = listing[COMPOUND]
+    assert [p["suffix"] for p in compound["parts"]]
+    assert compound["marks"] == sum(p["marks"] for p in compound["parts"])
+
+
+def test_a_variant_is_the_library_layers_own_values(token):
+    body = client.get(f"/api/variants/{FLAT}?seeds=7&memo=1", headers=token).json()
+    (got,) = body["variants"]
+    want = variant(FLAT, 7)
+    assert got["instruction"] == want.instruction
+    assert got["display_math"] == want.display_math
+    assert got["memo_steps"] == list(want.memo_steps)
+    assert got["params"] == _jsonable(want.params)
+
+
+def test_the_memo_is_withheld_unless_asked_for(token):
+    plain = client.get(f"/api/variants/{FLAT}?seeds=7", headers=token).json()
+    assert "memo_steps" not in plain["variants"][0]
+    revealed = client.get(f"/api/variants/{FLAT}?seeds=7&memo=1", headers=token).json()
+    assert revealed["variants"][0]["memo_steps"]
+
+
+def test_a_compounds_memo_is_withheld_part_by_part(token):
+    plain = client.get(f"/api/variants/{COMPOUND}?seeds=7", headers=token).json()
+    parts = plain["variants"][0]["parts"]
+    assert parts and all("memo_steps" not in p for p in parts)
+    with_memo = client.get(
+        f"/api/variants/{COMPOUND}?seeds=7&memo=1", headers=token
+    ).json()
+    assert all(p["memo_steps"] for p in with_memo["variants"][0]["parts"])
+
+
+def test_a_diagram_is_named_but_not_sent_unless_asked_for(token):
+    plain = client.get(f"/api/variants/{COMPOUND}?seeds=7", headers=token).json()
+    assert plain["variants"][0]["has_diagram"] is True
+    full = client.get(
+        f"/api/variants/{COMPOUND}?seeds=7&diagrams=1", headers=token
+    ).json()
+    assert full["variants"][0]["graph_svg"].lstrip().startswith("<svg")
+
+
+def test_a_drawn_value_with_no_json_form_is_written_as_text(token):
+    # SymPy sets and expressions reach the params; the ask must answer, not 500
+    body = client.get(f"/api/variants/{SYMPY_PARAMS}?seeds=1", headers=token)
+    assert body.status_code == 200
+    assert body.json()["variants"][0]["params"]
+
+
+@pytest.mark.parametrize(
+    "spec,seeds",
+    [("1-4", [1, 2, 3, 4]), ("3,9,40", [3, 9, 40]), ("1-2,7", [1, 2, 7])],
+)
+def test_seeds_can_be_a_range_or_a_list(token, spec, seeds):
+    body = client.get(f"/api/variants/{FLAT}?seeds={spec}", headers=token).json()
+    assert [v["seed"] for v in body["variants"]] == seeds
+    assert body["seeds_asked"] == len(seeds)
+
+
+@pytest.mark.parametrize(
+    "spec", ["", "1-", "abc", "5-2", "0-3", f"1-{MAX_SEEDS + 1}", "-4"]
+)
+def test_an_ask_that_is_unbounded_or_unreadable_is_refused(token, spec):
+    assert (
+        client.get(f"/api/variants/{FLAT}?seeds={spec}", headers=token).status_code
+        == 422
+    )
+
+
+def test_an_unknown_type_is_a_404(token):
+    assert client.get("/api/variants/nope?seeds=1", headers=token).status_code == 404
+
+
+def test_a_malformed_token_setting_is_loud(monkeypatch):
+    monkeypatch.setenv("PIT_API_TOKENS", "no-colon-here")
+    with pytest.raises(ValueError, match="name:token"):
+        client.get("/api/problems")

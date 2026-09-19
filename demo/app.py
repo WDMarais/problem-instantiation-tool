@@ -34,6 +34,7 @@ from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import inline_style, prerender_body
 from content.sheet import CollapsedEx
+from demo.api import router as api_router
 from worksheets.paper import (
     PAPERS,
     PaperSpec,
@@ -51,6 +52,8 @@ _HERE = Path(__file__).parent
 log = logging.getLogger(__name__)
 app = FastAPI(title="problem-instantiation-tool demo", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=_HERE / "static"), name="static")
+# the same generators, answered as values rather than as a page, for an auditor
+app.include_router(api_router)
 
 Seed = Annotated[int | None, Query(ge=1, le=MAX_SEED)]
 
