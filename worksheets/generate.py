@@ -1713,19 +1713,28 @@ def _generate_cards(
         params_list = entry.sequence_fn(rng, n)
     else:
         params_list = _generate_unique_retry(engine, entry.problem.id, rng, n)
-    marks = _problem_marks(entry.problem)
     cards = []
     for i in range(len(params_list)):
         card = entry.template(
             params_list[i], detail="full" if i < long_count else "short"
         )
-        if card.subparts:
-            # a compound is worth its parts' headline marks, not just the graded ones
-            card.marks = sum(sp.marks for sp in card.subparts)
-        elif card.marks is None:
-            card.marks = marks
+        set_card_marks(card, entry)
         cards.append(card)
     return cards
+
+
+def set_card_marks(card: ProblemCard, entry: WorksheetEntry) -> None:
+    """Fill in what a freshly templated card is worth, in place.
+
+    A template may price its own card; where it does not, the price comes from the
+    problem's verifier_spec. This is the one place that rule lives, so anything
+    that instantiates a card outside a worksheet (see ``worksheets.variants``)
+    reports the same marks the worksheet would print."""
+    if card.subparts:
+        # a compound is worth its parts' headline marks, not just the graded ones
+        card.marks = sum(sp.marks for sp in card.subparts)
+    elif card.marks is None:
+        card.marks = _problem_marks(entry.problem)
 
 
 def _problem_marks(problem: object) -> int | None:
