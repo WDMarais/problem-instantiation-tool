@@ -6,6 +6,11 @@
 # client asking for fresh variants as fast as it can costs real CPU. One page a second
 # per address, with room for a burst of clicking through variants; past that, 429.
 limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=1r/s;
+
+# /report is the one path that writes. A reader sends a few an hour at most, so it is
+# held far tighter than the pages: junk costs us lines in a file, and nothing else.
+limit_req_zone $binary_remote_addr zone=pit_report:1m rate=6r/m;
+
 limit_req_status 429;
 
 server {
@@ -41,6 +46,12 @@ server {
 
     location / {
         limit_req zone=pit_generate burst=10 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    location = /report {
+        limit_req zone=pit_report burst=3 nodelay;
+        client_max_body_size 4k;  # the form caps the text at 500 characters
         proxy_pass http://127.0.0.1:8000;
     }
 

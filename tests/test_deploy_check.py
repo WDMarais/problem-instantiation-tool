@@ -72,3 +72,22 @@ def test_rendering_a_template_leaves_nginx_variables_alone(tmp_path):
     template = tmp_path / "t.conf"
     template.write_text("server_name ${PIT_DOMAIN}; set $host x;")
     assert box.render(template, "d.example") == "server_name d.example; set $host x;"
+
+
+def test_a_report_is_printed_with_the_url_that_brings_the_page_back(tmp_path, capsys):
+    path = tmp_path / "reports.jsonl"
+    path.write_text(
+        '{"at": "2026-09-19T08:00:00+00:00", "doc": "paper/2025_mj_p1",'
+        ' "seed": 4173, "question": "4.2", "text": "memo rounds to 3 dp"}\n',
+        encoding="utf-8",
+    )
+    box.show_reports("demo.example", path)
+    printed = capsys.readouterr().out
+    assert "Q4.2" in printed and "memo rounds to 3 dp" in printed
+    # the seed is what makes the report replayable
+    assert "https://demo.example/paper/2025_mj_p1?seed=4173" in printed
+
+
+def test_no_reports_yet_says_so_rather_than_failing(tmp_path, capsys):
+    box.show_reports("demo.example", tmp_path / "nothing.jsonl")
+    assert "no reports yet" in capsys.readouterr().out

@@ -1,8 +1,8 @@
 # Deploying the demo site
 
 The demo (`demo/app.py`) generates every page live: a seeded sympy build plus a Deno
-KaTeX pass, about 0.2–0.6 s a page. There is no database and nothing is stored, so the
-box holds no state — it is a checkout, a venv, and two services.
+KaTeX pass, about 0.2–0.6 s a page. There is no database; the box is a checkout, a venv,
+and two services, plus one file of reader reports under `/var/lib/pit-demo`.
 
 Two machines, as in lang-pages: this one launches and drives, the box only serves.
 
@@ -12,7 +12,7 @@ Two machines, as in lang-pages: this one launches and drives, the box only serve
 | `launch-box.sh` | dev machine | creates the EC2 box: security group, SSM, Elastic IP, `ssh pit` |
 | `add-deploy-key.sh` | dev machine | gives the box a read-only deploy key for the private repo |
 | `bootstrap.sh` | box, once | installs nginx, certbot, uv and Deno, then hands over to `box.py setup` |
-| `box.py` | box | `setup` / `update` / `check` — everything that decides anything |
+| `box.py` | box | `setup` / `update` / `check` / `reports` — everything that decides anything |
 | `deploy.sh` | dev machine | push main, then run `box.py update` over `ssh pit` |
 | `nginx.conf.template` | box | the vhost: HTTPS, a rate limit on generated pages, proxy to uvicorn |
 | `nginx-acme.conf.template` | box | the port-80 stand-in used only to get the first certificate |
@@ -54,6 +54,21 @@ the service and checks it.
 
 `python3 deploy/box.py check [base]` on its own answers "is it serving?" from anywhere.
 
+## Reading what people report
+
+Every generated page carries a "Something wrong here?" form. It posts the document, the
+seed, the question and one line to `/report`, which appends a JSON line to
+`/var/lib/pit-demo/reports.jsonl` — the unit's `StateDirectory=`, so systemd creates it
+owned by the service and leaves it alone across deploys.
+
+```bash
+ssh pit 'python3 ~/problem-instantiation-tool/deploy/box.py reports'
+```
+
+Each one prints with the URL that regenerates the exact page it is about, numbers and
+all. Nothing notifies you; at this volume, looking is the right interface. nginx holds
+`/report` to a far tighter rate than the pages, since it is the one path that writes.
+
 ## What runs by itself
 
 - `certbot.timer` renews the certificate and reloads nginx through the deploy hook.
@@ -63,8 +78,9 @@ Nothing else is scheduled: no cron, no build step on the box.
 
 ## What is deliberately not there
 
-- **No database, no user accounts, no stored submissions.** The site hands out generated
-  pages; a seed in the URL is what makes one reproducible.
+- **No database, no user accounts, no stored answers.** The site hands out generated
+  pages; a seed in the URL is what makes one reproducible. The only thing written is a
+  report someone chose to send, and it holds no more than they typed.
 - **No Chrome.** The PDF path (`worksheets.paper --pdf`) is a CLI thing and stays on the
   dev machine.
 - **No test tooling.** `uv sync --no-dev` leaves pytest and ruff off the box.

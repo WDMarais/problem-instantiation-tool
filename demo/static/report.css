@@ -1,0 +1,87 @@
+/* The report control, pinned to the corner of a generated page. The page itself is
+   an A4 document, so this sits over it rather than in the flow, and never prints. */
+.pit-report {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1a1a1a;
+}
+
+.pit-report button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.pit-open {
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #475569;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+}
+
+.pit-open:hover {
+  border-color: #94a3b8;
+  color: #1a1a1a;
+}
+
+.pit-panel {
+  display: grid;
+  gap: 4px;
+  width: 280px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 18%);
+}
+
+.pit-panel label {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.pit-panel input,
+.pit-panel textarea {
+  font: inherit;
+  padding: 5px 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+.pit-send {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border: 0;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.pit-send:disabled {
+  background: #94a3b8;
+  cursor: default;
+}
+
+.pit-note:empty {
+  display: none;
+}
+
+.pit-note,
+.pit-thanks {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #475569;
+}
+
+@media print {
+  .pit-report {
+    display: none;
+  }
+}

@@ -8,6 +8,7 @@ checks it performs are the ones ``tests/test_deploy_check.py`` runs against the 
     python3 deploy/box.py setup     # once, on a fresh box: certificate, vhost, service
     python3 deploy/box.py update    # pull main and re-apply everything
     python3 deploy/box.py check     # is the live site serving?
+    python3 deploy/box.py reports   # what readers have said about a page
 
 Settings come from ``deploy/box.env`` (untracked; see box.env.example).
 """
@@ -15,6 +16,7 @@ Settings come from ``deploy/box.env`` (untracked; see box.env.example).
 from __future__ import annotations
 
 import argparse
+import json
 import shlex
 import subprocess
 import sys
@@ -29,6 +31,7 @@ REPO = HERE.parent
 SERVICE = "pit-demo"
 PORT = 8000
 WEBROOT = Path("/var/www/certbot")  # certbot's ACME challenge directory
+STATE = Path("/var/lib") / SERVICE  # systemd's StateDirectory= for the service
 
 # What "serving" means, as (path, status, text the body must contain). A paper exercises
 # the whole path: sympy, the renderers, and the Deno KaTeX pass.
@@ -37,6 +40,7 @@ CHECKS = (
     ("/", 200, "Problem Instantiation Tool"),
     ("/robots.txt", 200, "Disallow: /"),
     ("/paper/2025_mj_p1?seed=7", 200, "katex"),
+    ("/sheet/linear_balance?seed=7", 200, "pit-report"),  # the report form is on
     ("/classset/sheet/linear_balance?seed=7", 200, "Student #0007"),
     ("/sheet/nope?seed=1", 404, "no sheet"),
 )
@@ -169,6 +173,23 @@ def check(base: str) -> None:
     print(f"   {len(CHECKS)} checks passed", flush=True)
 
 
+def show_reports(domain: str, path: Path | None = None) -> None:
+    """Print what readers have sent, newest last, each with the URL that brings the
+    page back: the seed regenerates it down to the numbers."""
+    path = path or STATE / "reports.jsonl"
+    if not path.exists():
+        print(f"no reports yet ({path})", flush=True)
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        report = json.loads(line)
+        question = f" Q{report['question']}" if report.get("question") else ""
+        print(f"\n{report['at']}{question}\n   {report['text']}", flush=True)
+        print(
+            f"   https://{domain}/{report['doc']}?seed={report['seed']}",
+            flush=True,
+        )
+
+
 def wait_for_local_health(seconds: int = 60) -> None:
     """Give the restarted service time to import sympy and bind its port."""
     get = _fetch(f"http://127.0.0.1:{PORT}")
@@ -285,6 +306,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("update", help="pull main and re-apply everything")
     checker = sub.add_parser("check", help="is the site serving?")
     checker.add_argument("base", nargs="?", help="default: https://$PIT_DOMAIN")
+    sub.add_parser("reports", help="what readers have said about a page")
     args = parser.parse_args(argv)
 
     try:
@@ -292,6 +314,8 @@ def main(argv: list[str] | None = None) -> int:
             check(args.base.rstrip("/"))
         elif args.command == "check":
             check(f"https://{setting(load_env(), 'PIT_DOMAIN')}")
+        elif args.command == "reports":
+            show_reports(setting(load_env(), "PIT_DOMAIN"))
         elif args.command == "setup":
             setup(load_env())
         else:

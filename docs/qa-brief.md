@@ -49,11 +49,14 @@ URL becomes something like:
 
     https://demo.chunkingtools.com/paper/2025_mj_p1?seed=4173
 
-That `seed=4173` is the whole variant. Paste that URL into the log and we get the
-*identical* page back — same numbers, same memo, same layout. **A report without the URL
-is much less useful than one with it**, so always copy the address bar, not just a
-screenshot. (Reload gives you the same page; to get a different one, go back to the front
-page and pick again, or edit the seed to any number from 1 to 9999.)
+That `seed=4173` is the whole variant. Given it, we get the *identical* page back — same
+numbers, same memo, same layout. The **"Something wrong here?"** button in the corner of
+every page sends it for you, along with the question number and your line about what's
+wrong, so the usual way to report something is to press that and type. If you log an
+issue anywhere else instead — because it needs a screenshot, say — **copy the address bar
+with it**; a report without the variant is much weaker than one with it. (Reload gives
+you the same page; for a different one, go back to the front page and pick again, or edit
+the seed to any number from 1 to 9999.)
 
 Two views are worth knowing:
 
@@ -134,8 +137,10 @@ one.
    presentation problems above.
 3. Then work the questions — pen and paper, calculator, as a candidate would — and only
    afterwards read the memo section and compare.
-4. Log each issue: **the URL**, the question number, a screenshot, and one line saying
-   what's wrong and, for a maths finding, what you got instead.
+4. Log each issue with the **"Something wrong here?"** button in the corner of the page:
+   it already knows which document and which variant you are on, so you only type the
+   question number and a line about what's wrong (for a maths finding, what you got
+   instead). Use the shared log as well for anything needing a screenshot.
 5. Every twenty minutes or so, open a fresh seed rather than staring at one paper — most
    problems only appear on some variants.
 

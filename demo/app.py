@@ -11,8 +11,11 @@ several students' variants side by side. Run locally:
 from __future__ import annotations
 
 import importlib
+import json
 import logging
+import os
 import random
+from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
@@ -25,6 +28,7 @@ from fastapi.responses import (
     Response,
 )
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
@@ -93,6 +97,17 @@ def _paper_spec(pid: str) -> PaperSpec:
     return spec
 
 
+def _check_doc(doc: str) -> None:
+    """A document a page can be reported against: one this site actually serves."""
+    kind, _, name = doc.partition("/")
+    if kind == "sheet":
+        _check_sheet(name)
+    elif kind == "paper":
+        _paper_spec(name)
+    else:
+        raise HTTPException(404, f"no document {doc!r}")
+
+
 def _build_paper(pid: str, spec: PaperSpec, seed: int) -> list[RenderedSlot]:
     rendered = build_paper(spec, seed=seed)
     for warning in (w for rs in rendered for w in rs.warnings):
@@ -112,7 +127,8 @@ def sheet(name: str, seed: Seed = None) -> Response:
     _check_sheet(name)
     if seed is None:
         return _pin(f"/sheet/{name}")
-    return HTMLResponse(build_html(_make_sheet(name)(seed=seed)))
+    page = build_html(_make_sheet(name)(seed=seed))
+    return HTMLResponse(_with_report_form(page, f"sheet/{name}", seed))
 
 
 @app.get("/paper/{pid}")
@@ -121,7 +137,76 @@ def paper(pid: str, seed: Seed = None) -> Response:
     if seed is None:
         return _pin(f"/paper/{pid}")
     rendered = _build_paper(pid, spec, seed)
-    return HTMLResponse(render_paper_html(spec, rendered, seed=seed))
+    page = render_paper_html(spec, rendered, seed=seed)
+    return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
+
+
+# ── reporting a problem with the page in front of you ─────────────────────────
+
+REPORT_TEXT_MAX = 500  # a line about what is wrong, not an essay
+
+
+class PageIsNotReportable(RuntimeError):
+    """A rendered page has nowhere to attach the report form."""
+
+
+def _with_report_form(page: str, doc: str, seed: int) -> str:
+    """Add the report control to a generated page.
+
+    It goes on here rather than in the renderers, so that printed and PDF output
+    is exactly what it was: this is a property of the site, not of the document.
+    """
+    if "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
+    form = (
+        '<link rel="stylesheet" href="/static/report.css">'
+        f'<div class="pit-report" data-doc="{doc}" data-seed="{seed}"></div>'
+        '<script src="/static/report.js" defer></script>'
+    )
+    return page.replace("</body>", f"{form}</body>", 1)
+
+
+def reports_path() -> Path:
+    """The file reports are appended to.
+
+    systemd fills STATE_DIRECTORY from the unit's ``StateDirectory=``, so on the box
+    this is /var/lib/pit-demo, already created and owned by the service. Off the box
+    it falls back to ``var/`` in the checkout, which is not tracked.
+    """
+    return (
+        Path(os.environ.get("STATE_DIRECTORY") or _HERE.parent / "var")
+        / "reports.jsonl"
+    )
+
+
+class Report(BaseModel):
+    """What a reader says about the variant they are looking at."""
+
+    doc: str
+    seed: int = Field(ge=1, le=MAX_SEED)
+    question: str = Field("", max_length=20)
+    text: str = Field(min_length=1, max_length=REPORT_TEXT_MAX)
+
+
+@app.post("/report")
+def report(report: Report) -> Response:
+    """Record a report against the exact variant it is about.
+
+    The seed is the point: doc and seed regenerate that page down to the numbers,
+    so the report is replayable rather than a description of something now gone.
+    """
+    _check_doc(report.doc)
+    path = reports_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    line = json.dumps(
+        {"at": datetime.now(UTC).isoformat(timespec="seconds"), **report.model_dump()},
+        ensure_ascii=False,
+    )
+    # One short line, appended: well under the size at which two workers writing at
+    # once could interleave.
+    with path.open("a", encoding="utf-8") as file:
+        file.write(line + "\n")
+    return Response(status_code=204)
 
 
 # ── class sets ────────────────────────────────────────────────────────────────
