@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import html
 import importlib
+import json
 import re
 
 import pytest
@@ -54,12 +55,25 @@ def test_index_offers_every_sheet_and_paper():
     assert "not affiliated with or endorsed by" in page.text
 
 
+def _document(served: str) -> str:
+    """The served page with the site's own report form taken back off it.
+
+    The site adds that form to a document it serves; everything else about the page
+    has to be the generators' output, byte for byte.
+    """
+    before, form, after = served.partition(
+        '<link rel="stylesheet" href="/static/report.css">'
+    )
+    assert form, "the served page carries no report form"
+    return before + after.partition("</script>")[2]
+
+
 @needs_deno
 def test_sheet_is_the_generators_own_output():
     make_sheet = importlib.import_module("content.generators.linear_balance").make_sheet
     page = client.get("/sheet/linear_balance", params={"seed": 7})
     assert page.status_code == 200
-    assert page.text == build_html(make_sheet(seed=7))
+    assert _document(page.text) == build_html(make_sheet(seed=7))
 
 
 @needs_deno
@@ -67,7 +81,8 @@ def test_paper_is_the_generators_own_output():
     spec = PAPERS["2025_mj_p1"]
     page = client.get("/paper/2025_mj_p1", params={"seed": 7})
     assert page.status_code == 200
-    assert page.text == render_paper_html(spec, build_paper(spec, seed=7), seed=7)
+    expected = render_paper_html(spec, build_paper(spec, seed=7), seed=7)
+    assert _document(page.text) == expected
 
 
 @needs_deno
@@ -152,3 +167,65 @@ def test_the_site_asks_not_to_be_indexed():
     # a crawler that skips robots.txt still sees the header on every page
     for path in ("/healthz", "/robots.txt", "/sheet/nope", "/static/demo.css"):
         assert client.get(path).headers["x-robots-tag"] == "noindex, nofollow"
+
+
+# ── reporting a problem ───────────────────────────────────────────────────────
+
+
+@pytest.fixture
+def reports(tmp_path, monkeypatch):
+    """Send reports to a temporary file, as systemd's StateDirectory does on the box."""
+    monkeypatch.setenv("STATE_DIRECTORY", str(tmp_path))
+    return tmp_path / "reports.jsonl"
+
+
+def _lines(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def test_a_report_records_the_variant_it_is_about(reports):
+    sent = {"doc": "paper/2025_mj_p1", "seed": 4173, "question": "4.2", "text": "3 dp"}
+    assert client.post("/report", json=sent).status_code == 204
+    (recorded,) = _lines(reports)
+    # doc and seed are what make it replayable: they regenerate that exact page
+    assert {k: recorded[k] for k in sent} == sent
+    assert recorded["at"].endswith("+00:00")
+
+
+def test_reports_accumulate_rather_than_replace(reports):
+    for i in (1, 2, 3):
+        body = {"doc": "sheet/linear_balance", "seed": i, "text": f"report {i}"}
+        assert client.post("/report", json=body).status_code == 204
+    assert [r["text"] for r in _lines(reports)] == ["report 1", "report 2", "report 3"]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"doc": "paper/nope", "seed": 1, "text": "x"},  # not a document we serve
+        {"doc": "../../etc/passwd", "seed": 1, "text": "x"},
+        {"doc": "paper/2025_mj_p1", "seed": 0, "text": "x"},  # outside the id range
+        {"doc": "paper/2025_mj_p1", "seed": MAX_SEED + 1, "text": "x"},
+        {"doc": "paper/2025_mj_p1", "seed": 1, "text": ""},  # nothing said
+        {"doc": "paper/2025_mj_p1", "seed": 1, "text": "x" * 501},  # an essay
+    ],
+)
+def test_a_report_that_names_no_real_page_is_refused(reports, bad):
+    assert client.post("/report", json=bad).status_code in (404, 422)
+    assert not reports.exists()
+
+
+@needs_deno
+@pytest.mark.parametrize("doc", ["sheet/linear_balance", "paper/2025_mj_p1"])
+def test_a_generated_page_carries_the_report_form(doc):
+    page = client.get(f"/{doc}", params={"seed": 7})
+    assert f'data-doc="{doc}" data-seed="7"' in page.text
+    assert "/static/report.js" in page.text
+
+
+@needs_deno
+def test_the_report_form_is_the_site_not_the_document():
+    # the renderers' own output is untouched, so printing and the PDF path can't
+    # pick the form up
+    make_sheet = importlib.import_module("content.generators.linear_balance").make_sheet
+    assert "pit-report" not in build_html(make_sheet(seed=7))

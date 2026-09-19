@@ -12,6 +12,11 @@ ExecStart=/home/ubuntu/problem-instantiation-tool/.venv/bin/uvicorn demo.app:app
 Restart=on-failure
 RestartSec=5
 
+# The site's one piece of state: reports readers send about a page. systemd creates
+# /var/lib/pit-demo owned by User= and passes it as $STATE_DIRECTORY, and leaves it
+# alone across restarts and deploys.
+StateDirectory=pit-demo
+
 # A 2 GiB box: keep the site from taking the whole of it. MemoryHigh throttles first, so
 # a leak shows up as slow pages before MemoryMax kills and Restart= brings it back.
 MemoryHigh=1200M
