@@ -91,3 +91,44 @@ def test_a_report_is_printed_with_the_url_that_brings_the_page_back(tmp_path, ca
 def test_no_reports_yet_says_so_rather_than_failing(tmp_path, capsys):
     box.show_reports("demo.example", tmp_path / "nothing.jsonl")
     assert "no reports yet" in capsys.readouterr().out
+
+
+# ── an update applies itself ──────────────────────────────────────────────────
+
+
+class _Stopped(Exception):
+    """Ends an update at the first step past the one under test."""
+
+
+def _stub_run(calls):
+    def run(cmd, **kwargs):
+        calls.append(cmd)
+        if cmd[0] == "uv":  # past the pull; the rest of update() is not under test
+            raise _Stopped
+        return ""
+
+    return run
+
+
+def _update_with(monkeypatch, heads):
+    """Run update() with the box's commands stubbed, returning what it did."""
+    calls = []
+    monkeypatch.setattr(box, "head", lambda: next(heads))
+    monkeypatch.setattr(box, "run", _stub_run(calls))
+    monkeypatch.setattr(
+        box, "restart_as_the_pulled_version", lambda: calls.append(["handover"])
+    )
+    with pytest.raises(_Stopped):
+        box.update({"PIT_DOMAIN": "demo.example"})
+    return [cmd[0] for cmd in calls]
+
+
+def test_an_update_hands_over_to_the_version_it_just_pulled(monkeypatch):
+    # a pull can change box.py itself, including what CHECKS demands
+    did = _update_with(monkeypatch, iter(["old", "new"]))
+    assert "handover" in did
+    assert did.index("handover") < did.index("uv")  # before it applies anything
+
+
+def test_an_update_that_pulled_nothing_new_carries_straight_on(monkeypatch):
+    assert "handover" not in _update_with(monkeypatch, iter(["same", "same"]))
