@@ -69,6 +69,25 @@ Each one prints with the URL that regenerates the exact page it is about, number
 all. Nothing notifies you; at this volume, looking is the right interface. nginx holds
 `/report` to a far tighter rate than the pages, since it is the one path that writes.
 
+## Letting someone audit the library
+
+`/api` serves the same generators as JSON — one problem type across many seeds, for
+someone checking variation and memo correctness at a scale no reader reaches. It is off
+unless `PIT_API_TOKENS` is set in `box.env` as `name:token` pairs, so a box that was
+never meant to serve it does not.
+
+```bash
+ssh pit 'cd problem-instantiation-tool/deploy && python3 -c "
+import secrets; print(secrets.token_urlsafe(32))"'     # then add name:token to box.env
+ssh pit 'sudo systemctl restart pit-demo'               # a token change needs no deploy
+```
+
+Keep `box.env` at `chmod 600`. To withdraw one person, delete their pair and restart —
+nobody else is affected. `box.py check` asks `/api/problems` expecting a `401`: that
+says the route is wired and shut, and needs no secret to verify. `503` there means the
+tokens never reached the service. The brief handed to whoever uses it is
+`docs/api-brief.md`.
+
 ## What runs by itself
 
 - `certbot.timer` renews the certificate and reloads nginx through the deploy hook.
@@ -80,7 +99,9 @@ Nothing else is scheduled: no cron, no build step on the box.
 
 - **No database, no user accounts, no stored answers.** The site hands out generated
   pages; a seed in the URL is what makes one reproducible. The only thing written is a
-  report someone chose to send, and it holds no more than they typed.
+  report someone chose to send, and it holds no more than they typed. An API token is
+  not an account either: it names a request so it can be withdrawn, and nothing about
+  its holder is kept.
 - **No Chrome.** The PDF path (`worksheets.paper --pdf`) is a CLI thing and stays on the
   dev machine.
 - **No test tooling.** `uv sync --no-dev` leaves pytest and ruff off the box.
