@@ -204,6 +204,8 @@ def test_reports_accumulate_rather_than_replace(reports):
     [
         {"doc": "paper/nope", "seed": 1, "text": "x"},  # not a document we serve
         {"doc": "../../etc/passwd", "seed": 1, "text": "x"},
+        {"doc": "classset/paper/nope", "seed": 1, "text": "x"},
+        {"doc": "classset/../paper/2025_mj_p1", "seed": 1, "text": "x"},
         {"doc": "paper/2025_mj_p1", "seed": 0, "text": "x"},  # outside the id range
         {"doc": "paper/2025_mj_p1", "seed": MAX_SEED + 1, "text": "x"},
         {"doc": "paper/2025_mj_p1", "seed": 1, "text": ""},  # nothing said
@@ -216,11 +218,30 @@ def test_a_report_that_names_no_real_page_is_refused(reports, bad):
 
 
 @needs_deno
-@pytest.mark.parametrize("doc", ["sheet/linear_balance", "paper/2025_mj_p1"])
+@pytest.mark.parametrize(
+    "doc",
+    [
+        "sheet/linear_balance",
+        "paper/2025_mj_p1",
+        "classset/sheet/linear_balance",
+        "classset/paper/2025_mj_p1",
+    ],
+)
 def test_a_generated_page_carries_the_report_form(doc):
     page = client.get(f"/{doc}", params={"seed": 7})
     assert f'data-doc="{doc}" data-seed="7"' in page.text
     assert "/static/report.js" in page.text
+
+
+@pytest.mark.parametrize(
+    "doc", ["classset/sheet/linear_balance", "classset/paper/2025_mj_p1"]
+)
+def test_a_class_set_is_reported_against_as_itself(reports, doc):
+    # its findings are about the set — four students too alike, a row that doesn't
+    # vary — so the report names the class set, and its URL brings all four back
+    body = {"doc": doc, "seed": 7, "question": "4.1", "text": "same for all four"}
+    assert client.post("/report", json=body).status_code == 204
+    assert _lines(reports)[0]["doc"] == doc
 
 
 @needs_deno
