@@ -1,13 +1,34 @@
 // "Something wrong here?" on a generated page. The page knows which document and
 // which seed it is, so a report carries the variant with it and can be replayed —
 // the reader never has to copy the address or describe which one they had.
+//
+// A paper holds forty-odd questions, so the control returns to its resting state a
+// few seconds after a report goes: one page is worth reporting on many times.
 const mount = document.querySelector('.pit-report');
 const doc = mount.dataset.doc;
 const seed = Number(mount.dataset.seed);
+const RESTORE_AFTER = 5000;
+let sent = 0;
 
 const el = (tag, props) => Object.assign(document.createElement(tag), props);
+const variant = String(seed).padStart(4, '0');
 
-function form() {
+function closed() {
+  const open = el('button', {
+    type: 'button', className: 'pit-open', textContent: 'Something wrong here?',
+  });
+  open.addEventListener('click', () => {
+    mount.replaceChildren(opened());
+    mount.querySelector('#pit-q').focus();
+  });
+  mount.replaceChildren(open);
+  // quietly confirm that this session's earlier reports went
+  if (sent) mount.append(el('p', {
+    className: 'pit-count', textContent: `${sent} sent from this page`,
+  }));
+}
+
+function opened() {
   const question = el('input', {
     type: 'text', id: 'pit-q', maxLength: 20, placeholder: 'e.g. 4.2',
   });
@@ -38,11 +59,13 @@ function form() {
         }),
       });
       if (!response.ok) throw new Error(response.status);
+      sent += 1;
       // the seed is what makes it findable again, so say it back
       panel.replaceChildren(el('p', {
         className: 'pit-thanks',
-        textContent: `Thanks — logged against variant #${String(seed).padStart(4, '0')}.`,
+        textContent: `Thanks — logged against variant #${variant}.`,
       }));
+      setTimeout(() => { if (panel.isConnected) closed(); }, RESTORE_AFTER);
     } catch {
       // the typed text stays in the box: a failed send must not lose it
       send.disabled = false;
@@ -52,13 +75,4 @@ function form() {
   return panel;
 }
 
-const open = el('button', {
-  type: 'button', className: 'pit-open', textContent: 'Something wrong here?',
-});
-open.addEventListener('click', () => {
-  open.remove();
-  const panel = form();
-  mount.append(panel);
-  panel.querySelector('#pit-q').focus();
-});
-mount.append(open);
+closed();

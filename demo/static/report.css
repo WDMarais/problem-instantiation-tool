@@ -80,6 +80,14 @@
   color: #475569;
 }
 
+/* under the closed button, so a long session can see its earlier reports landed */
+.pit-count {
+  margin: 4px 2px 0;
+  font-size: 11px;
+  text-align: right;
+  color: #64748b;
+}
+
 @media print {
   .pit-report {
     display: none;
