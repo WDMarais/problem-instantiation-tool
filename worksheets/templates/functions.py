@@ -269,7 +269,7 @@ def _hyperbola_a(v: _HyperbolaValues) -> PartText:
     return PartText(
         "Calculate the coordinates of A, the point on $f$ closest to M.",
         [
-            rf"\text{{minimise }} D^2 = (x-{v.mx})^2 + "
+            rf"\text{{minimise }} D^2 = {_factor_tex(v.mx)}^2 + "
             rf"\left(\dfrac{{{a}}}{{{v.denom}}}\right)^2",
             rf"u^4 = {a}^2 \;\Rightarrow\; u = {v.sqrt_a},"
             rf"\quad A = ({v.ax};\ {v.ay})",
