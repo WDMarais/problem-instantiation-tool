@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -253,11 +254,33 @@ def install_service() -> None:
     run(["systemctl", "restart", SERVICE], sudo=True)
 
 
+def head() -> str:
+    return run(["git", "rev-parse", "HEAD"], capture=True).strip()
+
+
+def restart_as_the_pulled_version() -> None:  # pragma: no cover — replaces the process
+    """Hand over to the box.py that was just pulled.
+
+    Python read this file at startup, so a pull that changes the deploy — what CHECKS
+    demands, which files the vhost is rendered from — would otherwise be applied by the
+    version that preceded it. Re-exec so an update is always carried out by the code it
+    is delivering.
+    """
+    print("   deploy changed in that pull; running the new one", flush=True)
+    sys.stdout.flush()
+    os.execv(
+        sys.executable, [sys.executable, str(HERE / "box.py"), "update", "--pulled"]
+    )
+
+
 def update(env: dict[str, str], *, pull: bool = True) -> None:
     domain = setting(env, "PIT_DOMAIN")
     if pull:
         say("pull")
+        before = head()
         run(["git", "pull", "--ff-only"])
+        if head() != before:
+            restart_as_the_pulled_version()
     run(["git", "log", "--oneline", "-1"])
 
     say("python deps (locked, without the test tools)")
@@ -303,7 +326,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("setup", help="fresh box: certificate, vhost, service, check")
-    sub.add_parser("update", help="pull main and re-apply everything")
+    updater = sub.add_parser("update", help="pull main and re-apply everything")
+    updater.add_argument(
+        "--pulled",
+        action="store_true",
+        help="skip the pull: this process is the one it handed over to",
+    )
     checker = sub.add_parser("check", help="is the site serving?")
     checker.add_argument("base", nargs="?", help="default: https://$PIT_DOMAIN")
     sub.add_parser("reports", help="what readers have said about a page")
@@ -319,7 +347,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "setup":
             setup(load_env())
         else:
-            update(load_env())
+            update(load_env(), pull=not args.pulled)
     except DeployError as error:
         print(f"\n{type(error).__name__}: {error}", file=sys.stderr)
         return 1
