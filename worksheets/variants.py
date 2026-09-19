@@ -38,6 +38,7 @@ differently.
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cache
@@ -92,6 +93,34 @@ class Variant:
     graph_svg: str | None
     parts: tuple[VariantPart, ...]  # non-empty → a compound, and memo_steps is empty
 
+    @property
+    def diagram_key(self) -> str:
+        """This draw's picture, as something comparable. Empty where there is none."""
+        if self.graph_svg is None:
+            return ""
+        return hashlib.sha1(self.graph_svg.encode()).hexdigest()
+
+    @property
+    def answer_key(self) -> tuple[str, ...]:
+        """What this draw answers — the last memo line, or one per sub-part.
+
+        A heuristic, not a claim about grading, which the verifier does properly.
+        It errs towards saying a type is narrow: where a memo's last line is not
+        its answer, this under-counts. ``stats_grouped`` ends every memo with
+        "draw a bar per interval", so by this measure its sixty draws share one
+        answer — read it against :attr:`memo_key`, which does not."""
+        if self.parts:
+            return tuple(p.memo_steps[-1] if p.memo_steps else "" for p in self.parts)
+        return (self.memo_steps[-1],) if self.memo_steps else ()
+
+    @property
+    def memo_key(self) -> tuple[str, ...]:
+        """The whole worked memo. Errs the other way: two routes to the same answer
+        count as two, so it is the generous reading of how much a type varies."""
+        if self.parts:
+            return tuple(step for p in self.parts for step in p.memo_steps)
+        return self.memo_steps
+
 
 @dataclass(frozen=True)
 class Rejected:
@@ -116,6 +145,35 @@ class Sweep:
     @property
     def seeds_asked(self) -> int:
         return len(self.variants) + len(self.out_of_scope)
+
+    @property
+    def distinct_problems(self) -> int:
+        """How many genuinely different problems these seeds produced.
+
+        The diagram counts. Seven types — the ``*_from_graph`` family — word every
+        draw identically and put the whole question in the picture, so comparing
+        only the text says they never vary when in fact they always do.
+        """
+        return len(
+            {(v.instruction, v.display_math, v.diagram_key) for v in self.variants}
+        )
+
+    @property
+    def distinct_answers(self) -> int:
+        """How many different answers those problems had.
+
+        Read alongside ``distinct_problems``: far fewer answers than problems is the
+        shape of a narrow pool dressed up as a wide one, which is the failure a
+        reader meets as "my friend got the same number I did"."""
+        return len({v.answer_key for v in self.variants})
+
+    @property
+    def distinct_memos(self) -> int:
+        """How many different worked memos, counting the whole of each.
+
+        Where this is high and ``distinct_answers`` is low, look before believing
+        the narrowness: usually the memo's last line is not the answer."""
+        return len({v.memo_key for v in self.variants})
 
 
 def variant(problem_id: str, seed: int) -> Variant:
@@ -190,3 +248,56 @@ def _entry(problem_id: str) -> WorksheetEntry:
         return PROBLEMS[problem_id]
     except KeyError:
         raise ProblemNotFoundError(problem_id) from None
+
+
+# ── looking at the whole library at once ──────────────────────────────────────
+
+
+def _report(problem_ids: list[str], seeds: int) -> str:
+    """A variation table, narrowest first — the shape of a pool at a glance.
+
+    Per type, over the same seeds: distinct answers, distinct whole memos, distinct
+    problems (the diagram included), and how many draws scope refused.
+
+    Not a verdict. A type whose answer is categorical — classify this sequence, name
+    the nature of the roots — has few answers by construction and always will. What
+    the table is for is the gap between the columns: many problems and few answers is
+    a narrow pool wearing a wide one's clothes, and answers far below memos usually
+    means the last memo line is not the answer rather than that the type is narrow.
+    """
+    rows = []
+    for problem_id in problem_ids:
+        swept = variants(problem_id, range(1, seeds + 1))
+        if not swept.variants:
+            continue
+        rows.append(
+            (
+                swept.distinct_answers,
+                swept.distinct_memos,
+                swept.distinct_problems,
+                len(swept.out_of_scope),
+                problem_id,
+            )
+        )
+    rows.sort()
+    head = f"{'answers':>8}{'memos':>7}{'problems':>9}{'refused':>9}"
+    out = [f"{head}  type (of {seeds} seeds)"]
+    out += [f"{a:>8}{m:>7}{p:>9}{r:>9}  {pid}" for a, m, p, r, pid in rows]
+    return "\n".join(out)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """``uv run python -m worksheets.variants [--seeds N] [problem_id ...]``"""
+    import argparse
+
+    parser = argparse.ArgumentParser(description=_report.__doc__.splitlines()[0])
+    parser.add_argument("problem_id", nargs="*", help="default: the whole library")
+    parser.add_argument("--seeds", type=int, default=60, help="how many to draw (60)")
+    args = parser.parse_args(argv)
+    for problem_id in args.problem_id:
+        _entry(problem_id)  # fail on a typo before sweeping anything
+    print(_report(args.problem_id or sorted(PROBLEMS), args.seeds))
+
+
+if __name__ == "__main__":  # pragma: no cover — the module's own CLI
+    main()

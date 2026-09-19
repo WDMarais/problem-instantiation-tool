@@ -20,7 +20,7 @@ import pytest
 from content.scope_predicates import PREDICATES
 from problem_instantiation_tool.exceptions import ProblemNotFoundError
 from worksheets.generate import PROBLEMS, set_card_marks
-from worksheets.variants import Sweep, variant, variants
+from worksheets.variants import Sweep, _report, variant, variants
 
 FLAT = "quadratic_inequality"  # one card, one memo
 COMPOUND = "hyperbola_properties"  # shared stem, six sub-parts
@@ -108,3 +108,37 @@ def test_every_type_in_the_library_can_be_swept(problem_id):
     for v in swept.variants:
         assert v.instruction, f"{problem_id} asks nothing"
         assert v.memo_steps or v.parts, f"{problem_id} answers nothing"
+
+
+# ── measuring how much a type varies ──────────────────────────────────────────
+
+
+def test_a_types_variation_is_counted_over_the_seeds_swept():
+    swept = variants(FLAT, range(1, 40))
+    assert swept.distinct_problems > 1
+    assert swept.distinct_answers > 1
+    # the whole memo is at least as discriminating as its last line
+    assert swept.distinct_memos >= swept.distinct_answers
+
+
+def test_a_question_that_lives_in_its_diagram_still_counts_as_varying():
+    # the *_from_graph family words every draw identically and puts the question in
+    # the picture; counting the text alone would call them constant
+    swept = variants("parabola_from_graph", range(1, 30))
+    assert len({(v.instruction, v.display_math) for v in swept.variants}) == 1
+    assert swept.distinct_problems > 20
+
+
+def test_a_narrow_answer_pool_shows_up_as_answers_far_below_problems():
+    # 60 draws of this type produce four answers: n = 1/i, and i has four values.
+    # Pinned so that widening the pool has to come past this test.
+    swept = variants("finance_depreciation_to_zero", range(1, 61))
+    assert swept.distinct_answers == 4
+    assert swept.distinct_problems > 20
+
+
+def test_the_report_puts_the_narrowest_first():
+    lines = _report([FLAT, "finance_depreciation_to_zero"], 40).splitlines()
+    assert "answers" in lines[0] and "problems" in lines[0]
+    assert "finance_depreciation_to_zero" in lines[1]
+    assert FLAT in lines[2]
