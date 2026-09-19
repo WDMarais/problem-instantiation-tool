@@ -7,7 +7,7 @@
 const mount = document.querySelector('.pit-report');
 const doc = mount.dataset.doc;
 const seed = Number(mount.dataset.seed);
-const RESTORE_AFTER = 5000;
+const RESTORE_AFTER = 3000;
 let sent = 0;
 
 const el = (tag, props) => Object.assign(document.createElement(tag), props);

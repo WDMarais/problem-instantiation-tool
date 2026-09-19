@@ -7,10 +7,11 @@
 # per address, with room for a burst of clicking through variants; past that, 429.
 limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=1r/s;
 
-# /report is the one path that writes. Someone working through a paper reports many of
-# its questions, so this has to clear a reporting session comfortably while still capping
-# what junk can cost us: lines in a file, and nothing else.
-limit_req_zone $binary_remote_addr zone=pit_report:1m rate=20r/m;
+# /report is the one path that writes. 3/min is ~180 an hour, far above what a reporter
+# typing a line at a time reaches, and the burst absorbs a run of quick ones. Being
+# generous costs little: past about twenty findings on one paper, the answer is to look
+# at the generator rather than to work through the reports one by one.
+limit_req_zone $binary_remote_addr zone=pit_report:1m rate=3r/m;
 
 limit_req_status 429;
 
@@ -51,7 +52,7 @@ server {
     }
 
     location = /report {
-        limit_req zone=pit_report burst=5 nodelay;
+        limit_req zone=pit_report burst=10 nodelay;
         client_max_body_size 4k;  # the form caps the text at 500 characters
         proxy_pass http://127.0.0.1:8000;
     }

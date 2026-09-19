@@ -98,8 +98,12 @@ def _paper_spec(pid: str) -> PaperSpec:
 
 
 def _check_doc(doc: str) -> None:
-    """A document a page can be reported against: one this site actually serves."""
-    kind, _, name = doc.partition("/")
+    """A page that can be reported against: one this site actually serves.
+
+    A class set is reported against as itself — its own findings are about the set
+    ("these four are too alike"), and its URL brings all four students back.
+    """
+    kind, _, name = doc.removeprefix("classset/").partition("/")
     if kind == "sheet":
         _check_sheet(name)
     elif kind == "paper":
@@ -320,13 +324,15 @@ def _class_set_page(
         f'<div class="scroll"><table><thead><tr><th></th>{heads}</tr></thead>'
         f"<tbody>{body}</tbody></table></div>"
     )
-    return (
+    page = (
         '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
         "<title>Class set</title>"
         f"{inline_style()}"
         '<link rel="stylesheet" href="/static/classset.css">'
         f"</head><body>{prerender_body(content)}</body></html>"
     )
+    # reported against as a set, from the student it starts at
+    return _with_report_form(page, f"classset/{doc}", seeds[0])
 
 
 # ── the picker page ───────────────────────────────────────────────────────────
