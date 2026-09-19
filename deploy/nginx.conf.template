@@ -13,6 +13,12 @@ limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=1r/s;
 # at the generator rather than to work through the reports one by one.
 limit_req_zone $binary_remote_addr zone=pit_report:1m rate=3r/m;
 
+# /api serves a whole sweep per request — up to 200 live generations — so it is the
+# most expensive thing here per call and the cheapest to ask for. One every two
+# seconds, with a small burst, keeps an auditing pipeline running at a steady pace
+# without letting it take the box away from the readers the site is for.
+limit_req_zone $binary_remote_addr zone=pit_api:1m rate=30r/m;
+
 limit_req_status 429;
 
 server {
@@ -54,6 +60,13 @@ server {
     location = /report {
         limit_req zone=pit_report burst=10 nodelay;
         client_max_body_size 4k;  # the form caps the text at 500 characters
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    location /api/ {
+        limit_req zone=pit_api burst=5 nodelay;
+        # a sweep of 200 diagram-carrying variants is a large reply, built slowly
+        proxy_read_timeout 120s;
         proxy_pass http://127.0.0.1:8000;
     }
 

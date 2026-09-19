@@ -12,6 +12,12 @@ ExecStart=/home/ubuntu/problem-instantiation-tool/.venv/bin/uvicorn demo.app:app
 Restart=on-failure
 RestartSec=5
 
+# box.env is the deploy's own settings file, and the JSON API's tokens live in it
+# (PIT_API_TOKENS). Optional with the leading `-`: a box that serves only the site
+# has no tokens, and the API is off rather than broken. Changing a token is an edit
+# here and a restart, not a deploy.
+EnvironmentFile=-/home/ubuntu/problem-instantiation-tool/deploy/box.env
+
 # The site's one piece of state: reports readers send about a page. systemd creates
 # /var/lib/pit-demo owned by User= and passes it as $STATE_DIRECTORY, and leaves it
 # alone across restarts and deploys.

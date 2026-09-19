@@ -44,6 +44,9 @@ CHECKS = (
     ("/sheet/linear_balance?seed=7", 200, "pit-report"),  # the report form is on
     ("/classset/sheet/linear_balance?seed=7", 200, "Student #0007"),
     ("/sheet/nope?seed=1", 404, "no sheet"),
+    # The API is reachable and shut: 401 says it is wired and wants a token, and needs
+    # no secret to check. 503 here would mean PIT_API_TOKENS never reached the service.
+    ("/api/problems", 401, "Bearer"),
 )
 
 

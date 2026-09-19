@@ -1,0 +1,230 @@
+"""A read-only JSON view of the library, for someone auditing it at scale.
+
+The site's own pages are for a reader: one variant, rendered, with the maths typeset.
+This is the other audience — a pipeline that wants to ask "show me two hundred draws
+of this one problem type" and read the values. Same generators, same live generation,
+no stored pool; only the shape of the answer differs.
+
+Three things are deliberate:
+
+**The unit is the problem type, not the page.** ``problem_id`` + ``seed`` addresses a
+variant, and a finding reported against that pair is reproducible by asking again.
+It is a different address from the site's, where a seed names a whole page.
+
+**The memo is withheld unless asked for.** ``memo=1`` reveals it. The default is a
+problem with no answer attached, so the honest path — solve it yourself, then compare
+— is the path of least resistance, and a pipeline that wants to check our memo against
+its own working has to say so.
+
+**The maths is unrendered LaTeX.** Typesetting is the expensive half of a page and
+useless to a machine reader.
+
+Access is a bearer token per person, listed in ``PIT_API_TOKENS``. That is not a login:
+there is no account, nothing stored about anybody, and no password to reset. It exists
+so the endpoints are attributable and revocable one at a time. With none configured the
+API is off, so a box that was never meant to serve it does not quietly do so.
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import re
+import secrets
+from functools import lru_cache
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+
+from worksheets.generate import PROBLEMS
+from worksheets.paper import PAPERS
+from worksheets.variants import Variant, variants
+
+MAX_SEEDS = 200  # per request: every one of them is a live generation
+_RANGE = re.compile(r"(\d+)-(\d+)")
+
+log = logging.getLogger(__name__)
+router = APIRouter(prefix="/api")
+
+
+# ── who is asking ─────────────────────────────────────────────────────────────
+
+
+def _tokens() -> dict[str, str]:
+    """``PIT_API_TOKENS`` read as ``name:token`` pairs, comma-separated.
+
+    Read per request rather than cached: revoking a token is then an edit to the
+    environment and a restart, not a deploy.
+    """
+    raw = os.environ.get("PIT_API_TOKENS", "").strip()
+    pairs = {}
+    for item in (i.strip() for i in raw.split(",") if i.strip()):
+        name, sep, token = item.partition(":")
+        if not sep or not token:
+            raise ValueError(f"PIT_API_TOKENS: {item!r} is not name:token")
+        pairs[name] = token
+    return pairs
+
+
+def caller(request: Request) -> str:
+    """The name behind the request's bearer token, or a refusal."""
+    known = _tokens()
+    if not known:
+        raise HTTPException(503, "the JSON API is not configured on this box")
+    header = request.headers.get("authorization", "")
+    scheme, _, offered = header.partition(" ")
+    if scheme.lower() != "bearer" or not offered:
+        raise HTTPException(401, "send Authorization: Bearer <token>")
+    # compare every token, so the reply time says nothing about which one matched
+    matched = [n for n, t in known.items() if secrets.compare_digest(t, offered)]
+    if not matched:
+        raise HTTPException(403, "that token is not one of ours")
+    return matched[0]
+
+
+Caller = Annotated[str, Depends(caller)]
+
+
+# ── what there is ─────────────────────────────────────────────────────────────
+
+
+@lru_cache(maxsize=1)
+def _catalogue() -> list[dict]:
+    """Every problem type, with what it is worth and where it is used.
+
+    Built from one draw each: a type's shape — compound or flat, which parts, whether
+    it carries a diagram — is a property of the type, not of the seed.
+    """
+    used: dict[str, list[str]] = {}
+    for pid, spec in PAPERS.items():
+        for slot in spec.slots:
+            if slot.problem_id:
+                used.setdefault(slot.problem_id, []).append(f"{pid} Q{slot.number}")
+    listing = []
+    for problem_id in sorted(PROBLEMS):
+        (v,) = variants(problem_id, [1]).variants
+        listing.append(
+            {
+                "problem_id": problem_id,
+                "marks": v.marks,
+                "has_diagram": v.graph_svg is not None,
+                "parts": [
+                    {"suffix": p.suffix, "key": p.part, "marks": p.marks}
+                    for p in v.parts
+                ],
+                "used_in": used.get(problem_id, []),
+            }
+        )
+    return listing
+
+
+@router.get("/problems")
+def problems(who: Caller) -> dict:
+    """The library: every problem type that can be asked for by seed."""
+    return {"count": len(_catalogue()), "problems": _catalogue()}
+
+
+# ── one type, many seeds ──────────────────────────────────────────────────────
+
+
+def _seeds(spec: str) -> list[int]:
+    """``"1-200"`` or ``"3,9,40"`` as concrete seeds, refusing an unbounded ask."""
+    wanted: list[int] = []
+    for piece in (p.strip() for p in spec.split(",") if p.strip()):
+        span = _RANGE.fullmatch(piece)
+        if span:
+            lo, hi = int(span[1]), int(span[2])
+            if hi < lo:
+                raise HTTPException(422, f"seeds {piece!r} runs backwards")
+            wanted.extend(range(lo, hi + 1))
+        elif piece.isdigit():
+            wanted.append(int(piece))
+        else:
+            raise HTTPException(422, f"seeds {piece!r}: want '1-200' or '3,9,40'")
+    if not wanted:
+        raise HTTPException(422, "say which seeds, e.g. seeds=1-50")
+    if len(wanted) > MAX_SEEDS:
+        raise HTTPException(
+            422, f"{len(wanted)} seeds asked for; {MAX_SEEDS} at a time is the limit"
+        )
+    if any(s < 1 for s in wanted):
+        raise HTTPException(422, "seeds start at 1")
+    return wanted
+
+
+def _jsonable(value):
+    """A drawn value as JSON, writing what has no JSON form as its own text.
+
+    Params are whatever the generator drew, and some of that is SymPy — an
+    ``Interval``, a ``Half``, a trig expression. There is no JSON for those, and
+    inventing a structured encoding would be work in service of nobody: a reader
+    comparing a value across seeds wants to see ``Interval(-6, -4)``. Containers
+    recurse, so a nested draw is coerced the same way rather than at the top only.
+    """
+    if isinstance(value, bool | int | float | str) or value is None:
+        return value
+    if isinstance(value, dict):
+        return {str(k): _jsonable(v) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [_jsonable(v) for v in value]
+    return str(value)
+
+
+def _as_json(v: Variant, *, memo: bool, diagrams: bool) -> dict:
+    body = {
+        "problem_id": v.problem_id,
+        "seed": v.seed,
+        "instruction": v.instruction,
+        "display_math": v.display_math,
+        "params": _jsonable(v.params),
+        "marks": v.marks,
+        "parts": [
+            {
+                "suffix": p.suffix,
+                "key": p.part,
+                "instruction": p.instruction,
+                "display_math": p.display_math,
+                "marks": p.marks,
+                "auto_marks": p.auto_marks,
+                **({"memo_steps": list(p.memo_steps)} if memo else {}),
+            }
+            for p in v.parts
+        ],
+    }
+    if memo:
+        body["memo_steps"] = list(v.memo_steps)
+    if diagrams and v.graph_svg is not None:
+        body["graph_svg"] = v.graph_svg
+    else:
+        body["has_diagram"] = v.graph_svg is not None
+    return body
+
+
+@router.get("/variants/{problem_id}")
+def problem_variants(
+    problem_id: str,
+    who: Caller,
+    seeds: Annotated[str, Query(description="e.g. 1-50 or 3,9,40")],
+    memo: bool = False,
+    diagrams: bool = False,
+) -> dict:
+    """One problem type across many seeds — the cut that says whether it varies.
+
+    ``memo=1`` adds our worked answer; without it this is a set of problems and
+    nothing else. ``diagrams=1`` adds the SVG, which is large and only meaningful
+    for the types that carry one.
+    """
+    if problem_id not in PROBLEMS:
+        raise HTTPException(404, f"no problem type {problem_id!r}")
+    wanted = _seeds(seeds)
+    log.info("api: %s asked for %s x%d", who, problem_id, len(wanted))
+    swept = variants(problem_id, wanted)
+    return {
+        "problem_id": problem_id,
+        "seeds_asked": swept.seeds_asked,
+        "variants": [_as_json(v, memo=memo, diagrams=diagrams) for v in swept.variants],
+        # empty in a healthy library: an entry here is a finding in its own right
+        "out_of_scope": [
+            {"seed": r.seed, "reasons": list(r.reasons)} for r in swept.out_of_scope
+        ],
+    }
