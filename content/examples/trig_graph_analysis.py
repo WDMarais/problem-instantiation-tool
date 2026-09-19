@@ -55,9 +55,15 @@ def _f_latex(a: int, q: int) -> str:
     return body
 
 
-def _iv_latex(lo, hi, lo_open: bool, hi_open: bool) -> str:
+def _iv_latex(lo, hi, lo_open: bool, hi_open: bool, *, degrees: bool) -> str:
+    """An interval, with the degree sign only where the endpoints are angles.
+
+    Most intervals here cut the domain −180°…180°, so they carry it. The range of
+    f does not: those endpoints are values of f, and a degree sign on them says
+    something false. Hence no default — the caller has to know which it has."""
     lb, rb = ("(" if lo_open else "["), (")" if hi_open else "]")
-    return rf"{lb}{lo}^\circ;\ {hi}^\circ{rb}"
+    deg = r"^\circ" if degrees else ""
+    return rf"{lb}{lo}{deg};\ {hi}{deg}{rb}"
 
 
 def _where_positive(fn, zeros: set[int]) -> list[tuple[int, int]]:
@@ -70,7 +76,9 @@ def _where_positive(fn, zeros: set[int]) -> list[tuple[int, int]]:
 
 def _open_union(ivs: list[tuple[int, int]]) -> tuple[sympy.Set, str]:
     s = sympy.Union(*(sympy.Interval.open(lo, hi) for lo, hi in ivs))
-    return s, r"\ \cup\ ".join(_iv_latex(lo, hi, True, True) for lo, hi in ivs)
+    return s, r"\ \cup\ ".join(
+        _iv_latex(lo, hi, True, True, degrees=True) for lo, hi in ivs
+    )
 
 
 def _gen(rng: random.Random) -> dict:
@@ -90,9 +98,9 @@ def _gen(rng: random.Random) -> dict:
     sin_zeros = {-180, 0, 180}
     sinb_zeros = {k * 180 // b for k in range(-b, b + 1)}
 
-    # 7.1 range of f
+    # 7.1 range of f — an interval of f's values, so no degree sign on its ends
     range_set = sympy.Interval(q - abs_a, q + abs_a)
-    range_latex = _iv_latex(q - abs_a, q + abs_a, False, False)
+    range_latex = _iv_latex(q - abs_a, q + abs_a, False, False, degrees=False)
 
     # 7.3 f increasing: f′ = −a sin x > 0
     incr_set, incr_latex = _open_union(
@@ -112,13 +120,13 @@ def _gen(rng: random.Random) -> dict:
             sympy.Interval(-180, -boundary), sympy.Interval(boundary, 180)
         )
         fneg_latex = (
-            _iv_latex(-180, -boundary, False, False)
+            _iv_latex(-180, -boundary, False, False, degrees=True)
             + r"\ \cup\ "
-            + _iv_latex(boundary, 180, False, False)
+            + _iv_latex(boundary, 180, False, False, degrees=True)
         )
     else:
         fneg_set = sympy.Interval(-boundary, boundary)
-        fneg_latex = _iv_latex(-boundary, boundary, False, False)
+        fneg_latex = _iv_latex(-boundary, boundary, False, False, degrees=True)
 
     # 7.5 shift g right by s°: h = sin(b(x − s°)) → a single ±sin/±cos
     shift_rad = sympy.pi * sympy.Rational(s, 180)

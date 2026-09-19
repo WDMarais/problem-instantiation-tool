@@ -45478,7 +45478,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-3)^2 + \\left(\\dfrac{4}{x - 3}\\right)^2",
+        "\\text{minimise } D^2 = (x - 3)^2 + \\left(\\dfrac{4}{x - 3}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (5;\\ 4)"
        ],
        "suffix": "5"
@@ -45690,7 +45690,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--2)^2 + \\left(\\dfrac{1}{x + 2}\\right)^2",
+        "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{1}{x + 2}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (-1;\\ 2)"
        ],
        "suffix": "5"
@@ -45902,7 +45902,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (2;\\ 4)"
        ],
        "suffix": "5"
@@ -46114,7 +46114,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--3)^2 + \\left(\\dfrac{4}{x + 3}\\right)^2",
+        "\\text{minimise } D^2 = (x + 3)^2 + \\left(\\dfrac{4}{x + 3}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (-1;\\ 6)"
        ],
        "suffix": "5"
@@ -46326,7 +46326,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{4}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{4}{x + 1}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (1;\\ 4)"
        ],
        "suffix": "5"
@@ -46538,7 +46538,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-1)^2 + \\left(\\dfrac{4}{x - 1}\\right)^2",
+        "\\text{minimise } D^2 = (x - 1)^2 + \\left(\\dfrac{4}{x - 1}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (3;\\ 4)"
        ],
        "suffix": "5"
@@ -46750,7 +46750,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--2)^2 + \\left(\\dfrac{1}{x + 2}\\right)^2",
+        "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{1}{x + 2}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (-1;\\ 2)"
        ],
        "suffix": "5"
@@ -46962,7 +46962,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
+        "\\text{minimise } D^2 = (x - 3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (4;\\ 2)"
        ],
        "suffix": "5"
@@ -47174,7 +47174,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--3)^2 + \\left(\\dfrac{4}{x + 3}\\right)^2",
+        "\\text{minimise } D^2 = (x + 3)^2 + \\left(\\dfrac{4}{x + 3}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (-1;\\ 4)"
        ],
        "suffix": "5"
@@ -47386,7 +47386,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (2;\\ 6)"
        ],
        "suffix": "5"
@@ -47598,7 +47598,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--3)^2 + \\left(\\dfrac{1}{x + 3}\\right)^2",
+        "\\text{minimise } D^2 = (x + 3)^2 + \\left(\\dfrac{1}{x + 3}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (-2;\\ 2)"
        ],
        "suffix": "5"
@@ -47810,7 +47810,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
+        "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (1;\\ 4)"
        ],
        "suffix": "5"
@@ -48022,7 +48022,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
+        "\\text{minimise } D^2 = (x - 3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (4;\\ 2)"
        ],
        "suffix": "5"
@@ -48234,7 +48234,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-2)^2 + \\left(\\dfrac{9}{x - 2}\\right)^2",
+        "\\text{minimise } D^2 = (x - 2)^2 + \\left(\\dfrac{9}{x - 2}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (5;\\ 12)"
        ],
        "suffix": "5"
@@ -48446,7 +48446,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--3)^2 + \\left(\\dfrac{1}{x + 3}\\right)^2",
+        "\\text{minimise } D^2 = (x + 3)^2 + \\left(\\dfrac{1}{x + 3}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (-2;\\ 2)"
        ],
        "suffix": "5"
@@ -48658,7 +48658,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
+        "\\text{minimise } D^2 = (x - 3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (4;\\ 2)"
        ],
        "suffix": "5"
@@ -48870,7 +48870,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-3)^2 + \\left(\\dfrac{4}{x - 3}\\right)^2",
+        "\\text{minimise } D^2 = (x - 3)^2 + \\left(\\dfrac{4}{x - 3}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (5;\\ 3)"
        ],
        "suffix": "5"
@@ -49082,7 +49082,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-1)^2 + \\left(\\dfrac{9}{x - 1}\\right)^2",
+        "\\text{minimise } D^2 = (x - 1)^2 + \\left(\\dfrac{9}{x - 1}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (4;\\ 6)"
        ],
        "suffix": "5"
@@ -49294,7 +49294,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-2)^2 + \\left(\\dfrac{4}{x - 2}\\right)^2",
+        "\\text{minimise } D^2 = (x - 2)^2 + \\left(\\dfrac{4}{x - 2}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (4;\\ 3)"
        ],
        "suffix": "5"
@@ -49506,7 +49506,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-2)^2 + \\left(\\dfrac{9}{x - 2}\\right)^2",
+        "\\text{minimise } D^2 = (x - 2)^2 + \\left(\\dfrac{9}{x - 2}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (5;\\ 4)"
        ],
        "suffix": "5"
@@ -49718,7 +49718,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (2;\\ 6)"
        ],
        "suffix": "5"
@@ -49930,7 +49930,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-2)^2 + \\left(\\dfrac{1}{x - 2}\\right)^2",
+        "\\text{minimise } D^2 = (x - 2)^2 + \\left(\\dfrac{1}{x - 2}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (3;\\ 2)"
        ],
        "suffix": "5"
@@ -50142,7 +50142,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-1)^2 + \\left(\\dfrac{9}{x - 1}\\right)^2",
+        "\\text{minimise } D^2 = (x - 1)^2 + \\left(\\dfrac{9}{x - 1}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (4;\\ 4)"
        ],
        "suffix": "5"
@@ -50354,7 +50354,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--2)^2 + \\left(\\dfrac{1}{x + 2}\\right)^2",
+        "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{1}{x + 2}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (-1;\\ 2)"
        ],
        "suffix": "5"
@@ -50566,7 +50566,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x-3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
+        "\\text{minimise } D^2 = (x - 3)^2 + \\left(\\dfrac{1}{x - 3}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (4;\\ 2)"
        ],
        "suffix": "5"
@@ -50778,7 +50778,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (2;\\ 6)"
        ],
        "suffix": "5"
@@ -50990,7 +50990,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{9}{x + 1}\\right)^2",
         "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (2;\\ 4)"
        ],
        "suffix": "5"
@@ -51202,7 +51202,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{4}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{4}{x + 1}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (1;\\ 3)"
        ],
        "suffix": "5"
@@ -51414,7 +51414,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--3)^2 + \\left(\\dfrac{1}{x + 3}\\right)^2",
+        "\\text{minimise } D^2 = (x + 3)^2 + \\left(\\dfrac{1}{x + 3}\\right)^2",
         "u^4 = 1^2 \\;\\Rightarrow\\; u = 1,\\quad A = (-2;\\ 2)"
        ],
        "suffix": "5"
@@ -51626,7 +51626,7 @@
        "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
        "marks": 3,
        "memo_steps": [
-        "\\text{minimise } D^2 = (x--1)^2 + \\left(\\dfrac{4}{x + 1}\\right)^2",
+        "\\text{minimise } D^2 = (x + 1)^2 + \\left(\\dfrac{4}{x + 1}\\right)^2",
         "u^4 = 4^2 \\;\\Rightarrow\\; u = 2,\\quad A = (1;\\ 6)"
        ],
        "suffix": "5"
@@ -80246,7 +80246,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -80317,7 +80317,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -80390,7 +80390,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-4^\\circ;\\ 4^\\circ]",
+     "range_latex": "[-4;\\ 4]",
      "shift_deg": 45,
      "shift_latex": "- \\cos{\\left(2 x \\right)}"
     },
@@ -80448,7 +80448,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -80519,7 +80519,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -80592,7 +80592,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 60,
      "shift_latex": "- \\sin{\\left(3 x \\right)}"
     },
@@ -80650,7 +80650,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -80721,7 +80721,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -80794,7 +80794,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-2^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-2;\\ 2]",
      "shift_deg": 180,
      "shift_latex": "- \\sin{\\left(x \\right)}"
     },
@@ -80852,7 +80852,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -80923,7 +80923,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -80996,7 +80996,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)",
      "q": -2,
-     "range_latex": "[-6^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-6;\\ 2]",
      "shift_deg": 60,
      "shift_latex": "- \\sin{\\left(3 x \\right)}"
     },
@@ -81054,7 +81054,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -81125,7 +81125,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -81198,7 +81198,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": -2,
-     "range_latex": "[-6^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-6;\\ 2]",
      "shift_deg": 45,
      "shift_latex": "- \\cos{\\left(2 x \\right)}"
     },
@@ -81256,7 +81256,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 1^\\circ]"
+        "y \\in [-3;\\ 1]"
        ],
        "suffix": "1"
       },
@@ -81327,7 +81327,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 1^\\circ]"
+        "y \\in [-3;\\ 1]"
        ],
        "suffix": "1"
       },
@@ -81400,7 +81400,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
      "q": -1,
-     "range_latex": "[-3^\\circ;\\ 1^\\circ]",
+     "range_latex": "[-3;\\ 1]",
      "shift_deg": 135,
      "shift_latex": "\\cos{\\left(2 x \\right)}"
     },
@@ -81458,7 +81458,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-1^\\circ;\\ 3^\\circ]"
+        "y \\in [-1;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -81529,7 +81529,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-1^\\circ;\\ 3^\\circ]"
+        "y \\in [-1;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -81602,7 +81602,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
      "q": 1,
-     "range_latex": "[-1^\\circ;\\ 3^\\circ]",
+     "range_latex": "[-1;\\ 3]",
      "shift_deg": 60,
      "shift_latex": "- \\sin{\\left(3 x \\right)}"
     },
@@ -81660,7 +81660,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -81731,7 +81731,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -81804,7 +81804,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 270,
      "shift_latex": "\\cos{\\left(x \\right)}"
     },
@@ -81862,7 +81862,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 1^\\circ]"
+        "y \\in [-3;\\ 1]"
        ],
        "suffix": "1"
       },
@@ -81933,7 +81933,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 1^\\circ]"
+        "y \\in [-3;\\ 1]"
        ],
        "suffix": "1"
       },
@@ -82006,7 +82006,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": -1,
-     "range_latex": "[-3^\\circ;\\ 1^\\circ]",
+     "range_latex": "[-3;\\ 1]",
      "shift_deg": 90,
      "shift_latex": "- \\sin{\\left(2 x \\right)}"
     },
@@ -82064,7 +82064,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -82135,7 +82135,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -82208,7 +82208,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-2^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-2;\\ 2]",
      "shift_deg": 90,
      "shift_latex": "- \\sin{\\left(2 x \\right)}"
     },
@@ -82266,7 +82266,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -82337,7 +82337,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -82410,7 +82410,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 270,
      "shift_latex": "\\cos{\\left(x \\right)}"
     },
@@ -82468,7 +82468,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -82539,7 +82539,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -82612,7 +82612,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-3^\\circ;\\ 3^\\circ]",
+     "range_latex": "[-3;\\ 3]",
      "shift_deg": 270,
      "shift_latex": "\\cos{\\left(x \\right)}"
     },
@@ -82670,7 +82670,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -82741,7 +82741,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -82814,7 +82814,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-4^\\circ;\\ 4^\\circ]",
+     "range_latex": "[-4;\\ 4]",
      "shift_deg": 90,
      "shift_latex": "- \\cos{\\left(x \\right)}"
     },
@@ -82872,7 +82872,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -82943,7 +82943,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -83016,7 +83016,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-3^\\circ;\\ 3^\\circ]",
+     "range_latex": "[-3;\\ 3]",
      "shift_deg": 60,
      "shift_latex": "- \\sin{\\left(3 x \\right)}"
     },
@@ -83074,7 +83074,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -83145,7 +83145,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -83218,7 +83218,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 135,
      "shift_latex": "\\cos{\\left(2 x \\right)}"
     },
@@ -83276,7 +83276,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -83347,7 +83347,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -83420,7 +83420,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 90,
      "shift_latex": "- \\cos{\\left(x \\right)}"
     },
@@ -83478,7 +83478,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -83549,7 +83549,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -83622,7 +83622,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
      "q": 0,
-     "range_latex": "[-4^\\circ;\\ 4^\\circ]",
+     "range_latex": "[-4;\\ 4]",
      "shift_deg": 45,
      "shift_latex": "- \\cos{\\left(2 x \\right)}"
     },
@@ -83680,7 +83680,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -83751,7 +83751,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -83824,7 +83824,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
      "q": 0,
-     "range_latex": "[-3^\\circ;\\ 3^\\circ]",
+     "range_latex": "[-3;\\ 3]",
      "shift_deg": 45,
      "shift_latex": "- \\cos{\\left(2 x \\right)}"
     },
@@ -83882,7 +83882,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -83953,7 +83953,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -84026,7 +84026,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": -2,
-     "range_latex": "[-6^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-6;\\ 2]",
      "shift_deg": 90,
      "shift_latex": "- \\cos{\\left(x \\right)}"
     },
@@ -84084,7 +84084,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -84155,7 +84155,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -84228,7 +84228,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-3^\\circ;\\ 3^\\circ]",
+     "range_latex": "[-3;\\ 3]",
      "shift_deg": 270,
      "shift_latex": "\\cos{\\left(x \\right)}"
     },
@@ -84286,7 +84286,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -84357,7 +84357,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 3^\\circ]"
+        "y \\in [-3;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -84430,7 +84430,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-3^\\circ;\\ 3^\\circ]",
+     "range_latex": "[-3;\\ 3]",
      "shift_deg": 90,
      "shift_latex": "- \\sin{\\left(2 x \\right)}"
     },
@@ -84488,7 +84488,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-1^\\circ;\\ 3^\\circ]"
+        "y \\in [-1;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -84559,7 +84559,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-1^\\circ;\\ 3^\\circ]"
+        "y \\in [-1;\\ 3]"
        ],
        "suffix": "1"
       },
@@ -84632,7 +84632,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
      "q": 1,
-     "range_latex": "[-1^\\circ;\\ 3^\\circ]",
+     "range_latex": "[-1;\\ 3]",
      "shift_deg": 90,
      "shift_latex": "\\cos{\\left(3 x \\right)}"
     },
@@ -84690,7 +84690,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -84761,7 +84761,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -84834,7 +84834,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-2^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-2;\\ 2]",
      "shift_deg": 180,
      "shift_latex": "- \\sin{\\left(x \\right)}"
     },
@@ -84892,7 +84892,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -84963,7 +84963,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -85036,7 +85036,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 60,
      "shift_latex": "- \\sin{\\left(3 x \\right)}"
     },
@@ -85094,7 +85094,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -85165,7 +85165,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -85238,7 +85238,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 135,
      "shift_latex": "\\cos{\\left(2 x \\right)}"
     },
@@ -85296,7 +85296,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -85367,7 +85367,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 2^\\circ]"
+        "y \\in [-2;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -85440,7 +85440,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-2^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-2;\\ 2]",
      "shift_deg": 135,
      "shift_latex": "\\cos{\\left(2 x \\right)}"
     },
@@ -85498,7 +85498,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -85569,7 +85569,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-4^\\circ;\\ 4^\\circ]"
+        "y \\in [-4;\\ 4]"
        ],
        "suffix": "1"
       },
@@ -85642,7 +85642,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
      "q": 0,
-     "range_latex": "[-4^\\circ;\\ 4^\\circ]",
+     "range_latex": "[-4;\\ 4]",
      "shift_deg": 60,
      "shift_latex": "- \\sin{\\left(3 x \\right)}"
     },
@@ -85700,7 +85700,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 1^\\circ]"
+        "y \\in [-3;\\ 1]"
        ],
        "suffix": "1"
       },
@@ -85771,7 +85771,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-3^\\circ;\\ 1^\\circ]"
+        "y \\in [-3;\\ 1]"
        ],
        "suffix": "1"
       },
@@ -85844,7 +85844,7 @@
      "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
      "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
      "q": -1,
-     "range_latex": "[-3^\\circ;\\ 1^\\circ]",
+     "range_latex": "[-3;\\ 1]",
      "shift_deg": 180,
      "shift_latex": "- \\sin{\\left(x \\right)}"
     },
@@ -85902,7 +85902,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -85973,7 +85973,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-2^\\circ;\\ 6^\\circ]"
+        "y \\in [-2;\\ 6]"
        ],
        "suffix": "1"
       },
@@ -86046,7 +86046,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
      "q": 2,
-     "range_latex": "[-2^\\circ;\\ 6^\\circ]",
+     "range_latex": "[-2;\\ 6]",
      "shift_deg": 45,
      "shift_latex": "- \\cos{\\left(2 x \\right)}"
     },
@@ -86104,7 +86104,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -86175,7 +86175,7 @@
        "instruction": "Write down the range of $f$.",
        "marks": 1,
        "memo_steps": [
-        "y \\in [-6^\\circ;\\ 2^\\circ]"
+        "y \\in [-6;\\ 2]"
        ],
        "suffix": "1"
       },
@@ -86248,7 +86248,7 @@
      "incr_latex": "(0^\\circ;\\ 180^\\circ)",
      "prod_latex": "(-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)",
      "q": -2,
-     "range_latex": "[-6^\\circ;\\ 2^\\circ]",
+     "range_latex": "[-6;\\ 2]",
      "shift_deg": 60,
      "shift_latex": "- \\sin{\\left(3 x \\right)}"
     },
@@ -86694,7 +86694,7 @@
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
-      "\\text{minimise } D^2 = (x--2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
+      "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
       "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (1;\\ 12)"
      ],
      "number": "4.5",
@@ -87598,7 +87598,7 @@
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
-      "\\text{minimise } D^2 = (x--2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
+      "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
       "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (1;\\ 12)"
      ],
      "number": "4.5",
@@ -88502,7 +88502,7 @@
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
-      "\\text{minimise } D^2 = (x--2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
+      "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{9}{x + 2}\\right)^2",
       "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (1;\\ 4)"
      ],
      "number": "4.5",
@@ -89587,7 +89587,7 @@
      "is_stem": false,
      "marks": 1,
      "memo_steps": [
-      "y \\in [-6^\\circ;\\ 2^\\circ]"
+      "y \\in [-6;\\ 2]"
      ],
      "number": "7.1",
      "problem_id": "trig_graph_analysis",
@@ -90522,7 +90522,7 @@
      "is_stem": false,
      "marks": 1,
      "memo_steps": [
-      "y \\in [-2^\\circ;\\ 2^\\circ]"
+      "y \\in [-2;\\ 2]"
      ],
      "number": "7.1",
      "problem_id": "trig_graph_analysis",
@@ -91457,7 +91457,7 @@
      "is_stem": false,
      "marks": 1,
      "memo_steps": [
-      "y \\in [-6^\\circ;\\ 2^\\circ]"
+      "y \\in [-6;\\ 2]"
      ],
      "number": "7.1",
      "problem_id": "trig_graph_analysis",
