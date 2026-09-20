@@ -100,12 +100,14 @@ balance").
   (`i = r/100`).
 - **Modes:** solve `A` · solve `r` (2024 Q7.2: "determine the rate", straight-line) · solve `n`
   (2023 Q6.2.1: "after how many years will value = R0" — straight-line only, `n = 1/i` → integer/ceil).
-- **Params:** `P ∈ {5 000 … 200 000}`; `r ∈ {5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 25}%`;
-  `n ∈ {3…8}`. The rate menu is wider than the four values the corpus shows: the to-zero mode's
+- **Params:** `P ∈ {5 000 … 200 000}`; `n ∈ {3…8}`;
+  `r ∈ {5 · 5,8 · 6 · 6,8 · 7,8 · 8 · 8,7 · 9,5 · 10 · 11,2 · 12 · 12,5 · 13,5 · 14 · 15 · 16 ·
+  18 · 20 · 22 · 25}%`. The rate menu is wider than the two anchors show: the to-zero mode's
   answer is `⌈1/i⌉`, so the rate menu *is* its answer pool and four rates made a narrow pool wear
-  a wide one's clothes. Ceiling is 25 because the other two modes draw `n ≥ 3` and need
-  `i·n ≤ 0.85`. Whole percents only — a fractional rate (the corpus has 12,5%) would be a new
-  kind of given.
+  a wide one's clothes. The fractional values are the corpus's own printed givens (5,8 · 6,8 ·
+  7,8 · 8,7 · 9,5 · 11,2 · 13,5) plus 12,5 from the 2024 Q7.2 memo — this family was the only
+  finance one drawing an integer-only menu. One decimal place at most, so `P·r·n/100` stays a
+  whole rand. Ceiling is 25 because the other two modes draw `n ≥ 3` and need `i·n ≤ 0.85`.
 - **Verifier:** numeric `abs 0.01 / rel 1e-4`; rate-mode 2 dp %; `n`-to-zero mode is exact integer.
 - **Marks:** solve-A **2**; solve-r **2**; straight-line-to-zero **2**.
 - **Anchor:** 2023 Q6.2.1, 2024 Q7.2.
