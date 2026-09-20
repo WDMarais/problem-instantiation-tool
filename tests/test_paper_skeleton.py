@@ -4,13 +4,13 @@ Is the shipped paper still shaped like the paper it names?
 ``tests/test_paper.py`` checks that a paper is *internally* consistent — every slot's
 marks split into auto + manual, no calibration warnings, compounds share one stem. All
 of that stays green while the paper drifts away from its source, because it never
-consults the source. This file supplies the missing half: the 2025 May/June P1
-skeleton, transcribed from the paper itself, asserted against what we build.
+consults the source. This file supplies the missing half: the real paper's skeleton,
+transcribed from the paper itself, asserted against what we build.
 
-The skeleton (``tests/skeletons/2025_mayjune_p1.json``) holds question numbers and mark
-allocations and nothing else. Both are printed on the question paper, so storing them
-is the numbers-and-citation case the corpus provenance rule allows; the exam's wording
-and its topic labels stay out, exactly as in ``docs/past-paper-coverage/``.
+A skeleton (``tests/skeletons/*.json``) holds question numbers and mark allocations and
+nothing else. Both are printed on the question paper, so storing them is the
+numbers-and-citation case the corpus provenance rule allows; the exam's wording and its
+topic labels stay out, exactly as in ``docs/past-paper-coverage/``.
 
 What this buys is a ratchet rather than a guarantee. The fidelity audit that found these
 papers faithful was a one-off act of reading, and its conclusion has been living in a
@@ -18,32 +18,68 @@ document while the generators underneath it keep moving. Widening a pool or comp
 new compound has no business changing what slot 5.2 is worth, and from here it cannot do
 so quietly.
 
-A deviation is allowed, but only out loud: it goes in ``DEVIATIONS`` with a reason, and
-``test_a_closed_deviation_is_deleted_not_left_lying`` deletes the entry the moment it
-stops being true. An exception list that can only be added to is a rubber stamp.
+Divergence is allowed, but only out loud, and in one of two shapes:
 
-Adding P2 (or another year) is this file's ``_skeleton`` loader, a second JSON, and its
-own ``DEVIATIONS`` — the assertions below are already written against the loader.
+- a **deviation** — the number exists in both papers and carries different marks. It
+  goes in that paper's ``deviations`` with a reason.
+- a **block** — our numbering itself departs from the paper's over a run of questions,
+  so no per-slot comparison is even possible. It goes in that paper's ``blocks``, which
+  names the questions on each side and the total the block must still be worth.
+
+Both are self-cleaning: a deviation that comes back into line, or a block whose
+questions start matching the paper number-for-number, fails until it is deleted. An
+exception list that can only be added to is a rubber stamp.
+
+Adding another year is a skeleton JSON and a ``Pin`` in ``PINS``; every test below is
+parametrized over that table.
 """
 
 from __future__ import annotations
 
 import json
 import pathlib
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 
 import pytest
 
-from worksheets.paper import _MJ2025_P1, build_paper
+from worksheets.paper import _MJ2025_P1, _MJ2025_P2, PaperSpec, build_paper
 
 _SKELETONS = pathlib.Path(__file__).parent / "skeletons"
 
 
-def _skeleton(name: str) -> dict:
-    """The transcribed shape of a real paper — numbers and marks, facts only."""
-    return json.loads((_SKELETONS / f"{name}.json").read_text())
+@dataclass(frozen=True)
+class Block:
+    """A run of questions where our numbering departs from the paper's wholesale.
+
+    Inside a block there is nothing to compare slot by slot — the paper asks three
+    sub-questions where we ask one, or two questions where we ask three — so the
+    block is pinned at its total instead, which is the level the fidelity audit
+    itself reconciled at.
+    """
+
+    paper_questions: tuple[str, ...]
+    our_questions: tuple[str, ...]
+    marks: int
+    reason: str
 
 
-def _shipped(spec) -> list[tuple[str, int]]:
+@dataclass(frozen=True)
+class Pin:
+    """One shipped paper, held against the real paper it names."""
+
+    name: str  # the skeleton file's stem, and the test id
+    spec: PaperSpec
+    deviations: Mapping[str, str] = field(default_factory=dict)
+    blocks: tuple[Block, ...] = ()
+
+    @property
+    def skeleton(self) -> dict:
+        """The transcribed shape of the real paper — numbers and marks, facts only."""
+        return json.loads((_SKELETONS / f"{self.name}.json").read_text())
+
+
+def _built(pin: Pin) -> list[tuple[str, int]]:
     """What our built paper actually prints: (number, marks) per numbered slot.
 
     A compound's shared stem is skipped — it carries the diagram and the context,
@@ -52,88 +88,238 @@ def _shipped(spec) -> list[tuple[str, int]]:
     """
     return [
         (rs.slot.number, rs.slot.marks)
-        for rs in build_paper(spec, seed=0)
+        for rs in build_paper(pin.spec, seed=0)
         if not rs.is_stem
     ]
 
 
-P1 = _skeleton("2025_mayjune_p1")
+def _question(number: str) -> str:
+    return number.split(".")[0]
 
 
-# Deviations from the source, each one acknowledged. Keyed by the paper's number,
-# valued with what we do instead and why. Anything not in here must match.
-DEVIATIONS = {
-    "2.2.2": (
-        "The paper's 2.2 is one geometric sequence, T_n = 2^(n+2), with four "
-        "questions asked about it; 2.2.2 reads T20 off it as a power of 4 (2 marks). "
-        "We fill 2.2.1–2.2.4 with four independent flat generators instead of one "
-        "shared-stem compound, so our 2.2.2 is a find-n of its own and prices at 3. "
-        "The Q2 block still totals the paper's 18 — the re-apportioning is internal. "
-        "Closing this wants a shared-stem geometric compound (docs/past-paper-"
-        "coverage/README.md records the same precedent as a known skeleton shortcut)."
+def _blocked(pin: Pin) -> tuple[frozenset[str], frozenset[str]]:
+    """The question numbers a block covers, on the paper's side and on ours."""
+    return (
+        frozenset(q for b in pin.blocks for q in b.paper_questions),
+        frozenset(q for b in pin.blocks for q in b.our_questions),
+    )
+
+
+def _comparable(pin: Pin) -> tuple[list[tuple[str, int]], list[tuple[str, int]]]:
+    """(ours, theirs) restricted to the questions no block has claimed."""
+    theirs_blocked, ours_blocked = _blocked(pin)
+    ours = [(n, m) for n, m in _built(pin) if _question(n) not in ours_blocked]
+    theirs = [
+        (s["number"], s["marks"])
+        for s in pin.skeleton["slots"]
+        if _question(s["number"]) not in theirs_blocked
+    ]
+    return ours, theirs
+
+
+P1 = Pin(
+    name="2025_mayjune_p1",
+    spec=_MJ2025_P1,
+    # Keyed by the paper's number, valued with what we do instead and why. Anything
+    # not named here must match.
+    deviations={
+        "2.2.2": (
+            "The paper's 2.2 is one geometric sequence, T_n = 2^(n+2), with four "
+            "questions asked about it; 2.2.2 reads T20 off it as a power of 4 (2 "
+            "marks). We fill 2.2.1–2.2.4 with four independent flat generators "
+            "instead of one shared-stem compound, so our 2.2.2 is a find-n of its "
+            "own and prices at 3. The Q2 block still totals the paper's 18 — the "
+            "re-apportioning is internal. Closing this wants a shared-stem geometric "
+            "compound (docs/past-paper-coverage/README.md records the same precedent "
+            "as a known skeleton shortcut)."
+        ),
+        "2.2.4": (
+            "Same cause as 2.2.2, and the mark that 2.2.2 borrowed comes from here. "
+            "The paper's 2.2.4 sums the terms of that one sequence that are not "
+            "powers of 4 (4 marks); ours is a standalone infinite geometric series "
+            "at 3."
+        ),
+    },
+)
+
+
+P2 = Pin(
+    name="2025_mayjune_p2",
+    spec=_MJ2025_P2,
+    deviations={
+        "8.1": (
+            "Q8's marks are re-apportioned, not lost: the paper reads 2/4/2 and we "
+            "read 3/2/3. The cause is 8.2 (below) — the two marks it does not use "
+            "sit here and on 8.3, which are the two slots where a value is actually "
+            "computed. The Q8 block still totals the paper's 8."
+        ),
+        "8.2": (
+            "The paper's 8.2 is a 4-mark 'show that'. Ours states the relation to be "
+            "shown, so the engine grades nothing here and the slot is 2 hand-marked "
+            "marks; the other 2 move to the computed values at 8.1 and 8.3. Closing "
+            "this wants per-line marking of a derivation, which is the deferred "
+            "tier-3 claim, not a generator change."
+        ),
+        "8.3": "Same cause as 8.1 — the other mark 8.2 does not use.",
+    },
+    blocks=(
+        Block(
+            paper_questions=("6",),
+            our_questions=("6",),
+            marks=13,
+            reason=(
+                "The paper's Q6 is a proof at 6.1 followed by 6.2.1–6.2.3, which "
+                "chain 'hence' off a second proof. We cannot chain off a proof we do "
+                "not generate — proofs are a hand-marked static pool, the resistant "
+                "floor recorded in docs/p1-p2-loose-ends-strategy.md — so our 6.2 is "
+                "one standalone trig-equation slot where the paper has three "
+                "sub-items, and the marks re-apportion across the whole question "
+                "(ours 6+7, the paper's 4+9). No slot-level comparison is possible "
+                "under 6.2, hence a block rather than a deviation. Closing it needs "
+                "the identity proof to be generated rather than static."
+            ),
+        ),
+        Block(
+            paper_questions=("9", "10"),
+            our_questions=("9", "10", "11"),
+            marks=40,
+            reason=(
+                "The Euclidean strand is a deliberate substitution, not a drift: "
+                "docs/p1-p2-loose-ends-strategy.md lists 'substitute a buildable "
+                "archetype at that slot (what we did for geometry Q9–11)' as the "
+                "preferred treatment of a resistant stem, because a free-form "
+                "deductive proof has no auto-grader. The paper spends 40 marks over "
+                "two questions there; we spend the same 40 over three, each one a "
+                "4-mark live angle-chase plus a hand-marked static proof pool. Three "
+                "questions against two means not one number lines up, so the audit "
+                "reconciled this strand at its total and so does this. Closing it "
+                "needs a proof-structure verifier, which is out of scope by that "
+                "document's own last section."
+            ),
+        ),
     ),
-    "2.2.4": (
-        "Same cause as 2.2.2, and the mark that 2.2.2 borrowed comes from here. The "
-        "paper's 2.2.4 sums the terms of that one sequence that are not powers of 4 "
-        "(4 marks); ours is a standalone infinite geometric series at 3."
-    ),
-}
+)
 
 
-def test_the_paper_asks_the_same_numbered_items_in_the_same_order():
+PINS = (P1, P2)
+
+_PAPERS = [pytest.param(p, id=p.name) for p in PINS]
+_QUESTIONS = [
+    pytest.param(p, q, id=f"{p.name}-Q{q}")
+    for p in PINS
+    for q in sorted(p.skeleton["question_marks"], key=int)
+    if q not in _blocked(p)[0]
+]
+_BLOCKS = [
+    pytest.param(p, b, id=f"{p.name}-Q{'+'.join(b.paper_questions)}")
+    for p in PINS
+    for b in p.blocks
+]
+
+
+@pytest.mark.parametrize("pin", _PAPERS)
+def test_the_paper_asks_the_same_numbered_items_in_the_same_order(pin: Pin):
     # numbering is the skeleton: a slot that vanishes, appears or moves is a
     # different paper, whatever the marks add up to
-    assert [n for n, _ in _shipped(_MJ2025_P1)] == [s["number"] for s in P1["slots"]]
+    ours, theirs = _comparable(pin)
+    assert [n for n, _ in ours] == [n for n, _ in theirs]
 
 
-def test_every_slot_is_worth_what_the_paper_gives_it():
-    want = {s["number"]: s["marks"] for s in P1["slots"]}
+@pytest.mark.parametrize("pin", _PAPERS)
+def test_every_slot_is_worth_what_the_paper_gives_it(pin: Pin):
+    ours, theirs = _comparable(pin)
+    want = dict(theirs)
     off = [
         (num, want[num], marks)
-        for num, marks in _shipped(_MJ2025_P1)
-        if marks != want[num] and num not in DEVIATIONS
+        for num, marks in ours
+        if num in want and marks != want[num] and num not in pin.deviations
     ]
     assert off == [], (
         "these slots no longer carry the paper's marks: "
-        + "; ".join(f"{n} is {ours}, paper gives {theirs}" for n, theirs, ours in off)
-        + ". Either put the paper's mark back, or add the slot to DEVIATIONS with "
-        "the reason it differs."
+        + "; ".join(
+            f"{n} is {mine}, paper gives {theirs_m}" for n, theirs_m, mine in off
+        )
+        + ". Either put the paper's mark back, or add the slot to this paper's "
+        "deviations with the reason it differs."
     )
 
 
-def test_a_closed_deviation_is_deleted_not_left_lying():
+@pytest.mark.parametrize("pin", _PAPERS)
+def test_a_closed_deviation_is_deleted_not_left_lying(pin: Pin):
     # an exception list that only ever grows stops being read; a deviation that has
     # been closed has to leave, so the list always names live divergences only
-    want = {s["number"]: s["marks"] for s in P1["slots"]}
-    ours = dict(_shipped(_MJ2025_P1))
-    stale = [n for n in DEVIATIONS if ours.get(n) == want.get(n)]
+    ours, theirs = _comparable(pin)
+    want = dict(theirs)
+    built = dict(ours)
+    stale = [n for n in pin.deviations if built.get(n) == want.get(n)]
     assert stale == [], (
-        f"{stale} now match the paper — delete them from DEVIATIONS (and if a "
-        "number disappeared from the paper entirely, delete it too)"
+        f"{stale} now match the paper — delete them from this paper's deviations "
+        "(and if a number disappeared from the paper entirely, delete it too)"
     )
 
 
-@pytest.mark.parametrize("question", sorted(P1["question_marks"], key=int))
-def test_each_question_block_totals_what_the_paper_gives_it(question):
-    # the coarser pin, and the one that survives our re-apportioning inside Q2:
-    # a block may split its marks differently, but it may not be worth a different
-    # amount than the question it stands in for
-    ours = sum(
-        marks for num, marks in _shipped(_MJ2025_P1) if num.split(".")[0] == question
+@pytest.mark.parametrize("pin,question", _QUESTIONS)
+def test_each_question_block_totals_what_the_paper_gives_it(pin: Pin, question: str):
+    # the coarser pin, and the one that survives our re-apportioning inside P1's Q2
+    # and P2's Q8: a question may split its marks differently, but it may not be
+    # worth a different amount than the question it stands in for
+    ours = sum(m for n, m in _built(pin) if _question(n) == question)
+    assert ours == pin.skeleton["question_marks"][question]
+
+
+@pytest.mark.parametrize("pin,block", _BLOCKS)
+def test_a_renumbered_block_is_still_worth_what_it_replaces(pin: Pin, block: Block):
+    theirs = sum(
+        s["marks"]
+        for s in pin.skeleton["slots"]
+        if _question(s["number"]) in block.paper_questions
     )
-    assert ours == P1["question_marks"][question]
+    assert theirs == block.marks, (
+        "the declaration is out of date: the paper's "
+        f"Q{'+'.join(block.paper_questions)} is worth {theirs}, not {block.marks}"
+    )
+    ours = sum(m for n, m in _built(pin) if _question(n) in block.our_questions)
+    assert ours == block.marks, (
+        f"our Q{'+'.join(block.our_questions)} stands in for the paper's "
+        f"Q{'+'.join(block.paper_questions)} and has to be worth the same "
+        f"{block.marks}, not {ours}"
+    )
 
 
-def test_the_paper_is_worth_the_marks_the_real_one_is_worth():
-    assert sum(m for _, m in _shipped(_MJ2025_P1)) == P1["total_marks"] == 150
+@pytest.mark.parametrize("pin,block", _BLOCKS)
+def test_a_block_that_matches_the_paper_again_is_dissolved_not_left_lying(
+    pin: Pin, block: Block
+):
+    # the anti-rot for blocks, and the thing that should fire when composable
+    # compounds finally let us build the paper's own numbering: once the block's
+    # slots agree with the paper number-for-number there is nothing to except, and
+    # the declaration has to go so the per-slot pin takes over
+    theirs = [
+        (s["number"], s["marks"])
+        for s in pin.skeleton["slots"]
+        if _question(s["number"]) in block.paper_questions
+    ]
+    ours = [(n, m) for n, m in _built(pin) if _question(n) in block.our_questions]
+    assert ours != theirs, (
+        f"our Q{'+'.join(block.our_questions)} now matches the paper's "
+        f"Q{'+'.join(block.paper_questions)} number-for-number — delete the block "
+        "so the per-slot assertions cover it"
+    )
 
 
-def test_the_skeleton_is_internally_consistent():
+@pytest.mark.parametrize("pin", _PAPERS)
+def test_the_paper_is_worth_the_marks_the_real_one_is_worth(pin: Pin):
+    assert sum(m for _, m in _built(pin)) == pin.skeleton["total_marks"] == 150
+
+
+@pytest.mark.parametrize("pin", _PAPERS)
+def test_the_skeleton_is_internally_consistent(pin: Pin):
     # guards the transcription itself: if the per-question headers and the per-slot
     # marks disagree, the reference data is wrong and every test above is worthless
+    skeleton = pin.skeleton
     per_question: dict[str, int] = {}
-    for slot in P1["slots"]:
-        per_question.setdefault(slot["number"].split(".")[0], 0)
-        per_question[slot["number"].split(".")[0]] += slot["marks"]
-    assert per_question == P1["question_marks"]
-    assert sum(P1["question_marks"].values()) == P1["total_marks"]
+    for slot in skeleton["slots"]:
+        per_question.setdefault(_question(slot["number"]), 0)
+        per_question[_question(slot["number"])] += slot["marks"]
+    assert per_question == skeleton["question_marks"]
+    assert sum(skeleton["question_marks"].values()) == skeleton["total_marks"]

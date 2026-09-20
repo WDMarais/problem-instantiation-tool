@@ -1,0 +1,232 @@
+{
+  "source": "2025 May/June P2",
+  "total_marks": 150,
+  "question_marks": {
+    "1": 9,
+    "2": 10,
+    "3": 21,
+    "4": 20,
+    "5": 19,
+    "6": 13,
+    "7": 10,
+    "8": 8,
+    "9": 20,
+    "10": 20
+  },
+  "slots": [
+    {
+      "number": "1.1",
+      "marks": 2
+    },
+    {
+      "number": "1.2",
+      "marks": 1
+    },
+    {
+      "number": "1.3",
+      "marks": 2
+    },
+    {
+      "number": "1.4",
+      "marks": 4
+    },
+    {
+      "number": "2.1",
+      "marks": 3
+    },
+    {
+      "number": "2.2",
+      "marks": 3
+    },
+    {
+      "number": "2.3",
+      "marks": 1
+    },
+    {
+      "number": "2.4",
+      "marks": 2
+    },
+    {
+      "number": "2.5",
+      "marks": 1
+    },
+    {
+      "number": "3.1",
+      "marks": 2
+    },
+    {
+      "number": "3.2",
+      "marks": 3
+    },
+    {
+      "number": "3.3",
+      "marks": 4
+    },
+    {
+      "number": "3.4",
+      "marks": 5
+    },
+    {
+      "number": "3.5",
+      "marks": 2
+    },
+    {
+      "number": "3.6",
+      "marks": 5
+    },
+    {
+      "number": "4.1",
+      "marks": 1
+    },
+    {
+      "number": "4.2",
+      "marks": 4
+    },
+    {
+      "number": "4.3",
+      "marks": 3
+    },
+    {
+      "number": "4.4",
+      "marks": 1
+    },
+    {
+      "number": "4.5",
+      "marks": 3
+    },
+    {
+      "number": "4.6",
+      "marks": 3
+    },
+    {
+      "number": "4.7",
+      "marks": 5
+    },
+    {
+      "number": "5.1.1",
+      "marks": 3
+    },
+    {
+      "number": "5.1.2",
+      "marks": 2
+    },
+    {
+      "number": "5.1.3",
+      "marks": 4
+    },
+    {
+      "number": "5.2",
+      "marks": 6
+    },
+    {
+      "number": "5.3",
+      "marks": 4
+    },
+    {
+      "number": "6.1",
+      "marks": 4
+    },
+    {
+      "number": "6.2.1",
+      "marks": 2
+    },
+    {
+      "number": "6.2.2",
+      "marks": 2
+    },
+    {
+      "number": "6.2.3",
+      "marks": 5
+    },
+    {
+      "number": "7.1",
+      "marks": 1
+    },
+    {
+      "number": "7.2",
+      "marks": 1
+    },
+    {
+      "number": "7.3",
+      "marks": 1
+    },
+    {
+      "number": "7.4.1",
+      "marks": 2
+    },
+    {
+      "number": "7.4.2",
+      "marks": 3
+    },
+    {
+      "number": "7.5",
+      "marks": 2
+    },
+    {
+      "number": "8.1",
+      "marks": 2
+    },
+    {
+      "number": "8.2",
+      "marks": 4
+    },
+    {
+      "number": "8.3",
+      "marks": 2
+    },
+    {
+      "number": "9.1.1",
+      "marks": 2
+    },
+    {
+      "number": "9.1.2",
+      "marks": 2
+    },
+    {
+      "number": "9.1.3",
+      "marks": 1
+    },
+    {
+      "number": "9.1.4",
+      "marks": 2
+    },
+    {
+      "number": "9.2.1",
+      "marks": 4
+    },
+    {
+      "number": "9.2.2",
+      "marks": 5
+    },
+    {
+      "number": "9.2.3",
+      "marks": 4
+    },
+    {
+      "number": "10.1",
+      "marks": 6
+    },
+    {
+      "number": "10.2.1",
+      "marks": 3
+    },
+    {
+      "number": "10.2.2",
+      "marks": 2
+    },
+    {
+      "number": "10.2.3",
+      "marks": 6
+    },
+    {
+      "number": "10.2.4",
+      "marks": 3
+    }
+  ],
+  "provenance": {
+    "transcription": "~/coding-projects/nsc_papers/transcriptions/maths/2025_mayjune_p2.md",
+    "extracted": "2026-09-20",
+    "method": "Question sections only (MEMO sections dropped). One entry per **n.n(.n)** item, marks = the sum of every `(k)` marker before the next numbered item, so lettered sub-items ((a)+(b)) land on their parent. A group heading that introduces sub-items and carries no marks of its own is dropped; a zero-mark item that is NOT such a parent raises, since it means a marks marker was missed. Cross-checked: each question's slots sum to its own [N] header, and the headers sum to 150.",
+    "note": "Numbers and mark allocations only — both printed on the question paper. No wording, no topic labels, nothing of the exam's own structure beyond its numbering (see the corpus provenance rule)."
+  }
+}

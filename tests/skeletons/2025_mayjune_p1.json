@@ -203,7 +203,7 @@
   "provenance": {
     "transcription": "~/coding-projects/nsc_papers/transcriptions/maths/2025_mayjune_p1.md",
     "extracted": "2026-09-20",
-    "method": "Question sections only (MEMO sections dropped). One entry per **n.n.n** item, marks = the sum of every `(k)` marker before the next numbered item, so lettered sub-items (2.2.1 (a)+(b)) land on their parent. Cross-checked: each question's slots sum to its own [N] header.",
-    "note": "Numbers and mark allocations only \u2014 both printed on the question paper. No wording, no topic labels, nothing of the exam's own structure beyond its numbering (see the corpus provenance rule)."
+    "method": "Question sections only (MEMO sections dropped). One entry per **n.n(.n)** item, marks = the sum of every `(k)` marker before the next numbered item, so lettered sub-items ((a)+(b)) land on their parent. A group heading that introduces sub-items and carries no marks of its own is dropped; a zero-mark item that is NOT such a parent raises, since it means a marks marker was missed. Cross-checked: each question's slots sum to its own [N] header, and the headers sum to 150.",
+    "note": "Numbers and mark allocations only — both printed on the question paper. No wording, no topic labels, nothing of the exam's own structure beyond its numbering (see the corpus provenance rule)."
   }
 }
