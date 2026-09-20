@@ -108,6 +108,16 @@ balance").
   7,8 · 8,7 · 9,5 · 11,2 · 13,5) plus 12,5 from the 2024 Q7.2 memo — this family was the only
   finance one drawing an integer-only menu. One decimal place at most, so `P·r·n/100` stays a
   whole rand. Ceiling is 25 because the other two modes draw `n ≥ 3` and need `i·n ≤ 0.85`.
+- **Inert price (decided 2026-09-20, keep):** the to-zero mode prints `P` and cannot use it —
+  `⌈1/i⌉` ignores it. Kept on purpose: the corpus does the same (2023 Q6.2.1 prints R10 000 and
+  never computes with it), and reading past an irrelevant given is a skill worth drilling. That
+  only holds while the price is *sometimes* load-bearing, hence the queued fourth mode below.
+- **Queued mode — solve `n` to a residual value, reducing-balance:** `n = ⌈log(A/P)/log(1−i)⌉`,
+  3 marks. The family's missing inverse (both annuities have a solve-`N`; reducing-balance decay
+  does not), and the only depreciation question where `P` cannot be ignored. `A/P` from
+  {½, ⅓, ¼, ⅖, ⅗, ¾} keeps `A` a whole rand. Needs a scope predicate rejecting draws where
+  `P(1−i)^n` lands on `A` at an integer `n` — "below" and "at most" would disagree. Rationale:
+  `docs/depreciation-redesign-proposal.md`.
 - **Verifier:** numeric `abs 0.01 / rel 1e-4`; rate-mode 2 dp %; `n`-to-zero mode is exact integer.
 - **Marks:** solve-A **2**; solve-r **2**; straight-line-to-zero **2**.
 - **Anchor:** 2023 Q6.2.1, 2024 Q7.2.

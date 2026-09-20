@@ -1,5 +1,8 @@
 # Depreciation — making the price earn its place (proposal, 2026-09-20)
 
+> **Decided 2026-09-20 — the price stays.** See [Decision](#decision) at the foot; the
+> open either/or below is kept as the reasoning that led there, not as a live question.
+
 `finance_depreciation_to_zero` prints an asset price that cannot affect its answer.
 The straight-line value reaches zero at `n = ⌈1/i⌉`, so R12 000 and R200 000 give the
 same number of years. The price varies, the answer does not.
@@ -77,6 +80,7 @@ This wants composable compounds, already identified as the engine lever, so it i
 ## Recommendation
 
 **C now, D when composable compounds land, and a decision from you on A.**
+*(A is now decided — see [Decision](#decision). C's justification changed with it.)*
 
 C is worth building on its own merits, independent of the inert-price question: it closes
 a real gap in the family, it is the only depreciation question where the price cannot be
@@ -100,6 +104,28 @@ story about an asset.
 My weak preference is **keep it and build C**, on the grounds that the pool is already
 fixed, the exam agrees, and C gives the family a member where the price is genuinely
 load-bearing. But it is close, and it is your call.
+
+## Decision
+
+**2026-09-20 — keep the price, and make the family variant about it.** Two reasons, the
+second of which is not in the analysis above and changes what we build:
+
+1. The pool is already fixed by the rate menu, so the price is not costing anything.
+2. **Reading past an irrelevant given is itself a skill worth drilling.** A student who
+   can only solve a question when every printed number is used has learnt a pattern, not
+   a method — and the NSC prints inert givens routinely (2023 Nov Q6.2.1, above). Making
+   the decoy an *intended* exercise rather than a tolerated artefact is the difference
+   between a defect and a design.
+
+That only holds if the price is *sometimes* load-bearing. A family where the price is
+always inert teaches "ignore the rand amount", which is the same failure wearing the
+other hat. So the threshold varies across the family: some draws ask "when is it worth
+R0?" (price inert) and others "when does it first fall below R500?" (price essential),
+and the student cannot tell which from the shape of the question. That is option C
+above, now wanted for a second and stronger reason than pool width.
+
+Sequencing: **C is queued, not urgent.** Nothing is broken while it waits — the price
+staying is a decision, not a stopgap.
 
 ## If C is approved — sketch
 
