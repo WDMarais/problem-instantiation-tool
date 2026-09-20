@@ -130,11 +130,22 @@ def test_a_question_that_lives_in_its_diagram_still_counts_as_varying():
 
 
 def test_a_narrow_answer_pool_shows_up_as_answers_far_below_problems():
-    # 60 draws of this type produce four answers: n = 1/i, and i has four values.
-    # Pinned so that widening the pool has to come past this test.
+    # What the measure is for. A categorical type is the honest example: naming the
+    # nature of the roots has a handful of answers by construction and always will,
+    # so this stays a demonstration rather than something to go and "fix".
+    swept = variants("discriminant_nature", range(1, 61))
+    assert swept.distinct_answers <= 6
+    assert swept.distinct_problems > 40
+
+
+def test_depreciation_to_zero_keeps_a_pool_worth_drawing_from():
+    # This type answers ⌈1/i⌉ and nothing else, so its rate menu *is* its answer
+    # pool. It once drew four rates, which gave a class of thirty students four
+    # answers across problems that looked different. A floor, not a pin: widening
+    # further is welcome, narrowing back is the regression.
     swept = variants("finance_depreciation_to_zero", range(1, 61))
-    assert swept.distinct_answers == 4
-    assert swept.distinct_problems > 20
+    assert swept.distinct_answers >= 10
+    assert swept.distinct_problems > 40
 
 
 def test_the_report_puts_the_narrowest_first():
