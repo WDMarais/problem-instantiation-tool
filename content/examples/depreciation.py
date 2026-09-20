@@ -150,7 +150,12 @@ def _gen_depr_rate(rng: random.Random) -> dict:
     r = rng.choice(_RATES)
     i = r / 100
     n = rng.choice(_straight_line_years(i))
-    a = p * (1 - i * n)
+    # A is printed as the question's given, so it has to be an exact amount of
+    # money: P·i·n is a whole rand for every menu here (see _RATES), but the
+    # float route to it lands on 4 799,999999999999. Rounding to the cent is
+    # lossless for these params and keeps the given clean wherever it is read —
+    # the page, and the params a JSON consumer sees.
+    a = round(p * (1 - i * n), 2)
     return {
         "book_price": p,
         "book_value": a,
