@@ -144,8 +144,8 @@ def test_depreciation_to_zero_keeps_a_pool_worth_drawing_from():
     # answers across problems that looked different. A floor, not a pin: widening
     # further is welcome, narrowing back is the regression.
     swept = variants("finance_depreciation_to_zero", range(1, 61))
-    assert swept.distinct_answers >= 10
-    assert swept.distinct_problems > 40
+    assert swept.distinct_answers >= 14
+    assert swept.distinct_problems > 45
 
 
 def test_the_report_puts_the_narrowest_first():

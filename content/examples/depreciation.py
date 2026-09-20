@@ -24,15 +24,19 @@ rate mode is a 2-dp percentage (small, absolute band only); the to-zero mode is
 an exact integer count.
 
 Params corpus-grounded (finance-family-spec.md §depreciation): P ∈ {5k … 200k},
-r ∈ {5 … 25}%, n ∈ {3 … 8}. Anchors: 2024 Nov Q7.2 (determine the rate),
+r ∈ {5 … 25}% (whole and one-decimal), n ∈ {3 … 8}. Anchors: 2024 Nov Q7.2
+(determine the rate),
 2023 Nov Q6.2.1 (straight-line to zero).
 
-The rate menu is wider than the four values the corpus itself shows, because
+The rate menu is wider than the four values these two anchors show, because
 ``depreciation_to_zero`` answers ⌈1/i⌉ and nothing else: its rate *is* its
 answer pool, so four rates meant a class of thirty students sharing four
-answers across problems that looked different. The principal is still inert in
-that mode — it cannot move the answer — which is a question-design matter, not
-a range one, and is deliberately left alone here.
+answers across problems that looked different. The fractional rates are the
+corpus's own — NSC finance questions print them as givens routinely, and every
+other finance family in this library already draws from a fractional menu; this
+one was the outlier. The answers stay whole years regardless, since ⌈1/i⌉ is a
+count. The principal is still inert in that mode — it cannot move the answer —
+which is a question-design matter, not a range one, and is left alone here.
 """
 
 from __future__ import annotations
@@ -43,12 +47,41 @@ import random
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _PRINCIPALS = [5000, 12000, 18000, 45000, 80000, 120000, 200000]
-# Whole-percent rates an asset plausibly loses per year. The ceiling is not
-# cosmetic: the two modes that also draw a year need _straight_line_years() to
-# come back non-empty, and the shortest year on the menu is 3, so a rate above
-# 100·_SL_CAP/3 ≈ 28% would leave them choosing from nothing. Widen _YEARS
-# downwards before pushing a rate past that.
-_RATES = [5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 25]
+# Rates an asset plausibly loses per year. The fractional ones are the corpus's
+# own (5,8 · 6,8 · 7,8 · 8,7 · 9,5 · 11,2 · 13,5 all appear as printed givens in
+# NSC finance questions, and 12,5 is the 2024 Nov Q7.2 memo's rate), which is why
+# every other finance family here already draws from a fractional menu.
+#
+# One decimal place at most, and that is load-bearing: _PRINCIPALS are multiples
+# of 1 000, so P·r·n/100 stays a whole rand and depreciation_rate's given book
+# value never lands on fractions of a cent.
+#
+# The ceiling is not cosmetic either: the two modes that also draw a year need
+# _straight_line_years() to come back non-empty, and the shortest year on the
+# menu is 3, so a rate above 100·_SL_CAP/3 ≈ 28% would leave them choosing from
+# nothing. Widen _YEARS downwards before pushing a rate past that.
+_RATES = [
+    5,
+    5.8,
+    6,
+    6.8,
+    7.8,
+    8,
+    8.7,
+    9.5,
+    10,
+    11.2,
+    12,
+    12.5,
+    13.5,
+    14,
+    15,
+    16,
+    18,
+    20,
+    22,
+    25,
+]
 _YEARS = [3, 4, 5, 6, 7, 8]
 _MODELS = ["straight_line", "reducing_balance"]
 
