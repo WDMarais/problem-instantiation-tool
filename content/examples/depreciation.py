@@ -35,8 +35,14 @@ answers across problems that looked different. The fractional rates are the
 corpus's own — NSC finance questions print them as givens routinely, and every
 other finance family in this library already draws from a fractional menu; this
 one was the outlier. The answers stay whole years regardless, since ⌈1/i⌉ is a
-count. The principal is still inert in that mode — it cannot move the answer —
-which is a question-design matter, not a range one, and is left alone here.
+count.
+
+The principal is mathematically inert in ``to_zero`` — R12 000 and R200 000 both
+answer ⌈1/i⌉ — and that is **deliberate, not an oversight** (the reasoning is in
+docs/depreciation-redesign-proposal.md). The corpus prints inert givens too, and
+reading past one is a skill worth drilling. It only stays a skill if the price is
+sometimes load-bearing, so the planned sibling asks when the value first falls
+below a *given* amount, where it cannot be ignored.
 """
 
 from __future__ import annotations
