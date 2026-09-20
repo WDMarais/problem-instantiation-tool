@@ -14,13 +14,22 @@ units permute in (n−k+1)! ways, and the block permutes internally in k! ways. 
 ``not_together`` count is the complement of the two-object block (k = 2).
 
 The objects are distinct, so there are no repeated-letter divisions to worry
-about; the arithmetic is pure factorial. ``n`` is kept in [5, 8] so the answers
+about; the arithmetic is pure factorial. ``n`` is kept in [4, 9] so the answers
 are exam-plausible and — the point of the test — an exhaustive
-``itertools.permutations`` enumeration (≤ 8! = 40 320) can re-derive every count
+``itertools.permutations`` enumeration (≤ 9! = 362 880) can re-derive every count
 by a completely different method than the closed form used here.
 
 Nothing is clamped for cosmetics: ``n`` spans its whole band and the answer is
 whatever the factorials give.
+
+These answer pools stay narrow by construction, and knowing why matters when
+reading a variation sweep. ``counting_all`` answers n! — one small integer in,
+one answer out — so its pool can never be wider than its band, and six is what
+an exam-plausible band allows. The block size gives ``counting_together`` a
+second dimension and a correspondingly wider pool. Widening past that is not a
+range change but a question change (identical objects dividing by repeats,
+arrangements round a circle, or ordering a subset rather than all of them), and
+each of those is a different thing to have learnt.
 """
 
 from __future__ import annotations
@@ -43,8 +52,18 @@ _CONTEXTS: tuple[tuple[str, str, str], ...] = (
 )
 
 # Distinct single-object labels drawn without replacement (read as names/tags in
-# the prose). O/I excluded (read as 0/1); enough for the max n = 8.
+# the prose). O/I excluded (read as 0/1); enough for the max n.
 _LABELS = ("A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M")
+
+# How many objects are arranged. The ceiling is set by the oracle, not by the
+# maths: tests/test_counting_arrangements.py re-derives every answer by
+# enumerating all n! permutations, and 9! = 362 880 is about where that stays
+# affordable in the suite (10! is ten times the work again). Raising _N_MAX
+# means paying for it there first.
+_N_MIN, _N_MAX = 4, 9
+# Sizes of the block that must stay together. A block of n−1 or more is not a
+# restriction any more — every arrangement satisfies it — so k stays below n.
+_BLOCK_SIZES = (2, 3, 4)
 
 
 def _fact(k: int) -> sympy.Integer:
@@ -52,7 +71,7 @@ def _fact(k: int) -> sympy.Integer:
 
 
 def _gen_all(rng: random.Random) -> dict:
-    n = rng.randint(5, 8)
+    n = rng.randint(_N_MIN, _N_MAX)
     noun_sg, noun_pl, setting = rng.choice(_CONTEXTS)
     return {
         "n": n,
@@ -66,8 +85,9 @@ def _gen_all(rng: random.Random) -> dict:
 
 
 def _gen_together(rng: random.Random) -> dict:
-    n = rng.randint(5, 8)
-    k = rng.randint(2, 3)  # size of the block that must stay together
+    n = rng.randint(_N_MIN, _N_MAX)
+    # the block must leave something outside it to be a restriction at all
+    k = rng.choice([k for k in _BLOCK_SIZES if k < n])
     noun_sg, noun_pl, setting = rng.choice(_CONTEXTS)
     labels = list(rng.sample(_LABELS, n))
     return {
@@ -84,7 +104,7 @@ def _gen_together(rng: random.Random) -> dict:
 
 
 def _gen_not_together(rng: random.Random) -> dict:
-    n = rng.randint(5, 8)
+    n = rng.randint(_N_MIN, _N_MAX)
     noun_sg, noun_pl, setting = rng.choice(_CONTEXTS)
     labels = list(rng.sample(_LABELS, n))
     return {
