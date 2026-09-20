@@ -24,8 +24,15 @@ rate mode is a 2-dp percentage (small, absolute band only); the to-zero mode is
 an exact integer count.
 
 Params corpus-grounded (finance-family-spec.md §depreciation): P ∈ {5k … 200k},
-r ∈ {10, 15, 20, 25}%, n ∈ {3 … 8}. Anchors: 2024 Nov Q7.2 (determine the rate),
+r ∈ {5 … 25}%, n ∈ {3 … 8}. Anchors: 2024 Nov Q7.2 (determine the rate),
 2023 Nov Q6.2.1 (straight-line to zero).
+
+The rate menu is wider than the four values the corpus itself shows, because
+``depreciation_to_zero`` answers ⌈1/i⌉ and nothing else: its rate *is* its
+answer pool, so four rates meant a class of thirty students sharing four
+answers across problems that looked different. The principal is still inert in
+that mode — it cannot move the answer — which is a question-design matter, not
+a range one, and is deliberately left alone here.
 """
 
 from __future__ import annotations
@@ -36,7 +43,12 @@ import random
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _PRINCIPALS = [5000, 12000, 18000, 45000, 80000, 120000, 200000]
-_RATES = [10, 15, 20, 25]
+# Whole-percent rates an asset plausibly loses per year. The ceiling is not
+# cosmetic: the two modes that also draw a year need _straight_line_years() to
+# come back non-empty, and the shortest year on the menu is 3, so a rate above
+# 100·_SL_CAP/3 ≈ 28% would leave them choosing from nothing. Widen _YEARS
+# downwards before pushing a rate past that.
+_RATES = [5, 6, 8, 10, 12, 14, 15, 16, 18, 20, 22, 25]
 _YEARS = [3, 4, 5, 6, 7, 8]
 _MODELS = ["straight_line", "reducing_balance"]
 
