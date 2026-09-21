@@ -483,8 +483,6 @@ body.tabbed .qsection.active { display: block; }
 .memo-marks { font-weight: bold; font-size: 9.5pt; }
 .memo-badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px;
               padding: 1px 4px; border-radius: 3px; margin-left: 2mm; }
-.memo-badge.auto { background: #dcfce7; color: #166534; }
-.memo-badge.manual { background: #e0e7ff; color: #3730a3; }
 .memo-badge.static { background: #fef3c7; color: #92400e; }
 
 /* print / PDF: native paged media owns the breaks — one question per page,
@@ -603,17 +601,18 @@ def _slot_html(rs: RenderedSlot) -> str:
 
 def _memo_row_html(rs: RenderedSlot) -> str:
     steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
-    if not rs.generated:
-        badges = '<span class="memo-badge static">static</span>'
-    elif rs.manual_marks > 0:
-        # honest split: a verifier step backs the value marks; the rest have no
-        # verifier behind them (NSC method/setup lines) and are marked by hand.
-        badges = (
-            f'<span class="memo-badge auto">{rs.auto_marks} auto</span>'
-            f'<span class="memo-badge manual">{rs.manual_marks} manual</span>'
-        )
-    else:
-        badges = '<span class="memo-badge auto">auto</span>'
+    # The engine's auto/manual split is deliberately *not* published. It describes
+    # our grader rather than the reader's marking — nobody marking a paper can act
+    # on "3 auto, 3 manual" — and worse, ``auto`` overstates what was actually
+    # verified wherever SymPy does the work on construction rather than the student
+    # (trig_simplify_reduce at P2 5.2 is the known case: its 3 engine marks are
+    # awarded for a reduction the parser performs). The split still governs the
+    # paper internally and is still reconciled per slot; it is just not a claim to
+    # put in front of a reader until per-line marks make it true.
+    #
+    # ``static`` stays: that one is a fact about the reader's own copy — this
+    # question is the same on every paper — not a claim about the engine.
+    badges = "" if rs.generated else '<span class="memo-badge static">static</span>'
     return (
         f'<div class="memo-row">'
         f'<span class="memo-num">{rs.slot.number}</span>'
