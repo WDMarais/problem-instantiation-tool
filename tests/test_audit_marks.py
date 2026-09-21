@@ -70,21 +70,36 @@ def test_the_screen_still_sees_the_library():
 # ── the verdicts, checked against the grader rather than believed ─────────────
 
 
-def test_monic_factorise_really_does_pay_the_unfactorised_answer():
+def test_monic_factorise_no_longer_pays_the_unfactorised_answer():
+    # it did, at 1/1, and its verdict said so until answer_form="factorised"
+    # existed to close it. The verdict is gone from _REVIEWED because the problem
+    # left the candidate set — which is the self-cleaning rule doing the work, not
+    # a note someone remembered to delete.
     inst = _ENGINE.instantiate("monic_factorise", seed=0)
     expanded = sympy.expand(inst.params["answer"])
-    assert _rate("monic_factorise", expanded).marks_awarded == 1
-    assert _REVIEWED["monic_factorise"].hollow
+    assert _rate("monic_factorise", expanded).marks_awarded == 0
+    assert _rate("monic_factorise", inst.params["answer"]).marks_awarded == 1
+    assert "monic_factorise" not in _REVIEWED
 
 
-def test_monic_factorise_cannot_take_a_product_gate():
-    # the verdict claims answer_form="product" would raise on a repeated root; that
-    # is why this one is still open rather than a one-line fix
+def test_monic_factorise_could_not_have_taken_a_product_gate():
+    # why the gate is "factorised" (not an Add) and not "product": a repeated root
+    # factorises to a Pow, and a Mul-headed gate would have raised AnswerFormError
+    # at instantiation on those seeds rather than grading them
     heads = {
         type(_ENGINE.instantiate("monic_factorise", seed=s).params["answer"]).__name__
         for s in range(400)
     }
     assert heads == {"Mul", "Pow"}, heads
+    repeated = next(
+        s
+        for s in range(400)
+        if isinstance(
+            _ENGINE.instantiate("monic_factorise", seed=s).params["answer"], sympy.Pow
+        )
+    )
+    p = _ENGINE.instantiate("monic_factorise", seed=repeated).params
+    assert _rate("monic_factorise", p["answer"], seed=repeated).marks_awarded == 1
 
 
 def test_trig_simplify_reduce_really_is_graded_before_the_student_acts():

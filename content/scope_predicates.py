@@ -130,8 +130,10 @@ def monic_factorise_in_scope(instance: ProblemInstance) -> list[str]:
 
 
 def quadratic_factor_in_scope(instance: ProblemInstance) -> list[str]:
-    """Presented problem: a(x − r₁)(x − r₂) = 0 — the roots ARE shown. Check band and
-    integrality of the presented roots and the leading coefficient."""
+    """Presented problem: ax² + bx + c = 0, built from roots the student must
+    recover by factorising. Check band and integrality of those roots and the
+    leading coefficient — b and c follow from them, so bounding them bounds the
+    printed coefficients too."""
     p = instance.params
     reasons: list[str] = []
 

@@ -9,12 +9,14 @@ Design decisions demonstrated:
 - The code generator is used (not a dict spec) because b and c must be derived
   from root1 and root2, and the guards (b == 0, c == 0) require derived values.
   Dict specs can only draw independent ranges.
-- symbolic_equality accepts any algebraically equivalent expression. A student
-  who submits the expanded form x² + bx + c is technically correct by sympy's
-  simplify check. In practice this is rarely a problem: the question explicitly
-  asks for the factored form, and a student who expands back is penalised by the
-  exam rubric, not by this verifier. The verifier's job is mathematical
-  correctness, not presentation.
+- symbolic_equality accepts any algebraically equivalent expression, so on its own
+  it pays the expanded form x² + bx + c the full mark: the question and its answer
+  differ by zero, which is exactly what makes one the factorisation of the other.
+  That was written off here as "the exam rubric's problem, not the verifier's"
+  until worksheets/audit_marks.py screened for the shape and found it really does
+  score. ``answer_form="factorised"`` closes it. Not ``"product"``: a repeated root
+  gives (x − r)², a Pow, and a Mul gate would reject correct work on roughly one
+  seed in twelve.
 - marks_possible=1 (all-or-nothing) to start. The partial credit case —
   student gets one factor right, fumbles the other — requires either a two-step
   verifier spec (one step per factor) or a custom set-of-factors verifier. Left
@@ -60,7 +62,11 @@ problem = Problem(
     name="Factorise a monic quadratic  x² + bx + c",
     artifact_type="srs_card",
     problem_spec=_generate,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 1},
+    verifier_spec={
+        "kind": "symbolic_equality",
+        "answer_form": "factorised",
+        "marks_possible": 1,
+    },
 )
 
 

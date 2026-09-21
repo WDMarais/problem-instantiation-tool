@@ -90044,20 +90044,21 @@
   "2025_mj_p1": {
    "0": [
     {
-     "auto_marks": 2,
-     "display_math": "3(x + 4)(x + 3) = 0",
+     "auto_marks": 3,
+     "display_math": "3x^2 + 21x + 36 = 0",
      "generated": true,
      "graph_svg": null,
-     "instruction": "Solve for $x$:",
+     "instruction": "Solve for $x$ by factorising:",
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
+      "3(x + 4)(x + 3) = 0",
       "x + 4 = 0 \\;\\text{ or }\\; x + 3 = 0",
       "x = -4 \\;\\text{ or }\\; x = -3"
      ],
      "number": "1.1.1",
      "problem_id": "quadratic_factor",
-     "topic": "quadratic \u2014 factorise",
+     "topic": "quadratic \u2014 factorise, then solve",
      "warnings": []
     },
     {
@@ -90948,20 +90949,21 @@
    ],
    "1": [
     {
-     "auto_marks": 2,
-     "display_math": "(x + 4)(x - 8) = 0",
+     "auto_marks": 3,
+     "display_math": "x^2 - 4x - 32 = 0",
      "generated": true,
      "graph_svg": null,
-     "instruction": "Solve for $x$:",
+     "instruction": "Solve for $x$ by factorising:",
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
+      "(x + 4)(x - 8) = 0",
       "x + 4 = 0 \\;\\text{ or }\\; x - 8 = 0",
       "x = -4 \\;\\text{ or }\\; x = 8"
      ],
      "number": "1.1.1",
      "problem_id": "quadratic_factor",
-     "topic": "quadratic \u2014 factorise",
+     "topic": "quadratic \u2014 factorise, then solve",
      "warnings": []
     },
     {
@@ -91852,20 +91854,21 @@
    ],
    "2": [
     {
-     "auto_marks": 2,
-     "display_math": "2(x + 10)(x + 5) = 0",
+     "auto_marks": 3,
+     "display_math": "2x^2 + 30x + 100 = 0",
      "generated": true,
      "graph_svg": null,
-     "instruction": "Solve for $x$:",
+     "instruction": "Solve for $x$ by factorising:",
      "is_stem": false,
      "marks": 3,
      "memo_steps": [
+      "2(x + 10)(x + 5) = 0",
       "x + 10 = 0 \\;\\text{ or }\\; x + 5 = 0",
       "x = -10 \\;\\text{ or }\\; x = -5"
      ],
      "number": "1.1.1",
      "problem_id": "quadratic_factor",
-     "topic": "quadratic \u2014 factorise",
+     "topic": "quadratic \u2014 factorise, then solve",
      "warnings": []
     },
     {

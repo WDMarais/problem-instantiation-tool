@@ -897,14 +897,15 @@ _MJ2025_P1 = PaperSpec(
     source="2025 May/June P1",
     slots=(
         # Question 1 — equations & inequalities
-        # auto_marks = the two roots a verifier step covers; the 3rd is the
-        # factorising method line, marked by hand (no verifier behind it).
+        # Fully covered: the question prints ax² + bx + c = 0 and both the
+        # factorisation (1) and the two roots (2) are graded. It used to print the
+        # factored form and hand-mark a "factorising method line" that the question
+        # had already done for the student.
         PaperSlot(
             "1.1.1",
             3,
-            "quadratic — factorise",
+            "quadratic — factorise, then solve",
             problem_id="quadratic_factor",
-            auto_marks=2,
         ),
         # auto_marks = the two roots (to 2 dp); the 3rd is the formula-substitution
         # method line, marked by hand. Non-factorisable discriminant forces the
@@ -1827,15 +1828,19 @@ _NOV2024_P1 = PaperSpec(
     title="Mathematics P1 — Practice (draft)",
     source="2024 November P1 (partial)",
     slots=(
-        # Question 1 — equations & inequalities. The whole of 1.1 fills, which is
-        # the densest run of reuse in the paper: five solving skills we already
-        # have, four of them differing only in how the source prints the equation.
-        PaperSlot(
-            "1.1.1",
-            2,
-            "quadratic — factorise",
-            problem_id="quadratic_factor",
-        ),
+        # Question 1 — equations & inequalities. Most of 1.1 fills, which is the
+        # densest run of reuse in the paper: four solving skills we already have,
+        # differing only in how the source prints the equation.
+        #
+        # 1.1.1 is OUT, and the reason is worth keeping. The source prints
+        # x(x − r) = 0 — already factorised — and pays 2 marks for reading the
+        # roots off it. quadratic_factor prints ax² + bx + c = 0 and grades the
+        # factorisation as well, so it now covers 3 marks and cannot fill a 2-mark
+        # slot. The two papers' 1.1.1s are different skills, not the same one at
+        # different prices: 2025 M/J asks a student to factorise, 2024 Nov asks
+        # them to apply the zero-product rule to a factorisation they are given.
+        # Filling this wants a read-off generator, which is a small archetype we
+        # do not have rather than a variant of one we do.
         # STAND-IN (presentation): the source's equation has terms on both sides,
         # and rearranging to standard form earns the 3rd and 4th marks. Ours prints
         # "= 0" already, so 2 of the 4 are hand-marked rather than 1.

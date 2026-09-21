@@ -118,9 +118,10 @@ def test_an_answer_that_is_not_an_expression_at_all_fails_the_form():
 
 def test_an_unknown_form_names_the_ones_that_exist():
     with pytest.raises(AnswerFormError) as exc:
-        _rate(_problem(_PRODUCT, form="factorised"), _PRODUCT)
-    assert exc.value.form == "factorised"
-    assert "product" in exc.value.reason and "sum" in exc.value.reason
+        _rate(_problem(_PRODUCT, form="simplified"), _PRODUCT)
+    assert exc.value.form == "simplified"
+    for known in ("product", "sum", "factorised"):
+        assert known in exc.value.reason
 
 
 def test_a_form_the_memo_itself_fails_is_caught_at_instantiation():
@@ -138,3 +139,41 @@ def test_no_form_named_leaves_grading_exactly_as_it_was():
     # untouched by it
     assert _rate(_problem(_PRODUCT), _PRODUCT).marks_awarded == 2
     assert _rate(_problem(sympy.Rational(1, 2)), 0.5).marks_awarded == 2
+
+
+# ── "factorised": the form that names what it rejects ─────────────────────────
+#
+# The audit that found the hollow marks (worksheets/audit_marks.py) also found why
+# "product" could not close the factorising ones: a correct factorisation is only
+# a Mul when the roots are distinct. These pin the three shapes it must accept and
+# the one it must not.
+
+
+def test_a_repeated_root_factorises_to_a_power_and_still_passes():
+    # (x - 3)**2 is a Pow, not a Mul. This is the case that makes "product" the
+    # wrong gate here — it would reject correct work on a repeated root.
+    square = (_x - 3) ** 2
+    assert isinstance(square, sympy.Pow)
+    assert _rate(_problem(square, form="factorised"), square).marks_awarded == 2
+
+
+def test_distinct_roots_factorise_to_a_product_and_pass():
+    assert _rate(_problem(_PRODUCT, form="factorised"), _PRODUCT).marks_awarded == 2
+
+
+def test_a_bare_symbol_is_an_honest_factorisation_and_passes():
+    # x*x = x**2 collapses on construction, and the factorisation of a*x**2 is the
+    # monomial itself; a gate that demanded two visible brackets would fail it
+    assert _rate(_problem(_x, form="factorised"), _x).marks_awarded == 2
+
+
+def test_the_expanded_quadratic_is_rejected():
+    # the whole point: x**2 + 3x + 2 equals (x+1)(x+2) by zero, so without a form
+    # gate copying the question back scores full marks
+    assert _rate(_problem(_PRODUCT, form="factorised"), _EXPANDED).marks_awarded == 0
+
+
+def test_a_memo_that_is_itself_unfactorised_is_caught_at_instantiation():
+    with pytest.raises(AnswerFormError) as exc:
+        _rate(_problem(_EXPANDED, form="factorised"), _EXPANDED)
+    assert exc.value.form == "factorised"
