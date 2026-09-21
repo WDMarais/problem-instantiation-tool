@@ -48,6 +48,7 @@ COMPOUND_IDS = (
     "trig_given_ratio",
     "trig_graph_analysis",
     "trig_3d_tower",
+    "trig_sum_to_product",
     "circle_geometry_angle_chase",
     "tangent_chord_angle_chase",
     "cyclic_quad_opposite_angles",

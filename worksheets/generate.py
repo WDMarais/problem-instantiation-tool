@@ -265,6 +265,7 @@ from content.examples.trig_simplify import (
     trig_simplify_product,
     trig_simplify_reduce,
 )
+from content.examples.trig_sum_to_product import trig_sum_to_product
 from content.examples.zero_product_rule import (
     atomic_shuffled_n,
     zero_product_atomic,
@@ -447,6 +448,7 @@ from worksheets.templates.trigonometry import (
     template_trig_simplify_product,
     template_trig_simplify_reduce,
     template_trig_special_angles,
+    template_trig_sum_to_product,
 )
 
 # ── registry ──────────────────────────────────────────────────────────────────
@@ -986,6 +988,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     trig_graph_analysis.id: WorksheetEntry(
         problem=trig_graph_analysis,
         template=template_trig_graph_analysis,
+    ),
+    trig_sum_to_product.id: WorksheetEntry(
+        problem=trig_sum_to_product,
+        template=template_trig_sum_to_product,
     ),
     # ── analytic geometry family (ladder 7) ──
     analytic_geometry_srt.id: WorksheetEntry(

@@ -121,6 +121,21 @@ class Variant:
             return tuple(step for p in self.parts for step in p.memo_steps)
         return self.memo_steps
 
+    @property
+    def question_key(self) -> tuple[str, ...]:
+        """Everything a reader is *asked*, stem and sub-parts together.
+
+        A compound can carry all of its variation below the stem — ``trig_sum_to_
+        product``'s stem names the compound-angle expansions and nothing else, then
+        each part varies — so hashing the stem alone reports sixty identical
+        problems where there are sixty different ones. The parts are part of the
+        question.
+        """
+        head = (self.instruction, self.display_math, self.diagram_key)
+        return head + tuple(
+            s for p in self.parts for s in (p.instruction, p.display_math)
+        )
+
 
 @dataclass(frozen=True)
 class Rejected:
@@ -152,11 +167,10 @@ class Sweep:
 
         The diagram counts. Seven types — the ``*_from_graph`` family — word every
         draw identically and put the whole question in the picture, so comparing
-        only the text says they never vary when in fact they always do.
+        only the text says they never vary when in fact they always do. A
+        compound's sub-parts count for the same reason (see :attr:`question_key`).
         """
-        return len(
-            {(v.instruction, v.display_math, v.diagram_key) for v in self.variants}
-        )
+        return len({v.question_key for v in self.variants})
 
     @property
     def distinct_answers(self) -> int:
