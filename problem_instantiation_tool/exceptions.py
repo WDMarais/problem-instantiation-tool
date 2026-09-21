@@ -85,3 +85,18 @@ class CanonicalResolutionError(ProblemEngineError):
         self.kind = kind
         self.available_keys = available_keys
         self.reason = reason
+
+
+class AnswerFormError(ProblemEngineError):
+    """A verifier step names an ``answer_form`` that is not a known shape, or one
+    its own canonical answer does not have.
+
+    The second case is the dangerous one: a step asking for a product while its
+    canonical is a sum would reject every correct answer, and silently, since the
+    symbolic comparison would still pass. Both are authoring bugs in the *content*,
+    raised at instantiation rather than mis-graded at marking time."""
+
+    def __init__(self, form: str, reason: str = "") -> None:
+        super().__init__(form, reason)
+        self.form = form
+        self.reason = reason

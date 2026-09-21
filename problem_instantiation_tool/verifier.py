@@ -5,7 +5,11 @@ from typing import Any
 
 import sympy
 
-from .exceptions import AttemptValidationError, CanonicalResolutionError
+from .exceptions import (
+    AnswerFormError,
+    AttemptValidationError,
+    CanonicalResolutionError,
+)
 from .schemas import (
     MistakeType,
     ProvidedStep,
@@ -38,6 +42,41 @@ def _sympy_equal(a: Any, b: Any) -> bool:
         return diff == 0
     except Exception:
         return a == b
+
+
+# The shapes an answer can be *required* to have, by the top node of its expression
+# tree. See _answer_form_ok for why a "simplify" question needs this at all.
+_ANSWER_FORM_HEADS: dict[str, type[sympy.Basic]] = {
+    "product": sympy.Mul,
+    "sum": sympy.Add,
+}
+
+
+def _answer_form_ok(value: Any, form: str | None) -> bool:
+    """Does an answer have the shape the question asked for?
+
+    ``symbolic_equality`` is blind to form, and for most questions that is exactly
+    right — 1/2 and 0,5 are the same answer. But "simplify" asks for a *form*, and
+    the unsimplified expression is symbolically equal to its own simplification:
+    ``sin4x − sin10x`` and ``−2cos7x·sin3x`` differ by zero, so copying the question
+    back off the page would score the mark. Where the instruction names a form, the
+    top-level node has to match it.
+
+    Deliberately shallow: it checks the outermost node and nothing else. A deeper
+    "is this really simpler" judgement is not decidable in general, and a gate that
+    pretends otherwise would fail correct work.
+    """
+    if form is None:
+        return True
+    head = _ANSWER_FORM_HEADS.get(form)
+    if head is None:
+        raise AnswerFormError(
+            form, f"not a known answer form — pick one of {sorted(_ANSWER_FORM_HEADS)}"
+        )
+    try:
+        return isinstance(_to_sympy(value), head)
+    except Exception:
+        return False
 
 
 # Generous defaults for the symbolic grader's decimal fallback (see
@@ -282,6 +321,17 @@ class _StepSpec:
         # default (generous, matching DBE marking). A problem that requires exact
         # / surd form ("leave your answer in simplest surd form") sets this True.
         self.require_exact_form: bool = spec_dict.get("require_exact_form", False)
+        # A "simplify to a product / a sum" step also constrains the answer's shape;
+        # symbolic equality alone cannot tell a simplification from its own input.
+        self.answer_form: str | None = spec_dict.get("answer_form")
+        if self.answer_form is not None and not _answer_form_ok(
+            self.canonical, self.answer_form
+        ):
+            raise AnswerFormError(
+                self.answer_form,
+                f"the step's own canonical answer {self.canonical!r} is not a "
+                f"{self.answer_form}, so every correct answer would be rejected",
+            )
         # value_and_reason compound step (see _rate_submitted_step): the value
         # facet reuses an existing comparator; the reason facet is closed-set
         # membership against reason_set, split into value_marks + reason_marks.
@@ -419,6 +469,10 @@ def _rate_submitted_step(
         return MistakeType.computation_error, 0
 
     # symbolic_equality (and unknown kinds — fall through to symbolic comparison)
+    if not _answer_form_ok(student_value, spec.answer_form):
+        # right value, wrong shape — the question asked for a form and this is not
+        # it (classically: the question copied back as its own "simplification")
+        return MistakeType.semantic_error, 0
     is_canonical_match = _sympy_equal(student_value, spec.canonical)
     if not is_canonical_match and not spec.require_exact_form:
         # generous default: accept a calculator decimal for a numeric answer
