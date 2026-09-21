@@ -101,19 +101,6 @@ _REVIEWED: dict[str, Verdict] = {
             "check. An input-layer fix, not a grading-rule one."
         ),
     ),
-    "monic_factorise": Verdict(
-        hollow=True,
-        reason=(
-            "confirmed: SymPy keeps x**2 - 9*x + 20 expanded, so the unfactorised "
-            "quadratic is a distinct expression that scores 1/1."
-        ),
-        lever=(
-            "a form gate bites here, but answer_form='product' is wrong: ~8% of "
-            "seeds have a repeated root and factorise to (x - 3)**2, a Pow, which "
-            "would raise AnswerFormError at instantiation. Wants a 'factorised' "
-            "form meaning 'top node is not an Add'."
-        ),
-    ),
     "exponent_algebraic_simplify": Verdict(
         hollow=True,
         reason=(

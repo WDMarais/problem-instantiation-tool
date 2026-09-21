@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unicodedata
+from collections.abc import Callable
 from typing import Any
 
 import sympy
@@ -44,11 +45,20 @@ def _sympy_equal(a: Any, b: Any) -> bool:
         return a == b
 
 
-# The shapes an answer can be *required* to have, by the top node of its expression
-# tree. See _answer_form_ok for why a "simplify" question needs this at all.
-_ANSWER_FORM_HEADS: dict[str, type[sympy.Basic]] = {
-    "product": sympy.Mul,
-    "sum": sympy.Add,
+# The shapes an answer can be *required* to have, each a test on the top node of its
+# expression tree. See _answer_form_ok for why a "simplify" question needs this at all.
+#
+# Most forms name the head they want. "factorised" is the exception and names the one
+# it will not accept: a factorised quadratic is a ``Mul`` for distinct roots,
+# a(x − r₁)(x − r₂), but a ``Pow`` for a repeated one, (x − r)², and a bare ``Symbol``
+# is the honest factorisation of a·x². Requiring ``Mul`` would therefore reject correct
+# work on about one seed in twelve, which is the expensive direction to be wrong in.
+# What all of them have in common is the thing the question is asking the student to
+# get rid of: the sum.
+_ANSWER_FORMS: dict[str, Callable[[sympy.Basic], bool]] = {
+    "product": lambda e: isinstance(e, sympy.Mul),
+    "sum": lambda e: isinstance(e, sympy.Add),
+    "factorised": lambda e: not isinstance(e, sympy.Add),
 }
 
 
@@ -68,13 +78,13 @@ def _answer_form_ok(value: Any, form: str | None) -> bool:
     """
     if form is None:
         return True
-    head = _ANSWER_FORM_HEADS.get(form)
-    if head is None:
+    ok = _ANSWER_FORMS.get(form)
+    if ok is None:
         raise AnswerFormError(
-            form, f"not a known answer form — pick one of {sorted(_ANSWER_FORM_HEADS)}"
+            form, f"not a known answer form — pick one of {sorted(_ANSWER_FORMS)}"
         )
     try:
-        return isinstance(_to_sympy(value), head)
+        return ok(_to_sympy(value))
     except Exception:
         return False
 

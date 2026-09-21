@@ -320,7 +320,8 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         if not rs.is_stem
     ]
     assert asked == [
-        ("1.1.1", 2, 2),
+        # no 1.1.1: the source's is a read-off from a printed factorisation worth
+        # 2, and quadratic_factor now grades the factorisation too, so it covers 3
         ("1.1.2", 4, 2),
         ("1.1.3", 4, 3),
         ("1.1.4", 5, 4),
@@ -353,8 +354,8 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # generalising pass lands after 2023, this is the number that has to move.
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 68
-    assert sum(rs.auto_marks or 0 for rs in asked) == 56
+    assert sum(rs.slot.marks for rs in asked) == 66
+    assert sum(rs.auto_marks or 0 for rs in asked) == 54
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

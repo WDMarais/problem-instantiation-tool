@@ -15,8 +15,11 @@ from worksheets.cards import (
 )
 
 
-def _poly_latex(b: int, c: int) -> str:
-    """LaTeX for x^2 + bx + c, handling signs and unit coefficients."""
+def _poly_latex(b: int, c: int, a: int = 1) -> str:
+    """LaTeX for ax^2 + bx + c, handling signs and unit coefficients.
+
+    ``a`` defaults to 1 so the monic callers read unchanged.
+    """
     b_term = (
         ""
         if b == 0
@@ -29,7 +32,7 @@ def _poly_latex(b: int, c: int) -> str:
         else f"- {abs(b)}x"
     )
     c_term = "" if c == 0 else f"+ {c}" if c > 0 else f"- {abs(c)}"
-    return f"x^2 {b_term} {c_term}".strip()
+    return f"{_lead(a)}x^2 {b_term} {c_term}".strip()
 
 
 def _factor_eq(r: int) -> str:
@@ -374,6 +377,14 @@ def template_simultaneous_2x2(params: dict, detail: str = "full") -> ProblemCard
 
 
 def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard:
+    """Expanded quadratic → factorise → read the roots off the zero-product rule.
+
+    The question prints ``ax² + bx + c = 0``, not the factored form. Printing it
+    factored — which this card used to do — leaves nothing to factorise: the
+    student reads two numbers off the page, and the paper's factorising mark is
+    paid for work the question never asked. The memo's first line is the
+    factorisation, because that line is now graded (see quadratic_roots.py).
+    """
     a = params["leading_coeff"]
     r1, r2 = sorted([params["root1"], params["root2"]])
 
@@ -383,14 +394,14 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
     def _zero(r: int) -> str:  # x − r = 0, or x = 0 when r == 0
         return "x = 0" if r == 0 else rf"x {_add_const(-r)} = 0"
 
-    display = rf"{_lead(a)}{_factor(r1)}{_factor(r2)} = 0"
     full = [
+        rf"{_lead(a)}{_factor(r1)}{_factor(r2)} = 0",
         rf"{_zero(r1)} \;\text{{ or }}\; {_zero(r2)}",
         rf"x = {r1} \;\text{{ or }}\; x = {r2}",
     ]
     return ProblemCard(
-        instruction="Solve for $x$:",
-        display_math=display,
+        instruction="Solve for $x$ by factorising:",
+        display_math=rf"{_poly_latex(params['b'], params['c'], a)} = 0",
         worked_steps=full if detail == "full" else full[-1:],
     )
 
