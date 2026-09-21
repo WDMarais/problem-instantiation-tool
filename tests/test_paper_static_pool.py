@@ -47,7 +47,7 @@ def test_q6_is_a_static_hand_marked_slot():
     rs = _q6(4)
     assert not rs.generated  # renders with the "static" badge
     assert rs.auto_marks is None  # nothing engine-graded
-    assert rs.slot.marks == 6
+    assert rs.slot.marks == 4
     assert rs.memo_steps  # carries a worked proof
     assert "RHS" in rs.memo_steps[-1]  # a completed identity proof
 
@@ -66,8 +66,10 @@ def test_p2_is_contiguous_and_warning_free_with_q6():
     assert not [w for s in slots for w in s.warnings]
     nums = [s.slot.number for s in slots]
     i = nums.index("5.3")
-    # the 5.1.3 -> 7 hole is closed: 5.3, then Q6 (static proof + live solve), then 7
-    assert nums[i : i + 4] == ["5.3", "6.1", "6.2", "7"]
+    # the 5.1.3 -> 7 hole is closed: 5.3, then Q6 — the static identity proof, then
+    # the shared stem of the sum-to-product compound and its three chained parts
+    assert nums[i : i + 3] == ["5.3", "6.1", "6.2"]
+    assert [s.slot.number for s in slots[i + 3 : i + 6]] == ["6.2.1", "6.2.2", "6.2.3"]
 
 
 def test_p2_reconciles_to_the_nsc_150():

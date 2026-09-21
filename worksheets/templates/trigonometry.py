@@ -14,6 +14,7 @@ import sympy
 from content.examples.trig_3d_tower import problem as trig_3d_tower
 from content.examples.trig_given_ratio import trig_given_ratio
 from content.examples.trig_graph_analysis import trig_graph_analysis
+from content.examples.trig_sum_to_product import trig_sum_to_product
 from render.geometry import (
     Angle,
     Segment,
@@ -824,4 +825,115 @@ def template_trig_simplify_product(params: dict, detail: str = "full") -> Proble
         instruction="Evaluate the following without using a calculator:",
         display_math=expr,
         worked_steps=steps if detail == "full" else steps[-1:],
+    )
+
+
+# ── P2 Q6.2 — prove a sum-to-product identity, hence simplify, hence solve ────
+
+
+@dataclass(frozen=True)
+class _SumToProductValues:
+    """The values the Q6.2 stem shares with its three parts."""
+
+    identity_latex: str  # what 6.2.1 asks the student to prove
+    expand_latex: str  # its two compound-angle expansions
+    product_latex: str  # the right-hand side, in A and B
+    lhs_latex: str  # the expression 6.2.2 simplifies
+    simplified_latex: str  # what it simplifies to
+    rhs_latex: str  # the equation's right-hand side, one of the factors
+    factor_latex: str  # the factorised equation
+    half_latex: str  # 1/coef, the special-angle value
+    a: int
+    b: int
+    upper_deg: int
+    solutions: tuple  # exact degrees, in printing order
+
+
+def _sum_to_product_values(params: dict) -> _SumToProductValues:
+    return _SumToProductValues(
+        identity_latex=params["identity_latex"],
+        expand_latex=params["expand_latex"],
+        product_latex=params["product_latex"],
+        lhs_latex=params["lhs_latex"],
+        simplified_latex=params["product_latex"],
+        rhs_latex=params["rhs_latex"],
+        factor_latex=params["factor_latex"],
+        half_latex=params["half_latex"],
+        a=params["a"],
+        b=params["b"],
+        upper_deg=params["upper_deg"],
+        solutions=params["solutions_sorted"],
+    )
+
+
+def _s2p_prove(v: _SumToProductValues) -> PartText:
+    # The identity is in A and B, so the proof is the same two expansions whatever
+    # the draw; what varies is which of the four forms is asked for. Hand-marked —
+    # a free-form derivation has no auto-grader.
+    lhs, rhs = v.identity_latex.split("=", 1)
+    return PartText(
+        "Prove the following identity:",
+        [
+            rf"\text{{LHS}}={v.expand_latex}",
+            rf"={rhs}=\text{{RHS}}",
+        ],
+        # Broken before the relation rather than set on one line: all four forms
+        # run to ~104mm, and the A5 compact column is 98mm, so a one-liner makes
+        # Chrome silently shrink every page of the paper. Breaking here rather
+        # than in the content module keeps ``identity_latex`` the mathematics and
+        # leaves the line-fitting to the layer that knows about columns; it also
+        # renders all four forms to the same width, so the block no longer
+        # changes size with the seed.
+        display_math=rf"\begin{{aligned}}&{lhs}\\&={rhs}\end{{aligned}}",
+    )
+
+
+def _s2p_simplify(v: _SumToProductValues) -> PartText:
+    # A = the half-sum of the two printed multiples, B = their half-difference.
+    return PartText(
+        rf"Hence simplify ${v.lhs_latex}$ to a product.",
+        [
+            rf"A={v.a}x,\quad B={v.b}x",
+            rf"{v.lhs_latex}={v.simplified_latex}",
+        ],
+    )
+
+
+def _s2p_solve(v: _SumToProductValues) -> PartText:
+    sols = r",\quad ".join(rf"x={s}^\circ" for s in v.solutions)
+    return PartText(
+        (
+            rf"Hence solve for $x \in [0^\circ;\ {v.upper_deg}^\circ]$: "
+            rf"${v.lhs_latex} = {v.rhs_latex}$"
+        ),
+        [
+            rf"{v.simplified_latex}={v.rhs_latex}",
+            v.factor_latex,
+            rf"{v.rhs_latex}=0\quad\text{{or}}\quad\text{{the bracket}}=0",
+            rf"\Rightarrow\ {sols}",
+        ],
+    )
+
+
+SUM_TO_PRODUCT_PARTS = (
+    PartSpec("prove", _s2p_prove, default_marks=2),
+    PartSpec("simplify", _s2p_simplify, default_marks=2),
+    PartSpec("solve", _s2p_solve, default_marks=5),
+)
+
+
+def template_trig_sum_to_product(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for P2 Q6.2. One sum-to-product identity drives
+    three chained sub-parts: prove it (6.2.1, hand-marked), hence simplify a
+    difference of sines to a product (6.2.2), hence solve the equation that product
+    factorises (6.2.3). Engine-graded auto 0+2+2 = 4 of the 9 headline marks; the
+    proof, the expansions and the general-solution work are hand-marked. No
+    diagram — every part follows from the identity in the stem."""
+    v = _sum_to_product_values(params)
+    return ProblemCard(
+        instruction="Consider the compound-angle expansions of $\\sin(A\\pm B)$ "
+        "and $\\cos(A\\pm B)$.",
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(SUM_TO_PRODUCT_PARTS, trig_sum_to_product, v, detail),
     )

@@ -163,22 +163,10 @@ P2 = Pin(
         "8.3": "Same cause as 8.1 — the other mark 8.2 does not use.",
     },
     blocks=(
-        Block(
-            paper_questions=("6",),
-            our_questions=("6",),
-            marks=13,
-            reason=(
-                "The paper's Q6 is a proof at 6.1 followed by 6.2.1–6.2.3, which "
-                "chain 'hence' off a second proof. We cannot chain off a proof we do "
-                "not generate — proofs are a hand-marked static pool, the resistant "
-                "floor recorded in docs/p1-p2-loose-ends-strategy.md — so our 6.2 is "
-                "one standalone trig-equation slot where the paper has three "
-                "sub-items, and the marks re-apportion across the whole question "
-                "(ours 6+7, the paper's 4+9). No slot-level comparison is possible "
-                "under 6.2, hence a block rather than a deviation. Closing it needs "
-                "the identity proof to be generated rather than static."
-            ),
-        ),
+        # Q6's block was deleted when trig_sum_to_product landed: our 6.1/6.2.1/
+        # 6.2.2/6.2.3 now carry the paper's own numbers and marks, and this test
+        # file said so before anyone noticed — the dissolution assertion failed
+        # until the declaration came out.
         Block(
             paper_questions=("9", "10"),
             our_questions=("9", "10", "11"),

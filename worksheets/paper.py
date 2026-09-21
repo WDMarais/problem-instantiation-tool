@@ -1580,23 +1580,29 @@ _MJ2025_P2 = PaperSpec(
             auto_marks=2,
         ),
         # Question 6.1 — prove a trig identity (hand-marked static pool; see above).
+        # 4 marks, which is both the source's price for its 6.1 and this library's
+        # own scale: the compound-angle identity proofs at 2024 Nov P2 6.1.2 are
+        # strictly harder work and cost 6, and the one-line derivations at 6.1.1
+        # cost 2. This pool's five two-step identities sit between them.
         PaperSlot(
             "6.1",
-            6,
+            4,
             "prove a trig identity (hand-marked — outside the variable set)",
             static=_Q6_IDENTITY_PROOFS,
         ),
-        # Question 6.2 — hence/otherwise solve a trig equation. A live slot: a general
-        # trig equation solved for the reference angle. Standalone (not literally
-        # chained off 6.1's identity) — the engine grades the answer value (1 of the
-        # 7 marks) via symbolic_equality; the reference-angle / quadrant / general-
-        # solution method lines are hand-marked.
+        # Question 6.2 — a COMPOUND (shared-stem) slot, and the "hence" chain the
+        # source actually asks for: one sum-to-product identity is proved (6.2.1),
+        # then used to turn a difference of sines into a product (6.2.2), then used
+        # again to solve the equation that product factorises (6.2.3). It replaces a
+        # standalone trig_equation that shared nothing with 6.1 and could not be
+        # chained off it. The 9 headline marks split 4 engine-graded (the simplified
+        # product, the solution set) + 5 hand-marked (the proof, the expansions and
+        # the general-solution work).
         PaperSlot(
             "6.2",
-            7,
-            "hence solve a trig equation (reference angle)",
-            problem_id="trig_equation",
-            auto_marks=1,
+            9,
+            "prove a sum-to-product identity, hence simplify, hence solve",
+            problem_id="trig_sum_to_product",
         ),
         # Question 7 — trigonometric graphs. A COMPOUND (shared-stem) slot: two curves
         # f = a·cos x + q and g = sin(bx) drive six read-off-the-equation sub-parts
