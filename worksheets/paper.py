@@ -1804,6 +1804,247 @@ _NOV2024_P2 = PaperSpec(
     ),
 )
 
+# Paper 1 of 2024 November, a DRAFT on the same terms as the P2 above: only the
+# slots the library fills today, so 68 of the source's 150 marks. The whole paper
+# is triaged in docs/past-paper-coverage/2024_nov_p1.md, which classes it A 14 /
+# V 96 / G 29 / R 11 — "fits as-is" is only 14 marks, so most of what follows is a
+# STAND-IN: an existing generator asking the source slot's skill about its own
+# object rather than the source's. Each one says what it stands in for and what
+# the difference costs, because that list is the specification for the generalising
+# pass that comes after 2023.
+#
+# Two kinds of difference recur and are worth naming once:
+#
+# - **Presentation.** The source prints an equation the student must first
+#   rearrange (not in standard form, radical not isolated); our generators always
+#   print theirs tidied. The maths asked is the same and the rearranging is a
+#   method line, so these fill honestly with the extra mark hand-marked.
+# - **Kind of number.** The source wants a fractional ratio, a rational root, a
+#   general rational power. Widening to those is a user decision, not a code one
+#   (the no-presentation-accidents rule), so the stand-ins keep our integers and
+#   the note records what the lift would be.
+_NOV2024_P1 = PaperSpec(
+    title="Mathematics P1 — Practice (draft)",
+    source="2024 November P1 (partial)",
+    slots=(
+        # Question 1 — equations & inequalities. The whole of 1.1 fills, which is
+        # the densest run of reuse in the paper: five solving skills we already
+        # have, four of them differing only in how the source prints the equation.
+        PaperSlot(
+            "1.1.1",
+            2,
+            "quadratic — factorise",
+            problem_id="quadratic_factor",
+        ),
+        # STAND-IN (presentation): the source's equation has terms on both sides,
+        # and rearranging to standard form earns the 3rd and 4th marks. Ours prints
+        # "= 0" already, so 2 of the 4 are hand-marked rather than 1.
+        PaperSlot(
+            "1.1.2",
+            4,
+            "quadratic — formula, to two decimals",
+            problem_id="quadratic_formula",
+            auto_marks=2,
+        ),
+        PaperSlot(
+            "1.1.3",
+            4,
+            "quadratic inequality",
+            problem_id="quadratic_inequality",
+            auto_marks=3,
+        ),
+        # STAND-IN (presentation): the source prints the middle term as −k^(x+j),
+        # so splitting the exponent is itself a graded step before the substitution
+        # u = k^x. Ours prints b·k^x, which skips straight to the substitution.
+        PaperSlot(
+            "1.1.4",
+            5,
+            "exponential equation — quadratic in a substitution",
+            problem_id="exponential_equation",
+            auto_marks=4,
+        ),
+        # STAND-IN (presentation): the source's radical is not isolated, and
+        # isolating it earns a mark; ours always prints it isolated.
+        PaperSlot(
+            "1.1.5",
+            4,
+            "surd equation with an extraneous root",
+            problem_id="surd_equation",
+            auto_marks=3,
+        ),
+        # STAND-IN (kind of number): the source pairs a line in ax + by = c with a
+        # second-degree equation carrying y² and xy terms, and its solution is
+        # rational. Ours is a y = line against a monic y = parabola with integer
+        # solutions. Same elimination-and-substitute chain; the lift is a new kind
+        # of number and a general second-degree partner, and wants asking first.
+        PaperSlot(
+            "1.2",
+            5,
+            "nonlinear simultaneous equations",
+            problem_id="nonlinear_simultaneous",
+            auto_marks=4,
+        ),
+        # 1.3 (telescoping product, 3) is a gap — no archetype.
+        # Question 2 is wholly out: 2.1.1 wants a 2-mark weighting of
+        # arith_series_sum, whose verifier grades 3, and a slot may not grade more
+        # than it is worth; 2.1.2 needs sigma-expression equivalence; 2.2 gives the
+        # first-difference sequence, which no quadratic-sequence generator accepts
+        # as its given.
+        #
+        # Question 3 — the source is one context (circles whose radii halve) asked
+        # three ways. These three are STAND-INS (kind of number + context): bare
+        # geometric sequences with our integer ratios, where the source's r = 1/2
+        # for radii and 1/4 for areas. The skills asked are exactly ours; what is
+        # lost is the shared stem and the radius↔area↔diameter conversions, which
+        # are where the source's extra marks live.
+        PaperSlot(
+            "3.1",
+            2,
+            "geometric sequence — the kth term",
+            problem_id="geo_seq_find_term",
+        ),
+        # The 4th mark is the source's area conversion, which this stand-in does
+        # not ask; hand-marked here as the series-formula substitution line.
+        PaperSlot(
+            "3.2",
+            4,
+            "geometric series — sum of the first n terms",
+            problem_id="geo_series_finite",
+            auto_marks=3,
+        ),
+        # Likewise: the source's 4th mark is the diameter→radius step.
+        PaperSlot(
+            "3.3",
+            4,
+            "geometric sequence — which term takes a given value",
+            problem_id="geo_seq_find_n",
+            auto_marks=3,
+        ),
+        # Question 4 — a COMPOUND reuse, and the most interesting slot in the
+        # draft: exponential_inverse was wired for 2025 M/J and fills another
+        # year's exponential question by picking a subset of its parts. Only 4.1
+        # and 4.2 are picked. 4.3 is a sketch (resistant) and 4.4 wants the image
+        # of a point in y = x, which the compound does not offer — its reflection
+        # sub-parts are about the line g. That leaves g and its x-intercept drawn
+        # on the stem and unasked, which is tolerable only because a sibling mode
+        # (the 2025 P1 slot) does ask about them; closing 4.4 means adding an
+        # "image of a point on f in y = x" sub-part, not a new archetype.
+        PaperSlot(
+            "4",
+            3,
+            "exponential — base and vertical shift from points, then the range",
+            problem_id="exponential_inverse",
+            parts=(PartPick("p_q", 2, "1"), PartPick("range", 1, "2")),
+        ),
+        # Question 5 — the source asks five things about a hyperbola whose equation
+        # is unknown, working back to p, q and a from an excluded domain value, an
+        # axis of symmetry and the y-intercept. Our hyperbola compound runs the
+        # other way: it is given the equation and reads properties off it. So only
+        # 5.4 survives, as a single-part pick — and even that is reversed (we ask
+        # f(x) ≤ 0 with a > 0 and q > 0, the source f(x) ≥ 0 with both negative,
+        # which is the deferred q-sign extension). The unknown-equation direction
+        # is the real gap and is the same one behind P2's circle questions.
+        PaperSlot(
+            "5",
+            3,
+            "hyperbola — where the function is non-positive",
+            problem_id="hyperbola_properties",
+            parts=(PartPick("f_le_0", 3, "4"),),
+        ),
+        # Question 6 is wholly out: no generator finds a quadratic's turning point
+        # (parabola_properties is given it), 6.2 is a show-that, 6.3 wants a
+        # parabola-minus-line vertical gap where we have cubic-minus-tangent, and
+        # 6.4 — translate a parabola until a given line is tangent — is a gap.
+        #
+        # Question 7 — finance. 7.1 fits as-is.
+        PaperSlot(
+            "7.1",
+            3,
+            "compound interest — quarterly compounding",
+            problem_id="finance_compound_periodic_amount",
+        ),
+        # STAND-IN (presentation + kind of number): the source states the
+        # depreciation as a ratio ("halves in n years") and its answer is 12,5%.
+        # Ours states rand amounts and draws its rate from a fixed menu. Same
+        # straight-line rearrangement.
+        PaperSlot(
+            "7.2",
+            2,
+            "straight-line depreciation — the annual rate",
+            problem_id="finance_depreciation_rate",
+        ),
+        # 7.3.1 fits as a flat card. In the source it shares a loan stem with
+        # 7.3.2, which needs an outstanding-balance chain the library does not
+        # have; filling it flat follows the precedent the 2025 M/J skeleton set for
+        # shared-stem sequence parts, and is recorded as such in the coverage doc.
+        PaperSlot(
+            "7.3.1",
+            2,
+            "amortised loan — total interest paid",
+            problem_id="finance_pv_annuity_total_interest",
+        ),
+        # Question 8 — calculus. 8.1.1 and 8.2 fit as-is.
+        PaperSlot(
+            "8.1.1",
+            2,
+            "differentiate a two-term polynomial",
+            problem_id="derivative_polynomial",
+        ),
+        # STAND-IN (kind of number): the source's second term carries a general
+        # rational power (x^(7/3)); ours uses √x. The rewriting-as-powers step is
+        # the hand-marked mark either way.
+        PaperSlot(
+            "8.1.2",
+            4,
+            "differentiate a quotient and a root, rewritten as powers",
+            problem_id="derivative_rules",
+            auto_marks=3,
+        ),
+        PaperSlot(
+            "8.2",
+            3,
+            "tangent to a cubic at a given point",
+            problem_id="tangent_line",
+        ),
+        # 8.3.1 fits: the source's f = ax² bare is reachable (b = c = 0), just
+        # rare. 8.3.2/8.3.3 invert it, and the library's only inverse is of a line.
+        PaperSlot(
+            "8.3.1",
+            5,
+            "derivative from first principles",
+            problem_id="derivative_first_principles",
+        ),
+        # Question 9 is wholly out until a cubic plot builder exists: all four
+        # sub-parts read their givens off a drawn cubic.
+        #
+        # STAND-IN (given): the source gives a speed function and asks for its
+        # maximum; ours gives displacement, so the same "differentiate, set the
+        # next derivative to zero" chain sits one derivative deeper. 10.2 needs
+        # reverse differentiation, which the library never asks.
+        PaperSlot(
+            "10.1",
+            3,
+            "motion — velocity and its maximum from displacement",
+            problem_id="motion_calculus",
+        ),
+        # Question 11 — the source builds a three-set Venn (11.1 draw, 11.2 count)
+        # and then tests independence on probabilities read off it. Only the
+        # independence test fills, as a STAND-IN (given): ours is handed P(A), P(B)
+        # and P(A ∩ B) directly rather than deriving them from counts. The two
+        # hand-marked marks are the source's comparison and conclusion lines.
+        # 11.3's counts-fed mode and the three-set Venn are one gap, not two.
+        PaperSlot(
+            "11.3",
+            4,
+            "independence — compare P(A)·P(B) with P(A ∩ B)",
+            problem_id="independent_decide",
+            auto_marks=2,
+        ),
+        # Question 12 (code counting, 8 marks) is a gap: counting_all arranges
+        # distinct objects and has no positional-slot mode.
+    ),
+)
+
 PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
@@ -1811,6 +2052,7 @@ PAPERS: dict[str, PaperSpec] = {
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
 DRAFT_PAPERS: dict[str, PaperSpec] = {
+    "2024_nov_p1": _NOV2024_P1,
     "2024_nov_p2": _NOV2024_P2,
 }
 

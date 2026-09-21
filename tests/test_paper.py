@@ -307,6 +307,57 @@ def test_a_wholly_hand_marked_pick_grades_nothing():
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
+def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
+    # The draft's whole claim is "these are the slots we can fill today, at these
+    # marks". Pinning the list is what makes that claim checkable: widening a pool
+    # or composing a compound must not quietly change which of another year's
+    # questions we reach, and a slot appearing here for free is a result worth
+    # having to notice rather than a diff worth ignoring.
+    rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=seed)
+    asked = [
+        (rs.slot.number, rs.slot.marks, rs.auto_marks)
+        for rs in rendered
+        if not rs.is_stem
+    ]
+    assert asked == [
+        ("1.1.1", 2, 2),
+        ("1.1.2", 4, 2),
+        ("1.1.3", 4, 3),
+        ("1.1.4", 5, 4),
+        ("1.1.5", 4, 3),
+        ("1.2", 5, 4),
+        ("3.1", 2, 2),
+        ("3.2", 4, 3),
+        ("3.3", 4, 3),
+        ("4.1", 2, 2),
+        ("4.2", 1, 1),
+        ("5.4", 3, 2),
+        ("7.1", 3, 3),
+        ("7.2", 2, 2),
+        ("7.3.1", 2, 2),
+        ("8.1.1", 2, 2),
+        ("8.1.2", 4, 3),
+        ("8.2", 3, 3),
+        ("8.3.1", 5, 5),
+        ("10.1", 3, 3),
+        ("11.3", 4, 2),
+    ]
+    assert not [w for rs in rendered for w in rs.warnings]
+
+
+def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
+    # The number this whole exercise is for. 150 is the source's total (a fact off
+    # its cover page, the numbers-and-citation case the provenance rule allows);
+    # the coverage doc classed only 14 of those marks as fitting as-is, so most of
+    # the 68 comes from stand-ins whose cost is written next to each slot. When the
+    # generalising pass lands after 2023, this is the number that has to move.
+    rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=0)
+    asked = [rs for rs in rendered if not rs.is_stem]
+    assert sum(rs.slot.marks for rs in asked) == 68
+    assert sum(rs.auto_marks or 0 for rs in asked) == 56
+
+
+@pytest.mark.parametrize("seed", [1, 7, 412])
 def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=seed)
     asked = [
