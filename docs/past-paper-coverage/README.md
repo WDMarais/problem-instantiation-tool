@@ -56,12 +56,32 @@ sub-part logic we already have**:
 | trig graphs pair (tan with asymptotes, product-sign sets) | P2 Q6/7 | ~23 |
 | regression (negative association, different sub-part sets) | P2 Q1 | ~18 |
 
-The compound cards are hand-wired to the 2025 M/J question shapes, and a compound slot
-always prints all its sub-parts: the paper layer can't pick a subset. So even
-`regression_line` can't fill another year's regression question, because it always adds
-its scatter-plot and intercept-reason parts. **The engine-level lever is composable
+The compound cards are hand-wired to the 2025 M/J question shapes, and when this was
+written a compound slot always printed all its sub-parts, so even `regression_line`
+couldn't fill another year's regression question. **The engine-level lever is composable
 compounds**: a stem generator plus a library of pickable sub-parts, so another year's Q3
 becomes a list of sub-part names over a shared triangle.
+
+### What building 2024 did to that finding (2026-09-24)
+
+Part picks landed on 2026-09-15 (a9289f5), so a slot can now ask a subset. Both 2024
+drafts were then filled as far as the library reaches with no new generators: **P1 0 → 66
+of 150, P2 57 → 63**. Two corrections come out of it.
+
+- **The lever is not P2's.** Of what each paper still cannot reach, composition-only is
+  30 of P1's 84 and 24 of P2's 87 — the compound table above is P2-heavy because that is
+  where the *built* compounds are, not where the remaining upside is. P2's distinguishing
+  block is **resistant**: 24 marks of riders and draw-thes with no calculate-version,
+  against 8 in P1.
+- **Part keys are a separate, cheaper lever.** Several slots are blocked not by missing
+  maths but by a card that grades more than the slot prints and names no parts
+  (`trig_cast_ratios` 3 vs 2, `stats_one_var` 6 vs 1). A slot may not grade more than it
+  is worth, so the skill sits right there and cannot be asked for. Adding part tags and
+  template sub-parts is S-sized and reaches ~6 marks in 2024 P2 alone.
+
+Each draft's slot comments name what its stand-in costs; those comments are the
+specification for the generalising pass, and 2023 is the test of it rather than a third
+weld.
 
 ## Recurring items
 
