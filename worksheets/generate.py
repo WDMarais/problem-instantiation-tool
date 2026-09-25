@@ -100,7 +100,10 @@ from content.examples.exponent_laws import (
 )
 from content.examples.exponent_simplify_constant import exponent_simplify_constant
 from content.examples.exponential_common_base import exponential_common_base
-from content.examples.exponential_equation import exponential_equation
+from content.examples.exponential_equation import (
+    exponential_equation,
+    exponential_equation_split,
+)
 from content.examples.exponential_from_graph import exponential_from_graph
 from content.examples.exponential_inverse import exponential_inverse
 from content.examples.factorise_skills import (
@@ -857,6 +860,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     ),
     exponential_equation.id: WorksheetEntry(
         problem=exponential_equation,
+        template=template_exponential_equation,
+    ),
+    exponential_equation_split.id: WorksheetEntry(
+        problem=exponential_equation_split,
         template=template_exponential_equation,
     ),
     # ── functions & graphs family (W3 renderer) ──
@@ -1714,7 +1721,12 @@ def _generate_cards(
     rng: random.Random,
     n: int,
     long_count: int,
+    template_kwargs: dict | None = None,
 ) -> list[ProblemCard]:
+    """``template_kwargs`` reaches the template as-is — how a paper slot asks for a
+    presentation the template offers (e.g. an equation printed un-rearranged). A
+    template that does not accept the keyword raises, which is the intent: naming a
+    presentation that does not exist is a misconfiguration, not a silent default."""
     if entry.sequence_fn is not None:
         params_list = entry.sequence_fn(rng, n)
     else:
@@ -1722,7 +1734,9 @@ def _generate_cards(
     cards = []
     for i in range(len(params_list)):
         card = entry.template(
-            params_list[i], detail="full" if i < long_count else "short"
+            params_list[i],
+            detail="full" if i < long_count else "short",
+            **(template_kwargs or {}),
         )
         set_card_marks(card, entry)
         cards.append(card)

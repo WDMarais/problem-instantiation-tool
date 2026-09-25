@@ -107,6 +107,64 @@ def _gen(rng: random.Random) -> dict:
     }
 
 
+def _gen_split(rng: random.Random) -> dict:
+    """The same equation with the middle coefficient folded into the exponent.
+
+    Papers print this item as  k^(2x) − k^(x+j) + c = 0, where splitting
+    k^(x+j) = k^j·k^x is an exponent-law step *before* the substitution — and its
+    own mark. Folding needs b = −k^j exactly, which is a constraint on the draw
+    rather than on the printing, so this is a second problem rather than a display
+    branch of the first: u₁ + u₂ = k^j with u₁ = k^m fixes u₂ = k^j − k^m.
+
+    **It cannot draw the both-valid case**, and that is arithmetic, not an
+    oversight: k^a + k^b is a power of k only when a = b, which would make the two
+    roots equal. So j ≤ m, u₂ ≤ 0, and the rejected root is always the smaller one
+    — exactly the false shortcut ``exponential_equation``'s both-valid draw exists
+    to close. Use this one for paper shape; the sibling stays the drill.
+    """
+    while True:
+        k = rng.choice(_BASES)
+        m = rng.randint(2, 6)
+        if k**m > 125:  # u₁ = k^m, and the equation has to stay readable
+            continue
+        j = rng.randint(1, 3)
+        u1 = k**m
+        # Two sign families, because one alone is a twelve-question pool.
+        #   −k^(x+j):  u₁ + u₂ = +k^j  ⇒  u₂ = k^j − k^m, so j ≤ m is forced
+        #   +k^(x+j):  u₁ + u₂ = −k^j  ⇒  u₂ = −k^j − k^m, and j is free
+        # Either way u₂ ≤ 0 and is the rejected root (see the docstring).
+        minus = rng.random() < 0.5
+        if minus and j > m:
+            continue
+        u2 = (k**j if minus else -(k**j)) - k**m
+        # the quadratic in u must still be factorisable by inspection, which is
+        # what the item asks for: a student hunting factors of a four-figure
+        # constant is doing arithmetic, not the substitution being assessed
+        if abs(u1 * u2) > 1000:
+            continue
+        break
+
+    candidates = tuple(sorted((u2, u1)))
+    b_coef = -(u1 + u2)  # ∓k^j, a power of k by construction
+    c_coef = u1 * u2
+
+    const = "" if c_coef == 0 else f" {'-' if c_coef < 0 else '+'} {abs(c_coef)}"
+    middle = f"{'-' if b_coef < 0 else '+'} {k}^{{x + {j}}}"
+    equation_latex = f"{k}^{{2x}} {middle}{const} = 0"
+
+    return {
+        "base": k,
+        "b_coef": b_coef,
+        "c_coef": c_coef,
+        "fold_exponent": j,  # the template's cue to show the splitting line
+        "candidate_u": frozenset(candidates),
+        "valid_u": frozenset((u1,)),
+        "rejected_u": frozenset((u2,)),
+        "x_roots": frozenset((m,)),
+        "equation_latex": equation_latex,
+    }
+
+
 exponential_equation = Problem(
     id="exponential_equation",
     type_id="exponential_equation",
@@ -122,6 +180,24 @@ exponential_equation = Problem(
         paper="2025 Nov P1",
         question="1.1.4",
         marks=4,  # solve quadratic in u (2) + reject u≤0 (1) + back-substitute (1)
+    ),
+)
+
+exponential_equation_split = Problem(
+    id="exponential_equation_split",
+    type_id="exponential_equation",
+    name="Solve k^(2x)−k^(x+j)+c=0 (split the exponent, then u=k^x)",
+    artifact_type="practice",
+    problem_spec=_gen_split,
+    verifier_spec=[
+        {"kind": "set_equality", "marks_possible": 2, "param_key": "candidate_u"},
+        {"kind": "set_equality", "marks_possible": 1, "param_key": "valid_u"},
+        {"kind": "set_equality", "marks_possible": 1, "param_key": "x_roots"},
+    ],
+    corpus_anchor=CorpusAnchor(
+        paper="2024 Nov P1",
+        question="1.1.4",
+        marks=5,  # the sibling's 4, plus the exponent-law split this one asks for
     ),
 )
 

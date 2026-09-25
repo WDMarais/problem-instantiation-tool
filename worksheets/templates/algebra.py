@@ -451,7 +451,14 @@ def template_discriminant_nature(params: dict, detail: str = "full") -> ProblemC
     )
 
 
-def template_surd_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_surd_equation(
+    params: dict, detail: str = "full", display: str = "standard"
+) -> ProblemCard:
+    """``display="unrearranged"`` prints the radical not isolated.
+
+    Squaring only works once the radical stands alone, so where a paper prints
+    √(ax+b) − x = c the isolating line is the item's first mark. The memo gains it
+    whenever the card asks for it."""
     a, b, c, s = params["a"], params["b"], params["c"], params["s"]
     cands = sorted(params["candidate_roots"])
     valids = sorted(params["valid_roots"])
@@ -468,9 +475,15 @@ def template_surd_equation(params: dict, detail: str = "full") -> ProblemCard:
         rf"\text{{keep only where }} {rhs} \ge 0",
         rf"\therefore {valid_str}",
     ]
+    if display == "unrearranged":
+        full.insert(0, rf"\text{{isolate the radical: }} {params['equation_latex']}")
     return ProblemCard(
         instruction="Solve for $x$ (reject any extraneous roots):",
-        display_math=params["equation_latex"],
+        display_math=(
+            params["equation_unrearranged_latex"]
+            if display == "unrearranged"
+            else params["equation_latex"]
+        ),
         worked_steps=full if detail == "full" else full[-3:],
     )
 
@@ -496,7 +509,16 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
     )
 
 
-def template_quadratic_formula(params: dict, detail: str = "full") -> ProblemCard:
+def template_quadratic_formula(
+    params: dict, detail: str = "full", display: str = "standard"
+) -> ProblemCard:
+    """``display="unrearranged"`` prints the equation with terms on the right.
+
+    The papers do it both ways, and it is not cosmetic: collecting to standard form
+    is the item's first mark wherever the equation does not arrive as "= 0". When a
+    slot prints that form the memo gains the collecting line, so the marker has the
+    step the mark is for.
+    """
     a, b = params["a"], params["b"]
     disc = params["discriminant"]
     rs, rl = params["root_small"], params["root_large"]
@@ -508,8 +530,16 @@ def template_quadratic_formula(params: dict, detail: str = "full") -> ProblemCar
         # 2. the two roots, correct to two decimal places
         rf"x = {rs:.2f} \text{{ or }} x = {rl:.2f}",
     ]
+    if display == "unrearranged":
+        steps.insert(
+            0, rf"\text{{collect to standard form: }} {params['equation_latex']}"
+        )
     return ProblemCard(
         instruction=r"Solve for $x$ (correct to two decimal places):",
-        display_math=params["equation_latex"],
-        worked_steps=steps if detail == "full" else steps[1:],
+        display_math=(
+            params["equation_unrearranged_latex"]
+            if display == "unrearranged"
+            else params["equation_latex"]
+        ),
+        worked_steps=steps if detail == "full" else steps[-1:],
     )

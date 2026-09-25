@@ -24,9 +24,12 @@ same shape ``audit_marks._REVIEWED`` uses.
 rearranged, and the slot hand-marks the rearranging — but our generator prints it
 already tidied, so nobody rearranges anything. No memo count can catch that; it takes
 reading our card against the source, and what records it is the stand-in comment on
-the slot. The known instances are 2024 Nov P1 1.1.2, 1.1.4 and 1.1.5, and the fix is
-a display branch that prints the un-rearranged form rather than a note (see
-``docs/generalisation-checkpoint.md``, axis A).
+the slot. The three known instances — 2024 Nov P1 1.1.2, 1.1.4 and 1.1.5 — were
+**closed by printing the form the source prints** rather than by writing a note here
+(``docs/generalisation-checkpoint.md``, axis A), which is why this list has no hollow
+verdict in it today. Only 1.1.2 was ever visible to the screen; its siblings' memos
+were never thin, so nothing but reading them against the source would have found
+them. Treat a clean run as bounding one failure, not both.
 
 Run it: ``uv run python -m worksheets.audit_hand_marks [paper_id ...]``
 """
@@ -205,18 +208,6 @@ _REVIEWED: dict[str, Verdict] = {
     "2024_nov_p2 5.1.3": Verdict(
         hollow=False,
         work="expansion, both special values, sin θ from the quadrant, simplify",
-    ),
-    # ── the one that is not honest ───────────────────────────────────────────────
-    "2024_nov_p1 1.1.2": Verdict(
-        hollow=True,
-        work="one of the two is the formula substitution and is earned. The other "
-        "stands in for rearranging the source's equation into standard form — and "
-        "our card prints '= 0' already, so there is nothing to rearrange. A hand "
-        "mark for a step the question skips.",
-        lever="axis A: an un-rearranged display branch on quadratic_formula. The "
-        "same mark is paid in 1.1.4 (the exponent split) and 1.1.5 (isolating the "
-        "radical), which this screen cannot see because their memos are not thin.",
-        hollow_marks=1,
     ),
 }
 

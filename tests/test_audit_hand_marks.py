@@ -93,23 +93,33 @@ def test_the_show_that_verdicts_sit_on_show_that_slots():
         assert "how that" in row.instruction, row.instruction
 
 
-def test_the_one_hollow_verdict_is_hollow_for_the_reason_it_gives():
-    # it says the rearranging mark has nothing to rearrange. That is a claim about
-    # what the card prints, so read the card: a quadratic already in standard form
-    # with everything on the left and "= 0" on the right.
-    verdict = _REVIEWED["2024_nov_p1 1.1.2"]
-    assert verdict.hollow and verdict.hollow_marks == 1
+def test_nothing_is_hollow_because_the_three_were_fixed_not_annotated():
+    # 1.1.2 was the only one this screen could see, and the fix was to print the
+    # form the source prints rather than to record a verdict. Guard the fix here so
+    # a revert shows up as a failing claim and not as a quietly emptier report.
+    assert not any(v.hollow for v in _REVIEWED.values())
+    printed = {}
     for seed in _SEEDS:
         for rs in build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=seed):
-            if rs.slot.number != "1.1.2":
-                continue
-            printed = rs.display_math
-            assert printed.rstrip().endswith("= 0"), printed
-            assert printed.count("=") == 1, printed
+            if rs.slot.number in ("1.1.2", "1.1.4", "1.1.5"):
+                printed.setdefault(rs.slot.number, []).append((rs.display_math, rs))
+    # 1.1.2 arrives with terms on the right of the equals sign …
+    for math, rs in printed["1.1.2"]:
+        assert not math.rstrip().endswith("= 0"), math
+        assert "collect to standard form" in rs.memo_steps[0]
+    # … 1.1.5 with the radical not alone on its side …
+    for math, rs in printed["1.1.5"]:
+        lhs = math.split("=")[0]
+        assert r"\sqrt" in lhs and lhs.rstrip().endswith("x"), math
+        assert "isolate the radical" in rs.memo_steps[0]
+    # … and 1.1.4 with the middle term's coefficient folded into the exponent
+    for math, rs in printed["1.1.4"]:
+        assert "^{x + " in math, math
+        assert r"\cdot" in rs.memo_steps[0]
 
 
 def test_the_report_names_what_has_to_be_read():
     text = report()
     assert "131 marks in total" in text
-    assert "CONFIRMED HOLLOW — 1 of 131" in text
+    assert "CONFIRMED HOLLOW — 0 of 131" in text
     assert "UNREVIEWED" not in text  # nothing outstanding today

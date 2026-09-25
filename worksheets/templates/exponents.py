@@ -96,6 +96,14 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
         rf"\text{{Let }} u = {k}^{{x}}\ (u > 0):\quad {quad}",
         r"\text{ or }".join(rf"u = {u}" for u in cands),
     ]
+    if j := params.get("fold_exponent"):
+        # the printed middle term is k^(x+j); splitting it is the first mark, so
+        # the marker's copy shows it before the substitution
+        steps.insert(
+            0,
+            rf"{k}^{{x + {j}}} = {k}^{{{j}}} \cdot {k}^{{x}}"
+            rf" = {k**j} \cdot {k}^{{x}}",
+        )
     if rejected:
         rej = r",\ ".join(str(u) for u in rejected)
         steps.append(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)")

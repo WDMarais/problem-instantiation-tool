@@ -44,6 +44,21 @@ def _fmt_signed(coef: int, var: str) -> str:
     return f" {sign} {body}"
 
 
+def _rhs_latex(terms: list[tuple[int, str]]) -> str:
+    """The right-hand side of an un-rearranged equation, e.g. ``-4x + 5`` or ``0``.
+
+    The first non-zero term is written plainly (a leading ``+`` would be wrong on
+    the right of the equals sign); the rest are signed infix terms.
+    """
+    parts = [(coef, var) for coef, var in terms if coef != 0]
+    if not parts:
+        return "0"
+    coef, var = parts[0]
+    body = var if var and abs(coef) == 1 else f"{abs(coef)}{var}"
+    head = body if coef > 0 else f"-{body}"
+    return head + "".join(_fmt_signed(coef, var) for coef, var in parts[1:])
+
+
 def _gen(rng: random.Random) -> dict:
     while True:
         a = rng.randint(2, 5)
@@ -67,6 +82,23 @@ def _gen(rng: random.Random) -> dict:
 
     equation_latex = f"{a}x^2" + _fmt_signed(b, "x") + _fmt_signed(c, "") + " = 0"
 
+    # The same equation written with terms on the right of the equals sign, for
+    # papers that print it un-rearranged (see the module docstring). Drawn *after*
+    # everything else so the stream that fixes a, b and c is untouched and every
+    # seed keeps the numbers it already had.
+    if c == 0:
+        moves = "both"  # "= 0" would already be standard form
+    elif b == 0:
+        moves = "const"
+    else:
+        moves = rng.choice(("const", "both"))
+    if moves == "const":
+        lhs = f"{a}x^2" + _fmt_signed(b, "x")
+        rhs = _rhs_latex([(-c, "")])
+    else:
+        lhs = f"{a}x^2"
+        rhs = _rhs_latex([(-b, "x"), (-c, "")])
+
     return {
         "a": a,
         "b": b,
@@ -75,6 +107,7 @@ def _gen(rng: random.Random) -> dict:
         "root_small": rs,
         "root_large": rl,
         "equation_latex": equation_latex,
+        "equation_unrearranged_latex": f"{lhs} = {rhs}",
     }
 
 
