@@ -1,0 +1,132 @@
+# Generalisation checkpoint — after 2024 (2026-09-25)
+
+Three sittings were transcribed and triaged on 2026-09-13; 2025 M/J was already built. The
+plan agreed after that triage was: **build 2024 as a second weld, read what it forces,
+generalise only those axes, then build 2023 as a *test* of the generalisation rather than a
+third weld.** 2024 is now built. This is the read.
+
+## Where the four papers stand
+
+| paper | marks reached | engine-graded | how |
+|---|---|---|---|
+| 2025 M/J P1 | 150 / 150 | 100 | built for it, generators wired to its shapes |
+| 2025 M/J P2 | 150 / 150 | 69 | as above (its proof block is hand-marked static) |
+| 2024 Nov P1 | 66 / 150 | 54 | stand-ins only, no new generators (e9dd298) |
+| 2024 Nov P2 | 63 / 150 | 29 | as-is + minor + Q3 compound, then stand-ins (9b9d5cc) |
+
+A **stand-in** is an existing generator asking the source slot's skill about its own object.
+Each one's cost is written next to its slot in `worksheets/paper.py`; those comments are the
+specification this document ranks.
+
+What blocks the 171 unreached marks of the 2024 pair:
+
+| blocker | P1 (84) | P2 (87) |
+|---|---|---|
+| new archetype (incl. renderer) | 42 | 39 |
+| composition only | 30 | 24 |
+| resistant (riders, draw-thes) | 8 | 24 |
+| mark arithmetic | 2 | — |
+
+The 2026-09-13 README called composable compounds "the engine-level lever" and read as
+P2-heavy. That does not survive the build: P1 is the more composition-shaped paper, and
+P2's distinguishing block is resistance, which no generator reaches.
+
+## The axes 2024 forced
+
+Marks are what each axis unlocks in the papers we can see. 2024 is measured — a slot either
+filled or it didn't. **2023 is predicted** from its triage tables, so treat it as ±.
+
+| # | axis | size | 2024 | 2023 (pred.) | why now |
+|---|---|---|---|---|---|
+| A | print the un-rearranged form | S per generator | 13 | 8 | the only axis that makes an existing draft **honest**, not just bigger |
+| C | part keys + sub-part pricing | S | 8 | ~14 | the skill is already there and cannot be asked for |
+| B | kind-of-number lifts | S code, **needs a decision** | 21 | 17 | blocks whole questions, cheap once decided |
+| D | solve-for-the-parameters (reverse direction) | M | 23 | ~14 | the one architectural theme 2024 hit in both papers |
+| F | double / compound-angle algebra | M | 9 | ~15 | best marks-per-unit in the new-archetype bucket |
+| E | new shared-stem compounds | L each | ~40 | ~60 | the biggest number and the slowest; 2023 should test whether A–D shrink it |
+| G | renderers: cubic plot, tan curve, ogive | L each | 17 | ~34 | gated on drawing, not on maths |
+
+### A — print the un-rearranged form
+
+The source prints an equation the student must first rearrange: terms on both sides
+(quadratic formula), the radical not isolated (surd equation), the middle term as
+`−k^(x+j)` so the exponent law is its own step. Our generators always print theirs tidied.
+Today each of those slots fills as a stand-in with the extra mark declared hand-marked.
+
+**That declaration is the Q1.1.1 defect again.** A hand-marked mark is honest only if the
+work is on the page, and by their own slot comments three of them are not: 2024 P1 1.1.2
+hand-marks the rearranging, 1.1.4 the exponent split, 1.1.5 the isolation — all of them
+steps our card performs before printing. The axis is a display branch per generator, no new
+maths and no new kind of number, and it converts those marks from paid-for-nothing to
+asked-and-graded.
+
+### C — part keys and sub-part pricing
+
+A slot may not grade more than it prints. `trig_cast_ratios` grades sin, cos **and** tan for
+3 where the source asks one ratio for 2; `stats_one_var` grades six statistics for 6 where
+the source asks the median for 1; `arith_series_sum` grades 3 where 2024 P1 2.1.1 is worth
+2. In every case the maths is exactly right and the card cannot be cut down, because it
+names no parts. The lift is part tags on the verifier steps plus sub-parts on the template —
+the same shape as the work already done for the compounds (a9289f5).
+
+### B — kind-of-number lifts (**your call**)
+
+Per the no-presentation-accidents rule these are decisions, not code changes. The four 2024
+asks, with what each unlocks:
+
+- **fractional common ratio** (geometric r = ½ for radii, ¼ for areas) — 2024 P1 Q3, 10 marks;
+  answers become fractions or decimals.
+- **rational roots in a simultaneous system** (x = 7/2) with the line in `ax + by = c` and a
+  second-degree partner carrying y² and xy — 2024 P1 1.2, 5 marks.
+- **general rational power** (x^(7/3) where we use √x) — 2024 P1 8.1.2, 4 marks.
+- **ratio-form givens in finance** ("the value halves in n years" → 12,5%) — 2024 P1 7.2, 2 marks.
+
+2023 adds a fractional leading coefficient (parabola a = −½, 9 marks), a reciprocal-sum
+system with a fractional root (5) and a cube-root term (3).
+
+### D — solve for the parameters
+
+Our function generators run forwards: given the equation, read the properties off it. The
+papers routinely run backwards — given an excluded domain value, an axis of symmetry and a
+y-intercept, find p, q and a; given a point and a length, find the vertex; given the
+exterior angle, find the interior. 2024 hit this in both papers (P1 Q5 hyperbola, 8; P2 Q4
+circle show-thats, 7; P2 Q9 cyclic quad, 6; P2 8.1 the tower's reverse leg, 2) and it is the
+only axis of the four that is a change in what a generator *is* rather than what it prints.
+
+It is also the axis most likely to pay off beyond the corpus: a stem that fixes an object
+and derives its equation supports both directions from one instance.
+
+### E, F, G — deferred on purpose
+
+New compounds are the largest bucket and the slowest, and the point of testing A–D on 2023
+first is to find out how much of E they dissolve. The double-angle family (F) is one
+archetype serving 2024 P2 5.1.2, 5.2 and 6.3.1 and 2023 P2 5.4 — worth doing early among the
+new archetypes, but it is new maths, not a generalisation. The renderers (G) are gated on
+drawing, and nothing in A–D touches them.
+
+## The honesty surface this build exposed
+
+Across the four papers, **131 marks are declared hand-marked** on generated slots (2025 P1
+50, 2025 P2 49, 2024 P1 12, 2024 P2 20). Each is a claim that the student does work the
+engine cannot grade. `worksheets/audit_marks.py` cannot see this class — it screens verifier
+steps, and a hand-marked mark has no verifier step by definition.
+
+Three are known bad (A, above). The rest are unscreened. The proposal, matching the pattern
+already used for hollow marks and skeleton deviations: **every slot with `marks > auto_marks`
+carries a one-line justification naming the work the hand-mark buys, and an unjustified one
+fails the suite.** Self-cleaning — a slot that becomes fully graded must lose its note. That
+turns a 131-mark blind spot into a list that has been read.
+
+## Proposed order
+
+1. **A** and **C** — both S, no decisions needed, and A removes known-bad marks.
+2. **B** — as soon as the four lifts above are decided.
+3. **D** — one generator first (the hyperbola, which 2024 P1 Q5 and 2023 P2 both want), to
+   find out what a two-direction stem costs before committing the pattern.
+4. **Build 2023 with no further work.** The measurement that matters: 2023's drafts under
+   A–D versus its 2026-09-13 triage. If the axes generalise, 2023 fills well past the 66/63
+   that welding-free stand-ins reached in 2024, and the remaining blockers are E/F/G only.
+5. Only then decide how much of E to build, with a third data point instead of two.
+
+The hand-mark screen can land alongside step 1; it is small and it is what stops step 4 from
+measuring the wrong thing.
