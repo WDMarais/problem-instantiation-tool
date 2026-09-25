@@ -383,12 +383,25 @@ def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
         ("4.2", 4, 3),
         ("4.3", 4, 3),
         ("4.5", 5, 3),
+        ("5.1.3", 4, 1),
         ("6.1.1", 2, None),
         ("6.1.2", 6, None),
         ("7.3.1", 1, 1),
+        ("9.1", 2, 2),
         ("10.1", 6, None),
     ]
     assert not [w for rs in rendered for w in rs.warnings]
+
+
+def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
+    # The P1 sibling of this number is 66 of 150, reached from nothing by stand-ins
+    # alone. Here the same sweep moved 57 to 63: P2's remainder is maths the library
+    # does not do, not compositions it has not been asked for. The two numbers
+    # together are what the generalising pass is being aimed at.
+    rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=0)
+    asked = [rs for rs in rendered if not rs.is_stem]
+    assert sum(rs.slot.marks for rs in asked) == 63
+    assert sum(rs.auto_marks or 0 for rs in asked) == 29
 
 
 def test_draft_papers_stay_off_the_demo_site():

@@ -1697,9 +1697,17 @@ _MJ2025_P2 = PaperSpec(
     ),
 )
 
-# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 57
+# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 63
 # of the source's 150 marks. The rest of the paper is triaged in
 # docs/past-paper-coverage/2024_nov_p2.md ("After part picks").
+#
+# The 2024 P1 pass (e9dd298) filled its draft entirely from STAND-INS — an existing
+# generator asking the source slot's skill about its own object — and the same sweep
+# over this paper adds only 6 marks (5.1.3 and 9.1 below). That asymmetry is the
+# finding, not a shortfall: what stops the rest here is mostly *maths the library
+# does not do* (double angles, a quadratic-in-sin equation, the cosine rule, a tan
+# graph) and riders with no calculate-version, where P1's remainder was mostly
+# composition. The per-item blame is in the coverage doc.
 _NOV2024_P2 = PaperSpec(
     title="Mathematics P2 — Practice (draft)",
     source="2024 November P2 (partial)",
@@ -1769,6 +1777,29 @@ _NOV2024_P2 = PaperSpec(
             problem_id="angle_between_lines",
             auto_marks=3,
         ),
+        # Question 5.1.3 — a COMPOUND pick, and the same lever P1's Q4 used: the
+        # 2025 M/J shared-stem card (cos θ + quadrant) fills another year's
+        # compound-angle item by asking one of its three parts.
+        #
+        # STAND-IN (given): the source's second angle is handed over as a sine plus
+        # a range, so finding its cosine is part of the work; ours is a special
+        # angle read off the table. What survives is the same 4 marks of work —
+        # sin θ by Pythagoras and the quadrant, the expansion, the substitution,
+        # the exact value — so only the final value is engine-graded, as in 2025.
+        #
+        # The source's 5.1.1 and 5.1.2 are OUT. 5.1.1 (cos θ from a point on the
+        # terminal arm, 2) is the skill trig_cast_ratios has, but that card grades
+        # sin, cos AND tan for 3 and names no parts, so it cannot be cut down to a
+        # 2-mark slot — a part-key gap, not a maths one. 5.1.2 wants a double angle,
+        # which nothing in the library does. Note that our stem therefore *gives*
+        # cos θ, which the source makes the student derive in 5.1.1.
+        PaperSlot(
+            "5.1",
+            4,
+            "compound angle — cos(θ ± A) from a given ratio and quadrant",
+            problem_id="trig_given_ratio",
+            parts=(PartPick("compound", 4, "3"),),
+        ),
         # Question 6.1 — compound angles, two hand-marked static pools (see above):
         # 6.1.1 derives one expansion from another, 6.1.2 proves an identity through
         # the reduction formulas and the compound-angle expansions.
@@ -1793,6 +1824,27 @@ _NOV2024_P2 = PaperSpec(
             "period of a trig graph",
             problem_id="trig_graph_analysis",
             parts=("period",),
+        ),
+        # Question 9.1 — a COMPOUND pick from the cyclic-quad chase, one of its two
+        # parts, both value_and_reason and both fully engine-graded.
+        #
+        # STAND-IN (direction): the source gives the exterior angle at C and asks
+        # for the part of  the angle at A that the diagonal AC cuts off; ours gives
+        # the interior angle at A and asks for the exterior angle at C. Same
+        # theorem, same two marks (1 value + 1 reason), read the other way — and
+        # our figure has no diagonal, so the splitting is not asked at all. The
+        # reverse direction is what 9.2 would need as well, so this is one variant
+        # serving two slots when it lands, not two.
+        #
+        # The card's other part (the opposite interior angle) is drawn and unasked
+        # here. That is tolerable on the same terms as P1's Q4: a sibling mode —
+        # the shipped 2025 M/J P2 Q11 — does ask it.
+        PaperSlot(
+            "9",
+            2,
+            "cyclic quad — the exterior angle, with its reason",
+            problem_id="cyclic_quad_opposite_angles",
+            parts=(PartPick("exterior", 2, "1"),),
         ),
         # Question 10.1 — the proportionality-theorem proof (hand-marked, static).
         PaperSlot(
