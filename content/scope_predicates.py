@@ -37,7 +37,10 @@ from content.examples.circumcentre import circumcentre
 from content.examples.cubic_shared_analysis import cubic_shared_analysis
 from content.examples.cubic_stationary_points import cubic_stationary_points
 from content.examples.discriminant_nature import discriminant_nature
-from content.examples.exponential_equation import exponential_equation
+from content.examples.exponential_equation import (
+    exponential_equation,
+    exponential_equation_split,
+)
 from content.examples.exponential_inverse import exponential_inverse
 from content.examples.geometric_sequence import (
     find_missing as geo_seq_find_missing,
@@ -1608,6 +1611,7 @@ PROBLEMS = {
     surd_equation.id: surd_equation,
     nonlinear_simultaneous.id: nonlinear_simultaneous,
     exponential_equation.id: exponential_equation,
+    exponential_equation_split.id: exponential_equation_split,
 }
 
 # problem_id → its in-scope predicate
@@ -1649,6 +1653,9 @@ PREDICATES = {
     surd_equation.id: surd_equation_in_scope,
     nonlinear_simultaneous.id: nonlinear_simultaneous_in_scope,
     exponential_equation.id: exponential_equation_in_scope,
+    # the split variant stores base / b_coef / c_coef with the same meaning — the
+    # equation *after* the exponent is split — so the same predicate re-derives it
+    exponential_equation_split.id: exponential_equation_in_scope,
     hyperbola_properties.id: hyperbola_properties_in_scope,
     parabola_properties.id: parabola_properties_in_scope,
     exponential_inverse.id: exponential_inverse_in_scope,

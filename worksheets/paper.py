@@ -140,6 +140,11 @@ class PaperSlot:
     auto_marks: int | None = None  # engine-graded portion; None → = generator total
     # (a compound slot never sets auto_marks: its parts carry their own)
     parts: tuple[str | PartPick, ...] | None = None  # compound pick; None → all
+    # which presentation of the question to print, where the template offers more
+    # than one (e.g. "unrearranged" — an equation the student must collect to
+    # standard form first). The papers differ on this and it is not cosmetic: the
+    # rearranging is a mark. None → the template's own default.
+    display: str | None = None
 
     def __post_init__(self) -> None:
         if (self.problem_id is None) == (self.static is None):
@@ -155,6 +160,11 @@ class PaperSlot:
                 raise ValueError(
                     f"slot {self.number}: parts, when given, picks at least one"
                 )
+        if self.display is not None and self.static is not None:
+            raise ValueError(
+                f"slot {self.number}: display is meaningless on a static slot — "
+                f"static content is printed as authored"
+            )
         if self.auto_marks is not None:
             if self.static is not None:
                 raise ValueError(
@@ -340,7 +350,8 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
     for slot in spec.slots:
         if slot.problem_id is not None:
             entry = PROBLEMS[slot.problem_id]
-            card = _generate_cards(engine, entry, rng, 1, 1)[0]
+            opts = {"display": slot.display} if slot.display is not None else None
+            card = _generate_cards(engine, entry, rng, 1, 1, template_kwargs=opts)[0]
             gen_marks = _problem_marks(entry.problem)
             if card.subparts:  # compound (shared stem) → expand into stem + sub-slots
                 if slot.auto_marks is not None:
@@ -1893,15 +1904,18 @@ _NOV2024_P1 = PaperSpec(
         # them to apply the zero-product rule to a factorisation they are given.
         # Filling this wants a read-off generator, which is a small archetype we
         # do not have rather than a variant of one we do.
-        # STAND-IN (presentation): the source's equation has terms on both sides,
-        # and rearranging to standard form earns the 3rd and 4th marks. Ours prints
-        # "= 0" already, so 2 of the 4 are hand-marked rather than 1.
+        # Like the source, this prints the equation with terms on the right of the
+        # equals sign, so collecting to standard form is the student's first move
+        # and the first of the two hand marks. It used to print "= 0" and hand-mark
+        # the collecting anyway — a mark for a step the question had already taken
+        # (audit_hand_marks, closed here).
         PaperSlot(
             "1.1.2",
             4,
-            "quadratic — formula, to two decimals",
+            "quadratic — collect to standard form, then the formula",
             problem_id="quadratic_formula",
             auto_marks=2,
+            display="unrearranged",
         ),
         PaperSlot(
             "1.1.3",
@@ -1910,24 +1924,28 @@ _NOV2024_P1 = PaperSpec(
             problem_id="quadratic_inequality",
             auto_marks=3,
         ),
-        # STAND-IN (presentation): the source prints the middle term as −k^(x+j),
-        # so splitting the exponent is itself a graded step before the substitution
-        # u = k^x. Ours prints b·k^x, which skips straight to the substitution.
+        # Like the source, the middle term prints as ±k^(x+j), so splitting the
+        # exponent is a step of its own before the substitution u = k^x — the 5th
+        # mark. It used to use the plain b·k^x sibling and hand-mark the splitting
+        # regardless. Folding needs b = ∓k^j exactly, which constrains the draw,
+        # so this one is a second generator rather than a display option.
         PaperSlot(
             "1.1.4",
             5,
-            "exponential equation — quadratic in a substitution",
-            problem_id="exponential_equation",
+            "exponential equation — split the exponent, then substitute",
+            problem_id="exponential_equation_split",
             auto_marks=4,
         ),
-        # STAND-IN (presentation): the source's radical is not isolated, and
-        # isolating it earns a mark; ours always prints it isolated.
+        # Like the source, the radical is not isolated: isolating it before
+        # squaring is the 4th mark. It used to print √(…) = x + c and hand-mark the
+        # isolating regardless (audit_hand_marks' blind spot, closed here).
         PaperSlot(
             "1.1.5",
             4,
-            "surd equation with an extraneous root",
+            "surd equation — isolate, square, reject the extraneous root",
             problem_id="surd_equation",
             auto_marks=3,
+            display="unrearranged",
         ),
         # STAND-IN (kind of number): the source pairs a line in ax + by = c with a
         # second-degree equation carrying y² and xy terms, and its solution is
