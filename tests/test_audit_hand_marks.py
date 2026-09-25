@@ -1,0 +1,115 @@
+"""
+The hand-mark screen — ``worksheets.audit_hand_marks``.
+
+The other ledger. ``audit_marks`` asks whether the engine's marks are earned;
+this asks whether the marks the engine *cannot* grade are. Both halves rot the
+same two ways, so they are pinned the same two ways:
+
+- **no unreviewed candidates.** A slot whose memo shows less working than it pays
+  for fails until someone reads it and records what the student does for the money.
+- **no stale reviews.** A verdict whose slot is no longer a candidate fails until
+  the note is deleted — the self-cleaning rule the skeleton pin and the hollow-mark
+  screen already use.
+- **the verdicts are true**, as far as they can be checked mechanically: a verdict
+  that says "the work is a drawing" is checked against a slot that really does grade
+  nothing, and the one hollow verdict is checked by looking at what the card prints.
+"""
+
+from __future__ import annotations
+
+from worksheets.audit_hand_marks import (
+    _REVIEWED,
+    _SEEDS,
+    report,
+    rows,
+    stale_reviews,
+    unreviewed,
+)
+from worksheets.paper import DRAFT_PAPERS, PAPERS, build_paper
+
+
+def test_every_thin_memo_has_been_read():
+    assert unreviewed() == [], (
+        "these slots pay more hand marks than their memo shows working for, and "
+        f"carry no verdict in audit_hand_marks._REVIEWED: {unreviewed()}. Read "
+        "them — look at the card and say what the student does for the marks."
+    )
+
+
+def test_no_review_outlives_the_thing_it_describes():
+    assert stale_reviews() == [], (
+        f"these slots carry a verdict but are no longer candidates: "
+        f"{stale_reviews()}. Delete the notes."
+    )
+
+
+def test_the_screen_still_sees_the_papers():
+    # a renamed field or a changed auto_marks default could empty this silently,
+    # and an empty screen reads exactly like a clean one
+    found = rows()
+    assert len(found) > 50
+    assert sum(r.manual_marks for r in found) > 100
+    assert any(r.is_candidate for r in found)
+
+
+def test_the_candidate_set_does_not_wobble_by_seed():
+    # the screen reports the thinnest memo a slot produced over _SEEDS; if a slot
+    # were thin on one draw only, the verdict list would flap between runs. It
+    # doesn't today, and this says so rather than leaving it to luck.
+    papers = {**PAPERS, **DRAFT_PAPERS}
+    per_seed = []
+    for seed in _SEEDS:
+        flagged = set()
+        for pid, spec in papers.items():
+            for rs in build_paper(spec, seed=seed):
+                if rs.is_stem or rs.auto_marks is None:
+                    continue
+                manual = rs.slot.marks - rs.auto_marks
+                if manual > 0 and max(len(rs.memo_steps) - 1, 0) < manual:
+                    flagged.add(f"{pid} {rs.slot.number}")
+        per_seed.append(flagged)
+    assert per_seed[0] == per_seed[1] == per_seed[2]
+
+
+# ── the verdicts, checked against the papers rather than believed ─────────────
+
+
+def test_the_sketch_verdicts_really_do_grade_nothing():
+    # "the work is the drawing" is only honest where the slot grades nothing at
+    # all; a sketch slot that also graded a value would be a different claim
+    by_key = {r.key: r for r in rows()}
+    for key in ("2025_mj_p1 5.3", "2025_mj_p1 9.4", "2025_mj_p2 2.1"):
+        assert by_key[key].auto_marks == 0, key
+        assert not _REVIEWED[key].hollow
+
+
+def test_the_show_that_verdicts_sit_on_show_that_slots():
+    # a show-that never grades its stated result (8baa16a), so auto 0 is the rule
+    # and not a gap — the verdicts say so and the instructions must agree
+    by_key = {r.key: r for r in rows()}
+    for key in ("2025_mj_p1 9.1", "2025_mj_p2 3.5", "2025_mj_p2 4.4", "2025_mj_p2 8.2"):
+        row = by_key[key]
+        assert row.auto_marks == 0, key
+        assert "how that" in row.instruction, row.instruction
+
+
+def test_the_one_hollow_verdict_is_hollow_for_the_reason_it_gives():
+    # it says the rearranging mark has nothing to rearrange. That is a claim about
+    # what the card prints, so read the card: a quadratic already in standard form
+    # with everything on the left and "= 0" on the right.
+    verdict = _REVIEWED["2024_nov_p1 1.1.2"]
+    assert verdict.hollow and verdict.hollow_marks == 1
+    for seed in _SEEDS:
+        for rs in build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=seed):
+            if rs.slot.number != "1.1.2":
+                continue
+            printed = rs.display_math
+            assert printed.rstrip().endswith("= 0"), printed
+            assert printed.count("=") == 1, printed
+
+
+def test_the_report_names_what_has_to_be_read():
+    text = report()
+    assert "131 marks in total" in text
+    assert "CONFIRMED HOLLOW — 1 of 131" in text
+    assert "UNREVIEWED" not in text  # nothing outstanding today
