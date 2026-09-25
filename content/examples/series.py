@@ -21,6 +21,7 @@ import random
 
 import sympy
 
+from content.examples.geometric_sequence import _shrinking_term
 from problem_instantiation_tool.schemas import Problem
 
 _A_RANGE = [a for a in range(-6, 7) if a != 0]
@@ -63,17 +64,28 @@ arithmetic_series_sum = Problem(
 
 
 def _gen_geo_series_finite(rng: random.Random) -> dict:
-    a = rng.choice(_A_RANGE)
-    r = rng.choice([2, 3])
-    n = rng.randint(5, 9)
-    # a(rⁿ−1)/(r−1): for r=2 the divisor is 1; for r=3, rⁿ−1 is even → integral.
-    total = a * (r**n - 1) // (r - 1)
+    if rng.random() < 0.5:
+        a = rng.choice(_A_RANGE)
+        r = rng.choice([2, 3])
+        n = rng.randint(5, 9)
+        # a(rⁿ−1)/(r−1): for r=2 the divisor is 1; for r=3, rⁿ−1 is even → integral.
+        total = sympy.Integer(a * (r**n - 1) // (r - 1))
+    else:
+        # A shrinking series — the papers' "sum of the areas" shape. Writing
+        # a = u·qⁿ⁻¹⁻ᵗ leaves Sₙ = u(qⁿ − 1)/(qᵗ(q − 1)), so the denominator is
+        # bounded by t rather than by n. See geometric_sequence._shrinking_term.
+        while True:
+            n = rng.randint(4, 6)
+            a, r, _ = _shrinking_term(rng, n)
+            if a <= 500:
+                break
+        total = sympy.nsimplify(sympy.Rational(a) * (1 - r**n) / (1 - r))
     return {
         "a": a,
         "r": r,
         "n": n,
         "variant": f"geo_sum:{a}:{r}:{n}",
-        "answer": sympy.Integer(total),
+        "answer": total,
     }
 
 

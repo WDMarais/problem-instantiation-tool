@@ -178,15 +178,18 @@ def template_geo_find_term(
 ) -> ProblemCard:
     a, r, nt, ans = params["a"], params["r"], params["n_target"], params["answer"]
     t1, t2, t3 = a, a * r, a * r * r
+    # r and the term are rational on a shrinking sequence, so both go through
+    # sympy.latex — "1/2" would print as a slash where the page wants a fraction
+    r_l, ans_l = sympy.latex(sympy.sympify(r)), sympy.latex(sympy.sympify(ans))
     if detail == "full":
         steps = [
-            rf"a = {a}, \quad r = {r}",
+            rf"a = {a}, \quad r = {r_l}",
             r"T_n = a \cdot r^{\,n-1}",
-            rf"T_{{{nt}}} = ({a})({r})^{{{nt}-1}}",
-            rf"T_{{{nt}}} = {ans}",
+            rf"T_{{{nt}}} = ({a})\left({r_l}\right)^{{{nt}-1}}",
+            rf"T_{{{nt}}} = {ans_l}",
         ]
     else:
-        steps = [rf"T_{{{nt}}} = ({a})({r})^{{{nt}-1}} = {ans}"]
+        steps = [rf"T_{{{nt}}} = ({a})\left({r_l}\right)^{{{nt}-1}} = {ans_l}"]
     return ProblemCard(
         instruction=(
             rf"Calculate the ${nt}^{{\text{{th}}}}$ term, $T_{{{nt}}}$, "
@@ -516,17 +519,20 @@ def template_arith_series_sum(params: dict, detail: str = "full") -> ProblemCard
 def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCard:
     a, r, n, ans = params["a"], params["r"], params["n"], params["answer"]
     t1, t2, t3 = a, a * r, a * r * r
+    # both are rational on a shrinking series (see _gen_geo_series_finite)
+    r_l, ans_l = sympy.latex(sympy.sympify(r)), sympy.latex(sympy.sympify(ans))
     if detail == "full":
         steps = [
-            rf"a = {a}, \quad r = {r}, \quad n = {n}",
+            rf"a = {a}, \quad r = {r_l}, \quad n = {n}",
             r"S_n = \frac{a\left(r^{\,n} - 1\right)}{r - 1}",
-            rf"S_{{{n}}} = \frac{{({a})\left({r}^{{{n}}} - 1\right)}}{{{r} - 1}}",
-            rf"S_{{{n}}} = {ans}",
+            rf"S_{{{n}}} = \frac{{({a})\left(\left({r_l}\right)^{{{n}}} - 1\right)}}"
+            rf"{{{r_l} - 1}}",
+            rf"S_{{{n}}} = {ans_l}",
         ]
     else:
         steps = [
             r"S_n = \frac{a\left(r^{\,n} - 1\right)}{r - 1}",
-            rf"S_{{{n}}} = {ans}",
+            rf"S_{{{n}}} = {ans_l}",
         ]
     return ProblemCard(
         instruction=(
@@ -633,16 +639,26 @@ def template_geo_find_missing(params: dict, detail: str = "full") -> ProblemCard
 def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
     a, r, target, ans = params["a"], params["r"], params["target"], params["answer"]
     t1, t2, t3 = a, a * r, a * r * r
+    # r and the target are rational on a shrinking sequence, so the ratio
+    # target/a is a Rational division — floor division silently gave 0 there
+    r_l, target_l = sympy.latex(sympy.sympify(r)), sympy.latex(sympy.sympify(target))
+    quotient = sympy.latex(sympy.Rational(target, a))
     if detail == "full":
         steps = [
-            rf"a = {a}, \quad r = {r}",
-            rf"T_n = ({a})({r})^{{\,n-1}} = {target}",
-            rf"({r})^{{\,n-1}} = {target // a} \;\Rightarrow\; n = {ans}",
+            rf"a = {a}, \quad r = {r_l}",
+            rf"T_n = ({a})\left({r_l}\right)^{{\,n-1}} = {target_l}",
+            rf"\left({r_l}\right)^{{\,n-1}} = {quotient}"
+            rf" \;\Rightarrow\; n = {ans}",
         ]
     else:
-        steps = [rf"({a})({r})^{{\,n-1}} = {target} \;\Rightarrow\; n = {ans}"]
+        steps = [
+            rf"({a})\left({r_l}\right)^{{\,n-1}} = {target_l}"
+            rf" \;\Rightarrow\; n = {ans}"
+        ]
     return ProblemCard(
-        instruction=rf"Which term of the geometric sequence is equal to ${target}$?",
+        instruction=(
+            rf"Which term of the geometric sequence is equal to ${target_l}$?"
+        ),
         display_math=_seq_display([t1, t2, t3]),
         worked_steps=steps,
     )

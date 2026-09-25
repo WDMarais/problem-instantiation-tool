@@ -1967,11 +1967,12 @@ _NOV2024_P1 = PaperSpec(
         # as its given.
         #
         # Question 3 — the source is one context (circles whose radii halve) asked
-        # three ways. These three are STAND-INS (kind of number + context): bare
-        # geometric sequences with our integer ratios, where the source's r = 1/2
-        # for radii and 1/4 for areas. The skills asked are exactly ours; what is
-        # lost is the shared stem and the radius↔area↔diameter conversions, which
-        # are where the source's extra marks live.
+        # three ways. The shrinking ratio is now in the library (agreed 2026-09-25),
+        # so these draw r = 1/2, 1/3 or 1/4 half the time and their answers are
+        # rational, as the source's are. They remain STAND-INS for the *context*:
+        # bare sequences rather than one shared stem of circles, so the
+        # radius↔area↔diameter conversions — where the source's extra marks live —
+        # are still not asked.
         PaperSlot(
             "3.1",
             2,

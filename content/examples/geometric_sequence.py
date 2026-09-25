@@ -26,6 +26,24 @@ _n = sympy.Symbol("n")
 _A_RANGE = [a for a in range(-6, 7) if a != 0]
 _R_RANGE = [-3, -2, 2, 3]  # integer ratios, |r| ≥ 2, guards r ∉ {0, 1}
 
+# Shrinking ratios. The papers ask these as contexts — radii that halve, areas
+# that quarter — and the terms are then rational rather than integer, which is a
+# different *kind* of number and so a deliberate widening (asked and agreed
+# 2026-09-25), not a range tweak. Only reciprocals: with a ratio like 2/3 either
+# the first term or the answer carries a three-figure denominator, which no paper
+# prints.
+_SHRINK_DENOMS = (2, 3, 4)
+
+
+def _shrinking_term(rng: random.Random, n: int) -> tuple[int, sympy.Rational, int]:
+    """Draw ``(a, r, denom_powers)`` for a shrinking sequence whose nth term stays
+    printable: ``a = u·qⁿ⁻¹⁻ᵗ`` puts exactly ``t`` powers of q under the answer, so
+    Tₙ = u/qᵗ with t ≤ 2 — a whole number, a half, a quarter, a ninth."""
+    q = rng.choice(_SHRINK_DENOMS)
+    t = rng.randint(0, 2)
+    u = rng.randint(1, 6)
+    return u * q ** (n - 1 - t), sympy.Rational(1, q), t
+
 
 # ---------------------------------------------------------------------------
 # 1. nth_term_formula — write the general term Tₙ = a·r^(n-1)
@@ -62,9 +80,13 @@ nth_term_formula = Problem(
 
 
 def _gen_find_term(rng: random.Random) -> dict:
-    a = rng.choice(_A_RANGE)
-    r = rng.choice([2, 3])  # positive-only keeps the printed term modest
-    n_target = rng.randint(4, 7)
+    if rng.random() < 0.5:
+        n_target = rng.randint(4, 7)
+        a = rng.choice(_A_RANGE)
+        r = rng.choice([2, 3])  # positive-only keeps the printed term modest
+    else:
+        n_target = rng.randint(4, 6)  # the first term is a·qⁿ⁻¹, so keep n modest
+        a, r, _ = _shrinking_term(rng, n_target)
     return {
         "a": a,
         "r": r,
@@ -122,9 +144,16 @@ find_missing = Problem(
 
 
 def _gen_find_n(rng: random.Random) -> dict:
-    a = rng.choice([1, 2, 3])
-    r = rng.choice([2, 3])
-    n_target = rng.randint(5, 8)
+    if rng.random() < 0.5:
+        a = rng.choice([1, 2, 3])
+        r = rng.choice([2, 3])
+        n_target = rng.randint(5, 8)
+    else:
+        while True:  # a = u·qⁿ⁻¹⁻ᵗ, so hold the printed first term down
+            n_target = rng.randint(4, 6)
+            a, r, _ = _shrinking_term(rng, n_target)
+            if a <= 500:
+                break
     return {
         "a": a,
         "r": r,

@@ -258,8 +258,9 @@ def quad_seq_find_n_in_scope(instance: ProblemInstance) -> list[str]:
 _ARITH_FIND_N_RANGE = (5, 50)  # arith_seq_find_n: answer index n in [5, 50]
 _ARITH_MISS_D_BOUND = 10  # find_missing / from_two_terms share the arith |d| ≤ 10 band
 _ARITH_FROM2T_A_BOUND = 15  # arith_seq_from_two_terms: first term a in [−15, 15]
-_GEO_FIND_N_RANGE = (5, 8)  # geo_seq_find_n: answer index n in [5, 8]
+_GEO_FIND_N_RANGE = (4, 8)  # geo_seq_find_n: answer index n (4 on a shrinking draw)
 _GEO_R_ABS = (2, 3)  # geometric ratio magnitude |r| in {2, 3}
+_GEO_SHRINK_Q_MAX = 4  # ... or a reciprocal 1/q, q up to 4 (radii halve, areas quarter)
 _ASERIES_A_RANGE = (1, 10)  # arith_series_find_n: first term a in [1, 10]
 _ASERIES_D_RANGE = (1, 6)  # ... difference d in [1, 6]  (a>0, d>0 ⇒ unique positive n)
 _ASERIES_N_RANGE = (5, 12)  # ... answer number-of-terms n in [5, 12]
@@ -351,27 +352,27 @@ def geo_find_n_in_scope(instance: ProblemInstance) -> list[str]:
     p = instance.params
     t1, t2, t3, target = p["t1"], p["t2"], p["t3"], p["target"]
     reasons: list[str] = []
-    if t1 == 0:
+    if t1 == 0 or t2 == 0:
         reasons.append("first term 0: not a geometric sequence")
         return reasons
-    if t2 % t1 != 0 or (t2 and t3 % t2 != 0):
-        reasons.append(f"terms {t1}, {t2}, {t3} have a non-integer ratio")
-        return reasons
-    r = t2 // t1
-    if t2 == 0 or t3 // t2 != r:
+    # Rational throughout: the ratio may be a reciprocal (a shrinking sequence),
+    # where integer division silently reports r = 0 and every check passes.
+    r = sympy.Rational(t2, t1)
+    if sympy.Rational(t3, t2) != r:
         reasons.append(f"terms {t1}, {t2}, {t3} are not geometric")
         return reasons
     r_lo, r_hi = _GEO_R_ABS
-    if not (r_lo <= abs(r) <= r_hi):
-        reasons.append(f"ratio r={r} outside |r| in [{r_lo}, {r_hi}]")
+    shrink_ok = r > 0 and (1 / r).is_Integer and 2 <= 1 / r <= _GEO_SHRINK_Q_MAX
+    if not (r.is_Integer and r_lo <= abs(r) <= r_hi) and not shrink_ok:
+        reasons.append(
+            f"ratio r={r} is neither an integer with |r| in [{r_lo}, {r_hi}] nor "
+            f"a reciprocal 1/q with q up to {_GEO_SHRINK_Q_MAX}"
+        )
         return reasons
-    if target % t1 != 0:
-        reasons.append(f"target {target} is not t1·rᵏ: no term equals it")
-        return reasons
-    quotient = target // t1
+    quotient = sympy.Rational(target, t1)
     n_minus_1 = 0
-    while quotient % r == 0 and abs(quotient) > 1:
-        quotient //= r
+    while quotient != 1 and n_minus_1 <= _GEO_FIND_N_RANGE[1]:
+        quotient /= r
         n_minus_1 += 1
     if quotient != 1:
         reasons.append(
