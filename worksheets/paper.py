@@ -1982,11 +1982,20 @@ _NOV2024_P1 = PaperSpec(
             auto_marks=4,
         ),
         # 1.3 (telescoping product, 3) is a gap — no archetype.
-        # Question 2 is wholly out: 2.1.1 wants a 2-mark weighting of
-        # arith_series_sum, whose verifier grades 3, and a slot may not grade more
-        # than it is worth; 2.1.2 needs sigma-expression equivalence; 2.2 gives the
-        # first-difference sequence, which no quadratic-sequence generator accepts
-        # as its given.
+        # 2.1.1 — the source states a and d in words and prices the sum at 2.
+        # arith_series_sum grades its one answer for 3, so this slot sets the
+        # answer's price (a single answer has no part to cut).
+        PaperSlot(
+            "2.1.1",
+            2,
+            "arithmetic — series sum from a stated first term and difference",
+            problem_id="arith_series_sum",
+            auto_marks=2,
+            display="stated",
+        ),
+        # The rest of Question 2 is out: 2.1.2 needs sigma-expression
+        # equivalence; 2.2 gives the first-difference sequence, which no
+        # quadratic-sequence generator accepts as its given.
         #
         # Question 3 — the source is one context (circles whose radii halve) asked
         # three ways. The shrinking ratio is now in the library (agreed 2026-09-25),
