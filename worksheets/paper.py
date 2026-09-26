@@ -124,7 +124,9 @@ class PaperSlot:
     ``auto_marks``; the remainder (``marks − auto_marks``) is manual marks, rendered
     honestly as such. A declared ``auto_marks`` must equal the generator's canonical
     total (it's a checkable claim about verifier coverage) and cannot exceed
-    ``marks`` — build_paper enforces both. Leaving it ``None`` on a slot whose marks
+    ``marks`` — build_paper enforces both. The one exception is a card that grades
+    a single answer: a cheaper slot may price it lower (1 or more), since there is
+    no part to cut. Leaving it ``None`` on a slot whose marks
     match the generator is the common, fully-covered case; leaving it ``None`` on a
     *divergent* slot is a loud, unacknowledged calibration gap (project house rule:
     never silently reconciled).
@@ -272,6 +274,23 @@ def _picked_marks(problem, slot) -> int:
     )
 
 
+def _prices_single_answer(problem, slot, gen_marks: int) -> bool:
+    """Whether ``slot.auto_marks`` prices ``problem``'s one graded answer below its
+    own total — e.g. a series sum the library grades for 3, asked in a 2-mark slot.
+    With one answer there is nothing to cut, so the slot sets what the answer is
+    worth. Several answers are a part pick, not a price, and a price is never
+    raised. Raises for a single answer priced at nothing."""
+    spec = problem.verifier_spec
+    if isinstance(spec, list) and len(spec) != 1:
+        return False
+    if slot.auto_marks == 0:
+        raise ValueError(
+            f"slot {slot.number}: {slot.problem_id} grades a single answer, which "
+            f"auto_marks=0 would price at nothing — leave it off the paper instead"
+        )
+    return slot.auto_marks < gen_marks
+
+
 def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
     """Expand one compound (shared-stem) slot into a stem RenderedSlot (instruction +
     diagram, no marks) followed by one RenderedSlot per sub-part, all from the single
@@ -371,7 +390,11 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                 )
             warn = None
             if slot.auto_marks is not None:
-                if gen_marks is not None and slot.auto_marks != gen_marks:
+                if (
+                    gen_marks is not None
+                    and slot.auto_marks != gen_marks
+                    and not _prices_single_answer(entry.problem, slot, gen_marks)
+                ):
                     raise ValueError(
                         f"slot {slot.number}: auto_marks {slot.auto_marks} ≠ "
                         f"generator's canonical total {gen_marks} "
