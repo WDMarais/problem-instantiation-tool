@@ -81,6 +81,28 @@ def test_false_auto_marks_claim_raises():
         build_paper(spec, seed=0)
 
 
+def test_a_slot_prices_a_single_answer_below_its_total():
+    # arith_series_sum grades one answer for 3; a 2-mark slot asks the same
+    # answer, and the slot, not the card, sets what it is worth
+    spec = _spec(PaperSlot("1", 2, "t", problem_id="arith_series_sum", auto_marks=2))
+    rs = build_paper(spec, seed=0)[0]
+    assert (rs.auto_marks, rs.manual_marks, rs.warnings) == (2, 0, [])
+
+
+def test_a_slot_cannot_price_a_single_answer_at_nothing():
+    spec = _spec(PaperSlot("1", 2, "t", problem_id="arith_series_sum", auto_marks=0))
+    with pytest.raises(ValueError, match="single answer"):
+        build_paper(spec, seed=0)
+
+
+def test_a_slot_cannot_reprice_a_card_with_several_answers():
+    # trig_cast_ratios grades sin, cos and tan for 1 each: which one would the
+    # 2 marks pay for? That is a part pick, not a price.
+    spec = _spec(PaperSlot("1", 2, "t", problem_id="trig_cast_ratios", auto_marks=2))
+    with pytest.raises(ValueError, match="canonical total"):
+        build_paper(spec, seed=0)
+
+
 def test_auto_marks_on_a_compound_slot_raises():
     # a compound's engine-graded marks come from its parts, so a slot-level claim
     # would be ignored; declaring one is a misconfiguration, not a no-op
