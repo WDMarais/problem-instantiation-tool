@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import unicodedata
 from collections.abc import Callable
+from decimal import Decimal
+from fractions import Fraction
 from typing import Any
 
 import sympy
@@ -266,6 +268,51 @@ def _extract_student_set(value: Any) -> frozenset:
     return frozenset({value})
 
 
+def _exact_rational(value: Any) -> sympy.Rational | None:
+    """The exact rational ``value`` denotes, or None if it does not denote one.
+
+    A terminating decimal is read through its *printed* digits, so 3.5 becomes
+    7/2 rather than the binary float's true expansion. A surd, a symbol, a word
+    and a non-terminating decimal all return None and stay matched exactly.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, sympy.Integer)):
+        return sympy.Integer(int(value))
+    if isinstance(value, sympy.Rational):
+        return value
+    if isinstance(value, (float, Decimal, sympy.Float)):
+        return sympy.Rational(str(value))
+    if isinstance(value, Fraction):
+        return sympy.Rational(value.numerator, value.denominator)
+    if isinstance(value, str):
+        try:
+            parsed = sympy.sympify(value.strip())
+        except (sympy.SympifyError, SyntaxError, TypeError, ValueError):
+            return None
+        if isinstance(parsed, sympy.Float):
+            return sympy.Rational(str(parsed))
+        return parsed if isinstance(parsed, sympy.Rational) else None
+    return None
+
+
+def _set_element_key(value: Any) -> Any:
+    """Hashable match key for one ``set_equality`` element.
+
+    The set graders match by hash — that is what lets partial credit be counted
+    as the size of the intersection — and hashing is exact, so 3.5 and
+    ``Rational(7, 2)`` are the same number but neither equal nor alike-hashed.
+    Every element that denotes a rational is therefore keyed by its reduced
+    numerator and denominator, and a tuple is keyed coordinate-wise, so an (x, y)
+    pair with a rational coordinate is gradable from a calculator decimal.
+    Anything else is returned untouched and still matched exactly.
+    """
+    if isinstance(value, tuple):
+        return tuple(_set_element_key(v) for v in value)
+    q = _exact_rational(value)
+    return ("q", q.p, q.q) if q is not None else value
+
+
 def _as_solution_set(value: Any) -> sympy.Set:
     """Coerce an answer into a SymPy ``Set`` for ``set_solution`` grading.
 
@@ -416,8 +463,10 @@ def _rate_submitted_step(
         return MistakeType.computation_error, 0
 
     if kind == "set_equality":
-        student_set = _extract_student_set(student_value)
-        canonical_set = frozenset(spec.canonical)
+        student_set = frozenset(
+            _set_element_key(v) for v in _extract_student_set(student_value)
+        )
+        canonical_set = frozenset(_set_element_key(v) for v in spec.canonical)
         if student_set == canonical_set:
             return MistakeType.correct, spec.marks_possible
         if spec.partial_credit and spec.marks_possible > 1:
