@@ -89,8 +89,10 @@ class CorpusAnchor(BaseModel):
     independent generate-and-grade mechanism, never a source we copy from
     (project corpus-provenance rule). ``memo_value`` (with ``inputs``) lets a
     test reproduce the real answer from the exam's given numbers and fail if our
-    engine ever drifts off it. ``marks`` is the paper's part-mark, cross-checked
-    against the verifier's own marks so the two can't silently diverge.
+    engine ever drifts off it. ``marks`` is the paper's headline mark for the
+    item. The verifier may grade less than that, with the remainder marked by
+    hand, but never more: the same rule as a paper slot, which may not grade
+    more than it prints.
     """
 
     paper: str  # citation, e.g. "2023 Nov P1"
