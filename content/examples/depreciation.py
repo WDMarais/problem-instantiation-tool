@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import math
 import random
+from fractions import Fraction
 
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
@@ -223,6 +224,63 @@ depreciation_to_zero = Problem(
         marks=2,
         memo_value=5,  # n = 1/0,2 = 5 years
         inputs={"rate": 20},
+    ),
+)
+
+
+# ---------------------------------------------------------------------------
+# 4. depreciation_rate_ratio — the rate from a fraction of the price, no rands
+# ---------------------------------------------------------------------------
+#
+# The papers also give the straight-line rate as a ratio — "the value halves in
+# four years" — with no amount of money anywhere (2024 Nov P1 7.2, memo 12,5%).
+# P cancels, so i = (1 − k)/n where k is the fraction of the price that remains.
+# The given is a fraction, which is the widening agreed 2026-09-25.
+#
+# The rate menu does not apply: it exists to keep P·r·n/100 a whole rand, and
+# there are no rands here. So k and n are drawn directly and the rate is whatever
+# they give, kept only when it terminates within two decimals — which drops the
+# thirds on its own (they recur). Half the time the fraction *lost* is given
+# instead, so that 1 − k is the student's step rather than ours.
+
+_REMAINING = tuple(
+    Fraction(a, d) for d in (2, 4, 5, 8, 10) for a in range(1, d) if math.gcd(a, d) == 1
+)
+_RATIO_YEARS = range(2, 11)
+
+
+def _gen_depr_rate_ratio(rng: random.Random) -> dict:
+    while True:
+        remaining = rng.choice(_REMAINING)
+        n = rng.choice(_RATIO_YEARS)
+        rate = 100 * (1 - remaining) / n
+        if (rate * 100).denominator == 1:
+            break
+    given_as = rng.choice(("remaining", "lost"))
+    return {
+        "remaining": remaining,
+        "years": n,
+        "given_as": given_as,
+        "model": "straight_line",
+        # the percentage rate; a whole one stays an int so it prints as "20%"
+        "answer": int(rate) if rate.denominator == 1 else float(rate),
+        "variant": f"depr_ratio:{remaining}:{n}:{given_as}",
+    }
+
+
+depreciation_rate_ratio = Problem(
+    id="finance_depreciation_rate_ratio",
+    type_id="financial_maths",
+    name="Straight-line depreciation rate from a fraction of the price  i = (1 − k)/n",
+    artifact_type="practice",
+    problem_spec=_gen_depr_rate_ratio,
+    verifier_spec={"kind": "numeric_equality", "marks_possible": 2, "tolerance": 0.01},
+    corpus_anchor=CorpusAnchor(
+        paper="2024 Nov P1",
+        question="7.2",
+        marks=2,
+        memo_value=12.5,
+        inputs={"remaining_num": 1, "remaining_den": 2, "years": 4},
     ),
 )
 

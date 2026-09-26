@@ -100,6 +100,15 @@ All four agreed 2026-09-25. Progress:
   quarters, never ½), so both need the rewrite. The memo's rewrite and derivative lines are
   built term by term, because sympy prints x⁻² back as a quotient — which would hide the very
   line the hand mark pays for.
+- **ratio-form finance givens — done.** `finance_depreciation_rate_ratio`: the fraction
+  kept (or, half the time, the fraction lost) over n years, no rands. The rate menu turned
+  out to hold 12,5 already; what it could not do is serve this form, because it exists to
+  keep P·r·n/100 a whole rand. Drawing the fraction and the years directly gives 23 distinct
+  rates where the menu gave 9.
+
+Axis B's four 2024 lifts are closed. The 2024 P1 draft's totals do not move — each of the
+four slots was already counted as a stand-in — but 1.2, 3, 7.2 and 8.1.2 now ask the
+source's own question.
 
 ### D — solve for the parameters
 

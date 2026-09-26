@@ -38,6 +38,7 @@ from content.examples.counting_arrangements import (
 from content.examples.cubic_stationary_points import cubic_stationary_points
 from content.examples.depreciation import (
     depreciation_rate,
+    depreciation_rate_ratio,
     depreciation_to_zero,
 )
 from content.examples.derivative_first_principles import derivative_first_principles
@@ -89,6 +90,7 @@ ANCHORED = [
     pv_annuity_n,
     pv_annuity_total_interest,
     depreciation_rate,
+    depreciation_rate_ratio,
     depreciation_to_zero,
     quadratic_inequality,
     surd_equation,
@@ -197,6 +199,9 @@ _RECOMPUTE = {
     "finance_pv_annuity_total_interest": _rc_pv_total_interest,
     "finance_depreciation_rate": _rc_depreciation_rate,
     "finance_depreciation_to_zero": _rc_depreciation_to_zero,
+    "finance_depreciation_rate_ratio": lambda d: (
+        100 * (1 - d["remaining_num"] / d["remaining_den"]) / d["years"]
+    ),
 }
 
 

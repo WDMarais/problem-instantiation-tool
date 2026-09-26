@@ -86,6 +86,7 @@ from content.examples.cyclic_quad_opposite_angles import (
 from content.examples.depreciation import (
     depreciation_amount,
     depreciation_rate,
+    depreciation_rate_ratio,
     depreciation_to_zero,
 )
 from content.examples.derivative_first_principles import derivative_first_principles
@@ -365,6 +366,7 @@ from worksheets.templates.finance import (
     template_compound_rate,
     template_depreciation_amount,
     template_depreciation_rate,
+    template_depreciation_rate_ratio,
     template_depreciation_to_zero,
     template_effective_rate,
     template_effective_to_nominal,
@@ -786,6 +788,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     depreciation_rate.id: WorksheetEntry(
         problem=depreciation_rate,
         template=template_depreciation_rate,
+    ),
+    depreciation_rate_ratio.id: WorksheetEntry(
+        problem=depreciation_rate_ratio,
+        template=template_depreciation_rate_ratio,
     ),
     depreciation_to_zero.id: WorksheetEntry(
         problem=depreciation_to_zero,

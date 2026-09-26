@@ -2038,15 +2038,12 @@ _NOV2024_P1 = PaperSpec(
             "compound interest — quarterly compounding",
             problem_id="finance_compound_periodic_amount",
         ),
-        # STAND-IN (presentation + kind of number): the source states the
-        # depreciation as a ratio ("halves in n years") and its answer is 12,5%.
-        # Ours states rand amounts and draws its rate from a fixed menu. Same
-        # straight-line rearrangement.
+        # The source's form: the loss given as a fraction of the price, no rands.
         PaperSlot(
             "7.2",
             2,
             "straight-line depreciation — the annual rate",
-            problem_id="finance_depreciation_rate",
+            problem_id="finance_depreciation_rate_ratio",
         ),
         # 7.3.1 fits as a flat card. In the source it shares a loan stem with
         # 7.3.2, which needs an outstanding-balance chain the library does not

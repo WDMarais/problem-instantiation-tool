@@ -6,6 +6,7 @@ rates, future- and present-value annuities, and depreciation.
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 
 from worksheets.cards import (
     ProblemCard,
@@ -451,6 +452,37 @@ def template_depreciation_rate(params: dict, detail: str = "full") -> ProblemCar
         instruction=(
             f"A {_rand(p, 0)} asset depreciates on a straight-line basis to "
             f"{_rand(a)} after {n} years. Determine the annual depreciation rate."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else [rf"r = {_numtex(ans)}\%"],
+    )
+
+
+def _frac_tex(q) -> str:
+    return rf"\tfrac{{{q.numerator}}}{{{q.denominator}}}"
+
+
+def template_depreciation_rate_ratio(params: dict, detail: str = "full") -> ProblemCard:
+    k, n, ans = params["remaining"], params["years"], params["answer"]
+    lost = 1 - k
+    if params["given_as"] == "lost":
+        given = f"loses ${_frac_tex(lost)}$ of its purchase price over {n} years"
+        setup = rf"A = P - {_frac_tex(lost)}P = {_frac_tex(k)}P"
+    elif k == Fraction(1, 2):
+        given = f"halves in value over {n} years"
+        setup = r"A = \tfrac{1}{2}P"
+    else:
+        given = f"is worth ${_frac_tex(k)}$ of its purchase price after {n} years"
+        setup = rf"A = {_frac_tex(k)}P"
+    full = [
+        setup,
+        rf"{_frac_tex(k)}P = P(1 - i\times {n})",
+        rf"i = \frac{{1 - {_frac_tex(k)}}}{{{n}}} \;\Rightarrow\; r = {_numtex(ans)}\%",
+    ]
+    return ProblemCard(
+        instruction=(
+            f"An asset depreciating on a straight-line basis {given}. "
+            "Determine the annual depreciation rate."
         ),
         display_math="",
         worked_steps=full if detail == "full" else [rf"r = {_numtex(ans)}\%"],
