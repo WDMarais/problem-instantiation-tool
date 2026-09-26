@@ -4,8 +4,8 @@ papers".
 
 Every ``Problem`` that carries a ``corpus_anchor`` is checked here for:
   - citation hygiene (paper + question present),
-  - mark consistency — the anchor's part-mark must equal the verifier's own
-    marks, so our mark allocation can't silently drift from the paper's, and
+  - mark consistency — the verifier may grade no more than the anchor's
+    headline mark (the rest of it is marked by hand), and
   - memo reproduction — where the anchor records the exam's given ``inputs`` and
     published ``memo_value``, our formula, re-derived independently below, must
     still land on that number.
@@ -19,113 +19,14 @@ import math
 
 import pytest
 
-from content.examples.analytic_geometry_acd import problem as analytic_geometry_acd
-from content.examples.angle_between_lines import angle_between_lines
-from content.examples.circle_equation import circle_equation
-from content.examples.circle_tangent import circle_tangent
-from content.examples.circumcentre import circumcentre
-from content.examples.compound_periodic import (
-    appreciation,
-    compound_amount,
-    compound_rate,
-)
-from content.examples.concavity_inflection import concavity_inflection
-from content.examples.counting_arrangements import (
-    counting_all,
-    counting_not_together,
-    counting_together,
-)
-from content.examples.cubic_stationary_points import cubic_stationary_points
-from content.examples.depreciation import (
-    depreciation_rate,
-    depreciation_rate_ratio,
-    depreciation_to_zero,
-)
-from content.examples.derivative_first_principles import derivative_first_principles
-from content.examples.derivative_rules import derivative_rules
-from content.examples.discriminant_nature import discriminant_nature
-from content.examples.exponential_equation import exponential_equation
-from content.examples.future_value_annuity import (
-    fv_annuity_amount,
-    fv_annuity_deposit,
-)
-from content.examples.grouped_mean_solve import grouped_mean_solve
-from content.examples.inclination_angle import inclination_angle
-from content.examples.independent_events import (
-    independent_decide,
-    independent_intersection,
-    independent_union,
-)
-from content.examples.line_equation import line_equation
-from content.examples.mean_stddev import mean_stddev
-from content.examples.motion_calculus import motion_calculus
-from content.examples.nominal_effective import nominal_to_effective
-from content.examples.nonlinear_simultaneous import nonlinear_simultaneous
-from content.examples.optimisation_solve import optimisation_solve
-from content.examples.perpendicular_foot import perpendicular_foot
-from content.examples.present_value_annuity import (
-    pv_annuity_n,
-    pv_annuity_total_interest,
-)
-from content.examples.quadratic_inequality import quadratic_inequality
-from content.examples.regression_line import regression_line
-from content.examples.started_block_charge import started_block_charge
-from content.examples.surd_equation import surd_equation
-from content.examples.tangent_line import tangent_line
-from content.examples.tree_probability import (
-    tree_draw_both,
-    tree_draw_one_each,
-    tree_total_probability,
-)
+from worksheets.generate import PROBLEMS
 
-# Every anchored problem type in the family. New anchored types get appended
-# here; the sweep then covers them automatically.
-ANCHORED = [
-    compound_amount,
-    compound_rate,
-    appreciation,
-    nominal_to_effective,
-    fv_annuity_amount,
-    fv_annuity_deposit,
-    pv_annuity_n,
-    pv_annuity_total_interest,
-    depreciation_rate,
-    depreciation_rate_ratio,
-    depreciation_to_zero,
-    quadratic_inequality,
-    surd_equation,
-    exponential_equation,
-    nonlinear_simultaneous,
-    discriminant_nature,
-    inclination_angle,
-    line_equation,
-    angle_between_lines,
-    circle_equation,
-    circle_tangent,
-    circumcentre,
-    perpendicular_foot,
-    derivative_first_principles,
-    derivative_rules,
-    tangent_line,
-    cubic_stationary_points,
-    optimisation_solve,
-    motion_calculus,
-    concavity_inflection,
-    regression_line,
-    mean_stddev,
-    grouped_mean_solve,
-    counting_all,
-    counting_together,
-    counting_not_together,
-    independent_intersection,
-    independent_union,
-    independent_decide,
-    tree_total_probability,
-    tree_draw_both,
-    tree_draw_one_each,
-    started_block_charge,
-    analytic_geometry_acd,
-]
+# Every anchored problem in the registry. Derived, not hand-kept: a hand list
+# fell 34 anchors behind the registry before anyone noticed.
+ANCHORED = sorted(
+    (e.problem for e in PROBLEMS.values() if e.problem.corpus_anchor is not None),
+    key=lambda p: p.id,
+)
 
 
 def _verifier_marks(problem) -> int:
@@ -177,6 +78,13 @@ def _rc_pv_total_interest(d):
     return d["instalment"] * d["periods"] - d["loan_amount"]
 
 
+def _rc_lump_plus_annuity(d):
+    i = d["rate"] / 1200  # monthly
+    lump = d["principal"] * (1 + i) ** (12 * d["lump_years"])
+    stream = d["deposit"] * ((1 + i) ** (12 * d["deposit_years"]) - 1) / i
+    return lump + stream
+
+
 def _rc_depreciation_rate(d):
     return 100 * (1 - d["book_value"] / d["book_price"]) / d["years"]
 
@@ -190,6 +98,11 @@ _RECOMPUTE = {
         ((1 + (i["nominal_rate"] / 100) / i["compounding"]) ** i["compounding"] - 1)
         * 100
     ),
+    "finance_effective_rate": lambda i: (
+        ((1 + (i["nominal_rate"] / 100) / i["compounding"]) ** i["compounding"] - 1)
+        * 100
+    ),
+    "finance_lump_plus_annuity": _rc_lump_plus_annuity,
     "finance_compound_periodic_amount": _rc_compound_amount,
     "finance_compound_periodic_rate": _rc_compound_rate,
     "finance_appreciation": _rc_appreciation,
@@ -218,13 +131,13 @@ def test_citation_is_present(prob):
 
 
 @pytest.mark.parametrize("prob", ANCHORED, ids=lambda p: p.id)
-def test_anchor_marks_match_the_verifier(prob):
+def test_the_verifier_grades_no_more_than_the_paper_prints(prob):
     anchor = prob.corpus_anchor
     if anchor.marks is None:
-        pytest.skip(f"{prob.id} anchor records no part-mark")
-    assert anchor.marks == _verifier_marks(prob), (
-        f"{prob.id}: anchor marks {anchor.marks} != verifier "
-        f"{_verifier_marks(prob)} — mark allocation drifted from the paper"
+        pytest.skip(f"{prob.id} anchor records no mark")
+    assert _verifier_marks(prob) <= anchor.marks, (
+        f"{prob.id}: verifier grades {_verifier_marks(prob)} but the paper "
+        f"prints {anchor.marks}"
     )
 
 

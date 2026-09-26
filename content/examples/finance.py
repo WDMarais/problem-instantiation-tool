@@ -248,7 +248,13 @@ lump_plus_annuity = Problem(
         marks=6,
         memo_value=30679.83,
         # R12 000 lump for 4 yr + R500/mo for the last 2 yr, 9,5% monthly
-        inputs={"principal": 12000, "deposit": 500, "rate": 9.5},
+        inputs={
+            "principal": 12000,
+            "deposit": 500,
+            "rate": 9.5,
+            "lump_years": 4,
+            "deposit_years": 2,
+        },
     ),
 )
 
