@@ -349,6 +349,8 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("1.1.4", 5, 4),
         ("1.1.5", 4, 3),
         ("1.2", 5, 4),
+        # a single answer priced by the slot: arith_series_sum grades 3
+        ("2.1.1", 2, 2),
         ("3.1", 2, 2),
         ("3.2", 4, 3),
         ("3.3", 4, 3),
@@ -376,8 +378,8 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # generalising pass lands after 2023, this is the number that has to move.
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 66
-    assert sum(rs.auto_marks or 0 for rs in asked) == 54
+    assert sum(rs.slot.marks for rs in asked) == 68
+    assert sum(rs.auto_marks or 0 for rs in asked) == 56
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

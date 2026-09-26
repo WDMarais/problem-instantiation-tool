@@ -110,6 +110,15 @@ Axis B's four 2024 lifts are closed. The 2024 P1 draft's totals do not move — 
 four slots was already counted as a stand-in — but 1.2, 3, 7.2 and 8.1.2 now ask the
 source's own question.
 
+**C, as built (2026-09-26).** The diagnosis above was two problems, not one.
+`arith_series_sum` grades a *single* answer for 3, so there is no part to cut. What it
+needed was a price: a slot may now set a single answer's auto marks below the card's
+total (never to 0, never upwards; several answers stay a part pick). That fills 2024 P1
+2.1.1 (68 of 150) and is what 2023 P1 2.1.2 needs too. Part picks on the flat cards
+(`trig_cast_ratios`, `stats_one_var`) are **deferred until a consumer exists**: P2 5.1.1
+would print a second θ beside the 5.1 stem's (a composition job), P2 2.1/2.2 read an
+ogive (raw data would be a stand-in on the given), and 2023 names neither card.
+
 ### D — solve for the parameters
 
 Our function generators run forwards: given the equation, read the properties off it. The

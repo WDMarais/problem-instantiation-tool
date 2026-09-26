@@ -492,7 +492,14 @@ def template_possible_sequence_types(params: dict, detail: str = "full") -> Prob
 # ── sequences & series: series-sum templates ────────────────────────────────────
 
 
-def template_arith_series_sum(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_series_sum(
+    params: dict, detail: str = "full", display: str = "terms"
+) -> ProblemCard:
+    """``display="stated"`` names the first term and the common difference in
+    words instead of printing the first three terms, as some papers do; reading
+    a and d off the terms is then no longer part of the item."""
+    if display not in ("terms", "stated"):
+        raise ValueError(f"arith_series_sum has no display {display!r}")
     a, d, n, ans = params["a"], params["d"], params["n"], params["answer"]
     t1, t2, t3 = a, a + d, a + 2 * d
     if detail == "full":
@@ -507,6 +514,15 @@ def template_arith_series_sum(params: dict, detail: str = "full") -> ProblemCard
             r"S_n = \frac{n}{2}\left[\,2a + (n-1)d\,\right]",
             rf"S_{{{n}}} = {ans}",
         ]
+    if display == "stated":
+        return ProblemCard(
+            instruction=(
+                rf"An arithmetic series has first term ${a}$ and common difference "
+                rf"${d}$. Calculate the sum of the first ${n}$ terms."
+            ),
+            display_math="",
+            worked_steps=steps,
+        )
     return ProblemCard(
         instruction=(
             rf"Calculate the sum of the first ${n}$ terms of the arithmetic series:"
