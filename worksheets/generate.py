@@ -166,7 +166,10 @@ from content.examples.nominal_effective import (
     effective_to_nominal,
     nominal_to_effective,
 )
-from content.examples.nonlinear_simultaneous import nonlinear_simultaneous
+from content.examples.nonlinear_simultaneous import (
+    nonlinear_simultaneous,
+    nonlinear_simultaneous_conic,
+)
 from content.examples.optimisation_solve import optimisation_solve
 from content.examples.parabola_from_graph import parabola_from_graph
 from content.examples.parabola_from_turning_point import parabola_from_turning_point
@@ -297,6 +300,7 @@ from worksheets.templates.algebra import (
     template_linear_rational,
     template_monic_factorise,
     template_nonlinear_simultaneous,
+    template_nonlinear_simultaneous_conic,
     template_quadratic_factor,
     template_quadratic_formula,
     template_quadratic_inequality,
@@ -828,6 +832,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     nonlinear_simultaneous.id: WorksheetEntry(
         problem=nonlinear_simultaneous,
         template=template_nonlinear_simultaneous,
+    ),
+    nonlinear_simultaneous_conic.id: WorksheetEntry(
+        problem=nonlinear_simultaneous_conic,
+        template=template_nonlinear_simultaneous_conic,
     ),
     # ── exponents & surds family (ladder 10) ──
     exponent_variable_simplify.id: WorksheetEntry(

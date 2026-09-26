@@ -509,6 +509,32 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
     )
 
 
+def template_nonlinear_simultaneous_conic(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Neither equation is ``y = …``, so the memo isolates a variable from the
+    line and substitutes — the hand-marked 5th mark is that line."""
+    (x1, y1), (x2, y2) = sorted(params["solution_pairs"])
+    display = (
+        rf"{params['line_latex']} \quad \text{{and}} \quad {params['conic_latex']}"
+    )
+    lx1, ly1, lx2, ly2 = (sympy.latex(v) for v in (x1, y1, x2, y2))
+    var = params["isolate_latex"].split("=")[0].strip()
+    other = "x" if var == "y" else "y"
+    full = [
+        rf"\text{{from the line: }} {params['isolate_latex']}",
+        rf"\text{{substitute: }} {params['quadratic_latex']}",
+        rf"{other} = {sympy.latex(x1 if other == 'x' else y1)} \;\text{{ or }}\; "
+        rf"{other} = {sympy.latex(x2 if other == 'x' else y2)}",
+        rf"({lx1};\ {ly1}) \;\text{{ and }}\; ({lx2};\ {ly2})",
+    ]
+    return ProblemCard(
+        instruction="Solve the system simultaneously:",
+        display_math=display,
+        worked_steps=full if detail == "full" else full[-2:],
+    )
+
+
 def template_quadratic_formula(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
