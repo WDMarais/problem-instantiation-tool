@@ -1947,16 +1947,15 @@ _NOV2024_P1 = PaperSpec(
             auto_marks=3,
             display="unrearranged",
         ),
-        # STAND-IN (kind of number): the source pairs a line in ax + by = c with a
-        # second-degree equation carrying y² and xy terms, and its solution is
-        # rational. Ours is a y = line against a monic y = parabola with integer
-        # solutions. Same elimination-and-substitute chain; the lift is a new kind
-        # of number and a general second-degree partner, and wants asking first.
+        # The source's own form: a line in ax + by = c against a second-degree
+        # equation with xy and y² terms, solved half the time to a fraction (the
+        # source's is x = 7/2). auto_marks = x-values (2) + complete pairs (2); the
+        # 5th is the isolate-and-substitute line, marked by hand.
         PaperSlot(
             "1.2",
             5,
             "nonlinear simultaneous equations",
-            problem_id="nonlinear_simultaneous",
+            problem_id="nonlinear_simultaneous_conic",
             auto_marks=4,
         ),
         # 1.3 (telescoping product, 3) is a gap — no archetype.

@@ -84,6 +84,18 @@ asks, with what each unlocks:
 2023 adds a fractional leading coefficient (parabola a = −½, 9 marks), a reciprocal-sum
 system with a fractional root (5) and a cube-root term (3).
 
+All four agreed 2026-09-25. Progress:
+
+- **fractional common ratio — done** (`5f3f98b`). Reciprocal ratios only (½, ⅓, ¼), with the
+  first term built as u·qⁿ⁻¹⁻ᵗ so an answer carries at most two powers of q below the line.
+- **rational roots in a simultaneous system — done.** A second generator,
+  `nonlinear_simultaneous_conic`, rather than a mode on the first: with xy and y² in the
+  partner the system is no longer "equate the right-hand sides", so the memo and the scope
+  oracle are different chains. Half the draws are asked for a fractional solution (free
+  draws give one about a third of the time), denominators ≤ 4. It needed `set_equality` to
+  grade a set by the number rather than its spelling first — 3.5 and 7/2 hashed apart — which
+  landed on its own, pinned against the old grader.
+
 ### D — solve for the parameters
 
 Our function generators run forwards: given the equation, read the properties off it. The

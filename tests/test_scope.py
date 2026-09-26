@@ -13,6 +13,7 @@ from __future__ import annotations
 import types
 
 import pytest
+import sympy
 
 from content.scope_predicates import (
     PREDICATES,
@@ -39,6 +40,7 @@ from content.scope_predicates import (
     linear_rational_in_scope,
     monic_factorise_in_scope,
     motion_calculus_in_scope,
+    nonlinear_simultaneous_conic_in_scope,
     nonlinear_simultaneous_in_scope,
     optimisation_solve_in_scope,
     perpendicular_foot_in_scope,
@@ -235,6 +237,57 @@ def test_linear_predicates_have_teeth(
                 "solution_pairs": frozenset({(1, 3), (3, 99)}),
             },
             "stored pairs",
+        ),
+        # nonlinear_simultaneous_conic: x + 3y = −2 against x² + xy + 2y² = 4 meets
+        # at (−2, 0) and (7/4, −5/4); the stored set pairs 7/4 with the wrong y.
+        (
+            nonlinear_simultaneous_conic_in_scope,
+            {
+                "a": 1,
+                "b": 3,
+                "c": -2,
+                "A": 1,
+                "B": 1,
+                "C": 2,
+                "D": 4,
+                "x_values": frozenset({-2, sympy.Rational(7, 4)}),
+                "solution_pairs": frozenset(
+                    {(-2, 0), (sympy.Rational(7, 4), sympy.Rational(5, 4))}
+                ),
+            },
+            "stored pairs",
+        ),
+        # …and x + y = 1 against x² + xy + y² = 4 reduces to x² − x − 3 = 0, Δ = 13.
+        (
+            nonlinear_simultaneous_conic_in_scope,
+            {
+                "a": 1,
+                "b": 1,
+                "c": 1,
+                "A": 1,
+                "B": 1,
+                "C": 1,
+                "D": 4,
+                "x_values": frozenset(),
+                "solution_pairs": frozenset(),
+            },
+            "not a perfect square",
+        ),
+        # …and a partner with no xy term is the integer sibling's job, not this one.
+        (
+            nonlinear_simultaneous_conic_in_scope,
+            {
+                "a": 1,
+                "b": 1,
+                "c": 1,
+                "A": 1,
+                "B": 0,
+                "C": 1,
+                "D": 5,
+                "x_values": frozenset({-1, 2}),
+                "solution_pairs": frozenset({(-1, 2), (2, -1)}),
+            },
+            "no xy",
         ),
     ],
 )

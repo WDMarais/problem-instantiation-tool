@@ -64,7 +64,10 @@ from content.examples.linear_equations import (
 )
 from content.examples.monic_factorise import problem as monic_factorise
 from content.examples.motion_calculus import motion_calculus
-from content.examples.nonlinear_simultaneous import nonlinear_simultaneous
+from content.examples.nonlinear_simultaneous import (
+    nonlinear_simultaneous,
+    nonlinear_simultaneous_conic,
+)
 from content.examples.optimisation_solve import optimisation_solve
 from content.examples.parabola_properties import parabola_properties
 from content.examples.perpendicular_foot import perpendicular_foot
@@ -1402,6 +1405,78 @@ def nonlinear_simultaneous_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+_NLS_CONIC_MAX_DENOM = 4  # a half, a third or a quarter — what a paper prints
+_NLS_CONIC_MAX_COORD = 8
+
+
+def nonlinear_simultaneous_conic_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: ax+by=c and Ax²+Bxy+Cy²=D. Eliminate whichever variable has a unit
+    coefficient in the line, solve the resulting quadratic by its discriminant in
+    exact integers, and cross-check the stored x-values and (x, y) pairs.
+
+    Independent of the construction, which walks the line from a chosen point and
+    never forms this quadratic."""
+    p = instance.params
+    a, b, c = p["a"], p["b"], p["c"]
+    cA, cB, cC, d = p["A"], p["B"], p["C"], p["D"]
+    reasons: list[str] = []
+    if cB == 0 or cC == 0:
+        reasons.append("no xy or no y² term: not the general second-degree partner")
+    if a == 0 or b == 0:
+        reasons.append("axis-parallel line: the two pairs would share a coordinate")
+        return reasons
+    if abs(a) != 1 and abs(b) != 1:
+        reasons.append(
+            f"line {a}x + {b}y = {c} has no unit coefficient: fractional substitution"
+        )
+        return reasons
+
+    # Coefficients of the quadratic in the surviving variable v, as integers.
+    if abs(b) == 1:  # y = (c − a·x)/b = s·c − s·a·x with s = b
+        s = b
+        k0, k1 = s * c, -s * a  # y = k0 + k1·x
+        qa = cA + cB * k1 + cC * k1 * k1
+        qb = cB * k0 + 2 * cC * k0 * k1
+        qc = cC * k0 * k0 - d
+    else:  # x = (c − b·y)/a with a = ±1
+        s = a
+        k0, k1 = s * c, -s * b  # x = k0 + k1·y
+        qa = cA * k1 * k1 + cB * k1 + cC
+        qb = 2 * cA * k0 * k1 + cB * k0
+        qc = cA * k0 * k0 - d
+    if qa == 0:
+        reasons.append("substitution leaves a linear equation: at most one pair")
+        return reasons
+    disc = qb * qb - 4 * qa * qc
+    if disc <= 0:
+        reasons.append(f"discriminant {disc} ≤ 0: fewer than two real pairs")
+        return reasons
+    root = math.isqrt(disc)
+    if root * root != disc:
+        reasons.append(f"discriminant {disc} is not a perfect square: irrational pairs")
+        return reasons
+    vs = [sympy.Rational(-qb + sg * root, 2 * qa) for sg in (1, -1)]
+    if abs(b) == 1:
+        pairs = frozenset((v, k0 + k1 * v) for v in vs)
+    else:
+        pairs = frozenset((k0 + k1 * v, v) for v in vs)
+    for x, y in pairs:
+        if max(x.q, y.q) > _NLS_CONIC_MAX_DENOM:
+            reasons.append(
+                f"pair ({x}, {y}) has a denominator over {_NLS_CONIC_MAX_DENOM}"
+            )
+        if max(abs(x), abs(y)) > _NLS_CONIC_MAX_COORD:
+            reasons.append(f"pair ({x}, {y}) exceeds band {_NLS_CONIC_MAX_COORD}")
+    xs = frozenset(x for x, _ in pairs)
+    if len(xs) < 2 or len({y for _, y in pairs}) < 2:
+        reasons.append("the two pairs share a coordinate: the pairing skill is hidden")
+    if xs != p["x_values"]:
+        reasons.append(f"stored x-values {set(p['x_values'])} ≠ {set(xs)}")
+    if pairs != p["solution_pairs"]:
+        reasons.append(f"stored pairs {set(p['solution_pairs'])} ≠ {set(pairs)}")
+    return reasons
+
+
 # ── exponents & surds family (ladder 10) ─────────────────────────────────────────
 #
 # Of the three archetypes only exponential_equation carries F1 surface. The two
@@ -1611,6 +1686,7 @@ PROBLEMS = {
     discriminant_nature.id: discriminant_nature,
     surd_equation.id: surd_equation,
     nonlinear_simultaneous.id: nonlinear_simultaneous,
+    nonlinear_simultaneous_conic.id: nonlinear_simultaneous_conic,
     exponential_equation.id: exponential_equation,
     exponential_equation_split.id: exponential_equation_split,
 }
@@ -1653,6 +1729,7 @@ PREDICATES = {
     discriminant_nature.id: discriminant_nature_in_scope,
     surd_equation.id: surd_equation_in_scope,
     nonlinear_simultaneous.id: nonlinear_simultaneous_in_scope,
+    nonlinear_simultaneous_conic.id: nonlinear_simultaneous_conic_in_scope,
     exponential_equation.id: exponential_equation_in_scope,
     # the split variant stores base / b_coef / c_coef with the same meaning — the
     # equation *after* the exponent is split — so the same predicate re-derives it

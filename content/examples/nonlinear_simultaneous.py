@@ -30,6 +30,7 @@ would make the two y-values coincide and hide the pairing skill).
 
 from __future__ import annotations
 
+import math
 import random
 
 import sympy
@@ -88,6 +89,139 @@ nonlinear_simultaneous = Problem(
         # line (equate the two RHS), which an answer-grading engine can't allocate
         # until Level-2 per-line marks land. We grade the four answer-values:
         # x-values (2) + complete pairs (2).
+    ),
+)
+
+
+# ---------------------------------------------------------------------------
+# 2. nonlinear_simultaneous_conic — the general second-degree partner
+# ---------------------------------------------------------------------------
+#
+# The papers also pose the system as a line in ``ax + by = c`` against a
+# second-degree equation carrying y² and xy terms — not a function of x at all,
+# so "equate the two right-hand sides" is unavailable and the student must
+# isolate one variable and substitute. The solution is then rational rather than
+# integer (2024 Nov P1 1.2 has x = 7/2), which is a different *kind* of number
+# and so a deliberate widening (asked and agreed 2026-09-25), not a range tweak.
+#
+# Construction. Walk the line from a chosen integer point P₁ = (x₁, y₁) in the
+# direction (b, −a), which is parallel to ax + by = c. Writing P(t) = (x₁ + bt,
+# y₁ − at) and substituting into A x² + B xy + C y² = D gives αt² + βt = 0 — the
+# constant term vanishes because P₁ is on the conic by construction of D. So the
+# second intersection is t = −β/α, *always rational*, with
+#
+#     α = A b² − B a b + C a²       β = 2A b x₁ + B(b y₁ − a x₁) − 2C a y₁
+#
+# α = 0 would mean the line is a component of the conic (every point on it a
+# solution) or meets it once; β = 0 would mean P₁ is a double root. Both are
+# rejected. Because a and b are both non-zero, t ≠ 0 moves *both* coordinates,
+# so the two pairs never share an x or a y and the pairing skill survives.
+
+_A_COEFFS = (1, 2)
+_B_COEFFS = (-2, -1, 1, 2)  # non-zero: the xy term is the point
+_C_COEFFS = (-2, -1, 1, 2)  # non-zero: the y² term is the point
+_MAX_DENOM = 4  # a half or a quarter — what a paper prints
+_MAX_COORD = 8
+_MAX_CONST = 60
+
+
+def _isolated(a: int, b: int, c: int) -> tuple[sympy.Symbol, sympy.Expr]:
+    """The variable to eliminate and what it equals, fraction-free.
+
+    One of a, |b| is 1 by construction, so exactly one of these substitutions has
+    integer coefficients — the one a memo would write."""
+    if abs(b) == 1:
+        return _y, sympy.expand(sympy.sympify(c - a * _x) / b)
+    return _x, sympy.sympify(c - b * _y)
+
+
+def _reduced(expr: sympy.Expr, var: sympy.Symbol, sub: sympy.Expr) -> sympy.Expr:
+    """``expr`` after the substitution, divided through by its common factor and
+    signed so the square term leads positive — the quadratic a memo writes down."""
+    poly = sympy.Poly(sympy.expand(expr.subs(var, sub)))
+    _, prim = poly.primitive()
+    if prim.LC() < 0:
+        prim = -prim
+    return prim.as_expr()
+
+
+def _gen_conic(rng: random.Random) -> dict:
+    # Decide up front whether this instance's second solution is a fraction.
+    # Both are the same chain — the papers pose it both ways — but a fraction
+    # turns up in only about a third of free draws, and the fraction is the
+    # harder mark, so it is asked for rather than waited for.
+    want_integer = rng.random() < 0.5
+    while True:
+        x1, y1 = rng.randint(-4, 4), rng.randint(-4, 4)
+        a = rng.choice((1, 2, 3))
+        b = rng.choice((-3, -2, -1, 1, 2, 3))
+        if math.gcd(a, abs(b)) != 1 or (a != 1 and abs(b) != 1):
+            continue  # keep the substitution fraction-free
+        cA, cB, cC = rng.choice(_A_COEFFS), rng.choice(_B_COEFFS), rng.choice(_C_COEFFS)
+        if math.gcd(math.gcd(cA, abs(cB)), abs(cC)) != 1:
+            continue  # don't print a conic with a common factor
+
+        alpha = cA * b * b - cB * a * b + cC * a * a
+        beta = 2 * cA * b * x1 + cB * (b * y1 - a * x1) - 2 * cC * a * y1
+        if alpha == 0 or beta == 0:
+            continue
+        t = sympy.Rational(-beta, alpha)
+        x2, y2 = x1 + b * t, y1 - a * t
+
+        c = a * x1 + b * y1
+        d = cA * x1**2 + cB * x1 * y1 + cC * y1**2
+        if c == 0 or d == 0:
+            continue
+        if max(x2.q, y2.q) > _MAX_DENOM:
+            continue
+        if max(abs(x2), abs(y2)) > _MAX_COORD or abs(d) > _MAX_CONST:
+            continue
+        if (x2.q == 1 and y2.q == 1) is not want_integer:
+            continue
+
+        p1 = (sympy.Integer(x1), sympy.Integer(y1))
+        p2 = (x2, y2)
+        var, sub = _isolated(a, b, c)
+        return {
+            "a": a,
+            "b": b,
+            "c": c,
+            "A": cA,
+            "B": cB,
+            "C": cC,
+            "D": d,
+            "x_values": frozenset({p1[0], p2[0]}),
+            "solution_pairs": frozenset({p1, p2}),
+            "line_latex": sympy.latex(sympy.Eq(a * _x + b * _y, c)),
+            "conic_latex": sympy.latex(
+                sympy.Eq(cA * _x**2 + cB * _x * _y + cC * _y**2, d)
+            ),
+            "isolate_latex": sympy.latex(sympy.Eq(var, sympy.expand(sub))),
+            "quadratic_latex": sympy.latex(
+                sympy.Eq(
+                    _reduced(cA * _x**2 + cB * _x * _y + cC * _y**2 - d, var, sub), 0
+                )
+            ),
+            "variant": f"nls_conic:{a}:{b}:{c}:{cA}:{cB}:{cC}:{d}",
+        }
+
+
+nonlinear_simultaneous_conic = Problem(
+    id="nonlinear_simultaneous_conic",
+    type_id="nonlinear_simultaneous",
+    name="Solve a line against a general second-degree equation",
+    artifact_type="practice",
+    problem_spec=_gen_conic,
+    verifier_spec=[
+        {"kind": "set_equality", "marks_possible": 2, "param_key": "x_values"},
+        {"kind": "set_equality", "marks_possible": 2, "param_key": "solution_pairs"},
+    ],
+    corpus_anchor=CorpusAnchor(
+        paper="2024 Nov P1",
+        question="1.2",
+        marks=5,
+        # The 5th is the isolate-and-substitute method line, marked by hand — the
+        # same split the integer sibling documents above.
     ),
 )
 
