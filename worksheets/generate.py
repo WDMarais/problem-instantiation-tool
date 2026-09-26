@@ -90,7 +90,10 @@ from content.examples.depreciation import (
 )
 from content.examples.derivative_first_principles import derivative_first_principles
 from content.examples.derivative_polynomial import derivative_polynomial
-from content.examples.derivative_rules import derivative_rules
+from content.examples.derivative_rules import (
+    derivative_rules,
+    derivative_rules_rational_power,
+)
 from content.examples.derivative_surd_product import derivative_surd_product
 from content.examples.digit_count_exactly_one import digit_count_exactly_one
 from content.examples.discriminant_nature import discriminant_nature
@@ -331,6 +334,7 @@ from worksheets.templates.calculus import (
     template_derivative_first_principles,
     template_derivative_polynomial,
     template_derivative_rules,
+    template_derivative_rules_rational_power,
     template_derivative_surd_product,
     template_motion_calculus,
     template_optimisation_solve,
@@ -1077,6 +1081,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     derivative_rules.id: WorksheetEntry(
         problem=derivative_rules,
         template=template_derivative_rules,
+    ),
+    derivative_rules_rational_power.id: WorksheetEntry(
+        problem=derivative_rules_rational_power,
+        template=template_derivative_rules_rational_power,
     ),
     derivative_polynomial.id: WorksheetEntry(
         problem=derivative_polynomial,

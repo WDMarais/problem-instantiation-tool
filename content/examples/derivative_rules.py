@@ -76,6 +76,105 @@ derivative_rules = Problem(
 )
 
 
+# ---------------------------------------------------------------------------
+# 2. derivative_rules_rational_power — a quotient and a general root
+# ---------------------------------------------------------------------------
+#
+# The papers also ask this as two terms, a quotient a/xⁿ and a root of a power
+# ᵍ√(xᵖ) → x^(p/q) with p/q anything but ½ (2024 Nov P1 8.1.2 has 7/3). The
+# derivative then carries a fractional coefficient and a fractional exponent —
+# a different *kind* of number, and so a deliberate widening (asked and agreed
+# 2026-09-25), not a range tweak. The root is printed as a radical so that both
+# terms need the rewrite the instruction asks for.
+
+_ROOT_POWERS = tuple(
+    sympy.Rational(p, q)
+    for q in (2, 3, 4)
+    for p in range(1, 9)
+    if sympy.gcd(p, q) == 1 and sympy.Rational(p, q) != sympy.Rational(1, 2)
+)
+
+
+def _radical_latex(power: sympy.Rational) -> str:
+    inner = "x" if power.p == 1 else rf"x^{{{power.p}}}"
+    index = "" if power.q == 2 else f"[{power.q}]"
+    return rf"\sqrt{index}{{{inner}}}"
+
+
+def _signed(coef: sympy.Rational, body: str, leading: bool) -> str:
+    """``coef·body`` as a term of a sum: a leading term carries only a minus, a
+    later one an explicit sign; a unit coefficient is left implicit."""
+    sign = "-" if coef < 0 else ("" if leading else "+")
+    mag = abs(coef)
+    shown = "" if mag == 1 and body else sympy.latex(mag)
+    return f"{sign} {shown}{body}".strip()
+
+
+def _power_latex(exp: sympy.Rational) -> str:
+    return "x" if exp == 1 else rf"x^{{{sympy.latex(exp)}}}"
+
+
+def _powers_latex(terms: list[tuple[sympy.Rational, sympy.Rational]]) -> str:
+    """A sum of ``coef·x^exp`` terms kept *as powers* — sympy would print a
+    negative or fractional power back as a quotient or a radical, which is the
+    form this line exists to leave behind."""
+    return " ".join(
+        _signed(c, _power_latex(e), leading=(i == 0)) for i, (c, e) in enumerate(terms)
+    )
+
+
+def _gen_rational_power(rng: random.Random) -> dict:
+    a_recip = rng.choice([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6])
+    n_recip = rng.choice([1, 2, 3])
+    a_root = rng.choice([-3, -2, -1, 1, 2, 3])
+    power = rng.choice(_ROOT_POWERS)
+
+    f = a_recip / _x**n_recip + a_root * _x**power
+    derivative = sympy.diff(f, _x)
+    denom = "x" if n_recip == 1 else rf"x^{{{n_recip}}}"
+    recip_latex = rf"\frac{{{abs(a_recip)}}}{{{denom}}}"
+    powers = [
+        (sympy.Integer(a_recip), sympy.Integer(-n_recip)),
+        (sympy.Integer(a_root), power),
+    ]
+    return {
+        "a_recip": a_recip,
+        "n_recip": n_recip,
+        "a_root": a_root,
+        "power": power,
+        "function_latex": (
+            rf"f(x) = {'-' if a_recip < 0 else ''}{recip_latex} "
+            f"{_signed(sympy.Integer(a_root), _radical_latex(power), leading=False)}"
+        ),
+        "rewrite_latex": rf"f(x) = {_powers_latex(powers)}",
+        "derivative": derivative,
+        "derivative_latex": _powers_latex([(c * e, e - 1) for c, e in powers]),
+        "variant": f"drp:{a_recip}:{n_recip}:{a_root}:{power}",
+    }
+
+
+derivative_rules_rational_power = Problem(
+    id="derivative_rules_rational_power",
+    type_id="derivative_rules",
+    name="Differentiate a quotient and a root of a power, rewritten as powers",
+    artifact_type="practice",
+    problem_spec=_gen_rational_power,
+    verifier_spec={
+        "kind": "symbolic_equality",
+        "marks_possible": 3,
+        "param_key": "derivative",
+    },
+    corpus_anchor=CorpusAnchor(
+        paper="2024 Nov P1",
+        question="8.1.2",
+        marks=4,
+        # The 4th is the rewrite-as-powers line, which symbolic_equality cannot
+        # see (the rewritten and printed forms are the same expression) — marked
+        # by hand, as for the sibling above.
+    ),
+)
+
+
 if __name__ == "__main__":
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry

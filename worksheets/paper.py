@@ -2065,14 +2065,14 @@ _NOV2024_P1 = PaperSpec(
             "differentiate a two-term polynomial",
             problem_id="derivative_polynomial",
         ),
-        # STAND-IN (kind of number): the source's second term carries a general
-        # rational power (x^(7/3)); ours uses √x. The rewriting-as-powers step is
-        # the hand-marked mark either way.
+        # The source's two terms: a quotient and a root of a power, p/q anything
+        # but ½. auto_marks = the derivative (3); the rewrite-as-powers line is the
+        # hand-marked 4th, which symbolic_equality cannot see.
         PaperSlot(
             "8.1.2",
             4,
             "differentiate a quotient and a root, rewritten as powers",
-            problem_id="derivative_rules",
+            problem_id="derivative_rules_rational_power",
             auto_marks=3,
         ),
         PaperSlot(

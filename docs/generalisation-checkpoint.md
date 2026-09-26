@@ -95,6 +95,11 @@ All four agreed 2026-09-25. Progress:
   draws give one about a third of the time), denominators ≤ 4. It needed `set_equality` to
   grade a set by the number rather than its spelling first — 3.5 and 7/2 hashed apart — which
   landed on its own, pinned against the old grader.
+- **general rational power — done.** `derivative_rules_rational_power`: the source's two
+  terms, a quotient and a root of a power printed as a radical (p/q over halves, thirds and
+  quarters, never ½), so both need the rewrite. The memo's rewrite and derivative lines are
+  built term by term, because sympy prints x⁻² back as a quotient — which would hide the very
+  line the hand mark pays for.
 
 ### D — solve for the parameters
 

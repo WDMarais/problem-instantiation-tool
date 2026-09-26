@@ -64,6 +64,23 @@ def template_derivative_rules(params: dict, detail: str = "full") -> ProblemCard
     )
 
 
+def template_derivative_rules_rational_power(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    full = [
+        params["rewrite_latex"],
+        rf"f'(x) = {params['derivative_latex']}",
+    ]
+    return ProblemCard(
+        instruction=(
+            r"Differentiate $f$. Rewrite each quotient and root as a power of $x$ "
+            r"first."
+        ),
+        display_math=params["function_latex"],
+        worked_steps=full if detail == "full" else full[1:],
+    )
+
+
 def template_derivative_polynomial(params: dict, detail: str = "full") -> ProblemCard:
     der = params["derivative_latex"]
     full = [rf"f'(x) = {der}"]
