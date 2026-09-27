@@ -27,6 +27,15 @@ from worksheets.templates._format import (
     _par_tex,
     _signed,
 )
+from worksheets.templates._line_steps import (
+    _coef,
+    gradient_memo,
+    intercept_memo,
+    length_memo,
+    line_memo,
+    on_line_memo,
+    perpendicular_memo,
+)
 
 _AG_TRI_COLOR = "#2563EB"  # triangle edges (blue)
 _AG_PERP_COLOR = "#DC2626"  # the perpendicular VR (red)
@@ -175,14 +184,14 @@ def _srt_m(v: _SrtValues) -> PartText:
 
 
 def _srt_vr(v: _SrtValues) -> PartText:
-    gst, vg_l, vc = sympy.latex(v.grad_st), sympy.latex(v.vg), v.vc
+    vg_l, vc = sympy.latex(v.vg), v.vc
     vr_eq = rf"y = {vg_l}x {'+' if vc >= 0 else '-'} {sympy.latex(abs(vc))}"
     return PartText(
         r"$V$ lies on $ST$ such that $VR \perp ST$. Determine the equation of "
         r"$VR$ in the form $y = mx + c$.",
         [
-            rf"m_{{ST}} = \frac{{{v.t} - {v.s_y}}}{{0 - ({v.m})}} = {gst}",
-            rf"m_{{VR}} = -\frac{{1}}{{m_{{ST}}}} = {vg_l}",
+            gradient_memo("ST", (0, v.t), (v.m, v.s_y)),
+            perpendicular_memo("VR", "ST", v.grad_st),
             rf"0 = ({vg_l})({v.r}) + c \Rightarrow {vr_eq}",
         ],
     )
@@ -325,36 +334,24 @@ def _acd_values(params: dict) -> _AcdValues:
     )
 
 
-def _coef(m) -> str:
-    """A coefficient as LaTeX, a unit one printed bare: '', '-', '\\frac{3}{4}'."""
-    return {1: "", -1: "-"}.get(m, sympy.latex(m))
-
-
 def _acd_grad_dc(v: _AcdValues) -> PartText:
     return PartText(
         r"Calculate the gradient of $DC$.",
-        [
-            rf"m_{{DC}} = \frac{{{v.d_y} - 0}}{{{v.d_x} - {_par(v.c)}}} = "
-            rf"{sympy.latex(v.m_dc)}"
-        ],
+        [gradient_memo("DC", (v.d_x, v.d_y), (v.c, 0))],
     )
 
 
 def _acd_line_dc(v: _AcdValues) -> PartText:
-    m_l = sympy.latex(v.m_dc)
     return PartText(
         r"Determine the equation of $DC$ in the form $y = mx + c$.",
-        [
-            rf"0 = ({m_l})({v.c}) + c \Rightarrow c = {sympy.latex(v.c_dc)}",
-            rf"DC:\ y = {_coef(v.m_dc)}x {_signed(v.c_dc)}",
-        ],
+        [intercept_memo(v.m_dc, (v.c, 0)), line_memo("DC", v.m_dc, v.c_dc)],
     )
 
 
 def _acd_k(v: _AcdValues) -> PartText:
     return PartText(
         r"Calculate the value of $k$.",
-        [rf"k = ({sympy.latex(v.m_dc)})({v.b_x}) {_signed(v.c_dc)} = {v.k}"],
+        [on_line_memo("k", v.m_dc, v.c_dc, v.b_x)],
     )
 
 
@@ -362,10 +359,7 @@ def _acd_dc(v: _AcdValues) -> PartText:
     surd = "" if v.dc.is_integer else " Leave your answer in simplest surd form."
     return PartText(
         rf"Calculate the length of $DC$.{surd}",
-        [
-            rf"DC = \sqrt{{({v.d_x} - {_par(v.c)})^2 + ({v.d_y} - 0)^2}} = "
-            rf"\sqrt{{{v.dc2}}} = {sympy.latex(v.dc)}"
-        ],
+        [length_memo("DC", (v.d_x, v.d_y), (v.c, 0))],
     )
 
 
@@ -374,8 +368,7 @@ def _acd_db_dc(v: _AcdValues) -> PartText:
     return PartText(
         r"Calculate the value of $\dfrac{DB}{DC}$.",
         [
-            rf"DB = \sqrt{{({v.d_x} - {_par(v.b_x)})^2 + ({v.d_y} - {_par(v.k)})^2}}"
-            rf" = \sqrt{{{v.db2}}} = {db_l}",
+            length_memo("DB", (v.d_x, v.d_y), (v.b_x, v.k)),
             rf"\frac{{DB}}{{DC}} = \frac{{{db_l}}}{{{dc_l}}} = {sympy.latex(v.ratio)}",
         ],
     )

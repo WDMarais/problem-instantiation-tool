@@ -25,11 +25,11 @@ the angles are the genuine spread the method produces.
 
 from __future__ import annotations
 
-import math
 import random
 
 import sympy
 
+from content.steps import lines
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 
@@ -43,10 +43,8 @@ def _gen(rng: random.Random) -> dict:
             continue
         break
 
-    gradient = sympy.Rational(y2 - y1, x2 - x1)
-    theta = math.degrees(math.atan(float(gradient)))
-    if theta < 0:  # negative gradient ⇒ obtuse inclination
-        theta += 180
+    gradient = lines.gradient((x1, y1), (x2, y2))
+    theta = lines.inclination(gradient)  # negative gradient ⇒ obtuse
 
     return {
         "x1": x1,

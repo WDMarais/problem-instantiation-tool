@@ -24,17 +24,10 @@ cosmetic clamping of the gradients.
 
 from __future__ import annotations
 
-import math
 import random
 
-import sympy
-
+from content.steps import lines
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
-
-
-def _inclination(m: float) -> float:
-    theta = math.degrees(math.atan(m))
-    return theta + 180 if theta < 0 else theta
 
 
 def _gen(rng: random.Random) -> dict:
@@ -45,16 +38,15 @@ def _gen(rng: random.Random) -> dict:
         dx, dy = rng.randint(-8, 8), rng.randint(-8, 8)
         if ax == bx or cx == dx:
             continue  # a vertical line — inclination not from a finite gradient
-        m1 = sympy.Rational(by - ay, bx - ax)
-        m2 = sympy.Rational(dy - cy, dx - cx)
+        m1 = lines.gradient((ax, ay), (bx, by))
+        m2 = lines.gradient((cx, cy), (dx, dy))
         if m1 == m2:
             continue  # parallel — no angle between them
         break
 
-    theta1 = _inclination(float(m1))
-    theta2 = _inclination(float(m2))
-    raw = abs(theta1 - theta2)
-    angle_between = raw if raw <= 90 else 180 - raw
+    theta1 = lines.inclination(m1)
+    theta2 = lines.inclination(m2)
+    angle_between = lines.acute_angle(m1, m2)
 
     return {
         "ax": ax,
