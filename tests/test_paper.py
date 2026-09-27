@@ -431,6 +431,55 @@ def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
     assert sum(rs.auto_marks or 0 for rs in asked) == 29
 
 
+@pytest.mark.parametrize("seed", [1, 7, 412])
+def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
+    # Built cold after axes A–D, with nothing added to the library for it: the
+    # list is the measurement, so a slot appearing or vanishing must be noticed.
+    rendered = build_paper(DRAFT_PAPERS["2023_nov_p1"], seed=seed)
+    asked = [
+        (rs.slot.number, rs.slot.marks, rs.auto_marks)
+        for rs in rendered
+        if not rs.is_stem
+    ]
+    assert asked == [
+        ("1.1.1", 3, 3),
+        ("1.1.2", 4, 2),
+        ("1.1.3", 4, 3),
+        # no 1.1.4: quadratic_inequality prints the tidied form, so the source's
+        # collecting mark would be hollow
+        ("1.2", 5, 4),
+        ("2.1.1", 3, 2),
+        ("2.1.2", 2, 2),
+        ("2.1.3", 3, 2),
+        ("3.1.1", 1, 1),
+        ("6.1.1", 3, 3),
+        ("6.1.2", 2, 2),
+        ("6.2.1", 2, 2),
+        ("6.2.2", 4, 4),
+        ("6.3", 5, 5),
+        ("7.1", 5, 5),
+        ("7.2.1", 2, 2),
+        ("7.2.2", 3, 3),
+        ("8.1", 4, 2),
+        ("8.5", 2, 2),
+        ("9.2", 3, 3),
+        ("10.1.1", 2, 1),
+        ("10.1.2", 2, 1),
+        ("10.2.2", 3, 1),
+        ("10.3.1", 1, 1),
+    ]
+    assert not [w for rs in rendered for w in rs.warnings]
+
+
+def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
+    # The generalisation test: the 2026-09-13 triage classed 22 of 150 as fitting
+    # as-is. 2024 P1 reached 66 from its triage's 14 before any axis work.
+    rendered = build_paper(DRAFT_PAPERS["2023_nov_p1"], seed=0)
+    asked = [rs for rs in rendered if not rs.is_stem]
+    assert sum(rs.slot.marks for rs in asked) == 68
+    assert sum(rs.auto_marks or 0 for rs in asked) == 56
+
+
 def test_draft_papers_stay_off_the_demo_site():
     # the demo lists PAPERS only, so a draft id there would put it on the site
     assert not set(DRAFT_PAPERS) & set(PAPERS)

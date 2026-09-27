@@ -2153,6 +2153,232 @@ _NOV2024_P1 = PaperSpec(
     ),
 )
 
+# 2023 November P1 — built cold, after axes A–D (2026-09-27), as the test of whether
+# they generalise: nothing was added to the library for it. Same conventions as the
+# 2024 drafts above — a STAND-IN names what differs from the source, and a question
+# left out says why. The number to compare is the 2026-09-13 triage
+# (docs/past-paper-coverage/2023_nov_p1.md), not 2024's.
+_NOV2023_P1 = PaperSpec(
+    title="Mathematics P1 — Practice (draft)",
+    source="2023 November P1 (partial)",
+    slots=(
+        # Question 1. The source's 1.1.1 is monic and asks for the factors and the
+        # roots — both graded.
+        PaperSlot(
+            "1.1.1",
+            3,
+            "quadratic — factorise and solve",
+            problem_id="quadratic_factor",
+        ),
+        # The source prints ax² + bx = k: collecting is the first hand mark (axis A).
+        PaperSlot(
+            "1.1.2",
+            4,
+            "quadratic — collect to standard form, then the formula",
+            problem_id="quadratic_formula",
+            auto_marks=2,
+            display="unrearranged",
+        ),
+        # The source's radical is already alone on its side, as ours prints it.
+        PaperSlot(
+            "1.1.3",
+            4,
+            "surd equation — square, reject the extraneous root",
+            problem_id="surd_equation",
+            auto_marks=3,
+        ),
+        # 1.1.4 is OUT, on purpose. The source prints terms on both sides and pays a
+        # mark for collecting them; quadratic_inequality prints the tidied form, so
+        # that mark would pay for a step the question already took — the failure
+        # axis A closed for 2024. One display option away (S), not a new archetype.
+        #
+        # STAND-IN (given): the source's partner equation is 1/x + 1/y = c, which
+        # clears to a second-degree equation with an xy term; the conic card prints
+        # one with xy and y² terms already cleared. Same chain after the clearing,
+        # which is the step not asked. The 5th mark is isolate-and-substitute.
+        PaperSlot(
+            "1.2",
+            5,
+            "nonlinear simultaneous equations",
+            problem_id="nonlinear_simultaneous_conic",
+            auto_marks=4,
+        ),
+        # 1.3 (two bases, exponents matched by prime factors) is a gap.
+        #
+        # Question 2.1 — one arithmetic series asked three ways, filled flat as the
+        # 2025 M/J skeleton filled its shared-stem sequence parts: each card has its
+        # own numbers. 2.1.2 is priced at 2 because the source's memo reuses the
+        # term 2.1.1 found; ours computes the sum from a, d and n.
+        PaperSlot(
+            "2.1.1",
+            3,
+            "arithmetic sequence — a far term",
+            problem_id="arith_seq_find_term",
+            auto_marks=2,
+        ),
+        PaperSlot(
+            "2.1.2",
+            2,
+            "arithmetic series — the sum of the first n terms",
+            problem_id="arith_series_sum",
+            auto_marks=2,
+        ),
+        PaperSlot(
+            "2.1.3",
+            3,
+            "arithmetic sequence — which term takes a given value",
+            problem_id="arith_seq_find_n",
+            auto_marks=2,
+        ),
+        # 2.2 is out, as in 2024: the source gives T₁ and the first differences,
+        # which no quadratic-sequence generator takes as its given, and its three
+        # parts are show-thats.
+        #
+        # Question 3. 3.1.1 is a single answer priced at 1 (the card grades 2).
+        # 3.1.2 (a geometric Σ solved for its upper limit) and 3.2 (an arithmetic
+        # and a geometric series sharing an unknown first term) are gaps.
+        PaperSlot(
+            "3.1.1",
+            1,
+            "geometric sequence — the general term",
+            problem_id="geo_seq_nth_term_formula",
+            auto_marks=1,
+        ),
+        # Question 4 is wholly out: f = b^x − c is given on a restricted domain and
+        # asked for its asymptote, x-intercept, a line through its intercepts, a
+        # vertical gap, a shift, and a log inverse. exponential_inverse runs the
+        # other way (base and shift from points) and has none of those parts —
+        # a new compound, plus the log function the library does not have.
+        #
+        # Question 5 is wholly out: a parabola with a = −½ and y = d/x through its
+        # turning point, on one stem. Neither hyperbola generator reaches p = q = 0,
+        # and 5.6 (a parametric discriminant) and 5.7 (a tangent at a given
+        # gradient) are gaps.
+        #
+        # Question 6 — finance. STAND-IN (given): the source's term is 6 months;
+        # finance_compound_periodic_rate's is whole years. The skill is the same
+        # root-taking, over m·n periods.
+        PaperSlot(
+            "6.1.1",
+            3,
+            "compound interest — the nominal rate from growth",
+            problem_id="finance_compound_periodic_rate",
+        ),
+        # Flat: the source feeds 6.1.1's rate in; ours states its own.
+        PaperSlot(
+            "6.1.2",
+            2,
+            "effective rate from a nominal rate",
+            problem_id="finance_nominal_to_effective",
+        ),
+        PaperSlot(
+            "6.2.1",
+            2,
+            "straight-line depreciation — years to a value of zero",
+            problem_id="finance_depreciation_to_zero",
+        ),
+        PaperSlot(
+            "6.2.2",
+            4,
+            "sinking fund — the monthly deposit for a target",
+            problem_id="finance_fv_annuity_deposit",
+        ),
+        PaperSlot(
+            "6.3",
+            5,
+            "withdrawals — how many full ones a fund pays",
+            problem_id="finance_pv_annuity_n",
+        ),
+        # Question 7 — calculus. The source's 7.1 is a bare ax², which
+        # derivative_first_principles reaches (b = c = 0).
+        PaperSlot(
+            "7.1",
+            5,
+            "derivative from first principles",
+            problem_id="derivative_first_principles",
+        ),
+        PaperSlot(
+            "7.2.1",
+            2,
+            "differentiate a polynomial",
+            problem_id="derivative_polynomial",
+        ),
+        # The source's cube root of x² and a negative power: the rational-power
+        # card built for 2024's 8.1.2.
+        PaperSlot(
+            "7.2.2",
+            3,
+            "differentiate a root of a power and a negative power",
+            problem_id="derivative_rules_rational_power",
+        ),
+        # 7.3 is out: f′ > 0 for a cubic needs a derivative front-end to the
+        # inequality, and its critical values are surds (±2/√3), a new kind of
+        # number for quadratic_inequality.
+        #
+        # Question 8 — STAND-IN (given): the source's cubic has leading coefficient
+        # −1; cubic_shared_analysis is always monic. The turning-points part is the
+        # source's 8.1 skill; the other two marks are the derivative and its roots,
+        # marked by hand. 8.2 is a sketch; 8.3 (k for three roots) and 8.4 (the
+        # tangent at the inflection point) are sub-parts the compound lacks.
+        PaperSlot(
+            "8",
+            4,
+            "cubic — the turning points",
+            problem_id="cubic_shared_analysis",
+            parts=(PartPick("turning_points", 4, "1"),),
+        ),
+        # STAND-IN (given): the source takes the gradient from 8.4's tangent;
+        # inclination_angle gives two points instead.
+        PaperSlot(
+            "8.5",
+            2,
+            "angle of inclination of a line",
+            problem_id="inclination_angle",
+        ),
+        # Question 9 — STAND-IN (context): the source's page-with-margins model;
+        # ours is a bare Q(x) = ax + b/x, which also asks the minimum value the
+        # source does not. 9.1 (set up the model) is a show-that.
+        PaperSlot(
+            "9.2",
+            3,
+            "optimisation — the x that minimises",
+            problem_id="optimisation_solve",
+        ),
+        # Question 10 — probability. 10.1 is filled flat: the source's two parts
+        # share P(A) and P(B).
+        PaperSlot(
+            "10.1.1",
+            2,
+            "independent events — both occur",
+            problem_id="independent_intersection",
+            auto_marks=1,
+        ),
+        PaperSlot(
+            "10.1.2",
+            2,
+            "independent events — at least one occurs",
+            problem_id="independent_union",
+            auto_marks=1,
+        ),
+        # STAND-IN (given): the source gives percentages and asks the complement of
+        # the usual branch; ours gives fractions. 10.2.1 draws the tree.
+        PaperSlot(
+            "10.2.2",
+            3,
+            "tree diagram — total probability of an outcome",
+            problem_id="tree_total_probability",
+            auto_marks=1,
+        ),
+        PaperSlot(
+            "10.3.1",
+            1,
+            "arrangements of people in a line",
+            problem_id="counting_all",
+        ),
+        # 10.3.2 (exactly k people between two named ones) is a gap.
+    ),
+)
+
 PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
@@ -2162,6 +2388,7 @@ PAPERS: dict[str, PaperSpec] = {
 DRAFT_PAPERS: dict[str, PaperSpec] = {
     "2024_nov_p1": _NOV2024_P1,
     "2024_nov_p2": _NOV2024_P2,
+    "2023_nov_p1": _NOV2023_P1,
 }
 
 
