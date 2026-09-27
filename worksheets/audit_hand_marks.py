@@ -5,7 +5,7 @@ Which *hand-marked* marks pay for work that is not on our page?
 other ledger: the marks a paper slot declares it cannot grade. A slot whose headline
 ``marks`` exceed its ``auto_marks`` is claiming that the difference is method the
 student writes and a human marks — NSC's setup lines, substitutions, reductions,
-sketches and show-thats. Across the five built papers that claim covers 145 marks,
+sketches and show-thats. Across the six built papers that claim covers 155 marks,
 and ``audit_marks`` cannot see one of them: it reads verifier steps, and a
 hand-marked mark has no verifier step by definition.
 
@@ -192,6 +192,10 @@ _REVIEWED: dict[str, Verdict] = {
         hollow=False,
         work="substitute x = 5 into the line found in 1.1",
     ),
+    "2023_nov_p2 1.2": Verdict(
+        hollow=False,
+        work="substitute the given x into the line found in 1.1",
+    ),
     "2024_nov_p2 3.1": Verdict(
         hollow=False,
         work="read D and C off the figure and substitute into the gradient formula",
@@ -291,8 +295,8 @@ def report(paper_ids: Iterable[str] | None = None) -> str:
     found = rows(paper_ids)
     total = sum(r.manual_marks for r in found)
     candidates = [r for r in found if r.is_candidate]
-    hollow = [r for r in candidates if _REVIEWED.get(r.key, Verdict(True, "")).hollow]
     new = [r for r in candidates if r.key not in _REVIEWED]
+    hollow = [r for r in candidates if r not in new and _REVIEWED[r.key].hollow]
 
     def _marks(rs) -> int:
         return sum(r.manual_marks for r in rs)

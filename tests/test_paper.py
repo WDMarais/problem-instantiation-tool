@@ -480,6 +480,47 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     assert sum(rs.auto_marks or 0 for rs in asked) == 56
 
 
+@pytest.mark.parametrize("seed", [1, 7, 412])
+def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
+    rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=seed)
+    asked = [
+        (rs.slot.number, rs.slot.marks, rs.auto_marks)
+        for rs in rendered
+        if not rs.is_stem
+    ]
+    assert asked == [
+        ("1.1", 3, 2),
+        ("1.2", 2, 1),
+        ("1.3", 1, 1),
+        ("1.5", 5, 3),
+        ("2.4", 4, 1),
+        ("3.3", 2, 2),
+        ("3.4", 3, 3),
+        ("3.5", 3, 3),
+        ("3.7", 3, 2),
+        ("4.3", 4, 3),
+        ("4.5", 4, 3),
+        # no 5.1.3 or 6.2: the cards' versions are thinner than the source's
+        # marks, so the hand marks would be hollow
+        ("5.2.1", 4, None),
+        ("5.2.3", 2, 2),
+        ("5.3.1", 3, None),
+        ("6.1", 1, 1),
+        ("6.3.1", 2, 2),
+        ("6.5", 2, 2),
+        ("8.1", 5, None),
+    ]
+    assert not [w for rs in rendered for w in rs.warnings]
+
+
+def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
+    # The triage classed 3 of 150 as fitting as-is; 2024 P2 reached 63.
+    rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=0)
+    asked = [rs for rs in rendered if not rs.is_stem]
+    assert sum(rs.slot.marks for rs in asked) == 53
+    assert sum(rs.auto_marks or 0 for rs in asked) == 31
+
+
 def test_draft_papers_stay_off_the_demo_site():
     # the demo lists PAPERS only, so a draft id there would put it on the site
     assert not set(DRAFT_PAPERS) & set(PAPERS)
