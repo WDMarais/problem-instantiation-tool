@@ -152,7 +152,7 @@ What A–D reached, against the predictions in the table above:
 
 | axis | predicted | measured | where |
 |---|---|---|---|
-| A | 8 | 4 (+4 held out) | P1 1.1.2; P1 1.1.4 needs `quadratic_inequality` to print unrearranged |
+| A | 8 | 4 (+4 held out) | P1 1.1.2; P1 1.1.4 needed `quadratic_inequality` to print unrearranged (added after, see below) |
 | C | ~14 | 3 | P1 2.1.2, 3.1.1 |
 | B | 17 | 3 | P1 7.2.2 (the rational power); 1.2's fraction arrives only as a stand-in |
 | D | ~14 | 0 | 2023's hyperbola is y = d/x beside a parabola, not the 2024 shape |
@@ -165,8 +165,9 @@ shared stems, which need no axis work at all.
 
 What 2023 would reward next is E, the new compounds: P1 Q4 (exponential on a
 restricted domain, 14), P1 Q5 (parabola with y = d/x, 18), P2 Q3 (right triangle, 20, 11
-of it now flat stand-ins) and P2 Q4 (two circles, 20). The cheapest honest win is
-`display="unrearranged"` on `quadratic_inequality` (P1 1.1.4, +4).
+of it now flat stand-ins) and P2 Q4 (two circles, 20). The cheapest honest win was
+`display="unrearranged"` on `quadratic_inequality` (P1 1.1.4, +4). It is now done, which
+puts P1 at 72, auto 59, and A at the predicted 8.
 
 ### E, F, G — deferred on purpose
 

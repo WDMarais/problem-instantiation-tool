@@ -5,7 +5,7 @@ Which *hand-marked* marks pay for work that is not on our page?
 other ledger: the marks a paper slot declares it cannot grade. A slot whose headline
 ``marks`` exceed its ``auto_marks`` is claiming that the difference is method the
 student writes and a human marks — NSC's setup lines, substitutions, reductions,
-sketches and show-thats. Across the six built papers that claim covers 155 marks,
+sketches and show-thats. Across the six built papers that claim covers 156 marks,
 and ``audit_marks`` cannot see one of them: it reads verifier steps, and a
 hand-marked mark has no verifier step by definition.
 

@@ -445,8 +445,8 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("1.1.1", 3, 3),
         ("1.1.2", 4, 2),
         ("1.1.3", 4, 3),
-        # no 1.1.4: quadratic_inequality prints the tidied form, so the source's
-        # collecting mark would be hollow
+        # 1.1.4 came after the cold build: the one display option it waited on
+        ("1.1.4", 4, 3),
         ("1.2", 5, 4),
         ("2.1.1", 3, 2),
         ("2.1.2", 2, 2),
@@ -473,11 +473,12 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
 
 def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # The generalisation test: the 2026-09-13 triage classed 22 of 150 as fitting
-    # as-is. 2024 P1 reached 66 from its triage's 14 before any axis work.
+    # as-is. 2024 P1 reached 66 from its triage's 14 before any axis work. Cold,
+    # it was 68/56; 1.1.4's display option (after the measurement) adds 4/3.
     rendered = build_paper(DRAFT_PAPERS["2023_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 68
-    assert sum(rs.auto_marks or 0 for rs in asked) == 56
+    assert sum(rs.slot.marks for rs in asked) == 72
+    assert sum(rs.auto_marks or 0 for rs in asked) == 59
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
