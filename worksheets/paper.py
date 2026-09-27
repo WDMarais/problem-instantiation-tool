@@ -2379,6 +2379,175 @@ _NOV2023_P1 = PaperSpec(
     ),
 )
 
+# 2023 November P2 — built cold on the same terms as the P1 above. P2's triage
+# classed only 3 marks as fitting as-is; most of what follows is compound picks and
+# flat stand-ins on 2024 P2's pattern, plus the hand-marked static pools where the
+# source asks a proof the pools already hold.
+_NOV2023_P2 = PaperSpec(
+    title="Mathematics P2 — Practice (draft)",
+    source="2023 November P2 (partial)",
+    slots=(
+        # Question 1 — regression, three of regression_line's parts in the source's
+        # order. STAND-IN (context): the source's x runs in the hundreds with a
+        # slope near 0,2; ours is items against minutes. 1.4 (interpret r) is a
+        # describe.
+        PaperSlot(
+            "1",
+            6,
+            "regression — the line, a prediction, the correlation",
+            problem_id="regression_line",
+            parts=(
+                PartPick("line", 3, "1"),
+                PartPick("predict", 2, "2"),
+                PartPick("r", 1, "3"),
+            ),
+        ),
+        # 1.5 as one card: the source's three parts are the mean, σ, and a count
+        # against x̄ − σ. STAND-IN (direction): mean_stddev counts the values
+        # WITHIN one σ, where the source counts those below x̄ − σ.
+        PaperSlot(
+            "1.5",
+            5,
+            "mean, standard deviation, and a count against one σ",
+            problem_id="mean_stddev",
+            auto_marks=3,
+        ),
+        # 2.1–2.3 (a cumulative-frequency column and reads off it) are out:
+        # stats_grouped asks other things of its table.
+        #
+        # 2.4 — STAND-IN (given): grouped_mean_solve's anchor is this item, but its
+        # unknown k sits in one class where the source splits k across two classes
+        # on top of their known counts. The three hand marks are the midpoints, the
+        # mean equation and its solving, all on our page.
+        PaperSlot(
+            "2.4",
+            4,
+            "grouped data — an unknown frequency from the estimated mean",
+            problem_id="grouped_mean_solve",
+            auto_marks=1,
+        ),
+        # Question 3 — flat STAND-INS, each on its own points, where the source asks
+        # them all of one right-angled triangle (the 2024 P2 Q4 pattern). 3.1 (a
+        # side in surd form), 3.2, 3.6 (the area) and 3.8 have no flat card that
+        # asks only them; a right-triangle compound would link all eight.
+        # 3.3 — the card asks the gradient too, which is the source's 3.2.
+        PaperSlot(
+            "3.3",
+            2,
+            "gradient and angle of inclination of a line",
+            problem_id="inclination_angle",
+        ),
+        # The source's two lines share a vertex of the triangle; ours are two
+        # independent lines, folded to the acute angle as the source's is.
+        PaperSlot(
+            "3.4",
+            3,
+            "angle between two lines from their inclinations",
+            problem_id="angle_between_lines",
+        ),
+        PaperSlot(
+            "3.5",
+            3,
+            "line through a point parallel to a given line",
+            problem_id="line_equation",
+        ),
+        # The source's right angle makes P the hypotenuse's midpoint; circumcentre
+        # takes a general triangle, so ours is found by perpendicular bisectors.
+        PaperSlot(
+            "3.7",
+            3,
+            "the point equidistant from three vertices",
+            problem_id="circumcentre",
+            auto_marks=2,
+        ),
+        # Question 4 — flat STAND-INS as in 2024 P2 Q4: the source's two circles
+        # share a tangent, and 4.1, 4.2 (an endpoint from a midpoint), 4.4 and 4.6
+        # (a translation to internal tangency) are out.
+        PaperSlot(
+            "4.3",
+            4,
+            "tangent to a circle at a given point",
+            problem_id="circle_tangent",
+            auto_marks=3,
+        ),
+        PaperSlot(
+            "4.5",
+            4,
+            "equation of a circle from its centre and a point on it",
+            problem_id="circle_from_graph",
+            auto_marks=3,
+        ),
+        # Question 5.1 is out. trig_given_ratio's reduction part would stand in for
+        # 5.1.3, but some of its draws (cos(−θ) with cos θ given) ask nothing the
+        # stem has not stated, and the source's 3 marks pay for a two-stage
+        # reduction (450° − β). 5.1.1 wants a surd cosine from a given sine and
+        # 5.1.2 a double angle, neither of which the card has.
+        #
+        # 5.2.1 — prove an identity (hand-marked static pool). STAND-IN (given):
+        # the pool's identities, not the source's.
+        PaperSlot(
+            "5.2.1",
+            4,
+            "prove a trigonometric identity (hand-marked — outside the variable set)",
+            static=_Q6_IDENTITY_PROOFS,
+        ),
+        # 5.2.2 (where the quotient is undefined) is out: trig_equation's RHS is a
+        # positive special value on a fixed interval.
+        #
+        # 5.2.3 — STAND-IN (given): the source asks the minimum of the function
+        # 5.2.1 simplified; ours states a shifted sine and asks its range.
+        PaperSlot(
+            "5.2.3",
+            2,
+            "range of a trigonometric function",
+            problem_id="trig_graph_range",
+        ),
+        # 5.3.1 — derive one compound-angle expansion from another (hand-marked
+        # static pool, as 2024 P2 6.1.1). 5.3.2 (a general solution) and 5.4 (a
+        # double-angle simplification) are out.
+        PaperSlot(
+            "5.3.1",
+            3,
+            "derive a compound-angle formula (hand-marked — outside the variable set)",
+            static=_COMPOUND_ANGLE_DERIVATIONS,
+        ),
+        # Question 6 — a COMPOUND pick from trig_graph_analysis. STAND-IN (given):
+        # the source's pair is 2 sin 2x and −cos(x + 45°) on [0°; 180°]; ours is
+        # a·cos x + q and sin(bx) on [−180°; 180°]. 6.3.1 reads the sign of g·f′
+        # where the source reads f·g; 6.5 shifts a bare sin(bx) right where the
+        # source shifts a phase-shifted cosine left. Out: 6.2, because the card's
+        # range is a one-line write-down where the source's 2 marks pay for
+        # evaluating g at the ends of a restricted domain; 6.3.2 (f ≤ −1), because
+        # the card's f ≤ 0 grades 3 and the slot is worth 2; and 6.4.
+        PaperSlot(
+            "6",
+            5,
+            "trig graphs — period, a product's sign, a shift",
+            problem_id="trig_graph_analysis",
+            parts=(
+                PartPick("period", 1, "1"),
+                PartPick("prod_negative", 2, "3.1"),
+                PartPick("shift", 2, "5"),
+            ),
+        ),
+        # Question 7 is out: trig_3d_tower finds heights from angles, and the
+        # source uses the area rule, a symbolic answer, and solves for an angle.
+        #
+        # 8.1 — the angle-at-the-centre proof is in this hand-marked pool, which
+        # draws one of its circle-theorem proofs.
+        PaperSlot(
+            "8.1",
+            5,
+            "prove a circle theorem (hand-marked — outside the variable set)",
+            static=_Q9_CIRCLE_PROOFS,
+        ),
+        # 8.2 is out: it chains the angle at the centre into a cyclic quad with the
+        # angles as expressions in x, and our two chases each stop at one theorem.
+        # 8.3 (a chord through two circles) and Question 9 (a proportion rider) are
+        # gaps; 9.2 and Question 10 are rider proofs with no calculate version.
+    ),
+)
+
 PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
@@ -2389,6 +2558,7 @@ DRAFT_PAPERS: dict[str, PaperSpec] = {
     "2024_nov_p1": _NOV2024_P1,
     "2024_nov_p2": _NOV2024_P2,
     "2023_nov_p1": _NOV2023_P1,
+    "2023_nov_p2": _NOV2023_P2,
 }
 
 

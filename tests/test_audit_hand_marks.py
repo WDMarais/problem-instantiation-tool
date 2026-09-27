@@ -120,6 +120,16 @@ def test_nothing_is_hollow_because_the_three_were_fixed_not_annotated():
 
 def test_the_report_names_what_has_to_be_read():
     text = report()
-    assert "145 marks in total" in text
-    assert "CONFIRMED HOLLOW — 0 of 145" in text
+    assert "155 marks in total" in text
+    assert "CONFIRMED HOLLOW — 0 of 155" in text
     assert "UNREVIEWED" not in text  # nothing outstanding today
+
+
+def test_an_unread_candidate_is_listed_not_crashed_on(monkeypatch):
+    # the report exists to show what has to be read, so a candidate with no verdict
+    # must land under NEW — not count as hollow and then fail to find its verdict
+    key = next(iter(_REVIEWED))
+    monkeypatch.delitem(_REVIEWED, key)
+    text = report([key.split(" ")[0]])
+    assert "NEW — UNREVIEWED" in text and key in text
+    assert "CONFIRMED HOLLOW — 0 of" in text

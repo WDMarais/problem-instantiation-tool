@@ -139,6 +139,35 @@ that runs backwards for real (it re-solves p, q, a from the printed facts). The 
 mirror from docs/hyperbola-q-sign-enhancement.md lives here, not in the forwards compound,
 which still draws a > 0, q > 0. P2's circle show-thats and cyclic quad remain.
 
+### 2023, measured (2026-09-27)
+
+Step 4 of the proposed order, done: both 2023 papers built with nothing added for them.
+
+| paper | filled | auto | triage "as-is" |
+|---|---|---|---|
+| 2023 Nov P1 | 68 | 56 | 22 |
+| 2023 Nov P2 | 53 | 31 | 3 |
+
+What A–D reached, against the predictions in the table above:
+
+| axis | predicted | measured | where |
+|---|---|---|---|
+| A | 8 | 4 (+4 held out) | P1 1.1.2; P1 1.1.4 needs `quadratic_inequality` to print unrearranged |
+| C | ~14 | 3 | P1 2.1.2, 3.1.1 |
+| B | 17 | 3 | P1 7.2.2 (the rational power); 1.2's fraction arrives only as a stand-in |
+| D | ~14 | 0 | 2023's hyperbola is y = d/x beside a parabola, not the 2024 shape |
+
+**The axes did not generalise as predicted.** The predictions came from triage rows that
+*named* the same axis, but each 2024 fix was built to the 2024 shape: the D generator
+solves the 2024 hyperbola's facts, and the B lifts widened the 2024 cards. The rest of
+2023's fill came from the same two levers 2024 used, stand-ins and flat cards for
+shared stems, which need no axis work at all.
+
+What 2023 would reward next is E, the new compounds: P1 Q4 (exponential on a
+restricted domain, 14), P1 Q5 (parabola with y = d/x, 18), P2 Q3 (right triangle, 20, 11
+of it now flat stand-ins) and P2 Q4 (two circles, 20). The cheapest honest win is
+`display="unrearranged"` on `quadratic_inequality` (P1 1.1.4, +4).
+
 ### E, F, G — deferred on purpose
 
 New compounds are the largest bucket and the slowest, and the point of testing A–D on 2023
