@@ -27,6 +27,7 @@ from math import gcd
 
 import sympy
 
+from content.steps import lines
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 # primitive directions with both components non-zero: neither DC nor AC is
@@ -62,10 +63,18 @@ def _instance(
     if area_ask not in _AREA_ASKS:
         raise ValueError(f"area_ask must be one of {_AREA_ASKS}, not {area_ask!r}")
     d_x, d_y = c + g * u, g * v
-    grad_dc = sympy.Rational(v, u)
-    ratio = sympy.Rational(g - j, g)  # DB/DC
-    area_ratio = ratio**2 if area_ask == "triangle" else ratio**2 / (1 - ratio**2)
     a_x, a_y = c + t * p, t * q
+    b_x = c + j * u
+    C, D, A = (c, 0), (d_x, d_y), (a_x, a_y)
+    # the asked values come from the points, as a student's do (lines.* steps)
+    grad_dc = lines.gradient(D, C)
+    c_dc = lines.intercept(grad_dc, C)
+    k = grad_dc * b_x + c_dc  # B on DC
+    if not k.is_integer:
+        raise ValueError(f"B = ({b_x}; {k}) is not a lattice point: j·(u; v) broke")
+    B = (b_x, int(k))
+    ratio = lines.length(D, B) / lines.length(D, C)  # DB/DC, = (g − j)/g
+    area_ratio = ratio**2 if area_ask == "triangle" else ratio**2 / (1 - ratio**2)
     # E on AD with DE/DA = DB/DC, since BE ∥ CA (for the figure)
     e_x = d_x + ratio * (a_x - d_x)
     e_y = d_y + ratio * (a_y - d_y)
@@ -73,7 +82,7 @@ def _instance(
         "c_x": c,
         "d_x": d_x,
         "d_y": d_y,
-        "b_x": c + j * u,
+        "b_x": b_x,
         "u": u,
         "v": v,
         "g": g,
@@ -83,18 +92,18 @@ def _instance(
         "t": t,
         "side": "above" if a_y > 0 else "below",
         "area_ask": area_ask,
-        "dc2": g * g * (u * u + v * v),
-        "db2": (g - j) ** 2 * (u * u + v * v),
-        "grad_ac": sympy.Rational(q, p),
-        "ac2": t * t * (p * p + q * q),
+        "dc2": lines.distance_sq(D, C),
+        "db2": lines.distance_sq(D, B),
+        "grad_ac": lines.gradient(C, A),
+        "ac2": lines.distance_sq(C, A),
         "e_x": e_x,
         "e_y": e_y,
         "rejected_x": c - t * p,
         "rejected_y": -t * q,
         "answer_grad_DC": grad_dc,
-        "answer_c_DC": -grad_dc * c,
-        "answer_k": sympy.Integer(j * v),
-        "answer_DC": sympy.sqrt(g * g * (u * u + v * v)),
+        "answer_c_DC": c_dc,
+        "answer_k": sympy.Integer(k),
+        "answer_DC": lines.length(D, C),
         "answer_DB_DC": ratio,
         "answer_area_ratio": area_ratio,
         "answer_Ax": sympy.Integer(a_x),

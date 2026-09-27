@@ -27,6 +27,7 @@ from math import gcd
 
 import sympy
 
+from content.steps import lines
 from problem_instantiation_tool.schemas import Problem
 
 _K = (1, 2, 3, 4)  # gradient of RT (keeps R an integer x-intercept)
@@ -54,8 +55,9 @@ def _instance(k: int, abs_r: int, s_y: int, m: int) -> dict | None:
     t = k * abs_r  # T = (0, t); RT: y = kx + t through R(r, 0)
     if m == 0:
         return None
-    rt2 = r * r + t * t
-    sr2 = (m - r) ** 2 + s_y**2
+    R, T, S = (r, 0), (0, t), (m, s_y)
+    rt2 = lines.distance_sq(R, T)
+    sr2 = lines.distance_sq(S, R)
     g = gcd(rt2, sr2)
     p_coef, q_coef = rt2 // g, sr2 // g  # q·RT² = p·SR²
     if p_coef == q_coef or max(p_coef, q_coef) > 20:
@@ -68,9 +70,9 @@ def _instance(k: int, abs_r: int, s_y: int, m: int) -> dict | None:
     if vx.q > 6 or vy.q > 6:  # keep V readable
         return None
 
-    grad_st = sympy.Rational(t - s_y, -m)  # (t − s)/(0 − m)
-    vr_grad = -1 / grad_st
-    vr_c = -vr_grad * r  # through R(r, 0)
+    grad_st = lines.gradient(S, T)
+    vr_grad = lines.perpendicular(grad_st)
+    vr_c = lines.intercept(vr_grad, R)
     r_refl = -r
     # shoelace of R, V, T, R′ (in order)
     pts = [(r, 0), (vx, vy), (0, t), (r_refl, 0)]
@@ -91,7 +93,7 @@ def _instance(k: int, abs_r: int, s_y: int, m: int) -> dict | None:
         "sr2": sr2,
         "grad_st": grad_st,
         "answer_R_x": sympy.Integer(r),
-        "answer_RT": sympy.sqrt(rt2),
+        "answer_RT": lines.length(R, T),
         "answer_m": sympy.Integer(m),
         "answer_VR_gradient": vr_grad,
         "answer_VR_intercept": vr_c,

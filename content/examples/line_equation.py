@@ -29,6 +29,7 @@ import random
 
 import sympy
 
+from content.steps import lines
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -42,15 +43,15 @@ def _gen(rng: random.Random) -> dict:
             continue  # vertical or horizontal L: a reciprocal gradient degenerates
         break
 
-    given_gradient = sympy.Rational(gy2 - gy1, gx2 - gx1)
+    given_gradient = lines.gradient((gx1, gy1), (gx2, gy2))
     relation = rng.choice(["parallel", "perpendicular"])
     if relation == "parallel":
         gradient = given_gradient
     else:
-        gradient = -1 / given_gradient
+        gradient = lines.perpendicular(given_gradient)
 
     px, py = rng.randint(-8, 8), rng.randint(-8, 8)
-    c = sympy.Rational(py) - gradient * px
+    c = lines.intercept(gradient, (px, py))
     equation_rhs = gradient * _x + c
 
     return {
