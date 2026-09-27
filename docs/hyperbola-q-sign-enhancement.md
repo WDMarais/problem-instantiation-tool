@@ -1,6 +1,6 @@
 # Handoff — hyperbola Q4: let `q` take either sign (mirror the inequality)
 
-**Status:** designed, not built. Self-contained archetype extension. Not MVP-blocking.
+**Status:** designed; built 2026-09-27 in the new `hyperbola_from_features` (2024 P1 Q5), not in `hyperbola_properties`, which still draws q > 0 only.
 **Written:** 2026-09-10, mid `september-push`.
 
 ## Why this exists

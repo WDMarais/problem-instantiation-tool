@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import sympy
 
 from content.examples.exponential_inverse import exponential_inverse
+from content.examples.hyperbola_from_features import hyperbola_from_features
 from content.examples.hyperbola_properties import hyperbola_properties
 from content.examples.parabola_properties import parabola_properties
 from render.cartesian import (
@@ -300,6 +301,116 @@ HYPERBOLA_PARTS = (
     PartSpec("f_le_0", _hyperbola_f_le_0, default_marks=4),
     PartSpec("A", _hyperbola_a, default_marks=3),
     PartSpec("AA'", _hyperbola_aa, default_marks=2),
+)
+
+
+def template_hyperbola_from_features(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound card for a hyperbola whose equation is unknown: the stem gives the
+    excluded x, an axis of symmetry and the y-intercept; the parts find p, q and a
+    in turn, then the region where f has the sign opposite to q. No diagram — the
+    student is working towards the equation a sketch would need."""
+    v = _features_values(params)
+    return ProblemCard(
+        instruction=(
+            r"The function $f(x) = \dfrac{a}{x + p} + q$ is defined for all real "
+            rf"$x$ except $x = {v.mx}$. The line ${v.line_tex}$ is an axis of "
+            rf"symmetry of $f$, and the graph of $f$ cuts the $y$-axis at "
+            rf"$(0;\ {v.y0})$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(FEATURES_PARTS, hyperbola_from_features, v, detail),
+    )
+
+
+@dataclass(frozen=True)
+class _FeaturesValues:
+    """The values the from-features stem shares with its parts."""
+
+    a: int
+    p: int
+    q: int
+    mx: int  # the excluded x, −p
+    y0: int  # the y-intercept
+    rising: bool  # the given axis is y = x + c (else y = −x + c)
+    c: int  # that axis's constant
+    line_tex: str
+    cx: sympy.Rational  # the x-intercept
+    le: bool  # asks f(x) ≤ 0 (else ≥ 0)
+    denom: str  # "x + p" as printed
+
+
+def _features_values(params: dict) -> _FeaturesValues:
+    p, c = params["p"], params["line_const"]
+    rising = params["line"] == "rising"
+    lhs = "y = x" if rising else "y = -x"
+    return _FeaturesValues(
+        a=params["a"],
+        p=p,
+        q=params["q"],
+        mx=params["excluded_x"],
+        y0=params["y_intercept"],
+        rising=rising,
+        c=c,
+        line_tex=lhs if c == 0 else f"{lhs} {_signed(c)}",
+        cx=params["c_x"],
+        le=params["ask"] == "le",
+        denom=f"x + {p}" if p > 0 else f"x - {-p}",
+    )
+
+
+def _features_p(v: _FeaturesValues) -> PartText:
+    return PartText(
+        "Write down the value of $p$.",
+        [rf"x + p = 0 \text{{ at }} x = {v.mx} \;\Rightarrow\; p = {v.p}"],
+    )
+
+
+def _features_q(v: _FeaturesValues) -> PartText:
+    through = (
+        rf"q = {v.mx} {_signed(v.c)}" if v.rising else rf"q = -({v.mx}) {_signed(v.c)}"
+    )
+    return PartText(
+        "Determine the value of $q$.",
+        [
+            rf"\text{{the asymptotes meet at }} ({v.mx};\ q)"
+            rf"\text{{, which lies on }} {v.line_tex}",
+            rf"{through} = {v.q}",
+        ],
+    )
+
+
+def _features_a(v: _FeaturesValues) -> PartText:
+    return PartText(
+        "Calculate the value of $a$.",
+        [
+            rf"f(0) = \dfrac{{a}}{{{v.p}}} {_signed(v.q)} = {v.y0}",
+            rf"a = {_par(v.p)}\left({v.y0} {_signed(-v.q)}\right) = {v.a}",
+        ],
+    )
+
+
+def _features_sign(v: _FeaturesValues) -> PartText:
+    rel = r"\le" if v.le else r"\ge"
+    cx = sympy.latex(v.cx)
+    f_tex = rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)}"
+    region = rf"{cx} \le x < {v.mx}" if v.cx < v.mx else rf"{v.mx} < x \le {cx}"
+    return PartText(
+        rf"Determine the values of $x$ for which $f(x) {rel} 0$.",
+        [
+            rf"f(x) = {f_tex}",
+            rf"f(x) = 0:\quad \dfrac{{{v.a}}}{{{v.denom}}} = {-v.q}"
+            rf" \;\Rightarrow\; x = {cx}",
+            rf"\therefore\; {region}",
+        ],
+    )
+
+
+FEATURES_PARTS = (
+    PartSpec("p", _features_p, default_marks=1),
+    PartSpec("q", _features_q, default_marks=2),
+    PartSpec("a", _features_a, default_marks=2),
+    PartSpec("sign", _features_sign, default_marks=3),
 )
 
 

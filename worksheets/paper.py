@@ -2043,20 +2043,24 @@ _NOV2024_P1 = PaperSpec(
             problem_id="exponential_inverse",
             parts=(PartPick("p_q", 2, "1"), PartPick("range", 1, "2")),
         ),
-        # Question 5 — the source asks five things about a hyperbola whose equation
-        # is unknown, working back to p, q and a from an excluded domain value, an
-        # axis of symmetry and the y-intercept. Our hyperbola compound runs the
-        # other way: it is given the equation and reads properties off it. So only
-        # 5.4 survives, as a single-part pick — and even that is reversed (we ask
-        # f(x) ≤ 0 with a > 0 and q > 0, the source f(x) ≥ 0 with both negative,
-        # which is the deferred q-sign extension). The unknown-equation direction
-        # is the real gap and is the same one behind P2's circle questions.
+        # Question 5 — a hyperbola whose equation is unknown, worked back to p, q
+        # and a from an excluded domain value, an axis of symmetry and the
+        # y-intercept, then where f has the sign opposite to q. That is
+        # hyperbola_from_features, built for this slot (2026-09-27); it draws both
+        # signs of a and q, so the source's f(x) ≥ 0 with both negative is one of
+        # its modes, and a fractional x-intercept half the time. 5.5, describing a
+        # transformation, is open-ended and stays out.
         PaperSlot(
             "5",
-            3,
-            "hyperbola — where the function is non-positive",
-            problem_id="hyperbola_properties",
-            parts=(PartPick("f_le_0", 3, "4"),),
+            8,
+            "hyperbola — p, q and a from its features, then where f has a sign",
+            problem_id="hyperbola_from_features",
+            parts=(
+                PartPick("p", 1, "1"),
+                PartPick("q", 2, "2"),
+                PartPick("a", 2, "3"),
+                PartPick("sign", 3, "4"),
+            ),
         ),
         # Question 6 is wholly out: no generator finds a quadratic's turning point
         # (parabola_properties is given it), 6.2 is a show-that, 6.3 wants a
