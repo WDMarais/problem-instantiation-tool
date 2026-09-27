@@ -54,9 +54,50 @@ def intercept_memo(m, p) -> str:
     )
 
 
-def line_memo(name: str, m, c) -> str:
-    """name: y = mx + c."""
-    return rf"{name}:\ y = {_coef(m)}x {_signed(c)}"
+def line_memo(name: str | None, m, c) -> str:
+    """name: y = mx + c (just y = mx + c when the line has no name)."""
+    label = rf"{name}:\ " if name else ""
+    return rf"{label}y = {_coef(m)}x {_signed(c)}"
+
+
+def midpoint_memo(label: str, p, q) -> str:
+    """label = ((x_p + x_q)/2; (y_p + y_q)/2) = (x; y)."""
+    (x1, y1), (x2, y2) = p, q
+    mx, my = lines.midpoint(p, q)
+    return (
+        rf"{label} = \left(\frac{{{x1} + {_par(x2)}}}{{2}};\ "
+        rf"\frac{{{y1} + {_par(y2)}}}{{2}}\right) = "
+        rf"({sympy.latex(mx)};\ {sympy.latex(my)})"
+    )
+
+
+def inclination_memo(m, m_label: str = "m", angle: str = r"\theta") -> list[str]:
+    """tan θ = m, then θ, to two decimals; an obtuse θ (m < 0) as 180° + tan⁻¹ m."""
+    m_tex = sympy.latex(m)
+    theta = round(lines.inclination(m), 2)
+    if m >= 0:
+        return [
+            rf"\tan{angle} = {m_label} = {m_tex}",
+            rf"{angle} = \tan^{{-1}}({m_tex}) = {theta}^\circ",
+        ]
+    raw = round(theta - 180, 2)
+    return [
+        rf"\tan{angle} = {m_label} = {m_tex}\quad({m_label}<0 \Rightarrow "
+        rf"{angle}\text{{ obtuse}})",
+        rf"{angle} = 180^\circ + \tan^{{-1}}({m_tex}) = "
+        rf"180^\circ {_signed(raw)}^\circ = {theta}^\circ",
+    ]
+
+
+def acute_between_memo(label: str, first: tuple, second: tuple) -> str:
+    """label = θ₁ − θ₂ (or 180° − that, when it's obtuse), from two inclinations
+    given as ``(symbol, degrees)`` pairs, the larger subtracted from."""
+    (s1, t1), (s2, t2) = sorted((first, second), key=lambda st: -st[1])
+    angle = round(lines.acute_between(t1, t2), 2)
+    diff = rf"{s1} - {s2} = {t1}^\circ - {t2}^\circ"
+    if t1 - t2 <= 90:
+        return rf"{label} = {diff} = {angle}^\circ"
+    return rf"{label} = 180^\circ - ({diff}) = {angle}^\circ"
 
 
 def on_line_memo(label: str, m, c, x) -> str:

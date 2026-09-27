@@ -49,3 +49,24 @@ def test_the_memo_prints_the_steps_value():
     assert memo.intercept_memo(sympy.Rational(4, 3), L).endswith(r"c = \frac{19}{3}")
     assert memo.line_memo("DC", 1, -3) == r"DC:\ y = x - 3"
     assert memo.on_line_memo("k", 2, 1, 3).endswith("= 7")
+
+
+def test_the_newer_memos_print_their_steps_values():
+    assert memo.midpoint_memo("P", S, N).endswith(r"= (1;\ 1)")
+    assert memo.line_memo(None, sympy.Rational(4, 3), sympy.Rational(19, 3)) == (
+        r"y = \frac{4}{3}x + \frac{19}{3}"
+    )
+    acute, obtuse = (
+        memo.inclination_memo(sympy.Rational(4, 3)),
+        memo.inclination_memo(-2),
+    )
+    assert acute[-1].endswith(r"= 53.13^\circ")
+    assert r"\text{ obtuse}" in obtuse[0] and obtuse[-1].endswith(r"= 116.57^\circ")
+    # the angle at N from the two printed inclinations: 116.57 − 53.13
+    line = memo.acute_between_memo(r"L\hat{N}S", ("a", 53.13), ("b", 116.57))
+    assert line.endswith(r"= 63.44^\circ") and "116.57^\\circ - 53.13" in line
+
+
+def test_acute_between_folds_an_obtuse_difference():
+    assert lines.acute_between(170.0, 20.0) == 30.0
+    assert lines.acute_between(20.0, 110.0) == 90.0

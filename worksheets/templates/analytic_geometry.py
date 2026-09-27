@@ -30,6 +30,7 @@ from worksheets.templates._format import (
 from worksheets.templates._line_steps import (
     _coef,
     gradient_memo,
+    inclination_memo,
     intercept_memo,
     length_memo,
     line_memo,
@@ -792,23 +793,9 @@ def template_angle_between_lines(params: dict, detail: str = "full") -> ProblemC
 def template_inclination_angle(params: dict, detail: str = "full") -> ProblemCard:
     x1, y1 = params["x1"], params["y1"]
     x2, y2 = params["x2"], params["y2"]
-    m = params["gradient"]
     m_tex = params["gradient_latex"]
-    theta = params["inclination"]
     grad_step = rf"m = \frac{{{y2} - ({y1})}}{{{x2} - ({x1})}} = {m_tex}"
-    if m >= 0:
-        angle_steps = [
-            rf"\tan\theta = m = {m_tex}",
-            rf"\theta = \tan^{{-1}}({m_tex}) = {theta}^\circ",
-        ]
-    else:
-        raw = round(theta - 180, 2)
-        angle_steps = [
-            rf"\tan\theta = m = {m_tex}\quad(m<0 \Rightarrow \theta\text{{ obtuse}})",
-            rf"\theta = 180^\circ + \tan^{{-1}}({m_tex}) = "
-            rf"180^\circ {_signed(raw)}^\circ = {theta}^\circ",
-        ]
-    full = [grad_step, *angle_steps]
+    full = [grad_step, *inclination_memo(params["gradient"])]
     return ProblemCard(
         instruction=(
             r"Find the gradient of line $AB$ and its angle of inclination $\theta$ "
