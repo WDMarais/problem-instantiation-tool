@@ -93,6 +93,21 @@ def _gen(rng: random.Random) -> dict:
             sympy.Interval(hi, sympy.oo, left_open=not closed, right_open=True),
         )
 
+    # The same inequality with terms on the right, for papers that print it that
+    # way (collecting is then a mark of its own). Drawn *after* everything else so
+    # the stream that fixes a, lo, hi and the direction is untouched and every seed
+    # keeps the numbers it already had. b and c are never both 0 (distinct roots).
+    if b == 0:
+        moves = "const"
+    elif c == 0:
+        moves = "linear"
+    else:
+        moves = rng.choice(("linear", "const", "both"))
+    moved = {"linear": b * _x, "const": sympy.Integer(c), "both": b * _x + c}[moves]
+    unrearranged_latex = (
+        rf"{sympy.latex(expr - moved)} {rel_latex} {sympy.latex(-moved)}"
+    )
+
     return {
         "a": a,
         "b": b,
@@ -102,6 +117,7 @@ def _gen(rng: random.Random) -> dict:
         "critical_values": frozenset({lo, hi}),
         "direction": direction,
         "polynomial_latex": rf"{sympy.latex(expr)} {rel_latex} 0",
+        "unrearranged_latex": unrearranged_latex,
         "region": region,
         "closed": closed,
         "solution_latex": solution_latex,

@@ -406,7 +406,15 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
     )
 
 
-def template_quadratic_inequality(params: dict, detail: str = "full") -> ProblemCard:
+def template_quadratic_inequality(
+    params: dict, detail: str = "full", display: str = "standard"
+) -> ProblemCard:
+    """``display="unrearranged"`` prints the inequality with terms on the right.
+
+    As with the formula item: where the paper prints it that way, collecting to
+    one side is the first mark, and the memo gains that line."""
+    if display not in ("standard", "unrearranged"):
+        raise ValueError(f"quadratic_inequality has no display {display!r}")
     a = params["a"]
     lo, hi = params["root1"], params["root2"]  # generator stores these sorted lo, hi
     opens = "upwards" if a > 0 else "downwards"
@@ -416,9 +424,15 @@ def template_quadratic_inequality(params: dict, detail: str = "full") -> Problem
         rf"the critical values $x = {lo}$ and $x = {hi}$.",
         rf"$\therefore\; {params['solution_latex']}$",
     ]
+    if display == "unrearranged":
+        full.insert(0, rf"Collect to one side: ${params['polynomial_latex']}$.")
     return ProblemCard(
         instruction="Solve for $x$:",
-        display_math=params["polynomial_latex"],
+        display_math=(
+            params["unrearranged_latex"]
+            if display == "unrearranged"
+            else params["polynomial_latex"]
+        ),
         worked_steps=full if detail == "full" else full[-2:],
     )
 

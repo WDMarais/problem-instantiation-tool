@@ -2187,11 +2187,17 @@ _NOV2023_P1 = PaperSpec(
             problem_id="surd_equation",
             auto_marks=3,
         ),
-        # 1.1.4 is OUT, on purpose. The source prints terms on both sides and pays a
-        # mark for collecting them; quadratic_inequality prints the tidied form, so
-        # that mark would pay for a step the question already took — the failure
-        # axis A closed for 2024. One display option away (S), not a new archetype.
-        #
+        # The source prints terms on both sides and pays a mark for collecting them:
+        # the hand mark, with the collecting line in the memo. (It was held out
+        # until quadratic_inequality had this display.)
+        PaperSlot(
+            "1.1.4",
+            4,
+            "quadratic inequality — collect to one side, then the sign analysis",
+            problem_id="quadratic_inequality",
+            auto_marks=3,
+            display="unrearranged",
+        ),
         # STAND-IN (given): the source's partner equation is 1/x + 1/y = c, which
         # clears to a second-degree equation with an xy term; the conic card prints
         # one with xy and y² terms already cleared. Same chain after the clearing,
