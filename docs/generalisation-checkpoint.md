@@ -131,6 +131,14 @@ only axis of the four that is a change in what a generator *is* rather than what
 It is also the axis most likely to pay off beyond the corpus: a stem that fixes an object
 and derives its equation supports both directions from one instance.
 
+**D, first consumer (2026-09-27).** `hyperbola_from_features` fills 2024 P1 5.1–5.4 (73 of
+150). It is a *new* generator, not a reversed mode of `hyperbola_properties`: the
+generator still draws a, p, q first and prints the facts they imply, so "backwards" is a
+matter of what the stem prints and what the parts ask, and the F1 predicate is the piece
+that runs backwards for real (it re-solves p, q, a from the printed facts). The q-sign
+mirror from docs/hyperbola-q-sign-enhancement.md lives here, not in the forwards compound,
+which still draws a > 0, q > 0. P2's circle show-thats and cyclic quad remain.
+
 ### E, F, G — deferred on purpose
 
 New compounds are the largest bucket and the slowest, and the point of testing A–D on 2023

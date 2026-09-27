@@ -52,6 +52,7 @@ from content.examples.geometric_sequence import (
     from_two_terms as geo_seq_from_two_terms,
 )
 from content.examples.grouped_mean_solve import grouped_mean_solve
+from content.examples.hyperbola_from_features import hyperbola_from_features
 from content.examples.hyperbola_properties import hyperbola_properties
 from content.examples.line_equation import line_equation
 from content.examples.linear_equation import problem as linear_add_pos
@@ -1532,6 +1533,51 @@ def exponential_equation_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+_HFF_MAX_DENOM = 4
+
+
+def hyperbola_from_features_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: f(x) = a/(x + p) + q undefined at x = k, an axis of symmetry
+    y = ±x + c, the y-intercept y₀, and the ask f ≤ 0 or f ≥ 0. Re-derive p, q and a
+    by solving those facts as equations, then solve the inequality with sympy's
+    ``solveset`` and cross-check the stored answers.
+
+    Independent of the construction, which draws a, p, q first and builds the
+    interval from the q-sign mirror; ``solveset`` knows nothing of that rule, so
+    a union of rays or a flipped endpoint would show up here."""
+    pr = instance.params
+    x, pp, qq, aa = sympy.symbols("x p q a")
+    reasons: list[str] = []
+    (p,) = sympy.solve(pr["excluded_x"] + pp, pp)  # x + p = 0 at x = k
+    slope = 1 if pr["line"] == "rising" else -1
+    (q,) = sympy.solve(qq - (slope * -p + pr["line_const"]), qq)  # M on the axis
+    (a,) = sympy.solve(aa / p + q - pr["y_intercept"], aa)  # f(0) = y₀
+    for name, got in (("p", p), ("q", q), ("a", a)):
+        if got != pr[name]:
+            reasons.append(f"stored {name} {pr[name]} ≠ re-derived {got}")
+    if not (a.is_integer and a != 0):
+        reasons.append(f"a = {a} is not a non-zero integer")
+        return reasons
+    f = a / (x + p) + q
+    rel = sympy.Le if pr["ask"] == "le" else sympy.Ge
+    region = sympy.solveset(rel(f, 0), x, sympy.S.Reals)
+    if not (
+        isinstance(region, sympy.Interval)
+        and region.start.is_finite
+        and region.end.is_finite
+    ):
+        reasons.append(f"f(x) {pr['ask']} 0 is {region}, not one bounded interval")
+        return reasons
+    if region != pr["solution_set"]:
+        reasons.append(f"stored {pr['solution_set']} ≠ solved {region}")
+    (cx,) = sympy.solve(f, x)
+    if cx == 0:
+        reasons.append("the x-intercept is the y-intercept: C and D coincide")
+    if cx.q > _HFF_MAX_DENOM:
+        reasons.append(f"x-intercept {cx} has a denominator over {_HFF_MAX_DENOM}")
+    return reasons
+
+
 def hyperbola_properties_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the equation ``f(x) = a/(x - m) + q`` (m = -p). Every sub-part is
     well-posed only if, re-derived from ``a, p, q`` alone (not the stored answers):
@@ -1662,6 +1708,7 @@ PROBLEMS = {
     prob_count_intersection.id: prob_count_intersection,
     grouped_mean_solve.id: grouped_mean_solve,
     hyperbola_properties.id: hyperbola_properties,
+    hyperbola_from_features.id: hyperbola_from_features,
     parabola_properties.id: parabola_properties,
     exponential_inverse.id: exponential_inverse,
     line_equation.id: line_equation,
@@ -1735,6 +1782,7 @@ PREDICATES = {
     # equation *after* the exponent is split — so the same predicate re-derives it
     exponential_equation_split.id: exponential_equation_in_scope,
     hyperbola_properties.id: hyperbola_properties_in_scope,
+    hyperbola_from_features.id: hyperbola_from_features_in_scope,
     parabola_properties.id: parabola_properties_in_scope,
     exponential_inverse.id: exponential_inverse_in_scope,
 }

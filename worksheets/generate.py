@@ -145,6 +145,7 @@ from content.examples.geometric_sequence import (
     nth_term_formula as geo_nth_term_formula,
 )
 from content.examples.grouped_mean_solve import grouped_mean_solve
+from content.examples.hyperbola_from_features import hyperbola_from_features
 from content.examples.hyperbola_from_graph import hyperbola_from_graph
 from content.examples.hyperbola_properties import hyperbola_properties
 from content.examples.inclination_angle import inclination_angle
@@ -385,6 +386,7 @@ from worksheets.templates.functions import (
     template_circle_from_graph,
     template_exponential_from_graph,
     template_exponential_inverse,
+    template_hyperbola_from_features,
     template_hyperbola_from_graph,
     template_hyperbola_properties,
     template_line_from_graph,
@@ -900,6 +902,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     hyperbola_properties.id: WorksheetEntry(
         problem=hyperbola_properties,
         template=template_hyperbola_properties,
+    ),
+    hyperbola_from_features.id: WorksheetEntry(
+        problem=hyperbola_from_features,
+        template=template_hyperbola_from_features,
     ),
     parabola_properties.id: WorksheetEntry(
         problem=parabola_properties,
