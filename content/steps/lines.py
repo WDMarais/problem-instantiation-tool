@@ -72,5 +72,12 @@ def acute_angle(m1, m2) -> float:
     in degrees, through their inclinations."""
     if m1 == m2:
         raise DegenerateLineError(f"gradients {m1} and {m2}: the lines are parallel")
-    raw = abs(inclination(m1) - inclination(m2))
+    return acute_between(inclination(m1), inclination(m2))
+
+
+def acute_between(theta1: float, theta2: float) -> float:
+    """The acute (or right) angle between lines inclined at ``theta1`` and
+    ``theta2`` degrees. Taking the inclinations as printed (rounded) keeps a memo's
+    subtraction true to its own figures."""
+    raw = abs(theta1 - theta2)
     return raw if raw <= 90 else 180 - raw
