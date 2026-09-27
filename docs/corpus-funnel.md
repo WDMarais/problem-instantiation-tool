@@ -1,0 +1,94 @@
+# Corpus funnel: unit operations from the papers (proposal, 2026-09-27)
+
+Branch `unit-steps`. Follows `unit-steps-survey.md`: instead of cutting steps from our
+generators, read them off the papers.
+
+## Sources (in `~/coding-projects/nsc_papers/sources`, not in this repo)
+
+| what | files |
+|---|---|
+| NSC Nov papers + memos | 2020–2025 (the 2025 P2 memo added 2026-09-27) |
+| May/June | 2025, 2026 (2026 added 2026-09-27) |
+| CAPS Mathematics FET 10–12 (2010) + short-term changes (2018) | `caps_maths_*` |
+| Examination Guidelines Gr 12 (2021, the latest edition the DBE site lists) | `exam_guidelines_maths_gr12_2021` |
+
+The text of every PDF is in `sources/text-extract/`. The script and URLs live in
+`nsc_papers`. Only the tagged output (numbers, tags, citations) comes into this repo,
+which is the provenance rule.
+
+## Why the memo, and which column
+
+A DBE memo prints each sub-question's working on the left, and on the right **one
+descriptor per mark**: "substitution into gradient formula", "x_A", "translation: 4 left
+and 2 up". That column is the examiners' own split of the work into marked operations.
+It's the nearest thing to a ground truth for "unit operation" that exists. Alternative
+methods are printed as `OR` blocks, each with its own descriptors, so one sub-question
+can have more than one valid operation sequence.
+
+## Record per sub-question
+
+```yaml
+- paper: 2023_nov_p2
+  q: "3.4"
+  marks: 3
+  caps: analytical_geometry          # CAPS topic
+  object: points_lines               # what the stem sets up (the shared object)
+  givens: [points, right_angle]      # fact types printed in the stem
+  asks: angle_at_vertex              # fact type asked
+  uses: ["3.3"]                      # earlier sub-answers it consumes
+  methods:                           # one per OR block
+    - ops: [gradient_two_points, inclination_obtuse, angle_from_inclinations]
+      marks: [1, 1, 1]               # the memo's ticks, per op
+  notes: method_depends_on_numbers?  # e.g. 3.8 below
+```
+
+`ops` come from a controlled vocabulary that grows as papers are tagged. Adding a term
+is a decision, recorded with its first citation.
+
+## Worked example: 2023 Nov P2 Q3 (from the DBE memo's descriptors)
+
+`|` separates the memo's alternative methods (its `OR` blocks).
+
+| q | marks | uses | methods: ops (one per tick) |
+|---|---|---|---|
+| 3.1 | 2 | | distance_two_points (substitute, answer) |
+| 3.2 | 2 | | gradient_two_points (substitute, answer) |
+| 3.3 | 2 | 3.2 | inclination_from_gradient (tan θ = m, answer) |
+| 3.4 | 3 | 3.3 | gradient_two_points, inclination_obtuse, angle_from_inclinations **\|** distance_two_points (SN), trig_ratio_right_triangle ×3 variants (sin, tan, cos; uses 3.1) |
+| 3.5 | 3 | 3.2 | parallel_same_gradient, intercept_through_point, line_equation |
+| 3.6 | 3 | 3.1 | distance_two_points (LN), area_half_legs, answer **\|** area_half_ab_sinC (uses 3.4) |
+| 3.7 | 3 | | converse_angle_in_semicircle → diameter, midpoint (x, y) **\|** equidistant_equations ×2, solve_simultaneous (x, y) |
+| 3.8 | 2 | 3.3 / 3.4 | alternate_angles (needs LP ∥ x-axis) **\|** angle_at_centre **\|** isosceles_radii, angle_sum_triangle |
+
+Already visible in one question:
+
+- **Operations recur inside a question** (gradient ×2, distance ×3). A step catalogue
+  is real, not an artefact of our generators.
+- **`uses` edges are the chain,** and they differ by method: 3.4 uses 3.3 by one route
+  and 3.1 by another. The shared-stem shape comes from the edges without anyone
+  designing it.
+- **Topics cross.** 3.4's trig route, 3.7 and 3.8 are trigonometry and circle geometry
+  on an analytical figure. The CAPS topic belongs on the op, not only on the question.
+- **Methods that depend on the numbers exist, but the memo also accepts a general
+  method.** 3.8's first method needs P and L to share a y-coordinate; the memo also
+  accepts the angle at the centre (126,88), which works on any such triangle. So a
+  generator can take the general method and still be faithful to the memo.
+- **Several methods are the rule, not the exception** (four for 3.4). A step graph
+  should hold them all as paths, and the memo we print can pick one.
+
+## What the funnel produces
+
+1. **Op frequencies** across every paper, weighted by marks: the build order for steps.
+2. **Co-occurrence:** ops that travel together within one question. These are the
+   candidate objects (points & lines, a cubic, a function pair).
+3. **Givens → asks pairs,** with frequencies: the edges of each object's fact graph,
+   including the reverse ones (find k from the line, m from a ratio).
+4. **Coverage:** each op against our library (built as a step / only inside a
+   generator / missing).
+
+## Plan
+
+1. Settle the vocabulary on 2023 (both papers) by hand, together.
+2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
+   could be done in parallel.
+3. Reports 1–4, then the step catalogue and fact graphs from them.
