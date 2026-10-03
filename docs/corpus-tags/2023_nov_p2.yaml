@@ -1,0 +1,193 @@
+# 2023 Nov P2, Q3–Q4: DRAFT tags for settling the op vocabulary (docs/corpus-funnel.md).
+# Same rules as 2023_nov_p1.yaml. Q3 is the funnel doc's worked example in record form.
+
+- paper: 2023_nov_p2
+  q: "3.1"
+  marks: 2
+  caps: analytical_geometry
+  object: points_triangle
+  givens: [points]
+  asks: length
+  methods:
+    - ops: [formula.distance]
+      marks: [2]                           # substitute, answer
+
+- paper: 2023_nov_p2
+  q: "3.2"
+  marks: 2
+  caps: analytical_geometry
+  object: points_triangle
+  asks: gradient
+  methods:
+    - ops: [formula.gradient]
+      marks: [2]
+
+- paper: 2023_nov_p2
+  q: "3.3"
+  marks: 2
+  caps: analytical_geometry
+  object: points_triangle
+  asks: inclination
+  uses: ["3.2"]
+  methods:
+    - ops: [formula.inclination]
+      marks: [2]                           # tan θ = m, answer
+
+- paper: 2023_nov_p2
+  q: "3.4"
+  marks: 3
+  caps: analytical_geometry
+  object: points_triangle
+  givens: [right_angle]
+  asks: angle_at_vertex
+  methods:
+    - ops: [formula.gradient, formula.inclination, line.angle_from_inclinations]
+      marks: [1, 1, 1]
+      uses: ["3.3"]
+    - ops: [formula.distance, trig.ratio_right_triangle]
+      marks: [1, 2]                        # sin
+      uses: ["3.1"]
+    - ops: [formula.distance, trig.ratio_right_triangle]
+      marks: [1, 2]                        # tan
+      uses: ["3.1"]
+    - ops: [formula.distance, trig.ratio_right_triangle]
+      marks: [1, 2]                        # cos
+  notes: three trig methods differ only in the ratio. One method with a choice, or three?   # ?
+
+- paper: 2023_nov_p2
+  q: "3.5"
+  marks: 3
+  caps: analytical_geometry
+  object: points_triangle
+  asks: line_equation
+  uses: ["3.2"]
+  methods:
+    - ops: [line.parallel_gradient, line.through_point]
+      marks: [1, 2]                        # substitute m and the point, equation
+
+- paper: 2023_nov_p2
+  q: "3.6"
+  marks: 3
+  caps: analytical_geometry
+  object: points_triangle
+  asks: area
+  methods:
+    - ops: [formula.distance, formula.area_triangle]
+      marks: [1, 2]
+      uses: ["3.1"]
+    - ops: [formula.distance, trig.area_rule]
+      marks: [1, 2]
+      uses: ["3.4"]
+  notes: crosses into trigonometry (area rule)
+
+- paper: 2023_nov_p2
+  q: "3.7"
+  marks: 3
+  caps: analytical_geometry
+  object: points_triangle
+  asks: circumcentre
+  methods:
+    - ops: [euclid.converse_angle_in_semicircle, formula.midpoint]
+      marks: [1, 2]                        # diameter, x, y
+    - ops: [circle.equidistant_equations, solve.simultaneous_linear]
+      marks: [1, 2]
+  notes: crosses into circle geometry. The memo lists the equidistance method twice, for two different pairs of equal radii
+
+- paper: 2023_nov_p2
+  q: "3.8"
+  marks: 2
+  caps: analytical_geometry
+  object: points_triangle
+  asks: angle_at_vertex
+  methods:
+    - ops: [euclid.alternate_angles, euclid.angles_on_line]
+      marks: [1, 1]                        # needs LP ∥ x-axis, so depends on the numbers
+      uses: ["3.3"]
+    - ops: [euclid.angle_at_centre]
+      marks: [2]                           # the angle at the circumference (from 3.4), answer
+      uses: ["3.4"]
+    - ops: [euclid.angle_sum_triangle, euclid.isosceles_radii, euclid.angle_sum_triangle]
+      marks: [1, 0, 1]
+    - ops: [trig.cosine_rule]
+      marks: [2]
+  notes: four methods (the funnel doc said three; the memo's fourth is the cosine rule)
+
+- paper: 2023_nov_p2
+  q: "4.1"
+  marks: 2
+  caps: analytical_geometry
+  object: circle_tangent_line
+  givens: [circle_origin_equation, point_partial]
+  asks: coordinate
+  methods:
+    - ops: [substitute.point_on_circle, select.by_quadrant]
+      marks: [1, 1]
+
+- paper: 2023_nov_p2
+  q: "4.2"
+  marks: 3
+  caps: analytical_geometry
+  object: circle_tangent_line
+  givens: [midpoint]
+  asks: point
+  uses: ["4.1"]
+  methods:
+    - ops: [formula.midpoint.reverse]
+      marks: [3]                           # method, x, y
+    - ops: [transform.translation_step]
+      marks: [3]                           # D → E is the same step as E → F
+  notes: the reverse edge of midpoint (midpoint + endpoint → other endpoint)
+
+- paper: 2023_nov_p2
+  q: "4.3"
+  marks: 4
+  caps: analytical_geometry
+  object: circle_tangent_line
+  asks: line_equation
+  uses: ["4.1", "4.2"]
+  methods:
+    - ops: [formula.gradient, line.through_point]
+      marks: [2, 2]
+    - ops: [formula.gradient, circle.tangent_perp_radius, line.through_point]
+      marks: [1, 1, 2]                     # the radius's gradient, then the tangent's
+  notes: line_through_point is the same op as 3.5's (y − y₁ = m(x − x₁) or y = mx + c)
+
+- paper: 2023_nov_p2
+  q: "4.4"
+  marks: 3
+  caps: analytical_geometry
+  object: circle_tangent_line
+  givens: [second_circle_centre_on_axis]
+  asks: coordinate
+  uses: ["4.3"]
+  methods:
+    - ops: [circle.tangent_perp_radius, formula.gradient.reverse, solve.linear]
+      marks: [1, 1, 1]
+    - ops: [line.x_intercept, formula.distance, euclid.pythagoras]
+      marks: [1, 0, 2]
+  notes: the reverse edge of gradient_two_points (gradient + one point → the other point's coordinate)
+
+- paper: 2023_nov_p2
+  q: "4.5"
+  marks: 4
+  caps: analytical_geometry
+  object: circle_tangent_line
+  asks: circle_equation_general
+  uses: ["4.2", "4.4"]
+  methods:
+    - ops: [formula.distance, circle.centre_radius_equation, rearrange.expand.circle_general]
+      marks: [2, 1, 1]                     # the radius squared, then the equation
+
+- paper: 2023_nov_p2
+  q: "4.6"
+  marks: 4
+  caps: analytical_geometry
+  object: circle_tangent_line
+  asks: translation_distance
+  uses: ["4.4", "4.5"]
+  methods:
+    - ops: [circle.read_radius, circle.touching_centre_distance]
+      marks: [1, 3]                        # method, answer, answer (two positions)
+    - ops: [circle.x_intercepts, circle.touching_centre_distance]
+      marks: [1, 3]
+  notes: two answers, as the circles touch inside or outside. The stem isn't in the text extract, so the ops are read off the memo alone

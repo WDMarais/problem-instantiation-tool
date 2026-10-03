@@ -58,7 +58,7 @@ is a decision, recorded with its first citation.
 | 3.5 | 3 | 3.2 | parallel_same_gradient, intercept_through_point, line_equation |
 | 3.6 | 3 | 3.1 | distance_two_points (LN), area_half_legs, answer **\|** area_half_ab_sinC (uses 3.4) |
 | 3.7 | 3 | | converse_angle_in_semicircle → diameter, midpoint (x, y) **\|** equidistant_equations ×2, solve_simultaneous (x, y) |
-| 3.8 | 2 | 3.3 / 3.4 | alternate_angles (needs LP ∥ x-axis) **\|** angle_at_centre **\|** isosceles_radii, angle_sum_triangle |
+| 3.8 | 2 | 3.3 / 3.4 | alternate_angles (needs LP ∥ x-axis) **\|** angle_at_centre **\|** isosceles_radii, angle_sum_triangle **\|** cosine_rule |
 
 Already visible in one question:
 
@@ -86,9 +86,43 @@ Already visible in one question:
 4. **Coverage:** each op against our library (built as a step / only inside a
    generator / missing).
 
+## Vocabulary: decided and open
+
+Decided:
+
+- **Op names are dotted families** (`rearrange.standard_form.quadratic`,
+  `formula.gradient.reverse`), so a report can count at either level.
+- **Marks are the memo's, exactly.** No weighting of our own: the ops and their marks
+  are fitted to the NSC as examined. A syllabus-neutral "learning maths" graph might
+  ground students better, but a student who scores 85% instead of 90% can lose
+  university options, so the NSC fit comes first. Our own weightings can come later,
+  as a separate layer. When a sub-question has several methods, the headline counts
+  use the memo's first (main) method, and the others are counted separately as "also
+  accepted".
+
+Open (the `# ?` comments in `corpus-tags/`):
+
+1. **Granularity.** One op or several: `pattern.quad.general_term` (a, b, c a tick
+   each, P1 2.2.2); `solve.quadratic` against `factorise.trinomial` +
+   `solve.zero_product` (P1 1.2 against 1.1.1). Candidate rule: a step is its own op if
+   the corpus asks for it on its own somewhere.
+2. **Zero-mark ops.** Keep the necessary steps that earn no tick (P1 1.1.3's
+   factorising, 3.1.1's sigma expansion) with 0 marks, or leave them out?
+3. **Near-duplicate methods.** One method with a noted choice, or separate methods: the
+   three trig ratios (P2 3.4), either variable as the subject (P1 1.2), "write Tn, then
+   substitute" (P1 2.1.1).
+4. **Traits, not ops.** Rounding (`roots_2dp`, P1 1.1.2), "show that" asks (P1 2.2.1),
+   an unknown carried symbolically (P1 3.2): properties of the question or the op, not
+   ops of their own?
+5. **Name by computation or by reason.** `circle.tangent_perp_radius` computes
+   `line.perpendicular_gradient`, and the theorem is why it applies. Name the
+   computation and record the theorem as a reason?
+
 ## Plan
 
-1. Settle the vocabulary on 2023 (both papers) by hand, together.
+1. Settle the vocabulary on 2023 (both papers) by hand, together. First draft:
+   `docs/corpus-tags/2023_nov_p1.yaml` (Q1–Q3) and `2023_nov_p2.yaml` (Q3–Q4); the
+   open questions are the `# ?` comments.
 2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
    could be done in parallel.
 3. Reports 1–4, then the step catalogue and fact graphs from them.

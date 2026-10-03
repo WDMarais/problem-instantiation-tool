@@ -1,0 +1,188 @@
+# 2023 Nov P1, Q1–Q3: DRAFT tags for settling the op vocabulary (docs/corpus-funnel.md).
+# Read off the DBE memo's mark column. Tags and mark counts only, no exam wording.
+# `marks` lists the memo's ticks per op, in order; they sum to the sub-question's marks.
+# Op names are dotted families (rearrange.standard_form.quadratic), so reports can count
+# at the family level (rearrange) or at the op itself.
+# `?` in a comment marks a vocabulary question, collected in the funnel doc's review list.
+
+- paper: 2023_nov_p1
+  q: "1.1.1"
+  marks: 3
+  caps: algebra
+  object: quadratic_equation
+  asks: roots
+  methods:
+    - ops: [factorise.trinomial, solve.zero_product]
+      marks: [1, 2]
+    - ops: [solve.quadratic_formula]            # the memo's first tick reads "factors/formula"
+      marks: [3]
+
+- paper: 2023_nov_p1
+  q: "1.1.2"
+  marks: 4
+  caps: algebra
+  object: quadratic_equation
+  givens: [terms_both_sides]
+  asks: roots_2dp
+  methods:
+    - ops: [rearrange.standard_form.quadratic, solve.quadratic_formula]
+      marks: [1, 3]                        # substitute, root, root
+  notes: rounding is on the ask (roots_2dp), not an op   # ?
+
+- paper: 2023_nov_p1
+  q: "1.1.3"
+  marks: 4
+  caps: algebra
+  object: surd_equation
+  asks: roots
+  methods:
+    - ops: [rearrange.square_both_sides, rearrange.standard_form.quadratic, factorise.common, solve.zero_product, select.reject_extraneous]
+      marks: [1, 1, 0, 1, 1]               # the factorising earns no tick of its own   # ?
+
+- paper: 2023_nov_p1
+  q: "1.1.4"
+  marks: 4
+  caps: algebra
+  object: quadratic_inequality
+  givens: [terms_both_sides]
+  asks: solution_set
+  methods:
+    - ops: [rearrange.standard_form.quadratic, inequality.critical_values, inequality.sign_analysis]
+      marks: [1, 1, 2]
+  notes: our quadratic_inequality (display "rearrange") grades 3 of these 4
+
+- paper: 2023_nov_p1
+  q: "1.2"
+  marks: 5
+  caps: algebra
+  object: simultaneous_linear_reciprocal
+  asks: solution_pairs
+  methods:
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, solve.quadratic, substitute.back]
+      marks: [1, 1, 1, 1, 1]
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, solve.quadratic, substitute.back]
+      marks: [1, 1, 1, 1, 1]               # same ops with the other variable as subject
+  notes: two methods that differ only in which variable is made the subject. One method or two?   # ?
+
+- paper: 2023_nov_p1
+  q: "1.3"
+  marks: 4
+  caps: algebra
+  object: exponential_equation_two_unknowns
+  asks: sum_of_unknowns
+  methods:
+    - ops: [exponent.factor_common_power, exponent.prime_base, exponent.equate, evaluate.expression]
+      marks: [1, 1, 1, 1]
+  notes: two different primes, so both exponents must be 0. The memo's OR is the same ops written another way
+
+- paper: 2023_nov_p1
+  q: "2.1.1"
+  marks: 3
+  caps: sequences_series
+  object: arithmetic_series
+  givens: [first_terms]
+  asks: term_n
+  methods:
+    - ops: [series.arith.common_difference, series.arith.term]
+      marks: [1, 2]
+    - ops: [series.arith.common_difference, series.arith.general_term, substitute.n]
+      marks: [1, 1, 1]
+  notes: is "write Tn, then substitute" a different method from "substitute into Tn"?   # ?
+
+- paper: 2023_nov_p1
+  q: "2.1.2"
+  marks: 2
+  caps: sequences_series
+  object: arithmetic_series
+  asks: sum_n
+  methods:
+    - ops: [series.arith.sum]
+      marks: [2]
+    - ops: [series.arith.sum_first_last]
+      marks: [2]
+      uses: ["2.1.1"]                      # `uses` sits on the method when only one method needs it
+
+- paper: 2023_nov_p1
+  q: "2.1.3"
+  marks: 3
+  caps: sequences_series
+  object: arithmetic_series
+  givens: [term_value]
+  asks: n_for_term
+  methods:
+    - ops: [series.arith.general_term, equate.value, solve.linear]
+      marks: [1, 1, 1]
+  notes: the reverse edge of 2.1.1 (value → n)
+
+- paper: 2023_nov_p1
+  q: "2.2.1"
+  marks: 2
+  caps: sequences_series
+  object: quadratic_pattern
+  givens: [first_term, first_differences]
+  asks: show_term_n                        # "show that": the value is printed   # ?
+  methods:
+    - ops: [pattern.quad.second_difference, pattern.quad.extend_differences]
+      marks: [1, 1]
+    - ops: [pattern.quad.second_difference, pattern.quad.general_term, substitute.n]
+      marks: [1, 0, 1]
+      uses: ["2.2.2"]                      # a later part's working, used early
+
+- paper: 2023_nov_p1
+  q: "2.2.2"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: general_term
+  methods:
+    - ops: [pattern.quad.general_term]
+      marks: [3]                           # a, b and c a tick each. One op or three?   # ?
+
+- paper: 2023_nov_p1
+  q: "2.2.3"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: show_increasing
+  uses: ["2.2.2"]
+  methods:
+    - ops: [calculus.derivative.polynomial, solve.linear_inequality, select.naturals]
+      marks: [1, 1, 1]
+    - ops: [parabola.axis_of_symmetry, select.naturals]
+      marks: [2, 1]
+  notes: crosses topics. Calculus (or the parabola's axis) on a sequence
+
+- paper: 2023_nov_p1
+  q: "3.1.1"
+  marks: 1
+  caps: sequences_series
+  object: geometric_series_sigma
+  givens: [sigma_notation]
+  asks: general_term
+  methods:
+    - ops: [series.expand_sigma, series.geo.general_term]
+      marks: [0, 1]
+
+- paper: 2023_nov_p1
+  q: "3.1.2"
+  marks: 4
+  caps: sequences_series
+  object: geometric_series_sigma
+  givens: [sigma_notation, sum_value]
+  asks: upper_limit
+  methods:
+    - ops: [series.expand_sigma, series.count_terms, series.geo.sum, solve.exponential]
+      marks: [1, 1, 1, 1]
+  notes: the reverse edge (sum → number of terms); solve.exponential by powers or by log
+
+- paper: 2023_nov_p1
+  q: "3.2"
+  marks: 5
+  caps: sequences_series
+  object: arithmetic_and_geometric          # two series sharing a first term
+  givens: [common_ratio, common_difference, sum_relation]
+  asks: first_term
+  methods:
+    - ops: [series.arith.sum, series.geo.sum_to_infinity, equate.relation, solve.linear]
+      marks: [2, 1, 1, 1]                  # the memo ticks series.arith.sum's substitution and its simplified form
+  notes: the unknown is a, so every formula is carried symbolically. Is "symbolic a" a trait of the op?   # ?
