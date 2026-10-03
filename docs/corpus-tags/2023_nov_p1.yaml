@@ -146,7 +146,7 @@
   asks: show_increasing
   uses: ["2.2.2"]
   methods:
-    - ops: [calculus.derivative.polynomial, solve.linear_inequality, select.naturals]
+    - ops: [calculus.derivative.power_rule, solve.linear_inequality, select.naturals]
       marks: [1, 1, 1]
     - ops: [function.axis_of_symmetry, select.naturals]
       marks: [2, 1]
@@ -336,7 +336,7 @@
   givens: [cubic_equation]
   asks: turning_points
   methods:
-    - ops: [calculus.derivative.polynomial, calculus.stationary_condition, solve.quadratic, substitute.value]
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, solve.quadratic, substitute.value]
       marks: [1, 1, 1, 1]
 
 - paper: 2023_nov_p1
@@ -455,3 +455,156 @@
   methods:
     - ops: [counting.restricted_arrangement, counting.sum_cases, probability.classical]
       marks: [1, 1, 2]
+
+# ---- batch 3: the rest of the paper (Q4, Q7, Q9) ----
+# Tagged at the memo's finest grain, keeping zero-mark steps (funnel doc, "record the
+# more informative form").
+
+- paper: 2023_nov_p1
+  q: "4.1"
+  marks: 1
+  caps: functions
+  object: exponential_and_line
+  givens: [exponential_equation]
+  asks: asymptote
+  methods:
+    - ops: [function.asymptote.exponential]
+      marks: [1]
+
+- paper: 2023_nov_p1
+  q: "4.2"
+  marks: 2
+  caps: functions
+  object: exponential_and_line
+  asks: x_intercept
+  methods:
+    - ops: [intercept.x, solve.exponential]
+      marks: [1, 1]                        # y = 0, x
+
+- paper: 2023_nov_p1
+  q: "4.3"
+  marks: 3
+  caps: functions
+  object: exponential_and_line
+  givens: [line_through_intercepts]
+  asks: line_equation
+  uses: ["4.2"]
+  methods:
+    - ops: [intercept.y, formula.gradient, line.through_point]
+      marks: [1, 1, 1]
+
+- paper: 2023_nov_p1
+  q: "4.4"
+  marks: 3
+  caps: functions
+  object: exponential_and_line
+  asks: vertical_distance
+  uses: ["4.3"]
+  methods:
+    - ops: [substitute.value, substitute.value, function.vertical_distance]
+      marks: [1, 1, 1]                     # k(1), f(1), the difference
+
+- paper: 2023_nov_p1
+  q: "4.5"
+  marks: 1
+  caps: functions
+  object: exponential_and_line
+  givens: [translation]
+  asks: equation
+  methods:
+    - ops: [transform.translation_step]
+      marks: [1]
+
+- paper: 2023_nov_p1
+  q: "4.6"
+  marks: 2
+  caps: functions
+  object: exponential_and_line
+  givens: [restricted_domain]
+  asks: inverse_domain
+  uses: ["4.5"]
+  methods:
+    - ops: [function.range.exponential, function.inverse.domain_from_range]
+      marks: [2, 0]                        # an endpoint each; the swap earns nothing
+
+- paper: 2023_nov_p1
+  q: "4.7"
+  marks: 2
+  caps: functions
+  object: exponential_and_line
+  asks: inverse_equation
+  uses: ["4.5", "4.6"]
+  methods:
+    - ops: [function.inverse.swap_xy, rearrange.exp_to_log]
+      marks: [1, 1]                        # the equation's tick includes the domain
+
+- paper: 2023_nov_p1
+  q: "7.1"
+  marks: 5
+  caps: calculus
+  object: quadratic_function
+  asks: derivative_first_principles
+  methods:
+    - ops: [calculus.first_principles.definition, substitute.expression, rearrange.expand, rearrange.simplify, factorise.common, calculus.limit]
+      marks: [1, 0, 1, 1, 1, 1]            # the formula, f(x+h), simplify, common factor, answer
+    - ops: [substitute.expression, rearrange.expand, rearrange.simplify, calculus.first_principles.definition, factorise.common, calculus.limit]
+      marks: [0, 1, 1, 1, 1, 1]
+  notes: the two methods are the same ops in a different order (f(x+h) first). Kept apart, as the memo prints them   # ?
+
+- paper: 2023_nov_p1
+  q: "7.2.1"
+  marks: 2
+  caps: calculus
+  object: polynomial
+  asks: derivative
+  methods:
+    - ops: [calculus.derivative.power_rule]
+      marks: [2]                           # a term each
+
+- paper: 2023_nov_p1
+  q: "7.2.2"
+  marks: 3
+  caps: calculus
+  object: root_and_negative_power
+  asks: derivative
+  methods:
+    - ops: [exponent.to_power_form, calculus.derivative.power_rule]
+      marks: [1, 2]                        # the root as a power, then a term each
+  notes: the power rule on rational and negative exponents, hence power_rule, not polynomial
+
+- paper: 2023_nov_p1
+  q: "7.3"
+  marks: 3
+  caps: calculus
+  object: cubic
+  asks: interval_by_derivative_sign
+  methods:
+    - ops: [calculus.derivative.power_rule, inequality.critical_values, inequality.sign_analysis]
+      marks: [1, 1, 1]
+  notes: the extract lost the first tick's descriptor; read as f′ set up as an inequality. Same tail as P1 1.1.4
+
+- paper: 2023_nov_p1
+  q: "9.1"
+  marks: 3
+  caps: calculus
+  object: area_optimisation
+  givens: [fixed_area, border_widths]
+  asks: show_expression                    # "show that"
+  methods:
+    - ops: [rearrange.make_subject, formula.area.rectangle, rearrange.expand]
+      marks: [1, 1, 1]                     # the other side from the area, the area, the expanded form
+    - ops: [rearrange.make_subject, formula.area.composite, rearrange.expand]
+      marks: [1, 1, 1]
+  notes: the memo prints three ways to cut the area into parts (method 2 stands for all three); their ticks aren't in the extract, assumed as method 1   # ?
+
+- paper: 2023_nov_p1
+  q: "9.2"
+  marks: 3
+  caps: calculus
+  object: area_optimisation
+  asks: optimum_dimension
+  uses: ["9.1"]
+  methods:
+    - ops: [exponent.to_power_form, calculus.derivative.power_rule, calculus.stationary_condition, solve.power]
+      marks: [1, 1, 0, 1]                  # x⁻¹ form, A′(x), answer
+  notes: calculus.stationary_condition earns a tick in P1 8.1 but not here

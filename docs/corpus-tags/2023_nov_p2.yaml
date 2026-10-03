@@ -72,7 +72,7 @@
   object: points_triangle
   asks: area
   methods:
-    - ops: [formula.distance, formula.area_triangle]
+    - ops: [formula.distance, formula.area.triangle]
       marks: [1, 2]
       uses: ["3.1"]
     - ops: [formula.distance, trig.area_rule]
@@ -106,7 +106,7 @@
     - ops: [euclid.angle_at_centre]
       marks: [2]                           # the angle at the circumference (from 3.4), answer
       uses: ["3.4"]
-    - ops: [euclid.angle_sum_triangle, euclid.isosceles_radii, euclid.angle_sum_triangle]
+    - ops: [euclid.angle_sum_triangle, euclid.isosceles, euclid.angle_sum_triangle]
       marks: [1, 0, 1]
     - ops: [trig.cosine_rule]
       marks: [2]
@@ -413,3 +413,243 @@
       marks: [1, 1, 1]
     - ops: [euclid.similar.aaa, euclid.similar.ratio, euclid.parallelogram_opposite_sides, solve.linear]
       marks: [1, 0, 1, 1]
+
+# ---- batch 3: the rest of the paper (Q2, Q6, Q7, Q8, Q10) ----
+# Tagged at the memo's finest grain, keeping zero-mark steps (funnel doc, "record the
+# more informative form").
+
+- paper: 2023_nov_p2
+  q: "2.1"
+  marks: 2
+  caps: statistics
+  object: grouped_data
+  givens: [frequency_table]
+  asks: cumulative_frequency
+  methods:
+    - ops: [stats.cumulative_frequency.table]
+      marks: [2]                           # the middle entries, the total
+
+- paper: 2023_nov_p2
+  q: "2.2"
+  marks: 1
+  caps: statistics
+  object: grouped_data
+  asks: count
+  uses: ["2.1"]
+  methods:
+    - ops: [stats.cumulative_frequency.read]
+      marks: [1]
+
+- paper: 2023_nov_p2
+  q: "2.3"
+  marks: 1
+  caps: statistics
+  object: grouped_data
+  asks: count_below
+  uses: ["2.1"]
+  methods:
+    - ops: [stats.cumulative_frequency.read]
+      marks: [1]
+
+- paper: 2023_nov_p2
+  q: "2.4"
+  marks: 4
+  caps: statistics
+  object: grouped_data
+  givens: [new_mean, added_members]
+  asks: number_added
+  uses: ["2.2"]
+  methods:
+    - ops: [stats.mean.grouped, equate.value, solve.linear]
+      marks: [2, 1, 1]                     # 40 + k (from 2.2) and the k terms, set to the new mean, answer
+    - ops: [stats.mean.grouped, stats.mean.difference, solve.linear]
+      marks: [1, 2, 1]                     # the old mean, the drop, answer
+  notes: the reverse edge of the grouped mean (mean → frequency). The extract's tick column for method 1 is hard to align   # ?
+
+- paper: 2023_nov_p2
+  q: "6.1"
+  marks: 1
+  caps: trigonometry
+  object: trig_graphs
+  asks: period
+  methods:
+    - ops: [function.period.trig]
+      marks: [1]
+
+- paper: 2023_nov_p2
+  q: "6.2"
+  marks: 2
+  caps: trigonometry
+  object: trig_graphs
+  givens: [restricted_domain]
+  asks: range
+  methods:
+    - ops: [function.range.trig]
+      marks: [2]                           # an endpoint each
+
+- paper: 2023_nov_p2
+  q: "6.3.1"
+  marks: 2
+  caps: trigonometry
+  object: trig_graphs
+  asks: solution_set
+  methods:
+    - ops: [graph.read.interval]
+      marks: [2]                           # an endpoint each
+
+- paper: 2023_nov_p2
+  q: "6.3.2"
+  marks: 2
+  caps: trigonometry
+  object: trig_graphs
+  asks: solution_set
+  methods:
+    - ops: [rearrange.make_subject, graph.read.interval]
+      marks: [0, 2]                        # f(x) ≤ −1 first, then an endpoint each
+
+- paper: 2023_nov_p2
+  q: "6.4"
+  marks: 3
+  caps: trigonometry
+  object: trig_graphs
+  givens: [transformed_graph]
+  asks: shift_values
+  methods:
+    - ops: [equate.value, graph.read.x_for_value]
+      marks: [1, 2]                        # f = 1 (or −f = −1), then each value of k
+  notes: the stem isn't in the extract; read from the memo's working only
+
+- paper: 2023_nov_p2
+  q: "6.5"
+  marks: 2
+  caps: trigonometry
+  object: trig_graphs
+  givens: [translation]
+  asks: equation
+  methods:
+    - ops: [transform.translation_step, trig.co_ratio]
+      marks: [1, 1]                        # cos(x − 90°), then sin x
+
+- paper: 2023_nov_p2
+  q: "7.1"
+  marks: 2
+  caps: trigonometry
+  object: triangles_2d
+  givens: [area_symbolic]
+  asks: length_symbolic
+  methods:
+    - ops: [trig.area_rule, rearrange.make_subject]
+      marks: [1, 1]
+  notes: every quantity is a letter. The same "symbolic unknown" trait as P1 3.2   # ?
+
+- paper: 2023_nov_p2
+  q: "7.2"
+  marks: 2
+  caps: trigonometry
+  object: triangles_2d
+  asks: length_symbolic
+  uses: ["7.1"]
+  methods:
+    - ops: [trig.ratio_right_triangle]
+      marks: [2]                           # the angle at K, the ratio
+    - ops: [trig.sine_rule, trig.identity.quotient]
+      marks: [1, 1]
+
+- paper: 2023_nov_p2
+  q: "7.3"
+  marks: 3
+  caps: trigonometry
+  object: triangles_2d
+  givens: [values]
+  asks: angle
+  uses: ["7.2"]
+  methods:
+    - ops: [substitute.value, solve.linear, trig.solve.inverse]
+      marks: [1, 1, 1]                     # substitution, sin α, α
+  notes: the general expression from 7.2 gets numbers; the reverse edge (length → angle)
+
+- paper: 2023_nov_p2
+  q: "8.1"
+  marks: 5
+  caps: euclidean_geometry
+  object: circle_centre_chords
+  asks: proof_theorem
+  methods:
+    - ops: [euclid.construction, euclid.isosceles, euclid.exterior_angle_triangle, euclid.isosceles, euclid.exterior_angle_triangle, rearrange.add_equations]
+      marks: [1, 1, 1, 0, 1, 1]            # construction, S/R, S, S, S
+    - ops: [euclid.construction, euclid.isosceles, euclid.angle_sum_triangle, euclid.isosceles, euclid.angle_sum_triangle, euclid.angles_round_point]
+      marks: [1, 1, 1, 0, 1, 1]
+  notes: the proof of a syllabus theorem (angle at the centre), which then appears as the op euclid.angle_at_centre. The second isosceles repeats the first and earns nothing
+
+- paper: 2023_nov_p2
+  q: "8.2"
+  marks: 5
+  caps: euclidean_geometry
+  object: cyclic_quad_centre
+  givens: [angles_in_x]
+  asks: unknown_x
+  methods:
+    - ops: [euclid.angle_at_centre, euclid.cyclic_quad_opposite, solve.linear]
+      marks: [2, 2, 1]
+    - ops: [euclid.angle_at_centre, euclid.angles_round_point, solve.linear]
+      marks: [2, 2, 1]
+    - ops: [euclid.angles_round_point, euclid.angle_at_centre, solve.linear]
+      marks: [2, 2, 1]
+
+- paper: 2023_nov_p2
+  q: "8.3.1"
+  marks: 2
+  caps: euclidean_geometry
+  object: chord_midpoint
+  asks: angle
+  methods:
+    - ops: [euclid.angle_in_semicircle]
+      marks: [2]                           # S, R
+
+- paper: 2023_nov_p2
+  q: "8.3.2"
+  marks: 4
+  caps: euclidean_geometry
+  object: chord_midpoint
+  givens: [chord_length, distance_from_centre]
+  asks: radius
+  uses: ["8.3.1"]
+  methods:
+    - ops: [euclid.centre_perp_chord, euclid.pythagoras, solve.power]
+      marks: [2, 1, 1]
+
+- paper: 2023_nov_p2
+  q: "10.1"
+  marks: 5
+  caps: euclidean_geometry
+  object: circle_tangent_cyclic_quad
+  asks: proof_equal_angles
+  methods:
+    - ops: [euclid.cyclic_quad_exterior, euclid.isosceles, euclid.same_segment]
+      marks: [2, 1, 2]                     # S R, S/R, S R
+
+- paper: 2023_nov_p2
+  q: "10.2"
+  marks: 4
+  caps: euclidean_geometry
+  object: circle_tangent_cyclic_quad
+  asks: proof_cyclic
+  uses: ["10.1"]
+  methods:
+    - ops: [euclid.tan_chord, equate.relation, euclid.converse_cyclic_quad_exterior]
+      marks: [2, 1, 1]                     # S R, S, R
+
+- paper: 2023_nov_p2
+  q: "10.3"
+  marks: 6
+  caps: euclidean_geometry
+  object: circle_tangent_cyclic_quad
+  asks: proof_tangent
+  uses: ["10.1"]
+  methods:
+    - ops: [euclid.exterior_angle_triangle, euclid.exterior_angle_triangle, euclid.tan_chord, euclid.converse_tan_chord]
+      marks: [2, 1, 2, 1]                  # S R, S, S R, R
+    - ops: [euclid.common_angle, euclid.tangents_equal, euclid.isosceles, equate.relation, euclid.angle_sum_triangle, euclid.converse_tan_chord]
+      marks: [1, 1, 1, 1, 1, 1]
+      uses: ["10.2"]
+  notes: the memo accepts three names for the closing reason (converse tan-chord, the angle between line and chord, converse alternate segment). One op
