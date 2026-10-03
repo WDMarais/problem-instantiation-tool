@@ -166,7 +166,7 @@ shared stems, which need no axis work at all.
 What 2023 would reward next is E, the new compounds: P1 Q4 (exponential on a
 restricted domain, 14), P1 Q5 (parabola with y = d/x, 18), P2 Q3 (right triangle, 20, 11
 of it now flat stand-ins) and P2 Q4 (two circles, 20). The cheapest honest win was
-`display="unrearranged"` on `quadratic_inequality` (P1 1.1.4, +4). It is now done, which
+`display="rearrange"` on `quadratic_inequality` (P1 1.1.4, +4). It is now done, which
 puts P1 at 72, auto 59, and A at the predicted 8.
 
 ### E, F, G — deferred on purpose

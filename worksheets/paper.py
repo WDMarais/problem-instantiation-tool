@@ -143,7 +143,7 @@ class PaperSlot:
     # (a compound slot never sets auto_marks: its parts carry their own)
     parts: tuple[str | PartPick, ...] | None = None  # compound pick; None → all
     # which presentation of the question to print, where the template offers more
-    # than one (e.g. "unrearranged" — an equation the student must collect to
+    # than one (e.g. "rearrange" — an equation the student must collect to
     # standard form first). The papers differ on this and it is not cosmetic: the
     # rearranging is a mark. None → the template's own default.
     display: str | None = None
@@ -1938,7 +1938,7 @@ _NOV2024_P1 = PaperSpec(
             "quadratic — collect to standard form, then the formula",
             problem_id="quadratic_formula",
             auto_marks=2,
-            display="unrearranged",
+            display="rearrange",
         ),
         PaperSlot(
             "1.1.3",
@@ -1968,7 +1968,7 @@ _NOV2024_P1 = PaperSpec(
             "surd equation — isolate, square, reject the extraneous root",
             problem_id="surd_equation",
             auto_marks=3,
-            display="unrearranged",
+            display="rearrange",
         ),
         # The source's own form: a line in ax + by = c against a second-degree
         # equation with xy and y² terms, solved half the time to a fraction (the
@@ -2177,7 +2177,7 @@ _NOV2023_P1 = PaperSpec(
             "quadratic — collect to standard form, then the formula",
             problem_id="quadratic_formula",
             auto_marks=2,
-            display="unrearranged",
+            display="rearrange",
         ),
         # The source's radical is already alone on its side, as ours prints it.
         PaperSlot(
@@ -2196,7 +2196,7 @@ _NOV2023_P1 = PaperSpec(
             "quadratic inequality — collect to one side, then the sign analysis",
             problem_id="quadratic_inequality",
             auto_marks=3,
-            display="unrearranged",
+            display="rearrange",
         ),
         # STAND-IN (given): the source's partner equation is 1/x + 1/y = c, which
         # clears to a second-degree equation with an xy term; the conic card prints

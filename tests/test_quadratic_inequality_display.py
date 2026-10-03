@@ -1,5 +1,5 @@
 """
-``quadratic_inequality``'s ``display="unrearranged"``: terms on both sides.
+``quadratic_inequality``'s ``display="rearrange"``: terms on both sides.
 
 The printed form must be the same inequality as the stored one (not just look
 untidy), the right-hand side must not be 0 (else collecting is no step), the memo
@@ -44,25 +44,25 @@ def _sides(latex, rel):
 
 def test_the_printed_form_is_the_same_inequality_with_terms_moved():
     for p in _params(range(60)):
-        lhs, rhs = _sides(p["unrearranged_latex"], _REL[p["direction"]])
+        lhs, rhs = _sides(p["rearrange_latex"], _REL[p["direction"]])
         poly = p["a"] * _x**2 + p["b"] * _x + p["c"]
-        assert sympy.expand(lhs - rhs - poly) == 0, p["unrearranged_latex"]
+        assert sympy.expand(lhs - rhs - poly) == 0, p["rearrange_latex"]
         assert rhs != 0  # a right-hand side of 0 would leave nothing to collect
 
 
 def test_every_way_of_moving_terms_is_drawn():
     moved = set()
     for p in _params(range(200)):
-        _, rhs = _sides(p["unrearranged_latex"], _REL[p["direction"]])
+        _, rhs = _sides(p["rearrange_latex"], _REL[p["direction"]])
         moved.add((rhs.has(_x), rhs.subs(_x, 0) != 0))
     assert moved == {(True, False), (False, True), (True, True)}
 
 
 def test_the_memo_gains_the_collecting_line_and_keeps_the_rest():
     for p in _params(range(20)):
-        card = _ENTRY.template(p, display="unrearranged")
+        card = _ENTRY.template(p, display="rearrange")
         plain = _ENTRY.template(p)
-        assert card.display_math == p["unrearranged_latex"]
+        assert card.display_math == p["rearrange_latex"]
         assert p["polynomial_latex"] in card.worked_steps[0]
         assert card.worked_steps[1:] == plain.worked_steps
 

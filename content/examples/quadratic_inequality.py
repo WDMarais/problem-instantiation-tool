@@ -104,9 +104,7 @@ def _gen(rng: random.Random) -> dict:
     else:
         moves = rng.choice(("linear", "const", "both"))
     moved = {"linear": b * _x, "const": sympy.Integer(c), "both": b * _x + c}[moves]
-    unrearranged_latex = (
-        rf"{sympy.latex(expr - moved)} {rel_latex} {sympy.latex(-moved)}"
-    )
+    rearrange_latex = rf"{sympy.latex(expr - moved)} {rel_latex} {sympy.latex(-moved)}"
 
     return {
         "a": a,
@@ -117,7 +115,7 @@ def _gen(rng: random.Random) -> dict:
         "critical_values": frozenset({lo, hi}),
         "direction": direction,
         "polynomial_latex": rf"{sympy.latex(expr)} {rel_latex} 0",
-        "unrearranged_latex": unrearranged_latex,
+        "rearrange_latex": rearrange_latex,
         "region": region,
         "closed": closed,
         "solution_latex": solution_latex,

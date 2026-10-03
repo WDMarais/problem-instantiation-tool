@@ -107,7 +107,7 @@ def _gen(rng: random.Random) -> dict:
         "root_small": rs,
         "root_large": rl,
         "equation_latex": equation_latex,
-        "equation_unrearranged_latex": f"{lhs} = {rhs}",
+        "equation_rearrange_latex": f"{lhs} = {rhs}",
     }
 
 

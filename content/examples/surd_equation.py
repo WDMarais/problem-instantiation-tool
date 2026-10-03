@@ -81,7 +81,7 @@ def _gen(rng: random.Random) -> dict:
         # the same equation with the radical *not* isolated, for papers that print
         # it that way: isolating it is then the student's first move and its own
         # mark. Derived, not drawn, so no seed's numbers move.
-        "equation_unrearranged_latex": (
+        "equation_rearrange_latex": (
             rf"\sqrt{{{sympy.latex(inner)}}} {'-' if s == 1 else '+'} x = {c}"
         ),
     }

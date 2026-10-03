@@ -33,4 +33,4 @@ def test_stated_keeps_the_memo():
 
 def test_an_unknown_display_raises():
     with pytest.raises(ValueError, match="no display"):
-        _ENTRY.template(_params([0])[0], display="unrearranged")
+        _ENTRY.template(_params([0])[0], display="rearrange")
