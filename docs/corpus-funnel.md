@@ -157,6 +157,19 @@ recording default meanwhile:
    at the finest grain. 104 sub-questions, 174 ops, each paper's marks summing to 150.
    67% of the ops appear in only one sub-question (74% after batch 2). The real test
    of recurrence is a second year, since each paper puts each topic in one place.
+
+   **Recurrence check, 2022 (both papers, same rules, 103 sub-questions).** 172 ops
+   against 2023's 174, with 126 shared. Of each year's ops, 72–73% appear in the other
+   year, and they carry 80–84% of the main-method marks. Over both years, 38% of the
+   220 ops appear in one sub-question only (down from 67% on one year). The new ops
+   are mostly content 2023 didn't examine (congruence proofs, the midpoint theorem, an
+   ogive, a deferred loan), not new names for old moves, so the vocabulary is about
+   the right grain. Of the 25 families, 24 appear in both years; only `number`
+   (parity, percentage) is new. Top by marks over both years: `solve.linear` 31,
+   `substitute.value` 24, `calculus.derivative.power_rule` 13, `line.through_point` 12.
+   Pairs that the stock-take should rule on: `solve.quadratic` (2023) against
+   `factorise.trinomial` + `solve.zero_product` (2022, open question 1), and
+   `euclid.tan_perp_radius` against `circle.tangent_perp_radius` (open question 5).
 2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
    could be done in parallel.
 3. Reports 1–4, then the step catalogue and fact graphs from them.
