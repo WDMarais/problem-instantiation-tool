@@ -1,4 +1,4 @@
-# 2023 Nov P1, Q1–Q3: DRAFT tags for settling the op vocabulary (docs/corpus-funnel.md).
+# 2023 Nov P1: DRAFT tags for settling the op vocabulary (docs/corpus-funnel.md).
 # Read off the DBE memo's mark column. Tags and mark counts only, no exam wording.
 # `marks` lists the memo's ticks per op, in order; they sum to the sub-question's marks.
 # Op names are dotted families (rearrange.standard_form.quadratic), so reports can count
@@ -186,3 +186,272 @@
     - ops: [series.arith.sum, series.geo.sum_to_infinity, equate.relation, solve.linear]
       marks: [2, 1, 1, 1]                  # the memo ticks series.arith.sum's substitution and its simplified form
   notes: the unknown is a, so every formula is carried symbolically. Is "symbolic a" a trait of the op?   # ?
+
+# ---- batch 2: one question per topic not seen in batch 1 ----
+
+- paper: 2023_nov_p1
+  q: "5.1"
+  marks: 2
+  caps: functions
+  object: parabola_hyperbola
+  givens: [parabola_vertex_form]
+  asks: turning_point
+  methods:
+    - ops: [function.parabola.turning_point_from_form]
+      marks: [2]                           # x, y
+
+- paper: 2023_nov_p1
+  q: "5.2"
+  marks: 2
+  caps: functions
+  object: parabola_hyperbola
+  asks: y_intercept
+  methods:
+    - ops: [function.y_intercept]
+      marks: [2]                           # x = 0, answer
+
+- paper: 2023_nov_p1
+  q: "5.3"
+  marks: 1
+  caps: functions
+  object: parabola_hyperbola
+  givens: [shared_point]
+  asks: parameter
+  uses: ["5.1"]
+  methods:
+    - ops: [substitute.point_on_graph]
+      marks: [1]
+  notes: same op as P2 4.1 (a point on a circle), hence point_on_graph rather than point_on_circle
+
+- paper: 2023_nov_p1
+  q: "5.4"
+  marks: 1
+  caps: functions
+  object: parabola_hyperbola
+  asks: range
+  methods:
+    - ops: [function.hyperbola.range]
+      marks: [1]
+
+- paper: 2023_nov_p1
+  q: "5.5"
+  marks: 3
+  caps: functions
+  object: parabola_hyperbola
+  asks: solution_set
+  methods:
+    - ops: [inequality.product_sign_from_graphs]
+      marks: [3]                           # the interval left of the asymptote (2), the one right (1)
+
+- paper: 2023_nov_p1
+  q: "5.6"
+  marks: 5
+  caps: functions
+  object: parabola_hyperbola
+  givens: [line_family]
+  asks: parameter_range
+  methods:
+    - ops: [equate.graphs, rearrange.clear_fractions, quadratic.discriminant, inequality.critical_values, inequality.sign_analysis]
+      marks: [1, 1, 2, 0, 1]               # substitute into Δ, Δ < 0
+    - ops: [calculus.tangent_gradient_equation, solve.power, function.evaluate, line.through_point, inequality.between_bounds]
+      marks: [1, 1, 1, 1, 1]               # g′ = h′, x, y, k for each tangent, the interval
+  notes: crosses into calculus (in method 2 the two tangents bound k). Method 1's tick for equating the graphs is assumed, as the extract lost it
+
+- paper: 2023_nov_p1
+  q: "5.7"
+  marks: 4
+  caps: functions
+  object: parabola_hyperbola
+  givens: [tangent_point_in_quadrant]
+  asks: vertical_shift
+  uses: ["5.6"]
+  methods:
+    - ops: [equate.graphs, rearrange.clear_fractions, solve.quadratic, function.evaluate, function.evaluate, solve.linear]
+      marks: [0, 0, 1, 1, 1, 1]            # x, f(x), h(x), answer
+    - ops: [calculus.tangent_gradient_equation, solve.power, function.evaluate, function.evaluate, solve.linear]
+      marks: [0, 1, 1, 1, 1]
+  notes: the memo has three methods; two differ only in how they find the point of contact
+
+- paper: 2023_nov_p1
+  q: "6.1.1"
+  marks: 3
+  caps: finance
+  object: compound_interest
+  givens: [principal, accumulated, term_months]
+  asks: rate
+  methods:
+    - ops: [finance.periods, finance.compound_interest, solve.power_equation]
+      marks: [1, 1, 1]
+  notes: substitute into the formula, then solve for the unknown; the rate is the unknown here
+
+- paper: 2023_nov_p1
+  q: "6.1.2"
+  marks: 2
+  caps: finance
+  object: compound_interest
+  asks: effective_rate
+  uses: ["6.1.1"]
+  methods:
+    - ops: [finance.effective_rate]
+      marks: [2]
+
+- paper: 2023_nov_p1
+  q: "6.2.1"
+  marks: 2
+  caps: finance
+  object: depreciation
+  asks: term_years
+  methods:
+    - ops: [finance.depreciation.straight_line, solve.linear]
+      marks: [1, 1]
+
+- paper: 2023_nov_p1
+  q: "6.2.2"
+  marks: 4
+  caps: finance
+  object: annuity
+  givens: [dates, target_value, rate]
+  asks: payment
+  methods:
+    - ops: [finance.rate_per_period, finance.periods_from_dates, finance.annuity.future_value, solve.linear]
+      marks: [1, 1, 1, 1]
+
+- paper: 2023_nov_p1
+  q: "6.3"
+  marks: 5
+  caps: finance
+  object: annuity
+  givens: [present_value, payment, rate]
+  asks: number_of_payments
+  methods:
+    - ops: [finance.rate_per_period, finance.annuity.present_value, solve.exponential, select.floor]
+      marks: [1, 1, 2, 1]                  # logs, n ≈ 147,80, then whole payments only
+  notes: solve.exponential is the same op as P1 3.1.2 (powers or logs)
+
+- paper: 2023_nov_p1
+  q: "8.1"
+  marks: 4
+  caps: calculus
+  object: cubic
+  givens: [cubic_equation]
+  asks: turning_points
+  methods:
+    - ops: [calculus.derivative.polynomial, calculus.stationary_condition, solve.quadratic, function.evaluate]
+      marks: [1, 1, 1, 1]
+
+- paper: 2023_nov_p1
+  q: "8.2"
+  marks: 4
+  caps: calculus
+  object: cubic
+  givens: [cubic_factorised]
+  asks: sketch
+  uses: ["8.1"]
+  methods:
+    - ops: [sketch.y_intercept, sketch.x_intercepts, sketch.turning_points, sketch.shape]
+      marks: [1, 1, 1, 1]
+  notes: the marks are for showing known facts on a sketch. Sketching is its own family   # ?
+
+- paper: 2023_nov_p1
+  q: "8.3"
+  marks: 2
+  caps: calculus
+  object: cubic
+  givens: [root_count]
+  asks: parameter_range
+  uses: ["8.1"]
+  methods:
+    - ops: [graph.horizontal_line_intersections]
+      marks: [2]
+
+- paper: 2023_nov_p1
+  q: "8.4"
+  marks: 6
+  caps: calculus
+  object: cubic
+  asks: tangent_equation
+  methods:
+    - ops: [calculus.second_derivative, calculus.inflection_condition, solve.linear, function.evaluate, calculus.gradient_at_point, line.through_point]
+      marks: [1, 1, 1, 1, 1, 1]
+    - ops: [calculus.inflection_from_turning_points, function.evaluate, calculus.gradient_at_point, line.through_point]
+      marks: [3, 1, 1, 1]                  # the extract doesn't show where the first ticks fall
+      uses: ["8.1"]
+
+- paper: 2023_nov_p1
+  q: "8.5"
+  marks: 2
+  caps: calculus
+  object: cubic
+  asks: inclination
+  uses: ["8.4"]
+  methods:
+    - ops: [formula.inclination]
+      marks: [2]
+  notes: the same op as P2 3.3, across papers and topics
+
+- paper: 2023_nov_p1
+  q: "10.1.1"
+  marks: 2
+  caps: probability
+  object: two_events
+  givens: [independent]
+  asks: probability_and
+  methods:
+    - ops: [probability.product_rule]
+      marks: [2]
+
+- paper: 2023_nov_p1
+  q: "10.1.2"
+  marks: 2
+  caps: probability
+  object: two_events
+  asks: probability_or
+  uses: ["10.1.1"]
+  methods:
+    - ops: [probability.addition_rule]
+      marks: [2]
+    - ops: [probability.venn_regions]
+      marks: [2]
+
+- paper: 2023_nov_p1
+  q: "10.2.1"
+  marks: 3
+  caps: probability
+  object: tree_two_stage
+  asks: tree_diagram
+  methods:
+    - ops: [probability.tree_diagram]
+      marks: [3]                           # a branch pair each
+
+- paper: 2023_nov_p1
+  q: "10.2.2"
+  marks: 3
+  caps: probability
+  object: tree_two_stage
+  asks: probability
+  uses: ["10.2.1"]
+  methods:
+    - ops: [probability.tree_path, probability.tree_path, probability.addition_exclusive]
+      marks: [1, 1, 1]
+
+- paper: 2023_nov_p1
+  q: "10.3.1"
+  marks: 1
+  caps: probability
+  object: arrangement
+  asks: count
+  methods:
+    - ops: [counting.factorial]
+      marks: [1]
+
+- paper: 2023_nov_p1
+  q: "10.3.2"
+  marks: 4
+  caps: probability
+  object: arrangement
+  givens: [position_constraint]
+  asks: probability
+  uses: ["10.3.1"]
+  methods:
+    - ops: [counting.restricted_arrangement, counting.sum_cases, probability.classical]
+      marks: [1, 1, 2]
