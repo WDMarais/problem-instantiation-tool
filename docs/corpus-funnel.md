@@ -99,6 +99,13 @@ Decided:
   as a separate layer. When a sub-question has several methods, the headline counts
   use the memo's first (main) method, and the others are counted separately as "also
   accepted".
+- **Granularity: a step is its own op if the corpus asks for it on its own
+  somewhere.** That needs the whole corpus, so the rule is applied at the stock-take,
+  not while tagging.
+- **While tagging, record the more informative form.** Merging or dropping later is a
+  mechanical rename over the YAML; splitting or adding later means re-reading the
+  memo. So tag at the memo's finest grain (one op per group of ticks), and each open
+  question below has a recording default that keeps the detail until it's decided.
 
 Proposed, and applied in the drafts:
 
@@ -118,31 +125,38 @@ Proposed, and applied in the drafts:
   `trig`, `euclid`, ...), and a topic family keeps the equations only it solves
   (`trig.solve.general`).
 
-Open (the `# ?` comments in `corpus-tags/`):
+Open, decided at the stock-take (the `# ?` comments in `corpus-tags/`). Each has a
+recording default meanwhile:
 
 1. **Granularity.** One op or several: `pattern.quad.general_term` (a, b, c a tick
    each, P1 2.2.2); `solve.quadratic` against `factorise.trinomial` +
-   `solve.zero_product` (P1 1.2 against 1.1.1). Candidate rule: a step is its own op if
-   the corpus asks for it on its own somewhere.
+   `solve.zero_product` (P1 1.2 against 1.1.1). The rule is decided (above); which
+   ops it merges waits for the corpus. *Meanwhile:* the memo's finest grain.
 2. **Zero-mark ops.** Keep the necessary steps that earn no tick (P1 1.1.3's
-   factorising, 3.1.1's sigma expansion) with 0 marks, or leave them out?
+   factorising, 3.1.1's sigma expansion), or leave them out? *Meanwhile:* keep them,
+   with 0 marks.
 3. **Near-duplicate methods.** One method with a noted choice, or separate methods: the
    three trig ratios (P2 3.4), either variable as the subject (P1 1.2), "write Tn, then
-   substitute" (P1 2.1.1).
+   substitute" (P1 2.1.1). *Meanwhile:* separate methods, as the memo prints them.
 4. **Traits, not ops.** Rounding (`roots_2dp`, P1 1.1.2), "show that" asks (P1 2.2.1),
    an unknown carried symbolically (P1 3.2): properties of the question or the op, not
-   ops of their own?
+   ops of their own? *Meanwhile:* on the record (`asks`, `notes`), not as ops.
 5. **Name by computation or by reason.** `circle.tangent_perp_radius` computes
    `line.perpendicular_gradient`, and the theorem is why it applies. Name the
-   computation and record the theorem as a reason?
+   computation and record the theorem as a reason? *Meanwhile:* the reason's name,
+   with the computation in a comment.
 6. **Ticks that don't split.** An "S or R" tick (P2 9.2) earns for either the
-   statement or the reason, so it belongs to no one op.
+   statement or the reason, so it belongs to no one op. *Meanwhile:* on the theorem's
+   op, with an "S or R" comment.
 
 ## Plan
 
 1. Settle the vocabulary on 2023 (both papers) by hand, together. Drafts in
    `docs/corpus-tags/`: batch 1 is P1 Q1–Q3 and P2 Q3–Q4; batch 2 is one question per
-   remaining topic (P1 Q5, Q6, Q8, Q10; P2 Q1, Q5, Q9). 71 sub-questions, 145 ops.
+   remaining topic (P1 Q5, Q6, Q8, Q10; P2 Q1, Q5, Q9); batch 3 completes both papers
+   at the finest grain. 104 sub-questions, 174 ops, each paper's marks summing to 150.
+   67% of the ops appear in only one sub-question (74% after batch 2). The real test
+   of recurrence is a second year, since each paper puts each topic in one place.
 2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
    could be done in parallel.
 3. Reports 1–4, then the step catalogue and fact graphs from them.
