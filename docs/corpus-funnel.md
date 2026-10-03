@@ -151,10 +151,12 @@ Proposed, and applied in the drafts:
 Open, decided at the stock-take (the `# ?` comments in `corpus-tags/`). Each has a
 recording default meanwhile:
 
-1. **Granularity** (the rule decided; first application above). One op or several: `pattern.quad.general_term` (a, b, c a tick
-   each, P1 2.2.2); `solve.quadratic` against `factorise.trinomial` +
-   `solve.zero_product` (settled: split). Which other ops merge or split waits for
-   the corpus. *Meanwhile:* the finest grain of moves.
+1. **Granularity** (the rule decided). One op or several. Settled so far, both as
+   splits: `solve.quadratic` into `factorise.trinomial` + `solve.zero_product`, and
+   2023 P1 2.2.2's `pattern.quad.general_term` into three
+   `pattern.quad.coefficient_relations` + `solve.linear` pairs (2a, 3a + b, a + b + c,
+   the same op as 2022 P1 3.1). Which other ops merge or split waits for the corpus.
+   *Meanwhile:* the finest grain of moves.
 2. **Zero-mark ops.** Keep the necessary steps that earn no tick (P1 1.1.3's
    factorising, 3.1.1's sigma expansion), or leave them out? *Meanwhile:* keep them,
    with 0 marks.
