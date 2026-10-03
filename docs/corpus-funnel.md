@@ -79,7 +79,19 @@ Already visible in one question:
 
 ## What the funnel produces
 
-1. **Op frequencies** across every paper, weighted by marks: the build order for steps.
+`uv run python -m corpus.funnel [report]` loads and checks every tag file (each
+method's ticks sum to the question's, every paper to 150, every `uses` resolves) and
+prints the reports. Built so far: `freq` and `families` (report 1), `recurrence`
+across years, `reach`, and `flags` (things to review at the stock-take: the same op
+twice in a row, unpaid ops, ops only in alternative methods, ops used once). The
+counts use main methods.
+
+1. **Op frequencies** across every paper, in three measures: how often a move is
+   needed, what its ticks pay, and its **reach** (the marks of every sub-question
+   whose main method needs it). On 2022–2023, the core algebra moves (`rearrange`,
+   `factorise`, `substitute`, the basic `solve`s) reach 57% of P1's marks and 37% of
+   P2's, but are paid 30% and 14%. Reach is not a share: every move on a path is
+   needed for its marks, so reaches add up to more than the paper.
 2. **Co-occurrence:** ops that travel together within one question. These are the
    candidate objects (points & lines, a cubic, a function pair).
 3. **Givens → asks pairs,** with frequencies: the edges of each object's fact graph,
@@ -182,9 +194,11 @@ recording default meanwhile:
    of recurrence is a second year, since each paper puts each topic in one place.
 
    **Recurrence check, 2022 (both papers, same rules, 103 sub-questions).** 172 ops
-   against 2023's 174, with 126 shared. Of each year's ops, 72–73% appear in the other
-   year, and they carry 80–84% of the main-method marks. Over both years, 38% of the
-   220 ops appear in one sub-question only (down from 67% on one year). The new ops
+   against 2023's 174 (all methods), with 126 shared. Counting main methods only, as
+   `corpus.funnel recurrence` does after the 2026-10-03 rulings: of each year's ops,
+   72–73% appear in the other year, and they carry 77–80% of the marks. Over both
+   years, 38% of the 198 main-method ops appear in one sub-question only (down from
+   67% on one year). The new ops
    are mostly content 2023 didn't examine (congruence proofs, the midpoint theorem, an
    ogive, a deferred loan), not new names for old moves, so the vocabulary is about
    the right grain. Of the 25 families, 24 appear in both years; only `number`
@@ -196,4 +210,5 @@ recording default meanwhile:
    Both were ruled on 2026-10-03 (see the Decided list).
 2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
    could be done in parallel.
-3. Reports 1–4, then the step catalogue and fact graphs from them.
+3. Reports 1–4 (report 1 built, in `corpus/funnel.py`), then the step catalogue and
+   fact graphs from them.
