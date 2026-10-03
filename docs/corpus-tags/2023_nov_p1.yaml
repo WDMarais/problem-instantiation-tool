@@ -71,7 +71,7 @@
   object: exponential_equation_two_unknowns
   asks: sum_of_unknowns
   methods:
-    - ops: [exponent.factor_common_power, exponent.prime_base, exponent.equate, evaluate.expression]
+    - ops: [exponent.factor_common_power, exponent.prime_base, exponent.equate, substitute.value]
       marks: [1, 1, 1, 1]
   notes: two different primes, so both exponents must be 0. The memo's OR is the same ops written another way
 
@@ -85,7 +85,7 @@
   methods:
     - ops: [series.arith.common_difference, series.arith.term]
       marks: [1, 2]
-    - ops: [series.arith.common_difference, series.arith.general_term, substitute.n]
+    - ops: [series.arith.common_difference, series.arith.general_term, substitute.value]
       marks: [1, 1, 1]
   notes: is "write Tn, then substitute" a different method from "substitute into Tn"?   # ?
 
@@ -124,7 +124,7 @@
   methods:
     - ops: [pattern.quad.second_difference, pattern.quad.extend_differences]
       marks: [1, 1]
-    - ops: [pattern.quad.second_difference, pattern.quad.general_term, substitute.n]
+    - ops: [pattern.quad.second_difference, pattern.quad.general_term, substitute.value]
       marks: [1, 0, 1]
       uses: ["2.2.2"]                      # a later part's working, used early
 
@@ -148,7 +148,7 @@
   methods:
     - ops: [calculus.derivative.polynomial, solve.linear_inequality, select.naturals]
       marks: [1, 1, 1]
-    - ops: [parabola.axis_of_symmetry, select.naturals]
+    - ops: [function.axis_of_symmetry, select.naturals]
       marks: [2, 1]
   notes: crosses topics. Calculus (or the parabola's axis) on a sequence
 
@@ -197,7 +197,7 @@
   givens: [parabola_vertex_form]
   asks: turning_point
   methods:
-    - ops: [function.parabola.turning_point_from_form]
+    - ops: [function.turning_point.from_form]
       marks: [2]                           # x, y
 
 - paper: 2023_nov_p1
@@ -207,7 +207,7 @@
   object: parabola_hyperbola
   asks: y_intercept
   methods:
-    - ops: [function.y_intercept]
+    - ops: [intercept.y]
       marks: [2]                           # x = 0, answer
 
 - paper: 2023_nov_p1
@@ -230,7 +230,7 @@
   object: parabola_hyperbola
   asks: range
   methods:
-    - ops: [function.hyperbola.range]
+    - ops: [function.range.hyperbola]
       marks: [1]
 
 - paper: 2023_nov_p1
@@ -240,7 +240,7 @@
   object: parabola_hyperbola
   asks: solution_set
   methods:
-    - ops: [inequality.product_sign_from_graphs]
+    - ops: [graph.read.product_sign]
       marks: [3]                           # the interval left of the asymptote (2), the one right (1)
 
 - paper: 2023_nov_p1
@@ -251,9 +251,9 @@
   givens: [line_family]
   asks: parameter_range
   methods:
-    - ops: [equate.graphs, rearrange.clear_fractions, quadratic.discriminant, inequality.critical_values, inequality.sign_analysis]
+    - ops: [equate.graphs, rearrange.clear_fractions, solve.nature_of_roots, inequality.critical_values, inequality.sign_analysis]
       marks: [1, 1, 2, 0, 1]               # substitute into Δ, Δ < 0
-    - ops: [calculus.tangent_gradient_equation, solve.power, function.evaluate, line.through_point, inequality.between_bounds]
+    - ops: [calculus.gradient_equals, solve.power, substitute.value, line.through_point, inequality.between_bounds]
       marks: [1, 1, 1, 1, 1]               # g′ = h′, x, y, k for each tangent, the interval
   notes: crosses into calculus (in method 2 the two tangents bound k). Method 1's tick for equating the graphs is assumed, as the extract lost it
 
@@ -266,9 +266,9 @@
   asks: vertical_shift
   uses: ["5.6"]
   methods:
-    - ops: [equate.graphs, rearrange.clear_fractions, solve.quadratic, function.evaluate, function.evaluate, solve.linear]
+    - ops: [equate.graphs, rearrange.clear_fractions, solve.quadratic, substitute.value, substitute.value, solve.linear]
       marks: [0, 0, 1, 1, 1, 1]            # x, f(x), h(x), answer
-    - ops: [calculus.tangent_gradient_equation, solve.power, function.evaluate, function.evaluate, solve.linear]
+    - ops: [calculus.gradient_equals, solve.power, substitute.value, substitute.value, solve.linear]
       marks: [0, 1, 1, 1, 1]
   notes: the memo has three methods; two differ only in how they find the point of contact
 
@@ -280,7 +280,7 @@
   givens: [principal, accumulated, term_months]
   asks: rate
   methods:
-    - ops: [finance.periods, finance.compound_interest, solve.power_equation]
+    - ops: [finance.periods, finance.compound_interest, solve.power]
       marks: [1, 1, 1]
   notes: substitute into the formula, then solve for the unknown; the rate is the unknown here
 
@@ -313,7 +313,7 @@
   givens: [dates, target_value, rate]
   asks: payment
   methods:
-    - ops: [finance.rate_per_period, finance.periods_from_dates, finance.annuity.future_value, solve.linear]
+    - ops: [finance.rate_per_period, finance.periods.from_dates, finance.annuity.future_value, solve.linear]
       marks: [1, 1, 1, 1]
 
 - paper: 2023_nov_p1
@@ -336,7 +336,7 @@
   givens: [cubic_equation]
   asks: turning_points
   methods:
-    - ops: [calculus.derivative.polynomial, calculus.stationary_condition, solve.quadratic, function.evaluate]
+    - ops: [calculus.derivative.polynomial, calculus.stationary_condition, solve.quadratic, substitute.value]
       marks: [1, 1, 1, 1]
 
 - paper: 2023_nov_p1
@@ -348,9 +348,9 @@
   asks: sketch
   uses: ["8.1"]
   methods:
-    - ops: [sketch.y_intercept, sketch.x_intercepts, sketch.turning_points, sketch.shape]
+    - ops: [graph.sketch.y_intercept, graph.sketch.x_intercepts, graph.sketch.turning_points, graph.sketch.shape]
       marks: [1, 1, 1, 1]
-  notes: the marks are for showing known facts on a sketch. Sketching is its own family   # ?
+  notes: the marks are for showing facts already found (8.1, the given factors) on a sketch
 
 - paper: 2023_nov_p1
   q: "8.3"
@@ -361,7 +361,7 @@
   asks: parameter_range
   uses: ["8.1"]
   methods:
-    - ops: [graph.horizontal_line_intersections]
+    - ops: [graph.read.horizontal_line_count]
       marks: [2]
 
 - paper: 2023_nov_p1
@@ -371,9 +371,9 @@
   object: cubic
   asks: tangent_equation
   methods:
-    - ops: [calculus.second_derivative, calculus.inflection_condition, solve.linear, function.evaluate, calculus.gradient_at_point, line.through_point]
+    - ops: [calculus.second_derivative, calculus.inflection_condition, solve.linear, substitute.value, calculus.gradient_at_point, line.through_point]
       marks: [1, 1, 1, 1, 1, 1]
-    - ops: [calculus.inflection_from_turning_points, function.evaluate, calculus.gradient_at_point, line.through_point]
+    - ops: [calculus.inflection_from_turning_points, substitute.value, calculus.gradient_at_point, line.through_point]
       marks: [3, 1, 1, 1]                  # the extract doesn't show where the first ticks fall
       uses: ["8.1"]
 
@@ -410,7 +410,7 @@
   methods:
     - ops: [probability.addition_rule]
       marks: [2]
-    - ops: [probability.venn_regions]
+    - ops: [probability.venn.regions]
       marks: [2]
 
 - paper: 2023_nov_p1
@@ -420,7 +420,7 @@
   object: tree_two_stage
   asks: tree_diagram
   methods:
-    - ops: [probability.tree_diagram]
+    - ops: [probability.tree.diagram]
       marks: [3]                           # a branch pair each
 
 - paper: 2023_nov_p1
@@ -431,7 +431,7 @@
   asks: probability
   uses: ["10.2.1"]
   methods:
-    - ops: [probability.tree_path, probability.tree_path, probability.addition_exclusive]
+    - ops: [probability.tree.path, probability.tree.path, probability.addition_rule.exclusive]
       marks: [1, 1, 1]
 
 - paper: 2023_nov_p1

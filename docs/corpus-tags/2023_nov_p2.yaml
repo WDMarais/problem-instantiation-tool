@@ -163,7 +163,7 @@
   methods:
     - ops: [circle.tangent_perp_radius, formula.gradient, solve.linear]
       marks: [1, 1, 1]
-    - ops: [line.x_intercept, formula.distance, euclid.pythagoras]
+    - ops: [intercept.x, formula.distance, euclid.pythagoras]
       marks: [1, 0, 2]
   notes: the reverse edge of formula.gradient (gradient + one point → the other point's coordinate); the ask shows the direction, the ops don't
 
@@ -175,7 +175,7 @@
   asks: circle_equation_general
   uses: ["4.2", "4.4"]
   methods:
-    - ops: [formula.distance, circle.centre_radius_equation, rearrange.expand.circle_general]
+    - ops: [formula.distance, circle.centre_radius_equation, rearrange.standard_form.circle]
       marks: [2, 1, 1]                     # the radius squared, then the equation
 
 - paper: 2023_nov_p2
@@ -188,7 +188,7 @@
   methods:
     - ops: [circle.read_radius, circle.touching_centre_distance]
       marks: [1, 3]                        # method, answer, answer (two positions)
-    - ops: [circle.x_intercepts, circle.touching_centre_distance]
+    - ops: [intercept.x, circle.touching_centre_distance]
       marks: [1, 3]
   notes: two answers, as the circles touch inside or outside. The stem isn't in the text extract, so the ops are read off the memo alone
 
@@ -202,7 +202,7 @@
   givens: [data_table]
   asks: regression_line
   methods:
-    - ops: [stats.regression_coefficients, stats.regression_equation]
+    - ops: [stats.regression.coefficients, stats.regression.equation]
       marks: [2, 1]                        # a, b, the equation (calculator)
 
 - paper: 2023_nov_p2
@@ -213,7 +213,7 @@
   asks: prediction
   uses: ["1.1"]
   methods:
-    - ops: [stats.regression_predict]
+    - ops: [stats.regression.predict]
       marks: [2]
   notes: the memo also accepts the calculator's unrounded prediction. Same op, a different tool
 
@@ -224,7 +224,7 @@
   object: bivariate_data
   asks: correlation
   methods:
-    - ops: [stats.correlation_coefficient]
+    - ops: [stats.correlation.coefficient]
       marks: [1]
 
 - paper: 2023_nov_p2
@@ -235,7 +235,7 @@
   asks: interpretation
   uses: ["1.3"]
   methods:
-    - ops: [stats.interpret_correlation]
+    - ops: [stats.correlation.interpret]
       marks: [1]
 
 - paper: 2023_nov_p2
@@ -278,9 +278,9 @@
   givens: [ratio_value, quadrant_interval]
   asks: ratio_value
   methods:
-    - ops: [trig.reference_triangle, euclid.pythagoras, trig.ratio_from_triangle]
+    - ops: [trig.reference_triangle, euclid.pythagoras, trig.ratio_from_xyr]
       marks: [1, 1, 1]                     # the sign comes from the quadrant, inside pythagoras's tick
-    - ops: [trig.identity.square, solve.square_root, select.by_quadrant]
+    - ops: [trig.identity.square, solve.power, select.by_quadrant]
       marks: [1, 1, 1]
 
 - paper: 2023_nov_p2
@@ -291,7 +291,7 @@
   asks: ratio_value
   uses: ["5.1.1"]
   methods:
-    - ops: [trig.double_angle, substitute.known_values, evaluate.expression]
+    - ops: [trig.double_angle, substitute.value, substitute.value]
       marks: [1, 1, 1]
 
 - paper: 2023_nov_p2
@@ -301,9 +301,9 @@
   object: angle_from_one_ratio
   asks: ratio_value
   methods:
-    - ops: [trig.reduction, trig.co_ratio, substitute.known_values]
+    - ops: [trig.reduction, trig.co_ratio, substitute.value]
       marks: [1, 1, 1]
-    - ops: [trig.compound_angle, trig.special_angles, substitute.known_values]
+    - ops: [trig.compound_angle, trig.special_angles, substitute.value]
       marks: [1, 1, 1]
 
 - paper: 2023_nov_p2
@@ -329,7 +329,7 @@
   asks: undefined_values
   uses: ["5.2.1"]
   methods:
-    - ops: [function.denominator_zero, trig.solve_special_value]
+    - ops: [function.denominator_zero, trig.solve.special_value]
       marks: [1, 1]
 
 - paper: 2023_nov_p2
@@ -362,7 +362,7 @@
   asks: general_solution
   uses: ["5.3.1"]
   methods:
-    - ops: [trig.compound_angle, trig.co_ratio, trig.general_solution.equations, trig.general_solution.solve]
+    - ops: [trig.compound_angle, trig.co_ratio, trig.solve.general.equations, trig.solve.general.answers]
       marks: [1, 1, 1, 2]                  # both equations, then each solution (one with k ∈ Z)
   notes: compound_angle used in reverse (the expansion → sin(A − B)). The memo's OR uses cos, not sin; the same ops
 
@@ -397,7 +397,7 @@
   object: parallelogram_extended_side
   asks: proof_similar
   methods:
-    - ops: [euclid.common_angle, euclid.corresponding_angles, euclid.similarity_aaa]
+    - ops: [euclid.common_angle, euclid.corresponding_angles, euclid.similar.aaa]
       marks: [1, 1, 1]                     # S, S/R, S or R: some ticks accept either
   notes: a "S or R" tick doesn't split cleanly between ops   # ?
 
@@ -409,7 +409,7 @@
   asks: length
   uses: ["9.1", "9.2"]
   methods:
-    - ops: [euclid.similar_ratio, solve.linear, euclid.parallelogram_opposite_sides]
+    - ops: [euclid.similar.ratio, solve.linear, euclid.parallelogram_opposite_sides]
       marks: [1, 1, 1]
-    - ops: [euclid.similarity_aaa, euclid.similar_ratio, euclid.parallelogram_opposite_sides, solve.linear]
+    - ops: [euclid.similar.aaa, euclid.similar.ratio, euclid.parallelogram_opposite_sides, solve.linear]
       marks: [1, 0, 1, 1]

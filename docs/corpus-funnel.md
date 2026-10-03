@@ -109,6 +109,14 @@ Proposed, and applied in the drafts:
   methods), as the glue after each substitution.
 - **A Euclidean theorem is one op whose marks are its ticks:** the statement (S) and
   the reason (R).
+- **Name the op by its move; the object goes on the record.** `intercept.x` serves a
+  line and a circle alike, and `substitute.value` is any "put the known values in and
+  evaluate", whether into a function, an identity or a formula. A child name only
+  where the method differs by object: `function.range.hyperbola` against
+  `function.range.trig`. Generic moves (`rearrange`, `solve`, `substitute`, `equate`,
+  `select`, `intercept`, `graph`) sit beside the topic families (`series`, `finance`,
+  `trig`, `euclid`, ...), and a topic family keeps the equations only it solves
+  (`trig.solve.general`).
 
 Open (the `# ?` comments in `corpus-tags/`):
 
@@ -129,10 +137,6 @@ Open (the `# ?` comments in `corpus-tags/`):
    computation and record the theorem as a reason?
 6. **Ticks that don't split.** An "S or R" tick (P2 9.2) earns for either the
    statement or the reason, so it belongs to no one op.
-7. **Overlapping families.** `evaluate.expression`, `function.evaluate` and
-   `substitute.known_values` do much the same; `sketch`, `graph` and `function` read
-   or draw the same object; `quadratic.discriminant` sits outside `solve`. Merge them
-   before mass tagging, or wait for more papers?
 
 ## Plan
 
