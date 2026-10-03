@@ -409,11 +409,11 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
 def template_quadratic_inequality(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
-    """``display="unrearranged"`` prints the inequality with terms on the right.
+    """``display="rearrange"`` prints the inequality with terms on the right.
 
     As with the formula item: where the paper prints it that way, collecting to
     one side is the first mark, and the memo gains that line."""
-    if display not in ("standard", "unrearranged"):
+    if display not in ("standard", "rearrange"):
         raise ValueError(f"quadratic_inequality has no display {display!r}")
     a = params["a"]
     lo, hi = params["root1"], params["root2"]  # generator stores these sorted lo, hi
@@ -424,13 +424,13 @@ def template_quadratic_inequality(
         rf"the critical values $x = {lo}$ and $x = {hi}$.",
         rf"$\therefore\; {params['solution_latex']}$",
     ]
-    if display == "unrearranged":
+    if display == "rearrange":
         full.insert(0, rf"Collect to one side: ${params['polynomial_latex']}$.")
     return ProblemCard(
         instruction="Solve for $x$:",
         display_math=(
-            params["unrearranged_latex"]
-            if display == "unrearranged"
+            params["rearrange_latex"]
+            if display == "rearrange"
             else params["polynomial_latex"]
         ),
         worked_steps=full if detail == "full" else full[-2:],
@@ -468,7 +468,7 @@ def template_discriminant_nature(params: dict, detail: str = "full") -> ProblemC
 def template_surd_equation(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
-    """``display="unrearranged"`` prints the radical not isolated.
+    """``display="rearrange"`` prints the radical not isolated.
 
     Squaring only works once the radical stands alone, so where a paper prints
     √(ax+b) − x = c the isolating line is the item's first mark. The memo gains it
@@ -489,13 +489,13 @@ def template_surd_equation(
         rf"\text{{keep only where }} {rhs} \ge 0",
         rf"\therefore {valid_str}",
     ]
-    if display == "unrearranged":
+    if display == "rearrange":
         full.insert(0, rf"\text{{isolate the radical: }} {params['equation_latex']}")
     return ProblemCard(
         instruction="Solve for $x$ (reject any extraneous roots):",
         display_math=(
-            params["equation_unrearranged_latex"]
-            if display == "unrearranged"
+            params["equation_rearrange_latex"]
+            if display == "rearrange"
             else params["equation_latex"]
         ),
         worked_steps=full if detail == "full" else full[-3:],
@@ -552,7 +552,7 @@ def template_nonlinear_simultaneous_conic(
 def template_quadratic_formula(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
-    """``display="unrearranged"`` prints the equation with terms on the right.
+    """``display="rearrange"`` prints the equation with terms on the right.
 
     The papers do it both ways, and it is not cosmetic: collecting to standard form
     is the item's first mark wherever the equation does not arrive as "= 0". When a
@@ -570,15 +570,15 @@ def template_quadratic_formula(
         # 2. the two roots, correct to two decimal places
         rf"x = {rs:.2f} \text{{ or }} x = {rl:.2f}",
     ]
-    if display == "unrearranged":
+    if display == "rearrange":
         steps.insert(
             0, rf"\text{{collect to standard form: }} {params['equation_latex']}"
         )
     return ProblemCard(
         instruction=r"Solve for $x$ (correct to two decimal places):",
         display_math=(
-            params["equation_unrearranged_latex"]
-            if display == "unrearranged"
+            params["equation_rearrange_latex"]
+            if display == "rearrange"
             else params["equation_latex"]
         ),
         worked_steps=steps if detail == "full" else steps[-1:],
