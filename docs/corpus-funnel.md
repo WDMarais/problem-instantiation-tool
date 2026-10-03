@@ -100,6 +100,16 @@ Decided:
   use the memo's first (main) method, and the others are counted separately as "also
   accepted".
 
+Proposed, and applied in the drafts:
+
+- **A formula op is the substitution; solving for the unknown is a `solve.*` op.**
+  Finance does this every time (substitute into the annuity formula, then solve for
+  x, i or n), and it retires names like `formula.gradient.reverse`: the direction
+  shows in `asks`, not in the op. `solve.linear` becomes the most used op (12
+  methods), as the glue after each substitution.
+- **A Euclidean theorem is one op whose marks are its ticks:** the statement (S) and
+  the reason (R).
+
 Open (the `# ?` comments in `corpus-tags/`):
 
 1. **Granularity.** One op or several: `pattern.quad.general_term` (a, b, c a tick
@@ -117,12 +127,18 @@ Open (the `# ?` comments in `corpus-tags/`):
 5. **Name by computation or by reason.** `circle.tangent_perp_radius` computes
    `line.perpendicular_gradient`, and the theorem is why it applies. Name the
    computation and record the theorem as a reason?
+6. **Ticks that don't split.** An "S or R" tick (P2 9.2) earns for either the
+   statement or the reason, so it belongs to no one op.
+7. **Overlapping families.** `evaluate.expression`, `function.evaluate` and
+   `substitute.known_values` do much the same; `sketch`, `graph` and `function` read
+   or draw the same object; `quadratic.discriminant` sits outside `solve`. Merge them
+   before mass tagging, or wait for more papers?
 
 ## Plan
 
-1. Settle the vocabulary on 2023 (both papers) by hand, together. First draft:
-   `docs/corpus-tags/2023_nov_p1.yaml` (Q1–Q3) and `2023_nov_p2.yaml` (Q3–Q4); the
-   open questions are the `# ?` comments.
+1. Settle the vocabulary on 2023 (both papers) by hand, together. Drafts in
+   `docs/corpus-tags/`: batch 1 is P1 Q1–Q3 and P2 Q3–Q4; batch 2 is one question per
+   remaining topic (P1 Q5, Q6, Q8, Q10; P2 Q1, Q5, Q9). 71 sub-questions, 145 ops.
 2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
    could be done in parallel.
 3. Reports 1–4, then the step catalogue and fact graphs from them.

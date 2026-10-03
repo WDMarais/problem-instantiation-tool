@@ -1,4 +1,4 @@
-# 2023 Nov P2, Q3–Q4: DRAFT tags for settling the op vocabulary (docs/corpus-funnel.md).
+# 2023 Nov P2: DRAFT tags for settling the op vocabulary (docs/corpus-funnel.md).
 # Same rules as 2023_nov_p1.yaml. Q3 is the funnel doc's worked example in record form.
 
 - paper: 2023_nov_p2
@@ -120,7 +120,7 @@
   givens: [circle_origin_equation, point_partial]
   asks: coordinate
   methods:
-    - ops: [substitute.point_on_circle, select.by_quadrant]
+    - ops: [substitute.point_on_graph, select.by_quadrant]
       marks: [1, 1]
 
 - paper: 2023_nov_p2
@@ -132,11 +132,11 @@
   asks: point
   uses: ["4.1"]
   methods:
-    - ops: [formula.midpoint.reverse]
-      marks: [3]                           # method, x, y
+    - ops: [formula.midpoint, solve.linear]
+      marks: [1, 2]                        # method, x, y
     - ops: [transform.translation_step]
       marks: [3]                           # D → E is the same step as E → F
-  notes: the reverse edge of midpoint (midpoint + endpoint → other endpoint)
+  notes: the reverse edge of midpoint (midpoint + endpoint → other endpoint); the ask shows the direction, the ops don't
 
 - paper: 2023_nov_p2
   q: "4.3"
@@ -150,7 +150,7 @@
       marks: [2, 2]
     - ops: [formula.gradient, circle.tangent_perp_radius, line.through_point]
       marks: [1, 1, 2]                     # the radius's gradient, then the tangent's
-  notes: line_through_point is the same op as 3.5's (y − y₁ = m(x − x₁) or y = mx + c)
+  notes: line.through_point is the same op as 3.5's (y − y₁ = m(x − x₁) or y = mx + c)
 
 - paper: 2023_nov_p2
   q: "4.4"
@@ -161,11 +161,11 @@
   asks: coordinate
   uses: ["4.3"]
   methods:
-    - ops: [circle.tangent_perp_radius, formula.gradient.reverse, solve.linear]
+    - ops: [circle.tangent_perp_radius, formula.gradient, solve.linear]
       marks: [1, 1, 1]
     - ops: [line.x_intercept, formula.distance, euclid.pythagoras]
       marks: [1, 0, 2]
-  notes: the reverse edge of gradient_two_points (gradient + one point → the other point's coordinate)
+  notes: the reverse edge of formula.gradient (gradient + one point → the other point's coordinate); the ask shows the direction, the ops don't
 
 - paper: 2023_nov_p2
   q: "4.5"
@@ -191,3 +191,225 @@
     - ops: [circle.x_intercepts, circle.touching_centre_distance]
       marks: [1, 3]
   notes: two answers, as the circles touch inside or outside. The stem isn't in the text extract, so the ops are read off the memo alone
+
+# ---- batch 2: one question per topic not seen in batch 1 ----
+
+- paper: 2023_nov_p2
+  q: "1.1"
+  marks: 3
+  caps: statistics
+  object: bivariate_data
+  givens: [data_table]
+  asks: regression_line
+  methods:
+    - ops: [stats.regression_coefficients, stats.regression_equation]
+      marks: [2, 1]                        # a, b, the equation (calculator)
+
+- paper: 2023_nov_p2
+  q: "1.2"
+  marks: 2
+  caps: statistics
+  object: bivariate_data
+  asks: prediction
+  uses: ["1.1"]
+  methods:
+    - ops: [stats.regression_predict]
+      marks: [2]
+  notes: the memo also accepts the calculator's unrounded prediction. Same op, a different tool
+
+- paper: 2023_nov_p2
+  q: "1.3"
+  marks: 1
+  caps: statistics
+  object: bivariate_data
+  asks: correlation
+  methods:
+    - ops: [stats.correlation_coefficient]
+      marks: [1]
+
+- paper: 2023_nov_p2
+  q: "1.4"
+  marks: 1
+  caps: statistics
+  object: bivariate_data
+  asks: interpretation
+  uses: ["1.3"]
+  methods:
+    - ops: [stats.interpret_correlation]
+      marks: [1]
+
+- paper: 2023_nov_p2
+  q: "1.5.1"
+  marks: 2
+  caps: statistics
+  object: univariate_data
+  givens: [data_list]
+  asks: mean
+  methods:
+    - ops: [stats.mean]
+      marks: [2]
+
+- paper: 2023_nov_p2
+  q: "1.5.2"
+  marks: 1
+  caps: statistics
+  object: univariate_data
+  asks: standard_deviation
+  methods:
+    - ops: [stats.standard_deviation]
+      marks: [1]
+
+- paper: 2023_nov_p2
+  q: "1.5.3"
+  marks: 2
+  caps: statistics
+  object: univariate_data
+  asks: count_beyond_one_sd
+  uses: ["1.5.1", "1.5.2"]
+  methods:
+    - ops: [stats.mean_plus_minus_sd, stats.count_in_interval]
+      marks: [1, 1]
+
+- paper: 2023_nov_p2
+  q: "5.1.1"
+  marks: 3
+  caps: trigonometry
+  object: angle_from_one_ratio
+  givens: [ratio_value, quadrant_interval]
+  asks: ratio_value
+  methods:
+    - ops: [trig.reference_triangle, euclid.pythagoras, trig.ratio_from_triangle]
+      marks: [1, 1, 1]                     # the sign comes from the quadrant, inside pythagoras's tick
+    - ops: [trig.identity.square, solve.square_root, select.by_quadrant]
+      marks: [1, 1, 1]
+
+- paper: 2023_nov_p2
+  q: "5.1.2"
+  marks: 3
+  caps: trigonometry
+  object: angle_from_one_ratio
+  asks: ratio_value
+  uses: ["5.1.1"]
+  methods:
+    - ops: [trig.double_angle, substitute.known_values, evaluate.expression]
+      marks: [1, 1, 1]
+
+- paper: 2023_nov_p2
+  q: "5.1.3"
+  marks: 3
+  caps: trigonometry
+  object: angle_from_one_ratio
+  asks: ratio_value
+  methods:
+    - ops: [trig.reduction, trig.co_ratio, substitute.known_values]
+      marks: [1, 1, 1]
+    - ops: [trig.compound_angle, trig.special_angles, substitute.known_values]
+      marks: [1, 1, 1]
+
+- paper: 2023_nov_p2
+  q: "5.2.1"
+  marks: 4
+  caps: trigonometry
+  object: trig_identity
+  asks: proof
+  methods:
+    - ops: [factorise.common, trig.identity.square, trig.identity.square, factorise.difference_of_squares]
+      marks: [1, 1, 1, 1]
+    - ops: [trig.identity.square, rearrange.expand, trig.identity.square, factorise.difference_of_squares]
+      marks: [1, 1, 1, 1]
+    - ops: [rearrange.multiply_by_conjugate, trig.identity.square, trig.identity.square]
+      marks: [1, 1, 2]                     # from the right-hand side; the extract shows three ticks
+  notes: a proof, so the ask is the chain itself, not a value
+
+- paper: 2023_nov_p2
+  q: "5.2.2"
+  marks: 2
+  caps: trigonometry
+  object: trig_identity
+  asks: undefined_values
+  uses: ["5.2.1"]
+  methods:
+    - ops: [function.denominator_zero, trig.solve_special_value]
+      marks: [1, 1]
+
+- paper: 2023_nov_p2
+  q: "5.2.3"
+  marks: 2
+  caps: trigonometry
+  object: trig_identity
+  asks: minimum
+  uses: ["5.2.1"]
+  methods:
+    - ops: [function.range.trig]
+      marks: [2]                           # the simplified form from 5.2.1, then its minimum
+
+- paper: 2023_nov_p2
+  q: "5.3.1"
+  marks: 3
+  caps: trigonometry
+  object: compound_angle_derivation
+  givens: [cos_compound_formula]
+  asks: proof
+  methods:
+    - ops: [trig.co_ratio, trig.compound_angle, trig.reduction]
+      marks: [1, 1, 1]
+
+- paper: 2023_nov_p2
+  q: "5.3.2"
+  marks: 5
+  caps: trigonometry
+  object: trig_equation
+  asks: general_solution
+  uses: ["5.3.1"]
+  methods:
+    - ops: [trig.compound_angle, trig.co_ratio, trig.general_solution.equations, trig.general_solution.solve]
+      marks: [1, 1, 1, 2]                  # both equations, then each solution (one with k ∈ Z)
+  notes: compound_angle used in reverse (the expansion → sin(A − B)). The memo's OR uses cos, not sin; the same ops
+
+- paper: 2023_nov_p2
+  q: "5.4"
+  marks: 6
+  caps: trigonometry
+  object: trig_expression
+  asks: simplified_expression
+  methods:
+    - ops: [trig.angle_split, trig.compound_angle, trig.double_angle, rearrange.simplify, trig.double_angle, rearrange.simplify]
+      marks: [1, 1, 1, 1, 1, 1]
+    - ops: [trig.angle_split, trig.double_angle, trig.compound_angle, trig.double_angle, factorise.common, rearrange.simplify]
+      marks: [1, 1, 1, 1, 1, 1]
+
+- paper: 2023_nov_p2
+  q: "9.1"
+  marks: 3
+  caps: euclidean_geometry
+  object: parallelogram_extended_side
+  givens: [lengths_in_p]
+  asks: length
+  methods:
+    - ops: [euclid.proportion_theorem, solve.linear]
+      marks: [2, 1]                        # statement, reason, answer
+  notes: Euclidean marks come as statement (S) + reason (R). The op is the theorem, its marks are its S and R ticks
+
+- paper: 2023_nov_p2
+  q: "9.2"
+  marks: 3
+  caps: euclidean_geometry
+  object: parallelogram_extended_side
+  asks: proof_similar
+  methods:
+    - ops: [euclid.common_angle, euclid.corresponding_angles, euclid.similarity_aaa]
+      marks: [1, 1, 1]                     # S, S/R, S or R: some ticks accept either
+  notes: a "S or R" tick doesn't split cleanly between ops   # ?
+
+- paper: 2023_nov_p2
+  q: "9.3"
+  marks: 3
+  caps: euclidean_geometry
+  object: parallelogram_extended_side
+  asks: length
+  uses: ["9.1", "9.2"]
+  methods:
+    - ops: [euclid.similar_ratio, solve.linear, euclid.parallelogram_opposite_sides]
+      marks: [1, 1, 1]
+    - ops: [euclid.similarity_aaa, euclid.similar_ratio, euclid.parallelogram_opposite_sides, solve.linear]
+      marks: [1, 0, 1, 1]
