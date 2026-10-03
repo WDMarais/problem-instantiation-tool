@@ -1,0 +1,605 @@
+# 2022 Nov P1: tags for the recurrence check against 2023 (docs/corpus-funnel.md).
+# Same rules as 2023_nov_p1.yaml, tagged at the memo's finest grain with zero-mark steps
+# kept. The question PDF has no text layer; stems were checked against page renders.
+
+- paper: 2022_nov_p1
+  q: "1.1.1"
+  marks: 2
+  caps: algebra
+  object: quadratic_equation
+  givens: [factorised_form]
+  asks: roots
+  methods:
+    - ops: [solve.zero_product]
+      marks: [2]                           # a root each
+  notes: printed already factorised, so only the zero-product step is asked
+
+- paper: 2022_nov_p1
+  q: "1.1.2"
+  marks: 3
+  caps: algebra
+  object: quadratic_equation
+  asks: roots_2dp
+  methods:
+    - ops: [solve.quadratic_formula]
+      marks: [3]                           # substitution, root, root
+
+- paper: 2022_nov_p1
+  q: "1.1.3"
+  marks: 4
+  caps: algebra
+  object: quadratic_inequality
+  givens: [terms_both_sides]
+  asks: solution_set
+  methods:
+    - ops: [rearrange.standard_form.quadratic, factorise.trinomial, inequality.critical_values, inequality.sign_analysis]
+      marks: [1, 0, 1, 2]
+  notes: the same shape as 2023 P1 1.1.4
+
+- paper: 2022_nov_p1
+  q: "1.1.4"
+  marks: 4
+  caps: algebra
+  object: surd_equation
+  asks: roots
+  methods:
+    - ops: [rearrange.isolate_radical, rearrange.square_both_sides, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product]
+      marks: [1, 1, 1, 0, 1]
+    - ops: [rearrange.standard_form.quadratic, substitute.variable, factorise.trinomial, solve.zero_product, solve.power]
+      marks: [1, 0, 1, 1, 1]               # k = √x, factors, √x values, x values
+  notes: both roots survive, so no select.reject_extraneous (compare 2023 P1 1.1.3)
+
+- paper: 2022_nov_p1
+  q: "1.2"
+  marks: 5
+  caps: algebra
+  object: simultaneous_linear_product
+  asks: solution_pairs
+  methods:
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 1, 0, 1, 1]            # y from the linear equation
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 1, 0, 1, 1]            # x from the linear equation
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 0, 1, 0, 1, 1]         # y from the product
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 0, 1, 0, 1, 1]         # x from the product
+  notes: four methods that differ in which variable, from which equation, is made the subject (2023 P1 1.2 had two)   # ?
+
+- paper: 2022_nov_p1
+  q: "1.3"
+  marks: 3
+  caps: algebra
+  object: exponential_expression
+  asks: show_even                          # "show that"
+  methods:
+    - ops: [exponent.split_power, exponent.factor_common_power, number.parity]
+      marks: [1, 1, 1]
+
+- paper: 2022_nov_p1
+  q: "1.4"
+  marks: 4
+  caps: algebra
+  object: exponential_equation_two_unknowns
+  asks: unknowns
+  methods:
+    - ops: [exponent.prime_base, exponent.equate, exponent.equate]
+      marks: [2, 1, 1]                     # the prime-base form, x, y
+    - ops: [rearrange.square_both_sides, exponent.prime_base, exponent.equate, exponent.equate]
+      marks: [1, 1, 1, 1]
+  notes: two primes on each side, so each exponent is equated separately, as in 2023 P1 1.3
+
+- paper: 2022_nov_p1
+  q: "2.1.1"
+  marks: 2
+  caps: sequences_series
+  object: geometric_series
+  givens: [first_term, term_value]
+  asks: common_ratio
+  methods:
+    - ops: [series.geo.term, solve.power]
+      marks: [1, 1]
+
+- paper: 2022_nov_p1
+  q: "2.1.2"
+  marks: 4
+  caps: sequences_series
+  object: geometric_series
+  givens: [sum_value]
+  asks: terms_to_add
+  uses: ["2.1.1"]
+  methods:
+    - ops: [series.geo.sum, series.geo.sum, solve.exponential]
+      marks: [2, 1, 1]                     # S6, the remaining sum from T7, n
+    - ops: [series.geo.sum, solve.exponential, series.terms_between]
+      marks: [1, 2, 1]                     # substitution, 2ⁿ, n = 13, 13 − 6
+  notes: the reverse edge (sum → number of terms), as in 2023 P1 3.1.2
+
+- paper: 2022_nov_p1
+  q: "2.1.3"
+  marks: 3
+  caps: sequences_series
+  object: geometric_series
+  givens: [reversed_series]
+  asks: sum_to_infinity
+  uses: ["2.1.1"]
+  methods:
+    - ops: [series.geo.common_ratio, series.geo.sum_to_infinity]
+      marks: [1, 2]                        # r, substitution, answer
+
+- paper: 2022_nov_p1
+  q: "2.2"
+  marks: 5
+  caps: sequences_series
+  object: arithmetic_series_sigma
+  givens: [sigma_notation, sum_value]
+  asks: upper_limit
+  methods:
+    - ops: [series.expand_sigma, series.arith.common_difference, series.arith.sum, solve.power, series.count_terms]
+      marks: [1, 1, 1, 1, 1]               # T1, d, substitution, n, k
+    - ops: [series.expand_sigma, series.count_terms, series.arith.sum_first_last, solve.power]
+      marks: [2, 1, 1, 1]                  # a and l, n = k + 1, the equation, k
+  notes: the arithmetic twin of 2023 P1 3.1.2 (sigma, sum → upper limit)
+
+- paper: 2022_nov_p1
+  q: "3.1"
+  marks: 2
+  caps: sequences_series
+  object: quadratic_pattern
+  givens: [general_term_with_unknown, first_difference]
+  asks: show_parameter                     # "show that"
+  methods:
+    - ops: [pattern.quad.coefficient_relations, solve.linear]
+      marks: [1, 1]                        # 3a + b = first difference
+    - ops: [pattern.first_differences, solve.linear]
+      marks: [1, 1]                        # T2 − T1
+
+- paper: 2022_nov_p1
+  q: "3.2"
+  marks: 2
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: term_n
+  uses: ["3.1"]
+  methods:
+    - ops: [substitute.value]
+      marks: [2]
+
+- paper: 2022_nov_p1
+  q: "3.3"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: first_difference_general_term
+  uses: ["3.1"]
+  methods:
+    - ops: [pattern.first_differences, pattern.quad.second_difference, series.arith.general_term]
+      marks: [1, 1, 1]
+    - ops: [pattern.first_differences, series.arith.general_term]
+      marks: [1, 2]
+  notes: the first differences are an arithmetic sequence, so the arithmetic op does the work
+
+- paper: 2022_nov_p1
+  q: "3.4"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  givens: [difference_value]
+  asks: consecutive_terms
+  methods:
+    - ops: [equate.value, solve.linear, pattern.locate_difference]
+      marks: [1, 1, 1]
+      uses: ["3.3"]
+    - ops: [pattern.first_differences, solve.linear, pattern.locate_difference]
+      marks: [1, 1, 1]                     # Tn+1 − Tn from the general term
+      uses: ["3.1"]
+
+- paper: 2022_nov_p1
+  q: "4.1.1"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  givens: [asymptote_intersection]
+  asks: parameters
+  methods:
+    - ops: [graph.read.asymptotes]
+      marks: [2]                           # p, q
+
+- paper: 2022_nov_p1
+  q: "4.1.2"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  asks: x_intercept
+  uses: ["4.1.1"]
+  methods:
+    - ops: [intercept.x, rearrange.clear_fractions, solve.linear]
+      marks: [1, 0, 1]
+
+- paper: 2022_nov_p1
+  q: "4.1.3"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  givens: [translation]
+  asks: x_intercept
+  uses: ["4.1.2"]
+  methods:
+    - ops: [transform.translation_step]
+      marks: [2]                           # the shift, the new x
+  notes: the intercept moves with the graph, so no new equation is solved
+
+- paper: 2022_nov_p1
+  q: "4.1.4"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  givens: [axis_form]
+  asks: parameter
+  uses: ["4.1.1"]
+  methods:
+    - ops: [function.axis_of_symmetry.hyperbola, substitute.point_on_graph, solve.linear]
+      marks: [0, 1, 1]
+  notes: the axis passes through the asymptotes' intersection; that fact earns no tick of its own
+
+- paper: 2022_nov_p1
+  q: "4.1.5"
+  marks: 3
+  caps: functions
+  object: hyperbola
+  asks: solution_set
+  uses: ["4.1.1", "4.1.2"]
+  methods:
+    - ops: [rearrange.to_known_function, graph.read.interval]
+      marks: [1, 2]                        # rewritten as h(x) ≥ 0, then each interval
+  notes: the inequality is the given graph in disguise. Answer only earns full marks
+
+- paper: 2022_nov_p1
+  q: "4.2.1"
+  marks: 1
+  caps: functions
+  object: parabola_exponential
+  asks: y_intercept
+  methods:
+    - ops: [intercept.y]
+      marks: [1]
+
+- paper: 2022_nov_p1
+  q: "4.2.2"
+  marks: 2
+  caps: functions
+  object: parabola_exponential
+  asks: turning_point
+  methods:
+    - ops: [function.axis_of_symmetry, substitute.value]
+      marks: [1, 1]
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, solve.linear, substitute.value]
+      marks: [0, 0, 1, 1]
+
+- paper: 2022_nov_p1
+  q: "4.2.3"
+  marks: 3
+  caps: functions
+  object: parabola_exponential
+  givens: [shared_points]
+  asks: parameters
+  uses: ["4.2.1", "4.2.2"]
+  methods:
+    - ops: [function.asymptote.exponential, substitute.point_on_graph, solve.linear]
+      marks: [1, 1, 1]                     # q from C on the asymptote, D on g, a
+  notes: the reverse of 2023 P1 4.1 (asymptote → parameter)
+
+- paper: 2022_nov_p1
+  q: "4.2.4"
+  marks: 1
+  caps: functions
+  object: parabola_exponential
+  asks: range
+  uses: ["4.2.3"]
+  methods:
+    - ops: [function.range.exponential]
+      marks: [1]
+
+- paper: 2022_nov_p1
+  q: "4.2.5"
+  marks: 2
+  caps: functions
+  object: parabola_exponential
+  givens: [vertical_shift]
+  asks: parameter_range
+  uses: ["4.2.2"]
+  methods:
+    - ops: [function.range.parabola, solve.linear_inequality]
+      marks: [1, 1]                        # the minimum −9, then k
+
+- paper: 2022_nov_p1
+  q: "5.1"
+  marks: 1
+  caps: functions
+  object: line_and_inverse
+  asks: y_intercept
+  methods:
+    - ops: [intercept.y]
+      marks: [1]
+
+- paper: 2022_nov_p1
+  q: "5.2"
+  marks: 2
+  caps: functions
+  object: line_and_inverse
+  asks: inverse_equation
+  methods:
+    - ops: [function.inverse.swap_xy, rearrange.make_subject]
+      marks: [1, 1]
+  notes: the same two ticks as 2023 P1 4.7, with make_subject where that had exp_to_log
+
+- paper: 2022_nov_p1
+  q: "5.3"
+  marks: 3
+  caps: functions
+  object: line_and_inverse
+  asks: intersection
+  uses: ["5.2"]
+  methods:
+    - ops: [equate.graphs, solve.linear, substitute.value]
+      marks: [1, 1, 1]
+    - ops: [function.inverse.meets_y_equals_x, solve.linear, substitute.value]
+      marks: [1, 1, 1]                     # g = x instead of g = g⁻¹
+
+- paper: 2022_nov_p1
+  q: "5.4"
+  marks: 2
+  caps: functions
+  object: line_and_inverse
+  asks: length
+  uses: ["5.1", "5.3"]
+  methods:
+    - ops: [formula.distance]
+      marks: [2]
+
+- paper: 2022_nov_p1
+  q: "5.5"
+  marks: 5
+  caps: functions
+  object: line_and_inverse
+  asks: area
+  uses: ["5.3", "5.4"]
+  methods:
+    - ops: [intercept.x, formula.distance, function.inverse.symmetry, euclid.pythagoras, formula.area.triangle]
+      marks: [0, 1, 1, 1, 2]               # BC, AB = AC by symmetry, the height, substitution, answer
+    - ops: [formula.inclination, formula.inclination, euclid.exterior_angle_triangle, formula.distance, trig.area_rule]
+      marks: [1, 0, 1, 1, 2]
+    - ops: [intercept.x, formula.area.composite, formula.area.triangle, formula.area.triangle, substitute.value]
+      marks: [0, 1, 1, 1, 2]               # the two parts, ½·DC·BO, ½·DC·height, substitution, answer
+  notes: three topics accepted for one area (analytic, trig, composite); method 2 is P2 material on a P1 graph
+
+- paper: 2022_nov_p1
+  q: "6.1"
+  marks: 4
+  caps: finance
+  object: compound_interest
+  givens: [principal, accumulated, term_months]
+  asks: rate
+  methods:
+    - ops: [finance.periods, finance.compound_interest, solve.power, solve.linear]
+      marks: [1, 1, 1, 1]
+  notes: 2023 P1 6.1.1 with one more tick (the nominal rate from the per-period rate)
+
+- paper: 2022_nov_p1
+  q: "6.2"
+  marks: 4
+  caps: finance
+  object: annuity
+  givens: [payment, rate, dates, target_value]
+  asks: decision
+  methods:
+    - ops: [finance.rate_per_period, finance.periods, finance.annuity.future_value, select.compare]
+      marks: [1, 1, 1, 1]                  # i, n, the value, the conclusion
+
+- paper: 2022_nov_p1
+  q: "6.3.1"
+  marks: 1
+  caps: finance
+  object: loan
+  givens: [price, deposit_percent]
+  asks: loan_amount
+  methods:
+    - ops: [number.percentage]
+      marks: [1]
+
+- paper: 2022_nov_p1
+  q: "6.3.2"
+  marks: 5
+  caps: finance
+  object: loan
+  givens: [deferred_start, term_years]
+  asks: payment
+  uses: ["6.3.1"]
+  methods:
+    - ops: [finance.compound_interest, finance.annuity.present_value, finance.periods.deferred, solve.linear]
+      marks: [2, 1, 1, 1]                  # the grown balance and its value, substitution, n = 67, x
+  notes: a deferred first payment. The balance grows first, then the annuity runs for the remaining periods
+
+- paper: 2022_nov_p1
+  q: "7.1"
+  marks: 5
+  caps: calculus
+  object: quadratic_function
+  asks: derivative_first_principles
+  methods:
+    - ops: [calculus.first_principles.definition, substitute.expression, rearrange.expand, rearrange.simplify, factorise.common, calculus.limit]
+      marks: [1, 0, 1, 1, 1, 1]
+    - ops: [substitute.expression, rearrange.expand, rearrange.simplify, calculus.first_principles.definition, factorise.common, calculus.limit]
+      marks: [0, 1, 1, 1, 1, 1]
+  notes: identical ops and ticks to 2023 P1 7.1, both methods
+
+- paper: 2022_nov_p1
+  q: "7.2"
+  marks: 3
+  caps: calculus
+  object: polynomial
+  asks: derivative
+  methods:
+    - ops: [calculus.derivative.power_rule]
+      marks: [3]                           # a term each
+
+- paper: 2022_nov_p1
+  q: "7.3"
+  marks: 4
+  caps: calculus
+  object: cubic
+  givens: [minimum_gradient_point]
+  asks: concave_up_interval
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.second_derivative, calculus.inflection_condition, solve.linear, calculus.concavity]
+      marks: [1, 0, 1, 1, 1]               # g′, g″(−1) = 0, a, x > −1
+    - ops: [calculus.inflection_condition, function.cubic.leading_sign, calculus.concavity]
+      marks: [1, 1, 2]
+  notes: method 2 reasons it out (the minimum gradient is the inflection, so a > 0). The extract shows three descriptors for 4 marks, the split is assumed; a third method draws the same argument   # ?
+
+- paper: 2022_nov_p1
+  q: "8.1"
+  marks: 6
+  caps: calculus
+  object: cubic_from_derivative_graph
+  givens: [derivative_graph_points]
+  asks: parameters
+  methods:
+    - ops: [function.quadratic.from_roots, substitute.point_on_graph, solve.linear, rearrange.expand, equate.coefficients]
+      marks: [1, 1, 1, 1, 2]               # roots in, (0 ; 1) in, m, expanded, n and k
+    - ops: [intercept.y, substitute.point_on_graph, solve.simultaneous_linear]
+      marks: [1, 2, 3]                     # k, the two equations, 4n = 8, n, m
+
+- paper: 2022_nov_p1
+  q: "8.2.1"
+  marks: 3
+  caps: calculus
+  object: cubic_from_derivative_graph
+  asks: turning_points
+  uses: ["8.1"]
+  methods:
+    - ops: [calculus.stationary_condition, substitute.value, substitute.value]
+      marks: [1, 1, 1]
+  notes: the stationary x-values are the derivative graph's roots, read off rather than solved
+
+- paper: 2022_nov_p1
+  q: "8.2.2"
+  marks: 5
+  caps: calculus
+  object: cubic_from_derivative_graph
+  asks: sketch
+  uses: ["8.2.1"]
+  methods:
+    - ops: [factorise.cubic, solve.nature_of_roots, graph.sketch.x_intercepts, graph.sketch.turning_points, graph.sketch.y_intercept, graph.sketch.shape]
+      marks: [1, 0, 1, 1, 1, 1]
+  notes: the same four sketch ticks as 2023 P1 8.2, plus finding the intercept
+
+- paper: 2022_nov_p1
+  q: "8.3.1"
+  marks: 1
+  caps: calculus
+  object: cubic_from_derivative_graph
+  givens: [tangents_at_same_height]
+  asks: x_coordinate
+  uses: ["8.1"]
+  methods:
+    - ops: [function.axis_of_symmetry]
+      marks: [1]
+    - ops: [calculus.second_derivative, calculus.stationary_condition]
+      marks: [0, 1]                        # f″ = 0 is the derivative graph's turning point
+
+- paper: 2022_nov_p1
+  q: "8.3.2"
+  marks: 2
+  caps: calculus
+  object: cubic_from_derivative_graph
+  asks: parameter_value
+  uses: ["8.3.1"]
+  methods:
+    - ops: [substitute.value, graph.read.tangent_limit]
+      marks: [1, 1]                        # the maximum 4/3, then b
+  notes: at the derivative graph's turning point the two tangents coincide
+
+- paper: 2022_nov_p1
+  q: "9"
+  marks: 8
+  caps: calculus
+  object: point_and_parabola
+  givens: [fixed_point, curve]
+  asks: minimum_distance
+  methods:
+    - ops: [substitute.general_point, formula.distance, rearrange.expand, rearrange.simplify, calculus.derivative.power_rule, calculus.stationary_condition, factorise.cubic, solve.nature_of_roots, substitute.value]
+      marks: [1, 1, 1, 1, 1, 1, 1, 0, 1]
+    - ops: [formula.gradient, line.perpendicular_gradient, calculus.derivative.power_rule, equate.relation, rearrange.standard_form.cubic, factorise.cubic, formula.distance]
+      marks: [1, 1, 1, 1, 1, 1, 2]
+  notes: method 1 minimises the squared distance; method 2 uses the normal. Analytical geometry inside calculus
+
+- paper: 2022_nov_p1
+  q: "10.1.1a"
+  marks: 1
+  caps: probability
+  object: three_events_venn
+  givens: [venn_with_unknowns, union_probability]
+  asks: probability_none
+  methods:
+    - ops: [probability.complement]
+      marks: [1]
+
+- paper: 2022_nov_p1
+  q: "10.1.1b"
+  marks: 1
+  caps: probability
+  object: three_events_venn
+  asks: probability_all
+  methods:
+    - ops: [probability.venn.regions, solve.linear]
+      marks: [1, 0]
+
+- paper: 2022_nov_p1
+  q: "10.1.2"
+  marks: 2
+  caps: probability
+  object: three_events_venn
+  asks: probability_at_least_two
+  uses: ["10.1.1b"]
+  methods:
+    - ops: [probability.venn.regions]
+      marks: [2]                           # the regions, the sum
+
+- paper: 2022_nov_p1
+  q: "10.1.3"
+  marks: 5
+  caps: probability
+  object: three_events_venn
+  asks: independence
+  uses: ["10.1.1b"]
+  methods:
+    - ops: [probability.venn.regions, probability.product_rule, probability.independence_test]
+      marks: [3, 1, 1]                     # P(B), P(C), P(B and C), the product, the conclusion
+  notes: the reverse of 2023 P1 10.1.1 (product rule as a test, not a given)
+
+- paper: 2022_nov_p1
+  q: "10.2.1"
+  marks: 3
+  caps: probability
+  object: digit_code
+  givens: [digit_restrictions]
+  asks: count
+  methods:
+    - ops: [counting.restricted_arrangement, counting.multiplication_principle]
+      marks: [1, 2]                        # the last digit's 4 choices, 7·6·5, 840
+
+- paper: 2022_nov_p1
+  q: "10.2.2"
+  marks: 5
+  caps: probability
+  object: digit_code
+  givens: [position_constraints]
+  asks: probability
+  uses: ["10.2.1"]
+  methods:
+    - ops: [counting.restricted_arrangement, counting.sum_cases, probability.classical]
+      marks: [3, 1, 1]                     # each case, the total, P
+    - ops: [counting.restricted_arrangement, counting.sum_cases, probability.classical]
+      marks: [3, 1, 1]                     # cases by the last digit instead of the first
+  notes: the same ops as 2023 P1 10.3.2
