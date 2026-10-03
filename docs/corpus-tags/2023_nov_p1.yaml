@@ -58,10 +58,10 @@
   object: simultaneous_linear_reciprocal
   asks: solution_pairs
   methods:
-    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, solve.quadratic, substitute.back]
-      marks: [1, 1, 1, 1, 1]
-    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, solve.quadratic, substitute.back]
-      marks: [1, 1, 1, 1, 1]               # same ops with the other variable as subject
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 0, 1, 0, 1, 1]
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 0, 1, 0, 1, 1]               # same ops with the other variable as subject
   notes: two methods that differ only in which variable is made the subject. One method or two?   # ?
 
 - paper: 2023_nov_p1
@@ -266,8 +266,8 @@
   asks: vertical_shift
   uses: ["5.6"]
   methods:
-    - ops: [equate.graphs, rearrange.clear_fractions, solve.quadratic, substitute.value, substitute.value, solve.linear]
-      marks: [0, 0, 1, 1, 1, 1]            # x, f(x), h(x), answer
+    - ops: [equate.graphs, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.value, substitute.value, solve.linear]
+      marks: [0, 0, 0, 0, 1, 1, 1, 1]            # x, f(x), h(x), answer
     - ops: [calculus.gradient_equals, solve.power, substitute.value, substitute.value, solve.linear]
       marks: [0, 1, 1, 1, 1]
   notes: the memo has three methods; two differ only in how they find the point of contact
@@ -336,8 +336,8 @@
   givens: [cubic_equation]
   asks: turning_points
   methods:
-    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, solve.quadratic, substitute.value]
-      marks: [1, 1, 1, 1]
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, factorise.trinomial, solve.zero_product, substitute.value]
+      marks: [1, 1, 0, 1, 1]
 
 - paper: 2023_nov_p1
   q: "8.2"

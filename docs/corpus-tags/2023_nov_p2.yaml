@@ -148,8 +148,9 @@
   methods:
     - ops: [formula.gradient, line.through_point]
       marks: [2, 2]
-    - ops: [formula.gradient, circle.tangent_perp_radius, line.through_point]
+    - ops: [formula.gradient, line.perpendicular_gradient, line.through_point]
       marks: [1, 1, 2]                     # the radius's gradient, then the tangent's
+      reasons: [euclid.tan_perp_radius]    # the theorem that licenses the computation
   notes: line.through_point is the same op as 3.5's (y − y₁ = m(x − x₁) or y = mx + c)
 
 - paper: 2023_nov_p2
@@ -161,8 +162,9 @@
   asks: coordinate
   uses: ["4.3"]
   methods:
-    - ops: [circle.tangent_perp_radius, formula.gradient, solve.linear]
+    - ops: [line.perpendicular_gradient, formula.gradient, solve.linear]
       marks: [1, 1, 1]
+      reasons: [euclid.tan_perp_radius]    # the theorem that licenses the computation
     - ops: [intercept.x, formula.distance, euclid.pythagoras]
       marks: [1, 0, 2]
   notes: the reverse edge of formula.gradient (gradient + one point → the other point's coordinate); the ask shows the direction, the ops don't

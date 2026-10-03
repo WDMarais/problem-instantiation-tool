@@ -251,8 +251,9 @@
   object: circle_tangent
   asks: tangent_equation
   methods:
-    - ops: [formula.gradient, circle.tangent_perp_radius, line.through_point]
+    - ops: [formula.gradient, line.perpendicular_gradient, line.through_point]
       marks: [2, 1, 2]
+      reasons: [euclid.tan_perp_radius]    # the theorem that licenses the computation
   notes: the same ops as 2023 P2 4.3's second method
 
 - paper: 2022_nov_p2
@@ -276,8 +277,9 @@
   givens: [variable_point]
   asks: show_expression                    # "show that"
   methods:
-    - ops: [circle.tangent_perp_radius, formula.distance, euclid.pythagoras, rearrange.simplify]
-      marks: [0, 0, 1, 1]
+    - ops: [formula.distance, euclid.pythagoras, rearrange.simplify]
+      marks: [0, 1, 1]
+      reasons: [euclid.tan_perp_radius]    # the right angle Pythagoras needs; no computation of its own
 
 - paper: 2022_nov_p2
   q: "4.4.2"
@@ -577,7 +579,7 @@
   methods:
     - ops: [euclid.centre_midpoint_chord, euclid.tan_perp_radius, euclid.converse_same_segment]
       marks: [2, 2, 1]                     # S R, S R, R
-  notes: euclid.centre_midpoint_chord is the converse direction of 2023 P2 8.3.2's euclid.centre_perp_chord. euclid.tan_perp_radius is the theorem that circle.tangent_perp_radius computes with   # ?
+  notes: euclid.centre_midpoint_chord is the converse direction of 2023 P2 8.3.2's euclid.centre_perp_chord. the same theorem is a reason (not an op) in the analytical questions 4.2.2 and 4.4.1, where it licenses a computation
 
 - paper: 2022_nov_p2
   q: "9.2.2"

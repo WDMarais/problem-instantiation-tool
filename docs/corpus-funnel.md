@@ -39,6 +39,7 @@ can have more than one valid operation sequence.
   methods:                           # one per OR block
     - ops: [gradient_two_points, inclination_obtuse, angle_from_inclinations]
       marks: [1, 1, 1]               # the memo's ticks, per op
+      reasons: [euclid.tan_perp_radius]  # optional: theorems that license an op, not ops themselves
   notes: method_depends_on_numbers?  # e.g. 3.8 below
 ```
 
@@ -90,6 +91,13 @@ Already visible in one question:
 
 Decided:
 
+- **An op is one discrete thing the student does on the way to the answer.** Marks
+  are the memo's evidence about ops, not their definition. An op can earn no tick
+  (factorising before the zero-product step), and one op can earn several: writing
+  a(x − x₁)(x − x₂) is one move whatever the memo pays for x₁ and x₂, and the
+  zero-product rule gives both roots in one move. The same move on two different
+  inputs (f(2), then h(2)) is two ops. So the reports count ops by occurrence (what a
+  student has to do) separately from marks (what the paper pays for it).
 - **Op names are dotted families** (`rearrange.standard_form.quadratic`,
   `formula.gradient.reverse`), so a report can count at either level.
 - **Marks are the memo's, exactly.** No weighting of our own: the ops and their marks
@@ -104,7 +112,8 @@ Decided:
   not while tagging.
 - **While tagging, record the more informative form.** Merging or dropping later is a
   mechanical rename over the YAML; splitting or adding later means re-reading the
-  memo. So tag at the memo's finest grain (one op per group of ticks), and each open
+  memo. So tag at the finest grain of moves, using the memo's ticks to see where the
+  moves are, and keep the moves that earn nothing. Each open
   question below has a recording default that keeps the detail until it's decided.
 
 Proposed, and applied in the drafts:
@@ -124,14 +133,28 @@ Proposed, and applied in the drafts:
   `select`, `intercept`, `graph`) sit beside the topic families (`series`, `finance`,
   `trig`, `euclid`, ...), and a topic family keeps the equations only it solves
   (`trig.solve.general`).
+- **A quadratic solved by factorising is `factorise.trinomial` then
+  `solve.zero_product`** (question 1 below, decided 2026-10-03). They are two moves,
+  and the corpus asks for factorising on its own. The 2023 `solve.quadratic` tags are
+  split to match, the factorising at 0 marks where the memo gives it no tick.
+  `solve.quadratic_formula` stays one op: substituting into the formula and
+  evaluating it is the move.
+- **Name an op by its computation; a theorem that licenses it is a reason**
+  (question 5 below, decided 2026-10-03). In analytical geometry the tangent's
+  gradient is `line.perpendicular_gradient`, with `reasons: [euclid.tan_perp_radius]`
+  on the method; where the theorem only supplies a right angle for Pythagoras (2022 P2
+  4.4.1), it is a reason with no op of its own. In a Euclid proof, stating the theorem
+  is the move, so there it stays an op with its S/R ticks. Knowing the theorem and
+  computing the negative reciprocal are separate skills a student can have one
+  without the other, which a name by reason would hide.
 
 Open, decided at the stock-take (the `# ?` comments in `corpus-tags/`). Each has a
 recording default meanwhile:
 
-1. **Granularity.** One op or several: `pattern.quad.general_term` (a, b, c a tick
+1. **Granularity** (the rule decided; first application above). One op or several: `pattern.quad.general_term` (a, b, c a tick
    each, P1 2.2.2); `solve.quadratic` against `factorise.trinomial` +
-   `solve.zero_product` (P1 1.2 against 1.1.1). The rule is decided (above); which
-   ops it merges waits for the corpus. *Meanwhile:* the memo's finest grain.
+   `solve.zero_product` (settled: split). Which other ops merge or split waits for
+   the corpus. *Meanwhile:* the finest grain of moves.
 2. **Zero-mark ops.** Keep the necessary steps that earn no tick (P1 1.1.3's
    factorising, 3.1.1's sigma expansion), or leave them out? *Meanwhile:* keep them,
    with 0 marks.
@@ -141,10 +164,8 @@ recording default meanwhile:
 4. **Traits, not ops.** Rounding (`roots_2dp`, P1 1.1.2), "show that" asks (P1 2.2.1),
    an unknown carried symbolically (P1 3.2): properties of the question or the op, not
    ops of their own? *Meanwhile:* on the record (`asks`, `notes`), not as ops.
-5. **Name by computation or by reason.** `circle.tangent_perp_radius` computes
-   `line.perpendicular_gradient`, and the theorem is why it applies. Name the
-   computation and record the theorem as a reason? *Meanwhile:* the reason's name,
-   with the computation in a comment.
+5. ~~**Name by computation or by reason.**~~ Decided: by computation, the theorem
+   in `reasons` (above).
 6. **Ticks that don't split.** An "S or R" tick (P2 9.2) earns for either the
    statement or the reason, so it belongs to no one op. *Meanwhile:* on the theorem's
    op, with an "S or R" comment.
@@ -170,6 +191,7 @@ recording default meanwhile:
    Pairs that the stock-take should rule on: `solve.quadratic` (2023) against
    `factorise.trinomial` + `solve.zero_product` (2022, open question 1), and
    `euclid.tan_perp_radius` against `circle.tangent_perp_radius` (open question 5).
+   Both were ruled on 2026-10-03 (see the Decided list).
 2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
    could be done in parallel.
 3. Reports 1–4, then the step catalogue and fact graphs from them.
