@@ -306,7 +306,7 @@
 - paper: 2025_may_p1
   q: "5.3"
   marks: 4
-  caps: differential_calculus
+  caps: calculus
   object: cubic_from_derivative_graph
   givens: [transformed_graph]
   asks: sketch
@@ -399,7 +399,7 @@
 - paper: 2025_may_p1
   q: "8.1"
   marks: 5
-  caps: differential_calculus
+  caps: calculus
   object: quadratic_function
   asks: derivative_first_principles
   methods:
@@ -411,7 +411,7 @@
 - paper: 2025_may_p1
   q: "8.2.1"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: polynomial
   asks: derivative
   methods:
@@ -421,7 +421,7 @@
 - paper: 2025_may_p1
   q: "8.2.2"
   marks: 4
-  caps: differential_calculus
+  caps: calculus
   object: polynomial
   asks: derivative
   methods:
@@ -431,7 +431,7 @@
 - paper: 2025_may_p1
   q: "8.3"
   marks: 6
-  caps: differential_calculus
+  caps: calculus
   object: parabola_and_line
   givens: [line_equation]
   asks: parameters
@@ -445,7 +445,7 @@
 - paper: 2025_may_p1
   q: "9.1"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   givens: [cubic_factorised]
   asks: show_parameter
@@ -460,7 +460,7 @@
 - paper: 2025_may_p1
   q: "9.2"
   marks: 4
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   asks: turning_points
   methods:
@@ -470,7 +470,7 @@
 - paper: 2025_may_p1
   q: "9.3"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   asks: interpretation
   methods:
@@ -480,7 +480,7 @@
 - paper: 2025_may_p1
   q: "9.4"
   marks: 4
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   asks: sketch
   uses: ["9.1", "9.2"]
@@ -491,7 +491,7 @@
 - paper: 2025_may_p1
   q: "9.5"
   marks: 6
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   givens: [interval]
   asks: maximum_vertical_distance
