@@ -21,6 +21,13 @@
 # The gap candidates were also searched for in the memos' text layers (reason
 # strings, key words); that search is partial, since some layers lost symbols.
 #
+# A gap's `note` reads "verdict: detail", and the report groups gaps by verdict:
+#   absent                          the papers don't ask it (memo text searched too)
+#   reason not cited                a Euclid reason no memo writes; it may sit inside
+#                                   a proof under a neighbouring reason, and belongs
+#                                   in a reason menu rather than a family of its own
+#   prescribed proof, not yet asked bookwork on the list that no paper has set
+#
 # scope: in  — examinable; zero matches is a gap the papers haven't shown
 # scope: out — excluded by the guidelines; any match is printed for review
 
@@ -50,7 +57,7 @@ items:
   - {id: caps 12.T1, scope: in, item: "domain and range", match: [{ops: [function.range.parabola, function.range.hyperbola, function.range.exponential, function.range.trig, function.inverse.domain_from_range]}]}
   - {id: caps 12.T1, scope: in, item: "asymptotes", match: [{ops: [function.asymptote.hyperbola, function.asymptote.exponential, graph.read.asymptotes, graph.sketch.asymptote]}]}
   - {id: caps 12.T1, scope: in, item: "axes of symmetry", match: [{ops: [function.axis_of_symmetry, function.axis_of_symmetry.hyperbola]}]}
-  - {id: caps 12.T1, scope: in, item: "average gradient between two points", match: []}
+  - {id: caps 12.T1, scope: in, item: "average gradient between two points", match: [], note: "absent: no memo text names it"}
   - {id: caps 12.T1, scope: in, item: "intervals where a function increases or decreases", match: [{asks: [increasing_interval, decreasing_interval]}, {ops: [function.exponential.monotonicity]}]}
   - {id: caps 10.1.2, scope: in, item: "vertical shift", match: [{ops: [transform.translation_step]}]}
   - {id: caps 10.1.2, scope: in, item: "reflection in an axis", match: [{ops: [transform.reflection]}]}
@@ -70,14 +77,14 @@ items:
   - {id: caps 12.T1, scope: in, item: "sum to infinity", match: [{ops: [series.geo.sum_to_infinity]}]}
   - {id: caps 12.T1, scope: in, item: "convergence condition -1 < r < 1", match: [{ops: [series.geo.convergence_test]}]}
   - {id: caps 12.T1, scope: in, item: "sigma notation", match: [{ops: [series.expand_sigma, series.write_sigma]}]}
-  - {id: caps 12.T1, scope: in, item: "proof of the arithmetic or geometric sum formula", match: []}
+  - {id: caps 12.T1, scope: in, item: "proof of the arithmetic or geometric sum formula", match: [], note: "absent: P1 carries no bookwork in any of the 12 papers"}
   - {id: eg patterns.2, scope: out, item: "recursive patterns examined explicitly", match: []}
 
   # --- finance, growth and decay ------------------------------------------
 
-  - {id: caps 10.3.1, scope: in, item: "simple interest or hire purchase, A = P(1 + ni)", match: []}
+  - {id: caps 10.3.1, scope: in, item: "simple interest or hire purchase, A = P(1 + ni)", match: [], note: "absent: Grade 12 finance is compound interest, depreciation and annuities"}
   - {id: caps 10.3.1, scope: in, item: "compound growth", match: [{ops: [finance.compound_interest]}]}
-  - {id: caps 10.3.2, scope: in, item: "foreign exchange rates", match: []}
+  - {id: caps 10.3.2, scope: in, item: "foreign exchange rates", match: [], note: "absent: Grade 12 finance is compound interest, depreciation and annuities"}
   - {id: caps 11.3.1, scope: in, item: "straight-line depreciation", match: [{ops: [finance.depreciation.straight_line]}]}
   - {id: caps 11.3.1, scope: in, item: "reducing-balance depreciation", match: [{ops: [finance.depreciation.reducing_balance]}]}
   - {id: caps 11.3.2, scope: in, item: "nominal and effective rates", match: [{ops: [finance.effective_rate]}]}
@@ -93,8 +100,8 @@ items:
 
   # --- algebra --------------------------------------------------------------
 
-  - {id: caps 10.4.1, scope: in, item: "rational numbers and recurring decimals", match: []}
-  - {id: caps 10.4.2, scope: in, item: "a surd between two integers", match: []}
+  - {id: caps 10.4.1, scope: in, item: "rational numbers and recurring decimals", match: [], note: "absent: Grade 10 number work, not in a Grade 12 paper"}
+  - {id: caps 10.4.2, scope: in, item: "a surd between two integers", match: [], note: "absent: Grade 10 number work, not in a Grade 12 paper"}
   - {id: caps 10.4.2, scope: in, item: "rounding", match: [{asks: [roots_2dp]}]}
   - {id: caps 11.4.1, scope: in, item: "non-real numbers (roots)", match: [{ops: [solve.nature_of_roots]}]}
   - {id: caps 11.4.2, scope: in, item: "laws of exponents, rational exponents", match: [{ops: [exponent.to_power_form, exponent.split_power, exponent.factor_common_power, exponent.prime_base]}]}
@@ -125,7 +132,7 @@ items:
 
   # --- differential calculus ----------------------------------------------
 
-  - {id: caps 10.5.1, scope: in, item: "average rate of change", match: [], note: "the same gap as the average gradient under functions"}
+  - {id: caps 10.5.1, scope: in, item: "average rate of change", match: [], note: "absent: the same gap as the average gradient under functions"}
   - {id: caps 12.5.1a, scope: in, item: "limits", match: [{ops: [calculus.limit]}]}
   - {id: caps 12.5.1b, scope: in, item: "derivative from first principles", match: [{ops: [calculus.first_principles.definition]}]}
   - {id: caps 12.5.1c, scope: in, item: "rules of differentiation", match: [{ops: [calculus.derivative.power_rule]}]}
@@ -138,11 +145,11 @@ items:
   - {id: caps 12.5.1, scope: in, item: "optimisation", match: [{objects: [area_optimisation, volume_optimisation, cost_optimisation]}]}
   - {id: caps 12.5.1, scope: in, item: "rates of change, calculus of motion", match: [{objects: [rate_of_change]}]}
   - {id: eg calculus.5, scope: in, item: "surface area and volume of right prisms", match: [{ops: [formula.surface_area.box, formula.volume.box, formula.volume.cylinder]}]}
-  - {id: eg calculus.6, scope: in, item: "cone, sphere or pyramid from a given formula list", match: []}
+  - {id: eg calculus.6, scope: in, item: "cone, sphere or pyramid from a given formula list", match: [], note: "absent: optimisation uses prisms, cylinders and areas"}
 
   # --- probability ----------------------------------------------------------
 
-  - {id: caps 10.6.1a, scope: in, item: "relative frequency against theoretical probability", match: []}
+  - {id: caps 10.6.1a, scope: in, item: "relative frequency against theoretical probability", match: [], note: "absent: Grade 10 probability, not in a Grade 12 paper"}
   - {id: caps 10.6.1b, scope: in, item: "Venn diagrams", match: [{ops: [probability.venn.regions]}]}
   - {id: caps 10.6.1c, scope: in, item: "mutually exclusive events", match: [{ops: [probability.addition_rule.exclusive, probability.exclusive_test]}]}
   - {id: caps 10.6.1c, scope: in, item: "complementary events", match: [{ops: [probability.complement, counting.complement]}]}
@@ -153,7 +160,7 @@ items:
   - {id: caps 12.6.1a, scope: in, item: "fundamental counting principle", match: [{ops: [counting.multiplication_principle]}]}
   - {id: caps 12.6.1a, scope: in, item: "arrangements of n objects (n!)", match: [{ops: [counting.factorial]}]}
   - {id: caps 12.6.1b, scope: in, item: "probability by counting", match: [{caps: [probability], ops: [probability.classical], objects: [arrangement, digit_code, letter_digit_code, outfit]}]}
-  - {id: eg probability.4, scope: in, item: "word arrangements with repeated letters", match: []}
+  - {id: eg probability.4, scope: in, item: "word arrangements with repeated letters", match: [], note: "absent: every counting question uses distinct objects"}
   - {id: eg probability.2, scope: in, item: "dependent events without replacement", match: [], seen: [2022_may_p1 10.3], note: "a tree tag does not record replacement; found in the memo (120, then 119)"}
   - {id: eg probability.1, scope: out, item: "conditional probability", match: []}
   - {id: eg probability.3, scope: out, item: "circular arrangements or combinations", match: []}
@@ -161,7 +168,7 @@ items:
   # --- Euclidean geometry: the acceptable reasons (eg 4.1) ------------------
 
   - {id: eg 4.1 lines, scope: in, item: "angles on a straight line", match: [{ops: [euclid.angles_on_line]}]}
-  - {id: eg 4.1 lines, scope: in, item: "converse, adjacent angles supplementary", match: []}
+  - {id: eg 4.1 lines, scope: in, item: "converse, adjacent angles supplementary", match: [], note: "reason not cited"}
   - {id: eg 4.1 lines, scope: in, item: "angles round a point", match: [{ops: [euclid.angles_round_point]}]}
   - {id: eg 4.1 lines, scope: in, item: "vertically opposite angles", match: [{ops: [euclid.vertically_opposite]}]}
   - {id: eg 4.1 lines, scope: in, item: "alternate angles", match: [{ops: [euclid.alternate_angles]}]}
@@ -175,30 +182,30 @@ items:
   - {id: eg 4.1 triangles, scope: in, item: "angles opposite equal sides", match: [{ops: [euclid.isosceles, euclid.equal_radii]}]}
   - {id: eg 4.1 triangles, scope: in, item: "sides opposite equal angles", match: [{ops: [euclid.converse_isosceles]}]}
   - {id: eg 4.1 triangles, scope: in, item: "Pythagoras", match: [{ops: [euclid.pythagoras]}]}
-  - {id: eg 4.1 triangles, scope: in, item: "converse Pythagoras", match: []}
+  - {id: eg 4.1 triangles, scope: in, item: "converse Pythagoras", match: [], note: "reason not cited"}
   - {id: eg 4.1 triangles, scope: in, item: "congruence SSS", match: [{ops: [euclid.congruent.sss]}]}
   - {id: eg 4.1 triangles, scope: in, item: "congruence SAS", match: [{ops: [euclid.congruent.sas]}]}
   - {id: eg 4.1 triangles, scope: in, item: "congruence AAS", match: [{ops: [euclid.congruent.aas]}]}
-  - {id: eg 4.1 triangles, scope: in, item: "congruence RHS", match: []}
+  - {id: eg 4.1 triangles, scope: in, item: "congruence RHS", match: [], note: "reason not cited: congruence tests are rare, one SSS and one AAS"}
   - {id: eg 4.1 triangles, scope: in, item: "midpoint theorem", match: [{ops: [euclid.midpoint_theorem]}]}
-  - {id: eg 4.1 triangles, scope: in, item: "line through a midpoint parallel to a side bisects the third", match: []}
+  - {id: eg 4.1 triangles, scope: in, item: "line through a midpoint parallel to a side bisects the third", match: [], note: "reason not cited: the readable midpoint-theorem lines are the forward theorem"}
   - {id: eg 4.1 triangles, scope: in, item: "proportion theorem", match: [{ops: [euclid.proportion_theorem]}]}
   - {id: eg 4.1 triangles, scope: in, item: "converse proportion theorem", match: [{ops: [euclid.converse_proportion_theorem]}]}
   - {id: eg 4.1 triangles, scope: in, item: "equiangular triangles are similar", match: [{ops: [euclid.similar.aaa]}]}
-  - {id: eg 4.1 triangles, scope: in, item: "sides in proportion, so similar", match: []}
+  - {id: eg 4.1 triangles, scope: in, item: "sides in proportion, so similar", match: [], note: "reason not cited: 2022 Nov P2's sides in proportion is the result of similarity, not this test"}
   - {id: eg 4.1 triangles, scope: in, item: "equal areas on the same base", match: [{ops: [euclid.equal_area_same_base]}]}
   - {id: eg 4.1 circles, scope: in, item: "tangent perpendicular to radius", match: [{ops: [euclid.tan_perp_radius]}]}
   - {id: eg 4.1 circles, scope: in, item: "converse tangent perpendicular to radius", match: [{ops: [euclid.converse_tan_perp_radius]}]}
   - {id: eg 4.1 circles, scope: in, item: "centre to midpoint of a chord is perpendicular", match: [{ops: [euclid.centre_midpoint_chord]}]}
   - {id: eg 4.1 circles, scope: in, item: "centre perpendicular to a chord bisects it", match: [{ops: [euclid.centre_perp_chord]}]}
-  - {id: eg 4.1 circles, scope: in, item: "perpendicular bisector of a chord passes through the centre", match: []}
+  - {id: eg 4.1 circles, scope: in, item: "perpendicular bisector of a chord passes through the centre", match: [], note: "reason not cited"}
   - {id: eg 4.1 circles, scope: in, item: "angle at the centre", match: [{ops: [euclid.angle_at_centre]}]}
   - {id: eg 4.1 circles, scope: in, item: "angle in a semicircle", match: [{ops: [euclid.angle_in_semicircle]}]}
   - {id: eg 4.1 circles, scope: in, item: "converse angle in a semicircle", match: [{ops: [euclid.converse_angle_in_semicircle]}]}
   - {id: eg 4.1 circles, scope: in, item: "angles in the same segment", match: [{ops: [euclid.same_segment]}]}
   - {id: eg 4.1 circles, scope: in, item: "converse angles in the same segment", match: [{ops: [euclid.converse_same_segment]}]}
   - {id: eg 4.1 circles, scope: in, item: "equal chords, equal angles", match: [{ops: [euclid.equal_chords_equal_angles]}]}
-  - {id: eg 4.1 circles, scope: in, item: "equal circles, equal chords, equal angles", match: []}
+  - {id: eg 4.1 circles, scope: in, item: "equal circles, equal chords, equal angles", match: [], note: "reason not cited"}
   - {id: eg 4.1 circles, scope: in, item: "opposite angles of a cyclic quad", match: [{ops: [euclid.cyclic_quad_opposite]}]}
   - {id: eg 4.1 circles, scope: in, item: "converse opposite angles of a cyclic quad", match: [{ops: [euclid.converse_cyclic_quad_opposite]}]}
   - {id: eg 4.1 circles, scope: in, item: "exterior angle of a cyclic quad", match: [{ops: [euclid.cyclic_quad_exterior]}]}
@@ -206,30 +213,30 @@ items:
   - {id: eg 4.1 circles, scope: in, item: "tangents from a common point", match: [{ops: [euclid.tangents_equal]}]}
   - {id: eg 4.1 circles, scope: in, item: "tan-chord theorem", match: [{ops: [euclid.tan_chord]}]}
   - {id: eg 4.1 circles, scope: in, item: "converse tan-chord theorem", match: [{ops: [euclid.converse_tan_chord]}]}
-  - {id: eg 4.1 quadrilaterals, scope: in, item: "angle sum of a quadrilateral", match: []}
+  - {id: eg 4.1 quadrilaterals, scope: in, item: "angle sum of a quadrilateral", match: [], note: "reason not cited"}
   - {id: eg 4.1 quadrilaterals, scope: in, item: "opposite sides of a parallelogram", match: [{ops: [euclid.parallelogram_opposite_sides]}]}
-  - {id: eg 4.1 quadrilaterals, scope: in, item: "opposite angles of a parallelogram", match: []}
+  - {id: eg 4.1 quadrilaterals, scope: in, item: "opposite angles of a parallelogram", match: [], note: "reason not cited"}
   - {id: eg 4.1 quadrilaterals, scope: in, item: "diagonals of a parallelogram bisect", match: [{ops: [euclid.parallelogram_diagonals_bisect]}]}
-  - {id: eg 4.1 quadrilaterals, scope: in, item: "the converse tests for a parallelogram", match: []}
-  - {id: eg 4.1 quadrilaterals, scope: in, item: "rhombus or rectangle properties", match: []}
+  - {id: eg 4.1 quadrilaterals, scope: in, item: "the converse tests for a parallelogram", match: [], note: "reason not cited"}
+  - {id: eg 4.1 quadrilaterals, scope: in, item: "rhombus or rectangle properties", match: [], note: "reason not cited: 2021 May P2 7.2 cites a rectangle's opposite sides, a parallelogram property"}
   - {id: eg 4.1 quadrilaterals, scope: in, item: "square properties", match: [{ops: [euclid.square_properties]}]}
   - {id: eg 4.1 quadrilaterals, scope: in, item: "kite properties", match: [{ops: [euclid.kite_properties]}]}
 
   # --- Euclidean geometry: the prescribed proofs (eg Euclid.3) -------------
 
-  - {id: eg euclid.3a, scope: in, item: "proof, centre perpendicular to a chord bisects it", match: [], note: "2022 Nov P2 9.1.1 proves the other direction (eg euclid.3b)"}
+  - {id: eg euclid.3a, scope: in, item: "proof, centre perpendicular to a chord bisects it", match: [], note: "prescribed proof, not yet asked: 2022 Nov P2 9.1.1 proves the other direction, eg euclid.3b"}
   - {id: eg euclid.3b, scope: in, item: "proof, centre bisecting a chord is perpendicular to it", match: [{asks: [proof_theorem], objects: [circle_chord_midpoint]}]}
   - {id: eg euclid.3c, scope: in, item: "proof, angle at the centre", match: [{asks: [proof_theorem], objects: [circle_centre_chords]}]}
   - {id: eg euclid.3d, scope: in, item: "proof, opposite angles of a cyclic quad", match: [{asks: [proof_theorem], objects: [cyclic_quad_centre]}]}
   - {id: eg euclid.3e, scope: in, item: "proof, tan-chord theorem", match: [{asks: [proof_theorem], objects: [circle_tangent_chord]}]}
   - {id: eg euclid.3f, scope: in, item: "proof, proportion theorem", match: [{asks: [proof_theorem], objects: [triangle_parallel_line]}]}
   - {id: eg euclid.3g, scope: in, item: "proof, equiangular triangles are similar", match: [{asks: [proof_theorem], objects: [equiangular_triangles]}]}
-  - {id: caps 11.7.1b, scope: in, item: "proof, Pythagoras by similar triangles", match: []}
+  - {id: caps 11.7.1b, scope: in, item: "proof, Pythagoras by similar triangles", match: [], note: "prescribed proof, not yet asked"}
   - {id: eg euclid.6, scope: out, item: "concurrency theory", match: []}
 
   # --- measurement ----------------------------------------------------------
 
-  - {id: caps 10.7.2, scope: in, item: "volume and surface area of composite solids", match: []}
+  - {id: caps 10.7.2, scope: in, item: "volume and surface area of composite solids", match: [], note: "absent: Grade 10 measurement, not in a Grade 12 paper"}
   - {id: eg euclid.2, scope: in, item: "composite plane shapes (at most two)", match: [{ops: [formula.area.composite]}]}
 
   # --- trigonometry ---------------------------------------------------------
@@ -269,7 +276,7 @@ items:
   - {id: caps 12.9.1, scope: in, item: "circle equation", match: [{ops: [circle.centre_radius_equation, rearrange.standard_form.circle]}]}
   - {id: caps 12.9.1, scope: in, item: "tangent to a circle at a point", match: [{caps: [analytical_geometry], asks: [tangent_equation]}]}
   - {id: eg analytical.1, scope: in, item: "properties of polygons by analytical methods", match: [{objects: [trapezium_vertices]}, {asks: [fourth_vertex]}]}
-  - {id: eg analytical.2, scope: in, item: "collinearity", match: []}
+  - {id: eg analytical.2, scope: in, item: "collinearity", match: [], note: "absent: no memo text names it"}
   - {id: eg analytical.3, scope: in, item: "Euclid theorems in analytical geometry", match: [{caps: [analytical_geometry], ops: [euclid.angle_in_semicircle, euclid.tan_perp_radius, euclid.proportion_theorem, euclid.cyclic_quad_opposite, euclid.cyclic_quad_exterior, euclid.exterior_angle_triangle, euclid.centre_perp_chord, euclid.centre_midpoint_chord]}]}
   - {id: eg analytical.4, scope: in, item: "length of a tangent from an external point", match: [{caps: [analytical_geometry], objects: [circle_tangent, circle_tangent_line], ops: [euclid.pythagoras]}]}
   - {id: eg analytical.5, scope: out, item: "concurrency", match: []}
@@ -280,21 +287,21 @@ items:
   - {id: caps 10.10.1a, scope: in, item: "median", match: [{ops: [stats.median]}]}
   - {id: caps 10.10.1a, scope: in, item: "mode or modal class", match: [{ops: [stats.modal_class]}]}
   - {id: caps 10.10.1a, scope: in, item: "quartiles and interquartile range", match: [{ops: [stats.interquartile_range]}, {asks: [lower_quartile]}]}
-  - {id: caps 10.10.1a, scope: in, item: "percentiles or deciles", match: []}
-  - {id: caps 10.10.1b, scope: in, item: "frequency polygon", match: []}
+  - {id: caps 10.10.1a, scope: in, item: "percentiles or deciles", match: [], note: "absent: ogive questions ask for counts or the median"}
+  - {id: caps 10.10.1b, scope: in, item: "frequency polygon", match: [], note: "absent: ogives and one histogram only"}
   - {id: caps 11.10.1a, scope: in, item: "five-number summary and box and whisker", match: [{ops: [stats.box_whisker]}]}
   - {id: caps 11.10.1a, scope: in, item: "ogive", match: [{ops: [stats.ogive.draw, stats.cumulative_frequency.read]}]}
   - {id: caps 11.10.1a, scope: in, item: "variance and standard deviation", match: [{ops: [stats.standard_deviation]}]}
   - {id: caps 11.10.1a, scope: in, item: "histogram", match: [{ops: [stats.histogram]}]}
   - {id: caps 11.10.1b, scope: in, item: "scatter plot", match: [{ops: [stats.scatter_plot]}]}
-  - {id: caps 11.10.1b, scope: in, item: "choosing a linear, quadratic or exponential fit", match: []}
+  - {id: caps 11.10.1b, scope: in, item: "choosing a linear, quadratic or exponential fit", match: [], note: "absent: regression is always linear"}
   - {id: caps 12.10.1a, scope: in, item: "least squares regression line", match: [{ops: [stats.regression.coefficients, stats.regression.equation]}]}
   - {id: caps 12.10.1a, scope: in, item: "prediction from the regression line", match: [{ops: [stats.regression.predict]}]}
   - {id: caps 12.10.1b, scope: in, item: "correlation coefficient", match: [{ops: [stats.correlation.coefficient, stats.correlation.interpret]}]}
-  - {id: caps 10.10.2, scope: in, item: "sources of bias", match: []}
-  - {id: caps 11.10.2, scope: in, item: "errors in measurement", match: []}
+  - {id: caps 10.10.2, scope: in, item: "sources of bias", match: [], note: "absent: a prose item, not asked in Grade 12 papers"}
+  - {id: caps 11.10.2, scope: in, item: "errors in measurement", match: [], note: "absent: a prose item, not asked in Grade 12 papers"}
   - {id: caps 10.10.3, scope: in, item: "outliers", match: [{ops: [stats.outlier]}]}
   - {id: caps 11.10.3, scope: in, item: "skewed data", match: [{ops: [stats.skewness]}]}
-  - {id: caps 12.10.2, scope: in, item: "sampling", match: []}
+  - {id: caps 12.10.2, scope: in, item: "sampling", match: [], note: "absent: a prose item, not asked in Grade 12 papers"}
   - {id: caps 12.10.3, scope: in, item: "data within one standard deviation of the mean", match: [{ops: [stats.mean_plus_minus_sd]}]}
   - {id: eg statistics.2, scope: out, item: "interpreting standard deviation by the normal distribution", match: []}
