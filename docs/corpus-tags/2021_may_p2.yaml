@@ -1,0 +1,535 @@
+# 2021 May/June P2, by the same rules as the November papers (docs/corpus-funnel.md):
+# an op is one move, ticks are evidence of the moves, ops are named by computation.
+# Read off the DBE memo (text layer) and the question paper (scanned, read off the page).
+# In the geometry, SR is two marks, S/R one.
+
+- paper: 2021_may_p2
+  q: "1.1.1a"
+  marks: 2
+  caps: statistics
+  object: univariate_data
+  asks: mean
+  methods:
+    - ops: [stats.mean]
+      marks: [2]
+
+- paper: 2021_may_p2
+  q: "1.1.1b"
+  marks: 1
+  caps: statistics
+  object: univariate_data
+  asks: standard_deviation
+  methods:
+    - ops: [stats.standard_deviation]
+      marks: [1]
+
+- paper: 2021_may_p2
+  q: "1.1.2"
+  marks: 2
+  caps: statistics
+  object: univariate_data
+  asks: count_above
+  uses: ["1.1.1a", "1.1.1b"]
+  methods:
+    - ops: [stats.mean_plus_minus_sd, stats.count_above]
+      marks: [1, 1]                        # 42,65, 2 days
+
+- paper: 2021_may_p2
+  q: "1.1.3"
+  marks: 3
+  caps: statistics
+  object: univariate_data
+  asks: value
+  uses: ["1.1.1a"]
+  methods:
+    - ops: [number.percentage, stats.mean, solve.linear]
+      marks: [1, 1, 1]                     # 80% of 25, (375 + x)/30 = 20, 225
+
+- paper: 2021_may_p2
+  q: "1.2.1"
+  marks: 3
+  caps: statistics
+  object: bivariate_data
+  asks: regression_line
+  methods:
+    - ops: [stats.regression.coefficients, stats.regression.equation]
+      marks: [2, 1]
+
+- paper: 2021_may_p2
+  q: "1.2.2"
+  marks: 2
+  caps: statistics
+  object: bivariate_data
+  asks: prediction
+  uses: ["1.2.1"]
+  methods:
+    - ops: [stats.regression.predict]
+      marks: [2]
+
+- paper: 2021_may_p2
+  q: "1.2.3"
+  marks: 1
+  caps: statistics
+  object: bivariate_data
+  asks: interpretation
+  uses: ["1.2.1"]
+  methods:
+    - ops: [stats.regression.interpret_slope]
+      marks: [1]
+
+- paper: 2021_may_p2
+  q: "2.1"
+  marks: 1
+  caps: statistics
+  object: grouped_data
+  asks: modal_class
+  methods:
+    - ops: [stats.modal_class]
+      marks: [1]
+
+- paper: 2021_may_p2
+  q: "2.2"
+  marks: 1
+  caps: statistics
+  object: grouped_data
+  asks: count_below
+  methods:
+    - ops: [stats.cumulative_frequency.table]
+      marks: [1]                           # 34 + 45 + 98
+
+- paper: 2021_may_p2
+  q: "2.3"
+  marks: 1
+  caps: statistics
+  object: grouped_data
+  asks: count
+  methods:
+    - ops: [stats.frequency_total]
+      marks: [1]
+
+- paper: 2021_may_p2
+  q: "2.4"
+  marks: 4
+  caps: statistics
+  object: grouped_data
+  asks: ogive
+  methods:
+    - ops: [stats.cumulative_frequency.table, stats.ogive.draw]
+      marks: [0, 4]                        # grounded at (0 ; 0), upper limits, the other points, the shape
+
+- paper: 2021_may_p2
+  q: "2.5"
+  marks: 2
+  caps: statistics
+  object: grouped_data
+  asks: median
+  uses: ["2.4"]
+  methods:
+    - ops: [stats.median, stats.cumulative_frequency.read]
+      marks: [1, 1]                        # position 115, read off at about 12 days
+
+- paper: 2021_may_p2
+  q: "3.1"
+  marks: 2
+  caps: analytical_geometry
+  object: points_triangle
+  asks: midpoint
+  methods:
+    - ops: [formula.midpoint]
+      marks: [2]
+
+- paper: 2021_may_p2
+  q: "3.2"
+  marks: 2
+  caps: analytical_geometry
+  object: points_triangle
+  asks: gradient
+  methods:
+    - ops: [formula.gradient]
+      marks: [2]
+
+- paper: 2021_may_p2
+  q: "3.3"
+  marks: 3
+  caps: analytical_geometry
+  object: points_triangle
+  asks: line_equation
+  uses: ["3.2"]
+  methods:
+    - ops: [line.perpendicular_gradient, line.through_point]
+      marks: [1, 2]                        # −1/2, Q substituted, c
+
+- paper: 2021_may_p2
+  q: "3.4"
+  marks: 2
+  caps: analytical_geometry
+  object: points_triangle
+  asks: circle_equation
+  methods:
+    - ops: [graph.read.coordinate, circle.centre_radius_equation]
+      marks: [1, 1]                        # radius OS = 16
+
+- paper: 2021_may_p2
+  q: "3.5"
+  marks: 3
+  caps: analytical_geometry
+  object: points_triangle
+  asks: point_coordinates
+  uses: ["3.1", "3.3"]
+  methods:
+    - ops: [line.parallel_gradient, line.through_point, intercept.y]
+      marks: [1, 1, 1]                     # RM ∥ LQ, M substituted, T(0 ; −1)
+
+- paper: 2021_may_p2
+  q: "3.6"
+  marks: 3
+  caps: analytical_geometry
+  object: points_triangle
+  asks: ratio_value
+  uses: ["3.3", "3.5"]
+  methods:
+    - ops: [formula.distance, formula.distance, euclid.proportion_theorem]
+      marks: [1, 1, 1]                     # PS = 10, TS = 15, LS/RS = 2/3
+    - ops: [formula.distance, formula.distance, euclid.proportion_theorem]
+      marks: [1, 1, 1]                     # QS = 4√5, MS = 6√5 along the other side
+
+- paper: 2021_may_p2
+  q: "3.7"
+  marks: 4
+  caps: analytical_geometry
+  object: points_triangle
+  asks: area
+  uses: ["3.5", "3.6"]
+  methods:
+    - ops: [formula.area.composite, formula.area.triangle, formula.area.triangle, rearrange.simplify]
+      marks: [1, 1, 1, 1]                  # TSM − PSQ, 45, 20, 25
+    - ops: [formula.distance, formula.distance, formula.area.trapezium]
+      marks: [1, 1, 2]                     # TM = 3√5, MQ = PQ = 2√5, ½(sum of ∥ sides)(height)
+
+- paper: 2021_may_p2
+  q: "4.1"
+  marks: 5
+  caps: analytical_geometry
+  object: circle_centre_cyclic_quad
+  asks: parameter
+  methods:
+    - ops: [equate.value, formula.distance, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.compare]
+      marks: [1, 1, 1, 1, 0, 1]            # PV = √10, substitution, k² + 6k + 8 = 0, k = −2 to the right of P
+
+- paper: 2021_may_p2
+  q: "4.2"
+  marks: 4
+  caps: analytical_geometry
+  object: circle_centre_cyclic_quad
+  asks: length
+  methods:
+    - ops: [intercept.y, factorise.trinomial, solve.zero_product, formula.distance]
+      marks: [1, 1, 1, 1]                  # x = 0, (y − 3)(y − 5), both, BC = 2
+
+- paper: 2021_may_p2
+  q: "4.3.1"
+  marks: 3
+  caps: analytical_geometry
+  object: circle_centre_cyclic_quad
+  asks: inclination
+  uses: ["4.2"]
+  methods:
+    - ops: [formula.gradient, formula.inclination]
+      marks: [1, 2]                        # V and C into the gradient, tan α = 1, 45°
+
+- paper: 2021_may_p2
+  q: "4.3.2"
+  marks: 2
+  caps: analytical_geometry
+  object: circle_centre_cyclic_quad
+  asks: angle
+  uses: ["4.3.1"]
+  methods:
+    - ops: [euclid.exterior_angle_triangle, euclid.cyclic_quad_opposite]
+      marks: [1, 1]                        # BĈV = 135°, VŴB = 45°
+    - ops: [euclid.angle_sum_triangle, euclid.cyclic_quad_exterior]
+      marks: [1, 1]                        # TĈO = 45°
+
+- paper: 2021_may_p2
+  q: "4.4.1"
+  marks: 2
+  caps: analytical_geometry
+  object: circle_centre_cyclic_quad
+  asks: point_coordinates
+  methods:
+    - ops: [transform.reflection]
+      marks: [2]                           # (−3 ; −2) in the line y = 1
+
+- paper: 2021_may_p2
+  q: "4.4.2"
+  marks: 2
+  caps: analytical_geometry
+  object: circle_centre_cyclic_quad
+  asks: circle_equation
+  uses: ["4.4.1"]
+  methods:
+    - ops: [circle.centre_radius_equation]
+      marks: [2]
+
+- paper: 2021_may_p2
+  q: "4.4.3"
+  marks: 2
+  caps: analytical_geometry
+  object: circle_centre_cyclic_quad
+  asks: equation
+  uses: ["4.4.2"]
+  methods:
+    - ops: [substitute.value, solve.power]
+      marks: [0, 2]                        # the circles cross on the mirror line y = 1, (x + 3)² = 1, x = −2 and x = −4
+
+- paper: 2021_may_p2
+  q: "5.1"
+  marks: 5
+  caps: trigonometry
+  object: trig_expression
+  asks: single_ratio
+  methods:
+    - ops: [trig.reduction, trig.reduction, trig.identity.quotient, rearrange.simplify, trig.identity.square]
+      marks: [1, 1, 1, 1, 1]               # −tan x, −sin x, sin/cos, sin²x − 1, −cos²x
+
+- paper: 2021_may_p2
+  q: "5.2.1"
+  marks: 2
+  caps: trigonometry
+  object: angle_from_one_ratio
+  asks: expression_in_terms
+  methods:
+    - ops: [trig.reduction, substitute.value]
+      marks: [1, 1]
+
+- paper: 2021_may_p2
+  q: "5.2.2"
+  marks: 3
+  caps: trigonometry
+  object: angle_from_one_ratio
+  asks: expression_in_terms
+  methods:
+    - ops: [trig.co_ratio, trig.double_angle, substitute.value]
+      marks: [1, 1, 1]                     # cos 70°, 2cos²35° − 1
+    - ops: [trig.angle_split, trig.compound_angle, trig.co_ratio, substitute.value]
+      marks: [0, 1, 1, 1]                  # sin(55° − 35°), cos 55° = √(1 − m²)
+
+- paper: 2021_may_p2
+  q: "5.3"
+  marks: 4
+  caps: trigonometry
+  object: trig_equation
+  asks: general_solution
+  methods:
+    - ops: [trig.compound_angle, trig.solve.inverse, trig.solve.general.equations, solve.linear]
+      marks: [1, 0, 1, 2]                  # cos 3x = −0,7, 3x = 134,43° or 225,57°, x and + k·120°
+
+- paper: 2021_may_p2
+  q: "5.4"
+  marks: 4
+  caps: trigonometry
+  object: trig_identity
+  asks: proof
+  methods:
+    - ops: [trig.double_angle, trig.identity.quotient, trig.compound_angle, rearrange.simplify, trig.double_angle]
+      marks: [1, 1, 1, 0, 1]               # 2 sin x cos x = sin 2x, tan 2x as sin/cos, sin(4x − 2x), cos 2x expanded
+
+- paper: 2021_may_p2
+  q: "6.1"
+  marks: 6
+  caps: trigonometry
+  object: trig_graphs
+  asks: solutions_in_interval
+  methods:
+    - ops: [trig.double_angle, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, trig.solve.special_value, trig.solve.general.answers, select.in_domain]
+      marks: [1, 0, 1, 2, 0, 1, 1]         # 1 − 2sin²x, factors, sin x = −1/2 and 1, −150° and −30°, 90°
+    - ops: [trig.co_ratio, trig.solve.general.equations, solve.linear, select.in_domain]
+      marks: [1, 2, 1, 2]                  # cos 2x = cos(90° + x) or sin(90° − 2x) = −sin x, the two cases
+
+- paper: 2021_may_p2
+  q: "6.2.1"
+  marks: 2
+  caps: trigonometry
+  object: trig_graphs
+  asks: value
+  uses: ["6.1"]
+  methods:
+    - ops: [graph.read.intersections, rearrange.simplify]
+      marks: [1, 1]                        # −30° − (−150°)
+
+- paper: 2021_may_p2
+  q: "6.2.2"
+  marks: 2
+  caps: trigonometry
+  object: trig_graphs
+  asks: solution_set
+  methods:
+    - ops: [graph.read.product_sign]
+      marks: [2]                           # both rising or both falling, (0° ; 90°) and (90° ; 180°)
+
+- paper: 2021_may_p2
+  q: "6.2.3"
+  marks: 3
+  caps: trigonometry
+  object: trig_graphs
+  asks: parameter_range
+  methods:
+    - ops: [function.range.trig, solve.linear_inequality]
+      marks: [1, 2]                        # k − 3 outside [−1 ; 1], k < 2, k > 4
+
+- paper: 2021_may_p2
+  q: "7.1"
+  marks: 6
+  caps: trigonometry
+  object: triangles_3d
+  asks: show_expression
+  methods:
+    - ops: [trig.sine_rule, rearrange.make_subject, trig.ratio_right_triangle, substitute.expression, trig.double_angle, rearrange.simplify]
+      marks: [1, 1, 1, 1, 1, 1]            # CE in ΔBCE, DC = CE tan x, sin 2x expanded, sin 30° = 1/2
+
+- paper: 2021_may_p2
+  q: "7.2"
+  marks: 3
+  caps: trigonometry
+  object: triangles_3d
+  asks: area
+  uses: ["7.1"]
+  methods:
+    - ops: [trig.special_angles, euclid.parallelogram_opposite_sides, formula.area.rectangle]
+      marks: [1, 1, 1]                     # cos²30° = 3/4 so BC = 3DC, AB = DC, the area
+
+- paper: 2021_may_p2
+  q: "8.1.1"
+  marks: 2
+  caps: euclidean_geometry
+  object: circle_centre_chords
+  asks: angle
+  methods:
+    - ops: [euclid.angle_in_semicircle, solve.linear]
+      marks: [1, 1]                        # MR̂P = 90° R, 21°
+
+- paper: 2021_may_p2
+  q: "8.1.2"
+  marks: 2
+  caps: euclidean_geometry
+  object: circle_centre_chords
+  asks: angle
+  methods:
+    - ops: [euclid.angle_at_centre]
+      marks: [2]
+
+- paper: 2021_may_p2
+  q: "8.1.3"
+  marks: 2
+  caps: euclidean_geometry
+  object: circle_centre_chords
+  asks: angle
+  uses: ["8.1.1"]
+  methods:
+    - ops: [euclid.same_segment]
+      marks: [2]
+    - ops: [euclid.angle_sum_triangle, euclid.isosceles]
+      marks: [0, 2]                        # from Ô1 = 138°
+
+- paper: 2021_may_p2
+  q: "8.1.4"
+  marks: 4
+  caps: euclidean_geometry
+  object: circle_centre_chords
+  asks: angle
+  uses: ["8.1.2"]
+  methods:
+    - ops: [euclid.angles_on_line, euclid.alternate_angles, euclid.angle_sum_triangle]
+      marks: [1, 2, 1]                     # Ô2 = 42° S, P̂ = 42° S R, M̂2 = 48° S
+    - ops: [euclid.alternate_angles, euclid.isosceles, euclid.angle_sum_triangle]
+      marks: [2, 1, 1]                     # N̂2 = R̂2, N̂1 = M̂1, in ΔNMR
+
+- paper: 2021_may_p2
+  q: "8.2"
+  marks: 6
+  caps: euclidean_geometry
+  object: cyclic_quad
+  asks: unknown_x
+  methods:
+    - ops: [euclid.exterior_angle_triangle, euclid.angles_on_line, euclid.exterior_angle_triangle, euclid.cyclic_quad_exterior, solve.linear]
+      marks: [1, 1, 1, 2, 1]               # D̂1 = 4x S/R, D̂2 = 180° − 4x S, B̂1 = 5x S, B̂1 = D̂2 S R, x = 20°
+    - ops: [euclid.cyclic_quad_exterior, euclid.exterior_angle_triangle, euclid.vertically_opposite, euclid.exterior_angle_triangle, euclid.cyclic_quad_opposite, solve.linear]
+      marks: [2, 1, 1, 0, 1, 1]            # Ĉ1 = 3x, B̂2 = 4x, Ĉ3 = 3x, D̂2 = 5x, 4x + 5x = 180°
+
+- paper: 2021_may_p2
+  q: "9.1"
+  marks: 6
+  caps: euclidean_geometry
+  object: triangle_parallel_line
+  asks: proof_theorem
+  methods:
+    - ops: [euclid.construction, formula.area.triangle, rearrange.simplify, formula.area.triangle, rearrange.simplify, euclid.equal_area_same_base, equate.relation]
+      marks: [1, 1, 1, 0, 1, 2, 0]         # heights drawn, area ADE/area BDE = AD/BD, area ADE/area DEC = AE/EC, BDE = DEC same base and height (S R)
+  notes: the proof of euclid.proportion_theorem itself, by area ratios
+
+- paper: 2021_may_p2
+  q: "9.2.1"
+  marks: 6
+  caps: euclidean_geometry
+  object: circle_tangent_parallels
+  asks: equal_angles
+  methods:
+    - ops: [euclid.corresponding_angles, euclid.isosceles, euclid.tan_chord, euclid.alternate_angles]
+      marks: [2, 1, 2, 1]                  # Â1 S R, B̂ S/R (AC = BC), Â2 S R, P̂ S/R
+
+- paper: 2021_may_p2
+  q: "9.2.2"
+  marks: 2
+  caps: euclidean_geometry
+  object: circle_tangent_parallels
+  asks: proof_cyclic
+  uses: ["9.2.1"]
+  methods:
+    - ops: [equate.relation, euclid.converse_same_segment]
+      marks: [1, 1]                        # B̂ = P̂ S, the converse R
+
+- paper: 2021_may_p2
+  q: "9.2.3"
+  marks: 3
+  caps: euclidean_geometry
+  object: circle_tangent_parallels
+  asks: proof_ratio
+  uses: ["9.2.1"]
+  methods:
+    - ops: [euclid.proportion_theorem, euclid.converse_isosceles, substitute.value]
+      marks: [2, 1, 0]                     # BA/BQ = BC/BR S R, QR = BR S
+    - ops: [equate.relation, equate.relation, euclid.angle_sum_triangle, euclid.similar.aaa, euclid.similar.ratio]
+      marks: [1, 1, 1, 0, 0]               # ΔABC ||| ΔBQR from 9.2.1's angles
+
+- paper: 2021_may_p2
+  q: "10.1.1"
+  marks: 3
+  caps: euclidean_geometry
+  object: touching_circles_tangent
+  asks: proof_diameter
+  methods:
+    - ops: [euclid.angle_in_semicircle, euclid.co_interior_angles, euclid.converse_angle_in_semicircle]
+      marks: [1, 1, 1]                     # Q̂1 + Q̂2 = 90° S/R, M̂2 = 90° S/R, the converse R
+    - ops: [euclid.tan_perp_radius, euclid.converse_tan_perp_radius]
+      marks: [2, 1]                        # SQ ⊥ QP S R, the converse R
+
+- paper: 2021_may_p2
+  q: "10.1.2"
+  marks: 6
+  caps: euclidean_geometry
+  object: touching_circles_tangent
+  asks: proof_ratio
+  methods:
+    - ops: [euclid.tan_chord, euclid.angle_in_semicircle, equate.relation, euclid.common_angle, euclid.similar.aaa, euclid.similar.ratio, rearrange.clear_fractions]
+      marks: [2, 1, 1, 1, 0, 1, 0]         # T̂ = Q̂3 S R, Q̂1 + Q̂2 = 90° S, = P̂ S, R̂ common S, the ratio
+
+- paper: 2021_may_p2
+  q: "10.2"
+  marks: 6
+  caps: euclidean_geometry
+  object: touching_circles_tangent
+  asks: radius
+  uses: ["10.1.2"]
+  methods:
+    - ops: [euclid.midpoint_theorem, euclid.pythagoras, solve.power, substitute.value, rearrange.simplify]
+      marks: [2, 1, 1, 1, 1]               # QR = 28 S R, RP² = 28² − 640 S, RP = 12, RT = 196/3, radius 98/3
