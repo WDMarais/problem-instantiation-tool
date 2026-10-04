@@ -88,9 +88,9 @@ counts use main methods.
 
 1. **Op frequencies** across every paper, in three measures: how often a move is
    needed, what its ticks pay, and its **reach** (the marks of every sub-question
-   whose main method needs it). On 2022–2023, the core algebra moves (`rearrange`,
-   `factorise`, `substitute`, the basic `solve`s) reach 57% of P1's marks and 37% of
-   P2's, but are paid 30% and 14%. Reach is not a share: every move on a path is
+   whose main method needs it). On 2022–2024, the core algebra moves (`rearrange`,
+   `factorise`, `substitute`, the basic `solve`s) reach 58% of P1's marks and 42% of
+   P2's, but are paid 32% and 17%. Reach is not a share: every move on a path is
    needed for its marks, so reaches add up to more than the paper.
 2. **Co-occurrence:** ops that travel together within one question. These are the
    candidate objects (points & lines, a cubic, a function pair).
@@ -210,5 +210,16 @@ recording default meanwhile:
    Both were ruled on 2026-10-03 (see the Decided list).
 2. Tag the rest by the same rules. It's mechanical once the vocabulary is fixed, and
    could be done in parallel.
+
+   **2024 (both papers, 99 sub-questions), tagged 2026-10-04.** 145 main-method ops;
+   79% of them appear in another year, carrying 89% of the marks. Against the other two
+   years, 85% of 2022's ops and 79% of 2023's now recur. Over three years, 81 of 228 ops
+   (36%) appear in one sub-question only. The 31 new ops are again mostly unexamined
+   content (residuals, a box-and-whisker plot, an inverse with a restricted domain,
+   paying off a loan early, six Euclid theorems), not new names for old moves. With
+   2024 the core algebra moves reach 58% of P1's marks and 42% of P2's (paid 32% and
+   17%). Six `# ?` comments; one is a grain clash for question 1: 2024 P1 12.2 tags
+   a restricted arrangement as one op per restricted position, where 2022 P1 10.2.1
+   tagged the positions as one op.
 3. Reports 1–4 (report 1 built, in `corpus/funnel.py`), then the step catalogue and
    fact graphs from them.

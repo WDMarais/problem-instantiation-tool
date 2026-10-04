@@ -181,7 +181,11 @@ def load(paths: Iterable[Path]) -> list[Record]:
     """Every record in ``paths``; raises ``TagError`` listing all problems found."""
     records, problems = [], []
     for path in paths:
-        raw = yaml.safe_load(path.read_text())
+        try:
+            raw = yaml.safe_load(path.read_text())
+        except yaml.YAMLError as err:
+            problems.append(f"{path.name}: not valid YAML: {err}")
+            continue
         found = _check(path, raw)
         problems += found
         if not found:
