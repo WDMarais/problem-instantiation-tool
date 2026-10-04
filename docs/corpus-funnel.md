@@ -254,3 +254,49 @@ recording default meanwhile:
    papers have none.
 3. Reports 1–4 (report 1 built, in `corpus/funnel.py`), then the step catalogue and
    fact graphs from them.
+4. **The CAPS boundary check, built 2026-10-05.** The papers show what comes up and
+   what it pays; the syllabus says where the edge is. `docs/corpus-boundary.yaml`
+   lists the edge item by item, cited by section and paraphrased:
+   - CAPS 2010 sets the content;
+   - the 2018 short-term changes set the ±3 mark bands and the bookwork caps;
+   - the 2021 exam guidelines set the weights, the explicit ins and outs, the Euclid
+     reasons and the prescribed proofs.
+
+   Each item carries match clauses over ops, objects, asks and topics.
+   `uv run python -m corpus.boundary [weights|bookwork|items|all]` checks the tags
+   against it. On all 24 papers:
+   - **Weights.** Six of the ten topics stay inside the band on every paper. Outside
+     it: P1 calculus on 4 of 12 papers (30–41 against 35), P1 functions on 3 (30–38
+     against 35), P2 trigonometry on 2 (40–50 against 50) and P2 Euclidean geometry
+     on 2 (40–49 against 40).
+   - **Bookwork.** P1 has none on any paper, though 6 marks are allowed. P2 carries
+     5–12 marks, and May/June 2026 is at the cap of 12.
+   - **Items.** Of 215 examinable items, 184 are named by some tag and 33 of those
+     only in one or two of the 13 sittings. None of the 11 excluded items appears.
+
+   The 31 gaps carry a verdict in their `note`, and the report groups them by it:
+   - **Absent (18):** the papers don't ask it. Most are Grade 10 content that
+     doesn't reach a Grade 12 paper (simple interest, foreign exchange, recurring
+     decimals, composite solids, relative frequency) or prose statistics (bias,
+     errors in measurement, sampling). The ones the guidelines name and a paper
+     could set tomorrow are:
+     - the P1 sum-formula proof;
+     - percentiles;
+     - collinearity;
+     - arrangements with repeated letters;
+     - choosing a fit other than linear;
+     - a cone, sphere or pyramid in optimisation.
+
+     These are the candidates for families designed from the spec, since no memo
+     shows them.
+   - **Reason not cited (11):** a Euclid reason no memo writes, mostly about
+     quadrilaterals, plus converse Pythagoras, RHS and the midpoint converse. Each
+     may sit inside a proof under a neighbouring reason. They belong in a Euclid
+     reason menu, not in families of their own.
+   - **Prescribed proof, not yet asked (2):** centre ⊥ chord bisects it (only the
+     other direction has been set) and Pythagoras by similar triangles.
+
+   A gap means no tag names the item, which is weaker than "never examined". A move
+   tagged under a broader op shows as a gap. Three of those were found by hand and
+   are recorded in the file: two through `seen` (grouping in pairs, a tree without
+   replacement) and one through a widened clause (a tangent length).

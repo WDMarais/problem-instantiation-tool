@@ -28,7 +28,7 @@ from __future__ import annotations
 import argparse
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -243,12 +243,16 @@ def alternative_only(records: Sequence[Record]) -> list[str]:
     return sorted({o for r in records for m in r.methods[1:] for o in m.ops} - main)
 
 
-def _table(rows: list[Sequence[object]], header: Sequence[str]) -> str:
+def _table(
+    rows: list[Sequence[object]], header: Sequence[str], left: Collection[int] = (0,)
+) -> str:
+    """Columns line up; the ones in ``left`` (text) are left-justified, the rest
+    (numbers) right-justified."""
     cells = [list(map(str, header)), *[list(map(str, row)) for row in rows]]
     widths = [max(len(c[i]) for c in cells) for i in range(len(header))]
     lines = [
         "  ".join(
-            c.ljust(w) if i == 0 else c.rjust(w)
+            c.ljust(w) if i in left else c.rjust(w)
             for i, (c, w) in enumerate(zip(row, widths))
         )
         for row in cells

@@ -155,6 +155,8 @@ def report_weights(b: Boundary, records: Sequence[Record]) -> str:
     rows = []
     for pn, weights in b.weights.items():
         papers = sorted(p for p in marks if _paper_number(p) == pn)
+        if not papers:
+            continue
         stray = {c for p in papers for c in marks[p]} - set(weights)
         if stray:
             raise BoundaryError(
@@ -177,6 +179,7 @@ def report_weights(b: Boundary, records: Sequence[Record]) -> str:
     return _table(
         rows,
         ("paper", "topic", "guide", "mean", "min", "max", "outside ±%d" % b.tolerance),
+        left=(0, 1),
     )
 
 
@@ -200,7 +203,7 @@ def report_bookwork(b: Boundary, records: Sequence[Record]) -> str:
                 " ".join(f"{r.q}({r.marks})" for r in found),
             )
         )
-    return _table(rows, ("paper", "marks", "cap", "", "sub-questions"))
+    return _table(rows, ("paper", "marks", "cap", "", "sub-questions"), left=(0, 4))
 
 
 def _known_names(records: Sequence[Record]) -> set[str]:
@@ -210,6 +213,24 @@ def _known_names(records: Sequence[Record]) -> set[str]:
         for m in r.methods:
             names.update(m.ops, m.reasons)
     return names
+
+
+def _gaps_by_verdict(gaps: Sequence[Item]) -> str:
+    """A note reads "verdict: detail". Gaps sharing a verdict print under it, in
+    file order, with any detail after the item; a gap with no note is unreviewed."""
+    groups: dict[str, list[tuple[Item, str]]] = defaultdict(list)
+    for it in gaps:
+        verdict, _, detail = (it.note or "unreviewed").partition(": ")
+        groups[verdict].append((it, detail))
+    width = max((len(it.id) for it in gaps), default=0)
+    lines = []
+    for verdict, members in groups.items():
+        lines += ["", f"  {verdict} ({len(members)})"]
+        lines += [
+            f"    {it.id.ljust(width)}  {it.item}" + (f" ({detail})" if detail else "")
+            for it, detail in members
+        ]
+    return "\n".join(lines[1:])
 
 
 def report_items(b: Boundary, records: Sequence[Record]) -> str:
@@ -242,10 +263,11 @@ def report_items(b: Boundary, records: Sequence[Record]) -> str:
         _table(
             [(it.id, it.item, n, s, m) for it, n, s, m in thin],
             ("item", "", "sub-qs", "sittings", "marks"),
+            left=(0, 1),
         ),
         "",
-        "gaps: no tag names these",
-        _table([(it.id, it.item, it.note or "") for it in gaps], ("item", "", "note")),
+        "gaps: no tag names these, grouped by the verdict in their note",
+        _gaps_by_verdict(gaps),
     ]
     if breaches:
         lines += ["", "excluded, but a tag names them (review)"]
