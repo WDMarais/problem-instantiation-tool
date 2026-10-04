@@ -1,0 +1,529 @@
+# 2024 May/June P1, by the same rules as the November papers (docs/corpus-funnel.md):
+# an op is one move, ticks are evidence of the moves, ops are named by computation.
+# Read off the DBE memo (text layer) and the question paper (scanned, read off the page).
+
+- paper: 2024_may_p1
+  q: "1.1.1"
+  marks: 2
+  caps: algebra
+  object: quadratic_equation
+  asks: roots
+  methods:
+    - ops: [factorise.common, solve.zero_product]
+      marks: [1, 1]                        # a tick per root
+
+- paper: 2024_may_p1
+  q: "1.1.2"
+  marks: 3
+  caps: algebra
+  object: quadratic_equation
+  asks: roots_2dp
+  methods:
+    - ops: [solve.quadratic_formula]
+      marks: [3]                           # substitution, a tick per root
+
+- paper: 2024_may_p1
+  q: "1.1.3"
+  marks: 4
+  caps: algebra
+  object: quadratic_inequality
+  asks: solution_set
+  methods:
+    - ops: [rearrange.expand, rearrange.standard_form.quadratic, factorise.trinomial, inequality.critical_values, inequality.sign_analysis]
+      marks: [0, 1, 0, 1, 2]
+
+- paper: 2024_may_p1
+  q: "1.1.4"
+  marks: 4
+  caps: algebra
+  object: exponential_equation
+  asks: unknown_x
+  methods:
+    - ops: [factorise.common, solve.zero_product, function.range.exponential, exponent.equate, solve.linear]
+      marks: [1, 0, 1, 1, 1]               # 5^x(5^x − 1), 5^x ≠ 0, 5^x = 1, x = 0
+    - ops: [rearrange.make_subject, exponent.equate, rearrange.simplify, solve.linear]
+      marks: [1, 1, 1, 1]                  # 5^2x = 5^x, 2x = x
+
+- paper: 2024_may_p1
+  q: "1.1.5"
+  marks: 5
+  caps: algebra
+  object: surd_equation
+  asks: unknown_x
+  methods:
+    - ops: [rearrange.isolate_radical, rearrange.square_both_sides, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.reject_extraneous]
+      marks: [1, 1, 1, 0, 1, 1]            # x = √(20 − x), x = −5 rejected
+
+- paper: 2024_may_p1
+  q: "1.2"
+  marks: 5
+  caps: algebra
+  object: simultaneous_linear_quadratic
+  asks: solution_pairs
+  methods:
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.expand, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 0, 1, 0, 1, 1]         # x or y made the subject, either way round
+
+- paper: 2024_may_p1
+  q: "1.3"
+  marks: 3
+  caps: algebra
+  object: algebraic_expression
+  asks: simplified_expression
+  methods:
+    - ops: [rearrange.expand, pattern.generalise, rearrange.expand]
+      marks: [1, 1, 1]                     # (1 − a)(1 + a)(1 + a²) = 1 − a⁴, on up to 1 − a^512, then 1 − a^1024
+  notes: each factor meets the difference of squares built so far, the telescope is the skill
+
+- paper: 2024_may_p1
+  q: "2.1.1"
+  marks: 2
+  caps: sequences_series
+  object: geometric_series
+  asks: decision
+  methods:
+    - ops: [series.geo.common_ratio, series.geo.convergence_test]
+      marks: [1, 1]
+
+- paper: 2024_may_p1
+  q: "2.1.2"
+  marks: 2
+  caps: sequences_series
+  object: geometric_series
+  asks: sum_to_infinity
+  uses: ["2.1.1"]
+  methods:
+    - ops: [series.geo.sum_to_infinity]
+      marks: [2]
+
+- paper: 2024_may_p1
+  q: "2.2"
+  marks: 5
+  caps: sequences_series
+  object: geometric_series_sigma
+  asks: lower_limit
+  methods:
+    - ops: [series.expand_sigma, series.geo.common_ratio, series.count_terms, series.geo.sum, rearrange.simplify, exponent.prime_base, exponent.equate, solve.linear]
+      marks: [1, 1, 1, 1, 0, 0, 0, 1]      # a = 3^(k−1), r = 3, n = 11 − k, substitution, k = 3
+
+- paper: 2024_may_p1
+  q: "3.1.1"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: show_general_term
+  methods:
+    - ops: [pattern.first_differences, pattern.quad.second_difference, pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear]
+      marks: [0, 0, 1, 0, 1, 0, 1, 0]
+
+- paper: 2024_may_p1
+  q: "3.1.2"
+  marks: 4
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: term_difference
+  uses: ["3.1.1"]
+  methods:
+    - ops: [equate.value, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.naturals, substitute.value, rearrange.simplify]
+      marks: [1, 1, 0, 1, 0, 0, 1]         # n = 162, T161 = 13 363, add 164
+    - ops: [pattern.first_differences, series.arith.sum, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.naturals]
+      marks: [1, 0, 1, 0, 1, 1]            # T_n = 3 + 4 + 5 + … , the last difference is the answer
+
+- paper: 2024_may_p1
+  q: "3.2.1"
+  marks: 3
+  caps: sequences_series
+  object: arithmetic_sequence
+  asks: term_position
+  methods:
+    - ops: [series.arith.general_term, equate.value, solve.linear]
+      marks: [1, 1, 1]
+
+- paper: 2024_may_p1
+  q: "3.2.2a"
+  marks: 1
+  caps: sequences_series
+  object: arithmetic_sequence
+  asks: term
+  uses: ["3.2.1"]
+  methods:
+    - ops: [pattern.swap_position_value]
+      marks: [1]                           # P at 41 is the position of 41 in T, 3.2.1's n
+
+- paper: 2024_may_p1
+  q: "3.2.2b"
+  marks: 4
+  caps: sequences_series
+  object: arithmetic_sequence
+  asks: first_term
+  methods:
+    - ops: [series.arith.term, series.arith.term, solve.simultaneous_linear]
+      marks: [1, 1, 2]                     # a + 7d = 1, a + 10d = 2, d, a
+
+- paper: 2024_may_p1
+  q: "4.1"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  givens: [equation]
+  asks: asymptote
+  methods:
+    - ops: [function.asymptote.hyperbola]
+      marks: [2]
+
+- paper: 2024_may_p1
+  q: "4.2"
+  marks: 4
+  caps: functions
+  object: hyperbola
+  asks: sketch
+  uses: ["4.1"]
+  methods:
+    - ops: [intercept.x, intercept.y, graph.sketch.x_intercepts, graph.sketch.y_intercept, graph.sketch.asymptote, graph.sketch.shape]
+      marks: [0, 0, 1, 1, 1, 1]
+
+- paper: 2024_may_p1
+  q: "4.3"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  asks: solution_set
+  uses: ["4.2"]
+  methods:
+    - ops: [graph.read.interval]
+      marks: [2]                           # x < ½ or x > 1
+
+- paper: 2024_may_p1
+  q: "4.4"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  asks: line_equation
+  uses: ["4.1"]
+  methods:
+    - ops: [function.axis_of_symmetry.hyperbola, substitute.value]
+      marks: [0, 2]                        # through (1 ; 2), gradient −1: substitution, answer
+
+- paper: 2024_may_p1
+  q: "5.1"
+  marks: 2
+  caps: functions
+  object: logarithmic
+  givens: [graph, point]
+  asks: reflected_point
+  methods:
+    - ops: [function.inverse.swap_xy]
+      marks: [2]
+
+- paper: 2024_may_p1
+  q: "5.2"
+  marks: 2
+  caps: functions
+  object: logarithmic
+  asks: show_parameter
+  methods:
+    - ops: [substitute.point_on_graph, rearrange.log_to_exp, solve.power]
+      marks: [1, 1, 0]
+
+- paper: 2024_may_p1
+  q: "5.3"
+  marks: 1
+  caps: functions
+  object: logarithmic
+  asks: inverse_equation
+  uses: ["5.2"]
+  methods:
+    - ops: [function.inverse.swap_xy, rearrange.log_to_exp]
+      marks: [0, 1]
+
+- paper: 2024_may_p1
+  q: "5.4"
+  marks: 4
+  caps: functions
+  object: logarithmic
+  asks: area
+  uses: ["5.1", "5.3"]
+  methods:
+    - ops: [intercept.y, rearrange.log_to_exp, formula.distance, formula.distance, formula.area.triangle]
+      marks: [0, 1, 1, 1, 1]               # R(0 ; 1), so T where log₂x = 1, RT, P′T, half the product
+
+- paper: 2024_may_p1
+  q: "6.1"
+  marks: 1
+  caps: functions
+  object: parabola_and_line
+  givens: [equation, graph, turning_point]
+  asks: range
+  methods:
+    - ops: [function.range.parabola]
+      marks: [1]
+
+- paper: 2024_may_p1
+  q: "6.2"
+  marks: 3
+  caps: functions
+  object: parabola_and_line
+  asks: x_intercepts
+  methods:
+    - ops: [intercept.x, factorise.trinomial, solve.zero_product, select.root_sign]
+      marks: [1, 0, 1, 1]                  # = 0, both roots, D left and E right
+
+- paper: 2024_may_p1
+  q: "6.3"
+  marks: 2
+  caps: functions
+  object: parabola_and_line
+  asks: line_equation
+  uses: ["6.2"]
+  methods:
+    - ops: [intercept.y, formula.gradient, line.through_point]
+      marks: [0, 1, 1]                     # through P and E
+
+- paper: 2024_may_p1
+  q: "6.4"
+  marks: 2
+  caps: functions
+  object: parabola_and_line
+  asks: solution_set
+  methods:
+    - ops: [graph.read.interval]
+      marks: [2]                           # f above g: x < 0 or x > 3
+
+- paper: 2024_may_p1
+  q: "6.5"
+  marks: 5
+  caps: functions
+  object: parabola_and_line
+  asks: maximum_vertical_distance
+  uses: ["6.3"]
+  methods:
+    - ops: [transform.reflection, function.vertical_distance, calculus.derivative.power_rule, calculus.stationary_condition, solve.linear, substitute.value, rearrange.simplify]
+      marks: [0, 1, 0, 1, 1, 1, 1]         # h = −f, D = −x² + x + 6, D′ = 0, x = ½, substitution, 6,25
+    - ops: [transform.reflection, function.vertical_distance, function.axis_of_symmetry, substitute.value, rearrange.simplify]
+      marks: [0, 1, 2, 1, 1]               # x = −b/2a
+
+- paper: 2024_may_p1
+  q: "6.6"
+  marks: 5
+  caps: functions
+  object: parabola_and_line
+  asks: parameter_for_tangency
+  uses: ["6.3"]
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.gradient_equals, solve.linear, substitute.value, substitute.point_on_graph, solve.linear]
+      marks: [0, 1, 1, 1, 1, 1]            # 2x − 2 = 1, x = 3/2, the point on f, on k, n
+    - ops: [equate.graphs, rearrange.standard_form.quadratic, solve.nature_of_roots, solve.linear]
+      marks: [1, 1, 2, 1]                  # Δ substituted, Δ = 0
+
+- paper: 2024_may_p1
+  q: "7.1"
+  marks: 3
+  caps: finance
+  object: depreciation
+  asks: rate
+  methods:
+    - ops: [finance.depreciation.reducing_balance, solve.power]
+      marks: [1, 2]
+
+- paper: 2024_may_p1
+  q: "7.2"
+  marks: 4
+  caps: finance
+  object: annuity
+  asks: total_paid
+  methods:
+    - ops: [finance.rate_per_period, finance.periods.from_dates, finance.annuity.future_value, rearrange.make_subject, finance.total_paid, finance.total_paid, rearrange.simplify]
+      marks: [1, 0, 1, 1, 0, 0, 1]         # i, 36 months, substitution, Thandi's x, then each total and the difference
+
+- paper: 2024_may_p1
+  q: "7.3"
+  marks: 6
+  caps: finance
+  object: loan
+  asks: number_of_payments
+  methods:
+    - ops: [finance.rate_per_period, finance.compound_interest, finance.annuity.present_value, rearrange.simplify, solve.exponential, select.ceiling]
+      marks: [0, 2, 1, 1, 1, 1]            # the loan grown 3 months first, then n = 50,39, so 51 payments
+
+- paper: 2024_may_p1
+  q: "8.1"
+  marks: 5
+  caps: calculus
+  object: hyperbola
+  asks: derivative_first_principles
+  methods:
+    - ops: [substitute.expression, calculus.first_principles.definition, rearrange.add_fractions, rearrange.simplify, rearrange.simplify, calculus.limit]
+      marks: [1, 0, 1, 1, 1, 1]            # f(x + h), the common denominator, −h over it times 1/h, h cancelled, −1/x²
+
+- paper: 2024_may_p1
+  q: "8.2.1"
+  marks: 3
+  caps: calculus
+  object: polynomial
+  asks: derivative
+  methods:
+    - ops: [exponent.to_power_form, calculus.derivative.power_rule]
+      marks: [1, 2]                        # √(4x⁶) = 2x³, then 6x² and 2√2x
+
+- paper: 2024_may_p1
+  q: "8.2.2"
+  marks: 3
+  caps: calculus
+  object: rational_function
+  asks: derivative
+  methods:
+    - ops: [rearrange.split_fraction, calculus.derivative.power_rule]
+      marks: [1, 2]
+
+- paper: 2024_may_p1
+  q: "8.3"
+  marks: 4
+  caps: calculus
+  object: quadratic_function
+  asks: parameters
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.gradient_equals, solve.linear, substitute.value, substitute.point_on_graph, solve.linear]
+      marks: [0, 1, 1, 0, 1, 1]            # f′(1) = 9, b, y = 0 off the tangent, f(1) = 0, c
+
+- paper: 2024_may_p1
+  q: "9.1"
+  marks: 3
+  caps: calculus
+  object: cubic
+  givens: [graph, x_intercepts]
+  asks: show_parameter
+  methods:
+    - ops: [function.cubic.from_roots, intercept.y, solve.linear, rearrange.expand]
+      marks: [1, 0, 1, 1]                  # a(x + 1)²(x − 5) at (0 ; −5), a = 1, expanded
+
+- paper: 2024_may_p1
+  q: "9.2"
+  marks: 4
+  caps: calculus
+  object: cubic
+  asks: x_coordinate
+  uses: ["9.1"]
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, factorise.trinomial, solve.zero_product, select.compare]
+      marks: [1, 1, 1, 0, 1]               # the minimum is the right-hand turning point
+
+- paper: 2024_may_p1
+  q: "9.3"
+  marks: 3
+  caps: calculus
+  object: cubic
+  asks: solution_set
+  uses: ["9.2"]
+  methods:
+    - ops: [calculus.inflection_from_turning_points, graph.read.product_sign]
+      marks: [1, 2]                        # x = 1, then x < 1 (x ≠ −1) or x > 5
+
+- paper: 2024_may_p1
+  q: "9.4"
+  marks: 3
+  caps: calculus
+  object: cubic
+  asks: shift_values
+  uses: ["9.2"]
+  methods:
+    - ops: [substitute.value, intercept.y, inequality.between_bounds, inequality.flip_sign]
+      marks: [1, 0, 1, 1]                  # f(3) = −32, −32 < −t < −5, 5 < t < 32
+    - ops: [substitute.value, intercept.y, transform.translation_step, inequality.between_bounds]
+      marks: [0, 0, 2, 1]                  # up more than 5, less than 32
+
+- paper: 2024_may_p1
+  q: "10.1"
+  marks: 4
+  caps: calculus
+  object: area_optimisation
+  asks: show_expression
+  methods:
+    - ops: [euclid.isosceles_altitude, euclid.similar.ratio, rearrange.make_subject, rearrange.simplify, formula.area.rectangle, rearrange.expand]
+      marks: [0, 1, 1, 1, 1, 0]            # NE/EF = 2/3, b = 3x²/2, EH = 4 − 2x², the product
+    - ops: [euclid.isosceles_altitude, trig.ratio_right_triangle, trig.ratio_right_triangle, equate.relation, rearrange.make_subject, rearrange.simplify, formula.area.rectangle, rearrange.expand]
+      marks: [0, 0, 0, 1, 1, 1, 1, 0]      # tan P in ΔDMP and ΔHGP
+
+- paper: 2024_may_p1
+  q: "10.2"
+  marks: 4
+  caps: calculus
+  object: area_optimisation
+  asks: maximum
+  uses: ["10.1"]
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, factorise.common, factorise.difference_of_squares, solve.zero_product, select.in_domain, substitute.value, rearrange.simplify]
+      marks: [0, 1, 0, 0, 1, 0, 1, 1]      # 12x − 12x³ = 0, x = 1, A(1), 3 cm²
+
+- paper: 2024_may_p1
+  q: "11.1"
+  marks: 2
+  caps: probability
+  object: two_events
+  asks: probability
+  methods:
+    - ops: [probability.addition_rule.exclusive, solve.linear]
+      marks: [1, 1]
+
+- paper: 2024_may_p1
+  q: "11.2.1"
+  marks: 1
+  caps: probability
+  object: three_events_venn
+  givens: [venn_diagram]
+  asks: probability
+  methods:
+    - ops: [probability.venn.regions]
+      marks: [1]
+
+- paper: 2024_may_p1
+  q: "11.2.2"
+  marks: 2
+  caps: probability
+  object: three_events_venn
+  asks: probability_at_least_two
+  methods:
+    - ops: [probability.venn.regions]
+      marks: [2]                           # the regions, the sum
+
+- paper: 2024_may_p1
+  q: "11.2.3"
+  marks: 2
+  caps: probability
+  object: three_events_venn
+  asks: probability_none
+  methods:
+    - ops: [probability.venn.regions, probability.complement]
+      marks: [1, 1]
+
+- paper: 2024_may_p1
+  q: "11.3.1"
+  marks: 1
+  caps: probability
+  object: arrangement
+  asks: count
+  methods:
+    - ops: [counting.factorial]
+      marks: [1]
+
+- paper: 2024_may_p1
+  q: "11.3.2"
+  marks: 3
+  caps: probability
+  object: arrangement
+  asks: probability
+  methods:
+    - ops: [counting.restricted_arrangement, counting.multiplication_principle, probability.classical]
+      marks: [1, 1, 1]                     # one favourable order, 7 × 6 × 5 × 4 = 840, 1/840
+  notes: the memo counts ordered picks of four from seven, so the favourable count is one particular four in order
+
+- paper: 2024_may_p1
+  q: "11.3.3"
+  marks: 3
+  caps: probability
+  object: arrangement
+  asks: count
+  methods:
+    - ops: [counting.factorial, counting.restricted_arrangement, counting.multiplication_principle]
+      marks: [1, 1, 1]                     # 4! females, the 3 males into 5 gaps 5 × 4 × 3, 1 440
+    - ops: [counting.factorial, counting.factorial, counting.sum_cases, counting.multiplication_principle]
+      marks: [1, 0, 1, 1]                  # the 10 patterns listed, × 4! × 3!
