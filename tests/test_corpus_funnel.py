@@ -106,6 +106,11 @@ def test_a_broken_file_lists_every_problem(tmp_path):
     assert "uses '1.2', which is not tagged" in message
 
 
+def test_broken_yaml_is_a_tag_error(tmp_path):
+    with pytest.raises(TagError, match="2099_nov_p1.yaml: not valid YAML"):
+        load([_paper(tmp_path, "2099_nov_p1", "- q: 1\n  notes: a: b\n")])
+
+
 def test_a_paper_must_total_150(tmp_path):
     short = _GOOD.replace("marks: 147", "marks: 146").replace("[100, 47]", "[100, 46]")
     with pytest.raises(TagError, match="marks total 149, not 150"):
