@@ -397,7 +397,7 @@
 - paper: 2026_may_p1
   q: "7.1"
   marks: 5
-  caps: differential_calculus
+  caps: calculus
   object: quadratic_function
   asks: derivative_first_principles
   methods:
@@ -409,7 +409,7 @@
 - paper: 2026_may_p1
   q: "7.2.1"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: polynomial
   asks: derivative
   methods:
@@ -419,7 +419,7 @@
 - paper: 2026_may_p1
   q: "7.2.2"
   marks: 4
-  caps: differential_calculus
+  caps: calculus
   object: polynomial
   asks: derivative
   methods:
@@ -429,7 +429,7 @@
 - paper: 2026_may_p1
   q: "7.3.1"
   marks: 1
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   givens: [turning_points]
   asks: roots
@@ -440,7 +440,7 @@
 - paper: 2026_may_p1
   q: "7.3.2"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   asks: concave_down_interval
   methods:
@@ -450,7 +450,7 @@
 - paper: 2026_may_p1
   q: "7.3.3"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   givens: [translated_function]
   asks: solution_set
@@ -462,7 +462,7 @@
 - paper: 2026_may_p1
   q: "8.1"
   marks: 3
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   givens: [x_intercepts, turning_point]
   asks: show_parameter
@@ -473,7 +473,7 @@
 - paper: 2026_may_p1
   q: "8.2"
   marks: 1
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   asks: length
   uses: ["8.1"]
@@ -484,7 +484,7 @@
 - paper: 2026_may_p1
   q: "8.3"
   marks: 4
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   asks: point_coordinates
   uses: ["8.1"]
@@ -495,7 +495,7 @@
 - paper: 2026_may_p1
   q: "8.4"
   marks: 5
-  caps: differential_calculus
+  caps: calculus
   object: cubic
   givens: [inclination, interval]
   asks: tangent_equation
@@ -507,7 +507,7 @@
 - paper: 2026_may_p1
   q: "9.1"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: rate_of_change
   givens: [rate_function]
   asks: value
@@ -518,7 +518,7 @@
 - paper: 2026_may_p1
   q: "9.2"
   marks: 3
-  caps: differential_calculus
+  caps: calculus
   object: rate_of_change
   givens: [interval]
   asks: minimum
@@ -529,7 +529,7 @@
 - paper: 2026_may_p1
   q: "9.3"
   marks: 2
-  caps: differential_calculus
+  caps: calculus
   object: rate_of_change
   asks: x_for_maximum
   uses: ["9.2"]
