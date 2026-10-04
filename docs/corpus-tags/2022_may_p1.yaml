@@ -1,0 +1,487 @@
+# 2022 May/June P1, by the same rules as the November papers (docs/corpus-funnel.md):
+# an op is one move, ticks are evidence of the moves, ops are named by computation.
+# Read off the DBE memo (text layer, its signs mostly lost) and the question paper (scanned, read off the page).
+
+- paper: 2022_may_p1
+  q: "1.1.1"
+  marks: 3
+  caps: algebra
+  object: quadratic_equation
+  asks: roots
+  methods:
+    - ops: [factorise.trinomial, solve.zero_product]
+      marks: [1, 2]
+
+- paper: 2022_may_p1
+  q: "1.1.2"
+  marks: 3
+  caps: algebra
+  object: quadratic_equation
+  asks: roots_2dp
+  methods:
+    - ops: [solve.quadratic_formula]
+      marks: [3]
+
+- paper: 2022_may_p1
+  q: "1.1.3"
+  marks: 4
+  caps: algebra
+  object: quadratic_inequality
+  asks: solution_set
+  methods:
+    - ops: [rearrange.standard_form.quadratic, factorise.common, inequality.critical_values, inequality.sign_analysis]
+      marks: [1, 1, 0, 2]
+
+- paper: 2022_may_p1
+  q: "1.2.1"
+  marks: 3
+  caps: algebra
+  object: quadratic_equation
+  asks: unknown_x
+  methods:
+    - ops: [rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product]
+      marks: [0, 1, 1, 1]                  # (a − 8)² = 0
+
+- paper: 2022_may_p1
+  q: "1.2.2"
+  marks: 3
+  caps: algebra
+  object: exponential_equation
+  asks: unknown_x
+  uses: ["1.2.1"]
+  methods:
+    - ops: [exponent.split_power, substitute.match_form, exponent.prime_base, exponent.equate]
+      marks: [1, 1, 0, 1]                  # 2^(6−x) = 64/2^x, so 2^x is 1.2.1's a = 8
+
+- paper: 2022_may_p1
+  q: "1.3"
+  marks: 4
+  caps: algebra
+  object: exponential_expression
+  asks: value
+  methods:
+    - ops: [exponent.factor_common_power, rearrange.simplify, rearrange.simplify, solve.power]
+      marks: [1, 1, 1, 1]                  # 2^1002(1 + 2⁴), the 17s cancel, 2⁴, √ to 4
+
+- paper: 2022_may_p1
+  q: "1.4"
+  marks: 6
+  caps: algebra
+  object: simultaneous_linear_reciprocal
+  asks: solution_pairs
+  methods:
+    - ops: [rearrange.make_subject, substitute.eliminate, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 1, 1, 0, 1, 1]         # y or x made the subject
+
+- paper: 2022_may_p1
+  q: "2.1.1"
+  marks: 2
+  caps: sequences_series
+  object: arithmetic_sequence
+  asks: common_difference
+  methods:
+    - ops: [series.arith.term, solve.linear]
+      marks: [1, 1]
+
+- paper: 2022_may_p1
+  q: "2.1.2"
+  marks: 3
+  caps: sequences_series
+  object: arithmetic_sequence
+  asks: term_position
+  uses: ["2.1.1"]
+  methods:
+    - ops: [series.arith.general_term, equate.value, solve.linear]
+      marks: [1, 1, 1]
+
+- paper: 2022_may_p1
+  q: "2.1.3"
+  marks: 2
+  caps: sequences_series
+  object: arithmetic_sequence
+  asks: sum_n
+  uses: ["2.1.1"]
+  methods:
+    - ops: [series.arith.sum]
+      marks: [2]
+
+- paper: 2022_may_p1
+  q: "2.2.1"
+  marks: 1
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: term
+  methods:
+    - ops: [pattern.first_differences, pattern.quad.second_difference, pattern.quad.extend_differences]
+      marks: [0, 0, 1]
+
+- paper: 2022_may_p1
+  q: "2.2.2"
+  marks: 4
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: general_term
+  methods:
+    - ops: [pattern.quad.second_difference, pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear]
+      marks: [1, 0, 1, 0, 1, 0, 1]         # the general form, a = 2, b = −28, c = 101
+
+- paper: 2022_may_p1
+  q: "2.2.3"
+  marks: 4
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: maximum_term
+  uses: ["2.2.2"]
+  methods:
+    - ops: [function.axis_of_symmetry, substitute.value, transform.stretch, rearrange.simplify]
+      marks: [1, 1, 1, 1]                  # n = 7 (by −b/2a or T′(n) = 0), min 3, each term × −1/5, max −3/5
+
+- paper: 2022_may_p1
+  q: "3.1.1"
+  marks: 2
+  caps: sequences_series
+  object: geometric_series
+  asks: term
+  methods:
+    - ops: [series.geo.common_ratio, series.geo.term]
+      marks: [0, 2]
+
+- paper: 2022_may_p1
+  q: "3.1.2"
+  marks: 4
+  caps: sequences_series
+  object: geometric_series_sigma
+  asks: sum
+  methods:
+    - ops: [series.expand_sigma, series.count_terms, series.geo.sum]
+      marks: [1, 1, 2]                     # a = 1 024, n = 9, substitution, answer
+
+- paper: 2022_may_p1
+  q: "3.2"
+  marks: 5
+  caps: sequences_series
+  object: geometric_series
+  asks: parameter_range
+  methods:
+    - ops: [factorise.cubic, factorise.trinomial, series.geo.common_ratio, series.geo.convergence_test, inequality.between_bounds]
+      marks: [1, 1, 1, 1, 1]               # (t + 3)³ and −(t + 3)², r = −(t + 3)/2, −1 < r < 1, −5 < t < −1
+
+- paper: 2022_may_p1
+  q: "4.1"
+  marks: 3
+  caps: functions
+  object: exponential
+  givens: [equation, point]
+  asks: parameter
+  methods:
+    - ops: [substitute.point_on_graph, rearrange.simplify, solve.linear]
+      marks: [1, 1, 1]
+
+- paper: 2022_may_p1
+  q: "4.2"
+  marks: 2
+  caps: functions
+  object: exponential
+  asks: y_intercept
+  uses: ["4.1"]
+  methods:
+    - ops: [intercept.y]
+      marks: [2]
+
+- paper: 2022_may_p1
+  q: "4.3.1"
+  marks: 2
+  caps: functions
+  object: exponential
+  asks: transformation
+  uses: ["4.1"]
+  methods:
+    - ops: [transform.translation_step]
+      marks: [2]                           # 1 right, 7 down
+
+- paper: 2022_may_p1
+  q: "4.3.2"
+  marks: 2
+  caps: functions
+  object: exponential
+  asks: inverse_equation
+  methods:
+    - ops: [function.inverse.swap_xy, rearrange.exp_to_log]
+      marks: [1, 1]
+
+- paper: 2022_may_p1
+  q: "5.1"
+  marks: 6
+  caps: functions
+  object: hyperbola
+  givens: [domain, x_intercept, y_intercept]
+  asks: show_equation
+  methods:
+    - ops: [function.asymptote.hyperbola, substitute.point_on_graph, substitute.point_on_graph, solve.simultaneous_linear]
+      marks: [1, 1, 1, 3]                  # p = 2 from the domain, 0 = a + 3q, −1 = a + 2q, solving, q, a
+
+- paper: 2022_may_p1
+  q: "5.2"
+  marks: 1
+  caps: functions
+  object: hyperbola
+  asks: range
+  methods:
+    - ops: [function.range.hyperbola]
+      marks: [1]
+
+- paper: 2022_may_p1
+  q: "5.3"
+  marks: 3
+  caps: functions
+  object: hyperbola
+  asks: line_equation
+  methods:
+    - ops: [function.axis_of_symmetry.hyperbola, substitute.value]
+      marks: [1, 2]                        # m = 1, (−2 ; 1) in, y = x + 3
+
+- paper: 2022_may_p1
+  q: "5.4"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  asks: reflected_point
+  uses: ["5.3"]
+  methods:
+    - ops: [transform.reflection]
+      marks: [2]                           # K(1 ; 0) in y = x + 3
+
+- paper: 2022_may_p1
+  q: "6.1"
+  marks: 3
+  caps: functions
+  object: parabola_and_line
+  givens: [equation, graph]
+  asks: turning_point
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, solve.linear, substitute.value]
+      marks: [0, 1, 1, 1]                  # f′ = 0 or −b/2a, x, y
+
+- paper: 2022_may_p1
+  q: "6.2"
+  marks: 1
+  caps: functions
+  object: parabola_and_line
+  asks: y_value
+  methods:
+    - ops: [substitute.value]
+      marks: [1]
+
+- paper: 2022_may_p1
+  q: "6.3"
+  marks: 4
+  caps: functions
+  object: parabola_and_line
+  asks: line_equation
+  uses: ["6.2"]
+  methods:
+    - ops: [intercept.y, formula.gradient, line.through_point]
+      marks: [1, 2, 1]                     # C, substitution, m = −1, the equation
+
+- paper: 2022_may_p1
+  q: "6.4"
+  marks: 4
+  caps: functions
+  object: parabola_and_line
+  asks: point_coordinates
+  uses: ["6.3"]
+  methods:
+    - ops: [calculus.derivative.power_rule, line.parallel_gradient, calculus.gradient_equals, solve.linear, substitute.value]
+      marks: [1, 0, 1, 1, 1]               # f′, = −1, x = −5/2, y
+
+- paper: 2022_may_p1
+  q: "6.5"
+  marks: 2
+  caps: functions
+  object: parabola_and_line
+  asks: solution_set
+  uses: ["6.2"]
+  methods:
+    - ops: [function.symmetric_points, graph.read.interval]
+      marks: [1, 1]                        # D's mirror (−1 ; 12), −5 < x < −1
+    - ops: [rearrange.standard_form.quadratic, factorise.trinomial, inequality.critical_values, inequality.sign_analysis]
+      marks: [0, 0, 1, 1]
+
+- paper: 2022_may_p1
+  q: "7.1"
+  marks: 4
+  caps: finance
+  object: compound_interest
+  asks: term_years
+  methods:
+    - ops: [finance.rate_per_period, finance.compound_interest, solve.exponential, solve.linear]
+      marks: [0, 2, 1, 1]                  # 2 = (1 + 0,085/4)^4n, logs, 8,24 years
+
+- paper: 2022_may_p1
+  q: "7.2.1"
+  marks: 4
+  caps: finance
+  object: depreciation
+  asks: rate
+  methods:
+    - ops: [finance.depreciation.reducing_balance, rearrange.simplify, solve.power]
+      marks: [1, 1, 2]
+
+- paper: 2022_may_p1
+  q: "7.2.2"
+  marks: 2
+  caps: finance
+  object: compound_interest
+  asks: future_value
+  methods:
+    - ops: [finance.compound_interest]
+      marks: [2]
+
+- paper: 2022_may_p1
+  q: "7.2.3"
+  marks: 5
+  caps: finance
+  object: annuity
+  asks: payment
+  uses: ["7.2.2"]
+  methods:
+    - ops: [finance.sinking_fund, finance.rate_per_period, finance.periods.from_dates, finance.annuity.future_value, finance.compound_interest, rearrange.make_subject]
+      marks: [1, 1, 1, 0, 1, 1]            # 678 635,11 − 180 000, i, n = 58, grown 3 more months, x
+
+- paper: 2022_may_p1
+  q: "8.1"
+  marks: 5
+  caps: calculus
+  object: quadratic_function
+  asks: derivative_first_principles
+  methods:
+    - ops: [calculus.first_principles.definition, substitute.expression, rearrange.expand, rearrange.simplify, factorise.common, calculus.limit]
+      marks: [1, 0, 1, 1, 1, 1]
+
+- paper: 2022_may_p1
+  q: "8.2.1"
+  marks: 2
+  caps: calculus
+  object: polynomial
+  asks: derivative
+  methods:
+    - ops: [calculus.derivative.power_rule]
+      marks: [2]
+
+- paper: 2022_may_p1
+  q: "8.2.2"
+  marks: 4
+  caps: calculus
+  object: rational_function
+  asks: derivative
+  methods:
+    - ops: [exponent.to_power_form, rearrange.split_fraction, calculus.derivative.power_rule]
+      marks: [1, 1, 2]                     # x^(1/3), −6x^(−11/3) + 2x^(−4), a tick per term
+
+- paper: 2022_may_p1
+  q: "9.1"
+  marks: 5
+  caps: calculus
+  object: cubic
+  givens: [graph, x_intercepts, y_intercept]
+  asks: show_equation
+  methods:
+    - ops: [function.cubic.from_roots, substitute.point_on_graph, solve.power, select.root_sign, rearrange.expand]
+      marks: [1, 1, 1, 1, 1]               # (x − t)²(x − 3), (0 ; −3) in, t = ±1, M negative so t = −1, expanded
+
+- paper: 2022_may_p1
+  q: "9.2"
+  marks: 5
+  caps: calculus
+  object: cubic
+  asks: turning_point
+  uses: ["9.1"]
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, factorise.trinomial, solve.zero_product, select.root_sign, substitute.value]
+      marks: [1, 1, 1, 0, 1, 1]            # x = 5/3 as x > 0, y = −256/27
+
+- paper: 2022_may_p1
+  q: "9.3.1"
+  marks: 2
+  caps: calculus
+  object: cubic
+  asks: solution_set
+  methods:
+    - ops: [graph.read.interval]
+      marks: [2]                           # x < 3, x ≠ −1
+
+- paper: 2022_may_p1
+  q: "9.3.2"
+  marks: 2
+  caps: calculus
+  object: cubic
+  asks: increasing_interval
+  uses: ["9.2"]
+  methods:
+    - ops: [graph.read.interval]
+      marks: [2]
+
+- paper: 2022_may_p1
+  q: "9.3.3"
+  marks: 3
+  caps: calculus
+  object: cubic
+  asks: concave_up_interval
+  uses: ["9.1"]
+  methods:
+    - ops: [calculus.second_derivative, calculus.inflection_condition, solve.linear, calculus.concavity]
+      marks: [1, 0, 1, 1]
+    - ops: [calculus.inflection_from_turning_points, calculus.concavity]
+      marks: [2, 1]
+
+- paper: 2022_may_p1
+  q: "9.4"
+  marks: 6
+  caps: calculus
+  object: cubic
+  asks: maximum_vertical_distance
+  uses: ["9.2"]
+  methods:
+    - ops: [function.vertical_distance, rearrange.simplify, calculus.derivative.power_rule, calculus.stationary_condition, factorise.trinomial, solve.zero_product, select.in_domain, substitute.value]
+      marks: [1, 0, 1, 0, 1, 1, 1, 1]      # f − f′, its derivative, factors, x-values, x = −1/3, 68/27
+
+- paper: 2022_may_p1
+  q: "10.1.1"
+  marks: 2
+  caps: probability
+  object: arrangement
+  asks: count
+  methods:
+    - ops: [counting.factorial]
+      marks: [2]
+
+- paper: 2022_may_p1
+  q: "10.1.2"
+  marks: 3
+  caps: probability
+  object: arrangement
+  asks: probability
+  uses: ["10.1.1"]
+  methods:
+    - ops: [counting.restricted_arrangement, counting.factorial, counting.multiplication_principle, probability.classical]
+      marks: [1, 0, 1, 1]                  # the African flags as a block, 4! × 4!, over 7!
+
+- paper: 2022_may_p1
+  q: "10.2"
+  marks: 3
+  caps: probability
+  object: two_events
+  asks: probability
+  methods:
+    - ops: [probability.addition_rule, probability.product_rule, solve.linear]
+      marks: [1, 1, 1]                     # P(A and B) = 0,4P(B) by independence
+
+- paper: 2022_may_p1
+  q: "10.3"
+  marks: 5
+  caps: probability
+  object: tree_two_stage
+  asks: probability
+  methods:
+    - ops: [probability.classical, probability.classical, probability.tree.path, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.compare, probability.complement]
+      marks: [1, 1, 1, 0, 0, 1, 0, 1]      # x/120, (120 − x)/119 without replacement, = 18/85, 84 or 36, more meat so 84, 3/10
