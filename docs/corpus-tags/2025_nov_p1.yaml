@@ -1,0 +1,601 @@
+# 2025 Nov P1, by the same rules as 2024 (docs/corpus-funnel.md): an op is one move,
+# ticks are evidence of the moves, ops are named by computation.
+# Read off the DBE memo (text layer); the question PDF has none, so stems were checked
+# against page renders.
+
+- paper: 2025_nov_p1
+  q: "1.1.1"
+  marks: 2
+  caps: algebra
+  object: quadratic_equation
+  givens: [factorised_form]
+  asks: roots
+  methods:
+    - ops: [solve.zero_product]
+      marks: [2]                           # a root each
+  notes: printed already factorised, as in 2022 and 2024
+
+- paper: 2025_nov_p1
+  q: "1.1.2"
+  marks: 4
+  caps: algebra
+  object: quadratic_equation
+  givens: [terms_both_sides]
+  asks: roots_2dp
+  methods:
+    - ops: [rearrange.standard_form.quadratic, solve.quadratic_formula]
+      marks: [1, 3]                        # substitution, root, root
+
+- paper: 2025_nov_p1
+  q: "1.1.3"
+  marks: 4
+  caps: algebra
+  object: quadratic_inequality
+  givens: [terms_both_sides]
+  asks: solution_set
+  methods:
+    - ops: [rearrange.standard_form.quadratic, factorise.common, inequality.critical_values, inequality.sign_analysis]
+      marks: [1, 0, 1, 2]                  # one tick for "critical values/factors"
+
+- paper: 2025_nov_p1
+  q: "1.1.4"
+  marks: 4
+  caps: algebra
+  object: exponential_equation_quadratic_form
+  asks: roots
+  methods:
+    - ops: [factorise.trinomial, solve.zero_product, solve.exponential, solve.exponential]
+      marks: [1, 1, 1, 1]                  # factors in 2^x, both equations, x = −1, x = 2
+    - ops: [substitute.variable, factorise.trinomial, solve.zero_product, substitute.back, solve.exponential, solve.exponential]
+      marks: [0, 1, 0, 1, 1, 1]            # k = 2^x
+  notes: already a quadratic in 2^x (2024 P1 1.1.4 needed exponent.split_power first)
+
+- paper: 2025_nov_p1
+  q: "1.1.5"
+  marks: 5
+  caps: algebra
+  object: surd_equation
+  givens: [nested_radical]
+  asks: roots
+  methods:
+    - ops: [rearrange.square_both_sides, rearrange.isolate_radical, rearrange.square_both_sides, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.reject_extraneous]
+      marks: [1, 1, 1, 0, 1, 0, 0, 1]      # the outer root, then the inner one; one tick for "answer with selection"
+    - ops: [substitute.variable, rearrange.square_both_sides, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back, select.reject_extraneous, solve.power]
+      marks: [1, 1, 1, 0, 0, 1, 1, 0]      # k = 1/√x turns it into √(k + 2) = k
+  notes: two radicals, so two squarings; the first method squares before isolating
+
+- paper: 2025_nov_p1
+  q: "1.2"
+  marks: 6
+  caps: algebra
+  object: simultaneous_linear_product
+  givens: [words]
+  asks: solution_pairs
+  methods:
+    - ops: [model.equation_from_words, model.equation_from_words, substitute.eliminate, rearrange.expand, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 1, 0, 1, 0, 1, 1]      # x = y + 2, 5xy = x² + 6, then as 2024 P1 1.2
+    - ops: [model.equation_from_words, model.equation_from_words, substitute.eliminate, rearrange.expand, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 1, 0, 1, 0, 1, 1]      # y = x − 2 instead, x first
+  notes: the first year the equations are given in words; writing them earns two of the six marks
+
+- paper: 2025_nov_p1
+  q: "2.1.1"
+  marks: 3
+  caps: sequences_series
+  object: geometric_series
+  givens: [terms_in_unknown]
+  asks: show_value                         # "show that"
+  methods:
+    - ops: [series.geo.common_ratio, equate.relation, rearrange.clear_fractions, rearrange.expand, solve.linear]
+      marks: [0, 1, 1, 1, 0]               # T2/T1 = T3/T2, cross multiplication, expansion
+
+- paper: 2025_nov_p1
+  q: "2.1.2"
+  marks: 3
+  caps: sequences_series
+  object: geometric_series
+  asks: term_power_form
+  uses: ["2.1.1"]
+  methods:
+    - ops: [substitute.value, series.geo.common_ratio, series.geo.term, exponent.prime_base]
+      marks: [1, 1, 0, 1]                  # 8 and −4, r = −½, T25 as b^x
+
+- paper: 2025_nov_p1
+  q: "2.1.3"
+  marks: 2
+  caps: sequences_series
+  object: geometric_series
+  asks: sum_to_infinity
+  uses: ["2.1.2"]
+  methods:
+    - ops: [series.geo.sum_to_infinity]
+      marks: [2]                           # substitution, answer
+
+- paper: 2025_nov_p1
+  q: "2.2.1"
+  marks: 2
+  caps: sequences_series
+  object: arithmetic_series_sigma
+  asks: term_difference
+  methods:
+    - ops: [series.arith.common_difference, series.arith.term_difference]
+      marks: [0, 2]                        # d = 4 from 4p − 1, eight steps of d
+    - ops: [substitute.value, substitute.value, rearrange.simplify]
+      marks: [1, 0, 1]                     # p = 14 and p = 6 into 4p − 1, one tick for both
+    - ops: [series.arith.general_term, series.arith.general_term, rearrange.simplify]
+      marks: [1, 0, 1]                     # the terms indexed from k, one tick for both
+  notes: the sum starts at p = k, so T6 and T14 read as positions, not values of p; the memo accepts both readings
+
+- paper: 2025_nov_p1
+  q: "2.2.2"
+  marks: 5
+  caps: sequences_series
+  object: arithmetic_series_sigma
+  givens: [sum_value]
+  asks: lower_limit
+  methods:
+    - ops: [series.count_terms, series.arith.term, series.arith.sum_first_last, rearrange.expand, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.naturals]
+      marks: [1, 1, 1, 0, 1, 0, 0, 1]      # n = 118 − k, the last term 467, then the quadratic in k
+    - ops: [series.count_terms, series.arith.sum, rearrange.simplify, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.naturals]
+      marks: [1, 1, 1, 1, 0, 0, 1]
+    - ops: [series.arith.sum, series.sum_between, series.arith.sum, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.naturals, solve.linear]
+      marks: [1, 1, 1, 1, 0, 0, 1, 0]      # S117 − S(k−1): the 820 left is a sum from 1, n = 20, k = 21
+  notes: the unknown is the sum's lower limit, so the number of terms is an expression in k
+
+- paper: 2025_nov_p1
+  q: "3.1"
+  marks: 2
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: term
+  methods:
+    - ops: [pattern.first_differences, pattern.quad.extend_differences]
+      marks: [1, 1]
+
+- paper: 2025_nov_p1
+  q: "3.2"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: show_general_term                  # "show that"
+  uses: ["3.1"]
+  methods:
+    - ops: [pattern.quad.second_difference, pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear]
+      marks: [0, 1, 0, 1, 0, 1, 0]         # 2a = −2, 3a + b = 35, a + b + c = 36
+  notes: the split of 2023 P1 2.2.2, with the tick on each relation
+
+- paper: 2025_nov_p1
+  q: "3.3"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: maximum_term
+  uses: ["3.2"]
+  methods:
+    - ops: [function.axis_of_symmetry, substitute.value]
+      marks: [2, 1]                        # method, n = 19, T19
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, solve.linear, substitute.value]
+      marks: [0, 1, 1, 1]
+  notes: the same ops as 2024 P1 6.1, on a pattern instead of a function
+
+- paper: 2025_nov_p1
+  q: "3.4"
+  marks: 2
+  caps: sequences_series
+  object: quadratic_pattern
+  givens: [term_value]
+  asks: term_position
+  uses: ["3.3"]
+  methods:
+    - ops: [function.symmetric_points, solve.linear]
+      marks: [1, 1]                        # T3 = 104, so (n + 3)/2 = 19
+    - ops: [equate.value, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.compare]
+      marks: [1, 0, 0, 0, 1]               # Tn = 104, the second root
+
+- paper: 2025_nov_p1
+  q: "4.1"
+  marks: 1
+  caps: functions
+  object: logarithmic
+  givens: [point_on_graph]
+  asks: y_value
+  methods:
+    - ops: [substitute.value]
+      marks: [1]                           # log base ⅓ of 3
+
+- paper: 2025_nov_p1
+  q: "4.2"
+  marks: 1
+  caps: functions
+  object: logarithmic
+  asks: x_intercept
+  methods:
+    - ops: [intercept.x]
+      marks: [1]
+
+- paper: 2025_nov_p1
+  q: "4.3"
+  marks: 2
+  caps: functions
+  object: logarithmic
+  asks: inverse_equation
+  methods:
+    - ops: [function.inverse.swap_xy, rearrange.log_to_exp]
+      marks: [1, 1]
+  notes: the reverse of rearrange.exp_to_log; the inverse is exponential this time
+
+- paper: 2025_nov_p1
+  q: "4.4"
+  marks: 1
+  caps: functions
+  object: exponential
+  asks: asymptote
+  uses: ["4.3"]
+  methods:
+    - ops: [function.asymptote.exponential]
+      marks: [1]
+
+- paper: 2025_nov_p1
+  q: "4.5"
+  marks: 3
+  caps: functions
+  object: exponential
+  asks: sketch
+  uses: ["4.3"]
+  methods:
+    - ops: [graph.sketch.shape, graph.sketch.asymptote, graph.sketch.y_intercept, graph.sketch.point]
+      marks: [1, 0, 1, 1]                  # one tick for decreasing shape with y = 0; (0 ; 1); any other point
+
+- paper: 2025_nov_p1
+  q: "4.6"
+  marks: 2
+  caps: functions
+  object: exponential
+  givens: [translation]
+  asks: range_on_interval
+  uses: ["4.3"]
+  methods:
+    - ops: [transform.translation_step, substitute.value, function.range.exponential]
+      marks: [0, 0, 2]                     # (−1 ; 3) moves to (4 ; 3); 0 < y < 3
+  notes: a range restricted to part of the domain
+
+- paper: 2025_nov_p1
+  q: "5.1"
+  marks: 1
+  caps: functions
+  object: parabola_hyperbola
+  asks: domain
+  methods:
+    - ops: [function.denominator_zero]
+      marks: [1]
+
+- paper: 2025_nov_p1
+  q: "5.2"
+  marks: 1
+  caps: functions
+  object: parabola_hyperbola
+  givens: [turning_point_on_asymptotes]
+  asks: range
+  methods:
+    - ops: [graph.read.asymptotes, function.range.parabola]
+      marks: [0, 1]                        # P = (3 ; 8), where g's asymptotes cross
+
+- paper: 2025_nov_p1
+  q: "5.3.1"
+  marks: 2
+  caps: functions
+  object: parabola_hyperbola
+  asks: solution_set
+  methods:
+    - ops: [graph.read.interval]
+      marks: [2]                           # 3 < x ≤ 5: the asymptote and D
+
+- paper: 2025_nov_p1
+  q: "5.3.2"
+  marks: 2
+  caps: functions
+  object: parabola_hyperbola
+  asks: solution_set
+  methods:
+    - ops: [function.symmetric_points, graph.read.interval]
+      marks: [1, 1]                        # x < 1 (D's mirror in x = 3), x > 5
+  notes: the same symmetry move as 3.4, on a function
+
+- paper: 2025_nov_p1
+  q: "5.4"
+  marks: 3
+  caps: functions
+  object: parabola_hyperbola
+  givens: [turning_point, point_on_graph]
+  asks: show_equation                      # "show that"
+  uses: ["5.2"]
+  methods:
+    - ops: [function.quadratic.from_turning_point, substitute.point_on_graph, solve.linear, rearrange.expand]
+      marks: [1, 1, 0, 1]                  # p and q, D substituted, a = −½, the standard form
+  notes: the turning-point counterpart of function.quadratic.from_roots
+
+- paper: 2025_nov_p1
+  q: "5.5"
+  marks: 6
+  caps: functions
+  object: parabola_hyperbola
+  asks: length
+  uses: ["5.4"]
+  methods:
+    - ops: [intercept.x, rearrange.clear_fractions, factorise.trinomial, solve.zero_product, select.compare, intercept.x, rearrange.clear_fractions, solve.linear, function.horizontal_distance]
+      marks: [1, 0, 0, 1, 1, 1, 0, 1, 1]   # f = 0, x-values, M; g = 0, x = 7/2; MT
+  notes: two x-intercepts, of two functions, as separate moves
+
+- paper: 2025_nov_p1
+  q: "5.6"
+  marks: 3
+  caps: calculus
+  object: parabola_hyperbola
+  asks: tangent_equation
+  uses: ["5.4"]
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.gradient_at_point, line.through_point]
+      marks: [1, 1, 1]
+
+- paper: 2025_nov_p1
+  q: "6.1"
+  marks: 1
+  caps: functions
+  object: hyperbola_and_line
+  givens: [intercept_on_asymptote]
+  asks: x_intercept
+  methods:
+    - ops: [graph.read.asymptotes]
+      marks: [1]                           # (−p ; 0): g crosses the axis on x = −p
+
+- paper: 2025_nov_p1
+  q: "6.2"
+  marks: 5
+  caps: functions
+  object: hyperbola_and_line
+  givens: [intersection_points, shared_y_intercept]
+  asks: equation
+  uses: ["6.1"]
+  methods:
+    - ops: [substitute.value, substitute.expression, substitute.point_on_graph, solve.linear, substitute.point_on_graph, rearrange.clear_fractions, solve.linear, substitute.back, substitute.back]
+      marks: [1, 1, 0, 0, 1, 0, 0, 1, 1]   # q = 1 + c, p = c in f, (0 ; c) gives a = −c, (3 ; 3 + c), c = −2, a, q
+    - ops: [intercept.x, substitute.value, substitute.expression, substitute.point_on_graph, solve.linear, substitute.point_on_graph, solve.linear, substitute.back, substitute.back]
+      marks: [0, 1, 1, 1, 0, 0, 0, 1, 1]   # the points the other way round: a = 6 + 2c first
+  notes: four unknowns (a, p, q, c) tied together by the graph, a system solved by substitution
+
+- paper: 2025_nov_p1
+  q: "6.3"
+  marks: 2
+  caps: functions
+  object: hyperbola_and_line
+  asks: transformation
+  uses: ["6.2"]
+  methods:
+    - ops: [function.axis_of_symmetry.hyperbola, transform.translation_step]
+      marks: [0, 2]                        # y = x − 3 through (2 ; −1): 1 down
+    - ops: [function.axis_of_symmetry.hyperbola, transform.translation_step]
+      marks: [0, 2]                        # or 1 right
+
+- paper: 2025_nov_p1
+  q: "7.1"
+  marks: 2
+  caps: finance
+  object: compound_interest
+  asks: future_value
+  methods:
+    - ops: [finance.compound_interest]
+      marks: [2]                           # substitution, answer
+
+- paper: 2025_nov_p1
+  q: "7.2"
+  marks: 4
+  caps: finance
+  object: annuity
+  givens: [dates]
+  asks: future_value
+  methods:
+    - ops: [finance.rate_per_period, finance.periods.from_dates, finance.annuity.future_value, finance.compound_interest]
+      marks: [1, 0, 1, 2]                  # i, 24 deposits substituted, one more quarter's growth, answer
+    - ops: [finance.rate_per_period, finance.periods.from_dates, finance.annuity.future_value, finance.drop_payment]
+      marks: [1, 0, 1, 2]                  # 25 deposits, less the one not made on 1 January 2026, answer
+  notes: the value is asked a period after the last deposit, so the annuity's value grows one more step
+
+- paper: 2025_nov_p1
+  q: "7.3.1"
+  marks: 5
+  caps: finance
+  object: loan
+  givens: [deferred_payments, dates]
+  asks: number_of_months
+  methods:
+    - ops: [finance.rate_per_period, finance.periods.deferred, finance.compound_interest, finance.annuity.present_value, solve.exponential, select.ceiling]
+      marks: [0, 0, 1, 1, 2, 1]            # the loan grown 3 months, substitution, logs, n = 129,4; + 3 months rounded up
+  notes: the answer counts from the loan's date, so the deferred months go back on before rounding
+
+- paper: 2025_nov_p1
+  q: "7.3.2"
+  marks: 4
+  caps: finance
+  object: loan
+  asks: final_payment
+  uses: ["7.3.1"]
+  methods:
+    - ops: [finance.periods, finance.annuity.present_value, finance.compound_interest]
+      marks: [1, 2, 1]                     # n = 0,419, substitution, balance; grown one month
+    - ops: [finance.compound_interest, finance.annuity.future_value, finance.balance_outstanding, finance.compound_interest]
+      marks: [1, 1, 1, 1]                  # the loan and the payments grown 129 months, the balance, grown one month
+  notes: the first method uses the fractional n left over from 7.3.1
+
+- paper: 2025_nov_p1
+  q: "8.1"
+  marks: 4
+  caps: calculus
+  object: linear_function
+  asks: derivative_first_principles
+  methods:
+    - ops: [substitute.expression, calculus.first_principles.definition, rearrange.simplify, calculus.limit]
+      marks: [1, 1, 1, 1]                  # f(x + h), substitution, −2h/h, −2
+    - ops: [substitute.expression, rearrange.simplify, calculus.first_principles.definition, calculus.limit]
+      marks: [1, 1, 1, 1]
+  notes: a linear function, so no expanding and no common factor (compare 2024 P1 8.3.1)
+
+- paper: 2025_nov_p1
+  q: "8.2.1"
+  marks: 2
+  caps: calculus
+  object: polynomial
+  asks: derivative
+  methods:
+    - ops: [calculus.derivative.power_rule]
+      marks: [2]                           # a tick per term
+
+- paper: 2025_nov_p1
+  q: "8.2.2"
+  marks: 4
+  caps: calculus
+  object: quotient_of_powers
+  asks: derivative
+  methods:
+    - ops: [rearrange.split_fraction, calculus.derivative.power_rule]
+      marks: [2, 2]                        # 2x², x^(−2); a tick per term
+  notes: dividing each term by the denominator; compare 2023 P1 7.2.2 and 2024 P1 8.1.2's exponent.to_power_form
+
+- paper: 2025_nov_p1
+  q: "9.1"
+  marks: 4
+  caps: calculus
+  object: cubic
+  asks: turning_point
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, factorise.trinomial, solve.zero_product, select.compare, substitute.value]
+      marks: [1, 1, 0, 1, 0, 1]            # f′, f′ = 0, x = 5 (E, the right-hand one), y
+
+- paper: 2025_nov_p1
+  q: "9.2"
+  marks: 3
+  caps: calculus
+  object: cubic
+  asks: concave_down_interval
+  uses: ["9.1"]
+  methods:
+    - ops: [calculus.second_derivative, calculus.concavity, solve.linear_inequality]
+      marks: [1, 1, 1]                     # f″, f″ < 0, x < 8/3
+    - ops: [calculus.inflection_from_turning_points, calculus.concavity]
+      marks: [1, 2]                        # the midpoint of the turning points, f″ < 0, x < 8/3
+
+- paper: 2025_nov_p1
+  q: "9.3"
+  marks: 4
+  caps: calculus
+  object: cubic
+  givens: [one_root]
+  asks: solution_set
+  uses: ["9.2"]
+  methods:
+    - ops: [factorise.cubic, solve.zero_product, graph.read.product_sign]
+      marks: [1, 1, 2]                     # one tick for the two x-intercepts; then a tick per interval
+  notes: f · f″ < 0 needs f's other intercepts (−1 and 7) and f″'s zero
+
+- paper: 2025_nov_p1
+  q: "9.4"
+  marks: 6
+  caps: calculus
+  object: cubic
+  givens: [line_gradient]
+  asks: parameter_range
+  methods:
+    - ops: [calculus.gradient_equals, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.value, solve.linear, substitute.value, solve.linear, inequality.between_bounds]
+      marks: [1, 0, 0, 1, 0, 1, 0, 1, 2]   # f′ = −11, x = 4 and 4/3, t at each tangent, 14 < t < 634/27
+    - ops: [equate.graphs, calculus.derivative.power_rule, calculus.stationary_condition, factorise.trinomial, solve.zero_product, substitute.value, solve.linear, substitute.value, solve.linear, inequality.between_bounds]
+      marks: [1, 0, 0, 0, 1, 0, 1, 0, 1, 2] # t = f(x) + 11x, whose turning points bound t
+  notes: three meets lie between the two tangents of gradient −11, the reverse of graph.read.horizontal_line_count (2024 P1 9.4)
+
+- paper: 2025_nov_p1
+  q: "10.1"
+  marks: 3
+  caps: calculus
+  object: volume_optimisation
+  givens: [perimeter, rolled_sheet]
+  asks: show_volume_formula                # "show that"
+  methods:
+    - ops: [formula.perimeter.rectangle, rearrange.make_subject, formula.perimeter.circle, rearrange.make_subject, formula.volume.cylinder, rearrange.expand]
+      marks: [1, 0, 1, 0, 1, 0]            # 2x + 2h = 50, 2πr = x, V = πr²h substituted
+  notes: the sheet's width becomes the circle's circumference
+
+- paper: 2025_nov_p1
+  q: "10.2"
+  marks: 3
+  caps: calculus
+  object: volume_optimisation
+  asks: optimal_value
+  uses: ["10.1"]
+  methods:
+    - ops: [calculus.derivative.power_rule, calculus.stationary_condition, factorise.common, solve.zero_product, select.in_domain]
+      marks: [1, 1, 0, 0, 1]               # V′, V′ = 0, x = 50/3 with x ≠ 0
+
+- paper: 2025_nov_p1
+  q: "11.1.1"
+  marks: 3
+  caps: probability
+  object: contingency_table
+  asks: show_value                         # "show that"
+  methods:
+    - ops: [probability.product_rule, probability.classical, probability.classical, solve.linear]
+      marks: [1, 1, 1, 0]                  # P(M and J) = P(M)·P(J), 36/210, 90/210
+  notes: independence used forwards, to find a cell (2022 P1 10.1.3 and 2024 P1 11.3 test it)
+
+- paper: 2025_nov_p1
+  q: "11.1.2"
+  marks: 3
+  caps: probability
+  object: contingency_table
+  asks: probability
+  uses: ["11.1.1"]
+  methods:
+    - ops: [probability.table.complete, probability.table.complete, probability.classical]
+      marks: [1, 1, 1]                     # d, b, 72/210
+    - ops: [probability.table.complete, probability.table.complete, probability.classical]
+      marks: [1, 1, 1]                     # c, b
+  notes: the table's cells by subtraction, the counterpart of probability.venn.regions
+
+- paper: 2025_nov_p1
+  q: "11.2"
+  marks: 4
+  caps: probability
+  object: tree_two_stage
+  givens: [conditional_ratio, total_probability]
+  asks: expected_count
+  methods:
+    - ops: [probability.tree.path, probability.tree.path, probability.addition_rule.exclusive, solve.linear, probability.expected_count]
+      marks: [1, 1, 1, 0, 1]               # ¾·3x, ¼·x, = 7/12, x = 7/30, 28 cups
+    - ops: [probability.tree.diagram, probability.tree.path, probability.tree.path, probability.addition_rule.exclusive, solve.linear]
+      marks: [0, 1, 1, 1, 1]               # x counted in cups out of 120
+    - ops: [probability.tree.diagram, probability.tree.path, probability.tree.path, probability.addition_rule.exclusive, solve.linear]
+      marks: [0, 1, 1, 1, 1]               # x counted in bottles of water, 120 − 92
+  notes: the reverse of a tree, where the total is given and a branch is unknown
+
+- paper: 2025_nov_p1
+  q: "11.3.1"
+  marks: 2
+  caps: probability
+  object: arrangement
+  givens: [adjacent_pair]
+  asks: count
+  methods:
+    - ops: [counting.restricted_arrangement, counting.factorial]
+      marks: [0, 2]                        # the pair as one unit, 7!
+
+- paper: 2025_nov_p1
+  q: "11.3.2"
+  marks: 4
+  caps: probability
+  object: arrangement
+  givens: [position_constraint]
+  asks: probability
+  uses: ["11.3.1"]
+  methods:
+    - ops: [counting.restricted_arrangement, counting.sum_cases, counting.factorial, probability.classical]
+      marks: [1, 1, 1, 1]                  # 6! per gap, 6!(15), 8! below, 15/56
+    - ops: [counting.factorial, counting.restricted_arrangement, counting.restricted_arrangement, probability.complement, probability.classical]
+      marks: [1, 1, 1, 0, 1]               # 8!, adjacent (7!·2), one between (2·6·6!), the rest halved for order
+  notes: the second method halves for Andrew before Bongi, a symmetry the memo folds into 8!·2   # ?

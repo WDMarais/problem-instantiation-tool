@@ -88,9 +88,9 @@ counts use main methods.
 
 1. **Op frequencies** across every paper, in three measures: how often a move is
    needed, what its ticks pay, and its **reach** (the marks of every sub-question
-   whose main method needs it). On 2022–2024, the core algebra moves (`rearrange`,
-   `factorise`, `substitute`, the basic `solve`s) reach 58% of P1's marks and 42% of
-   P2's, but are paid 32% and 17%. Reach is not a share: every move on a path is
+   whose main method needs it). On 2022–2025, the core algebra moves (`rearrange`,
+   `factorise`, `substitute`, the basic `solve`s) reach 60% of P1's marks and 44% of
+   P2's, but are paid 32% and 18%. Reach is not a share: every move on a path is
    needed for its marks, so reaches add up to more than the paper.
 2. **Co-occurrence:** ops that travel together within one question. These are the
    candidate objects (points & lines, a cubic, a function pair).
@@ -221,5 +221,17 @@ recording default meanwhile:
    17%). Six `# ?` comments; one is a grain clash for question 1: 2024 P1 12.2 tags
    a restricted arrangement as one op per restricted position, where 2022 P1 10.2.1
    tagged the positions as one op.
+
+   **2025 (both papers, 103 sub-questions), tagged 2026-10-04.** 160 main-method ops;
+   83% of them appear in another year, carrying 88% of the marks. The earlier years now
+   recur at 90% (2022), 88% (2023) and 83% (2024). Over four years, 80 of 255 ops (31%)
+   appear in one sub-question only. The 27 ops only 2025 uses are again mostly
+   unexamined content (equations from words, a histogram and skewness, a cylinder's
+   volume, a contingency table, a kite, a difference of cubes). A few are new names
+   that the stock-take should check against old ones: `select.in_domain` against
+   `select.naturals` and `select.reject_extraneous`, `graph.read.coordinate`, and
+   `circle.gap_to_line`. With 2025 the core algebra moves reach 60% of P1's marks and
+   44% of P2's (paid 32% and 18%). One `# ?`: 2025 P1 11.3.2's second method halves
+   an arrangement count for order, which no other year tags.
 3. Reports 1–4 (report 1 built, in `corpus/funnel.py`), then the step catalogue and
    fact graphs from them.
