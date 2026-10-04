@@ -1,0 +1,556 @@
+# 2023 May/June P1, by the same rules as the November papers (docs/corpus-funnel.md):
+# an op is one move, ticks are evidence of the moves, ops are named by computation.
+# Read off the DBE memo (text layer, its signs mostly lost) and the question paper (scanned, read off the page).
+
+- paper: 2023_may_p1
+  q: "1.1.1"
+  marks: 3
+  caps: algebra
+  object: quadratic_equation
+  asks: roots
+  methods:
+    - ops: [factorise.trinomial, solve.zero_product]
+      marks: [1, 2]
+
+- paper: 2023_may_p1
+  q: "1.1.2"
+  marks: 4
+  caps: algebra
+  object: quadratic_equation
+  asks: roots_2dp
+  methods:
+    - ops: [rearrange.expand, rearrange.standard_form.quadratic, solve.quadratic_formula]
+      marks: [0, 1, 3]                     # substitution, a tick per root
+
+- paper: 2023_may_p1
+  q: "1.1.3"
+  marks: 4
+  caps: algebra
+  object: quadratic_inequality
+  asks: solution_set
+  methods:
+    - ops: [rearrange.standard_form.quadratic, factorise.trinomial, inequality.critical_values, inequality.sign_analysis]
+      marks: [1, 0, 1, 2]
+
+- paper: 2023_may_p1
+  q: "1.1.4"
+  marks: 4
+  caps: algebra
+  object: surd_equation
+  asks: unknown_x
+  methods:
+    - ops: [rearrange.square_both_sides, rearrange.expand, rearrange.standard_form.quadratic, solve.power, select.reject_extraneous]
+      marks: [1, 1, 1, 0, 1]               # x² − 1 = 0, x = 1 kept and −1 rejected
+
+- paper: 2023_may_p1
+  q: "1.2"
+  marks: 6
+  caps: algebra
+  object: simultaneous_exponential_quadratic
+  asks: solution_pairs
+  methods:
+    - ops: [exponent.prime_base, exponent.equate, rearrange.make_subject, substitute.eliminate, rearrange.expand, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back]
+      marks: [1, 1, 0, 1, 0, 1, 0, 1, 1]   # 3^(x+y) = 3³, x + y = 3, either unknown made the subject
+
+- paper: 2023_may_p1
+  q: "1.3"
+  marks: 3
+  caps: algebra
+  object: surd_sum
+  asks: value
+  methods:
+    - ops: [rearrange.multiply_by_conjugate, pattern.generalise, rearrange.simplify]
+      marks: [1, 1, 1]                     # each term rationalised to √(k+1) − √k, the sum telescopes, √100 − 1 = 9
+
+- paper: 2023_may_p1
+  q: "2.1.1"
+  marks: 2
+  caps: sequences_series
+  object: geometric_series
+  asks: decision
+  methods:
+    - ops: [series.geo.common_ratio, series.geo.convergence_test]
+      marks: [1, 1]
+
+- paper: 2023_may_p1
+  q: "2.1.2"
+  marks: 2
+  caps: sequences_series
+  object: geometric_series
+  asks: sum_to_infinity
+  uses: ["2.1.1"]
+  methods:
+    - ops: [series.geo.sum_to_infinity]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "2.2.1"
+  marks: 2
+  caps: sequences_series
+  object: arithmetic_and_geometric
+  asks: consecutive_terms
+  methods:
+    - ops: [pattern.split_interleaved, series.arith.term, series.geo.term]
+      marks: [0, 1, 1]                     # 4x and 1/81
+
+- paper: 2023_may_p1
+  q: "2.2.2"
+  marks: 2
+  caps: sequences_series
+  object: arithmetic_and_geometric
+  asks: general_term
+  methods:
+    - ops: [series.arith.general_term, rearrange.simplify]
+      marks: [1, 1]                        # the odd terms x, 2x, 3x, …
+
+- paper: 2023_may_p1
+  q: "2.2.3"
+  marks: 3
+  caps: sequences_series
+  object: arithmetic_and_geometric
+  asks: term
+  methods:
+    - ops: [pattern.split_interleaved, series.geo.common_ratio, series.geo.term]
+      marks: [1, 1, 1]                     # P26 is the 13th even term, r = 1/3, (1/3)^13
+
+- paper: 2023_may_p1
+  q: "2.2.4"
+  marks: 6
+  caps: sequences_series
+  object: arithmetic_and_geometric
+  asks: unknown_x
+  uses: ["2.2.2"]
+  methods:
+    - ops: [pattern.split_interleaved, series.arith.sum, series.geo.sum, rearrange.simplify, solve.linear]
+      marks: [2, 1, 1, 1, 1]               # S11 of the odd terms, S10 of the even, each sum, 66x + 0,5, x = ½
+
+- paper: 2023_may_p1
+  q: "3.1"
+  marks: 6
+  caps: sequences_series
+  object: quadratic_pattern
+  givens: [constraints]
+  asks: show_general_term
+  methods:
+    - ops: [pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear, pattern.quad.extend_differences, equate.value, solve.linear, pattern.quad.coefficient_relations, solve.linear]
+      marks: [1, 0, 1, 0, 1, 1, 1, 0, 1]   # 2a = 10, 3a + b = 0 as T1 = T2, T3 = x + 10, 2x + T3 = 28, x = 6, c = 16
+    - ops: [pattern.quad.coefficient_relations, solve.linear, substitute.general_point, equate.relation, solve.linear, substitute.value, equate.value, solve.linear]
+      marks: [1, 0, 0, 1, 0, 2, 1, 1]      # T1, T2, T3 in a, b, c, then T1 = T2 and the sum
+
+- paper: 2023_may_p1
+  q: "3.2"
+  marks: 3
+  caps: sequences_series
+  object: quadratic_pattern
+  asks: decision
+  uses: ["3.1"]
+  methods:
+    - ops: [equate.value, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.naturals]
+      marks: [1, 1, 0, 1, 0]               # n = 8, so T8 = 216
+
+- paper: 2023_may_p1
+  q: "4.1.1"
+  marks: 1
+  caps: functions
+  object: exponential
+  givens: [equation]
+  asks: decision
+  methods:
+    - ops: [function.exponential.monotonicity]
+      marks: [1]                           # base 1/3 < 1, decreasing
+
+- paper: 2023_may_p1
+  q: "4.1.2"
+  marks: 2
+  caps: functions
+  object: exponential
+  asks: inverse_equation
+  methods:
+    - ops: [function.inverse.swap_xy, rearrange.exp_to_log]
+      marks: [1, 1]
+
+- paper: 2023_may_p1
+  q: "4.1.3"
+  marks: 1
+  caps: functions
+  object: exponential
+  asks: inverse_domain
+  uses: ["4.1.2"]
+  methods:
+    - ops: [function.inverse.domain_from_range]
+      marks: [1]
+
+- paper: 2023_may_p1
+  q: "4.1.4"
+  marks: 1
+  caps: functions
+  object: exponential
+  asks: asymptote
+  methods:
+    - ops: [function.asymptote.exponential, transform.translation_step]
+      marks: [0, 1]
+
+- paper: 2023_may_p1
+  q: "4.2.1"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  givens: [equation]
+  asks: asymptote
+  methods:
+    - ops: [function.asymptote.hyperbola]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "4.2.2"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  asks: x_intercept
+  methods:
+    - ops: [intercept.x, rearrange.clear_fractions, solve.linear]
+      marks: [1, 0, 1]
+
+- paper: 2023_may_p1
+  q: "4.2.3"
+  marks: 4
+  caps: functions
+  object: hyperbola
+  asks: sketch
+  uses: ["4.2.1", "4.2.2"]
+  methods:
+    - ops: [intercept.y, graph.sketch.asymptote, graph.sketch.x_intercepts, graph.sketch.y_intercept, graph.sketch.shape]
+      marks: [0, 1, 1, 1, 1]
+
+- paper: 2023_may_p1
+  q: "4.2.4"
+  marks: 2
+  caps: functions
+  object: hyperbola
+  asks: solution_set
+  uses: ["4.2.3"]
+  methods:
+    - ops: [substitute.match_form, graph.read.interval]
+      marks: [0, 2]                        # 4/(x − 1) ≥ −2 is f ≥ 0: x ≤ −1 or x > 1
+
+- paper: 2023_may_p1
+  q: "4.2.5"
+  marks: 3
+  caps: functions
+  object: hyperbola
+  asks: line_equation
+  uses: ["4.2.1"]
+  methods:
+    - ops: [transform.translation_step, function.axis_of_symmetry.hyperbola, substitute.value]
+      marks: [1, 1, 1]                     # the asymptotes meet at (3 ; 2), m = −1 through it
+    - ops: [function.axis_of_symmetry.hyperbola, substitute.value, transform.translation_step]
+      marks: [0, 1, 2]                     # y = −x + 3 for f, then x → x − 2
+
+- paper: 2023_may_p1
+  q: "5.1"
+  marks: 2
+  caps: functions
+  object: parabola_and_line
+  givens: [equation, graph]
+  asks: turning_point
+  methods:
+    - ops: [function.turning_point.from_form]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "5.2"
+  marks: 1
+  caps: functions
+  object: parabola_and_line
+  asks: range
+  uses: ["5.1"]
+  methods:
+    - ops: [function.range.parabola]
+      marks: [1]
+
+- paper: 2023_may_p1
+  q: "5.3"
+  marks: 4
+  caps: functions
+  object: parabola_and_line
+  asks: show_value
+  methods:
+    - ops: [equate.graphs, rearrange.expand, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product]
+      marks: [1, 1, 1, 1, 0]
+
+- paper: 2023_may_p1
+  q: "5.4"
+  marks: 2
+  caps: functions
+  object: parabola_and_line
+  asks: shift_values
+  uses: ["5.3"]
+  methods:
+    - ops: [transform.translation_step, inequality.between_bounds]
+      marks: [1, 1]                        # x → x + c moves the roots −5 and −2 by −c; straddle 0: −5 < c < −2
+
+- paper: 2023_may_p1
+  q: "5.5"
+  marks: 5
+  caps: functions
+  object: parabola_and_line
+  asks: equation
+  uses: ["5.3"]
+  methods:
+    - ops: [function.vertical_distance, calculus.derivative.power_rule, calculus.stationary_condition, solve.linear, substitute.value, transform.translation_step]
+      marks: [1, 0, 1, 1, 1, 1]            # D = −x² − 7x − 10, x = −7/2 (or by −b/2a), k = 2,25, h = x + 7,25
+
+- paper: 2023_may_p1
+  q: "6.1.1"
+  marks: 2
+  caps: finance
+  object: compound_interest
+  asks: future_value
+  methods:
+    - ops: [finance.compound_interest]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "6.1.2"
+  marks: 2
+  caps: finance
+  object: depreciation
+  asks: value
+  methods:
+    - ops: [finance.depreciation.straight_line]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "6.1.3"
+  marks: 4
+  caps: finance
+  object: annuity
+  asks: payment
+  uses: ["6.1.1", "6.1.2"]
+  methods:
+    - ops: [finance.sinking_fund, finance.rate_per_period, finance.periods.from_dates, finance.annuity.future_value, rearrange.make_subject]
+      marks: [1, 1, 1, 0, 1]               # 205 513 − 82 500, i, 59 deposits, R1 704,01
+
+- paper: 2023_may_p1
+  q: "6.2"
+  marks: 5
+  caps: finance
+  object: loan
+  asks: term_years
+  methods:
+    - ops: [finance.rate_per_period, finance.annuity.present_value, rearrange.simplify, solve.exponential, solve.linear]
+      marks: [0, 1, 1, 2, 1]               # substitution, simplification, logs, −4n = −44,12, n = 11,03 years
+
+- paper: 2023_may_p1
+  q: "7.1"
+  marks: 5
+  caps: calculus
+  object: quadratic_function
+  asks: derivative_first_principles
+  methods:
+    - ops: [calculus.first_principles.definition, substitute.expression, rearrange.expand, rearrange.simplify, factorise.common, calculus.limit]
+      marks: [1, 0, 1, 1, 1, 1]
+
+- paper: 2023_may_p1
+  q: "7.2.1"
+  marks: 2
+  caps: calculus
+  object: polynomial
+  asks: derivative
+  methods:
+    - ops: [calculus.derivative.power_rule]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "7.2.2"
+  marks: 4
+  caps: calculus
+  object: root_and_negative_power
+  asks: derivative
+  methods:
+    - ops: [exponent.to_power_form, calculus.derivative.power_rule]
+      marks: [2, 2]                        # ½x^(−½), then 2 and −¼x^(−3/2)
+
+- paper: 2023_may_p1
+  q: "7.3"
+  marks: 2
+  caps: calculus
+  object: cubic_from_derivative_graph
+  asks: concave_down_interval
+  methods:
+    - ops: [calculus.concavity]
+      marks: [2]                           # f′ falls left of its minimum, x < 1
+
+- paper: 2023_may_p1
+  q: "8.1"
+  marks: 1
+  caps: calculus
+  object: cubic
+  givens: [equation]
+  asks: y_intercept
+  methods:
+    - ops: [intercept.y]
+      marks: [1]
+
+- paper: 2023_may_p1
+  q: "8.2"
+  marks: 2
+  caps: calculus
+  object: cubic
+  asks: show_value
+  methods:
+    - ops: [substitute.value]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "8.3"
+  marks: 3
+  caps: calculus
+  object: cubic
+  asks: factorised_form
+  uses: ["8.2"]
+  methods:
+    - ops: [factorise.cubic, factorise.trinomial]
+      marks: [1, 2]                        # a tick per factor
+
+- paper: 2023_may_p1
+  q: "8.4"
+  marks: 3
+  caps: calculus
+  object: cubic
+  givens: [turning_points]
+  asks: sketch
+  uses: ["8.1", "8.3"]
+  methods:
+    - ops: [graph.sketch.x_intercepts, graph.sketch.y_intercept, graph.sketch.shape]
+      marks: [1, 1, 1]
+
+- paper: 2023_may_p1
+  q: "8.5.1"
+  marks: 2
+  caps: calculus
+  object: cubic
+  asks: decreasing_interval
+  uses: ["8.4"]
+  methods:
+    - ops: [graph.read.interval]
+      marks: [2]
+
+- paper: 2023_may_p1
+  q: "8.5.2"
+  marks: 2
+  caps: calculus
+  object: cubic
+  asks: x_coordinate
+  methods:
+    - ops: [calculus.second_derivative, calculus.inflection_condition, solve.linear]
+      marks: [1, 0, 1]
+    - ops: [calculus.inflection_from_turning_points]
+      marks: [2]                           # midway between the turning points
+
+- paper: 2023_may_p1
+  q: "8.5.3"
+  marks: 3
+  caps: calculus
+  object: cubic
+  asks: solution_set
+  uses: ["8.5.2"]
+  methods:
+    - ops: [calculus.inflection_from_turning_points, graph.read.product_sign]
+      marks: [0, 3]                        # x ≤ −3,4 or −1,33 ≤ x ≤ 0,7
+
+- paper: 2023_may_p1
+  q: "9.1"
+  marks: 2
+  caps: calculus
+  object: volume_optimisation
+  asks: length
+  methods:
+    - ops: [model.equation_from_words, rearrange.simplify]
+      marks: [1, 1]                        # 12 − 6x for the square, a quarter of it
+
+- paper: 2023_may_p1
+  q: "9.2"
+  marks: 7
+  caps: calculus
+  object: volume_optimisation
+  asks: maximum
+  uses: ["9.1"]
+  methods:
+    - ops: [formula.volume.box, rearrange.expand, calculus.derivative.power_rule, calculus.stationary_condition, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.in_domain, substitute.value]
+      marks: [1, 2, 1, 1, 0, 0, 1, 0, 1]   # the side squared × 4x, expanded twice, V′, V′ = 0, x = 2/3, 32/3 m³
+
+- paper: 2023_may_p1
+  q: "10.1.1"
+  marks: 3
+  caps: probability
+  object: tree_two_stage
+  asks: tree_diagram
+  methods:
+    - ops: [probability.tree.diagram]
+      marks: [3]
+
+- paper: 2023_may_p1
+  q: "10.1.2"
+  marks: 2
+  caps: probability
+  object: tree_two_stage
+  asks: probability
+  uses: ["10.1.1"]
+  methods:
+    - ops: [probability.tree.path, probability.addition_rule.exclusive]
+      marks: [1, 1]
+
+- paper: 2023_may_p1
+  q: "10.2.1"
+  marks: 2
+  caps: probability
+  object: three_events_venn
+  asks: decision
+  methods:
+    - ops: [probability.addition_rule, probability.exclusive_test]
+      marks: [1, 1]                        # P(A and B) = 0
+
+- paper: 2023_may_p1
+  q: "10.2.2"
+  marks: 3
+  caps: probability
+  object: three_events_venn
+  asks: probability
+  uses: ["10.2.1"]
+  methods:
+    - ops: [solve.linear, probability.addition_rule, probability.venn.regions]
+      marks: [1, 1, 1]                     # P(B and C) = 1/5, 7/10 − 2/5 − 1/5, 1/10
+
+- paper: 2023_may_p1
+  q: "10.2.3"
+  marks: 2
+  caps: probability
+  object: three_events_venn
+  asks: probability_none
+  uses: ["10.2.2"]
+  methods:
+    - ops: [probability.venn.regions, probability.complement]
+      marks: [1, 1]
+
+- paper: 2023_may_p1
+  q: "10.3.1"
+  marks: 2
+  caps: probability
+  object: arrangement
+  asks: count
+  methods:
+    - ops: [counting.restricted_arrangement, counting.factorial, counting.multiplication_principle]
+      marks: [1, 0, 1]                     # the girls as a block 3!, × 5!
+
+- paper: 2023_may_p1
+  q: "10.3.2"
+  marks: 3
+  caps: probability
+  object: arrangement
+  asks: probability
+  methods:
+    - ops: [counting.restricted_arrangement, counting.complement, counting.factorial, probability.classical]
+      marks: [1, 0, 1, 1]                  # 7! − 6!·2 over 7!, 5/7
+    - ops: [counting.restricted_arrangement, counting.factorial, probability.classical, probability.complement]
+      marks: [1, 1, 0, 1]                  # 1 − 6!·2/7!
