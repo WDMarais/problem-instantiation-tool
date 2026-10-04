@@ -8,7 +8,7 @@ generators, read them off the papers.
 | what | files |
 |---|---|
 | NSC Nov papers + memos | 2020–2025 (the 2025 P2 memo added 2026-09-27) |
-| May/June | 2025, 2026 (2026 added 2026-09-27) |
+| May/June papers + memos | 2021–2026 (2026 added 2026-09-27, 2021–2024 on 2026-10-04); there was no May/June 2020 sitting |
 | CAPS Mathematics FET 10–12 (2010) + short-term changes (2018) | `caps_maths_*` |
 | Examination Guidelines Gr 12 (2021, the latest edition the DBE site lists) | `exam_guidelines_maths_gr12_2021` |
 
@@ -88,9 +88,9 @@ counts use main methods.
 
 1. **Op frequencies** across every paper, in three measures: how often a move is
    needed, what its ticks pay, and its **reach** (the marks of every sub-question
-   whose main method needs it). On 2022–2025, the core algebra moves (`rearrange`,
-   `factorise`, `substitute`, the basic `solve`s) reach 60% of P1's marks and 44% of
-   P2's, but are paid 32% and 18%. Reach is not a share: every move on a path is
+   whose main method needs it). On all 24 papers (2020–2026), the core algebra moves
+   (`rearrange`, `factorise`, `substitute`, the basic `solve`s) reach 65% of P1's marks
+   and 46% of P2's, but are paid 35% and 18%. Reach is not a share: every move on a path is
    needed for its marks, so reaches add up to more than the paper.
 2. **Co-occurrence:** ops that travel together within one question. These are the
    candidate objects (points & lines, a cubic, a function pair).
@@ -233,5 +233,24 @@ recording default meanwhile:
    `circle.gap_to_line`. With 2025 the core algebra moves reach 60% of P1's marks and
    44% of P2's (paid 32% and 18%). One `# ?`: 2025 P1 11.3.2's second method halves
    an arrangement count for order, which no other year tags.
+
+   **Every sitting 2020–2026, tagged 2026-10-04.** November 2020–2025 and May/June
+   2021–2026: 24 papers, 1 214 sub-questions, each paper at 150 marks. 300 ops in main
+   methods (12 more only in alternatives), in 26 families. Over all of them, 43 ops
+   (14%) appear in one sub-question only, down from 31% on four Novembers. Each
+   year's ops recur in another year at 91–100%, carrying 96–100% of its marks; 2021
+   recurs in full. The vocabulary grew by 45 ops (255 to 300) over the sixteen papers
+   added after those four Novembers, mostly unexamined content again (a sinking fund,
+   reducing-balance depreciation,
+   the convergence test for a geometric series, an ogive drawn, a box's volume and
+   surface area, a few Euclid converses), plus two pattern moves that only the
+   May/June papers ask for (`pattern.swap_position_value`,
+   `pattern.split_interleaved`). Two caveats for reading it. `recurrence` groups by
+   the year in the paper id, so a year now pools its May/June and November sittings
+   and "another year" means another calendar year, not another sitting. And the
+   May/June question papers are scans (except 2026), read off the page against the
+   memo's text layer, whose signs the 2022 and 2023 memos have lost. 28 `# ?`
+   comments remain, all on November papers and May/June 2026; the May/June 2021–2025
+   papers have none.
 3. Reports 1–4 (report 1 built, in `corpus/funnel.py`), then the step catalogue and
    fact graphs from them.
