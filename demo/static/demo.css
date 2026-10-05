@@ -11,54 +11,33 @@ body {
     display: flex; flex-direction: column;
 }
 
+/* The masthead says what the site is in a line or two; the how-to stays folded. */
 .masthead {
-    padding: 14px 20px 12px; background: var(--panel);
+    padding: 10px 20px 10px; background: var(--panel);
     border-bottom: 1px solid var(--rule);
 }
 .masthead .brand {
-    font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase;
+    font: 600 11.5px/1.6 var(--ui); letter-spacing: 0.09em; text-transform: uppercase;
     color: var(--muted);
 }
-.masthead h1 { font-size: 18px; }
-.masthead p { color: var(--muted); font-size: 13.5px; max-width: 72ch; margin-top: 2px; }
-.masthead .disclaimer { font-size: 12px; }
 .masthead .beta {
-    display: inline-block; vertical-align: 3px; margin-left: 6px; padding: 1px 7px;
-    font: 600 11px/1.5 var(--ui); letter-spacing: 0.06em; text-transform: uppercase;
+    display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 0 7px;
+    font: 600 10.5px/1.6 var(--ui); letter-spacing: 0.06em;
     color: var(--accent); background: var(--accent-soft); border-radius: 999px;
 }
-.masthead .beta-note { color: var(--ink); }
+.masthead h1 { font-size: 19px; line-height: 1.25; margin-top: 1px; }
+.masthead p { color: var(--muted); font-size: 13.5px; max-width: 80ch; margin-top: 2px; }
+.masthead .pitch { color: var(--ink); }
+.guide { margin-top: 4px; font: 13.5px/1.5 var(--ui); max-width: 80ch; }
+.guide summary { cursor: pointer; color: var(--accent); width: max-content; }
+.guide ol { margin: 6px 0 4px 1.4em; }
+.guide li + li { margin-top: 3px; }
+.guide p { font-size: 13px; }
+.masthead .contact { font: 13px var(--ui); }
+.masthead a { color: var(--accent); }
 
-.demo { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px 1fr; }
+.demo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
-.picker {
-    overflow-y: auto; padding: 14px 10px 24px;
-    background: var(--panel); border-right: 1px solid var(--rule);
-}
-.picker h2 {
-    font: bold 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase;
-    color: var(--faint); margin: 18px 8px 6px;
-}
-.picker h2:first-child { margin-top: 2px; }
-.picker .tier {
-    margin-left: 4px; padding: 1px 6px; border-radius: 999px;
-    font-size: 10px; letter-spacing: 0.06em; vertical-align: 1px;
-}
-.picker .tier-free { color: #166534; background: #dcfce7; }
-.picker ul { list-style: none; }
-button.doc {
-    display: block; width: 100%; text-align: left; cursor: pointer;
-    font: inherit; color: inherit; background: none;
-    padding: 5px 8px; border: 0; border-left: 3px solid transparent; border-radius: 3px;
-}
-button.doc:hover { background: #f3f3f3; }
-button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-button.doc[aria-current="true"] { background: var(--accent-soft); border-left-color: var(--accent); }
-.doc-form { display: block; font-size: 14px; }
-.doc-form .katex { font-size: 1.05em; }
-.doc-title { display: block; font-size: 12.5px; color: var(--muted); }
-
-.viewer { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .toolbar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
     padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--rule);
@@ -88,9 +67,76 @@ button.doc[aria-current="true"] { background: var(--accent-soft); border-left-co
 .status { color: var(--faint); }
 #frame { flex: 1; width: 100%; border: 0; background: #ddd; }
 
+/* The chooser: one button naming what's shown, opening the menu over the page. */
+.choose { position: relative; min-width: 0; max-width: 26em; }
+#choose {
+    display: flex; align-items: center; gap: 8px; max-width: 100%; text-align: left;
+    border-color: #aaa;
+}
+.chosen { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chosen .doc-form, .chosen .doc-title { display: inline; font: inherit; color: inherit; }
+.chosen .doc-form .katex { font-size: 1.1em; }
+.chosen .doc-title { color: var(--muted); margin-left: 6px; }
+.caret { color: var(--muted); }
+
+.picker {
+    position: absolute; z-index: 20; top: calc(100% + 6px); left: 0;
+    width: min(600px, calc(100vw - 28px)); max-height: 70vh; overflow-y: auto;
+    padding: 10px 10px 14px; columns: 2 15em; column-gap: 12px;
+    font: 15px/1.45 Georgia, "Times New Roman", serif;
+    background: var(--panel); border: 1px solid #ccc; border-radius: 6px;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
+}
+.picker[hidden] { display: none; }
+/* a section stays whole, in one column */
+.menu-section { break-inside: avoid; padding-bottom: 12px; }
+.picker h2 {
+    font: bold 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--faint); margin: 4px 8px 6px;
+}
+.picker ul { list-style: none; }
+.picker .tier {
+    margin-left: 4px; padding: 1px 6px; border-radius: 999px;
+    font-size: 10px; letter-spacing: 0.06em; vertical-align: 1px;
+}
+.picker .tier-free { color: #166534; background: #dcfce7; }
+.picker .disclaimer {
+    column-span: all; margin: 0 8px; font: 12px/1.4 var(--ui); color: var(--muted);
+}
+.toolbar button.doc {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    font: inherit; color: inherit; background: none;
+    padding: 5px 8px; border: 0; border-left: 3px solid transparent; border-radius: 3px;
+}
+.toolbar button.doc:hover { background: #f3f3f3; }
+button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.toolbar button.doc[aria-current="true"] {
+    background: var(--accent-soft); border-left-color: var(--accent);
+}
+.doc-form { display: block; font-size: 14px; }
+.doc-form .katex { font-size: 1.05em; }
+.doc-title { display: block; font-size: 12.5px; color: var(--muted); }
+
+/* A phone: the page scrolls as a whole, the toolbar stays reachable, and the sheet
+   gets a full screen of its own below it. */
 @media (max-width: 760px) {
     html, body { height: auto; }
-    .demo { grid-template-columns: 1fr; }
-    .picker { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--rule); }
-    #frame { flex: none; height: 85vh; }
+    .masthead { padding: 8px 12px; }
+    .masthead h1 { font-size: 17px; }
+    .masthead .pitch { font-size: 13px; }
+    .toolbar {
+        position: sticky; top: 0; z-index: 10;
+        padding: 6px 8px; gap: 6px; font-size: 12.5px;
+    }
+    .toolbar button, .toolbar a { padding: 5px 9px; }
+    .choose { flex: 1 1 100%; }
+    .choose { max-width: none; }
+    #choose { width: 100%; }
+    .chosen { flex: 1; }
+    .picker { width: 100%; max-height: 65vh; columns: 1; }
+    .seed input { width: 4.2em; }
+    .spacer, .status:empty { display: none; }
+    .long { display: none; }
+    /* scrolled down, the sticky toolbar and the frame fill the screen exactly */
+    #frame { flex: none; height: calc(100svh - var(--bar, 110px)); }
 }

@@ -439,7 +439,10 @@ def _section(heading: str, tier: str, buttons: list[str]) -> str:
             f"menu section {heading!r}: tier {tier!r} is not one of {sorted(TIERS)}"
         )
     tag = f'<span class="tier tier-{tier}">{TIERS[tier]}</span>'
-    return f"<h2>{heading} {tag}</h2><ul>{''.join(buttons)}</ul>"
+    return (
+        f'<section class="menu-section"><h2>{heading} {tag}</h2>'
+        f"<ul>{''.join(buttons)}</ul></section>"
+    )
 
 
 @lru_cache(maxsize=1)
