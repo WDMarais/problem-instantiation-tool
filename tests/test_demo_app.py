@@ -51,6 +51,9 @@ def test_index_offers_every_sheet_and_paper():
     for pid in PAPERS:
         assert f'data-doc="paper/{pid}"' in page.text
     assert "Chunking Tools" in page.text  # the demo goes out under the brand
+    # free and rough at the edges, and says so up front
+    assert '<span class="beta">Beta</span>' in page.text
+    assert "Free while in beta." in page.text
     # the papers are named after real DBE exams
     assert "not affiliated with or endorsed by" in page.text
 
