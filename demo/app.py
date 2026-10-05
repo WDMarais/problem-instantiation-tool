@@ -86,8 +86,24 @@ def robots() -> PlainTextResponse:
     return PlainTextResponse(f"{previews}Allow: /\n\nUser-agent: *\nDisallow: /\n")
 
 
-# Menu sections for the sheets, each in the registry's ladder order.
-_SHEET_SECTIONS = (("Linear equations", "linear_"), ("Functions", "func_"))
+# What a menu section costs, shown as a tag on its heading. Price belongs to a
+# section, not to the site: the masthead says "beta" and nothing about price, so a
+# section added later can be paid without the front page having promised otherwise.
+# Every section names its tier; there is no default.
+TIERS = {"free": "Free"}
+
+
+class UnknownTier(ValueError):
+    """A menu section names a tier that isn't in TIERS."""
+
+
+# Menu sections for the sheets, each in the registry's ladder order: heading, the
+# sheet-name prefix it collects, its tier.
+_SHEET_SECTIONS = (
+    ("Linear equations", "linear_", "free"),
+    ("Functions", "func_", "free"),
+)
+_PAPER_TIER = "free"
 
 
 def _check_sheet(name: str) -> None:
@@ -360,7 +376,7 @@ PUBLIC_URL = "https://demo.chunkingtools.com"
 PREVIEW_DESCRIPTION = (
     "Free Grade 12 maths sheets and papers, generated live. In a class set every "
     "student gets the same questions and the same method with their own numbers, "
-    "and their own memo. Free while in beta, no sign-up."
+    "and their own memo. No sign-up."
 )
 
 
@@ -417,19 +433,24 @@ def _button(doc: str, form: str, title: str) -> str:
     )
 
 
-def _section(heading: str, buttons: list[str]) -> str:
-    return f"<h2>{heading}</h2><ul>{''.join(buttons)}</ul>"
+def _section(heading: str, tier: str, buttons: list[str]) -> str:
+    if tier not in TIERS:
+        raise UnknownTier(
+            f"menu section {heading!r}: tier {tier!r} is not one of {sorted(TIERS)}"
+        )
+    tag = f'<span class="tier tier-{tier}">{TIERS[tier]}</span>'
+    return f"<h2>{heading} {tag}</h2><ul>{''.join(buttons)}</ul>"
 
 
 @lru_cache(maxsize=1)
 def _menu_html() -> str:
     parts = []
-    for heading, prefix in _SHEET_SECTIONS:
+    for heading, prefix, tier in _SHEET_SECTIONS:
         buttons = []
         for name in (n for n in SHEETS if n.startswith(prefix)):
             data = _make_sheet(name)(seed=1)  # only its labels are used
             buttons.append(_button(f"sheet/{name}", f"${data.form}$", data.title))
-        parts.append(_section(heading, buttons))
+        parts.append(_section(heading, tier, buttons))
     papers = [
         _button(
             f"paper/{pid}",
@@ -438,5 +459,5 @@ def _menu_html() -> str:
         )
         for pid, spec in PAPERS.items()
     ]
-    parts.append(_section("Exam papers", papers))
+    parts.append(_section("Exam papers", _PAPER_TIER, papers))
     return prerender_body("".join(parts))

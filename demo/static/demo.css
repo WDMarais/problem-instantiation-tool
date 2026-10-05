@@ -40,6 +40,11 @@ body {
     color: var(--faint); margin: 18px 8px 6px;
 }
 .picker h2:first-child { margin-top: 2px; }
+.picker .tier {
+    margin-left: 4px; padding: 1px 6px; border-radius: 999px;
+    font-size: 10px; letter-spacing: 0.06em; vertical-align: 1px;
+}
+.picker .tier-free { color: #166534; background: #dcfce7; }
 .picker ul { list-style: none; }
 button.doc {
     display: block; width: 100%; text-align: left; cursor: pointer;

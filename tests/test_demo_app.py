@@ -26,7 +26,14 @@ from fastapi.testclient import TestClient
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import _deno_bin
-from demo.app import MAX_SEED, app
+from demo.app import (
+    _SHEET_SECTIONS,
+    MAX_SEED,
+    UnknownTier,
+    _menu_html,
+    _section,
+    app,
+)
 from worksheets.paper import PAPERS, build_paper, render_paper_html
 
 
@@ -51,9 +58,12 @@ def test_index_offers_every_sheet_and_paper():
     for pid in PAPERS:
         assert f'data-doc="paper/{pid}"' in page.text
     assert "Chunking Tools" in page.text  # the demo goes out under the brand
-    # free and rough at the edges, and says so up front
+    # rough at the edges, and says so up front; price is a section's, not the site's
     assert '<span class="beta">Beta</span>' in page.text
-    assert "Free while in beta." in page.text
+    masthead = page.text.partition('<header class="masthead">')[2].partition(
+        "</header>"
+    )[0]
+    assert "free" not in masthead.lower()
     # the papers are named after real DBE exams
     assert "not affiliated with or endorsed by" in page.text
 
@@ -115,6 +125,20 @@ def test_paper_class_set_shows_each_students_own_questions():
         for rs in build_paper(spec, seed=seed):
             if rs.generated and not rs.is_stem and rs.display_math:
                 assert html.escape(rs.display_math) in page.text
+
+
+@needs_deno
+def test_every_menu_section_shows_its_tier():
+    menu = _menu_html()
+    headings = re.findall(r"<h2>(.*?)</h2>", menu)
+    assert len(headings) == len(_SHEET_SECTIONS) + 1  # the sheets, then the papers
+    for heading in headings:
+        assert re.search(r'<span class="tier tier-[a-z]+">', heading), heading
+
+
+def test_a_section_with_an_unknown_tier_raises():
+    with pytest.raises(UnknownTier, match="tier 'gratis' is not one of"):
+        _section("Somewhere", "gratis", [])
 
 
 @pytest.mark.parametrize(
