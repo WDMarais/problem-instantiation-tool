@@ -519,6 +519,18 @@ body.tabbed .qsection.active { display: block; }
               padding: 1px 4px; border-radius: 3px; margin-left: 2mm; }
 .memo-badge.static { background: #fef3c7; color: #92400e; }
 
+/* a phone: the column is the screen, without the margins and gutters an A4 page
+   needs. Screen only, so print and PDF are unchanged. */
+@media screen and (max-width: 560px) {
+    .doc { margin: 0 0 12mm; padding: 5mm 4mm 12mm; box-shadow: none; }
+    .name-line { width: 28mm; }
+    .paper-id { white-space: nowrap; }
+    .slot { padding: 2.5mm 9mm 2.5mm 11mm; }
+    .slot.depth-3 { margin-left: 3mm; }
+    .slot-graph svg { max-width: 100%; height: auto; }
+    .memo-row { padding: 1.5mm 20mm 1.5mm 11mm; }
+}
+
 /* print / PDF: native paged media owns the breaks — one question per page,
    slots kept whole. No height estimation, no clipping. */
 @media print {

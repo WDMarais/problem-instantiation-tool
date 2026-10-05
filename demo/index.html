@@ -3,44 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chunking Tools — Problem Instantiation Tool</title>
+<title>Chunking Tools — every student their own numbers</title>
 <!--preview-->
 <!--katex-style-->
 <link rel="stylesheet" href="/static/demo.css">
 </head>
 <body>
 <header class="masthead">
-  <p class="brand">Chunking Tools</p>
-  <h1>Problem Instantiation Tool <span class="beta">Beta</span></h1>
-  <p class="beta-note">This is a beta: some things are rough and some may break. Use
-     <q>Something wrong here?</q> on any sheet or paper to tell us.</p>
-  <p>Every sheet and paper here is generated on request by the real generators.
-     Pick one, then ask for another variant: new numbers, the same method, and
-     answers that match. A class set puts four students' variants side by side.</p>
-  <p class="disclaimer">Independent practice material, not affiliated with or endorsed by
-     the Department of Basic Education.</p>
+  <p class="brand">Chunking Tools <span class="beta">Beta</span></p>
+  <h1>Maths sheets and exam papers where every student gets their own numbers</h1>
+  <p class="pitch">Same questions, same method, different numbers, and a memo for each
+     student. Copying an answer stops working, so students share the method
+     instead. No sign-up.</p>
+  <details class="guide">
+    <summary>How to use this</summary>
+    <ol>
+      <li><b>Choose</b> a sheet or an exam paper from the menu.</li>
+      <li><b>New variant</b> draws new numbers for the same questions. The variant
+          number is the student ID printed on a paper: type it back in to get that
+          exact one again.</li>
+      <li><b>Class set</b> shows four students side by side, from the variant number
+          on, each with their own answers: a marking key for the four. Give each
+          student their own number and print their page from it.</li>
+      <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
+          its starred problems at the bottom.</li>
+      <li><b>Print / PDF</b> prints just the sheet or paper. Opened from Facebook or
+          WhatsApp? Open the page in your browser first (the <b>⋯</b> menu): their
+          built-in browser may not print.</li>
+      <li><b>Something wrong?</b> Use <q>Something wrong here?</q> in the corner of
+          any sheet or paper. It records exactly which variant you were looking at.</li>
+    </ol>
+    <p>This is a beta: some things are rough and some may break.</p>
+  </details>
+  <p class="contact">Ideas or requests? Write to
+     <a href="mailto:hello@chunkingtools.com">hello@chunkingtools.com</a></p>
 </header>
 <main class="demo">
-  <nav class="picker" aria-label="Sheets and papers">
-    <!--menu-->
-  </nav>
-  <section class="viewer">
-    <div class="toolbar">
-      <div class="view" role="group" aria-label="View">
-        <button type="button" data-view="one">One student</button>
-        <button type="button" data-view="class">Class set</button>
-      </div>
-      <label class="seed"><span id="seed-label">Variant #</span><input id="seed"
-             type="number" min="1" max="9999" inputmode="numeric"
-             aria-label="Variant number"></label>
-      <button id="next" type="button">New variant</button>
-      <span class="spacer"></span>
-      <span id="status" class="status" aria-live="polite"></span>
-      <button id="print" type="button">Print / PDF</button>
-      <a id="open" target="_blank" rel="noopener">Open in new tab</a>
+  <div class="toolbar" id="toolbar">
+    <div class="choose">
+      <button id="choose" type="button" aria-expanded="false" aria-controls="menu">
+        <span id="chosen" class="chosen"></span><span class="caret" aria-hidden="true">▾</span>
+      </button>
+      <nav id="menu" class="picker" aria-label="Sheets and papers" hidden>
+        <!--menu-->
+        <p class="disclaimer">The papers are independent practice material,
+           not affiliated with or endorsed by the Department of Basic Education.</p>
+      </nav>
     </div>
-    <iframe id="frame" title="Generated sheet or paper"></iframe>
-  </section>
+    <div class="view" role="group" aria-label="View">
+      <button type="button" data-view="one">One student</button>
+      <button type="button" data-view="class">Class set</button>
+    </div>
+    <label class="seed"><span id="seed-label">Variant #</span><input id="seed"
+           type="number" min="1" max="9999" inputmode="numeric"
+           aria-label="Variant number"></label>
+    <button id="next" type="button">New variant</button>
+    <span class="spacer"></span>
+    <span id="status" class="status" aria-live="polite"></span>
+    <button id="print" type="button">Print<span class="long"> / PDF</span></button>
+    <a id="open" target="_blank" rel="noopener">Open<span class="long"> in new tab</span></a>
+  </div>
+  <iframe id="frame" title="Generated sheet or paper"></iframe>
 </main>
 <script src="/static/demo.js"></script>
 </body>

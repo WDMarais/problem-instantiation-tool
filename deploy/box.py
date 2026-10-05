@@ -38,7 +38,7 @@ STATE = Path("/var/lib") / SERVICE  # systemd's StateDirectory= for the service
 # the whole path: sympy, the renderers, and the Deno KaTeX pass.
 CHECKS = (
     ("/healthz", 200, "ok"),
-    ("/", 200, "Problem Instantiation Tool"),
+    ("/", 200, 'data-doc="paper/2025_mj_p1"'),  # the menu was built
     ("/robots.txt", 200, "Disallow: /"),
     ("/paper/2025_mj_p1?seed=7", 200, "katex"),
     ("/sheet/linear_balance?seed=7", 200, "pit-report"),  # the report form is on

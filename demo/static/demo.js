@@ -11,6 +11,9 @@ const status = document.getElementById('status');
 const openLink = document.getElementById('open');
 const docs = [...document.querySelectorAll('button.doc')];
 const views = [...document.querySelectorAll('button[data-view]')];
+const chooser = document.getElementById('choose');
+const chosen = document.getElementById('chosen');
+const menu = document.getElementById('menu');
 let doc = null;
 let seed = null;
 let view = 'one';
@@ -30,6 +33,8 @@ function show(nextDoc, nextSeed, nextView = view) {
   const cls = view === 'class';
   const src = cls ? `/classset/${doc}?seed=${seed}` : `/${doc}?seed=${seed}`;
   docs.forEach(b => b.setAttribute('aria-current', String(b.dataset.doc === doc)));
+  // the chooser names what's shown, in the menu's own (already typeset) words
+  chosen.innerHTML = docs.find(b => b.dataset.doc === doc).innerHTML;
   views.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
   // a class set runs down the class list from this student
   seedLabel.textContent = cls ? 'From student #' : 'Variant #';
@@ -41,9 +46,40 @@ function show(nextDoc, nextSeed, nextView = view) {
   history.replaceState(null, '', `?doc=${doc}&seed=${seed}${cls ? '&view=class' : ''}`);
 }
 
-frame.addEventListener('load', () => { status.textContent = ''; });
+function setMenu(open) {
+  menu.hidden = !open;
+  chooser.setAttribute('aria-expanded', String(open));
+  if (open) menu.querySelector('[aria-current="true"]')?.focus();
+}
+
+// A sheet is fixed A4 pages; on a screen narrower than a page, show the page whole
+// rather than a corner of it. Screen only: printing still gets the real A4.
+function fitSheet() {
+  const sheet = frame.contentDocument;
+  if (!sheet?.querySelector('.page')) return;
+  const zoom = Math.min(1, frame.clientWidth / sheet.documentElement.scrollWidth);
+  if (zoom === 1) return;
+  const style = sheet.createElement('style');
+  style.textContent = `@media screen { body { zoom: ${zoom.toFixed(3)}; } }`;
+  sheet.head.append(style);
+}
+
+// the frame fills what the (sticky, on a phone) toolbar leaves of the screen
+const toolbar = document.getElementById('toolbar');
+const measureBar = () =>
+  document.documentElement.style.setProperty('--bar', `${toolbar.offsetHeight}px`);
+new ResizeObserver(measureBar).observe(toolbar);
+
+frame.addEventListener('load', () => { status.textContent = ''; fitSheet(); });
+chooser.addEventListener('click', () => setMenu(menu.hidden));
+document.addEventListener('click', e => {
+  if (!menu.hidden && !menu.contains(e.target) && !chooser.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !menu.hidden) { setMenu(false); chooser.focus(); }
+});
 // a new document keeps the variant number: it's the student's, as in a class set
-docs.forEach(b => b.addEventListener('click', () => show(b.dataset.doc, seed)));
+docs.forEach(b => b.addEventListener('click', () => { setMenu(false); show(b.dataset.doc, seed); }));
 views.forEach(b => b.addEventListener('click', () => show(doc, seed, b.dataset.view)));
 nextButton.addEventListener('click', () => show(doc, randomSeed(seed)));
 seedBox.addEventListener('change', () => {

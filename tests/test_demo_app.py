@@ -68,6 +68,17 @@ def test_index_offers_every_sheet_and_paper():
     assert "not affiliated with or endorsed by" in page.text
 
 
+@needs_deno
+def test_index_says_how_to_use_it_and_where_to_write():
+    page = client.get("/").text
+    # the how-to is there but folded, so the first screen is the pitch and the page
+    assert '<details class="guide">' in page
+    assert 'href="mailto:hello@chunkingtools.com"' in page
+    # the menu is a dropdown: closed until the chooser opens it
+    assert 'aria-controls="menu"' in page
+    assert re.search(r'<nav id="menu" class="picker"[^>]* hidden>', page)
+
+
 def _document(served: str) -> str:
     """The served page with the site's own report form taken back off it.
 
