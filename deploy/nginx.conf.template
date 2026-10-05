@@ -24,6 +24,17 @@ limit_req_zone $binary_remote_addr zone=pit_api:1m rate=30r/m;
 
 limit_req_status 429;
 
+# The per-address limits above don't bound the total: many visitors at once (a link
+# posted to a busy group) can each be within their own rate and still pile up. Every
+# page in flight holds ~35 MB of a 2 GiB box, and a local run pinned to two cores
+# (2026-10-05) found throughput already flat by 4-8 at once: papers ~5.5/s, class
+# sets ~2.2/s. Past that, more in flight only adds memory and waiting (32 at once:
+# 1.4 GiB, 15 s for the slowest). So one count for the whole server, not per address,
+# caps the generated pages at 8 in flight; the next gets a short "busy" page rather
+# than a long wait. Over HTTP/2 each concurrent request counts on its own.
+limit_conn_zone $server_name zone=pit_inflight:1m;
+limit_conn_status 503;
+
 server {
     listen 80;
     server_name ${PIT_DOMAIN};
@@ -57,6 +68,7 @@ server {
 
     location / {
         limit_req zone=pit_generate burst=10 nodelay;
+        limit_conn pit_inflight 8;
         proxy_pass http://127.0.0.1:8000;
     }
 
@@ -68,9 +80,19 @@ server {
 
     location /api/ {
         limit_req zone=pit_api burst=10 nodelay;
+        limit_conn pit_inflight 8;
         # a sweep of 200 diagram-carrying variants is a large reply, built slowly
         proxy_read_timeout 120s;
         proxy_pass http://127.0.0.1:8000;
+    }
+
+    # Only limit_conn answers 503 here (an upstream 503 passes through untouched, as
+    # proxy_intercept_errors is off), so this page means "the box is full".
+    error_page 503 @busy;
+    location @busy {
+        default_type text/html;
+        add_header Retry-After 10 always;
+        return 503 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Busy</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of people are generating papers right now</h1><p>Every page is built fresh, and the server is at its limit for a moment. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
     }
 
     # Cheap: files, and a health check that generates nothing.
