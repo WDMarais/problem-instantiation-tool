@@ -163,10 +163,44 @@ def test_health_check_answers_without_generating_anything():
 def test_the_site_asks_not_to_be_indexed():
     robots = client.get("/robots.txt")
     assert robots.status_code == 200
-    assert robots.text.splitlines() == ["User-agent: *", "Disallow: /"]
+    # search engines are kept out; the general group closes the file
+    assert robots.text.splitlines()[-2:] == ["User-agent: *", "Disallow: /"]
     # a crawler that skips robots.txt still sees the header on every page
     for path in ("/healthz", "/robots.txt", "/sheet/nope", "/static/demo.css"):
         assert client.get(path).headers["x-robots-tag"] == "noindex, nofollow"
+
+
+def test_link_preview_fetchers_may_read_the_site():
+    """Facebook's fetcher obeys robots.txt: without its own Allow group, a link
+    posted to a group would show as a bare URL with no card."""
+    groups = [g.splitlines() for g in client.get("/robots.txt").text.split("\n\n")]
+    previews = groups[0]
+    assert "User-agent: facebookexternalhit" in previews
+    assert previews[-1] == "Allow: /"
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    ("path", "url"),
+    [
+        ("/", "https://demo.chunkingtools.com/"),
+        (
+            "/classset/paper/2025_mj_p1?seed=42",
+            "https://demo.chunkingtools.com/classset/paper/2025_mj_p1?seed=42",
+        ),
+    ],
+)
+def test_a_shared_page_carries_a_preview_card(path, url):
+    page = client.get(path).text
+    meta = dict(re.findall(r'<meta property="(og:[a-z:]+)" content="([^"]*)"', page))
+    assert meta["og:url"] == html.escape(url)
+    # absolute, because the fetcher asks for the image itself
+    image = meta["og:image"]
+    assert image == "https://demo.chunkingtools.com/static/preview.png"
+    served = client.get(image.removeprefix("https://demo.chunkingtools.com"))
+    assert served.status_code == 200
+    assert served.headers["content-type"] == "image/png"
+    assert '<meta name="twitter:card" content="summary_large_image">' in page
 
 
 # ── reporting a problem ───────────────────────────────────────────────────────
