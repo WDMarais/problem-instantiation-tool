@@ -360,7 +360,7 @@ PUBLIC_URL = "https://demo.chunkingtools.com"
 PREVIEW_DESCRIPTION = (
     "Free Grade 12 maths sheets and papers, generated live. In a class set every "
     "student gets the same questions and the same method with their own numbers, "
-    "and their own memo. No sign-up."
+    "and their own memo. Free while in beta, no sign-up."
 )
 
 
