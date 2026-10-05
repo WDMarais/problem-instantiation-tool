@@ -10,6 +10,7 @@ several students' variants side by side. Run locally:
 
 from __future__ import annotations
 
+import html
 import importlib
 import json
 import logging
@@ -73,9 +74,16 @@ def healthz() -> PlainTextResponse:
     return PlainTextResponse("ok")
 
 
+# The fetchers that build a link's preview card when the link is posted. They obey
+# robots.txt, so a blanket Disallow would leave a shared link as a bare URL. They
+# don't index anything, and the noindex header still goes out on every response.
+PREVIEW_AGENTS = ("facebookexternalhit", "Facebot", "WhatsApp", "Twitterbot")
+
+
 @app.get("/robots.txt")
 def robots() -> PlainTextResponse:
-    return PlainTextResponse("User-agent: *\nDisallow: /\n")
+    previews = "".join(f"User-agent: {a}\n" for a in PREVIEW_AGENTS)
+    return PlainTextResponse(f"{previews}Allow: /\n\nUser-agent: *\nDisallow: /\n")
 
 
 # Menu sections for the sheets, each in the registry's ladder order.
@@ -330,12 +338,57 @@ def _class_set_page(
     page = (
         '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
         "<title>Class set</title>"
-        f"{inline_style()}"
+        + _preview_tags(
+            f"A class set: {len(seeds)} students, their own numbers",
+            f"/classset/{doc}?seed={seeds[0]}",
+        )
+        + f"{inline_style()}"
         '<link rel="stylesheet" href="/static/classset.css">'
         f"</head><body>{prerender_body(content)}</body></html>"
     )
     # reported against as a set, from the student it starts at
     return _with_report_form(page, f"classset/{doc}", seeds[0])
+
+
+# ── the link preview ──────────────────────────────────────────────────────────
+
+# Where the site is shared from. A preview's URLs must be absolute (Facebook and
+# WhatsApp fetch the image themselves), so they name the public site even when the
+# page is served locally.
+PUBLIC_URL = "https://demo.chunkingtools.com"
+
+PREVIEW_DESCRIPTION = (
+    "Free Grade 12 maths sheets and papers, generated live. In a class set every "
+    "student gets the same questions and the same method with their own numbers, "
+    "and their own memo. No sign-up."
+)
+
+
+def _preview_tags(title: str, path: str) -> str:
+    """The Open Graph and Twitter card tags for a page shared by link.
+
+    The image is a real class set (static/preview.png, 1200×630): four students'
+    first questions side by side, which says what the site does before anyone taps.
+    """
+    tags = {
+        "og:type": "website",
+        "og:site_name": "Chunking Tools",
+        "og:title": title,
+        "og:description": PREVIEW_DESCRIPTION,
+        "og:url": f"{PUBLIC_URL}{path}",
+        "og:image": f"{PUBLIC_URL}/static/preview.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "Four students' versions of the same maths questions, side "
+        "by side, each with its own numbers and memo answer",
+    }
+    return (
+        "".join(
+            f'<meta property="{k}" content="{html.escape(v)}">' for k, v in tags.items()
+        )
+        + '<meta name="twitter:card" content="summary_large_image">'
+        + f'<meta name="description" content="{html.escape(PREVIEW_DESCRIPTION)}">'
+    )
 
 
 # ── the picker page ───────────────────────────────────────────────────────────
@@ -347,8 +400,11 @@ def index() -> HTMLResponse:
     # with the code, which a reload restarts anyway.
     page = (_HERE / "index.html").read_text(encoding="utf-8")
     return HTMLResponse(
-        page.replace("<!--katex-style-->", inline_style()).replace(
-            "<!--menu-->", _menu_html()
+        page.replace("<!--katex-style-->", inline_style())
+        .replace("<!--menu-->", _menu_html())
+        .replace(
+            "<!--preview-->",
+            _preview_tags("Every student gets their own numbers and memo", "/"),
         )
     )
 
