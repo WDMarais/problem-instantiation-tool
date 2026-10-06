@@ -270,7 +270,7 @@ def template_quad_consecutive_diff(params: dict, detail: str = "full") -> Proble
     d, n, larger = params["diff"], params["n_index"], params["larger_term"]
     f_l = _quad_formula_latex(a, b, params["c"])
     ab = a + b
-    ab_str = f"+ {ab}" if ab >= 0 else f"- {-ab}"
+    ab_str = "" if ab == 0 else f"+ {ab}" if ab > 0 else f"- {-ab}"
     if detail == "full":
         steps = [
             rf"T_n = {f_l}",

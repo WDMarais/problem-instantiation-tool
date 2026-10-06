@@ -2,7 +2,7 @@
 Formatting helpers used by more than one topic module: ``_signed``, ``_par`` and
 ``_par_tex`` for
 LaTeX terms, ``_half_up`` for rounding, and the ``_zar`` / ``_rand`` / ``_dec`` /
-``_num`` / ``_numtex`` number formatters.
+``_num`` / ``_numtex`` / ``_dp2tex`` number formatters.
 """
 
 from __future__ import annotations
@@ -74,3 +74,9 @@ def _numtex(x) -> str:
     """A number for LaTeX math in SA convention: decimal comma braced (``{,}``) so
     KaTeX omits the punctuation space, e.g. ``13.5`` → ``13{,}5``."""
     return f"{x}".replace(".", "{,}")
+
+
+def _dp2tex(x: float) -> str:
+    """``_numtex`` to exactly two places, as a memo prints a rounded answer:
+    ``28.0`` → ``28{,}00``, not ``28{,}0``."""
+    return _numtex(f"{x:.2f}")

@@ -113,13 +113,13 @@ def template_common_tangent_parabolas(
     c0, a, b = params["c0"], params["a"], params["b"]
     # g is presented with a, b as literal UNKNOWNS (only the constant is given) —
     # the whole point of the ask is to solve for them, so never print the answers.
-    g_unknown = rf"g(x) = ax^{{2}} + bx {_signed(c0)}"
+    g_unknown = rf"g(x) = ax^{{2}} + bx {_signed(c0) if c0 else ''}".rstrip()
     full = [
         rf"f'(x) = {params['f_prime_latex']}",
         rf"f'(x) = {m} \Rightarrow x = {x_t}",
         rf"\text{{touch point: }}\ y = f({x_t}) = {y_t}",
         rf"g'({x_t}) = 2a({x_t}) + b = {m}",
-        rf"g({x_t}) = a({x_t})^2 + b({x_t}) {_signed(c0)} = {y_t}",
+        rf"g({x_t}) = a({x_t})^2 + b({x_t}) {_signed(c0) if c0 else ''} = {y_t}",
         rf"a = {a},\quad b = {b}",
     ]
     return ProblemCard(
@@ -325,10 +325,14 @@ def _cubic_k(v: _CubicValues) -> PartText:
 
 def _cubic_turning_points(v: _CubicValues) -> PartText:
     k, x2, y2 = v.k, v.x2, v.y2
+    # a root at 0 factors out as a bare x, written first: 3x(x - 2), not 3(x + 0)(x - 2)
+    factors = "".join(
+        "x" if r == 0 else rf"(x {_signed(-r)})" for r in sorted((k, x2), key=bool)
+    )
     return PartText(
         "Calculate the coordinates of the turning points of $f$.",
         [
-            rf"f'(x) = {sympy.latex(v.f_prime)} = 3(x {_signed(-k)})(x {_signed(-x2)})",
+            rf"f'(x) = {sympy.latex(v.f_prime)} = 3{factors}",
             rf"f'(x) = 0\ \Rightarrow\ x = {k}\ \text{{or}}\ x = {x2}",
             rf"f({k}) = 0,\quad f({x2}) = {y2}",
             rf"\text{{turning points: }} ({k};\ 0)\ \text{{and}}\ ({x2};\ {y2})",

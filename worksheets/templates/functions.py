@@ -656,7 +656,7 @@ def _exponential_p_q(v: _ExponentialValues) -> PartText:
         "Calculate the values of $p$ and $q$.",
         [
             rf"f(0) = 1 + q = {by} \;\Rightarrow\; q = {q}",
-            rf"f({ax}) = p^{{{ax}}} + {q} = {ay} \;\Rightarrow\; "
+            rf"f({ax}) = p^{{{ax}}} {_signed(q) if q else ''} = {ay} \;\Rightarrow\; "
             rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
         ],
     )

@@ -13,6 +13,7 @@ from content.examples.factorise_skills import (
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.templates._format import _numtex
 
 
 def _poly_latex(b: int, c: int, a: int = 1) -> str:
@@ -476,14 +477,15 @@ def template_surd_equation(
     a, b, c, s = params["a"], params["b"], params["c"], params["s"]
     cands = sorted(params["candidate_roots"])
     valids = sorted(params["valid_roots"])
-    rhs = rf"{_term(s, 'x')} {_add_const(c)}"
+    rhs = rf"{_term(s, 'x')} {_add_const(c)}".strip()
+    rhs_sq = "x^2" if rhs == "x" else f"({rhs})^2"
     # squared quadratic: x² + (2sc − a)x + (c² − b) = 0
     sq_x = 2 * s * c - a
     sq_c = c * c - b
     cand_str = r" \;\text{ or }\; ".join(rf"x = {t}" for t in cands)
     valid_str = r" \;\text{ or }\; ".join(rf"x = {t}" for t in valids)
     full = [
-        rf"\text{{square both sides: }} {a}x {_add_const(b)} = ({rhs})^2",
+        rf"\text{{square both sides: }} {_term(a, 'x')} {_add_const(b)} = {rhs_sq}",
         rf"x^2 {_add_term(sq_x, 'x')} {_add_const(sq_c)} = 0",
         rf"\text{{candidate roots: }} {cand_str}",
         rf"\text{{keep only where }} {rhs} \ge 0",
@@ -568,7 +570,7 @@ def template_quadratic_formula(
         r"x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}"
         rf" = \dfrac{{{-b} \pm \sqrt{{{disc}}}}}{{{two_a}}}",
         # 2. the two roots, correct to two decimal places
-        rf"x = {rs:.2f} \text{{ or }} x = {rl:.2f}",
+        rf"x = {_numtex(f'{rs:.2f}')} \text{{ or }} x = {_numtex(f'{rl:.2f}')}",
     ]
     if display == "rearrange":
         steps.insert(
