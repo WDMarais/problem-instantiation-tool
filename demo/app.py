@@ -274,7 +274,10 @@ def sheet_class_set(name: str, seed: Seed = None) -> Response:
     )
 
 
-PRINT_MAX = 40  # students in one class print: a big class, and no more
+# copies in one print, which the viewer's browser lays out whole: a memo is about
+# 10,000 elements of typeset maths, and 30 of them took Chrome 2.4 GB. A class gets
+# a link each instead, and prints its own (demo.js).
+PRINT_MAX = 5
 
 
 # a student copy or a marker copy, as the CLI's class set prints them
@@ -285,10 +288,10 @@ PrintCopy = Literal["paper", "memo"]
 def paper_class_print(
     pid: str,
     seed: Seed = None,
-    count: Annotated[int, Query(ge=1, le=PRINT_MAX)] = 30,
+    count: Annotated[int, Query(ge=1, le=PRINT_MAX)] = PRINT_MAX,
     copy: PrintCopy = "paper",
 ) -> Response:
-    """Every student's copy in one page, for the browser to print in one go.
+    """A few students' copies in one page, for the browser to print in one go.
 
     Each copy is padded to whole sheets, so a double-sided print starts each
     student on a fresh sheet; the browser does the printing, not the box.

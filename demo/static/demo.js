@@ -43,7 +43,7 @@ function show(nextDoc, nextSeed, nextView = view) {
   openLink.href = src;
   status.textContent = 'Generating…';
   frame.src = src;
-  // a whole class's papers print from the paper being shown, from its student on
+  // a whole class's papers hand out from the paper being shown, from its student on
   bulk.hidden = !doc.startsWith('paper/');
   setBulk(false);
   bulkLinks();
@@ -54,20 +54,44 @@ const bulk = document.getElementById('bulk');
 const bulkOpen = document.getElementById('bulk-open');
 const bulkPanel = document.getElementById('bulk-panel');
 const bulkCount = document.getElementById('bulk-count');
-const PRINT_MAX = 40;
+const bulkList = document.getElementById('bulk-list');
+const bulkCopy = document.getElementById('bulk-copy');
+const CLASS_MAX = 60;
+// printed together, a whole class is more than a modest machine can lay out
+const PRINT_MAX = 5;
 
 function setBulk(open) {
   bulkPanel.hidden = !open;
   bulkOpen.setAttribute('aria-expanded', String(open));
 }
 
+const id = s => String(s).padStart(4, '0');
+
+// one link per student, down the class list from this one, wrapping past the last ID
 function bulkLinks() {
-  const n = Math.min(PRINT_MAX, Math.max(1, Math.round(Number(bulkCount.value)) || 30));
+  const n = Math.min(CLASS_MAX, Math.max(1, Math.round(Number(bulkCount.value)) || 30));
   bulkCount.value = n;
-  document.getElementById('bulk-from').textContent = String(seed).padStart(4, '0');
-  const base = `/print/${doc}?seed=${seed}&count=${n}`;
+  document.getElementById('bulk-from').textContent = id(seed);
+  const students = Array.from({ length: n }, (_, i) => (seed - 1 + i) % MAX_SEED + 1);
+  bulkList.value = students
+    .map(s => `#${id(s)}  ${location.origin}/?doc=${doc}&seed=${s}`)
+    .join('\n');
+  bulkCopy.textContent = 'Copy list';
+  const base = `/print/${doc}?seed=${seed}&count=${Math.min(n, PRINT_MAX)}`;
   document.getElementById('bulk-papers').href = `${base}&copy=paper`;
   document.getElementById('bulk-memos').href = `${base}&copy=memo`;
+}
+
+async function copyList() {
+  try {
+    await navigator.clipboard.writeText(bulkList.value);
+    bulkCopy.textContent = 'Copied';
+  } catch {
+    // no clipboard access (an old browser, or not https): leave it selected to copy
+    bulkList.focus();
+    bulkList.select();
+    bulkCopy.textContent = 'Selected: copy it';
+  }
 }
 
 function setMenu(open) {
@@ -98,6 +122,7 @@ frame.addEventListener('load', () => { status.textContent = ''; fitSheet(); });
 chooser.addEventListener('click', () => setMenu(menu.hidden));
 bulkOpen.addEventListener('click', () => setBulk(bulkPanel.hidden));
 bulkCount.addEventListener('change', bulkLinks);
+bulkCopy.addEventListener('click', copyList);
 document.addEventListener('click', e => {
   if (!menu.hidden && !menu.contains(e.target) && !chooser.contains(e.target)) setMenu(false);
   if (!bulkPanel.hidden && !bulk.contains(e.target)) setBulk(false);

@@ -26,10 +26,10 @@
       <li><b>Class set</b> shows four students side by side, from the variant number
           on, each with their own answers: a marking key for the four. Give each
           student their own number and print their page from it.</li>
-      <li><b>Print a class</b>, on an exam paper, prints a paper for each student in
-          one go, each with their own numbers and ID, and their memos separately in
-          the same order. Print double-sided: every student starts on a fresh
-          sheet.</li>
+      <li><b>Hand out a class</b>, on an exam paper, lists a link for each student
+          to their own paper, with their own numbers and ID and its memo at the
+          end. Copy the list into the class group, or send each student theirs.
+          Up to five papers, or their memos, also print together.</li>
       <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
           its starred problems at the bottom.</li>
       <li><b>Print / PDF</b> prints just the sheet or paper. Opened from Facebook or
@@ -68,16 +68,20 @@
     <button id="print" type="button">Print<span class="long"> / PDF</span></button>
     <div class="bulk" id="bulk" hidden>
       <button id="bulk-open" type="button" aria-expanded="false"
-              aria-controls="bulk-panel">Print a class</button>
+              aria-controls="bulk-panel">Hand out a class</button>
       <div id="bulk-panel" class="bulk-panel" hidden>
-        <label>Students <input id="bulk-count" type="number" min="1" max="40"
+        <label>Students <input id="bulk-count" type="number" min="1" max="60"
                value="30" inputmode="numeric"></label>
-        <p>Each gets their own paper, from student #<span id="bulk-from"></span>
-           on. Their memos print separately, in the same order.</p>
+        <p>A link for each student, from #<span id="bulk-from"></span> on, to their
+           own paper with its memo at the end. Send each student theirs, or paste
+           the list into the class group.</p>
+        <textarea id="bulk-list" readonly rows="6" aria-label="Links, one per student"></textarea>
         <div class="bulk-links">
-          <a id="bulk-papers" target="_blank" rel="noopener">Student papers</a>
-          <a id="bulk-memos" target="_blank" rel="noopener">Memos</a>
+          <button id="bulk-copy" type="button">Copy list</button>
         </div>
+        <p class="few">Printing for them? The first five print together:
+           <a id="bulk-papers" target="_blank" rel="noopener">papers</a> ·
+           <a id="bulk-memos" target="_blank" rel="noopener">memos</a></p>
       </div>
     </div>
     <a id="open" target="_blank" rel="noopener">Open<span class="long"> in new tab</span></a>

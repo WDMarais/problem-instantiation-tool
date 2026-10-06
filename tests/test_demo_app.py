@@ -29,6 +29,7 @@ from content.renderers.katex_static import _deno_bin
 from demo.app import (
     _SHEET_SECTIONS,
     MAX_SEED,
+    PRINT_MAX,
     UnknownTier,
     _menu_html,
     _section,
@@ -141,8 +142,8 @@ def test_a_class_print_pads_each_copy_to_whole_sheets():
     assert page.count('<div class="sheet-pad"></div>') == 3
 
 
-@pytest.mark.parametrize("count", [0, 41])
-def test_a_class_print_is_one_class_at_most(count):
+@pytest.mark.parametrize("count", [0, PRINT_MAX + 1])
+def test_a_class_print_is_a_few_copies_at_most(count):
     page = client.get("/print/paper/2025_mj_p1", params={"seed": 1, "count": count})
     assert page.status_code == 422
 
@@ -150,12 +151,12 @@ def test_a_class_print_is_one_class_at_most(count):
 def test_an_unseeded_class_print_keeps_its_size_and_copy():
     page = client.get(
         "/print/paper/2025_mj_p2",
-        params={"count": 12, "copy": "memo"},
+        params={"count": 2, "copy": "memo"},
         follow_redirects=False,
     )
     assert page.status_code == 307
     assert re.fullmatch(
-        r"/print/paper/2025_mj_p2\?seed=\d+&count=12&copy=memo",
+        r"/print/paper/2025_mj_p2\?seed=\d+&count=2&copy=memo",
         page.headers["location"],
     )
 
