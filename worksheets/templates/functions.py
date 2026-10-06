@@ -174,7 +174,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
             "asymptotes; C and D are the $x$- and $y$-intercepts; A is the point "
             "on $f$ closest to M."
         ),
-        display_math=rf"f(x) = \dfrac{{{v.a}}}{{{v.denom}}} + {v.q}",
+        display_math=rf"f(x) = \dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)}",
         worked_steps=[],
         graph_svg=render_scene(_hyperbola_props_scene(params)),
         subparts=compose_parts(HYPERBOLA_PARTS, hyperbola_properties, v, detail),
@@ -198,6 +198,7 @@ class _HyperbolaValues:
     sqrt_a: int
     aap: int  # the length AA′
     denom: str  # f's denominator as printed, "x - m" / "x + m"
+    ineq: str  # 4.4's sign: "\\le" (q > 0, f ≤ 0) or "\\ge" (q < 0, f ≥ 0)
 
 
 def _hyperbola_values(params: dict) -> _HyperbolaValues:
@@ -216,6 +217,7 @@ def _hyperbola_values(params: dict) -> _HyperbolaValues:
         sqrt_a=params["sqrt_a"],
         aap=params["aa_prime"],
         denom=f"x - {mx}" if mx >= 0 else f"x + {-mx}",
+        ineq=params["ineq"],
     )
 
 
@@ -236,7 +238,8 @@ def _hyperbola_d(v: _HyperbolaValues) -> PartText:
     return PartText(
         "Calculate the coordinates of D, the $y$-intercept of $f$.",
         [
-            rf"x = 0:\quad f(0) = \dfrac{{{a}}}{{0 {_signed(p)}}} + {q} = {dy_tex}",
+            rf"x = 0:\quad f(0) = \dfrac{{{a}}}{{0 {_signed(p)}}} {_signed(q)} "
+            rf"= {dy_tex}",
             rf"D = (0;\ {dy_tex})",
         ],
     )
@@ -254,13 +257,15 @@ def _hyperbola_t(v: _HyperbolaValues) -> PartText:
 
 
 def _hyperbola_f_le_0(v: _HyperbolaValues) -> PartText:
+    # closed at the intercept, open at the asymptote, on the intercept's side of it
     cx_tex = sympy.latex(v.cx)
+    region = rf"{cx_tex} \le x < {v.mx}" if v.q > 0 else rf"{v.mx} < x \le {cx_tex}"
     return PartText(
-        r"Determine the values of $x$ for which $f(x) \le 0$.",
+        rf"Determine the values of $x$ for which $f(x) {v.ineq} 0$.",
         [
-            rf"\dfrac{{{v.a}}}{{{v.denom}}} + {v.q} \le 0 \;\Rightarrow\; "
+            rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)} {v.ineq} 0 \;\Rightarrow\; "
             rf"x\text{{-intercept }} C = {cx_tex}",
-            rf"\therefore\; {cx_tex} \le x < {v.mx}",
+            rf"\therefore\; {region}",
         ],
     )
 
@@ -284,7 +289,7 @@ def _hyperbola_aa(v: _HyperbolaValues) -> PartText:
     h_denom = f"x + {mx}" if mx >= 0 else f"x - {-mx}"
     return PartText(
         rf"A single transformation maps $f$ to "
-        rf"$h(x) = \dfrac{{-{v.a}}}{{{h_denom}}} + {v.q}$. "
+        rf"$h(x) = \dfrac{{-{v.a}}}{{{h_denom}}} {_signed(v.q)}$. "
         r"If $A'$ is the image of A, calculate the length of $AA'$.",
         [
             r"h(x) = f(-x):\ \text{reflection in the }y\text{-axis}",

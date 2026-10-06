@@ -3,11 +3,11 @@ Functions & Graphs — ``hyperbola_properties`` (the shared-stem compound, NSC Q
 
 The generator's arithmetic is never trusted: each instance is re-derived from the
 *presented* equation ``f(x) = a/(x - m) + q`` with independent SymPy — asymptotes by
-limit/denominator, the intercepts by substitution, the ``f ≤ 0`` region by
-``solveset``, and the closest point A by minimising the real distance to M — then the
-eight answer values are round-tripped through the verifier. The F1 predicate is
-exercised both ways: every draw is in scope, and each out-of-scope construction is
-individually rejected.
+limit/denominator, the intercepts by substitution, the 4.4 region (``f ≤ 0``, or
+``f ≥ 0`` when ``q < 0``) by ``solveset``, and the closest point A by minimising the
+real distance to M — then the eight answer values are round-tripped through the
+verifier. The F1 predicate is exercised both ways: every draw is in scope, and each
+out-of-scope construction is individually rejected.
 """
 
 import types
@@ -46,7 +46,7 @@ def _independent(p) -> dict:
     m = -p["p"]
     f = _f_of(p)
     d_y = f.subs(_x, 0)
-    sol = sympy.solveset(f <= 0, _x, sympy.S.Reals)
+    sol = sympy.solveset(f <= 0 if p["q"] > 0 else f >= 0, _x, sympy.S.Reals)
     # closest point to M(m, q): minimise the real distance², take the upper branch
     dist2 = (_x - m) ** 2 + (f - p["q"]) ** 2
     crit = sympy.solveset(sympy.diff(dist2, _x), _x, sympy.S.Reals)
@@ -78,14 +78,29 @@ def test_every_answer_matches_an_independent_solve():
 
 
 def test_solution_set_is_a_nonempty_half_open_interval():
+    # closed at the intercept C, open at the asymptote m: [C, m) or (m, C]
     eng = _eng()
     for seed in range(120):
         p = eng.instantiate(hyperbola_properties.id, seed=seed).params
         sol = p["solution_set"]
         assert isinstance(sol, sympy.Interval)
         assert not sol.is_empty
-        assert not sol.left_open and sol.right_open  # [C, m)
-        assert sol.right == p["m_x"]  # open end at the vertical asymptote
+        if p["q"] > 0:
+            assert (sol.left, sol.right) == (p["c_x"], p["m_x"])
+            assert not sol.left_open and sol.right_open
+        else:
+            assert (sol.left, sol.right) == (p["m_x"], p["c_x"])
+            assert sol.left_open and not sol.right_open
+
+
+def test_the_inequality_asked_is_the_one_whose_region_is_an_interval():
+    from worksheets.generate import template_hyperbola_properties
+
+    eng = _eng()
+    for seed in range(120):
+        p = eng.instantiate(hyperbola_properties.id, seed=seed).params
+        ask = template_hyperbola_properties(p).subparts[3].instruction
+        assert (r"f(x) \le 0" if p["q"] > 0 else r"f(x) \ge 0") in ask, (seed, ask)
 
 
 def test_A_is_a_lattice_point_off_the_y_axis():
@@ -117,14 +132,19 @@ def test_diagram_window_holds_every_named_point():
 
 
 def test_draws_exercise_variety():
+    # the asymptote y = q once sat at q = 1 on more than half the papers
+    import collections
+
     eng = _eng()
-    seen_a, seen_p_sign = set(), set()
-    for seed in range(120):
-        p = eng.instantiate(hyperbola_properties.id, seed=seed).params
-        seen_a.add(p["a"])
-        seen_p_sign.add(p["p"] > 0)
-    assert seen_a == {1, 4, 9}
-    assert seen_p_sign == {True, False}
+    draws = [
+        eng.instantiate(hyperbola_properties.id, seed=s).params for s in range(300)
+    ]
+    assert {p["a"] for p in draws} == {1, 4, 9, 16, 25, 36}
+    assert {p["p"] > 0 for p in draws} == {True, False}
+    assert {p["q"] > 0 for p in draws} == {True, False}
+    commonest_q = collections.Counter(p["q"] for p in draws).most_common(1)[0][1]
+    assert commonest_q < 0.2 * len(draws)
+    assert len({(p["m_x"], p["m_y"]) for p in draws}) > 60
 
 
 # --- F1 predicate (independent, both directions) ----------------------------
@@ -145,8 +165,16 @@ def test_predicate_rejects_non_square_a():
     assert hyperbola_properties_in_scope(_fake(3, -3, 1))  # 3 not a square
 
 
-def test_predicate_rejects_nonpositive_q():
-    assert hyperbola_properties_in_scope(_fake(4, -3, -1))  # q < 0
+def test_predicate_rejects_zero_q():
+    assert hyperbola_properties_in_scope(_fake(4, -3, 0))  # no x-intercept
+
+
+def test_predicate_accepts_negative_q():
+    assert hyperbola_properties_in_scope(_fake(4, -3, -1)) == []  # f ≥ 0 on (3, 7]
+
+
+def test_predicate_rejects_A_on_the_x_axis():
+    assert hyperbola_properties_in_scope(_fake(4, -3, -2))  # A_y = -2 + 2 = 0 → A = C
 
 
 def test_predicate_rejects_q_not_dividing_a():
@@ -228,8 +256,10 @@ def test_printed_h_is_f_of_minus_x():
     for seed in range(60):
         p = eng.instantiate(hyperbola_properties.id, seed=seed).params
         text = template_hyperbola_properties(p).subparts[5].instruction
-        m = re.search(r"h\(x\) = \\dfrac\{-(\d+)\}\{x ([+-]) (\d+)\} \+ (\d+)", text)
+        m = re.search(
+            r"h\(x\) = \\dfrac\{-(\d+)\}\{x ([+-]) (\d+)\} ([+-]) (\d+)", text
+        )
         assert m, text
-        num, k, q = int(m[1]), int(m[3]), int(m[4])
+        num, k, q = int(m[1]), int(m[3]), int(m[5]) * (1 if m[4] == "+" else -1)
         h = -sympy.Integer(num) / (_x + (k if m[2] == "+" else -k)) + q
         assert sympy.simplify(h - _f_of(p).subs(_x, -_x)) == 0, (seed, text)

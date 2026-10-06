@@ -1,6 +1,6 @@
 # Handoff — hyperbola Q4: let `q` take either sign (mirror the inequality)
 
-**Status:** designed; built 2026-09-27 in the new `hyperbola_from_features` (2024 P1 Q5), not in `hyperbola_properties`, which still draws q > 0 only.
+**Status:** built. In `hyperbola_from_features` (2024 P1 Q5) on 2026-09-27, and in `hyperbola_properties` (2025 P1 Q4) on 2026-10-07. That one also widened `a` to the squares up to 36 and draws uniformly over every well-posed `(a, q, p)` whose named points sit within 3√a of M; see the module docstring. Two touch-points below changed on the way: the template is now `worksheets/templates/functions.py`, and q = −√a is excluded, since it puts A on the x-axis at C.
 **Written:** 2026-09-10, mid `september-push`.
 
 ## Why this exists
