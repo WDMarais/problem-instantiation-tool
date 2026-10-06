@@ -799,6 +799,64 @@ def _memo_body(
     )
 
 
+# ── class print (one page the browser prints) ─────────────────────────────────
+
+# The pages each copy of a paper prints at, on A4 as _PAPER_CSS lays it out. The
+# count doesn't move with the seed (a question's working space is sized by its marks,
+# not its numbers), nor with the serif a browser puts in for Georgia: it was measured
+# the same under Noto Serif, Georgia and Times New Roman. A browser can't pad a
+# paper to whole sheets itself, because Chrome ignores ``break-before: right``, so the
+# class print pads from this table. tests/test_paper_export.py prints seeds in Chrome
+# to keep it true.
+PRINTED_PAGES: dict[str, dict[str, int]] = {
+    "2025_mj_p1": {"paper": 21, "memo": 5},
+    "2025_mj_p2": {"paper": 24, "memo": 4},
+}
+
+
+class PageCountUnknown(LookupError):
+    """A paper has no PRINTED_PAGES entry, so its class print can't be padded."""
+
+
+# every copy after the first starts a new page; a pad is a page with nothing on it
+_CLASS_PRINT_CSS = """
+@media print {
+    .doc + .doc, .sheet-pad + .doc { break-before: page; }
+    .sheet-pad { break-before: page; height: 1px; }
+}
+@media screen { .sheet-pad { display: none; } }
+"""
+
+
+def render_class_print_html(
+    pid: str,
+    spec: PaperSpec,
+    built: Sequence[tuple[int, list[RenderedSlot]]],
+    copy: str,
+) -> str:
+    """One document holding a copy per student, for the browser to print in one go.
+
+    *copy* is ``"paper"`` (the student copies) or ``"memo"`` (the marker copies).
+    Each copy is padded to an even page count, so a double-sided print starts every
+    student on a fresh sheet, as the CLI's combined PDFs do.
+    """
+    make = {"paper": _paper_body, "memo": _memo_body}.get(copy)
+    if make is None:
+        raise ValueError(f"copy must be 'paper' or 'memo', got {copy!r}")
+    if not built:
+        raise ValueError("a class print needs at least one seed")
+    pages = PRINTED_PAGES.get(pid, {}).get(copy)
+    if pages is None:
+        raise PageCountUnknown(
+            f"{pid}: no printed page count for its {copy} copy in PRINTED_PAGES"
+        )
+    pad = '<div class="sheet-pad"></div>' * (pages % 2)
+    body = "".join(make(spec, rendered, seed=seed) + pad for seed, rendered in built)
+    first, last = built[0][0], built[-1][0]
+    title = f"{spec.title} — {copy}s, {_paper_id(first)} to {_paper_id(last)}"
+    return _html_document(title, body, extra_css=_CLASS_PRINT_CSS)
+
+
 def _pdf_pages(pdf: Path) -> int:
     """Page count via poppler's ``pdfinfo``."""
     out = subprocess.run(

@@ -19,7 +19,7 @@ import random
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import (
@@ -43,6 +43,7 @@ from worksheets.paper import (
     _memo_step_html,
     _tex_html,
     build_paper,
+    render_class_print_html,
     render_paper_html,
 )
 
@@ -243,10 +244,10 @@ def report(report: Report) -> Response:
 # ── class sets ────────────────────────────────────────────────────────────────
 
 
-def _class_seeds(seed: int) -> list[int]:
+def _class_seeds(seed: int, size: int = CLASS_SIZE) -> list[int]:
     """The students from `seed` on: consecutive IDs, as down a class list, wrapping
     past the last ID back to 1."""
-    return [(seed - 1 + i) % MAX_SEED + 1 for i in range(CLASS_SIZE)]
+    return [(seed - 1 + i) % MAX_SEED + 1 for i in range(size)]
 
 
 @app.get("/classset/sheet/{name}")
@@ -270,6 +271,50 @@ def sheet_class_set(name: str, seed: Seed = None) -> Response:
             seeds,
             rows,
         )
+    )
+
+
+PRINT_MAX = 40  # students in one class print: a big class, and no more
+
+
+# a student copy or a marker copy, as the CLI's class set prints them
+PrintCopy = Literal["paper", "memo"]
+
+
+@app.get("/print/paper/{pid}")
+def paper_class_print(
+    pid: str,
+    seed: Seed = None,
+    count: Annotated[int, Query(ge=1, le=PRINT_MAX)] = 30,
+    copy: PrintCopy = "paper",
+) -> Response:
+    """Every student's copy in one page, for the browser to print in one go.
+
+    Each copy is padded to whole sheets, so a double-sided print starts each
+    student on a fresh sheet; the browser does the printing, not the box.
+    """
+    spec = _paper_spec(pid)
+    if seed is None:
+        return _pin_print(pid, count, copy)
+    seeds = _class_seeds(seed, count)
+    built = [(s, _build_paper(pid, spec, s)) for s in seeds]
+    page = render_class_print_html(pid, spec, built, copy)
+    what = "papers" if copy == "paper" else "memos"
+    bar = (
+        '<link rel="stylesheet" href="/static/classprint.css">'
+        '<div class="print-bar">'
+        f"<p><b>{len(seeds)} {what}</b>, students #{seeds[0]:04d} to "
+        f"#{seeds[-1]:04d}. Print double-sided: every student starts on a fresh "
+        "sheet. Printing from Chrome or Edge keeps the sheets lined up.</p>"
+        '<button type="button" onclick="print()">Print</button></div>'
+    )
+    return HTMLResponse(page.replace("<body>\n", f"<body>\n{bar}", 1))
+
+
+def _pin_print(pid: str, count: int, copy: str) -> RedirectResponse:
+    seed = random.SystemRandom().randrange(1, MAX_SEED + 1)
+    return RedirectResponse(
+        f"/print/paper/{pid}?seed={seed}&count={count}&copy={copy}", status_code=307
     )
 
 
@@ -374,9 +419,9 @@ def _class_set_page(
 PUBLIC_URL = "https://demo.chunkingtools.com"
 
 PREVIEW_DESCRIPTION = (
-    "Free Grade 12 maths sheets and papers, generated live. In a class set every "
-    "student gets the same questions and the same method with their own numbers, "
-    "and their own memo. No sign-up."
+    "Grade 12 maths papers and sheets with new numbers every time, and a memo to "
+    "match: practise the method, not the answers. Print a class, and every student "
+    "gets their own version. No sign-up."
 )
 
 
@@ -420,7 +465,7 @@ def index() -> HTMLResponse:
         .replace("<!--menu-->", _menu_html())
         .replace(
             "<!--preview-->",
-            _preview_tags("Every student gets their own numbers and memo", "/"),
+            _preview_tags("Maths papers with new numbers every time", "/"),
         )
     )
 

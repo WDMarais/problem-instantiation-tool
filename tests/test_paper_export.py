@@ -8,7 +8,9 @@ makes it usable on paper, and what these tests pin:
   student's paper can be matched to its memo and regenerated with ``--seed``;
 - the student copy carries no memo and the marker copy no questions;
 - in the combined PDFs every paper is padded to an even page count, so a duplex
-  print never starts one student's paper on the back of another's.
+  print never starts one student's paper on the back of another's;
+- the site's class print, which the browser prints, pads the same way from a table
+  of page counts, and Chrome prints each copy at the count the table says.
 """
 
 from __future__ import annotations
@@ -20,15 +22,19 @@ import subprocess
 import pytest
 
 from content.renderers.katex_static import _deno_bin
-from worksheets.generate import _find_chrome
+from worksheets.generate import _find_chrome, html_to_pdf
 from worksheets.paper import (
+    DRAFT_PAPERS,
     PAPERS,
+    PRINTED_PAGES,
+    PageCountUnknown,
     _masthead_html,
     _memo_body,
     _paper_body,
     _pdf_pages,
     build_paper,
     export_class_set,
+    render_class_print_html,
 )
 
 _P1 = PAPERS["2025_mj_p1"]
@@ -111,6 +117,48 @@ def test_class_set_writes_duplex_safe_combined_pdfs(tmp_path):
         # every paper padded to an even page count → combined = sum of padded
         assert _pdf_pages(tmp_path / f"{kind}s.pdf") == padded
         assert _repair_warnings(tmp_path / f"{kind}s.pdf") == []
+
+
+# --- class print (the browser prints it) ---------------------------------------
+
+
+def test_every_paper_on_the_site_has_a_printed_page_count():
+    assert set(PRINTED_PAGES) == set(PAPERS)
+
+
+def test_a_class_print_of_a_paper_with_no_page_count_raises():
+    spec = DRAFT_PAPERS["2024_nov_p1"]
+    with pytest.raises(PageCountUnknown, match="2024_nov_p1"):
+        render_class_print_html(
+            "2024_nov_p1", spec, [(1, build_paper(spec, seed=1))], "paper"
+        )
+
+
+def test_a_class_print_names_its_copy():
+    with pytest.raises(ValueError, match="'paper' or 'memo'"):
+        render_class_print_html(
+            "2025_mj_p1", _P1, [(1, build_paper(_P1, seed=1))], "key"
+        )
+
+
+@pytest.mark.skipif(not _have_print_tools(), reason="needs Deno + Chrome + pdfinfo")
+@pytest.mark.parametrize("pid", sorted(PRINTED_PAGES))
+@pytest.mark.parametrize("copy", ["paper", "memo"])
+def test_a_class_print_starts_every_student_on_a_fresh_sheet(tmp_path, pid, copy):
+    """The page counts the padding trusts, checked where they come from: Chrome.
+
+    Two students, seeds far apart: if either copy ran a page longer or shorter than
+    PRINTED_PAGES says, the total would be off, and a double-sided print would start
+    the second student on the back of the first one's last sheet.
+    """
+    spec = PAPERS[pid]
+    built = [(s, build_paper(spec, seed=s)) for s in (11, 6007)]
+    html = tmp_path / "class.html"
+    html.write_text(render_class_print_html(pid, spec, built, copy), encoding="utf-8")
+    pdf = tmp_path / "class.pdf"
+    html_to_pdf(html, pdf)
+    pages = PRINTED_PAGES[pid][copy]
+    assert _pdf_pages(pdf) == 2 * (pages + pages % 2)
 
 
 def _page_size_name(pdf) -> str:

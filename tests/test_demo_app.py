@@ -117,6 +117,54 @@ def test_class_set_is_consecutive_students_wrapping_past_the_last_id():
     assert students == ["9998", "9999", "0001", "0002"]
 
 
+@needs_deno
+@pytest.mark.parametrize("copy", ["paper", "memo"])
+def test_a_class_print_is_every_students_own_copy_in_order(copy):
+    page = client.get(
+        "/print/paper/2025_mj_p1",
+        params={"seed": MAX_SEED - 1, "count": 3, "copy": copy},
+    ).text
+    body = page.partition("<body>")[2]  # the title names the first and last
+    # the masthead prints each copy's ID once; the memo's heading prints it again
+    ids = list(dict.fromkeys(re.findall(r"Paper #(\d{4})", body)))
+    assert ids == ["9998", "9999", "0001"]
+    assert ('id="memo"' in page) == (copy == "memo")
+    assert ('id="q1"' in page) == (copy == "paper")
+
+
+@needs_deno
+def test_a_class_print_pads_each_copy_to_whole_sheets():
+    # P1's student copy prints at 21 pages: each one gets a blank page after it
+    page = client.get(
+        "/print/paper/2025_mj_p1", params={"seed": 5, "count": 3, "copy": "paper"}
+    ).text
+    assert page.count('<div class="sheet-pad"></div>') == 3
+
+
+@pytest.mark.parametrize("count", [0, 41])
+def test_a_class_print_is_one_class_at_most(count):
+    page = client.get("/print/paper/2025_mj_p1", params={"seed": 1, "count": count})
+    assert page.status_code == 422
+
+
+def test_an_unseeded_class_print_keeps_its_size_and_copy():
+    page = client.get(
+        "/print/paper/2025_mj_p2",
+        params={"count": 12, "copy": "memo"},
+        follow_redirects=False,
+    )
+    assert page.status_code == 307
+    assert re.fullmatch(
+        r"/print/paper/2025_mj_p2\?seed=\d+&count=12&copy=memo",
+        page.headers["location"],
+    )
+
+
+def test_a_class_print_of_an_unlisted_paper_is_404():
+    page = client.get("/print/paper/2024_nov_p1", params={"seed": 1})
+    assert page.status_code == 404
+
+
 # KaTeX keeps each formula's source, HTML-escaped, in the output it renders
 @needs_deno
 def test_sheet_class_set_shows_each_students_own_examples():

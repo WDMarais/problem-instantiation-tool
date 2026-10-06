@@ -35,6 +35,13 @@ limit_req_status 429;
 limit_conn_zone $server_name zone=pit_inflight:1m;
 limit_conn_status 503;
 
+# A class print (up to 40 papers in one page) and an API sweep (up to 200 variants)
+# each hold a worker for seconds, not a fraction of one. Each kind gets its own small
+# share of the 8 as well, so a teacher printing for a class or an auditor's pipeline
+# can't fill the box while readers coming in from a shared link wait.
+limit_conn_zone $server_name zone=pit_print:1m;
+limit_conn_zone $server_name zone=pit_sweep:1m;
+
 server {
     listen 80;
     server_name ${PIT_DOMAIN};
@@ -78,9 +85,18 @@ server {
         proxy_pass http://127.0.0.1:8000;
     }
 
+    location /print/ {
+        limit_req zone=pit_generate burst=10 nodelay;
+        limit_conn pit_inflight 8;
+        limit_conn pit_print 2;
+        proxy_read_timeout 120s;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
     location /api/ {
         limit_req zone=pit_api burst=10 nodelay;
         limit_conn pit_inflight 8;
+        limit_conn pit_sweep 2;
         # a sweep of 200 diagram-carrying variants is a large reply, built slowly
         proxy_read_timeout 120s;
         proxy_pass http://127.0.0.1:8000;
