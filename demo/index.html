@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chunking Tools — every student their own numbers</title>
+<title>Chunking Tools — practise the method, not the answers</title>
 <!--preview-->
 <!--katex-style-->
 <link rel="stylesheet" href="/static/demo.css">
@@ -11,10 +11,11 @@
 <body>
 <header class="masthead">
   <p class="brand">Chunking Tools <span class="beta">Beta</span></p>
-  <h1>Maths sheets and exam papers where every student gets their own numbers</h1>
-  <p class="pitch">Same questions, same method, different numbers, and a memo for each
-     student. Copying an answer stops working, so students share the method
-     instead. No sign-up.</p>
+  <h1>Maths exam papers and sheets with new numbers every time</h1>
+  <p class="pitch">The same questions and the same method, with fresh numbers and a
+     memo to match. Working a paper again means doing the method again, not
+     remembering the answers. Print a class, and every student gets their own
+     version. No sign-up.</p>
   <details class="guide">
     <summary>How to use this</summary>
     <ol>
@@ -25,6 +26,10 @@
       <li><b>Class set</b> shows four students side by side, from the variant number
           on, each with their own answers: a marking key for the four. Give each
           student their own number and print their page from it.</li>
+      <li><b>Print a class</b>, on an exam paper, prints a paper for each student in
+          one go, each with their own numbers and ID, and their memos separately in
+          the same order. Print double-sided: every student starts on a fresh
+          sheet.</li>
       <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
           its starred problems at the bottom.</li>
       <li><b>Print / PDF</b> prints just the sheet or paper. Opened from Facebook or
@@ -61,6 +66,20 @@
     <span class="spacer"></span>
     <span id="status" class="status" aria-live="polite"></span>
     <button id="print" type="button">Print<span class="long"> / PDF</span></button>
+    <div class="bulk" id="bulk" hidden>
+      <button id="bulk-open" type="button" aria-expanded="false"
+              aria-controls="bulk-panel">Print a class</button>
+      <div id="bulk-panel" class="bulk-panel" hidden>
+        <label>Students <input id="bulk-count" type="number" min="1" max="40"
+               value="30" inputmode="numeric"></label>
+        <p>Each gets their own paper, from student #<span id="bulk-from"></span>
+           on. Their memos print separately, in the same order.</p>
+        <div class="bulk-links">
+          <a id="bulk-papers" target="_blank" rel="noopener">Student papers</a>
+          <a id="bulk-memos" target="_blank" rel="noopener">Memos</a>
+        </div>
+      </div>
+    </div>
     <a id="open" target="_blank" rel="noopener">Open<span class="long"> in new tab</span></a>
   </div>
   <iframe id="frame" title="Generated sheet or paper"></iframe>

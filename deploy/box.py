@@ -43,6 +43,7 @@ CHECKS = (
     ("/paper/2025_mj_p1?seed=7", 200, "katex"),
     ("/sheet/linear_balance?seed=7", 200, "pit-report"),  # the report form is on
     ("/classset/sheet/linear_balance?seed=7", 200, "Student #0007"),
+    ("/print/paper/2025_mj_p1?seed=7&count=2&copy=memo", 200, "Paper #0008"),
     ("/sheet/nope?seed=1", 404, "no sheet"),
     # The API is reachable and shut: 401 says it is wired and wants a token, and needs
     # no secret to check. 503 here would mean PIT_API_TOKENS never reached the service.

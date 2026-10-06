@@ -43,7 +43,31 @@ function show(nextDoc, nextSeed, nextView = view) {
   openLink.href = src;
   status.textContent = 'Generating…';
   frame.src = src;
+  // a whole class's papers print from the paper being shown, from its student on
+  bulk.hidden = !doc.startsWith('paper/');
+  setBulk(false);
+  bulkLinks();
   history.replaceState(null, '', `?doc=${doc}&seed=${seed}${cls ? '&view=class' : ''}`);
+}
+
+const bulk = document.getElementById('bulk');
+const bulkOpen = document.getElementById('bulk-open');
+const bulkPanel = document.getElementById('bulk-panel');
+const bulkCount = document.getElementById('bulk-count');
+const PRINT_MAX = 40;
+
+function setBulk(open) {
+  bulkPanel.hidden = !open;
+  bulkOpen.setAttribute('aria-expanded', String(open));
+}
+
+function bulkLinks() {
+  const n = Math.min(PRINT_MAX, Math.max(1, Math.round(Number(bulkCount.value)) || 30));
+  bulkCount.value = n;
+  document.getElementById('bulk-from').textContent = String(seed).padStart(4, '0');
+  const base = `/print/${doc}?seed=${seed}&count=${n}`;
+  document.getElementById('bulk-papers').href = `${base}&copy=paper`;
+  document.getElementById('bulk-memos').href = `${base}&copy=memo`;
 }
 
 function setMenu(open) {
@@ -72,11 +96,16 @@ new ResizeObserver(measureBar).observe(toolbar);
 
 frame.addEventListener('load', () => { status.textContent = ''; fitSheet(); });
 chooser.addEventListener('click', () => setMenu(menu.hidden));
+bulkOpen.addEventListener('click', () => setBulk(bulkPanel.hidden));
+bulkCount.addEventListener('change', bulkLinks);
 document.addEventListener('click', e => {
   if (!menu.hidden && !menu.contains(e.target) && !chooser.contains(e.target)) setMenu(false);
+  if (!bulkPanel.hidden && !bulk.contains(e.target)) setBulk(false);
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !menu.hidden) { setMenu(false); chooser.focus(); }
+  if (e.key !== 'Escape') return;
+  if (!menu.hidden) { setMenu(false); chooser.focus(); }
+  if (!bulkPanel.hidden) { setBulk(false); bulkOpen.focus(); }
 });
 // a new document keeps the variant number: it's the student's, as in a class set
 docs.forEach(b => b.addEventListener('click', () => { setMenu(false); show(b.dataset.doc, seed); }));
