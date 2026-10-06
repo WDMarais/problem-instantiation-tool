@@ -8,7 +8,7 @@ read/compute six coupled properties off it — the whole of a real NSC Q4:
     4.1  M  = asymptote intersection  = (-p, q)
     4.2  D  = y-intercept             = (0, a/p + q)
     4.3  t  : line of symmetry y = x + t through M → t = p + q
-    4.4  f(x) ≤ 0  : the half-open interval [C, -p)  (C = x-intercept)
+    4.4  f(x) ≤ 0 on [C, -p) (q > 0), or f(x) ≥ 0 on (-p, C] (q < 0); C = x-intercept
     4.5  A  = point on f closest to M = (-p + √a, q + √a)   (upper-right branch)
     4.6  AA′ under a reflection in the y-axis (h(x) = f(-x)) = 2·|Aₓ|
 
@@ -21,10 +21,16 @@ hand (declared per sub-part in the template, reconciled by the paper layer).
 
 **F1-gated** (``hyperbola_properties_in_scope``): the closest-point A must be a
 lattice point (``a`` a perfect square) and must not collapse onto the y-axis
-(``-p + √a ≠ 0``, else A = D and AA′ = 0), and the ``f ≤ 0`` region must be the
-clean non-empty half-open interval the archetype assumes (``a > 0``, ``q > 0``,
-``q | a`` for an integer x-intercept). The predicate re-derives all of this from
-the presented ``a, p, q`` — see ``content/scope_predicates.py``.
+(``-p + √a ≠ 0``, else A = D and AA′ = 0), A must not sit on the x-axis
+(``q + √a ≠ 0``, else A = C), and the 4.4 region must be one clean non-empty
+half-open interval (``a > 0``, ``q ≠ 0``, ``q | a`` for an integer x-intercept).
+The predicate re-derives all of this from the presented ``a, p, q`` — see
+``content/scope_predicates.py``.
+
+**Either sign of q.** With ``a > 0`` the region ``f ≤ 0`` is the bounded ``[C, -p)``
+only when ``q > 0``; for ``q < 0`` it is two rays. So 4.4 asks the mirror image
+instead, ``f ≥ 0`` on ``(-p, C]``: closed at the intercept, open at the asymptote,
+on whichever side the intercept is (docs/hyperbola-q-sign-enhancement.md).
 """
 
 from __future__ import annotations
@@ -38,26 +44,57 @@ from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
 
-_A_SQUARES = (1, 4, 9)  # a a perfect square ⇒ A = (-p+√a, q+√a) is a lattice point
-_P_CHOICES = (-3, -2, -1, 1, 2, 3)  # asymptote off the y-axis (p ≠ 0)
+_A_SQUARES = (1, 4, 9, 16, 25, 36)  # a square ⇒ A = (-p+√a, q+√a) is a lattice point
+_P_RANGE = range(-4, 5)
+# The diagram's window holds M, C, D and A, so a point far from M shrinks the curve
+# to a corner of the figure. Every named point stays within this many "knee"
+# lengths (√a) of M: the reach of the original a ∈ {1, 4, 9}, q > 0 draws, which
+# all fit it (C is a/q from M, D is a/p above it; p and q place M off the origin).
+_REACH = 3
+
+
+def _well_posed(a: int, q: int, p: int) -> bool:
+    r = math.isqrt(a)
+    return (
+        a % q == 0  # integer x-intercept C = -a/q - p
+        and p != 0  # M off the y-axis
+        and p != r  # A off the y-axis ⇒ AA′ ≠ 0, A ≠ D
+        and q != -r  # A off the x-axis ⇒ A ≠ C
+        and sympy.Rational(-a, q) != p  # C off the y-axis, distinct from D
+    )
+
+
+def _in_view(a: int, q: int, p: int) -> bool:
+    r = math.isqrt(a)
+    spread = (abs(p), abs(q), abs(sympy.Rational(a, q)), abs(sympy.Rational(a, p)))
+    return max(spread) <= _REACH * r
+
+
+# drawn uniformly over the whole set, so no one asymptote or answer dominates
+_DRAWS = tuple(
+    (a, q, p)
+    for a in _A_SQUARES
+    for q in range(-a, a + 1)
+    if q
+    for p in _P_RANGE
+    if p and _well_posed(a, q, p) and _in_view(a, q, p)
+)
 
 
 def _gen(rng: random.Random) -> dict:
-    a = rng.choice(_A_SQUARES)
-    r = int(math.isqrt(a))
-    # q > 0 and q | a → integer x-intercept C, non-empty half-open f≤0 interval.
-    q = rng.choice([d for d in range(1, a + 1) if a % d == 0])
-    # p ≠ 0 (M off y-axis); p ≠ r (A off y-axis ⇒ AA′ ≠ 0, A ≠ D);
-    # p ≠ -a/q (x-intercept C off the y-axis, distinct from D).
-    forbidden = {0, r, sympy.Rational(-a, q)}
-    p = rng.choice([v for v in _P_CHOICES if v not in forbidden])
+    a, q, p = rng.choice(_DRAWS)
+    r = math.isqrt(a)
 
     mx, my = -p, q  # 4.1 M
     cx = sympy.Rational(-a, q) - p  # x-intercept C (f = 0)
     dy = sympy.Rational(a, p) + q  # 4.2 D (y-intercept, may be a fraction)
     t = p + q  # 4.3 line-of-symmetry offset
-    # 4.4 f(x) ≤ 0 on [C, M_x): closed at the intercept, open at the asymptote.
-    solution_set = sympy.Interval(cx, mx, left_open=False, right_open=True)
+    # 4.4 closed at the intercept, open at the asymptote: f ≤ 0 on [C, M_x) when
+    # q > 0, and the mirror image f ≥ 0 on (M_x, C] when q < 0
+    if q > 0:
+        solution_set = sympy.Interval(cx, mx, left_open=False, right_open=True)
+    else:
+        solution_set = sympy.Interval(mx, cx, left_open=True, right_open=False)
     ax, ay = mx + r, my + r  # 4.5 A on the upper-right branch
     aa_prime = 2 * abs(ax)  # 4.6 reflection in y-axis: A′ = (-Aₓ, A_y)
 
@@ -67,7 +104,9 @@ def _gen(rng: random.Random) -> dict:
         "p": p,
         "q": q,
         "sqrt_a": r,
-        "f_latex": rf"f(x) = \frac{{{a}}}{{{denom}}} + {q}",
+        "f_latex": rf"f(x) = \frac{{{a}}}{{{denom}}} {'+' if q > 0 else '-'} {abs(q)}",
+        # 4.4 asks f ≤ 0 or, for q < 0, f ≥ 0
+        "ineq": r"\le" if q > 0 else r"\ge",
         # 4.1 M — graded coordinate-wise
         "m_x": mx,
         "m_y": my,
@@ -75,7 +114,7 @@ def _gen(rng: random.Random) -> dict:
         "d_y": dy,
         # 4.3 t
         "t": t,
-        # 4.4 f ≤ 0
+        # 4.4 f ≤ 0 / f ≥ 0
         "c_x": cx,
         "solution_set": solution_set,
         # 4.5 A — graded coordinate-wise
