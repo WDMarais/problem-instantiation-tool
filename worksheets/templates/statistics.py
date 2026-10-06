@@ -15,11 +15,11 @@ from content.examples.regression_line import regression_line
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
+    _dp2tex,
     _half_up,
     _num,
     _numtex,
     _rand,
-    _signed,
     _zar,
 )
 
@@ -339,6 +339,11 @@ def _regression_values(params: dict) -> _RegressionValues:
     )
 
 
+def _signed_dp2(x: float) -> str:
+    """'+ 2{,}18' / '- 0{,}50': a signed decimal term, decimal comma as on a memo."""
+    return f"- {_dp2tex(abs(x))}" if x < 0 else f"+ {_dp2tex(x)}"
+
+
 def _regression_scatter(v: _RegressionValues) -> PartText:
     return PartText(
         "Draw a scatter plot of the data on the grid provided.",
@@ -356,8 +361,8 @@ def _regression_line_part(v: _RegressionValues) -> PartText:
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
             rf"B = \frac{{\sum(x-\bar{{x}})(y-\bar{{y}})}}{{\sum(x-\bar{{x}})^2}} "
-            rf"= {v.b},\quad A = \bar{{y}} - B\bar{{x}} = {v.a}",
-            rf"\hat{{y}} = {v.a} {_signed(v.b)}x",
+            rf"= {_dp2tex(v.b)},\quad A = \bar{{y}} - B\bar{{x}} = {_dp2tex(v.a)}",
+            rf"\hat{{y}} = {_dp2tex(v.a)} {_signed_dp2(v.b)}x",
         ],
     )
 
@@ -365,14 +370,17 @@ def _regression_line_part(v: _RegressionValues) -> PartText:
 def _regression_r(v: _RegressionValues) -> PartText:
     return PartText(
         "Write down the correlation coefficient of the data.",
-        [rf"r = {v.r}"],
+        [rf"r = {_numtex(f'{v.r:.4f}')}"],
     )
 
 
 def _regression_predict(v: _RegressionValues) -> PartText:
     return PartText(
         rf"Use the regression line to predict $\hat{{y}}$ when $x = {v.x_pred}$.",
-        [rf"\hat{{y}}({v.x_pred}) = {v.a} {_signed(v.b)}({v.x_pred}) = {v.pred}"],
+        [
+            rf"\hat{{y}}({v.x_pred}) = {_dp2tex(v.a)} {_signed_dp2(v.b)}({v.x_pred}) "
+            rf"= {_dp2tex(v.pred)}"
+        ],
     )
 
 
@@ -381,7 +389,7 @@ def _regression_intercept_reason(v: _RegressionValues) -> PartText:
         "Explain why the y-intercept of the regression line does NOT make sense "
         "in this context.",
         [
-            rf"\text{{at }} x=0:\ \hat{{y}} = {v.a}\ \text{{min for }} 0 "
+            rf"\text{{at }} x=0:\ \hat{{y}} = {_dp2tex(v.a)}\ \text{{min for }} 0 "
             rf"\text{{ items — not meaningful}}"
         ],
     )

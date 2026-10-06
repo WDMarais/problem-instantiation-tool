@@ -24,6 +24,7 @@ from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
+from worksheets.templates._format import _dp2tex
 
 
 def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
@@ -652,7 +653,7 @@ def _tower_af(v: _TowerValues) -> PartText:
             r"\frac{AF}{\sin\hat{B}} = \frac{AB}{\sin\hat{F}}"
             r"\quad(\text{sine rule in } \triangle AFB)",
             rf"AF = \frac{{{d}\sin {beta}^\circ}}{{\sin {third}^\circ}} "
-            rf"= {af}\text{{ m}}",
+            rf"= {_dp2tex(af)}\text{{ m}}",
         ],
     )
 
@@ -673,8 +674,8 @@ def _tower_tf(v: _TowerValues) -> PartText:
     return PartText(
         r"Hence calculate the height $TF$ of the tower.",
         [
-            rf"TF = AF\tan {theta}^\circ = {af}\tan {theta}^\circ "
-            rf"= {tf}\text{{ m}}",
+            rf"TF = AF\tan {theta}^\circ = {_dp2tex(af)}\tan {theta}^\circ "
+            rf"= {_dp2tex(tf)}\text{{ m}}",
         ],
     )
 
@@ -893,7 +894,7 @@ def _s2p_simplify(v: _SumToProductValues) -> PartText:
     return PartText(
         rf"Hence simplify ${v.lhs_latex}$ to a product.",
         [
-            rf"A={v.a}x,\quad B={v.b}x",
+            rf"A={v.a if v.a != 1 else ''}x,\quad B={v.b if v.b != 1 else ''}x",
             rf"{v.lhs_latex}={v.simplified_latex}",
         ],
     )

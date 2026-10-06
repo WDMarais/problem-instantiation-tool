@@ -294,10 +294,14 @@ def test_the_prediction_memo_works_out_the_line_it_substitutes():
         (memo,) = next(
             sp for sp in template_regression_line(p).subparts if sp.part == "predict"
         ).memo_steps
-        a, sign, b, x, shown = re.fullmatch(
-            r"\\hat\{y\}\(\d+\) = (-?[\d.]+) ([+-]) ([\d.]+)\((\d+)\) = (-?[\d.]+)",
-            memo,
-        ).groups()
+        # numbers print with a decimal comma, braced for KaTeX: 45{,}05
+        num = r"(-?\d+(?:\{,\}\d+)?)"
+        a, sign, b, x, shown = (
+            g.replace("{,}", ".")
+            for g in re.fullmatch(
+                rf"\\hat\{{y\}}\(\d+\) = {num} ([+-]) {num}\((\d+)\) = {num}", memo
+            ).groups()
+        )
         b = Fraction(b) if sign == "+" else -Fraction(b)
         assert Fraction(a) + b * int(x) == Fraction(shown), (seed, memo)
         assert abs(Fraction(shown) - Fraction(str(p["prediction"]))) < 1, seed

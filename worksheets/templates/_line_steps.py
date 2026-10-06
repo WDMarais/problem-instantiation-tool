@@ -57,7 +57,14 @@ def intercept_memo(m, p) -> str:
 def line_memo(name: str | None, m, c) -> str:
     """name: y = mx + c (just y = mx + c when the line has no name)."""
     label = rf"{name}:\ " if name else ""
-    return rf"{label}y = {_coef(m)}x {_signed(c)}"
+    return rf"{label}y = {line_rhs(m, c)}"
+
+
+def line_rhs(m, c) -> str:
+    """mx + c as LaTeX, read as written: '3x - 2', '-x', '\\frac{1}{2}x + 4', '5'."""
+    if m == 0:
+        return sympy.latex(c)
+    return f"{_coef(m)}x {_signed(c)}" if c != 0 else f"{_coef(m)}x"
 
 
 def midpoint_memo(label: str, p, q) -> str:

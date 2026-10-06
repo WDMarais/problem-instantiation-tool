@@ -23,6 +23,7 @@ from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
+    _dp2tex,
     _par,
     _par_tex,
     _signed,
@@ -34,6 +35,7 @@ from worksheets.templates._line_steps import (
     intercept_memo,
     length_memo,
     line_memo,
+    line_rhs,
     on_line_memo,
     perpendicular_memo,
 )
@@ -185,8 +187,8 @@ def _srt_m(v: _SrtValues) -> PartText:
 
 
 def _srt_vr(v: _SrtValues) -> PartText:
-    vg_l, vc = sympy.latex(v.vg), v.vc
-    vr_eq = rf"y = {vg_l}x {'+' if vc >= 0 else '-'} {sympy.latex(abs(vc))}"
+    vg_l = sympy.latex(v.vg)
+    vr_eq = line_memo(None, v.vg, v.vc)
     return PartText(
         r"$V$ lies on $ST$ such that $VR \perp ST$. Determine the equation of "
         r"$VR$ in the form $y = mx + c$.",
@@ -199,14 +201,13 @@ def _srt_vr(v: _SrtValues) -> PartText:
 
 
 def _srt_v(v: _SrtValues) -> PartText:
-    gst, vg_l, vc, t = sympy.latex(v.grad_st), sympy.latex(v.vg), v.vc, v.t
+    st, vr = line_rhs(v.grad_st, v.t), line_rhs(v.vg, v.vc)
     vx_l, vy_l = sympy.latex(v.vx), sympy.latex(v.vy)
     return PartText(
         rf"Hence, show that the coordinates of $V$ are $({vx_l};{vy_l})$.",
         [
-            rf"ST:\ y = {gst}x + {t}",
-            rf"{gst}x + {t} = {vg_l}x {'+' if vc >= 0 else '-'} "
-            rf"{sympy.latex(abs(vc))} \Rightarrow V = ({vx_l};{vy_l})",
+            rf"ST:\ y = {st}",
+            rf"{st} = {vr} \Rightarrow V = ({vx_l};{vy_l})",
         ],
     )
 
@@ -487,7 +488,7 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
     a, r, ex, ey, cx = v.a, v.r, v.ex, v.ey, v.cx
     return ProblemCard(
         instruction=(
-            rf"$M$ is the centre of the circle $(x - {a})^2 + y^2 = {r * r}$. "
+            rf"$M$ is the centre of the circle ${_x_shift_sq(a)} + y^2 = {r * r}$. "
             rf"$E({ex};{ey})$ and $T$ are points on the circle. $EC$ is a tangent to "
             r"the circle at $E$ and cuts the $x$-axis at $D$. $MT$ is produced to "
             rf"meet the tangent at $C({cx};p)$."
@@ -523,6 +524,11 @@ class _CircleChainValues:
     ms: sympy.Expr  # MS in surd form
     region: str  # S lies "inside" / "outside" the new circle
     angle_etm: float  # ÊTM, in degrees
+
+
+def _x_shift_sq(a: int) -> str:
+    """(x − a)² as written: '(x - 3)^2', '(x + 2)^2', 'x^2'."""
+    return rf"(x {_signed(-a)})^2" if a else "x^2"
 
 
 def _circle_chain_values(params: dict) -> _CircleChainValues:
@@ -567,33 +573,31 @@ def _circle_chain_tangent(v: _CircleChainValues) -> PartText:
     return PartText(
         r"Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
         [
-            rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {a}}} = {sympy.latex(m_me)}"
+            rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {_par(a)}}} = {sympy.latex(m_me)}"
             rf"\Rightarrow m_{{EC}} = {m_l}",
             rf"{ey} = ({m_l})({ex}) + c \Rightarrow c = {c_l}",
-            rf"y = {m_l}x + {c_l}",
+            line_memo(None, v.m, v.c),
         ],
     )
 
 
 def _circle_chain_dm(v: _CircleChainValues) -> PartText:
     a = v.a
-    m_l, c_l = sympy.latex(v.m), sympy.latex(v.c)
     dxc_l, dm_l = sympy.latex(v.d_x), sympy.latex(v.dm)
     return PartText(
         r"Calculate the length of $DM$.",
         [
-            rf"y = 0:\ {m_l}x + {c_l} = 0 \Rightarrow D = ({dxc_l};0)",
-            rf"DM = \left|{a} - ({dxc_l})\right| = {dm_l}",
+            rf"y = 0:\ {line_rhs(v.m, v.c)} = 0 \Rightarrow D = ({dxc_l};0)",
+            rf"DM = \left|{a} - {_par_tex(v.d_x)}\right| = {dm_l}",
         ],
     )
 
 
 def _circle_chain_p(v: _CircleChainValues) -> PartText:
     cx, p = v.cx, v.p
-    m_l, c_l = sympy.latex(v.m), sympy.latex(v.c)
     return PartText(
         rf"$C({cx};p)$ lies on the tangent. Show that $p = {p}$.",
-        [rf"p = ({m_l})({cx}) + {c_l} = {p}"],
+        [on_line_memo("p", v.m, v.c, cx)],
     )
 
 
@@ -604,7 +608,7 @@ def _circle_chain_s(v: _CircleChainValues) -> PartText:
         r"$x_S < 0$.",
         [
             rf"\vec{{S}} = \vec{{E}} - \vec{{M}} + \vec{{C}} "
-            rf"= ({ex} - {a} + {_par(cx)};\ {ey} + {_par(p)})",
+            rf"= ({ex} - {_par(a)} + {_par(cx)};\ {ey} - 0 + {_par(p)})",
             rf"S = ({sx};{sy})",
         ],
     )
@@ -643,7 +647,7 @@ def _circle_chain_etm(v: _CircleChainValues) -> PartText:
             rf"{{|\vec{{ME}}||\vec{{MC}}|}} = "
             rf"\frac{{{dot}}}{{{r}\sqrt{{{wlen2}}}}}",
             rf"\hat{{ETM}} = \frac{{180^\circ - \hat{{EMT}}}}{{2}} "
-            rf"\approx {ang}^\circ",
+            rf"\approx {_dp2tex(ang)}^\circ",
         ],
     )
 
