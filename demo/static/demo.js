@@ -14,6 +14,8 @@ const views = [...document.querySelectorAll('button[data-view]')];
 const chooser = document.getElementById('choose');
 const chosen = document.getElementById('chosen');
 const menu = document.getElementById('menu');
+const slimDoc = document.getElementById('slim-doc');
+const more = document.getElementById('more');
 let doc = null;
 let seed = null;
 let view = 'one';
@@ -40,6 +42,7 @@ function show(nextDoc, nextSeed, nextView = view) {
   seedLabel.textContent = cls ? 'From student #' : 'Variant #';
   nextButton.textContent = cls ? 'New class set' : 'New variant';
   seedBox.value = seed;
+  slimDoc.innerHTML = `${chosen.innerHTML}<span class="slim-seed">${cls ? 'from ' : ''}#${id(seed)}</span>`;
   openLink.href = src;
   status.textContent = 'Generating…';
   frame.src = src;
@@ -94,6 +97,15 @@ async function copyList() {
   }
 }
 
+// Folded, the header is one line: what's shown, whose it is, and Print. A link to a
+// document opens folded (see the script in the page's head); More unfolds the rest.
+function setSlim(slim) {
+  document.documentElement.classList.toggle('slim', slim);
+  more.textContent = slim ? 'More' : 'Less';
+  more.setAttribute('aria-expanded', String(!slim));
+  if (slim) { setMenu(false); setBulk(false); }
+}
+
 function setMenu(open) {
   menu.hidden = !open;
   chooser.setAttribute('aria-expanded', String(open));
@@ -120,6 +132,7 @@ new ResizeObserver(measureBar).observe(toolbar);
 
 frame.addEventListener('load', () => { status.textContent = ''; fitSheet(); });
 chooser.addEventListener('click', () => setMenu(menu.hidden));
+more.addEventListener('click', () => setSlim(!document.documentElement.classList.contains('slim')));
 bulkOpen.addEventListener('click', () => setBulk(bulkPanel.hidden));
 bulkCount.addEventListener('change', bulkLinks);
 bulkCopy.addEventListener('click', copyList);
@@ -143,6 +156,7 @@ seedBox.addEventListener('change', () => {
 });
 document.getElementById('print').addEventListener('click', () => frame.contentWindow.print());
 
+setSlim(document.documentElement.classList.contains('slim'));
 const params = new URLSearchParams(location.search);
 const wanted = docs.find(b => b.dataset.doc === params.get('doc')) || docs[0];
 const s0 = Number(params.get('seed'));

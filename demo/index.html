@@ -7,6 +7,11 @@
 <!--preview-->
 <!--katex-style-->
 <link rel="stylesheet" href="/static/demo.css">
+<script>
+// a link to a document (a student's hand-out link, a shared page) opens on the page
+// itself, the header folded; folded here, before first paint, so it doesn't flash
+if (new URLSearchParams(location.search).has('doc')) document.documentElement.classList.add('slim');
+</script>
 </head>
 <body>
 <header class="masthead">
@@ -45,6 +50,8 @@
 </header>
 <main class="demo">
   <div class="toolbar" id="toolbar">
+    <p class="slim-title"><span class="slim-brand">Chunking Tools</span>
+       <span id="slim-doc"></span></p>
     <div class="choose">
       <button id="choose" type="button" aria-expanded="false" aria-controls="menu">
         <span id="chosen" class="chosen"></span><span class="caret" aria-hidden="true">▾</span>
@@ -85,6 +92,7 @@
       </div>
     </div>
     <a id="open" target="_blank" rel="noopener">Open<span class="long"> in new tab</span></a>
+    <button id="more" type="button" aria-expanded="false">More</button>
   </div>
   <iframe id="frame" title="Generated sheet or paper"></iframe>
 </main>

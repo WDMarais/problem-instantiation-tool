@@ -19,6 +19,7 @@ import html
 import importlib
 import json
 import re
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -78,6 +79,34 @@ def test_index_says_how_to_use_it_and_where_to_write():
     # the menu is a dropdown: closed until the chooser opens it
     assert 'aria-controls="menu"' in page
     assert re.search(r'<nav id="menu" class="picker"[^>]* hidden>', page)
+
+
+@needs_deno
+def test_the_papers_lead_the_menu_and_open_by_default():
+    # the first document in the menu is the one a bare / opens
+    page = client.get("/").text
+    first = re.search(r'data-doc="([^"]+)"', page)[1]
+    assert first == f"paper/{next(iter(PAPERS))}"
+
+
+@needs_deno
+def test_a_link_to_a_document_opens_with_the_header_folded():
+    # a hand-out link lands a student on their paper, not on the pitch and the
+    # teacher's controls; folding before first paint keeps the header from flashing
+    page = client.get("/").text
+    head = page.partition("</head>")[0]
+    assert re.search(r"<script>[^<]*\.has\('doc'\)[^<]*'slim'", head)
+    assert 'id="more"' in page and 'aria-expanded="false"' in page
+
+
+def test_the_folded_header_hides_everything_but_the_paper_and_print():
+    # a student can't swap their paper for another with one stray tap
+    css = (Path(__file__).parents[1] / "demo" / "static" / "demo.css").read_text()
+    rule = re.search(r"\.slim :is\(([^)]*)\)\s*\{\s*display: none", css)
+    assert rule, "no folded-header rule in demo.css"
+    hidden = {s.strip() for s in rule[1].split(",")}
+    for control in ("#next", ".view", ".seed", ".bulk", ".choose", "#open"):
+        assert control in hidden, control
 
 
 def _document(served: str) -> str:
