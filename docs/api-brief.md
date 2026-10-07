@@ -187,7 +187,11 @@ than forty rows of the same thing.
 
 ## Scope
 
-Audit the **flat library** — the individual problem types. We are building new
-compound questions (several sub-parts over one shared diagram or stem) on top of it at
-the moment, so those are moving under you; we will tell you which ids are in flight
-and worth skipping.
+Everything `/problems` lists is in scope: the single-part types and the
+**compounds**, which are several sub-parts over one shared stem or diagram (the ones
+with a non-empty `parts`). The compounds are most of what the exam papers are built
+from, so a compound with a non-empty `used_in` is a good place to start.
+
+On a compound, report per sub-part (the `part` field) and check that the parts agree
+with each other: a value found in one part and used in a later one should be the same
+value in both, and the sub-part marks should add up to the headline.
