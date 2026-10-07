@@ -421,11 +421,9 @@ def _class_set_page(
 # page is served locally.
 PUBLIC_URL = "https://demo.chunkingtools.com"
 
-PREVIEW_DESCRIPTION = (
-    "Grade 12 maths papers and sheets with new numbers every time, and a memo to "
-    "match: practise the method, not the answers. Print a class, and every student "
-    "gets their own version. No sign-up."
-)
+# A chat app shows about a line of title and two of description before its "…", so
+# the card says what the site is in those, and the details wait for the page.
+PREVIEW_DESCRIPTION = "Practise the method, not the answers."
 
 
 def _preview_tags(title: str, path: str) -> str:
@@ -468,7 +466,9 @@ def index() -> HTMLResponse:
         .replace("<!--menu-->", _menu_html())
         .replace(
             "<!--preview-->",
-            _preview_tags("Maths papers with new numbers every time", "/"),
+            _preview_tags(
+                "Gr 12 NSC Maths Papers - new numbers + memo every time", "/"
+            ),
         )
     )
 
