@@ -147,6 +147,25 @@ button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2p
     color: var(--accent); text-decoration: underline;
 }
 
+/* Folded: one line naming what's shown and whose it is, then Print and More. A
+   student opening their hand-out link gets their paper, not the teacher's controls. */
+.slim-title { display: none; }
+.slim .masthead, .slim .spacer { display: none; }
+.slim :is(.choose, .view, .seed, #next, .bulk, #open) { display: none; }
+.slim .slim-title {
+    display: flex; align-items: baseline; gap: 10px; flex: 1; min-width: 0;
+    white-space: nowrap; overflow: hidden;
+}
+.slim-brand {
+    font: 600 11px/1 var(--ui); letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--muted);
+}
+#slim-doc { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#slim-doc .doc-form, #slim-doc .doc-title { display: inline; font: inherit; }
+#slim-doc .doc-form .katex { font-size: 1.1em; }
+#slim-doc .doc-title { color: var(--muted); margin-left: 6px; }
+.slim-seed { margin-left: 8px; font-weight: 600; }
+
 /* A phone: the page scrolls as a whole, the toolbar stays reachable, and the sheet
    gets a full screen of its own below it. */
 @media (max-width: 760px) {
@@ -164,9 +183,17 @@ button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2p
     #choose { width: 100%; }
     .chosen { flex: 1; }
     .picker { width: 100%; max-height: 65vh; columns: 1; }
-    .seed input { width: 4.2em; }
+    /* four digits, without the spin arrows a finger can't use anyway */
+    .seed input { width: 3.9em; appearance: textfield; -moz-appearance: textfield; }
+    .seed input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .spacer, .status:empty { display: none; }
     .long { display: none; }
     /* scrolled down, the sticky toolbar and the frame fill the screen exactly */
     #frame { flex: none; height: calc(100svh - var(--bar, 110px)); }
+    /* folded, the bar and the frame are exactly the screen, so the page itself never
+       scrolls: a swipe on the sheet scrolls the sheet, and nothing waits above it */
+    html.slim, html.slim body { height: 100svh; overflow: hidden; }
+    .slim .toolbar { position: static; flex-wrap: nowrap; }
+    .slim #frame { flex: 1; height: auto; }
+    .slim .slim-brand, .slim #slim-doc .doc-title { display: none; }
 }

@@ -495,13 +495,8 @@ def _section(heading: str, tier: str, buttons: list[str]) -> str:
 
 @lru_cache(maxsize=1)
 def _menu_html() -> str:
-    parts = []
-    for heading, prefix, tier in _SHEET_SECTIONS:
-        buttons = []
-        for name in (n for n in SHEETS if n.startswith(prefix)):
-            data = _make_sheet(name)(seed=1)  # only its labels are used
-            buttons.append(_button(f"sheet/{name}", f"${data.form}$", data.title))
-        parts.append(_section(heading, tier, buttons))
+    # the papers lead: they are what most visitors came for, and the first document
+    # in the menu is the one a bare / opens
     papers = [
         _button(
             f"paper/{pid}",
@@ -510,5 +505,11 @@ def _menu_html() -> str:
         )
         for pid, spec in PAPERS.items()
     ]
-    parts.append(_section("Exam papers", _PAPER_TIER, papers))
+    parts = [_section("Exam papers", _PAPER_TIER, papers)]
+    for heading, prefix, tier in _SHEET_SECTIONS:
+        buttons = []
+        for name in (n for n in SHEETS if n.startswith(prefix)):
+            data = _make_sheet(name)(seed=1)  # only its labels are used
+            buttons.append(_button(f"sheet/{name}", f"${data.form}$", data.title))
+        parts.append(_section(heading, tier, buttons))
     return prerender_body("".join(parts))
