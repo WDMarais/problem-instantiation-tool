@@ -27,9 +27,10 @@ from fastapi.testclient import TestClient
 import demo.app as app_module
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
-from content.renderers.katex_static import _deno_bin
+from content.renderers.katex_static import _deno_bin, inline_style
 from demo.app import (
     _SHEET_SECTIONS,
+    KATEX_LINK,
     MAX_SEED,
     PRINT_MAX,
     UnknownTier,
@@ -111,16 +112,21 @@ def test_the_folded_header_hides_everything_but_the_paper_and_print():
 
 
 def _document(served: str) -> str:
-    """The served page with the site's own report form taken back off it.
+    """The served page with the site's own report form taken back off it, and the
+    KaTeX fonts it links put back inline.
 
-    The site adds that form to a document it serves; everything else about the page
-    has to be the generators' output, byte for byte.
+    The site adds that form to a document it serves, and links the fonts every page
+    shares; everything else about the page has to be the generators' output, byte
+    for byte.
     """
     before, form, after = served.partition(
         '<link rel="stylesheet" href="/static/report.css">'
     )
     assert form, "the served page carries no report form"
-    return before + after.partition("</script>")[2]
+    assert served.count(KATEX_LINK) == 1, "the served page doesn't link the fonts"
+    return (before + after.partition("</script>")[2]).replace(
+        KATEX_LINK, inline_style()
+    )
 
 
 @needs_deno
@@ -469,6 +475,63 @@ def test_a_class_set_is_reported_against_as_itself(reports, doc):
     body = {"doc": doc, "seed": 7, "question": "4.1", "text": "same for all four"}
     assert client.post("/report", json=body).status_code == 204
     assert _lines(reports)[0]["doc"] == doc
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/",
+        "/sheet/linear_balance?seed=7",
+        "/paper/2025_mj_p1?seed=7",
+        "/classset/paper/2025_mj_p1?seed=7",
+    ],
+)
+def test_a_served_page_links_the_fonts_rather_than_carrying_them(path):
+    # the fonts are most of a page's weight and the same on every page, so a reader
+    # downloads them once rather than with every variant
+    page = client.get(path).text
+    assert KATEX_LINK in page
+    assert "font/woff2;base64" not in page
+
+
+@needs_deno
+def test_the_linked_fonts_are_served_and_kept():
+    href = re.search(r'href="([^"]+)"', KATEX_LINK)[1]
+    css = client.get(href)
+    assert css.status_code == 200
+    assert css.headers["content-type"].startswith("text/css")
+    assert "immutable" in css.headers["cache-control"]
+    fonts = set(re.findall(r"url\((fonts/[^)]+\.woff2)\)", css.text))
+    assert len(fonts) > 10
+    for font in fonts:  # the stylesheet's own relative URLs, as a browser takes them
+        got = client.get(href.rsplit("/", 1)[0] + "/" + font)
+        assert got.status_code == 200, font
+        assert got.headers["content-type"] == "font/woff2"
+        assert "immutable" in got.headers["cache-control"]
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/static/katex/0.0.1/katex.css",  # a version other than the pinned one
+        "/static/katex/{v}/fonts/nope.woff2",
+        "/static/katex/{v}/fonts/..%2F..%2Fpackage.json",
+        "/static/katex/{v}/katex.js",
+    ],
+)
+def test_only_the_pinned_katex_stylesheet_and_fonts_are_served(path):
+    version = re.search(r"/static/katex/([^/]+)/", KATEX_LINK)[1]
+    assert client.get(path.format(v=version)).status_code == 404
+
+
+@needs_deno
+def test_a_rendered_document_still_carries_its_fonts():
+    # printed and saved copies stand alone: only the site links the fonts
+    spec = PAPERS["2025_mj_p1"]
+    doc = render_paper_html(spec, build_paper(spec, seed=7), seed=7)
+    assert inline_style() in doc and KATEX_LINK not in doc
 
 
 @needs_deno

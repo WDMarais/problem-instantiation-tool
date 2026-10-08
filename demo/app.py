@@ -33,6 +33,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from content.generators import SHEETS
+from content.renderers import katex_static
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import inline_style, prerender_body
 from content.sheet import CollapsedEx
@@ -54,6 +55,52 @@ _HERE = Path(__file__).parent
 
 log = logging.getLogger(__name__)
 app = FastAPI(title="problem-instantiation-tool demo", docs_url=None, redoc_url=None)
+
+
+# ── the KaTeX fonts, linked once rather than sent with every page ─────────────
+
+# A rendered document carries its fonts inline, so a printed or saved copy stands
+# alone; that is ~260 KB of a ~290 KB page, the same on every page. The site links
+# them instead, under the pinned version, so a reader's browser fetches them once
+# and keeps them across every variant and every paper.
+_KATEX = f"/static/katex/{katex_static.version()}"
+KATEX_LINK = f'<link rel="stylesheet" href="{_KATEX}/katex.css">'
+_KEEP = {"Cache-Control": "public, max-age=31536000, immutable"}
+
+
+class PageHasNoKatexStyle(RuntimeError):
+    """A rendered page doesn't carry the inline KaTeX style the site links instead."""
+
+
+def _linked_fonts(page: str) -> str:
+    style = inline_style()
+    if style not in page:
+        raise PageHasNoKatexStyle("the rendered page has no inline KaTeX style")
+    return page.replace(style, KATEX_LINK, 1)
+
+
+def _check_katex_version(version: str) -> None:
+    if version != katex_static.version():
+        raise HTTPException(404, f"no KaTeX {version!r} here")
+
+
+# declared before the /static mount, which would otherwise answer these paths
+@app.get("/static/katex/{version}/katex.css")
+def katex_css(version: str) -> Response:
+    _check_katex_version(version)
+    return Response(katex_static.stylesheet(), media_type="text/css", headers=_KEEP)
+
+
+@app.get("/static/katex/{version}/fonts/{name}")
+def katex_font(version: str, name: str) -> Response:
+    _check_katex_version(version)
+    try:
+        data = katex_static.font(name)
+    except katex_static.KatexFileNotFound as e:
+        raise HTTPException(404, str(e)) from None
+    return Response(data, media_type="font/woff2", headers=_KEEP)
+
+
 app.mount("/static", StaticFiles(directory=_HERE / "static"), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
@@ -160,7 +207,7 @@ def sheet(name: str, seed: Seed = None) -> Response:
     _check_sheet(name)
     if seed is None:
         return _pin(f"/sheet/{name}")
-    page = build_html(_make_sheet(name)(seed=seed))
+    page = _linked_fonts(build_html(_make_sheet(name)(seed=seed)))
     return HTMLResponse(_with_report_form(page, f"sheet/{name}", seed))
 
 
@@ -178,6 +225,7 @@ def paper(pid: str, seed: Seed = None, memo: MemoSetting = "1") -> Response:
     page = render_paper_html(
         spec, rendered, seed=seed, memo=memo != "0", questions=memo != "only"
     )
+    page = _linked_fonts(page)
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
 
 
@@ -449,8 +497,8 @@ def _class_set_page(
             f"A class set: {len(seeds)} students, their own numbers",
             f"/classset/{doc}?seed={seeds[0]}",
         )
-        + f"{inline_style()}"
-        '<link rel="stylesheet" href="/static/classset.css">'
+        + KATEX_LINK
+        + '<link rel="stylesheet" href="/static/classset.css">'
         f"</head><body>{prerender_body(content)}</body></html>"
     )
     # reported against as a set, from the student it starts at
@@ -505,7 +553,7 @@ def index() -> HTMLResponse:
     # with the code, which a reload restarts anyway.
     page = (_HERE / "index.html").read_text(encoding="utf-8")
     return HTMLResponse(
-        page.replace("<!--katex-style-->", inline_style())
+        page.replace("<!--katex-style-->", KATEX_LINK)
         .replace("<!--menu-->", _menu_html())
         .replace(
             "<!--preview-->",

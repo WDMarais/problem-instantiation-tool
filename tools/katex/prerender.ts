@@ -11,6 +11,10 @@
 //       → prints the rendered-HTML array (order preserved). A tex that fails
 //         comes back as a "KaTeX FAIL:" marker so the Python caller can raise.
 //
+//   deno run ... prerender.ts dist
+//       → prints the package's dist directory, where the stylesheet and fonts
+//         are, for a site that serves them as files rather than inlining them.
+//
 // createRequire resolves a real filesystem path into the Deno-materialised
 // node_modules, so the CSS + fonts read with plain Deno.readFile — no unstable
 // import attributes, no vendored assets.
@@ -66,7 +70,9 @@ if (mode === "style") {
 } else if (mode === "render") {
   const input = await new Response(Deno.stdin.readable).text();
   await Deno.stdout.write(enc.encode(JSON.stringify(renderJobs(JSON.parse(input)))));
+} else if (mode === "dist") {
+  await Deno.stdout.write(enc.encode(distDir));
 } else {
-  console.error("usage: prerender.ts style|render");
+  console.error("usage: prerender.ts style|render|dist");
   Deno.exit(2);
 }
