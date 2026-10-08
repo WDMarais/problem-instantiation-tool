@@ -154,7 +154,17 @@ seedBox.addEventListener('change', () => {
   if (validSeed(s)) show(doc, s);
   else seedBox.value = seed;
 });
-document.getElementById('print').addEventListener('click', () => frame.contentWindow.print());
+// Facebook's and Instagram's built-in browsers ignore print(), so the button would
+// do nothing at all; there, say how to get to a browser that prints
+const inApp = /FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent);
+document.getElementById('print').addEventListener('click', () => {
+  if (inApp) {
+    alert("Facebook's built-in browser can't print. Tap ⋯ (top right) and choose "
+      + "Open in browser, then Print from there.");
+  } else {
+    frame.contentWindow.print();
+  }
+});
 
 setSlim(document.documentElement.classList.contains('slim'));
 const params = new URLSearchParams(location.search);
