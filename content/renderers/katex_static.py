@@ -8,11 +8,13 @@ which is the single place that touches KaTeX — pinned in ``tools/katex/deno.js
 as ``npm:katex@0.16.11``. Nothing is vendored or committed; Deno resolves the
 pinned package into a gitignored ``node_modules`` on first run.
 
-Two entry points:
+Entry points:
 
 - :func:`inline_style` — the KaTeX stylesheet with every font embedded as a
   base64 ``woff2`` data URI, wrapped in ``<style>``. Drop into ``<head>`` in
   place of the CDN ``<link>``/``<script>`` block.
+- :func:`stylesheet` / :func:`font` — the same stylesheet and fonts as files, for
+  a site that links them once rather than sending them with every page.
 - :func:`prerender_body` — replace each math span in a body HTML string with
   static KaTeX markup, rendered in one Deno call.
 
@@ -69,6 +71,43 @@ def _deno(mode: str, stdin: str | None = None) -> str:
 def inline_style() -> str:
     """The KaTeX CSS with fonts inlined as base64 woff2, as a ``<style>`` tag."""
     return _deno("style")
+
+
+# ── the same stylesheet and fonts as files, for a site to link and cache ──────
+
+
+class KatexFileNotFound(LookupError):
+    """A KaTeX file was asked for that the pinned package doesn't ship."""
+
+
+@lru_cache(maxsize=1)
+def version() -> str:
+    """The pinned KaTeX version, from ``tools/katex/deno.json``."""
+    pin = json.loads(_CONFIG.read_text(encoding="utf-8"))["imports"]["katex"]
+    return pin.rpartition("@")[2]
+
+
+@lru_cache(maxsize=1)
+def _dist() -> Path:
+    return Path(_deno("dist"))
+
+
+def stylesheet() -> bytes:
+    """The KaTeX stylesheet, naming its fonts as ``fonts/<name>`` beside it."""
+    return (_dist() / "katex.min.css").read_bytes()
+
+
+@lru_cache(maxsize=1)
+def _fonts() -> dict[str, Path]:
+    return {p.name: p for p in (_dist() / "fonts").glob("*.woff2")}
+
+
+def font(name: str) -> bytes:
+    """One of the pinned package's woff2 fonts, looked up by name, never as a path."""
+    try:
+        return _fonts()[name].read_bytes()
+    except KeyError:
+        raise KatexFileNotFound(f"KaTeX {version()} has no font {name!r}") from None
 
 
 def prerender_body(html: str) -> str:
