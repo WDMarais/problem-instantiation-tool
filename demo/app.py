@@ -164,12 +164,12 @@ def sheet(name: str, seed: Seed = None) -> Response:
 
 
 @app.get("/paper/{pid}")
-def paper(pid: str, seed: Seed = None) -> Response:
+def paper(pid: str, seed: Seed = None, memo: bool = True) -> Response:
     spec = _paper_spec(pid)
     if seed is None:
         return _pin(f"/paper/{pid}")
     rendered = _build_paper(pid, spec, seed)
-    page = render_paper_html(spec, rendered, seed=seed)
+    page = render_paper_html(spec, rendered, seed=seed, memo=memo)
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
 
 

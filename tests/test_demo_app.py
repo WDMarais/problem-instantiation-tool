@@ -140,6 +140,20 @@ def test_paper_is_the_generators_own_output():
 
 
 @needs_deno
+def test_a_paper_handed_out_before_its_memo_carries_none():
+    # a teacher hands the papers out first and the memo later: the same paper, the
+    # memo section and its tab left off
+    whole = client.get("/paper/2025_mj_p1", params={"seed": 7}).text
+    held = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": 0}).text
+    assert 'id="memo"' in whole and 'data-target="memo"' in whole
+    assert 'id="memo"' not in held and 'data-target="memo"' not in held
+    assert "Marking Memorandum" not in held
+    # every question is still there, word for word
+    question = re.compile(r'<section class="qsection" id="q.*?</section>', re.S)
+    assert question.findall(held) == question.findall(whole)
+
+
+@needs_deno
 def test_class_set_is_consecutive_students_wrapping_past_the_last_id():
     page = client.get("/classset/sheet/linear_balance", params={"seed": MAX_SEED - 1})
     assert page.status_code == 200

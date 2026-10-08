@@ -778,7 +778,11 @@ def _html_document(
 
 
 def render_paper_html(
-    spec: PaperSpec, rendered: list[RenderedSlot], *, seed: int | None = None
+    spec: PaperSpec,
+    rendered: list[RenderedSlot],
+    *,
+    seed: int | None = None,
+    memo: bool = True,
 ) -> str:
     # One continuous document: masthead, then a section per question, then the
     # memo. Native paged media (print) or the notebook tabs (screen) decide how
@@ -787,12 +791,14 @@ def render_paper_html(
     nav_links = [
         f'<a href="#q{head}" data-target="q{head}">Q{head}</a>' for head, _ in sections
     ]
-    nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
+    # without its memo, for a paper handed out before the memo is released
+    if memo:
+        nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
     nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
     doc = (
         f'<div class="doc">{_masthead_html(spec, seed=seed)}'
         f"{''.join(html for _, html in sections)}"
-        f"{_memo_section_html(rendered, seed=seed)}</div>"
+        f"{_memo_section_html(rendered, seed=seed) if memo else ''}</div>"
     )
     return _html_document(spec.title, nav + doc, script=_TABS_JS)
 
