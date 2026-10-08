@@ -24,6 +24,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+import demo.app as app_module
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import _deno_bin
@@ -354,6 +355,52 @@ def test_a_report_records_the_variant_it_is_about(reports):
     # doc and seed are what make it replayable: they regenerate that exact page
     assert {k: recorded[k] for k in sent} == sent
     assert recorded["at"].endswith("+00:00")
+
+
+@pytest.fixture
+def pushes(monkeypatch):
+    """Catch the phone pushes a report sends, rather than posting them to ntfy."""
+    sent = []
+    monkeypatch.setattr(app_module, "_post", lambda req: sent.append(req))
+    return sent
+
+
+def test_a_report_pushes_to_the_phone_with_a_link_to_its_page(
+    reports, pushes, monkeypatch
+):
+    monkeypatch.setenv("PIT_NTFY_TOPIC", "pit-test-topic")
+    sent = {"doc": "paper/2025_mj_p1", "seed": 412, "question": "1.1.1", "text": "hi"}
+    assert client.post("/report", json=sent).status_code == 204
+    (req,) = pushes
+    assert req.full_url == "https://ntfy.sh/pit-test-topic"
+    assert req.data.decode() == "hi"
+    assert "Q1.1.1" in req.headers["Title"] and "#0412" in req.headers["Title"]
+    assert req.headers["Click"] == (
+        "https://demo.chunkingtools.com/paper/2025_mj_p1?seed=412"
+    )
+    assert len(_lines(reports)) == 1  # the file is the record; the push is a nudge
+
+
+def test_without_a_topic_a_report_is_only_recorded(reports, pushes, monkeypatch):
+    monkeypatch.delenv("PIT_NTFY_TOPIC", raising=False)
+    sent = {"doc": "paper/2025_mj_p1", "seed": 412, "text": "hi"}
+    assert client.post("/report", json=sent).status_code == 204
+    assert pushes == [] and len(_lines(reports)) == 1
+
+
+def test_a_failed_push_still_records_the_report_and_says_so(
+    reports, monkeypatch, caplog
+):
+    def down(req):
+        raise OSError("ntfy unreachable")
+
+    monkeypatch.setattr(app_module, "_post", down)
+    monkeypatch.setenv("PIT_NTFY_TOPIC", "pit-test-topic")
+    sent = {"doc": "paper/2025_mj_p1", "seed": 412, "text": "hi"}
+    with caplog.at_level("ERROR"):
+        assert client.post("/report", json=sent).status_code == 204
+    assert len(_lines(reports)) == 1
+    assert "ntfy unreachable" in caplog.text
 
 
 def test_reports_accumulate_rather_than_replace(reports):

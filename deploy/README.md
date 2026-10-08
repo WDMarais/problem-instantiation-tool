@@ -88,6 +88,19 @@ says the route is wired and shut, and needs no secret to verify. `503` there mea
 tokens never reached the service. The brief handed to whoever uses it is
 `docs/api-brief.md`.
 
+## Hearing about a report
+
+A reader's "Something wrong here?" is appended to `/var/lib/pit-demo/reports.jsonl`
+(`box.py reports` lists them), and, if `PIT_NTFY_TOPIC` is set in `box.env`, pushed to
+any phone subscribed to that topic in the ntfy app, with a tap through to the page.
+The file is the record; the push is a nudge, and one that fails is logged, not raised.
+
+```bash
+python3 -c "import secrets; print('pit-' + secrets.token_urlsafe(16))"  # the topic
+# add PIT_NTFY_TOPIC="<topic>" to the box's box.env, subscribe in the app, then:
+ssh pit 'sudo systemctl restart pit-demo'
+```
+
 ## What runs by itself
 
 - `certbot.timer` renews the certificate and reloads nginx through the deploy hook.
