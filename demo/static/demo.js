@@ -19,8 +19,10 @@ const more = document.getElementById('more');
 let doc = null;
 let seed = null;
 let view = 'one';
-// a paper handed out before its memo is released: the address carries memo=0
-let withMemo = true;
+// a paper with its memo ('1'), handed out before the memo is released ('0'), or
+// the memo alone, sent afterwards ('only'): the address carries memo= unless '1'
+const MEMO_SETTINGS = ['1', '0', 'only'];
+let memo = '1';
 
 const validSeed = s => Number.isInteger(s) && s >= 1 && s <= MAX_SEED;
 
@@ -35,8 +37,8 @@ function show(nextDoc, nextSeed, nextView = view) {
   seed = nextSeed;
   view = nextView;
   const cls = view === 'class';
-  const held = !withMemo && doc.startsWith('paper/');
-  const src = cls ? `/classset/${doc}?seed=${seed}` : `/${doc}?seed=${seed}${held ? '&memo=0' : ''}`;
+  const memoArg = memo !== '1' && doc.startsWith('paper/') ? `&memo=${memo}` : '';
+  const src = cls ? `/classset/${doc}?seed=${seed}` : `/${doc}?seed=${seed}${memoArg}`;
   docs.forEach(b => b.setAttribute('aria-current', String(b.dataset.doc === doc)));
   // the chooser names what's shown, in the menu's own (already typeset) words
   chosen.innerHTML = docs.find(b => b.dataset.doc === doc).innerHTML;
@@ -45,7 +47,8 @@ function show(nextDoc, nextSeed, nextView = view) {
   seedLabel.textContent = cls ? 'From student #' : 'Variant #';
   nextButton.textContent = cls ? 'New class set' : 'New variant';
   seedBox.value = seed;
-  slimDoc.innerHTML = `${chosen.innerHTML}<span class="slim-seed">${cls ? 'from ' : ''}#${id(seed)}</span>`;
+  const memoOnly = memoArg === '&memo=only' ? ' memo' : '';
+  slimDoc.innerHTML = `${chosen.innerHTML}<span class="slim-seed">${cls ? 'from ' : ''}#${id(seed)}${memoOnly}</span>`;
   openLink.href = src;
   status.textContent = 'Generating…';
   frame.src = src;
@@ -53,7 +56,7 @@ function show(nextDoc, nextSeed, nextView = view) {
   bulk.hidden = !doc.startsWith('paper/');
   setBulk(false);
   bulkLinks();
-  history.replaceState(null, '', `?doc=${doc}&seed=${seed}${cls ? '&view=class' : ''}${held ? '&memo=0' : ''}`);
+  history.replaceState(null, '', `?doc=${doc}&seed=${seed}${cls ? '&view=class' : ''}${memoArg}`);
 }
 
 const bulk = document.getElementById('bulk');
@@ -63,6 +66,7 @@ const bulkCount = document.getElementById('bulk-count');
 const bulkList = document.getElementById('bulk-list');
 const bulkCopy = document.getElementById('bulk-copy');
 const bulkMemo = document.getElementById('bulk-memo');
+const bulkMemoCopy = document.getElementById('bulk-memo-copy');
 const CLASS_MAX = 60;
 // printed together, a whole class is more than a modest machine can lay out
 const PRINT_MAX = 5;
@@ -79,32 +83,38 @@ function bulkLinks() {
   const n = Math.min(CLASS_MAX, Math.max(1, Math.round(Number(bulkCount.value)) || 30));
   bulkCount.value = n;
   const students = Array.from({ length: n }, (_, i) => (seed - 1 + i) % MAX_SEED + 1);
-  // without the memo now, the same list with it ticked is the memo, sent later
-  const memoOff = bulkMemo.checked ? '' : '&memo=0';
-  bulkList.value = students
-    .map(s => `#${id(s)}  ${location.origin}/?doc=${doc}&seed=${s}${memoOff}`)
+  const list = arg => students
+    .map(s => `#${id(s)}  ${location.origin}/?doc=${doc}&seed=${s}${arg}`)
     .join('\n');
+  // held back, the memos are a second list, copied now and sent when it's time
+  bulkList.value = list(bulkMemo.checked ? '' : '&memo=0');
+  memoList = list('&memo=only');
+  bulkMemoCopy.hidden = bulkMemo.checked;
+  bulkMemoCopy.textContent = 'Copy memo list, for later';
   document.getElementById('bulk-about').textContent = bulkMemo.checked
     ? `A link for each student, from #${id(seed)} on, to their own paper with its `
       + 'memo at the end. Send each student theirs, or paste the list into the class group.'
     : `A link for each student, from #${id(seed)} on, to their own paper, without `
-      + 'its memo. When it is time for the memo, tick the box and send the new list: '
-      + 'the same papers, with the memo at the end.';
+      + 'its memo. Copy the memo list too and keep it: send it when the papers are done, '
+      + 'and each student gets just their own memo.';
   bulkCopy.textContent = 'Copy list';
   const base = `/print/${doc}?seed=${seed}&count=${Math.min(n, PRINT_MAX)}`;
   document.getElementById('bulk-papers').href = `${base}&copy=paper`;
   document.getElementById('bulk-memos').href = `${base}&copy=memo`;
 }
 
-async function copyList() {
+let memoList = '';
+
+async function copyList(text, button) {
   try {
-    await navigator.clipboard.writeText(bulkList.value);
-    bulkCopy.textContent = 'Copied';
+    await navigator.clipboard.writeText(text);
+    button.textContent = 'Copied';
   } catch {
-    // no clipboard access (an old browser, or not https): leave it selected to copy
+    // no clipboard access (an old browser, or not https): show it, selected to copy
+    bulkList.value = text;
     bulkList.focus();
     bulkList.select();
-    bulkCopy.textContent = 'Selected: copy it';
+    button.textContent = 'Selected: copy it';
   }
 }
 
@@ -147,7 +157,8 @@ more.addEventListener('click', () => setSlim(!document.documentElement.classList
 bulkOpen.addEventListener('click', () => setBulk(bulkPanel.hidden));
 bulkCount.addEventListener('change', bulkLinks);
 bulkMemo.addEventListener('change', bulkLinks);
-bulkCopy.addEventListener('click', copyList);
+bulkCopy.addEventListener('click', () => copyList(bulkList.value, bulkCopy));
+bulkMemoCopy.addEventListener('click', () => copyList(memoList, bulkMemoCopy));
 document.addEventListener('click', e => {
   if (!menu.hidden && !menu.contains(e.target) && !chooser.contains(e.target)) setMenu(false);
   if (!bulkPanel.hidden && !bulk.contains(e.target)) setBulk(false);
@@ -182,7 +193,7 @@ setSlim(document.documentElement.classList.contains('slim'));
 const params = new URLSearchParams(location.search);
 const wanted = docs.find(b => b.dataset.doc === params.get('doc')) || docs[0];
 const s0 = Number(params.get('seed'));
-withMemo = params.get('memo') !== '0';
+memo = MEMO_SETTINGS.includes(params.get('memo')) ? params.get('memo') : '1';
 show(
   wanted.dataset.doc,
   validSeed(s0) ? s0 : randomSeed(),
