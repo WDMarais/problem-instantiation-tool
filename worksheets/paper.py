@@ -474,6 +474,10 @@ body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a;
           text-decoration: none; color: #333; padding: 3px 10px;
           border: 1px solid #ccc; border-radius: 4px; }
 .qnav a.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+/* on a phone the tabs are one dropdown (added by the tabs script), not two rows */
+.qnav select { display: none; font: 11pt 'Segoe UI', system-ui, sans-serif;
+               padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px;
+               background: #fff; color: #1a1a1a; }
 body.tabbed .qsection { display: none; }
 body.tabbed .qsection.active { display: block; }
 
@@ -529,6 +533,8 @@ body.tabbed .qsection.active { display: block; }
     .slot.depth-3 { margin-left: 3mm; }
     .slot-graph svg { max-width: 100%; height: auto; }
     .memo-row { padding: 1.5mm 20mm 1.5mm 11mm; }
+    .qnav.has-select a { display: none; }
+    .qnav.has-select select { display: block; }
 }
 
 /* print / PDF: native paged media owns the breaks — one question per page,
@@ -593,8 +599,21 @@ _TABS_JS = """
   if (!nav || !secs.length) return;
   var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
   document.body.classList.add('tabbed');
+  // the same tabs as one dropdown, which a narrow screen shows instead of the row
+  var pick = document.createElement('select');
+  pick.setAttribute('aria-label', 'Question');
+  links.forEach(function (a) {
+    var o = document.createElement('option');
+    o.value = a.getAttribute('data-target');
+    o.textContent = a.textContent.replace(/^Q/, 'Question ');
+    pick.appendChild(o);
+  });
+  pick.addEventListener('change', function () { show(pick.value); });
+  nav.appendChild(pick);
+  nav.classList.add('has-select');
   function show(id) {
     if (!secs.some(function (s) { return s.id === id; })) id = secs[0].id;
+    pick.value = id;
     secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
     links.forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-target') === id);
