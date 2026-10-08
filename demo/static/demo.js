@@ -67,7 +67,9 @@ const bulkList = document.getElementById('bulk-list');
 const bulkCopy = document.getElementById('bulk-copy');
 const bulkMemo = document.getElementById('bulk-memo');
 const bulkMemoCopy = document.getElementById('bulk-memo-copy');
+const bulkNames = document.getElementById('bulk-names');
 const CLASS_MAX = 60;
+let typedCount = 30;
 // printed together, a whole class is more than a modest machine can lay out
 const PRINT_MAX = 5;
 
@@ -78,13 +80,31 @@ function setBulk(open) {
 
 const id = s => String(s).padStart(4, '0');
 
+// A pasted class list: a name a line, blank lines dropped, a spreadsheet's columns
+// joined by a space. The names only label the copied lists; no link carries one.
+function classList() {
+  return bulkNames.value.split('\n')
+    .map(line => line.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+
 // one link per student, down the class list from this one, wrapping past the last ID
 function bulkLinks() {
-  const n = Math.min(CLASS_MAX, Math.max(1, Math.round(Number(bulkCount.value)) || 30));
+  const pasted = classList();
+  const names = pasted.slice(0, CLASS_MAX);
+  // a class list sets the count; without one, the box does, as last typed
+  bulkCount.disabled = names.length > 0;
+  if (!names.length) {
+    typedCount = Math.min(CLASS_MAX, Math.max(1, Math.round(Number(bulkCount.value)) || 30));
+  }
+  const n = names.length || typedCount;
   bulkCount.value = n;
   const students = Array.from({ length: n }, (_, i) => (seed - 1 + i) % MAX_SEED + 1);
   const list = arg => students
-    .map(s => `#${id(s)}  ${location.origin}/?doc=${doc}&seed=${s}${arg}`)
+    .map((s, i) => {
+      const link = `${location.origin}/?doc=${doc}&seed=${s}${arg}`;
+      return names.length ? `${names[i]} — #${id(s)} — ${link}` : `#${id(s)}  ${link}`;
+    })
     .join('\n');
   // held back, the memos are a second list, copied now and sent when it's time
   bulkList.value = list(bulkMemo.checked ? '' : '&memo=0');
@@ -97,6 +117,10 @@ function bulkLinks() {
     : `A link for each student, from #${id(seed)} on, to their own paper, without `
       + 'its memo. Copy the memo list too and keep it: send it when the papers are done, '
       + 'and each student gets just their own memo.';
+  if (pasted.length > CLASS_MAX) {
+    document.getElementById('bulk-about').textContent +=
+      ` Only the first ${CLASS_MAX} names have links: a list holds ${CLASS_MAX} at most.`;
+  }
   bulkCopy.textContent = 'Copy list';
   const base = `/print/${doc}?seed=${seed}&count=${Math.min(n, PRINT_MAX)}`;
   document.getElementById('bulk-papers').href = `${base}&copy=paper`;
@@ -157,6 +181,11 @@ more.addEventListener('click', () => setSlim(!document.documentElement.classList
 bulkOpen.addEventListener('click', () => setBulk(bulkPanel.hidden));
 bulkCount.addEventListener('change', bulkLinks);
 bulkMemo.addEventListener('change', bulkLinks);
+bulkNames.addEventListener('input', () => {
+  // the box shows the list's length while there is one; cleared, the typed count returns
+  if (!classList().length) bulkCount.value = typedCount;
+  bulkLinks();
+});
 bulkCopy.addEventListener('click', () => copyList(bulkList.value, bulkCopy));
 bulkMemoCopy.addEventListener('click', () => copyList(memoList, bulkMemoCopy));
 document.addEventListener('click', e => {

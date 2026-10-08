@@ -138,6 +138,11 @@ button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2p
     font: 12px/1.4 ui-monospace, monospace; padding: 4px 6px;
     border: 1px solid #ccc; border-radius: 4px;
 }
+.bulk-names-box { margin-top: 6px; }
+.bulk-names-box summary { cursor: pointer; color: var(--accent); width: max-content; }
+.bulk-names-box textarea { margin-top: 6px; white-space: pre-wrap; }
+.bulk-names-box p { margin: 4px 0 0; font-size: 0.9em; }
+.bulk-panel input:disabled { color: var(--faint); background: #f3f3f3; }
 .bulk-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .toolbar #bulk-memo-copy { color: var(--accent); background: #fff; }
 .toolbar #bulk-memo-copy[hidden] { display: none; }

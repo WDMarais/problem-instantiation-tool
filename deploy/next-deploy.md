@@ -1,7 +1,7 @@
 # Next deploy: what to check
 
-What is deployed but not yet looked at, and what to look at. Delete the lines as they
-are checked, and the file when it's empty.
+What still needs a look once it is live; the lines marked "not yet deployed" wait for
+the next deploy. Delete the lines as they are checked, and the file when it's empty.
 
 ## Look at, on the phone
 
@@ -19,3 +19,6 @@ are checked, and the file when it's empty.
 - **Linked fonts** (720fc78): the maths looks as before, on the phone and in a printed
   PDF, and Next loads a new variant noticeably faster. (Size and caching checked live
   2026-10-08: a paper is 55 KB over the wire, was 327 KB.)
+- **Names on the hand-out list** (not yet deployed): in Hand out a class, "Add names", paste a few names;
+  the count follows the list, each line reads `Name — #NNNN — link`, the memo list too,
+  and clearing the names brings back the typed count.

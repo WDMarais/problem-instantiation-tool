@@ -33,7 +33,8 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
           student their own number and print their page from it.</li>
       <li><b>Hand out a class</b>, on an exam paper, lists a link for each student
           to their own paper, with their own numbers and ID and its memo at the
-          end, or without it and a second list of memos to send later. Copy the list into the class
+          end, or without it and a second list of memos to send later. Paste in the
+          class list to put a name on each link. Copy the list into the class
           group, or send each student theirs.
           Up to five papers, or their memos, also print together.</li>
       <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
@@ -80,6 +81,14 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
       <div id="bulk-panel" class="bulk-panel" hidden>
         <label>Students <input id="bulk-count" type="number" min="1" max="60"
                value="30" inputmode="numeric"></label>
+        <details class="bulk-names-box">
+          <summary>Add names</summary>
+          <textarea id="bulk-names" rows="4" spellcheck="false"
+                    aria-label="Class list, one name per line"
+                    placeholder="Paste the class list, one name per line"></textarea>
+          <p>Each link gets a name, in this order. The names stay on this page:
+             they aren't sent anywhere or kept.</p>
+        </details>
         <label><input id="bulk-memo" type="checkbox" checked> Memo at the end of
                each paper</label>
         <p id="bulk-about"></p>
