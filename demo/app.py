@@ -16,12 +16,13 @@ import json
 import logging
 import os
 import random
+import urllib.request
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
 from fastapi.responses import (
     HTMLResponse,
     PlainTextResponse,
@@ -220,8 +221,41 @@ class Report(BaseModel):
     text: str = Field(min_length=1, max_length=REPORT_TEXT_MAX)
 
 
+def _post(req: urllib.request.Request) -> None:
+    with urllib.request.urlopen(req, timeout=10):
+        pass
+
+
+def _push(report: Report) -> None:
+    """Tell the phone subscribed to ``PIT_NTFY_TOPIC`` that a report came in.
+
+    A nudge, not the record: the report is already in the file, so a push that
+    fails is logged at ERROR rather than raised at a reader whose report is safe.
+    The topic name is the only secret, so it lives in box.env with the tokens.
+    """
+    topic = os.environ.get("PIT_NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    question = f" Q{report.question}" if report.question else ""
+    req = urllib.request.Request(
+        f"https://ntfy.sh/{topic}",
+        data=report.text.encode("utf-8"),
+        headers={
+            # http.client sends headers as Latin-1: keep the title plain ASCII
+            "Title": f"Report: {report.doc} #{report.seed:04d}{question}",
+            "Click": f"{PUBLIC_URL}/{report.doc}?seed={report.seed}",
+            "Tags": "memo",
+        },
+        method="POST",
+    )
+    try:
+        _post(req)
+    except OSError as e:
+        log.error("report push to ntfy failed (the report is recorded): %s", e)
+
+
 @app.post("/report")
-def report(report: Report) -> Response:
+def report(report: Report, background: BackgroundTasks) -> Response:
     """Record a report against the exact variant it is about.
 
     The seed is the point: doc and seed regenerate that page down to the numbers,
@@ -238,6 +272,8 @@ def report(report: Report) -> Response:
     # once could interleave.
     with path.open("a", encoding="utf-8") as file:
         file.write(line + "\n")
+    # after the response: the reader isn't kept waiting on ntfy
+    background.add_task(_push, report)
     return Response(status_code=204)
 
 
