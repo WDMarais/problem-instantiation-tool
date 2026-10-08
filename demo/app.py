@@ -164,13 +164,20 @@ def sheet(name: str, seed: Seed = None) -> Response:
     return HTMLResponse(_with_report_form(page, f"sheet/{name}", seed))
 
 
+# a paper with its memo at the end; without it, handed out before the memo is
+# released; or the memo alone, sent once the papers are written
+MemoSetting = Literal["1", "0", "only"]
+
+
 @app.get("/paper/{pid}")
-def paper(pid: str, seed: Seed = None, memo: bool = True) -> Response:
+def paper(pid: str, seed: Seed = None, memo: MemoSetting = "1") -> Response:
     spec = _paper_spec(pid)
     if seed is None:
         return _pin(f"/paper/{pid}")
     rendered = _build_paper(pid, spec, seed)
-    page = render_paper_html(spec, rendered, seed=seed, memo=memo)
+    page = render_paper_html(
+        spec, rendered, seed=seed, memo=memo != "0", questions=memo != "only"
+    )
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
 
 

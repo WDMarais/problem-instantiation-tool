@@ -155,6 +155,22 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
 
 
 @needs_deno
+def test_the_memo_sent_later_is_the_memo_alone():
+    # sent once the papers are written: the memo, without the paper again
+    whole = client.get("/paper/2025_mj_p1", params={"seed": 7}).text
+    memo = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": "only"}).text
+    section = re.compile(r'<section class="qsection" id="memo">.*?</section>', re.S)
+    assert section.findall(memo) == section.findall(whole) != []
+    assert '<section class="qsection" id="q' not in memo
+    assert "Paper #0007" in memo  # still says whose it is
+
+
+def test_a_memo_setting_that_is_not_one_is_refused():
+    page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": "maybe"})
+    assert page.status_code == 422
+
+
+@needs_deno
 def test_class_set_is_consecutive_students_wrapping_past_the_last_id():
     page = client.get("/classset/sheet/linear_balance", params={"seed": MAX_SEED - 1})
     assert page.status_code == 200

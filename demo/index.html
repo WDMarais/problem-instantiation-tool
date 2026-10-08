@@ -33,7 +33,7 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
           student their own number and print their page from it.</li>
       <li><b>Hand out a class</b>, on an exam paper, lists a link for each student
           to their own paper, with their own numbers and ID and its memo at the
-          end, or without the memo, to send later. Copy the list into the class
+          end, or without it and a second list of memos to send later. Copy the list into the class
           group, or send each student theirs.
           Up to five papers, or their memos, also print together.</li>
       <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
@@ -86,6 +86,7 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
         <textarea id="bulk-list" readonly rows="6" aria-label="Links, one per student"></textarea>
         <div class="bulk-links">
           <button id="bulk-copy" type="button">Copy list</button>
+          <button id="bulk-memo-copy" type="button" hidden>Copy memo list, for later</button>
         </div>
         <p class="few">Printing for them? The first five print together:
            <a id="bulk-papers" target="_blank" rel="noopener">papers</a> ·

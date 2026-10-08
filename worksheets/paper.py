@@ -783,15 +783,18 @@ def render_paper_html(
     *,
     seed: int | None = None,
     memo: bool = True,
+    questions: bool = True,
 ) -> str:
     # One continuous document: masthead, then a section per question, then the
     # memo. Native paged media (print) or the notebook tabs (screen) decide how
     # this flow is chunked — the renderer never estimates a single height.
-    sections = _question_sections(rendered)
+    # a paper handed out without its memo, or the memo sent on its own afterwards
+    if not (memo or questions):
+        raise ValueError("a paper page with neither its questions nor its memo")
+    sections = _question_sections(rendered) if questions else []
     nav_links = [
         f'<a href="#q{head}" data-target="q{head}">Q{head}</a>' for head, _ in sections
     ]
-    # without its memo, for a paper handed out before the memo is released
     if memo:
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
     nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
