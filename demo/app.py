@@ -564,9 +564,11 @@ def index() -> HTMLResponse:
     )
 
 
-def _button(doc: str, form: str, title: str) -> str:
+def _button(doc: str, form: str, title: str, short: str = "") -> str:
+    # *short* names the document in a few words, where a list of hand-outs needs it
+    data = f' data-short="{html.escape(short)}"' if short else ""
     return (
-        f'<li><button class="doc" type="button" data-doc="{doc}">'
+        f'<li><button class="doc" type="button" data-doc="{doc}"{data}>'
         f'<span class="doc-form">{form}</span>'
         f'<span class="doc-title">{title}</span></button></li>'
     )
@@ -593,6 +595,7 @@ def _menu_html() -> str:
             f"paper/{pid}",
             spec.title,
             f"Variable instantiation of {spec.source} · {spec.total_marks} marks",
+            short=spec.source,
         )
         for pid, spec in PAPERS.items()
     ]

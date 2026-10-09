@@ -19,6 +19,8 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
 - **Linked fonts** (720fc78): the maths looks as before, on the phone and in a printed
   PDF, and Next loads a new variant noticeably faster. (Size and caching checked live
   2026-10-08: a paper is 55 KB over the wire, was 327 KB.)
-- **Names on the hand-out list** (ff959c3; checked on PC, phone still to look at): in Hand out a class, "Add names", paste a few names;
-  the count follows the list, each line reads `Name — #NNNN — link`, the memo list too,
-  and clearing the names brings back the typed count.
+- **Saved classes** (not yet deployed): in Hand out a class, Class → New class…, name it
+  and paste names; reload and it's still chosen. Copy the list, then under Earlier
+  hand-outs, "Memo list" copies that hand-out's memo links with the names. Back up
+  classes downloads a file; Restore takes it back (try it on the phone from the PC's
+  file, too). On the phone, the panel scrolls itself when it's taller than the screen.
