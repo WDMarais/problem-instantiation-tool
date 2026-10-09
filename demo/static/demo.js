@@ -75,6 +75,7 @@ const classNote = document.getElementById('bulk-class-note');
 const classDelete = document.getElementById('bulk-class-delete');
 const earlier = document.getElementById('bulk-earlier');
 const earlierList = document.getElementById('bulk-earlier-list');
+const bulkVersions = document.getElementById('bulk-versions');
 const CLASS_MAX = 60;
 let typedCount = 30;
 // printed together, a whole class is more than a modest machine can lay out
@@ -168,6 +169,10 @@ const shortName = d => docs.find(b => b.dataset.doc === d)?.dataset.short || d;
 
 let handoutStudents = [];
 
+// a few versions dealt round the class in turn, so neighbours on the list differ;
+// 0 is one each
+const versionCount = () => Number(bulkVersions.value);
+
 // one link per student, down the class list from this one, wrapping past the last ID
 function bulkLinks() {
   const listed = names();
@@ -179,8 +184,10 @@ function bulkLinks() {
   }
   const n = named.length || typedCount;
   bulkCount.value = n;
+  // more versions than students is one each
+  const versions = Math.min(versionCount() || n, n);
   handoutStudents = Array.from({ length: n }, (_, i) => ({
-    seed: (seed - 1 + i) % MAX_SEED + 1, name: named[i] || '',
+    seed: (seed - 1 + i % versions) % MAX_SEED + 1, name: named[i] || '',
   }));
   // held back, the memos are a second list, copied now and sent when it's time
   bulkList.value = listText(doc, handoutStudents, bulkMemo.checked ? '' : '&memo=0');
@@ -188,18 +195,27 @@ function bulkLinks() {
   bulkMemoCopy.hidden = bulkMemo.checked;
   bulkMemoCopy.textContent = 'Copy memo list, for later';
   const about = document.getElementById('bulk-about');
-  about.textContent = bulkMemo.checked
+  const shared = versions < n
+    ? `${versions} versions, #${id(seed)} to #${id(handoutStudents[versions - 1].seed)}, `
+      + 'in turn down the list. '
+    : '';
+  about.textContent = shared + (bulkMemo.checked
     ? `A link for each student, from #${id(seed)} on, to their own paper with its `
       + 'memo at the end. Send each student theirs, or paste the list into the class group.'
     : `A link for each student, from #${id(seed)} on, to their own paper, without `
       + 'its memo. Copy the list, and the memo list waits under Earlier hand-outs: '
-      + 'send it when the papers are done, and each student gets just their own memo.';
+      + 'send it when the papers are done, and each student gets just their own memo.');
   if (listed.length > CLASS_MAX) {
     about.textContent +=
       ` Only the first ${CLASS_MAX} names have links: a list holds ${CLASS_MAX} at most.`;
   }
   bulkCopy.textContent = 'Copy list';
-  const base = `/print/${doc}?seed=${seed}&count=${Math.min(n, PRINT_MAX)}`;
+  // a few versions print whole, a copy of each to copy for the class
+  const printed = Math.min(versions, PRINT_MAX);
+  document.getElementById('bulk-few').textContent = versions < n && versions <= PRINT_MAX
+    ? `Printing for them? The ${versions} versions print together, one copy each:`
+    : `Printing for them? The first ${PRINT_MAX} print together:`;
+  const base = `/print/${doc}?seed=${seed}&count=${printed}`;
   document.getElementById('bulk-papers').href = `${base}&copy=paper`;
   document.getElementById('bulk-memos').href = `${base}&copy=memo`;
 }
@@ -225,8 +241,10 @@ function showEarlier() {
     const li = document.createElement('li');
     const when = new Date(h.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
     const what = document.createElement('span');
+    const versions = new Set(h.students.map(s => s.seed)).size;
+    const shared = versions < h.students.length ? ` in ${versions} versions` : '';
     what.textContent = `${h.source} · ${h.cls || 'numbers only'} · `
-      + `from #${id(h.students[0].seed)} · ${h.students.length} · ${when}`;
+      + `from #${id(h.students[0].seed)} · ${h.students.length}${shared} · ${when}`;
     const button = (label, title, act) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -320,6 +338,10 @@ more.addEventListener('click', () => setSlim(!document.documentElement.classList
 bulkOpen.addEventListener('click', () => setBulk(bulkPanel.hidden));
 bulkCount.addEventListener('change', bulkLinks);
 bulkMemo.addEventListener('change', bulkLinks);
+bulkVersions.addEventListener('change', () => {
+  try { localStorage.setItem('pit.versions', bulkVersions.value); } catch {}
+  bulkLinks();
+});
 bulkNames.addEventListener('input', () => {
   // the box shows the list's length while there is one; cleared, the typed count returns
   if (!names().length) bulkCount.value = typedCount;
@@ -371,6 +393,11 @@ document.getElementById('print').addEventListener('click', () => {
 });
 
 setSlim(document.documentElement.classList.contains('slim'));
+// the versions last chosen in this browser, if still on offer
+try {
+  const v = localStorage.getItem('pit.versions');
+  if ([...bulkVersions.options].some(o => o.value === v)) bulkVersions.value = v;
+} catch {}
 const params = new URLSearchParams(location.search);
 const wanted = docs.find(b => b.dataset.doc === params.get('doc')) || docs[0];
 const s0 = Number(params.get('seed'));

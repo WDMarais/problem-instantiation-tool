@@ -24,3 +24,6 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
   hand-outs, "Memo list" copies that hand-out's memo links with the names. Back up
   classes downloads a file; Restore takes it back (try it on the phone from the PC's
   file, too). On the phone, the panel scrolls itself when it's taller than the screen.
+- **Versions** (not yet deployed): in Hand out a class, Versions → 4. The list deals
+  4 IDs in turn down the class, and the papers/memos print links print just those 4.
+  Earlier hand-outs says "in 4 versions"; the setting is still chosen after a reload.
