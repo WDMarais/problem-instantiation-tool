@@ -33,8 +33,9 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
           student their own number and print their page from it.</li>
       <li><b>Hand out a class</b>, on an exam paper, lists a link for each student
           to their own paper, with their own numbers and ID and its memo at the
-          end, or without it and a second list of memos to send later. Paste in the
-          class list to put a name on each link. Copy the list into the class
+          end, or without it and a second list of memos to send later. Save a class
+          list once to put a name on each link; it stays in your browser, and the
+          memo list waits under <q>Earlier hand-outs</q>. Copy the list into the class
           group, or send each student theirs.
           Up to five papers, or their memos, also print together.</li>
       <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
@@ -79,15 +80,28 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
       <button id="bulk-open" type="button" aria-expanded="false"
               aria-controls="bulk-panel">Hand out a class</button>
       <div id="bulk-panel" class="bulk-panel" hidden>
-        <label>Students <input id="bulk-count" type="number" min="1" max="60"
-               value="30" inputmode="numeric"></label>
-        <details class="bulk-names-box">
-          <summary>Add names</summary>
+        <div class="bulk-row">
+          <label>Class <select id="bulk-class">
+            <option value="">Numbers only</option>
+            <option value="+new">New class…</option>
+          </select></label>
+          <label>Students <input id="bulk-count" type="number" min="1" max="60"
+                 value="30" inputmode="numeric"></label>
+        </div>
+        <details id="bulk-class-edit" class="bulk-class-edit" hidden>
+          <summary>Edit class</summary>
+          <label>Name <input id="bulk-class-name" type="text" maxlength="40"
+                 placeholder="e.g. 12B" spellcheck="false"></label>
           <textarea id="bulk-names" rows="4" spellcheck="false"
                     aria-label="Class list, one name per line"
                     placeholder="Paste the class list, one name per line"></textarea>
-          <p>Each link gets a name, in this order. The names stay on this page:
-             they aren't sent anywhere or kept.</p>
+          <p id="bulk-class-note">Saved in this browser only: the names never leave
+             this device, and no link carries one.</p>
+          <p class="bulk-class-tools">
+            <button id="bulk-class-delete" type="button">Delete class</button>
+            <button id="bulk-backup" type="button">Back up classes</button>
+            <label class="restore">Restore<input id="bulk-restore" type="file"
+                   accept="application/json,.json"></label></p>
         </details>
         <label><input id="bulk-memo" type="checkbox" checked> Memo at the end of
                each paper</label>
@@ -97,6 +111,10 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
           <button id="bulk-copy" type="button">Copy list</button>
           <button id="bulk-memo-copy" type="button" hidden>Copy memo list, for later</button>
         </div>
+        <details id="bulk-earlier" class="bulk-earlier" hidden>
+          <summary>Earlier hand-outs</summary>
+          <ul id="bulk-earlier-list"></ul>
+        </details>
         <p class="few">Printing for them? The first five print together:
            <a id="bulk-papers" target="_blank" rel="noopener">papers</a> ·
            <a id="bulk-memos" target="_blank" rel="noopener">memos</a></p>
@@ -107,6 +125,7 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
   </div>
   <iframe id="frame" title="Generated sheet or paper"></iframe>
 </main>
+<script src="/static/classes.js"></script>
 <script src="/static/demo.js"></script>
 </body>
 </html>

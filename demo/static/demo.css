@@ -123,6 +123,9 @@ button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2p
 .bulk-panel {
     position: absolute; z-index: 20; top: calc(100% + 6px); right: 0;
     width: min(24em, calc(100vw - 28px)); padding: 10px 12px;
+    /* the panel hangs off a toolbar that sticks to the top, so the page can't scroll
+       to the end of a tall one: it scrolls itself */
+    max-height: calc(100svh - var(--bar, 110px) - 16px); overflow-y: auto;
     background: var(--panel); border: 1px solid #ccc; border-radius: 6px;
     box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
 }
@@ -138,11 +141,41 @@ button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2p
     font: 12px/1.4 ui-monospace, monospace; padding: 4px 6px;
     border: 1px solid #ccc; border-radius: 4px;
 }
-.bulk-names-box { margin-top: 6px; }
-.bulk-names-box summary { cursor: pointer; color: var(--accent); width: max-content; }
-.bulk-names-box textarea { margin-top: 6px; white-space: pre-wrap; }
-.bulk-names-box p { margin: 4px 0 0; font-size: 0.9em; }
+.bulk-row { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.bulk-row label + label { margin-top: 0; }
+.bulk-panel select, .bulk-panel input[type="text"] {
+    font: inherit; padding: 4px 6px; border: 1px solid #ccc; border-radius: 4px;
+    background: #fff; min-width: 0;
+}
+.bulk-panel select { max-width: 13em; }
+.bulk-panel input[type="text"] { flex: 1; }
 .bulk-panel input:disabled { color: var(--faint); background: #f3f3f3; }
+.bulk-class-edit {
+    margin: 8px 0 6px; padding: 8px; background: #fafaf8;
+    border: 1px solid var(--rule); border-radius: 4px;
+}
+.bulk-class-edit[hidden] { display: none; }
+.bulk-class-edit summary { cursor: pointer; color: var(--accent); width: max-content; }
+.bulk-class-edit[open] summary { margin-bottom: 6px; }
+.bulk-class-edit textarea { margin-top: 6px; white-space: pre-wrap; }
+.bulk-class-edit p { margin: 4px 0 0; font-size: 0.9em; }
+.bulk-class-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.toolbar .bulk-class-tools button, .bulk-class-tools .restore {
+    padding: 2px 8px; font-size: 0.95em; color: var(--muted);
+    background: #fff; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;
+}
+.toolbar .bulk-class-tools button[hidden] { display: none; }
+.bulk-class-tools .restore input { display: none; }
+.bulk-earlier { margin-top: 8px; }
+.bulk-earlier[hidden] { display: none; }
+.bulk-earlier summary { cursor: pointer; color: var(--accent); width: max-content; }
+.bulk-earlier ul { list-style: none; margin-top: 4px; max-height: 12em; overflow-y: auto; }
+.bulk-earlier li {
+    display: flex; align-items: center; gap: 4px; padding: 3px 0;
+    border-bottom: 1px solid var(--rule); font-size: 0.92em;
+}
+.bulk-earlier li span { flex: 1; min-width: 0; color: var(--muted); }
+.toolbar .bulk-earlier li button { padding: 1px 6px; font-size: 0.95em; }
 .bulk-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .toolbar #bulk-memo-copy { color: var(--accent); background: #fff; }
 .toolbar #bulk-memo-copy[hidden] { display: none; }

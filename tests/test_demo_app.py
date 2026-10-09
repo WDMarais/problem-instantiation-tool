@@ -84,6 +84,14 @@ def test_index_says_how_to_use_it_and_where_to_write():
 
 
 @needs_deno
+def test_each_paper_is_named_in_a_few_words_for_the_hand_out_list():
+    # the earlier hand-outs say which paper went out, in the paper's own citation
+    menu = _menu_html()
+    for pid, spec in PAPERS.items():
+        assert f'data-doc="paper/{pid}" data-short="{spec.source}"' in menu
+
+
+@needs_deno
 def test_the_papers_lead_the_menu_and_open_by_default():
     # the first document in the menu is the one a bare / opens
     page = client.get("/").text
