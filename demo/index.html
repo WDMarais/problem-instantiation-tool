@@ -36,7 +36,10 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
           end, or without it and a second list of memos to send later. Save a class
           list once to put a name on each link; it stays in your browser, and the
           memo list waits under <q>Earlier hand-outs</q>. Copy the list into the class
-          group, or send each student theirs.
+          group, or send each student theirs. Rather a few versions than one each?
+          Choose how many under <q>Versions</q>: they go round the class in turn, so
+          students side by side have different papers, and there are only that many
+          memos to mark from.
           Up to five papers, or their memos, also print together.</li>
       <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
           its starred problems at the bottom.</li>
@@ -87,6 +90,12 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
           </select></label>
           <label>Students <input id="bulk-count" type="number" min="1" max="60"
                  value="30" inputmode="numeric"></label>
+          <label>Versions <select id="bulk-versions">
+            <option value="0">One each</option>
+            <option>2</option><option>3</option><option>4</option><option>5</option>
+            <option>6</option><option>7</option><option>8</option><option>9</option>
+            <option>10</option>
+          </select></label>
         </div>
         <details id="bulk-class-edit" class="bulk-class-edit" hidden>
           <summary>Edit class</summary>
@@ -115,7 +124,8 @@ if (new URLSearchParams(location.search).has('doc')) document.documentElement.cl
           <summary>Earlier hand-outs</summary>
           <ul id="bulk-earlier-list"></ul>
         </details>
-        <p class="few">Printing for them? The first five print together:
+        <p class="few"><span id="bulk-few">Printing for them? The first five print
+           together:</span>
            <a id="bulk-papers" target="_blank" rel="noopener">papers</a> ·
            <a id="bulk-memos" target="_blank" rel="noopener">memos</a></p>
       </div>
