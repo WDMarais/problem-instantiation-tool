@@ -19,6 +19,6 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
 - **Linked fonts** (720fc78): the maths looks as before, on the phone and in a printed
   PDF, and Next loads a new variant noticeably faster. (Size and caching checked live
   2026-10-08: a paper is 55 KB over the wire, was 327 KB.)
-- **Names on the hand-out list** (not yet deployed): in Hand out a class, "Add names", paste a few names;
+- **Names on the hand-out list** (ff959c3; checked on PC, phone still to look at): in Hand out a class, "Add names", paste a few names;
   the count follows the list, each line reads `Name — #NNNN — link`, the memo list too,
   and clearing the names brings back the typed count.
