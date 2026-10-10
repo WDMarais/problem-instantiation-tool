@@ -305,3 +305,27 @@ def test_the_prediction_memo_works_out_the_line_it_substitutes():
         b = Fraction(b) if sign == "+" else -Fraction(b)
         assert Fraction(a) + b * int(x) == Fraction(shown), (seed, memo)
         assert abs(Fraction(shown) - Fraction(str(p["prediction"]))) < 1, seed
+
+
+# --- a dataset with nowhere to predict ---------------------------------------
+
+
+def test_consecutive_x_values_are_redrawn_rather_than_hanging():
+    """Random(11478) first draws x values with no gap between them, so there is no
+    off-grid x to predict at; the search for one used to spin forever (the live
+    site's P2 at seed 1414). The dataset is redrawn instead. SIGALRM makes a
+    regression fail here rather than hang the suite."""
+    import signal
+
+    def stuck(*_):
+        raise TimeoutError("regression_line._gen did not return")
+
+    signal.signal(signal.SIGALRM, stuck)
+    signal.alarm(10)
+    try:
+        p = _params(11478)
+    finally:
+        signal.alarm(0)
+    xs = p["xs"]
+    assert max(xs) - min(xs) + 1 > len(xs)
+    assert min(xs) < p["x_pred"] < max(xs) and p["x_pred"] not in xs

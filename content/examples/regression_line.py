@@ -68,6 +68,9 @@ def _gen(rng: random.Random) -> dict:
             continue
         if fit["sxy"] ** 2 == fit["sxx"] * fit["syy"]:  # perfect line — degenerate
             continue
+        # x values with no gap between them leave no x to predict at below
+        if max(xs) - min(xs) + 1 == n:
+            continue
         break
 
     # predict at an x inside the range but off the data grid
