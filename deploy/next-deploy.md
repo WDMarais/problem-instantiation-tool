@@ -27,6 +27,12 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
 - **Versions** (not yet deployed): in Hand out a class, Versions → 4. The list deals
   4 IDs in turn down the class, and the papers/memos print links print just those 4.
   Earlier hand-outs says "in 4 versions"; the setting is still chosen after a reload.
+- **Front page** (50c7c82, not yet deployed): `/home` opens on 2025 P1 Q1 for a random
+  student; New numbers changes the question and memo together; Q4 shows its diagram;
+  the bar with the button stays pinned while scrolling a long question; the two links
+  under the card open that student in the tool. Only at `/home` for now: serving it at
+  the bare `chunkingtools.com` waits on the apex DNS + cert, and on whether it drops
+  the site-wide `noindex`.
 
 ## Check on the box (not yet deployed)
 
