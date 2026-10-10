@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chunking Tools — practise the method, not the answers</title>
+<!--preview-->
+<!--katex-style-->
+<link rel="stylesheet" href="/static/home.css">
+</head>
+<body>
+<header class="top">
+  <p class="brand">Chunking Tools <span class="beta">Beta</span></p>
+  <a class="open-tool" href="/">Open the papers →</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Maths exam papers where the numbers change and the method doesn't</h1>
+    <p class="lede">The 2025 NSC Grade 12 papers, rebuilt so every question draws new
+       numbers each time, with a memo that matches. Press <b>New numbers</b> and
+       watch the question and the memo change together.</p>
+  </section>
+
+  <section class="card" aria-label="Try it">
+    <div class="card-head">
+    <div class="card-bar">
+      <div class="tabs" role="tablist"><!--tabs--></div>
+      <div class="student">
+        <span>Student <b id="seed-show">#0000</b></span>
+        <button id="next" type="button">New numbers</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Question"></div>
+    </div>
+    <div class="question" id="question" aria-live="polite"></div>
+    <p class="card-foot">
+      <a id="whole" href="/">This student's whole paper →</a>
+      <a id="classset" href="/">Four students side by side →</a>
+    </p>
+  </section>
+
+  <section class="why">
+    <div>
+      <h2>No memorising “the right numbers”</h2>
+      <p>A second attempt at a paper is a second go at the method, not a test of
+         what the answer was last time.</p>
+    </div>
+    <div>
+      <h2>Every student gets their own version</h2>
+      <p>Hand out a class and each student has their own numbers and their own
+         memo. They can help each other with the method, but they can't copy
+         answers.</p>
+    </div>
+    <div>
+      <h2>Shaped like the real paper</h2>
+      <p>Question numbers and mark allocations follow the 2025 May/June papers, so
+         practice looks and feels like the exam.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <a class="primary" href="/">Open the papers</a>
+    <p>Free while in beta. No sign-up. Print a paper, or send each student a link to
+       their own.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Ideas or requests? Write to
+     <a href="mailto:hello@chunkingtools.com">hello@chunkingtools.com</a></p>
+  <p class="disclaimer">Independent practice material, not affiliated with or
+     endorsed by the Department of Basic Education.</p>
+</footer>
+
+<script src="/static/home.js" defer></script>
+</body>
+</html>

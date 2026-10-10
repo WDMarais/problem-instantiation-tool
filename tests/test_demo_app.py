@@ -558,3 +558,58 @@ def test_the_report_form_is_the_site_not_the_document():
     # pick the form up
     make_sheet = importlib.import_module("content.generators.linear_balance").make_sheet
     assert "pit-report" not in build_html(make_sheet(seed=7))
+
+
+# ── the front page ────────────────────────────────────────────────────────────
+
+
+@needs_deno
+def test_the_front_page_has_a_tab_per_paper_listing_its_generated_questions():
+    page = client.get("/home").text
+    for pid in PAPERS:
+        tab = re.search(rf'data-pid="{pid}" data-qs="([^"]+)"', page)
+        assert tab, pid
+        generated = {
+            rs.slot.number.split(".")[0]
+            for rs in build_paper(PAPERS[pid], seed=1)
+            if rs.generated
+        }
+        assert set(tab[1].split(",")) == generated
+
+
+@needs_deno
+def test_a_front_page_question_carries_its_parts_and_memo():
+    r = client.get("/home/paper/2025_mj_p1", params={"seed": 7, "q": "1"})
+    assert r.status_code == 200
+    for number in ("1.1.1", "1.2", "1.3"):
+        assert f'<span class="num">{number}</span>' in r.text
+    assert r.text.count('class="memo"') >= 7
+    assert "$" not in r.text  # typeset on the box, not in the reader's browser
+
+
+@needs_deno
+def test_a_front_page_question_shows_its_diagram_once_above_the_parts():
+    r = client.get("/home/paper/2025_mj_p1", params={"seed": 7, "q": "4"})
+    assert r.text.count('class="stem"') == 1
+    assert r.text.index("<svg") < r.text.index('<span class="num">4.1</span>')
+
+
+@needs_deno
+def test_a_new_student_gets_new_numbers_on_the_front_page():
+    ask = {"q": "1"}
+    first = client.get("/home/paper/2025_mj_p1", params={**ask, "seed": 1}).text
+    second = client.get("/home/paper/2025_mj_p1", params={**ask, "seed": 2}).text
+    assert first != second
+
+
+@pytest.mark.parametrize(
+    "path,params,status",
+    [
+        ("/home/paper/2025_mj_p1", {"seed": 1, "q": "99"}, 404),
+        ("/home/paper/no_such_paper", {"seed": 1, "q": "1"}, 404),
+        ("/home/paper/2025_mj_p1", {"q": "1"}, 422),
+        ("/home/paper/2025_mj_p1", {"seed": 10000, "q": "1"}, 422),
+    ],
+)
+def test_a_front_page_question_that_isnt_there_is_refused(path, params, status):
+    assert client.get(path, params=params).status_code == status
