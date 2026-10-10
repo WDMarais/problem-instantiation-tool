@@ -27,3 +27,19 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
 - **Versions** (not yet deployed): in Hand out a class, Versions → 4. The list deals
   4 IDs in turn down the class, and the papers/memos print links print just those 4.
   Earlier hand-outs says "in 4 versions"; the setting is still chosen after a reload.
+
+## Check on the box (not yet deployed)
+
+- **Seed 1414** (12ba8b9): `/paper/2025_mj_p2?seed=1414` opens. Until this deploys,
+  don't open it on the live site: it holds one of the two workers until a restart.
+- **Headers** (fb49305): `curl -sD - -o /dev/null https://demo.chunkingtools.com/healthz`
+  shows `server: nginx` with no version, `strict-transport-security`,
+  `x-frame-options: SAMEORIGIN`, `x-content-type-options: nosniff` and a
+  `referrer-policy`.
+- **Sandbox** (pit-demo.service): `box.py update`'s checks pass, then
+  `ssh pit 'systemd-analyze security pit-demo | tail -1'` scores lower (better) than
+  the ~9.6 "UNSAFE" of an unsandboxed unit.
+- **Once, while there:**
+  `ssh pit 'systemctl is-enabled unattended-upgrades; ls /var/run/reboot-required 2>/dev/null; stat -c %a ~/problem-instantiation-tool/deploy/box.env'`
+  should say `enabled`, list no pending reboot (or reboot it at a quiet hour), and
+  `600`.
