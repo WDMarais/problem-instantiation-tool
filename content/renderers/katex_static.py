@@ -45,6 +45,16 @@ class KatexRenderError(RuntimeError):
     """A math span failed to render under the pinned KaTeX."""
 
 
+class KatexTimeout(RuntimeError):
+    """Deno didn't finish a KaTeX call in time, and was stopped."""
+
+
+# A page's render takes well under a second, and the biggest (a class print) a few
+# seconds. Past this the call is stuck, not slow: it is killed so it can't hold one of
+# the site's workers for good. Long enough for the first run's fetch of the package.
+DENO_TIMEOUT_S = 120
+
+
 @lru_cache(maxsize=1)
 def _deno_bin() -> str:
     exe = shutil.which("deno") or str(Path.home() / ".deno" / "bin" / "deno")
@@ -57,13 +67,19 @@ def _deno_bin() -> str:
 
 
 def _deno(mode: str, stdin: str | None = None) -> str:
-    proc = subprocess.run(
-        [_deno_bin(), "run", "-A", "--config", str(_CONFIG), str(_SCRIPT), mode],
-        input=stdin,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+    try:
+        proc = subprocess.run(
+            [_deno_bin(), "run", "-A", "--config", str(_CONFIG), str(_SCRIPT), mode],
+            input=stdin,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=DENO_TIMEOUT_S,
+        )
+    except subprocess.TimeoutExpired as stuck:
+        raise KatexTimeout(
+            f"deno's KaTeX {mode!r} call ran past {DENO_TIMEOUT_S}s and was stopped"
+        ) from stuck
     return proc.stdout
 
 

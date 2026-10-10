@@ -331,6 +331,16 @@ def test_the_site_asks_not_to_be_indexed():
         assert client.get(path).headers["x-robots-tag"] == "noindex, nofollow"
 
 
+def test_every_response_carries_the_browser_safety_headers():
+    """Pages may be framed only by the site's own viewer, files are taken as the type
+    they're sent as, and a link followed off the site carries only the origin."""
+    for path in ("/healthz", "/", "/sheet/nope", "/static/demo.css"):
+        headers = client.get(path).headers
+        assert headers["x-frame-options"] == "SAMEORIGIN"
+        assert headers["x-content-type-options"] == "nosniff"
+        assert headers["referrer-policy"] == "strict-origin-when-cross-origin"
+
+
 def test_link_preview_fetchers_may_read_the_site():
     """Facebook's fetcher obeys robots.txt: without its own Allow group, a link
     posted to a group would show as a bare URL with no card."""

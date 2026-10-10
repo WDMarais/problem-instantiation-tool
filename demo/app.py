@@ -109,11 +109,16 @@ Seed = Annotated[int | None, Query(ge=1, le=MAX_SEED)]
 
 
 @app.middleware("http")
-async def _noindex(request, call_next):
+async def _headers(request, call_next):
+    response = await call_next(request)
     # The demo is shared by link, not found by search: every response says so, for
     # crawlers that never read robots.txt.
-    response = await call_next(request)
     response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    # The viewer frames the site's own pages; no other site may frame them.
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    # a link followed off the site carries the origin, not which paper and seed
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     return response
 
 
