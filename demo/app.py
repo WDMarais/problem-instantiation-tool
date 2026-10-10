@@ -549,6 +549,96 @@ def _preview_tags(title: str, path: str) -> str:
     )
 
 
+# ── the front page ────────────────────────────────────────────────────────────
+
+# The splash a visitor meets before the tool: one question at a time, one student's
+# numbers and memo, and a button that draws the next student's. The tool's own page
+# stays as dense as the job needs; this one only has to show why you'd open it.
+
+
+def _top(number: str) -> str:
+    return number.split(".")[0]
+
+
+@lru_cache(maxsize=None)
+def _home_questions(pid: str) -> tuple[str, ...]:
+    """The paper's questions that change with the seed, in paper order.
+
+    Which slots are generated is a property of the paper, not of the seed.
+    """
+    spec = _paper_spec(pid)
+    seen: dict[str, None] = {}
+    for rs in build_paper(spec, seed=1):
+        if rs.generated:
+            seen.setdefault(_top(rs.slot.number))
+    return tuple(seen)
+
+
+def _home_part(rs: RenderedSlot) -> str:
+    eq = (
+        f'<div class="eq">$${_tex_html(rs.display_math)}$$</div>'
+        if rs.display_math
+        else ""
+    )
+    graph = f'<div class="graph">{rs.graph_svg}</div>' if rs.graph_svg else ""
+    if rs.is_stem:
+        return f'<div class="stem"><div>{rs.instruction}</div>{eq}{graph}</div>'
+    memo = ""
+    if rs.memo_steps:
+        answer = _memo_step_html(rs.memo_steps[-1])
+        working = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
+        memo = (
+            f'<div class="memo"><span class="memo-tag">Memo</span>{answer}'
+            + (
+                f"<details><summary>Full working</summary>{working}</details>"
+                if len(rs.memo_steps) > 1
+                else ""
+            )
+            + "</div>"
+        )
+    return (
+        f'<div class="part"><span class="num">{rs.slot.number}</span>'
+        f'<div class="body"><div>{rs.instruction}</div>{eq}{graph}{memo}</div>'
+        f'<span class="marks">({rs.slot.marks})</span></div>'
+    )
+
+
+@app.get("/home/paper/{pid}")
+def home_question(
+    pid: str,
+    seed: Annotated[int, Query(ge=1, le=MAX_SEED)],
+    q: str,
+) -> HTMLResponse:
+    """One question of one student's paper, with its memo, as a fragment for /home."""
+    spec = _paper_spec(pid)
+    if q not in _home_questions(pid):
+        raise HTTPException(404, f"{pid}: no generated question {q!r}")
+    slots = [
+        rs
+        for rs in _build_paper(pid, spec, seed)
+        if _top(rs.slot.number) == q and (rs.generated or rs.is_stem)
+    ]
+    return HTMLResponse(prerender_body("".join(_home_part(rs) for rs in slots)))
+
+
+@app.get("/home")
+def home() -> HTMLResponse:
+    page = (_HERE / "home.html").read_text(encoding="utf-8")
+    tabs = "".join(
+        f'<button type="button" role="tab" data-pid="{pid}" '
+        f'data-qs="{",".join(_home_questions(pid))}">{html.escape(spec.source)}</button>'
+        for pid, spec in PAPERS.items()
+    )
+    return HTMLResponse(
+        page.replace("<!--katex-style-->", KATEX_LINK)
+        .replace("<!--tabs-->", tabs)
+        .replace(
+            "<!--preview-->",
+            _preview_tags("Maths papers with new numbers + memo every time", "/home"),
+        )
+    )
+
+
 # ── the picker page ───────────────────────────────────────────────────────────
 
 
