@@ -28,5 +28,20 @@ StateDirectory=pit-demo
 MemoryHigh=1200M
 MemoryMax=1500M
 
+# Sandboxing that costs the site nothing: it writes only under /home/ubuntu (Deno's
+# cache, the repo's node_modules) and its StateDirectory, so the system is read-only
+# to it, and it can never gain privileges (no sudo, no setuid) even if a page's
+# input were turned against it. Not MemoryDenyWriteExecute: Deno's JIT needs it.
+# Not ProtectHome: the checkout lives there.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
 [Install]
 WantedBy=multi-user.target
