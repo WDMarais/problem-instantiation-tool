@@ -1,0 +1,267 @@
+"""
+Every page the site can serve, at every seed: does each one build, and how slowly?
+
+The site serves seeds 1..``MAX_SEED`` and nothing else, so the set of pages a visitor
+can reach is finite, and this generates all of it. That is a guarantee rather than a
+sample: a seed that hangs, raises or renders without its maths is found here instead
+of by whoever opens the link. The first full run (2026-10-10) found P2 seed 1414
+looping forever in ``regression_line``; on the live site that URL would have held one
+of the two workers until a restart, and nothing at runtime stops a SymPy loop.
+
+Three kinds of page, each probed the cheapest way that still means something:
+
+- **paper** — every paper the site serves (``PAPERS``), through the
+  ``/paper/<id>?seed=N`` route's own function with its KaTeX pre-render (the HTTP
+  layer around it doesn't vary by seed). A page fails on an exception, on anything
+  but a 200, or on a 200 with no KaTeX in it. About 0.5 s a page: ~1 h for the two
+  2025 papers on 4 workers.
+- **sheet** — every acquisition sheet (``SHEETS``), generation only. The sheet's
+  HTML is the a4 renderer over that data, which the paper sweep already exercises;
+  what varies by seed is the draw. About 10 s for all of them.
+- **draft** — asked for by name, the papers still being filled in (``DRAFT_PAPERS``),
+  generation only, since the site doesn't serve them yet. Run it before promoting one.
+
+Each page runs under an alarm. A page that runs past it is a **HANG**, and its
+traceback names the line it was stuck on — that is the line to read. Run this before
+deploying any new or changed generator, and never alongside the full test suite: the
+box has 7.8 GB and each worker holds a whole app.
+
+    uv run python -m worksheets.sweep_seeds paper sheet [--first 1 --last 9999]
+    uv run python -m worksheets.sweep_seeds sheet --only linear_collect --last 200
+    uv run python -m worksheets.sweep_seeds draft --only 2024_nov_p1
+
+The exit status is 1 if any page failed, so a deploy script can stop on it.
+"""
+
+from __future__ import annotations
+
+import json
+import signal
+import sys
+import time
+import traceback
+from collections.abc import Callable, Iterable, Iterator
+from dataclasses import asdict, dataclass, field
+from multiprocessing import Pool
+from pathlib import Path
+
+KINDS = ("paper", "sheet", "draft")
+TIMEOUT_S = {"paper": 30, "sheet": 10, "draft": 30}  # the slowest seen: 1.4 s, 6 ms
+
+
+class Hang(Exception):
+    """A page ran past its alarm; its traceback is where it was stuck."""
+
+
+@dataclass(frozen=True)
+class Page:
+    kind: str  # paper | sheet | draft
+    name: str
+    seed: int
+
+
+@dataclass(frozen=True)
+class Result:
+    page: Page
+    secs: float
+    err: str  # "" when the page is clean
+
+
+# ── probing one page ──────────────────────────────────────────────────────────
+
+
+def _get_paper(name: str, seed: int) -> str:
+    # The route's own function, called on this thread — not through a TestClient,
+    # which runs the route on a thread of its own: the alarm then interrupts only
+    # the wait, the stuck page spins on, and the process can't exit past it.
+    from demo.app import paper
+
+    r = paper(name, seed=seed)
+    if r.status_code != 200:
+        return f"HTTP {r.status_code}"
+    if b"katex" not in r.body:
+        return "no KaTeX in the page"
+    return ""
+
+
+def _build_sheet(name: str, seed: int) -> str:
+    from demo.app import _make_sheet
+
+    _make_sheet(name)(seed=seed)
+    return ""
+
+
+def _build_draft(name: str, seed: int) -> str:
+    from worksheets.paper import DRAFT_PAPERS, build_paper
+
+    build_paper(DRAFT_PAPERS[name], seed=seed)
+    return ""
+
+
+PROBES: dict[str, Callable[[str, int], str]] = {
+    "paper": _get_paper,
+    "sheet": _build_sheet,
+    "draft": _build_draft,
+}
+
+
+def _alarm(*_) -> None:
+    raise Hang
+
+
+def _find_hang(e: BaseException | None) -> Hang | None:
+    seen = set()
+    while e is not None and id(e) not in seen:
+        if isinstance(e, Hang):
+            return e
+        seen.add(id(e))
+        e = e.__cause__ or e.__context__
+    return None
+
+
+def probe(page: Page, timeout: float | None = None) -> Result:
+    """Build one page under an alarm; every failure is recorded, never raised.
+
+    Must run on a process's main thread (SIGALRM). A HANG keeps the innermost frames
+    of its traceback, so the report says where the loop is.
+    """
+    timeout = TIMEOUT_S[page.kind] if timeout is None else timeout
+    previous = signal.signal(signal.SIGALRM, _alarm)
+    t = time.perf_counter()
+    signal.setitimer(signal.ITIMER_REAL, timeout)
+    try:
+        err = PROBES[page.kind](page.name, page.seed)
+    except Exception as e:  # noqa: BLE001 — record every failure, keep sweeping
+        # the engine wraps a generator's errors (InstantiationError), so the alarm's
+        # Hang can arrive as the cause of something else
+        if hang := _find_hang(e):
+            frames = traceback.format_tb(hang.__traceback__)[-3:]
+            err = f"HANG past {timeout:g}s, stuck at:\n" + "".join(frames).rstrip()
+        else:
+            err = f"{type(e).__name__}: {e}"
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+    return Result(page, round(time.perf_counter() - t, 3), err)
+
+
+# ── which pages ───────────────────────────────────────────────────────────────
+
+
+def names(kind: str) -> tuple[str, ...]:
+    """Every document of a kind, from the registries the site itself reads."""
+    if kind == "paper":
+        from worksheets.paper import PAPERS
+
+        return tuple(PAPERS)
+    if kind == "sheet":
+        from content.generators import SHEETS
+
+        return SHEETS
+    if kind == "draft":
+        from worksheets.paper import DRAFT_PAPERS
+
+        return tuple(DRAFT_PAPERS)
+    raise ValueError(f"no page kind {kind!r}; one of {KINDS}")
+
+
+def pages(
+    kinds: Iterable[str], first: int, last: int, only: Iterable[str] = ()
+) -> list[Page]:
+    only = set(only)
+    known = {n for k in kinds for n in names(k)}
+    if unknown := only - known:
+        raise ValueError(f"--only names no such document: {sorted(unknown)}")
+    return [
+        Page(kind, name, seed)
+        for kind in kinds
+        for name in names(kind)
+        if not only or name in only
+        for seed in range(first, last + 1)
+    ]
+
+
+# ── the sweep ─────────────────────────────────────────────────────────────────
+
+
+def sweep(todo: list[Page], workers: int) -> Iterator[Result]:
+    """Every page's result, in whatever order the workers finish them."""
+    if workers <= 1:
+        yield from map(probe, todo)
+        return
+    with Pool(workers) as pool:
+        yield from pool.imap_unordered(probe, todo, chunksize=4)
+
+
+@dataclass
+class Tally:
+    pages: int = 0
+    failed: list[Result] = field(default_factory=list)
+    slowest: Result | None = None
+
+    def add(self, r: Result) -> None:
+        self.pages += 1
+        if r.err:
+            self.failed.append(r)
+        if self.slowest is None or r.secs > self.slowest.secs:
+            self.slowest = r
+
+
+def summary(tallies: dict[tuple[str, str], Tally], secs: float) -> str:
+    total = sum(t.pages for t in tallies.values())
+    bad = sum(len(t.failed) for t in tallies.values())
+    lines = [f"{total} pages in {secs:.0f}s: {total - bad} clean, {bad} failed", ""]
+    for (kind, name), t in sorted(tallies.items()):
+        n_bad = len(t.failed)
+        slow = t.slowest
+        lines.append(
+            f"  {kind:<5} {name:<24} {t.pages:>6} pages  {n_bad:>4} failed"
+            f"  slowest {slow.secs:.3f}s (seed {slow.page.seed})"
+        )
+    for (kind, name), t in sorted(tallies.items()):
+        for r in sorted(t.failed, key=lambda r: r.page.seed)[:10]:
+            lines += ["", f"{kind} {name} seed {r.page.seed}:", f"  {r.err}"]
+        if len(t.failed) > 10:
+            lines.append(f"  … and {len(t.failed) - 10} more of {name}")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    from demo.app import MAX_SEED
+
+    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    parser.add_argument("kind", nargs="+", choices=KINDS)
+    parser.add_argument("--first", type=int, default=1)
+    parser.add_argument("--last", type=int, default=MAX_SEED)
+    parser.add_argument("--only", nargs="*", default=(), help="these documents only")
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--out", type=Path, help="also write every page as JSONL")
+    args = parser.parse_args(argv)
+    if not 1 <= args.first <= args.last <= MAX_SEED:
+        parser.error(f"seeds run 1..{MAX_SEED}: got {args.first}..{args.last}")
+    try:
+        todo = pages(args.kind, args.first, args.last, args.only)
+    except ValueError as e:
+        parser.error(str(e))
+
+    out = args.out.open("w") if args.out else None
+    tallies: dict[tuple[str, str], Tally] = {}
+    t = time.perf_counter()
+    for i, r in enumerate(sweep(todo, args.workers), 1):
+        tallies.setdefault((r.page.kind, r.page.name), Tally()).add(r)
+        if out:
+            out.write(json.dumps({**asdict(r.page), "s": r.secs, "err": r.err}) + "\n")
+        if r.err:
+            print(f"FAILED {r.page.kind} {r.page.name} seed {r.page.seed}", flush=True)
+        if i % 1000 == 0:
+            print(f"{i}/{len(todo)} …", file=sys.stderr, flush=True)
+    if out:
+        out.close()
+    print(summary(tallies, time.perf_counter() - t))
+    return 1 if any(t.failed for t in tallies.values()) else 0
+
+
+if __name__ == "__main__":  # pragma: no cover — the module's own CLI
+    sys.exit(main())
