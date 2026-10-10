@@ -45,6 +45,7 @@ limit_conn_zone $server_name zone=pit_sweep:1m;
 server {
     listen 80;
     server_name ${PIT_DOMAIN};
+    server_tokens off;
 
     # certbot.timer renews through this path, so it stays on port 80 unredirected
     location /.well-known/acme-challenge/ {
@@ -63,6 +64,13 @@ server {
 
     ssl_certificate     /etc/letsencrypt/live/${PIT_DOMAIN}/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/${PIT_DOMAIN}/privkey.pem;
+
+    # A browser that has been here once goes straight to HTTPS for a year. No preload
+    # and no subdomains: this name is one site, and leaving costs only waiting it out.
+    # (add_header in a location replaces these, so @busy repeats it.) The app sets
+    # the headers that don't depend on TLS, where its tests see them.
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    server_tokens off;
 
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
@@ -109,6 +117,7 @@ server {
     location @busy {
         default_type text/html;
         add_header Retry-After 10 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
         return 503 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Busy</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of people are generating papers right now</h1><p>Every page is built fresh, and the server is at its limit for a moment. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
     }
 
