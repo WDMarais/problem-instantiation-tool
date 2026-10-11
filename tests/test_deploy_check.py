@@ -250,3 +250,54 @@ def test_a_box_with_its_swap_on_is_left_alone(monkeypatch, tmp_path):
     )
     assert calls == ["swapon", "sysctl"]  # asked, and re-applied swappiness only
     assert box.FSTAB not in written
+
+
+# ── box.py stats ──────────────────────────────────────────────────────────────
+
+_PHONE = "Mozilla/5.0 (Linux; Android 14) Mobile"
+
+
+def _log(at, address, uri, *, host="beta.example", status=200, secs=0.5, agent=_PHONE):
+    return f"{at}\t{address}\t{host}\tGET\t{uri}\t{status}\t1234\t{secs}\t{agent}\n"
+
+
+_SINCE = box.datetime.fromisoformat("2026-10-12T06:00:00+00:00")
+
+
+def test_stats_count_people_and_their_pages_not_files_or_bots():
+    lines = [
+        _log("2026-10-12T07:00:01+00:00", "1.1.1.1", "/paper/2025_mj_p1?seed=7"),
+        _log("2026-10-12T07:00:02+00:00", "1.1.1.1", "/static/katex/katex.css"),
+        _log("2026-10-12T07:00:03+00:00", "2.2.2.2", "/paper/2025_mj_p2?seed=9"),
+        _log("2026-10-12T07:00:04+00:00", "3.3.3.3", "/", host="site.example"),
+        _log(
+            "2026-10-12T07:00:05+00:00", "4.4.4.4", "/", agent="facebookexternalhit/1.1"
+        ),
+        _log("2026-10-12T05:00:00+00:00", "5.5.5.5", "/paper/x?seed=1"),  # too early
+        "not a pit-format line\n",
+        _log("2026-10-12T07:00:06+00:00", "6.6.6.6", "\\x03\\x00garbage", status=400),
+    ]
+    out = box.summarise(lines, since=_SINCE, site="site.example")
+    assert "3 requests from 3 addresses (plus 1 from bots" in out
+    assert "paper" in out and "landing page" in out
+    assert "other" not in out  # the scanner's garbage isn't a page
+
+
+def test_stats_say_how_fast_and_how_full():
+    lines = [
+        _log(f"2026-10-12T07:00:{i:02}+00:00", f"10.0.0.{i}", "/paper/p?seed=1", secs=s)
+        for i, s in enumerate([0.4, 0.5, 0.6, 0.7, 3.0])
+    ] + [
+        _log("2026-10-12T07:00:30+00:00", "10.0.1.1", "/paper/p?seed=2", status=503),
+        _log("2026-10-12T07:05:00+00:00", "10.0.1.2", "/print/paper/p", status=429),
+    ]
+    out = box.summarise(lines, since=_SINCE)
+    assert "0.60s" in out  # the median of the paper times
+    assert "3.00s" in out  # the slowest
+    assert "busiest minute: 2026-10-12 09:00, 6 requests" in out  # shown in SAST
+    assert "1 busy (503), 1 too fast (429)" in out
+
+
+def test_stats_on_an_empty_log_say_so():
+    out = box.summarise([], since=_SINCE)
+    assert "0 requests from 0 addresses" in out

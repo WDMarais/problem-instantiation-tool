@@ -9,6 +9,7 @@ checks it performs are the ones ``tests/test_deploy_check.py`` runs against the 
     python3 deploy/box.py update    # pull main and re-apply everything
     python3 deploy/box.py check     # is the live site serving, on all its names?
     python3 deploy/box.py reports   # what readers have said about a page
+    python3 deploy/box.py stats     # who used it in the last day, and how fast it was
 
 Settings come from ``deploy/box.env`` (untracked; see box.env.example).
 """
@@ -24,8 +25,10 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Iterator
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import NamedTuple
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -236,6 +239,126 @@ def show_reports(domain: str, path: Path | None = None) -> None:
         )
 
 
+# ── who is using it ───────────────────────────────────────────────────────────
+
+ACCESS_LOG = Path("/var/log/nginx/pit.log")  # the `pit` format in nginx.conf.template
+SAST = timezone(timedelta(hours=2), "SAST")  # the log is UTC; the readers are not
+
+# What a request was, by its path's first segment. Static files and health checks are
+# left out: a page brings its own CSS and fonts, so counting them counts nothing new.
+KINDS = {
+    "paper": "paper",
+    "sheet": "sheet",
+    "print": "print",
+    "classset": "class set",
+    "api": "api",
+    "report": "report",
+    "home": "front page",
+    "help": "help",
+}
+_UNCOUNTED = ("/static/", "/healthz", "/robots.txt", "/favicon")
+_BOTS = ("bot", "crawl", "spider", "facebookexternalhit", "whatsapp", "preview")
+
+
+class LogLine(NamedTuple):
+    at: datetime
+    address: str
+    host: str
+    method: str
+    uri: str
+    status: int
+    secs: float
+    agent: str
+
+
+def parse_log_line(line: str) -> LogLine | None:
+    """One line of the `pit` format, or None for a line in some other format."""
+    fields = line.rstrip("\n").split("\t")
+    if len(fields) != 9:
+        return None
+    at, address, host, method, uri, status, _bytes, secs, agent = fields
+    try:
+        return LogLine(
+            datetime.fromisoformat(at), address, host, method, uri,
+            int(status), float(secs), agent,
+        )  # fmt: skip
+    except ValueError:
+        return None
+
+
+def kind_of(line: LogLine, site: str) -> str | None:
+    path = line.uri.split("?", 1)[0]
+    # scanners probing the port send garbage nginx can't parse as a request at all
+    if not path.startswith("/") or path.startswith(_UNCOUNTED):
+        return None
+    if path == "/":
+        return "landing page" if line.host == site else "tool"
+    return KINDS.get(path.strip("/").split("/", 1)[0], "other")
+
+
+def _percentile(values: list[float], share: float) -> float:
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, int(share * len(ordered)))]
+
+
+def summarise(lines: Iterable[str], *, since: datetime, site: str = "") -> str:
+    """What the log says since *since*: visitors, pages by kind, how fast, how full."""
+    seen = [
+        (line, kind)
+        for line in filter(None, map(parse_log_line, lines))
+        if line.at >= since and (kind := kind_of(line, site))
+    ]
+    people = [(line, kind) for line, kind in seen if not _is_bot(line.agent)]
+    out = [
+        f"since {since.astimezone(SAST):%Y-%m-%d %H:%M %Z}",
+        f"  {len(people)} requests from {len({line.address for line, _ in people})} "
+        f"addresses (plus {len(seen) - len(people)} from bots and link previews)",
+    ]
+    if not people:
+        return "\n".join(out)
+    out.append(f"\n  {'kind':<14}{'count':>7}{'median':>9}{'95%':>8}{'slowest':>9}")
+    by_kind: dict[str, list[float]] = {}
+    for line, kind in people:
+        by_kind.setdefault(kind, []).append(line.secs)
+    for kind, secs in sorted(by_kind.items(), key=lambda kv: -len(kv[1])):
+        out.append(
+            f"  {kind:<14}{len(secs):>7}{_percentile(secs, 0.5):>8.2f}s"
+            f"{_percentile(secs, 0.95):>7.2f}s{max(secs):>8.2f}s"
+        )
+    minutes: dict[str, int] = {}
+    for line, _ in seen:
+        minute = f"{line.at.astimezone(SAST):%Y-%m-%d %H:%M}"
+        minutes[minute] = minutes.get(minute, 0) + 1
+    busiest = max(minutes, key=minutes.__getitem__)
+    out.append(f"\n  busiest minute: {busiest}, {minutes[busiest]} requests")
+    statuses = [line.status for line, _ in seen]
+    out.append(
+        f"  turned away: {statuses.count(503)} busy (503), "
+        f"{statuses.count(429)} too fast (429); "
+        f"errors: {sum(500 <= s < 600 and s != 503 for s in statuses)} (5xx)"
+    )
+    return "\n".join(out)
+
+
+def _is_bot(agent: str) -> bool:
+    agent = agent.lower()
+    return any(word in agent for word in _BOTS)
+
+
+def read_access_log(path: Path = ACCESS_LOG) -> Iterator[str]:
+    """Today's log and yesterday's (logrotate keeps the one before uncompressed)."""
+    for older in (path.with_name(path.name + ".1"), path):
+        if older.exists():
+            with older.open(encoding="utf-8", errors="replace") as f:
+                yield from f
+
+
+def show_stats(env: dict[str, str], hours: float) -> None:
+    since = datetime.now(timezone.utc) - timedelta(hours=hours)
+    _, site, _ = domains(env)
+    print(summarise(read_access_log(), since=since, site=site), flush=True)
+
+
 def wait_for_local_health(seconds: int = 60) -> None:
     """Give the restarted service time to import sympy and bind its port."""
     get = _fetch(f"http://127.0.0.1:{PORT}")
@@ -420,6 +543,8 @@ def main(argv: list[str] | None = None) -> int:
     checker = sub.add_parser("check", help="is the site serving?")
     checker.add_argument("base", nargs="?", help="default: https://$PIT_DOMAIN")
     sub.add_parser("reports", help="what readers have said about a page")
+    stats = sub.add_parser("stats", help="who used it lately, and how fast it was")
+    stats.add_argument("--hours", type=float, default=24, help="default: 24")
     args = parser.parse_args(argv)
 
     try:
@@ -429,6 +554,8 @@ def main(argv: list[str] | None = None) -> int:
             check_all(load_env())
         elif args.command == "reports":
             show_reports(setting(load_env(), "PIT_DOMAIN"))
+        elif args.command == "stats":
+            show_stats(load_env(), args.hours)
         elif args.command == "setup":
             setup(load_env())
         else:
