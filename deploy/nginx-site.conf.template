@@ -1,0 +1,59 @@
+# The landing page on the bare domain, with www. sent to it. box.py renders this beside
+# nginx.conf.template, whose rate-limit zones it shares: the landing page generates
+# questions live too. The app knows this host: it serves the landing page at /, the
+# static files and question fragments that page uses, and sends every other path to
+# the tool's own name, where the reader's saved classes and marks live.
+
+server {
+    listen 80;
+    server_name ${PIT_DOMAIN} www.${PIT_DOMAIN};
+    server_tokens off;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://${PIT_DOMAIN}$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    server_name www.${PIT_DOMAIN};
+    server_tokens off;
+
+    ssl_certificate     /etc/letsencrypt/live/${PIT_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${PIT_DOMAIN}/privkey.pem;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    return 301 https://${PIT_DOMAIN}$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name ${PIT_DOMAIN};
+    server_tokens off;
+
+    ssl_certificate     /etc/letsencrypt/live/${PIT_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${PIT_DOMAIN}/privkey.pem;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    gzip on;
+    gzip_types text/css application/javascript text/plain;
+
+    # The landing page and the question it fetches are generated, so they come under
+    # the same per-address and whole-server limits as the tool's pages.
+    location / {
+        limit_req zone=pit_generate burst=10 nodelay;
+        limit_conn pit_inflight 8;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /static/ {
+        proxy_pass http://127.0.0.1:8000;
+    }
+}

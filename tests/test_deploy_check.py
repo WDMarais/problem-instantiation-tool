@@ -47,6 +47,63 @@ def test_every_deploy_check_passes_against_the_app(monkeypatch):
     assert box.failing_checks(get) == []
 
 
+@needs_deno
+def test_the_landing_and_moved_checks_pass_against_the_app():
+    # the landing host is told apart by name; a redirect to the tool is followed, as
+    # urllib does on the box
+    landing = TestClient(app, base_url="https://chunkingtools.com")
+
+    def get(path: str) -> tuple[int, str]:
+        response = landing.get(path)
+        return response.status_code, response.text
+
+    assert box.failing_checks(get, box.SITE_CHECKS) == []
+    assert box.failing_checks(get, box.MOVED_CHECKS) == []
+
+
+def test_the_landing_check_tells_the_landing_page_from_the_tool():
+    # served the tool instead (the host not recognised), "/" would be the picker
+    tool = TestClient(app)
+    status, body = tool.get("/").status_code, tool.get("/").text
+    assert status == 200 and box.SITE_CHECKS[0][2] not in body
+
+
+def test_an_acme_vhost_names_every_name_on_the_certificate():
+    names = "chunkingtools.com www.chunkingtools.com"
+    text = box.render(box.HERE / "nginx-acme.conf.template", "x", NAMES=names)
+    assert f"server_name {names};" in text and "${PIT_" not in text
+
+
+@pytest.mark.parametrize(
+    ("template", "more"),
+    [
+        ("nginx.conf.template", {}),
+        ("nginx-site.conf.template", {}),
+        ("nginx-moved.conf.template", {"TOOL": "beta.example"}),
+    ],
+)
+def test_every_vhost_renders_completely(template, more):
+    assert "${PIT_" not in box.render(box.HERE / template, "d.example", **more)
+
+
+def test_the_moved_name_is_sent_to_the_tool_path_and_all():
+    text = box.render(
+        box.HERE / "nginx-moved.conf.template", "demo.example", TOOL="beta.example"
+    )
+    assert text.count("return 301 https://beta.example$request_uri;") == 2
+
+
+def test_box_env_names_the_tool_the_landing_page_and_the_old_names():
+    env = {
+        "PIT_DOMAIN": "beta.example",
+        "PIT_SITE_DOMAIN": "site.test",
+        "PIT_MOVED_DOMAINS": "demo.example old.example",
+    }
+    moved = ["demo.example", "old.example"]
+    assert box.domains(env) == ("beta.example", "site.test", moved)
+    assert box.domains({"PIT_DOMAIN": "beta.example"}) == ("beta.example", "", [])
+
+
 def test_a_route_that_stops_answering_is_reported():
     def gone(path: str) -> tuple[int, str]:
         return 502, "Bad Gateway"

@@ -1,0 +1,30 @@
+# A name the tool used to have (demo. until 2026-10-11): every path goes to the same
+# path on the tool's name, ${PIT_TOOL}, so links already handed out keep working. Its
+# certificate stays and renews, since the links are https. A reader's saved classes
+# and marks don't move with it: the browser keeps them per name, and the tool's
+# Back up / Restore carries classes across.
+
+server {
+    listen 80;
+    server_name ${PIT_DOMAIN};
+    server_tokens off;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://${PIT_TOOL}$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    server_name ${PIT_DOMAIN};
+    server_tokens off;
+
+    ssl_certificate     /etc/letsencrypt/live/${PIT_DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${PIT_DOMAIN}/privkey.pem;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    return 301 https://${PIT_TOOL}$request_uri;
+}
