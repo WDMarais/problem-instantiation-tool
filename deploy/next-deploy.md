@@ -33,6 +33,8 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
   under the card open that student in the tool. Only at `/home` for now: serving it at
   the bare `chunkingtools.com` waits on the apex DNS + cert, and on whether it drops
   the site-wide `noindex`.
+- **Equal roots** (d26f652, not yet deployed): `/paper/2025_mj_p1?seed=26`, memo 1.1.1
+  reads `2(x + 6)² = 0`, `x + 6 = 0 (equal roots)`, `x = −6`, with no "or".
 
 ## Check on the box (not yet deployed)
 
