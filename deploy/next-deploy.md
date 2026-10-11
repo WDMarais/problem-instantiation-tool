@@ -86,6 +86,10 @@ and `demo.` redirects to `beta.`. Do these first, or nginx has no site for `beta
   `ssh pit 'swapon --show; sysctl vm.swappiness; apt-config dump | grep Automatic-Reboot'`
   shows `/swapfile` 1G, `10`, and Automatic-Reboot "true" at "23:30". After the next
   kernel update the box reboots itself at 01:30 SAST; `uptime` the morning after.
+- **Stats and the 16 cap** (not yet deployed): open a few pages, then
+  `ssh pit 'python3 ~/problem-instantiation-tool/deploy/box.py stats --hours 1'` lists
+  them with their times. `grep inflight /etc/nginx/sites-enabled/beta.chunkingtools.com`
+  says 16.
 - **Once, while there:**
   `ssh pit 'systemctl is-enabled unattended-upgrades; ls /var/run/reboot-required 2>/dev/null; stat -c %a ~/problem-instantiation-tool/deploy/box.env'`
   should say `enabled`, list no pending reboot (or reboot it at a quiet hour), and

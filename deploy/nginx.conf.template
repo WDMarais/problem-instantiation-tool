@@ -2,6 +2,14 @@
 # nginx's own $variables survive) and certbot never edits it: certificates are fetched
 # with `certonly --webroot`, so an update is render, test, reload.
 
+# One line per request, tab-separated for `box.py stats`: how many pages, from how many
+# addresses, how long each took, and how often the limits below turned someone away.
+# Declared here, like the limit zones, because this vhost is installed before the
+# landing page's, which logs the same way. The query string carries only the paper and
+# its number, never a name, so this is the "usual server log" /help#privacy describes.
+log_format pit "$time_iso8601\t$remote_addr\t$host\t$request_method\t$request_uri\t"
+               "$status\t$body_bytes_sent\t$request_time\t$http_user_agent";
+
 # Every page is generated live (a sympy build plus a Deno KaTeX pass, ~0.2-0.6 s), so a
 # client asking for fresh variants as fast as it can costs real CPU. One page a second
 # per address, with room for a burst of clicking through variants; past that, 429.
@@ -30,14 +38,17 @@ limit_req_status 429;
 # (2026-10-05) found throughput already flat by 4-8 at once: papers ~5.5/s, class
 # sets ~2.2/s. Past that, more in flight only adds memory and waiting (32 at once:
 # 1.4 GiB, 15 s for the slowest). So one count for the whole server, not per address,
-# caps the generated pages at 8 in flight; the next gets a short "busy" page rather
-# than a long wait. Over HTTP/2 each concurrent request counts on its own.
+# caps the generated pages in flight; the next gets a short "busy" page rather than a
+# long wait. Over HTTP/2 each concurrent request counts on its own. The cap is 16, not
+# the 8 where throughput flattens: a class tapping its links from one WhatsApp message
+# arrives in a few seconds, and waiting ~4 s in line beats being turned away (16 in
+# flight is ~0.6 GiB, inside what the box has free; swap backs it).
 limit_conn_zone $server_name zone=pit_inflight:1m;
 limit_conn_status 503;
 
 # A class print (up to 40 papers in one page) and an API sweep (up to 200 variants)
 # each hold a worker for seconds, not a fraction of one. Each kind gets its own small
-# share of the 8 as well, so a teacher printing for a class or an auditor's pipeline
+# share of the 16 as well, so a teacher printing for a class or an auditor's pipeline
 # can't fill the box while readers coming in from a shared link wait.
 limit_conn_zone $server_name zone=pit_print:1m;
 limit_conn_zone $server_name zone=pit_sweep:1m;
@@ -71,6 +82,7 @@ server {
     # the headers that don't depend on TLS, where its tests see them.
     add_header Strict-Transport-Security "max-age=31536000" always;
     server_tokens off;
+    access_log /var/log/nginx/pit.log pit;
 
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
@@ -84,7 +96,7 @@ server {
 
     location / {
         limit_req zone=pit_generate burst=10 nodelay;
-        limit_conn pit_inflight 8;
+        limit_conn pit_inflight 16;
         proxy_pass http://127.0.0.1:8000;
     }
 
@@ -96,7 +108,7 @@ server {
 
     location /print/ {
         limit_req zone=pit_generate burst=10 nodelay;
-        limit_conn pit_inflight 8;
+        limit_conn pit_inflight 16;
         limit_conn pit_print 2;
         proxy_read_timeout 120s;
         proxy_pass http://127.0.0.1:8000;
@@ -104,7 +116,7 @@ server {
 
     location /api/ {
         limit_req zone=pit_api burst=10 nodelay;
-        limit_conn pit_inflight 8;
+        limit_conn pit_inflight 16;
         limit_conn pit_sweep 2;
         # a sweep of 200 diagram-carrying variants is a large reply, built slowly
         proxy_read_timeout 120s;

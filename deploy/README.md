@@ -12,7 +12,7 @@ Two machines, as in lang-pages: this one launches and drives, the box only serve
 | `launch-box.sh` | dev machine | creates the EC2 box: security group, SSM, Elastic IP, `ssh pit` |
 | `add-deploy-key.sh` | dev machine | gives the box a read-only deploy key for the private repo |
 | `bootstrap.sh` | box, once | installs nginx, certbot, uv and Deno, then hands over to `box.py setup` |
-| `box.py` | box | `setup` / `update` / `check` / `reports` — everything that decides anything |
+| `box.py` | box | `setup` / `update` / `check` / `reports` / `stats` — everything that decides anything |
 | `deploy.sh` | dev machine | push main, then run `box.py update` over `ssh pit` |
 | `nginx.conf.template` | box | the vhost: HTTPS, a rate limit on generated pages, proxy to uvicorn |
 | `nginx-acme.conf.template` | box | the port-80 stand-in used only to get the first certificate |
@@ -67,6 +67,24 @@ certificate the first time it sees it.
   the landing page there; any other path is sent to the tool.
 - `PIT_MOVED_DOMAINS` — the tool's old names (`demo.chunkingtools.com`). nginx sends
   each to the same path on the tool, so handed-out links still work.
+
+## Who is using it
+
+Both the tool and the landing page log to `/var/log/nginx/pit.log`, one tab-separated
+line per request with how long it took (the `pit` format in `nginx.conf.template`).
+Nothing else is collected: no analytics script, no cookies, which is what `/help#privacy`
+tells readers.
+
+```bash
+ssh pit 'python3 ~/problem-instantiation-tool/deploy/box.py stats'            # last 24 h
+ssh pit 'python3 ~/problem-instantiation-tool/deploy/box.py stats --hours 2'
+```
+
+It prints requests and distinct addresses (bots and link previews apart), each kind of
+page with its median, 95th-percentile and slowest time, the busiest minute, and how many
+were turned away: 503 means the 16-in-flight cap was full, 429 one address going too
+fast. Many 503s, or a 95% creeping past a few seconds, is the sign to look at a bigger
+box. It reads today's log and yesterday's; logrotate keeps 14 days, older ones gzipped.
 
 ## Reading what people report
 
