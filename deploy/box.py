@@ -256,6 +256,7 @@ KINDS = {
     "home": "front page",
     "help": "help",
 }
+PROBE = "probe"  # a path the site has never had: someone scanning for a weakness
 _UNCOUNTED = ("/static/", "/healthz", "/robots.txt", "/favicon")
 _BOTS = ("bot", "crawl", "spider", "facebookexternalhit", "whatsapp", "preview")
 
@@ -292,8 +293,14 @@ def kind_of(line: LogLine, site: str) -> str | None:
     if not path.startswith("/") or path.startswith(_UNCOUNTED):
         return None
     if path == "/":
-        return "landing page" if line.host == site else "tool"
-    return KINDS.get(path.strip("/").split("/", 1)[0], "other")
+        kind = "landing page" if line.host == site else "tool"
+    else:
+        kind = KINDS.get(path.strip("/").split("/", 1)[0], PROBE)
+    # A redirect (www., http://, a tool path asked of the landing host) is followed by
+    # the request it points to, which is the one counted. A probe is one either way.
+    if kind != PROBE and 300 <= line.status < 400 and line.status != 304:
+        return None
+    return kind
 
 
 def _percentile(values: list[float], share: float) -> float:
@@ -303,16 +310,18 @@ def _percentile(values: list[float], share: float) -> float:
 
 def summarise(lines: Iterable[str], *, since: datetime, site: str = "") -> str:
     """What the log says since *since*: visitors, pages by kind, how fast, how full."""
-    seen = [
+    logged = [
         (line, kind)
         for line in filter(None, map(parse_log_line, lines))
         if line.at >= since and (kind := kind_of(line, site))
     ]
+    seen = [(line, kind) for line, kind in logged if kind != PROBE]
     people = [(line, kind) for line, kind in seen if not _is_bot(line.agent)]
     out = [
         f"since {since.astimezone(SAST):%Y-%m-%d %H:%M %Z}",
         f"  {len(people)} requests from {len({line.address for line, _ in people})} "
         f"addresses (plus {len(seen) - len(people)} from bots and link previews)",
+        f"  left out: {len(logged) - len(seen)} probes for paths the site doesn't have",
     ]
     if not people:
         return "\n".join(out)
