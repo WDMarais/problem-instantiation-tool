@@ -7,6 +7,8 @@ on every suite run, not only on the box.
 from __future__ import annotations
 
 import importlib.util
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -192,3 +194,59 @@ def test_an_update_hands_over_to_the_version_it_just_pulled(monkeypatch):
 
 def test_an_update_that_pulled_nothing_new_carries_straight_on(monkeypatch):
     assert "handover" not in _update_with(monkeypatch, iter(["same", "same"]))
+
+
+# ── the box looks after itself ────────────────────────────────────────────────
+
+
+@pytest.mark.skipif(not shutil.which("apt-config"), reason="needs apt-config")
+def test_the_auto_reboot_settings_are_ones_apt_reads():
+    conf = box.HERE / "apt-auto-reboot.conf"
+    dump = subprocess.run(
+        ["apt-config", "-c", str(conf), "dump"], capture_output=True, text=True
+    )
+    assert dump.returncode == 0, dump.stderr
+    assert 'Unattended-Upgrade::Automatic-Reboot "true";' in dump.stdout
+    assert 'Unattended-Upgrade::Automatic-Reboot-Time "23:30";' in dump.stdout
+    assert 'Unattended-Upgrade::Automatic-Reboot-WithUsers "true";' in dump.stdout
+
+
+def _swap_with(monkeypatch, tmp_path, *, active: str, fstab: str):
+    """Run ensure_swap() against stand-ins for the box, returning what it did."""
+    calls, written = [], {}
+    swapfile = tmp_path / "swapfile"
+    (tmp_path / "fstab").write_text(fstab.replace("SWAP", str(swapfile)))
+    monkeypatch.setattr(box, "SWAPFILE", swapfile)
+    monkeypatch.setattr(box, "FSTAB", tmp_path / "fstab")
+
+    def run(cmd, **kwargs):
+        calls.append(cmd[0])
+        return active.replace("SWAP", str(swapfile)) if cmd[0] == "swapon" else ""
+
+    monkeypatch.setattr(box, "run", run)
+    monkeypatch.setattr(
+        box, "write_root_file", lambda p, text: written.update({p: text})
+    )
+    box.ensure_swap()
+    return calls, written, swapfile
+
+
+def test_a_box_without_swap_gets_a_swap_file_that_survives_a_reboot(
+    monkeypatch, tmp_path
+):
+    calls, written, swapfile = _swap_with(
+        monkeypatch, tmp_path, active="", fstab="LABEL=root / ext4 defaults 0 1\n"
+    )
+    assert ["fallocate", "chmod", "mkswap"] == calls[1:4]
+    assert calls.count("swapon") == 2  # the query, then turning it on
+    assert written[box.FSTAB].endswith(f"{swapfile} none swap sw 0 0\n")
+    assert written[box.FSTAB].startswith("LABEL=root")  # nothing else lost
+    assert written[box.SWAPPINESS] == "vm.swappiness = 10\n"
+
+
+def test_a_box_with_its_swap_on_is_left_alone(monkeypatch, tmp_path):
+    calls, written, _ = _swap_with(
+        monkeypatch, tmp_path, active="SWAP\n", fstab="SWAP none swap sw 0 0\n"
+    )
+    assert calls == ["swapon", "sysctl"]  # asked, and re-applied swappiness only
+    assert box.FSTAB not in written
