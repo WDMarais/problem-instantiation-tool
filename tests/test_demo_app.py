@@ -398,10 +398,10 @@ def test_link_preview_fetchers_may_read_the_site():
 @pytest.mark.parametrize(
     ("path", "url"),
     [
-        ("/", "https://demo.chunkingtools.com/"),
+        ("/", "https://beta.chunkingtools.com/"),
         (
             "/classset/paper/2025_mj_p1?seed=42",
-            "https://demo.chunkingtools.com/classset/paper/2025_mj_p1?seed=42",
+            "https://beta.chunkingtools.com/classset/paper/2025_mj_p1?seed=42",
         ),
     ],
 )
@@ -411,8 +411,8 @@ def test_a_shared_page_carries_a_preview_card(path, url):
     assert meta["og:url"] == html.escape(url)
     # absolute, because the fetcher asks for the image itself
     image = meta["og:image"]
-    assert image == "https://demo.chunkingtools.com/static/preview.png"
-    served = client.get(image.removeprefix("https://demo.chunkingtools.com"))
+    assert image == "https://beta.chunkingtools.com/static/preview.png"
+    served = client.get(image.removeprefix("https://beta.chunkingtools.com"))
     assert served.status_code == 200
     assert served.headers["content-type"] == "image/png"
     assert '<meta name="twitter:card" content="summary_large_image">' in page
@@ -460,7 +460,7 @@ def test_a_report_pushes_to_the_phone_with_a_link_to_its_page(
     assert req.data.decode() == "hi"
     assert "Q1.1.1" in req.headers["Title"] and "#0412" in req.headers["Title"]
     assert req.headers["Click"] == (
-        "https://demo.chunkingtools.com/paper/2025_mj_p1?seed=412"
+        "https://beta.chunkingtools.com/paper/2025_mj_p1?seed=412"
     )
     assert len(_lines(reports)) == 1  # the file is the record; the push is a nudge
 
@@ -705,6 +705,55 @@ def test_the_how_to_page_names_controls_the_site_has(control, where):
     assert control in _words((Path(app_module.__file__).parent / where).read_text())
 
 
+@needs_deno
 def test_the_front_page_and_the_tool_link_the_how_to_page():
-    for page in ("index.html", "home.html"):
-        assert 'href="/help"' in (Path(app_module.__file__).parent / page).read_text()
+    for page in ("/", "/home"):
+        assert 'href="/help"' in client.get(page).text
+
+
+# ── the landing page on the bare domain ───────────────────────────────────────
+
+site = TestClient(app_module.app, base_url="https://chunkingtools.com")
+
+
+@needs_deno
+def test_the_bare_domain_is_the_landing_page_and_links_into_the_tool():
+    page = site.get("/")
+    assert page.status_code == 200 and "What's new" in page.text
+    # the one page meant to be found
+    assert "x-robots-tag" not in page.headers
+    assert page.headers["x-frame-options"] == "SAMEORIGIN"
+    # every way into the tool names the tool's own address, where saved data lives
+    assert "__TOOL__" not in page.text
+    assert 'data-tool="https://beta.chunkingtools.com"' in page.text
+    links = set(re.findall(r'<a [^>]*href="([^"]+)"', page.text))
+    assert "https://beta.chunkingtools.com/" in links
+    assert not {a for a in links if a.startswith("/")}
+    assert 'content="https://chunkingtools.com/"' in page.text  # og:url
+
+
+@needs_deno
+def test_the_landing_page_fetches_its_question_on_its_own_host():
+    r = site.get("/home/paper/2025_mj_p1", params={"seed": 7, "q": "1"})
+    assert r.status_code == 200 and '<span class="num">1.1.1</span>' in r.text
+    assert site.get("/static/home.js").status_code == 200
+
+
+@pytest.mark.parametrize(
+    "path", ["/paper/2025_mj_p1?seed=7&memo=only", "/help", "/home", "/api/problems"]
+)
+def test_the_rest_of_the_bare_domain_goes_to_the_tool(path):
+    r = site.get(path, follow_redirects=False)
+    assert r.status_code == 302
+    assert r.headers["location"] == f"https://beta.chunkingtools.com{path}"
+
+
+def test_the_bare_domain_may_be_indexed_and_the_tool_may_not():
+    assert site.get("/robots.txt").text == "User-agent: *\nAllow: /\n"
+    assert "Disallow: /" in client.get("/robots.txt").text
+
+
+@needs_deno
+def test_the_landing_page_on_the_tools_host_links_relatively():
+    page = client.get("/home").text
+    assert 'data-tool=""' in page and 'href="/help"' in page and "__TOOL__" not in page
