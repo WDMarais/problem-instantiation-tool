@@ -231,7 +231,25 @@ def paper(pid: str, seed: Seed = None, memo: MemoSetting = "1") -> Response:
         spec, rendered, seed=seed, memo=memo != "0", questions=memo != "only"
     )
     page = _linked_fonts(page)
+    if memo != "0":
+        page = _with_self_marking(page, f"paper/{pid}", seed)
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
+
+
+def _with_self_marking(page: str, doc: str, seed: int) -> str:
+    """Let a student mark their own paper against the memo on the page.
+
+    Like the report form, it is added here and not by the renderer: the marks are
+    the reader's, kept in their browser, and a printed memo stays the memo.
+    """
+    if "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
+    marking = (
+        '<link rel="stylesheet" href="/static/selfmark.css">'
+        f'<div class="pit-selfmark" data-doc="{doc}" data-seed="{seed}" hidden></div>'
+        '<script type="module" src="/static/selfmark.js"></script>'
+    )
+    return page.replace("</body>", f"{marking}</body>", 1)
 
 
 # ── reporting a problem with the page in front of you ─────────────────────────

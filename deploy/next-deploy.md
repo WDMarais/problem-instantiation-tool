@@ -36,6 +36,12 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
 - **Repeated roots** (d26f652, not yet deployed): `/paper/2025_mj_p1?seed=26`, memo 1.1.1
   reads `2(x + 6)² = 0`, `x + 6 = 0 (repeated real roots)`, `x = −6`, with no "or".
 
+- **Self-marking** (not yet deployed): open a paper's Memo tab. Each line has buttons
+  0 to its marks; tapping one fills in the total in the tab bar and the per-question
+  chips; tapping it again takes it back. Reload: the marks are still there. On the
+  phone a 6-mark line's buttons fit on one line. A `&memo=0` paper has no buttons, and
+  printing the memo leaves them off.
+
 ## Check on the box (not yet deployed)
 
 - **Seed 1414** (12ba8b9): `/paper/2025_mj_p2?seed=1414` opens. Until this deploys,

@@ -1,0 +1,120 @@
+// Marking your own paper against its memo. Each memo line gets a row of buttons, one
+// per mark it carries, and the paper keeps a running total: overall in the tab bar, and
+// per question at the head of the memo, so a student sees which questions to go back to.
+//
+// The marks stay in this browser, kept per paper and variant; nothing is sent. A memo
+// line is marked as a whole, the way a student checks their work against a memo by hand.
+// Grading the working line by line is a later step.
+const mount = document.querySelector('.pit-selfmark');
+const memo = document.querySelector('#memo .memo');
+const rows = memo ? [...memo.querySelectorAll('.memo-row')] : [];
+
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+const KEY = mount && `selfmark:${mount.dataset.doc}:${mount.dataset.seed}`;
+
+// storage can be missing or throw (private windows, blocked site data); marking still
+// works for the visit, it just isn't remembered
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+function save(marks) {
+  try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* not kept */ }
+}
+
+const parts = rows.map(row => {
+  const num = row.querySelector('.memo-num').textContent.trim();
+  const out = Number(row.querySelector('.memo-marks').textContent.replace(/\D/g, ''));
+  return { row, num, out, head: num.split('.')[0] };
+}).filter(p => p.out > 0);
+
+if (mount && parts.length) {
+  let marks = load();
+  const total = parts.reduce((sum, p) => sum + p.out, 0);
+  const heads = [...new Set(parts.map(p => p.head))];
+
+  // the running total, in the tab bar so it shows while scrolling the memo
+  const tally = el('span', { className: 'sm-tally' });
+  document.querySelector('.qnav')?.append(tally);
+
+  // what to do, and where each question stands, at the top of the memo
+  const intro = el('div', { className: 'sm-intro' });
+  const byQuestion = el('div', { className: 'sm-questions' });
+  const clear = el('button', { type: 'button', className: 'sm-clear', textContent: 'Clear my marks' });
+  intro.append(
+    el('p', {
+      className: 'sm-how',
+      innerHTML: '<b>Mark your own paper.</b> Check each answer against the memo and tap ' +
+        'the marks you earned. Your marks stay in this browser; nothing is sent.',
+    }),
+    byQuestion, clear,
+  );
+  memo.querySelector('h2').after(intro);
+
+  clear.addEventListener('click', () => {
+    if (!Object.keys(marks).length || !confirm('Clear all the marks on this paper?')) return;
+    marks = {};
+    save(marks);
+    parts.forEach(paint);
+    sum();
+  });
+
+  for (const p of parts) {
+    const pick = el('div', { className: 'sm-pick', role: 'group' });
+    pick.setAttribute('aria-label', `Your mark for ${p.num}, out of ${p.out}`);
+    pick.append(el('span', { className: 'sm-label', textContent: 'Your mark' }));
+    for (let m = 0; m <= p.out; m++) {
+      const b = el('button', { type: 'button', textContent: m });
+      b.dataset.mark = m;
+      // a second tap on the chosen mark takes it back to unmarked
+      b.addEventListener('click', () => {
+        if (marks[p.num] === m) delete marks[p.num]; else marks[p.num] = m;
+        save(marks);
+        paint(p);
+        sum();
+      });
+      pick.append(b);
+    }
+    p.pick = pick;
+    p.row.querySelector('.memo-steps').after(pick);
+    paint(p);
+  }
+
+  function paint(p) {
+    const got = marks[p.num];
+    for (const b of p.pick.querySelectorAll('button')) {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.mark) === got));
+    }
+    p.row.classList.toggle('sm-done', got !== undefined);
+  }
+
+  function sum() {
+    const done = parts.filter(p => marks[p.num] !== undefined);
+    const got = done.reduce((s, p) => s + marks[p.num], 0);
+    tally.textContent = `Your marks: ${got} / ${total}`;
+    tally.hidden = !done.length && !memoShown();
+    byQuestion.replaceChildren(...heads.map(head => {
+      const qs = parts.filter(p => p.head === head);
+      const marked = qs.filter(p => marks[p.num] !== undefined);
+      const q = el('span', { className: 'sm-q' });
+      q.textContent = `Q${head} ${marked.reduce((s, p) => s + marks[p.num], 0)}/` +
+        `${qs.reduce((s, p) => s + p.out, 0)}`;
+      // a question with lines still to mark says so, rather than reading as a low score
+      if (marked.length < qs.length) q.classList.add('sm-open');
+      return q;
+    }));
+    const left = parts.length - done.length;
+    byQuestion.append(el('span', {
+      className: 'sm-left',
+      textContent: left ? `${left} of ${parts.length} lines still to mark` : 'All marked',
+    }));
+  }
+
+  // the tabs script shows one section at a time; before any mark is given, the total
+  // is only shown on the memo, where it means something
+  const memoSection = document.getElementById('memo');
+  const memoShown = () => !document.body.classList.contains('tabbed') ||
+    memoSection.classList.contains('active');
+  new MutationObserver(sum).observe(memoSection, { attributes: true, attributeFilter: ['class'] });
+
+  sum();
+}
