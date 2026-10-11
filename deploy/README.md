@@ -133,10 +133,30 @@ python3 -c "import secrets; print('pit-' + secrets.token_urlsafe(16))"  # the to
 ssh pit 'sudo systemctl restart pit-demo'
 ```
 
+## Hearing that it's down
+
+UptimeRobot (free plan, the user's own account, alerts by email and its phone app)
+checks every 5 minutes, from outside AWS:
+
+| Monitor | URL | Keyword |
+|---|---|---|
+| tool up | `https://beta.chunkingtools.com/healthz` | — |
+| a paper builds | `https://beta.chunkingtools.com/paper/2025_mj_p1?seed=7` | `katex` |
+| landing page | `https://chunkingtools.com/` | `What's new` |
+
+The paper monitor is the one that notices a broken Deno/KaTeX pass while `/healthz`
+still answers. A down/up pair around 01:30 SAST is the nightly reboot below, not a
+fault. The AWS-native alternative (Route 53 health checks + a us-east-1 CloudWatch
+alarm + SNS email) was weighed on 2026-10-11 and left for later: about $2.50 a month
+per check against free.
+
 ## What runs by itself
 
 - `certbot.timer` renews the certificate and reloads nginx through the deploy hook.
 - `pit-demo.service` restarts the site on failure and starts it at boot.
+- `unattended-upgrades` installs security updates nightly and, when one needs it,
+  reboots at 23:30 UTC (01:30 SAST); `box.py update` installs that setting
+  (`apt-auto-reboot.conf`) and the 1 GB `/swapfile`.
 
 Nothing else is scheduled: no cron, no build step on the box.
 
@@ -150,5 +170,6 @@ Nothing else is scheduled: no cron, no build step on the box.
 - **No Chrome.** The PDF path (`worksheets.paper --pdf`) is a CLI thing and stays on the
   dev machine.
 - **No test tooling.** `uv sync --no-dev` leaves pytest and ruff off the box.
-- **Nothing found by search.** The app sends `X-Robots-Tag: noindex` and a blanket
-  `robots.txt`; the site is shared by link.
+- **The tool isn't found by search.** On `beta.` the app sends `X-Robots-Tag: noindex`
+  and a blanket `robots.txt` (link previews excepted); the tool is shared by link. Only
+  the landing page on the bare domain may be indexed.
