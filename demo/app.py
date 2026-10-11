@@ -148,6 +148,36 @@ async def _headers(request, call_next):
     return response
 
 
+class _HeadAsGet:
+    """Answer HEAD wherever GET is answered: the same status and headers, no body.
+
+    FastAPI routes a GET route for GET alone, so HEAD got a 405, and an uptime monitor
+    that sends HEAD (UptimeRobot's free plan does) saw the site as down. Some link
+    checkers and previewers ask with HEAD too. A HEAD for a page still builds it: the
+    status has to be the one a GET would get.
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "HEAD":
+            await self.app(scope, receive, send)
+            return
+
+        async def without_body(message):
+            if message["type"] == "http.response.body":
+                if message.get("more_body"):
+                    return
+                message = {"type": "http.response.body", "body": b""}
+            await send(message)
+
+        await self.app({**scope, "method": "GET"}, receive, without_body)
+
+
+app.add_middleware(_HeadAsGet)
+
+
 @app.get("/healthz")
 def healthz() -> PlainTextResponse:
     """For the box's own checks: answers without generating, so it stays cheap."""

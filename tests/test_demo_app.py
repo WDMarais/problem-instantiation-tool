@@ -757,3 +757,28 @@ def test_the_bare_domain_may_be_indexed_and_the_tool_may_not():
 def test_the_landing_page_on_the_tools_host_links_relatively():
     page = client.get("/home").text
     assert 'data-tool=""' in page and 'href="/help"' in page and "__TOOL__" not in page
+
+
+# ── HEAD, for uptime monitors and link checkers ───────────────────────────────
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["/healthz", "/paper/2025_mj_p1?seed=7", "/sheet/linear_balance?seed=7", "/help"],
+)
+def test_head_answers_like_get_without_the_body(path):
+    get, head = client.get(path), client.head(path)
+    assert head.status_code == get.status_code == 200
+    assert head.content == b""
+    assert head.headers["content-type"] == get.headers["content-type"]
+    assert head.headers["x-robots-tag"] == "noindex, nofollow"  # the headers still run
+
+
+def test_head_on_a_missing_page_is_still_a_404():
+    assert client.head("/sheet/nope?seed=1").status_code == 404
+
+
+def test_head_on_the_landing_host():
+    assert site.head("/").status_code == 200
+    sent = site.head("/paper/2025_mj_p1?seed=7", follow_redirects=False)
+    assert sent.status_code == 302
