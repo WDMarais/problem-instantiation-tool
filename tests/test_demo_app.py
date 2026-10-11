@@ -61,7 +61,8 @@ def test_index_offers_every_sheet_and_paper():
         assert f'data-doc="sheet/{name}"' in page.text
     for pid in PAPERS:
         assert f'data-doc="paper/{pid}"' in page.text
-    assert "Chunking Tools" in page.text  # the demo goes out under the brand
+    # the umbrella brand, with this tool as one product under it
+    assert 'Chunking Tools <span class="product">· Exam Papers</span>' in page.text
     # rough at the edges, and says so up front; price is a section's, not the site's
     assert '<span class="beta">Beta</span>' in page.text
     masthead = page.text.partition('<header class="masthead">')[2].partition(
