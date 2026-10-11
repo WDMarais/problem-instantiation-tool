@@ -657,6 +657,16 @@ def home() -> HTMLResponse:
     )
 
 
+@app.get("/help")
+def help_page() -> HTMLResponse:
+    page = (_HERE / "help.html").read_text(encoding="utf-8")
+    return HTMLResponse(
+        page.replace(
+            "<!--preview-->", _preview_tags("How to use Chunking Tools", "/help")
+        )
+    )
+
+
 # ── the picker page ───────────────────────────────────────────────────────────
 
 

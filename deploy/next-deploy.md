@@ -42,6 +42,11 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
   phone a 6-mark line's buttons fit on one line. A `&memo=0` paper has no buttons, and
   printing the memo leaves them off.
 
+- **How-to page** (not yet deployed): `/help` reads well on the phone; its contents
+  links jump to their sections. It's linked from the tool's "How to use this" (The
+  full guide →), from `/home` (top bar and under Open the papers), and from the
+  self-marking box on a memo.
+
 ## Check on the box (not yet deployed)
 
 - **Seed 1414** (12ba8b9): `/paper/2025_mj_p2?seed=1414` opens. Until this deploys,

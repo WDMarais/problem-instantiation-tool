@@ -44,7 +44,8 @@ if (mount && parts.length) {
     el('p', {
       className: 'sm-how',
       innerHTML: '<b>Mark your own paper.</b> Check each answer against the memo and tap ' +
-        'the marks you earned. Your marks stay in this browser; nothing is sent.',
+        'the marks you earned. Your marks stay in this browser; nothing is sent. ' +
+        '<a href="/help#students" target="_blank" rel="noopener">How to work a paper →</a>',
     }),
     byQuestion, clear,
   );

@@ -656,3 +656,54 @@ def test_a_new_student_gets_new_numbers_on_the_front_page():
 )
 def test_a_front_page_question_that_isnt_there_is_refused(path, params, status):
     assert client.get(path, params=params).status_code == status
+
+
+# ── the how-to page ───────────────────────────────────────────────────────────
+
+
+def test_the_how_to_page_is_served_and_its_contents_links_land():
+    page = client.get("/help")
+    assert page.status_code == 200
+    ids = set(re.findall(r'<section id="([^"]+)"', page.text))
+    toc = page.text.partition('class="toc"')[2].partition("</nav>")[0]
+    targets = re.findall(r'href="#([^"]+)"', toc)
+    assert targets and set(targets) <= ids
+
+
+def _words(text: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", text)).split())
+
+
+@pytest.mark.parametrize(
+    ("control", "where"),
+    [
+        ("Hand out a class", "index.html"),
+        ("Students", "index.html"),
+        ("New class…", "index.html"),
+        ("Memo at the end of each paper", "index.html"),
+        ("Copy memo list, for later", "index.html"),
+        ("Earlier hand-outs", "index.html"),
+        ("Copy list", "index.html"),
+        ("Versions", "index.html"),
+        ("Class set", "index.html"),
+        ("Edit class", "index.html"),
+        ("Back up classes", "index.html"),
+        ("Restore", "index.html"),
+        ("New variant", "index.html"),
+        ("Variant #", "index.html"),
+        ("Print / PDF", "index.html"),
+        ("Clear my marks", "static/selfmark.js"),
+        ("Something wrong here?", "static/report.js"),
+    ],
+)
+def test_the_how_to_page_names_controls_the_site_has(control, where):
+    # the guide tells people which button to press; a renamed button would leave
+    # them looking for one that isn't there
+    guide = _words(client.get("/help").text)
+    assert control in guide
+    assert control in _words((Path(app_module.__file__).parent / where).read_text())
+
+
+def test_the_front_page_and_the_tool_link_the_how_to_page():
+    for page in ("index.html", "home.html"):
+        assert 'href="/help"' in (Path(app_module.__file__).parent / page).read_text()
