@@ -8,19 +8,19 @@
 <!--katex-style-->
 <link rel="stylesheet" href="/static/home.css">
 </head>
-<body>
+<body data-tool="__TOOL__">
 <header class="top">
   <p class="brand">Chunking Tools <span class="product">· Exam Papers</span> <span class="beta">Beta</span></p>
   <nav class="top-links">
-    <a href="/help">How to use</a>
-    <a class="open-tool" href="/">Open the papers →</a>
+    <a href="__TOOL__/help">How to use</a>
+    <a class="open-tool" href="__TOOL__/">Open the papers →</a>
   </nav>
 </header>
 
 <main>
   <section class="hero">
     <h1>Maths exam papers where the numbers change and the method doesn't</h1>
-    <p class="lede">The 2025 NSC Grade 12 papers, rebuilt so every question draws new
+    <p class="lede">The 2025 NSC Grade 12 papers, rebuilt so the questions draw new
        numbers each time, with a memo that matches. Press <b>New numbers</b> and
        watch the question and the memo change together.</p>
   </section>
@@ -38,8 +38,8 @@
     </div>
     <div class="question" id="question" aria-live="polite"></div>
     <p class="card-foot">
-      <a id="whole" href="/">This student's whole paper →</a>
-      <a id="classset" href="/">Four students side by side →</a>
+      <a id="whole" href="__TOOL__/">This student's whole paper →</a>
+      <a id="classset" href="__TOOL__/">Four students side by side →</a>
     </p>
   </section>
 
@@ -63,9 +63,26 @@
   </section>
 
   <section class="cta">
-    <a class="primary" href="/">Open the papers</a>
+    <a class="primary" href="__TOOL__/">Open the papers</a>
     <p>Free while in beta. No sign-up. Print a paper, or send each student a link to
-       their own. <a href="/help">How to use it →</a></p>
+       their own. <a href="__TOOL__/help">How to use it →</a></p>
+  </section>
+  <section class="news" aria-labelledby="news-h">
+    <h2 id="news-h">What's new</h2>
+    <ul>
+      <li><time datetime="2026-10-11">11 Oct 2026</time>
+          <b>Mark your own paper</b> on its memo: tap the marks you earned on each
+          line and the total adds up as you go.</li>
+      <li><time datetime="2026-10-11">11 Oct 2026</time>
+          <b>Hand out a class</b>: a link to each student's own paper, with names
+          if you save a class list, or a few printed versions dealt round the
+          class.</li>
+      <li><time datetime="2026-10">October 2026</time>
+          <b>The 2025 May/June papers.</b> Paper 1 has new numbers in every
+          question; Paper 2 in all but four, whose 32 marks are the same on every
+          copy for now.</li>
+    </ul>
+    <p>Asked for something? It shows up here when it's done.</p>
   </section>
 </main>
 

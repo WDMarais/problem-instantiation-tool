@@ -7,6 +7,8 @@ const box = document.getElementById('question');
 const seedShow = document.getElementById('seed-show');
 const whole = document.getElementById('whole');
 const classset = document.getElementById('classset');
+// the tool's address: empty on its own host, absolute on the landing page's
+const tool = document.body.dataset.tool;
 
 let pid = tabs[0].dataset.pid;
 let q = '1';
@@ -39,8 +41,8 @@ function renderChips() {
 
 async function load() {
   seedShow.textContent = `#${pad(seed)}`;
-  whole.href = `/?doc=paper/${pid}&seed=${seed}`;
-  classset.href = `/?doc=paper/${pid}&seed=${seed}&view=class`;
+  whole.href = `${tool}/?doc=paper/${pid}&seed=${seed}`;
+  classset.href = `${tool}/?doc=paper/${pid}&seed=${seed}&view=class`;
   const ask = `/home/paper/${pid}?seed=${seed}&q=${encodeURIComponent(q)}`;
   pending = ask;
   box.classList.add('loading');

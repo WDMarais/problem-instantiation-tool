@@ -5,7 +5,7 @@
 answer, steps that follow, sensible rounding. No programming, no install: it all happens
 in a browser. The value is a careful, dogged eye and Grade-12 maths.
 
-**Where the work is:** <https://demo.chunkingtools.com/> — pick a sheet or a paper and it
+**Where the work is:** <https://beta.chunkingtools.com/> — pick a sheet or a paper and it
 is generated for you on the spot. Please don't share the link on.
 
 ---
@@ -47,7 +47,7 @@ Two things to stay off:
 Every page is generated fresh, but the address names the variant. Open a paper and the
 URL becomes something like:
 
-    https://demo.chunkingtools.com/paper/2025_mj_p1?seed=4173
+    https://beta.chunkingtools.com/paper/2025_mj_p1?seed=4173
 
 That `seed=4173` is the whole variant. Given it, we get the *identical* page back — same
 numbers, same memo, same layout. The **"Something wrong here?"** button in the corner of

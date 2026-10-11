@@ -22,7 +22,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import (
     HTMLResponse,
     PlainTextResponse,
@@ -50,6 +50,16 @@ from worksheets.paper import (
 )
 
 MAX_SEED = 9999  # a paper prints its seed as a four-digit ID
+
+# Two names, one app. The tool, with everything it keeps in a reader's browser (class
+# lists, self-marking), lives on TOOL_HOST alone, so that data never splits between
+# addresses. The bare domain is the landing page: it saves nothing, so it can sit on
+# its own address, and every other path there is sent to the tool.
+TOOL_HOST = "beta.chunkingtools.com"
+SITE_HOST = "chunkingtools.com"
+# what the landing page fetches or links on its own host; the rest goes to the tool
+_SITE_PATHS = ("/static/", "/home/paper/")
+_SITE_FILES = ("/", "/robots.txt", "/healthz")
 CLASS_SIZE = 4  # students side by side in a class set
 _HERE = Path(__file__).parent
 
@@ -108,12 +118,28 @@ app.include_router(api_router)
 Seed = Annotated[int | None, Query(ge=1, le=MAX_SEED)]
 
 
+def _on_site(request: Request) -> bool:
+    return request.url.hostname == SITE_HOST
+
+
 @app.middleware("http")
 async def _headers(request, call_next):
-    response = await call_next(request)
-    # The demo is shared by link, not found by search: every response says so, for
-    # crawlers that never read robots.txt.
-    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    path = request.url.path
+    if not _on_site(request):
+        response = await call_next(request)
+        # The tool is shared by link, not found by search: every response says so,
+        # for crawlers that never read robots.txt.
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    elif path == "/":
+        # the landing page is the one page meant to be found
+        response = _landing_page(tool=PUBLIC_URL, url=f"{SITE_URL}/")
+    elif path in _SITE_FILES or path.startswith(_SITE_PATHS):
+        response = await call_next(request)
+    else:
+        # 302 rather than 301, so no browser caches it: the landing host may serve
+        # more pages of its own later
+        query = f"?{request.url.query}" if request.url.query else ""
+        response = RedirectResponse(f"{PUBLIC_URL}{path}{query}", status_code=302)
     # The viewer frames the site's own pages; no other site may frame them.
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
     response.headers["X-Content-Type-Options"] = "nosniff"
@@ -135,7 +161,9 @@ PREVIEW_AGENTS = ("facebookexternalhit", "Facebot", "WhatsApp", "Twitterbot")
 
 
 @app.get("/robots.txt")
-def robots() -> PlainTextResponse:
+def robots(request: Request) -> PlainTextResponse:
+    if _on_site(request):
+        return PlainTextResponse("User-agent: *\nAllow: /\n")
     previews = "".join(f"User-agent: {a}\n" for a in PREVIEW_AGENTS)
     return PlainTextResponse(f"{previews}Allow: /\n\nUser-agent: *\nDisallow: /\n")
 
@@ -530,17 +558,19 @@ def _class_set_page(
 
 # ── the link preview ──────────────────────────────────────────────────────────
 
-# Where the site is shared from. A preview's URLs must be absolute (Facebook and
+# Where the tool is shared from. A preview's URLs must be absolute (Facebook and
 # WhatsApp fetch the image themselves), so they name the public site even when the
-# page is served locally.
-PUBLIC_URL = "https://demo.chunkingtools.com"
+# page is served locally. The tool moved from demo. to beta. on 2026-10-11; nginx
+# sends the old name here.
+PUBLIC_URL = f"https://{TOOL_HOST}"
+SITE_URL = f"https://{SITE_HOST}"
 
 # A chat app shows about a line of title and two of description before its "…", so
 # the card says what the site is in those, and the details wait for the page.
 PREVIEW_DESCRIPTION = "Practise the method, not the answers."
 
 
-def _preview_tags(title: str, path: str) -> str:
+def _preview_tags(title: str, path: str, *, base: str = PUBLIC_URL) -> str:
     """The Open Graph and Twitter card tags for a page shared by link.
 
     The image is a real class set (static/preview.png, 1200×630): four students'
@@ -551,7 +581,7 @@ def _preview_tags(title: str, path: str) -> str:
         "og:site_name": "Chunking Tools · Exam Papers",
         "og:title": title,
         "og:description": PREVIEW_DESCRIPTION,
-        "og:url": f"{PUBLIC_URL}{path}",
+        "og:url": f"{base}{path}",
         "og:image": f"{PUBLIC_URL}/static/preview.png",
         "og:image:width": "1200",
         "og:image:height": "630",
@@ -641,7 +671,14 @@ def home_question(
 
 @app.get("/home")
 def home() -> HTMLResponse:
-    page = (_HERE / "home.html").read_text(encoding="utf-8")
+    # on the tool's own host, where it can be looked at before the landing page is up
+    return _landing_page(tool="", url=f"{PUBLIC_URL}/home")
+
+
+def _landing_page(*, tool: str, url: str) -> HTMLResponse:
+    """The front page, its links into the tool prefixed with *tool*: nothing on the
+    tool's own host, the tool's address on the landing host."""
+    page = (_HERE / "home.html").read_text(encoding="utf-8").replace("__TOOL__", tool)
     tabs = "".join(
         f'<button type="button" role="tab" data-pid="{pid}" '
         f'data-qs="{",".join(_home_questions(pid))}">{html.escape(spec.source)}</button>'
@@ -652,7 +689,9 @@ def home() -> HTMLResponse:
         .replace("<!--tabs-->", tabs)
         .replace(
             "<!--preview-->",
-            _preview_tags("Maths papers with new numbers + memo every time", "/home"),
+            _preview_tags(
+                "Maths papers with new numbers + memo every time", "", base=url
+            ),
         )
     )
 

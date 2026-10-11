@@ -4,7 +4,7 @@ This is a brief for someone pointing a pipeline at our maths-problem generators.
 assumes you will write code against a JSON endpoint rather than read pages, and that
 an LLM will do most of the reading. If you would rather work by eye, there is a
 separate brief for that (`qa-brief.md`) and a site at
-<https://demo.chunkingtools.com/>.
+<https://beta.chunkingtools.com/>.
 
 ## What the thing is
 
@@ -35,7 +35,7 @@ forty-odd questions. Don't try to translate between them; report against the pai
 
 ## The endpoints
 
-Base: `https://demo.chunkingtools.com/api`. Everything is GET, everything is JSON.
+Base: `https://beta.chunkingtools.com/api`. Everything is GET, everything is JSON.
 Send your token on every request:
 
 ```
