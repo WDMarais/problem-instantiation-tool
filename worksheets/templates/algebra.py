@@ -396,12 +396,14 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
         return "x = 0" if r == 0 else rf"x {_add_const(-r)} = 0"
 
     if r1 == r2:
-        # Equal roots, written once, as the CAPS books do: a(x − r)² = 0, then
-        # x − r = 0, then x = r. "x = r or x = r" reads as a mistake.
+        # A repeated root, written once, as the CAPS books do: a(x − r)² = 0, then
+        # x − r = 0, then x = r. "x = r or x = r" reads as a mistake. The note says
+        # "real" as well as "repeated": CAPS names the case "real and equal" (Gr 11,
+        # Δ = 0), and a marker may look for the word.
         # (r1 == r2 == 0 is never drawn, so _factor is always bracketed here.)
         full = [
             rf"{_lead(a)}{_factor(r1)}^2 = 0",
-            rf"{_zero(r1)} \quad \text{{(equal roots)}}",
+            rf"{_zero(r1)} \quad \text{{(repeated real roots)}}",
             rf"x = {r1}",
         ]
     else:

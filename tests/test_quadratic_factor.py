@@ -136,14 +136,15 @@ def test_the_one_degenerate_draw_is_excluded():
 def test_a_repeated_root_is_written_once_as_a_square():
     # The CAPS books' convention (Siyavula Gr 10 §2.2, Gr 12 analytic geometry):
     # (x − 1)² = 0, then x − 1 = 0, then ∴ x = 1 — one root, never "x = 1 or x = 1".
-    # "Equal roots" is the CAPS name for it (Gr 11 nature of roots: Δ = 0 gives
-    # roots "real and equal"); Cambridge's mark schemes also write the one root.
+    # The note names it "repeated real roots": CAPS calls the case "real and equal"
+    # (Gr 11 nature of roots, Δ = 0), and "real" may be what a marker looks for.
+    # Cambridge's mark schemes also write the one root.
     card = template_quadratic_factor(
         {"root1": -4, "root2": -4, "leading_coeff": 2, "b": 16, "c": 32}
     )
     assert card.worked_steps == [
         r"2(x + 4)^2 = 0",
-        r"x + 4 = 0 \quad \text{(equal roots)}",
+        r"x + 4 = 0 \quad \text{(repeated real roots)}",
         r"x = -4",
     ]
     assert "or" not in "".join(card.worked_steps).replace(r"\text{", "")
