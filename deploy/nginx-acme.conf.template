@@ -1,9 +1,10 @@
 # The bootstrap vhost: HTTP only, serving just the ACME challenge, so certbot can get
 # the first certificate before nginx.conf.template (which names the certificate files)
 # can pass `nginx -t`. box.py replaces it with the real vhost straight afterwards.
+# ${PIT_NAMES} is every name on the certificate (the bare domain and its www.).
 server {
     listen 80;
-    server_name ${PIT_DOMAIN};
+    server_name ${PIT_NAMES};
 
     location /.well-known/acme-challenge/ {
         root /var/www/certbot;

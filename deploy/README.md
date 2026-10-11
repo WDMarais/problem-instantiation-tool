@@ -29,7 +29,8 @@ runs it), raises named exceptions, and whose checks are themselves tested by
 1. `cp deploy/box.env.example deploy/box.env` and fill it in.
 2. `aws sso login --profile <PIT_AWS_PROFILE>`, then `bash deploy/launch-box.sh`.
    It prints the Elastic IP and appends a `Host pit` block to `~/.ssh/config`.
-3. Add the DNS A record `PIT_DOMAIN` → that IP, and wait for it to resolve;
+3. Add the DNS A record `PIT_DOMAIN` → that IP (and for `PIT_SITE_DOMAIN`, its
+   `www.`, and any `PIT_MOVED_DOMAINS`, if set), and wait for them to resolve;
    certbot's challenge needs it.
 4. `bash deploy/add-deploy-key.sh` — the repo is private, so the box needs its own
    read-only key before it can clone.
@@ -53,6 +54,19 @@ locked deps without the test tools, warms the KaTeX cache, re-renders the vhost,
 the service and checks it.
 
 `python3 deploy/box.py check [base]` on its own answers "is it serving?" from anywhere.
+
+## The names it answers to
+
+One app serves three kinds of name; `box.env` lists them and `update` gives each a
+certificate the first time it sees it.
+
+- `PIT_DOMAIN` — the tool (`beta.chunkingtools.com` since 2026-10-11). Everything a
+  reader's browser keeps (class lists, self-marking) belongs to this name alone.
+- `PIT_SITE_DOMAIN` — the landing page on the bare domain, `www.` sent to it. The app
+  recognises the host (`SITE_HOST` in `demo/app.py`, which must match) and serves only
+  the landing page there; any other path is sent to the tool.
+- `PIT_MOVED_DOMAINS` — the tool's old names (`demo.chunkingtools.com`). nginx sends
+  each to the same path on the tool, so handed-out links still work.
 
 ## Reading what people report
 

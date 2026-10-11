@@ -7,7 +7,7 @@ checks it performs are the ones ``tests/test_deploy_check.py`` runs against the 
 
     python3 deploy/box.py setup     # once, on a fresh box: certificate, vhost, service
     python3 deploy/box.py update    # pull main and re-apply everything
-    python3 deploy/box.py check     # is the live site serving?
+    python3 deploy/box.py check     # is the live site serving, on all its names?
     python3 deploy/box.py reports   # what readers have said about a page
 
 Settings come from ``deploy/box.env`` (untracked; see box.env.example).
@@ -51,6 +51,19 @@ CHECKS = (
 )
 
 
+# The landing page on the bare domain (PIT_SITE_DOMAIN). The app serves it there and
+# sends every other path to the tool, so a tool page asked for on the landing host has
+# to come back from the tool: urllib follows the redirect.
+SITE_CHECKS = (
+    ("/", 200, "What's new"),  # the landing page, not the tool's picker
+    ("/robots.txt", 200, "Allow: /"),
+    ("/paper/2025_mj_p1?seed=7", 200, "katex"),
+)
+
+# A name the tool used to have (PIT_MOVED_DOMAINS): nginx sends it all to the tool.
+MOVED_CHECKS = (("/paper/2025_mj_p1?seed=7", 200, "katex"),)
+
+
 class DeployError(RuntimeError):
     """The box is not in a state this script can carry on from."""
 
@@ -61,10 +74,6 @@ class MissingSetting(DeployError):
 
 class CommandFailed(DeployError):
     """A command the deploy ran returned non-zero."""
-
-
-class MissingCertificate(DeployError):
-    """The real vhost names certificate files that do not exist yet."""
 
 
 class CheckFailed(DeployError):
@@ -130,9 +139,20 @@ def write_root_file(path: Path, text: str) -> None:
         raise CommandFailed(f"could not write {path}: {proc.stderr.strip()}")
 
 
-def render(template: Path, domain: str) -> str:
-    """Substitute ``${PIT_DOMAIN}`` only, leaving nginx's own ``$variables`` alone."""
-    return template.read_text(encoding="utf-8").replace("${PIT_DOMAIN}", domain)
+def render(template: Path, domain: str, **more: str) -> str:
+    """Substitute ``${PIT_DOMAIN}`` and any ``${PIT_<KEY>}`` passed in *more*, leaving
+    nginx's own ``$variables`` alone."""
+    text = template.read_text(encoding="utf-8").replace("${PIT_DOMAIN}", domain)
+    for key, value in more.items():
+        text = text.replace(f"${{PIT_{key}}}", value)
+    return text
+
+
+def domains(env: dict[str, str]) -> tuple[str, str, list[str]]:
+    """The tool's name, the landing page's ("" if none), and the tool's old names."""
+    site = env.get("PIT_SITE_DOMAIN", "")
+    moved = env.get("PIT_MOVED_DOMAINS", "").split()
+    return setting(env, "PIT_DOMAIN"), site, moved
 
 
 # ── checking ──────────────────────────────────────────────────────────────────
@@ -152,10 +172,12 @@ def _fetch(base: str) -> Callable[[str], tuple[int, str]]:
     return get
 
 
-def failing_checks(get: Callable[[str], tuple[int, str]]) -> list[str]:
-    """Every check in CHECKS that *get* does not satisfy, described."""
+def failing_checks(
+    get: Callable[[str], tuple[int, str]], checks: tuple = CHECKS
+) -> list[str]:
+    """Every check in *checks* that *get* does not satisfy, described."""
     failures = []
-    for path, want_status, needle in CHECKS:
+    for path, want_status, needle in checks:
         try:
             status, body = get(path)
         except Exception as error:  # noqa: BLE001 — any failure to reach it is a failure
@@ -170,12 +192,22 @@ def failing_checks(get: Callable[[str], tuple[int, str]]) -> list[str]:
     return failures
 
 
-def check(base: str) -> None:
+def check(base: str, checks: tuple = CHECKS) -> None:
     say(f"checking {base}")
-    failures = failing_checks(_fetch(base))
+    failures = failing_checks(_fetch(base), checks)
     if failures:
         raise CheckFailed(f"{base} is not serving:\n  " + "\n  ".join(failures))
-    print(f"   {len(CHECKS)} checks passed", flush=True)
+    print(f"   {len(checks)} checks passed", flush=True)
+
+
+def check_all(env: dict[str, str]) -> None:
+    """The tool, then the landing page and each old name, if box.env has them."""
+    tool, site, moved = domains(env)
+    check(f"https://{tool}")
+    if site:
+        check(f"https://{site}", SITE_CHECKS)
+    for old in moved:
+        check(f"https://{old}", MOVED_CHECKS)
 
 
 def show_reports(domain: str, path: Path | None = None) -> None:
@@ -215,33 +247,37 @@ def wait_for_local_health(seconds: int = 60) -> None:
 # ── the steps ─────────────────────────────────────────────────────────────────
 
 
-def install_vhost(domain: str, template: str) -> None:
+def install_vhost(domain: str, template: str, **more: str) -> None:
     site = Path("/etc/nginx/sites-available") / domain
-    write_root_file(site, render(HERE / template, domain))
+    write_root_file(site, render(HERE / template, domain, **more))
     run(["ln", "-sf", str(site), f"/etc/nginx/sites-enabled/{domain}"], sudo=True)
     run(["rm", "-f", "/etc/nginx/sites-enabled/default"], sudo=True)
     run(["nginx", "-t"], sudo=True)
 
 
-def obtain_certificate(domain: str, email: str) -> None:
+def obtain_certificate(domain: str, email: str, also: tuple[str, ...] = ()) -> None:
     """Fetch the certificate over the ACME challenge path, leaving nginx config alone.
 
     ``certbot --nginx`` would rewrite the vhost in place; ``certonly --webroot`` only
     writes files under /etc/letsencrypt, so the rendered vhost stays the one in git.
     certbot.timer renews from here on, and the deploy hook reloads nginx when it does.
+    *also* adds names to the same certificate (``www.`` beside the bare domain); it is
+    filed under *domain*.
     """
     live = Path("/etc/letsencrypt/live") / domain / "fullchain.pem"
     if subprocess.run(["sudo", "test", "-f", str(live)]).returncode == 0:
         print(f"   certificate for {domain} already present", flush=True)
         return
     run(["mkdir", "-p", str(WEBROOT)], sudo=True)
-    install_vhost(domain, "nginx-acme.conf.template")
+    names = (domain, *also)
+    install_vhost(domain, "nginx-acme.conf.template", NAMES=" ".join(names))
     run(["systemctl", "enable", "--now", "nginx"], sudo=True)
     run(["systemctl", "reload", "nginx"], sudo=True)
     run(
         [
             "certbot", "certonly", "--webroot", "-w", str(WEBROOT),
-            "-d", domain, "--non-interactive", "--agree-tos", "-m", email,
+            *(arg for name in names for arg in ("-d", name)),
+            "--cert-name", domain, "--non-interactive", "--agree-tos", "-m", email,
             "--deploy-hook", "systemctl reload nginx",
         ],
         sudo=True,
@@ -278,7 +314,7 @@ def restart_as_the_pulled_version() -> None:  # pragma: no cover — replaces th
 
 
 def update(env: dict[str, str], *, pull: bool = True) -> None:
-    domain = setting(env, "PIT_DOMAIN")
+    domain, site, moved = domains(env)
     if pull:
         say("pull")
         before = head()
@@ -300,27 +336,36 @@ def update(env: dict[str, str], *, pull: bool = True) -> None:
         ]
     )
 
+    say("certificates (any name new to box.env gets one; the rest are already there)")
+    email = setting(env, "PIT_EMAIL")
+    obtain_certificate(domain, email)
+    if site:
+        obtain_certificate(site, email, also=(f"www.{site}",))
+    for old in moved:
+        obtain_certificate(old, email)
+
+    # Order matters: the tool's vhost declares the rate-limit zones the others use, and
+    # nginx refuses a zone declared twice. A name the tool has moved off still has the
+    # whole tool vhost until its redirect replaces it, so the redirects go first.
     say("nginx")
-    if subprocess.run(
-        ["sudo", "test", "-f", f"/etc/letsencrypt/live/{domain}/fullchain.pem"]
-    ).returncode:
-        raise MissingCertificate(
-            f"no certificate for {domain} yet — run `python3 deploy/box.py setup` first"
-        )
+    for old in moved:
+        install_vhost(old, "nginx-moved.conf.template", TOOL=domain)
     install_vhost(domain, "nginx.conf.template")
+    if site:
+        install_vhost(site, "nginx-site.conf.template")
     run(["systemctl", "reload", "nginx"], sudo=True)
 
     say("site service")
     install_service()
     wait_for_local_health()
 
-    check(f"https://{domain}")
+    check_all(env)
 
 
 def setup(env: dict[str, str]) -> None:
-    domain, email = setting(env, "PIT_DOMAIN"), setting(env, "PIT_EMAIL")
-    say(f"certificate for {domain}")
-    obtain_certificate(domain, email)
+    # an update fetches any certificate box.env's names don't have yet, so a fresh box
+    # is an update that doesn't pull
+    domain = setting(env, "PIT_DOMAIN")
     update(env, pull=False)
     print(f"\nlive: https://{domain}/", flush=True)
     print("updates: python3 deploy/box.py update", flush=True)
@@ -345,7 +390,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "check" and args.base:
             check(args.base.rstrip("/"))
         elif args.command == "check":
-            check(f"https://{setting(load_env(), 'PIT_DOMAIN')}")
+            check_all(load_env())
         elif args.command == "reports":
             show_reports(setting(load_env(), "PIT_DOMAIN"))
         elif args.command == "setup":

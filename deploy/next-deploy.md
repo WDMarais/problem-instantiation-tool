@@ -3,7 +3,31 @@
 What still needs a look once it is live; the lines marked "not yet deployed" wait for
 the next deploy. Delete the lines as they are checked, and the file when it's empty.
 
+## Before this deploy: the new names
+
+The tool moves to `beta.chunkingtools.com`, the bare domain becomes the landing page,
+and `demo.` redirects to `beta.`. Do these first, or nginx has no site for `beta.`:
+
+1. DNS: A records for `chunkingtools.com`, `www` and `beta` → `15.240.144.24` (the
+   parking ALIAS/CNAME removed, MX left alone). Wait until
+   `dig +short beta.chunkingtools.com chunkingtools.com www.chunkingtools.com` gives
+   the box's address for all three.
+2. On the box, `ssh pit` and edit `~/problem-instantiation-tool/deploy/box.env`:
+   `PIT_DOMAIN="beta.chunkingtools.com"`, and add
+   `PIT_SITE_DOMAIN="chunkingtools.com"` and
+   `PIT_MOVED_DOMAINS="demo.chunkingtools.com"`. Same edit in the local copy.
+3. Deploy as usual. The update fetches the two new certificates itself (it says
+   "certificates" and runs certbot twice), then checks all three names.
+4. If the API's auditor has the old base URL, send them `https://beta.chunkingtools.com/api`:
+   a redirect to another name drops the `Authorization` header.
+
 ## Look at, on the phone
+
+- **Landing page** (not yet deployed): `https://chunkingtools.com/` is the front page,
+  What's new at the bottom; every link into the tool opens on `beta.`. `www.` and
+  `http://` both land on it. `https://demo.chunkingtools.com/paper/2025_mj_p1?seed=7`
+  ends up at the same path on `beta.`. Paste `chunkingtools.com` into WhatsApp: the card
+  shows.
 
 - **Question dropdown** (7edb1b3): a paper's tabs are one "Question N" dropdown, and
   picking "Memo" jumps to the memo.
@@ -51,7 +75,7 @@ the next deploy. Delete the lines as they are checked, and the file when it's em
 
 - **Seed 1414** (12ba8b9): `/paper/2025_mj_p2?seed=1414` opens. Until this deploys,
   don't open it on the live site: it holds one of the two workers until a restart.
-- **Headers** (fb49305): `curl -sD - -o /dev/null https://demo.chunkingtools.com/healthz`
+- **Headers** (fb49305): `curl -sD - -o /dev/null https://beta.chunkingtools.com/healthz`
   shows `server: nginx` with no version, `strict-transport-security`,
   `x-frame-options: SAMEORIGIN`, `x-content-type-options: nosniff` and a
   `referrer-policy`.
