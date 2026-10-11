@@ -548,7 +548,7 @@ def _preview_tags(title: str, path: str) -> str:
     """
     tags = {
         "og:type": "website",
-        "og:site_name": "Chunking Tools",
+        "og:site_name": "Chunking Tools · Exam Papers",
         "og:title": title,
         "og:description": PREVIEW_DESCRIPTION,
         "og:url": f"{PUBLIC_URL}{path}",
@@ -662,7 +662,7 @@ def help_page() -> HTMLResponse:
     page = (_HERE / "help.html").read_text(encoding="utf-8")
     return HTMLResponse(
         page.replace(
-            "<!--preview-->", _preview_tags("How to use Chunking Tools", "/help")
+            "<!--preview-->", _preview_tags("How to use the exam papers", "/help")
         )
     )
 
