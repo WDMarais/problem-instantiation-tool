@@ -301,3 +301,17 @@ def test_stats_say_how_fast_and_how_full():
 def test_stats_on_an_empty_log_say_so():
     out = box.summarise([], since=_SINCE)
     assert "0 requests from 0 addresses" in out
+
+
+def test_stats_leave_out_redirects_and_scanner_probes():
+    lines = [
+        # a tool link on the landing host: the redirect, then the page itself
+        _log("2026-10-12T07:00:01+00:00", "1.1.1.1", "/paper/p?seed=1", status=302),
+        _log("2026-10-12T07:00:02+00:00", "1.1.1.1", "/paper/p?seed=1"),
+        _log("2026-10-12T07:00:03+00:00", "9.9.9.9", "/js/twint_ch.js", status=302),
+        _log("2026-10-12T07:00:04+00:00", "9.9.9.9", "/wp-login.php", status=404),
+    ]
+    out = box.summarise(lines, since=_SINCE)
+    assert "1 requests from 1 addresses" in out
+    assert "left out: 2 probes" in out
+    assert "probe " not in out.split("left out")[1]  # not a row in the table
