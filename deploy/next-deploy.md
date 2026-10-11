@@ -82,6 +82,10 @@ and `demo.` redirects to `beta.`. Do these first, or nginx has no site for `beta
 - **Sandbox** (pit-demo.service): `box.py update`'s checks pass, then
   `ssh pit 'systemd-analyze security pit-demo | tail -1'` scores lower (better) than
   the ~9.6 "UNSAFE" of an unsandboxed unit.
+- **Auto-reboot and swap** (not yet deployed): the update prints a "system" step. Then
+  `ssh pit 'swapon --show; sysctl vm.swappiness; apt-config dump | grep Automatic-Reboot'`
+  shows `/swapfile` 1G, `10`, and Automatic-Reboot "true" at "23:30". After the next
+  kernel update the box reboots itself at 01:30 SAST; `uptime` the morning after.
 - **Once, while there:**
   `ssh pit 'systemctl is-enabled unattended-upgrades; ls /var/run/reboot-required 2>/dev/null; stat -c %a ~/problem-instantiation-tool/deploy/box.env'`
   should say `enabled`, list no pending reboot (or reboot it at a quiet hour), and

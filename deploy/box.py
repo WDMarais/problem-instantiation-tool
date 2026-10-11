@@ -33,6 +33,15 @@ SERVICE = "pit-demo"
 PORT = 8000
 WEBROOT = Path("/var/www/certbot")  # certbot's ACME challenge directory
 STATE = Path("/var/lib") / SERVICE  # systemd's StateDirectory= for the service
+AUTO_REBOOT = Path("/etc/apt/apt.conf.d/52pit-auto-reboot")
+
+# The box has 2 GB and no swap: a burst of papers while apt is upgrading could have the
+# kernel kill a worker. A swap file catches that; low swappiness keeps it a last resort
+# rather than somewhere pages drift to.
+SWAPFILE = Path("/swapfile")
+SWAP_SIZE = "1G"
+SWAPPINESS = Path("/etc/sysctl.d/60-pit-swap.conf")
+FSTAB = Path("/etc/fstab")
 
 # What "serving" means, as (path, status, text the body must contain). A paper exercises
 # the whole path: sympy, the renderers, and the Deno KaTeX pass.
@@ -294,6 +303,29 @@ def install_service() -> None:
     run(["systemctl", "restart", SERVICE], sudo=True)
 
 
+def install_auto_reboot() -> None:
+    write_root_file(
+        AUTO_REBOOT, (HERE / "apt-auto-reboot.conf").read_text(encoding="utf-8")
+    )
+    run(["apt-config", "dump"], capture=True)  # a syntax slip fails here, not at 23:30
+
+
+def ensure_swap() -> None:
+    """A swap file, on now and at every boot; a box that has one is left alone."""
+    active = run(["swapon", "--show=NAME", "--noheadings"], capture=True).split()
+    if str(SWAPFILE) not in active:
+        if subprocess.run(["test", "-f", str(SWAPFILE)]).returncode:
+            run(["fallocate", "-l", SWAP_SIZE, str(SWAPFILE)], sudo=True)
+            run(["chmod", "600", str(SWAPFILE)], sudo=True)
+            run(["mkswap", str(SWAPFILE)], sudo=True)
+        run(["swapon", str(SWAPFILE)], sudo=True)
+    fstab = FSTAB.read_text(encoding="utf-8")
+    if not any(line.split()[:1] == [str(SWAPFILE)] for line in fstab.splitlines()):
+        write_root_file(FSTAB, fstab + f"{SWAPFILE} none swap sw 0 0\n")
+    write_root_file(SWAPPINESS, "vm.swappiness = 10\n")
+    run(["sysctl", "-p", str(SWAPPINESS)], sudo=True)
+
+
 def head() -> str:
     return run(["git", "rev-parse", "HEAD"], capture=True).strip()
 
@@ -335,6 +367,10 @@ def update(env: dict[str, str], *, pull: bool = True) -> None:
             " prerender_body('$x$')",
         ]
     )
+
+    say("system (a reboot at night when an update needs one; swap)")
+    install_auto_reboot()
+    ensure_swap()
 
     say("certificates (any name new to box.env gets one; the rest are already there)")
     email = setting(env, "PIT_EMAIL")
