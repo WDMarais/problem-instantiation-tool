@@ -136,16 +136,18 @@ ssh pit 'sudo systemctl restart pit-demo'
 ## Hearing that it's down
 
 UptimeRobot (free plan, the user's own account, alerts by email and its phone app)
-checks every 5 minutes, from outside AWS:
+checks every 5 minutes, from outside AWS, with plain HTTP monitors:
 
-| Monitor | URL | Keyword |
-|---|---|---|
-| tool up | `https://beta.chunkingtools.com/healthz` | — |
-| a paper builds | `https://beta.chunkingtools.com/paper/2025_mj_p1?seed=7` | `katex` |
-| landing page | `https://chunkingtools.com/` | `What's new` |
+| Monitor | URL |
+|---|---|
+| tool up | `https://beta.chunkingtools.com/healthz` |
+| a paper builds | `https://beta.chunkingtools.com/paper/2025_mj_p1?seed=7` |
+| landing page | `https://chunkingtools.com/` |
 
-The paper monitor is the one that notices a broken Deno/KaTeX pass while `/healthz`
-still answers. A down/up pair around 01:30 SAST is the nightly reboot below, not a
+Each only asks for a 2xx; keyword, SSL and domain checks are on the paid plans. The
+paper monitor still notices a broken Deno/KaTeX pass while `/healthz` answers, since a
+failed render is a 5xx. The free plan asks with `HEAD`, which the app answers wherever
+it answers `GET` (`_HeadAsGet` in `demo/app.py`); a 405 there means that broke. A down/up pair around 01:30 SAST is the nightly reboot below, not a
 fault. The AWS-native alternative (Route 53 health checks + a us-east-1 CloudWatch
 alarm + SNS email) was weighed on 2026-10-11 and left for later: about $2.50 a month
 per check against free.
