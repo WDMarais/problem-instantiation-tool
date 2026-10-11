@@ -1,0 +1,105 @@
+/* Marking your own paper against the memo. Screen only: a printed memo is the
+   generators' memo, unchanged. */
+.sm-tally {
+  margin-left: auto;
+  align-self: center;
+  font: 600 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1a1a1a;
+  white-space: nowrap;
+}
+
+.sm-intro {
+  margin: 0 0 4mm;
+  padding: 3mm 4mm;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  font: 10pt/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.sm-how { margin: 0 0 2mm; }
+
+.sm-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-bottom: 2mm;
+}
+
+.sm-q {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* not all of its lines are marked yet */
+.sm-q.sm-open {
+  background: #fff;
+  color: #475569;
+  border: 1px dashed #94a3b8;
+}
+
+.sm-left {
+  align-self: center;
+  color: #64748b;
+  font-size: 9pt;
+}
+
+.sm-clear {
+  font: inherit;
+  font-size: 9pt;
+  padding: 2px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  color: #475569;
+  cursor: pointer;
+}
+
+.sm-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 1.5mm 0 1mm;
+  font: 9pt system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.sm-label { color: #64748b; margin-right: 2px; }
+
+.sm-pick button {
+  min-width: 2.2em;
+  padding: 3px 0;
+  font: inherit;
+  font-size: 10pt;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.sm-pick button:hover { border-color: #64748b; }
+
+.sm-pick button[aria-pressed="true"] {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+}
+
+/* a marked line steps back, so the ones still to do stand out */
+.memo-row.sm-done .memo-steps { opacity: .62; }
+
+/* a phone: the row's own number already says which line it is, and a 6-mark line's
+   seven buttons fit on one line without the label */
+@media screen and (max-width: 560px) {
+  .sm-label { display: none; }
+  .sm-pick button { min-width: 2.1em; padding: 5px 0; }
+}
+
+@media print {
+  .sm-tally, .sm-intro, .sm-pick { display: none; }
+  .memo-row.sm-done .memo-steps { opacity: 1; }
+}

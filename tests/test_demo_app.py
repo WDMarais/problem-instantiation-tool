@@ -120,13 +120,16 @@ def test_the_folded_header_hides_everything_but_the_paper_and_print():
 
 
 def _document(served: str) -> str:
-    """The served page with the site's own report form taken back off it, and the
+    """The served page with the site's own controls taken back off it, and the
     KaTeX fonts it links put back inline.
 
-    The site adds that form to a document it serves, and links the fonts every page
-    shares; everything else about the page has to be the generators' output, byte
-    for byte.
+    The site adds a report form (and, under a memo, self-marking) to a document it
+    serves, and links the fonts every page shares; everything else about the page
+    has to be the generators' output, byte for byte.
     """
+    marking, found, rest = served.partition(SELF_MARKING)
+    if found:
+        served = marking + rest.partition("</script>")[2]
     before, form, after = served.partition(
         '<link rel="stylesheet" href="/static/report.css">'
     )
@@ -166,6 +169,46 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
     # every question is still there, word for word
     question = re.compile(r'<section class="qsection" id="q.*?</section>', re.S)
     assert question.findall(held) == question.findall(whole)
+
+
+SELF_MARKING = '<link rel="stylesheet" href="/static/selfmark.css">'
+
+
+@needs_deno
+@pytest.mark.parametrize("memo", ["1", "only"])
+def test_a_paper_with_its_memo_can_be_self_marked(memo):
+    # the student ticks their marks against the memo; the page says which variant,
+    # so marks kept in the browser belong to this paper and no other
+    page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": memo}).text
+    assert page.count(SELF_MARKING) == 1
+    assert 'class="pit-selfmark" data-doc="paper/2025_mj_p1" data-seed="7"' in page
+    assert '<script type="module" src="/static/selfmark.js"></script>' in page
+    for asset in ("selfmark.js", "selfmark.css"):
+        assert client.get(f"/static/{asset}").status_code == 200
+
+
+@needs_deno
+@pytest.mark.parametrize("pid", sorted(PAPERS))
+def test_the_memo_carries_what_self_marking_reads(pid):
+    # selfmark.js reads each memo line's number and marks off the renderer's markup;
+    # if that markup moves, the totals would quietly come out wrong
+    page = client.get(f"/paper/{pid}", params={"seed": 7}).text
+    memo = page.partition('<section class="qsection" id="memo">')[2]
+    assert '<div class="memo"><h2>' in memo and '<nav class="qnav">' in page
+    rows = re.findall(
+        r'<div class="memo-row"><span class="memo-num">([\d.]+)</span>.*?'
+        r'<span class="memo-marks">\[(\d+)\]</span>',
+        memo,
+        re.S,
+    )
+    assert len(rows) == memo.count('class="memo-row"')
+    assert sum(int(m) for _, m in rows) == PAPERS[pid].total_marks
+
+
+@needs_deno
+def test_a_paper_handed_out_without_its_memo_has_nothing_to_mark_against():
+    page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": 0}).text
+    assert SELF_MARKING not in page and "pit-selfmark" not in page
 
 
 @needs_deno
