@@ -131,3 +131,27 @@ def test_the_one_degenerate_draw_is_excluded():
     for seed in range(1000):
         p = _inst(seed).params
         assert not (p["root1"] == 0 and p["root2"] == 0)
+
+
+def test_a_repeated_root_is_written_once_as_a_square():
+    # The CAPS books' convention (Siyavula Gr 10 §2.2, Gr 12 analytic geometry):
+    # (x − 1)² = 0, then x − 1 = 0, then ∴ x = 1 — one root, never "x = 1 or x = 1".
+    # "Equal roots" is the CAPS name for it (Gr 11 nature of roots: Δ = 0 gives
+    # roots "real and equal"); Cambridge's mark schemes also write the one root.
+    card = template_quadratic_factor(
+        {"root1": -4, "root2": -4, "leading_coeff": 2, "b": 16, "c": 32}
+    )
+    assert card.worked_steps == [
+        r"2(x + 4)^2 = 0",
+        r"x + 4 = 0 \quad \text{(equal roots)}",
+        r"x = -4",
+    ]
+    assert "or" not in "".join(card.worked_steps).replace(r"\text{", "")
+
+
+def test_distinct_roots_keep_both_factors_and_both_answers():
+    card = template_quadratic_factor(
+        {"root1": 3, "root2": -2, "leading_coeff": 1, "b": -1, "c": -6}
+    )
+    assert card.worked_steps[0] == "(x + 2)(x - 3) = 0"
+    assert card.worked_steps[-1] == r"x = -2 \;\text{ or }\; x = 3"

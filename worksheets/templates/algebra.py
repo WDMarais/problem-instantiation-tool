@@ -395,11 +395,21 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
     def _zero(r: int) -> str:  # x − r = 0, or x = 0 when r == 0
         return "x = 0" if r == 0 else rf"x {_add_const(-r)} = 0"
 
-    full = [
-        rf"{_lead(a)}{_factor(r1)}{_factor(r2)} = 0",
-        rf"{_zero(r1)} \;\text{{ or }}\; {_zero(r2)}",
-        rf"x = {r1} \;\text{{ or }}\; x = {r2}",
-    ]
+    if r1 == r2:
+        # Equal roots, written once, as the CAPS books do: a(x − r)² = 0, then
+        # x − r = 0, then x = r. "x = r or x = r" reads as a mistake.
+        # (r1 == r2 == 0 is never drawn, so _factor is always bracketed here.)
+        full = [
+            rf"{_lead(a)}{_factor(r1)}^2 = 0",
+            rf"{_zero(r1)} \quad \text{{(equal roots)}}",
+            rf"x = {r1}",
+        ]
+    else:
+        full = [
+            rf"{_lead(a)}{_factor(r1)}{_factor(r2)} = 0",
+            rf"{_zero(r1)} \;\text{{ or }}\; {_zero(r2)}",
+            rf"x = {r1} \;\text{{ or }}\; x = {r2}",
+        ]
     return ProblemCard(
         instruction="Solve for $x$ by factorising:",
         display_math=rf"{_poly_latex(params['b'], params['c'], a)} = 0",
