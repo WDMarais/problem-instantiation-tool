@@ -14,7 +14,8 @@ after a session, so the post leads with that rather than with handing out a clas
 > the 2025 May/June P1 and P2, rebuilt so every question gets new numbers each time,
 > with a memo for those numbers. Handy for giving each student their own practice
 > paper, or setting the same question again with new numbers after a session.
-> Students can mark themselves against the memo. Free while in beta, no sign-up.
+> Students can mark themselves against the memo. In P2 a few questions are still the
+> same on every copy; I'm working on those. Free while in beta, no sign-up.
 >
 > chunkingtools.com
 
