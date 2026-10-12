@@ -2,7 +2,8 @@
 
 The tutor version of the post in `launch-post-and-video.md`, which has the general
 post, the posting notes and the answer to "who are you / are the memos right?". The
-same claims hold: P1 has new numbers in every question, P2 in all but four;
+same claims hold: P1 has new numbers in every question, P2 in all but its four
+proofs, which rotate between a few fixed versions;
 self-marking is per sub-question, not per step of working.
 
 Tutors give each student their own practice and set the same kind of question again
@@ -11,11 +12,12 @@ after a session, so the post leads with that rather than with handing out a clas
 ## The post
 
 > I've been working on something for Gr 12 maths and would love tutors' opinions:
-> the 2025 May/June P1 and P2, rebuilt so every question gets new numbers each time,
+> the 2025 May/June P1 and P2, rebuilt so the questions get new numbers each time,
 > with a memo for those numbers. Handy for giving each student their own practice
 > paper, or setting the same question again with new numbers after a session.
-> Students can mark themselves against the memo. In P2 a few questions are still the
-> same on every copy; I'm working on those. Free while in beta, no sign-up.
+> Students can mark themselves against the memo. The P2 proofs (one trig identity,
+> three geometry) rotate between a few fixed versions instead of getting new numbers.
+> Free while in beta, no sign-up.
 >
 > chunkingtools.com
 

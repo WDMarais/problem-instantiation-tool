@@ -3,7 +3,8 @@
 The first Facebook posts go out on Monday 2026-10-12, eleven days before the NSC maths
 P1 (Thu 23 Oct; P2 is Mon 26 Oct). Claims are checked against what is live at 4dd73d7:
 the 2025 May/June P1 (new numbers in every question) and P2 (new numbers in all but
-four questions, which carry 32 of the 150 marks and are the same on every copy).
+four: the proofs at 6.1, 9.3, 10.3 and 11.3, 32 of the 150 marks, which rotate between
+2–5 hand-written versions each rather than getting new numbers).
 Self-marking is per sub-question (tap 0–3 on a 3-mark part), not per step of working;
 don't say "line by line" until per-step marks exist.
 
@@ -29,8 +30,8 @@ don't say "line by line" until per-step marks exist.
 >   Printing instead? Choose 3 or 4 versions and deal them round the class, and hold
 >   the memos back until the papers are written.
 >
-> P1 has new numbers in every question; in P2 four questions are still the same on
-> every copy. It's free while in beta, with no sign-up, and nothing you do on it
+> P1 has new numbers in every question, and P2 in all but its proofs (one trig
+> identity, three geometry), which rotate between a few fixed versions. It's free while in beta, with no sign-up, and nothing you do on it
 > leaves your browser. It's still rough in places, so any feedback helps, and every
 > page has a "Something wrong here?" button that tells me exactly which paper you
 > were on.
