@@ -64,8 +64,10 @@ don't say "line by line" until per-step marks exist.
 - Post as yourself, not a new ChunkingTools Page: groups trust a person, and many
   don't let Pages post.
 - Check each group's rules on self-promotion; ask an admin when unsure.
-- Attach a screenshot of the class-set view (four students side by side), and put
-  the link on its own line so the preview card shows too.
+- Don't attach a photo: Facebook drops the link's preview card when a post has one,
+  and the card is already the class-set picture (four students side by side). Paste
+  the link on its own line and wait for the card to appear before posting; it is
+  fetched while composing and can't be added afterwards.
 - Be in the comments the same day; that is where the real feedback is.
 - After each round: `box.py stats --hours 2` for load, `box.py reports` (or ntfy) for
   memo problems.
