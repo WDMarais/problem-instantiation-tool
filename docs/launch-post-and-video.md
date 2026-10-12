@@ -1,55 +1,97 @@
-# Launch: the post and the videos (drafts, 2026-10-11)
+# Launch: the posts and the videos (drafts, 2026-10-11; post rewritten 2026-10-12)
 
-For the Facebook post on Monday 2026-10-12. Everything below is a draft to cut down.
-Claims are checked against what is live after the 2026-10-11 deploy: the 2025 May/June
-P1 (new numbers in every question) and P2 (all but four questions, 32 of 150 marks,
-the same on every copy).
+The first Facebook posts go out on Monday 2026-10-12, eleven days before the NSC maths
+P1 (Thu 23 Oct; P2 is Mon 26 Oct). Claims are checked against what is live at 4dd73d7:
+the 2025 May/June P1 (new numbers in every question) and P2 (new numbers in all but
+four questions, which carry 32 of the 150 marks and are the same on every copy).
+Self-marking is per sub-question (tap 0–3 on a 3-mark part), not per step of working;
+don't say "line by line" until per-step marks exist.
 
-## The post
+## The post (teachers, now until the exams)
 
-**Title line / first line** (Facebook shows about two lines before "See more", so
-these carry the post):
+**First lines** (Facebook shows about two before "See more", so these carry the post):
 
-> Free for maths teachers: the 2025 May/June Gr 12 papers, with new numbers in the
-> questions every time and a memo that matches. Each student can get their own version.
+> P1 is on 23 October. Free for Gr 12 maths teachers until then and after: the 2025
+> May/June papers with new numbers every time, and a memo that matches.
 
 **Body:**
 
-> I've built a tool that rebuilds the 2025 May/June NSC Maths papers (P1 and P2) so
-> the questions draw new numbers whenever you ask, with a full memo for those numbers.
-> The method stays the same; the answers don't, so a second attempt is a second go at
-> the method, not a memory test.
+> I've built a tool that rebuilds the 2025 May/June NSC Maths papers so the questions
+> draw new numbers whenever you ask, each time with a full memo for those numbers. The
+> method stays the same and the answers don't, so a second attempt practises the method
+> rather than remembering the answers.
 >
 > What you can do with it:
-> • Hand out a class: a link per student, each with their own paper and memo. They
->   can help each other with the method, but they can't copy answers.
+> • Hand out a class: one link per student, each to their own paper and memo. They can
+>   help each other with the method, but there's no answer to copy.
 > • Printing instead? Choose 3 or 4 versions and deal them round the class.
 > • Hold the memos back and send them once the papers are written.
-> • Students can mark their own paper against the memo, line by line, with a
->   running total.
+> • Students mark their own paper against their memo, question by question, and see
+>   a running total.
 >
-> It's free, there's no sign-up, and nothing about your class leaves your browser.
-> It's a beta, so some things will be rough. Every page has a "Something wrong here?"
-> button: if a memo line looks off, that tells me exactly which paper you were on.
+> P1 has new numbers in every question; in P2 four questions are still the same on
+> every copy. It's a beta, free while it is, with no sign-up, and nothing about your
+> class leaves your browser. Every page has a "Something wrong here?" button: if a memo
+> looks off, it tells me exactly which paper you were on, and I'll fix it.
 >
 > chunkingtools.com
 >
 > (Independent practice material, not affiliated with or endorsed by the DBE.)
 
-**Shorter variant**, if the group prefers brief posts:
+**Short variant**, for groups that like brief posts:
 
-> Free tool for Gr 12 maths: the 2025 May/June P1 and P2, with new numbers in the
-> questions each time and a matching memo. Give every student their own version, or
-> print a few versions for the class. No sign-up, beta, feedback welcome.
+> P1 is on 23 Oct. Free (beta) for Gr 12 maths: the 2025 May/June P1 and P2 with new
+> numbers each time and a matching memo. Give every student their own version, or
+> print a few versions for the class. No sign-up; feedback welcome.
+>
 > chunkingtools.com
 
-**Notes for posting:**
-- Check the group's rules on self-promotion first; some want an admin's OK.
-- The link: `chunkingtools.com` (the landing page). Paste it on its own line so the
-  preview card shows; remove the card only if the video is attached instead.
-- If the video is attached, the first frame is what shows: the side-by-side class set
-  reads at a glance.
-- Answer questions in the comments the same day; that is where the real feedback is.
+**If someone asks "who are you / are the memos right?":**
+
+> I'm a developer building this independently. Each question type is written once, by
+> hand, with its method; only the numbers are drawn fresh, and the memo is worked from
+> those numbers by the same method every time. The generators are tested by machine,
+> and every paper the site can produce has been built and checked for errors, but it's
+> a beta: if you see a wrong line, the "Something wrong here?" button reaches my phone.
+
+**How to post:**
+- People you know first (colleagues, their school WhatsApp groups), then two or three
+  active SA maths-teacher groups on day one, more groups a day or so apart. The same
+  link pasted into many groups at once gets an account flagged, and spacing them
+  leaves time to fix what the first group finds.
+- Post as yourself, not a new ChunkingTools Page: groups trust a person, and many
+  don't let Pages post.
+- Check each group's rules on self-promotion; ask an admin when unsure.
+- Attach a screenshot of the class-set view (four students side by side), and put
+  the link on its own line so the preview card shows too.
+- Be in the comments the same day; that is where the real feedback is.
+- After each round: `box.py stats --hours 2` for load, `box.py reports` (or ntfy) for
+  memo problems.
+- Also worth an email this week: AMESA and any district subject advisors you can reach.
+  One advisor forwards to every teacher in a district.
+
+## Later: the rewrite crowd (after 26 Oct, and again at results)
+
+Learners who sit the papers and fear (or later know) they did badly can write again:
+the DBE's second-chance sitting is the May/June exam, which is exactly the paper this
+site rebuilds. They mostly have no teacher setting them work, so the post speaks to
+them directly, and self-marking carries it. Most are 18 or older by then.
+
+Two moments: straight after P2 (27 Oct onwards), when "I could have done better" is
+loudest, and when results come out in January, when it becomes a decision. Check the
+DBE's current registration dates for the May/June sitting before the January post
+rather than quoting one from memory.
+
+> Didn't go the way you wanted? The May/June rewrite is the same kind of paper. Here
+> are the 2025 May/June Maths P1 and P2 with new numbers every time you ask and a memo
+> that matches, so you can practise a paper, mark it yourself, and practise it again
+> without remembering the answers. Free, no sign-up.
+>
+> chunkingtools.com
+
+Where: matric and student groups, rewrite/second-chance groups, tutoring centres; and
+back to the teacher groups ("for learners who are rewriting"). By then, per-step ✓ marks
+on the memo would make the self-marking story much stronger for someone working alone.
 
 ## Teacher video (60–90 s)
 
