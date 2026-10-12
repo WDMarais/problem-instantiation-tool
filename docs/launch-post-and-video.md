@@ -7,32 +7,33 @@ four questions, which carry 32 of the 150 marks and are the same on every copy).
 Self-marking is per sub-question (tap 0–3 on a 3-mark part), not per step of working;
 don't say "line by line" until per-step marks exist.
 
-## The post (teachers, now until the exams)
+## The post (now until the exams)
 
 **First lines** (Facebook shows about two before "See more", so these carry the post):
 
-> P1 is on 23 October. Free for Gr 12 maths teachers until then and after: the 2025
-> May/June papers with new numbers every time, and a memo that matches.
+> I've been working on something for Gr 12 maths and would love to hear what you
+> think: the 2025 May/June papers, rebuilt so the questions get new numbers every
+> time, each with a memo that matches.
 
 **Body:**
 
-> I've built a tool that rebuilds the 2025 May/June NSC Maths papers so the questions
-> draw new numbers whenever you ask, each time with a full memo for those numbers. The
-> method stays the same and the answers don't, so a second attempt practises the method
-> rather than remembering the answers.
+> Each question keeps its method, but the numbers are drawn fresh whenever you ask,
+> and the memo is worked out for those numbers. So a second attempt practises the
+> method rather than remembering the answers.
 >
 > What you can do with it:
-> • Hand out a class: one link per student, each to their own paper and memo. They can
->   help each other with the method, but there's no answer to copy.
-> • Printing instead? Choose 3 or 4 versions and deal them round the class.
-> • Hold the memos back and send them once the papers are written.
-> • Students mark their own paper against their memo, question by question, and see
->   a running total.
+> • Write a paper, mark it yourself against its memo question by question, and redo
+>   the weak questions with new numbers.
+> • Teachers: hand out a class, one link per student, each to their own paper and
+>   memo. They can help each other with the method, but there's no answer to copy.
+>   Printing instead? Choose 3 or 4 versions and deal them round the class, and hold
+>   the memos back until the papers are written.
 >
 > P1 has new numbers in every question; in P2 four questions are still the same on
-> every copy. It's a beta, free while it is, with no sign-up, and nothing about your
-> class leaves your browser. Every page has a "Something wrong here?" button: if a memo
-> looks off, it tells me exactly which paper you were on, and I'll fix it.
+> every copy. It's free while in beta, with no sign-up, and nothing you do on it
+> leaves your browser. It's still rough in places, so any feedback helps, and every
+> page has a "Something wrong here?" button that tells me exactly which paper you
+> were on.
 >
 > chunkingtools.com
 >
@@ -40,9 +41,10 @@ don't say "line by line" until per-step marks exist.
 
 **Short variant**, for groups that like brief posts:
 
-> P1 is on 23 Oct. Free (beta) for Gr 12 maths: the 2025 May/June P1 and P2 with new
-> numbers each time and a matching memo. Give every student their own version, or
-> print a few versions for the class. No sign-up; feedback welcome.
+> I've been building this and would love feedback: the 2025 May/June Gr 12 Maths P1
+> and P2 with new numbers each time and a matching memo. Practise a paper, mark it
+> yourself, or give every student in a class their own version. Free while in beta,
+> no sign-up.
 >
 > chunkingtools.com
 
