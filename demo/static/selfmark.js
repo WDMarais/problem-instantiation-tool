@@ -88,17 +88,26 @@ if (mount && parts.length) {
     p.row.classList.toggle('sm-done', got !== undefined);
   }
 
+  // A score is out of what has been marked until everything is: a perfect Q1 reads
+  // 20/20 so far, not 20/150. The paper's total only appears once it is the real one.
+  // (A question's chip is dashed while open, so it doesn't need the words.)
+  const score = (lines, all, open = '') => {
+    const got = lines.reduce((s, p) => s + marks[p.num], 0);
+    const out = lines.reduce((s, p) => s + p.out, 0);
+    if (!lines.length) return '—';
+    return `${got}/${out}` + (lines.length < all.length ? open : '');
+  };
+
   function sum() {
     const done = parts.filter(p => marks[p.num] !== undefined);
-    const got = done.reduce((s, p) => s + marks[p.num], 0);
-    tally.textContent = `Your marks: ${got} / ${total}`;
+    tally.textContent = `Your marks: ${score(done, parts, ' so far')}`;
+    tally.title = `The paper is out of ${total}`;
     tally.hidden = !done.length && !memoShown();
     byQuestion.replaceChildren(...heads.map(head => {
       const qs = parts.filter(p => p.head === head);
       const marked = qs.filter(p => marks[p.num] !== undefined);
       const q = el('span', { className: 'sm-q' });
-      q.textContent = `Q${head} ${marked.reduce((s, p) => s + marks[p.num], 0)}/` +
-        `${qs.reduce((s, p) => s + p.out, 0)}`;
+      q.textContent = `Q${head} ${score(marked, qs)}`;
       // a question with lines still to mark says so, rather than reading as a low score
       if (marked.length < qs.length) q.classList.add('sm-open');
       return q;
