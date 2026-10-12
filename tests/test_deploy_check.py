@@ -283,6 +283,35 @@ def test_stats_count_people_and_their_pages_not_files_or_bots():
     assert "other" not in out  # the scanner's garbage isn't a page
 
 
+def test_stats_count_as_visitors_only_those_who_opened_a_question():
+    # On launch day 70 "addresses" were 2 people: scanners ask for / by the dozen, and
+    # the box's own check after a deploy is not a reader either.
+    lines = [
+        # a reader on the landing page, whose script fetches the sample question
+        _log("2026-10-12T07:00:01+00:00", "1.1.1.1", "/", host="site.example"),
+        _log("2026-10-12T07:00:02+00:00", "1.1.1.1", "/home/paper/2025_mj_p1?q=1"),
+        # a student following a handed-out link straight to their paper
+        _log("2026-10-12T07:00:03+00:00", "2.2.2.2", "/paper/2025_mj_p1?seed=7"),
+        # scanners and a reader who only glanced: the front of the site, nothing more
+        *(
+            _log(
+                f"2026-10-12T07:01:{i:02}+00:00", f"9.9.9.{i}", "/", host="site.example"
+            )
+            for i in range(5)
+        ),
+        _log("2026-10-12T07:02:00+00:00", "8.8.8.8", "/help"),
+        _log(
+            "2026-10-12T07:03:00+00:00", "7.7.7.7", "/paper/p?seed=1", agent="pit-check"
+        ),
+        # Meta checking a shared link, under an ordinary browser's name
+        _log("2026-10-12T07:04:00+00:00", "57.141.22.14", "/home/paper/2025_mj_p1?q=1"),
+    ]
+    out = box.summarise(lines, since=_SINCE, site="site.example")
+    assert "2 visitors opened a question or a paper" in out
+    assert "from 8 addresses" in out  # neither the pit-check nor Meta among them
+    assert "(plus 2 from bots, link previews and our own checks)" in out
+
+
 def test_stats_say_how_fast_and_how_full():
     lines = [
         _log(f"2026-10-12T07:00:{i:02}+00:00", f"10.0.0.{i}", "/paper/p?seed=1", secs=s)
@@ -300,7 +329,7 @@ def test_stats_say_how_fast_and_how_full():
 
 def test_stats_on_an_empty_log_say_so():
     out = box.summarise([], since=_SINCE)
-    assert "0 requests from 0 addresses" in out
+    assert "0 visitors" in out and "0 requests from 0 addresses" in out
 
 
 def test_stats_leave_out_redirects_and_scanner_probes():

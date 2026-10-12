@@ -17,6 +17,7 @@ Settings come from ``deploy/box.env`` (untracked; see box.env.example).
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import os
 import shlex
@@ -258,7 +259,33 @@ KINDS = {
 }
 PROBE = "probe"  # a path the site has never had: someone scanning for a weakness
 _UNCOUNTED = ("/static/", "/healthz", "/robots.txt", "/favicon")
-_BOTS = ("bot", "crawl", "spider", "facebookexternalhit", "whatsapp", "preview")
+_BOTS = (
+    "bot",
+    "crawl",
+    "spider",
+    "facebookexternalhit",
+    "whatsapp",
+    "preview",
+    "pit-check",  # `box.py check`: the box asking itself, after every deploy
+)
+# Meta checks a shared link from these with an ordinary browser's name, script and all,
+# so they would otherwise pass for readers (seven of them did on launch day).
+_META = tuple(
+    ipaddress.ip_network(net)
+    for net in (
+        "57.141.0.0/16",
+        "31.13.24.0/21",
+        "31.13.64.0/18",
+        "66.220.144.0/20",
+        "69.63.176.0/20",
+        "69.171.224.0/19",
+        "173.252.64.0/18",
+    )
+)
+# A visitor is an address that opened a question or a paper. The landing page's script
+# fetches its sample question, the tool's loads the paper, and a handed-out link goes
+# straight to one; scanners only ever ask for /, /help, or paths the site never had.
+OPENED = {"paper", "sheet", "print", "class set", "front page"}
 
 
 class LogLine(NamedTuple):
@@ -316,11 +343,14 @@ def summarise(lines: Iterable[str], *, since: datetime, site: str = "") -> str:
         if line.at >= since and (kind := kind_of(line, site))
     ]
     seen = [(line, kind) for line, kind in logged if kind != PROBE]
-    people = [(line, kind) for line, kind in seen if not _is_bot(line.agent)]
+    people = [(line, kind) for line, kind in seen if not _is_bot(line)]
+    visitors = {line.address for line, kind in people if kind in OPENED}
     out = [
         f"since {since.astimezone(SAST):%Y-%m-%d %H:%M %Z}",
+        f"  {len(visitors)} visitors opened a question or a paper",
         f"  {len(people)} requests from {len({line.address for line, _ in people})} "
-        f"addresses (plus {len(seen) - len(people)} from bots and link previews)",
+        f"addresses (plus {len(seen) - len(people)} from bots, link previews and our "
+        "own checks)",
         f"  left out: {len(logged) - len(seen)} probes for paths the site doesn't have",
     ]
     if not people:
@@ -349,9 +379,15 @@ def summarise(lines: Iterable[str], *, since: datetime, site: str = "") -> str:
     return "\n".join(out)
 
 
-def _is_bot(agent: str) -> bool:
-    agent = agent.lower()
-    return any(word in agent for word in _BOTS)
+def _is_bot(line: LogLine) -> bool:
+    agent = line.agent.lower()
+    if any(word in agent for word in _BOTS):
+        return True
+    try:
+        address = ipaddress.ip_address(line.address)
+    except ValueError:
+        return False
+    return any(address in net for net in _META)
 
 
 def read_access_log(path: Path = ACCESS_LOG) -> Iterator[str]:
