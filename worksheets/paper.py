@@ -704,11 +704,45 @@ def _paper_id(seed: int) -> str:
     return f"Paper #{seed:04d}"
 
 
+class UnknownPart(LookupError):
+    """A part number asked for that is not a markable part of the paper."""
+
+
+def select_parts(
+    rendered: list[RenderedSlot], numbers: list[str]
+) -> list[RenderedSlot]:
+    """The named parts of a paper, in paper order, with the shared stem of any
+    compound question they belong to: a 4.3 asked without 4's graph can't be done.
+
+    Part numbers don't move with the seed, so parts dropped on one student's paper
+    name the same questions on any other's.
+    """
+    if not numbers:
+        raise UnknownPart("no parts asked for")
+    parts = {rs.slot.number for rs in rendered if not rs.is_stem and rs.slot.marks}
+    unknown = [n for n in numbers if n not in parts]
+    if unknown:
+        raise UnknownPart(f"not a markable part of this paper: {', '.join(unknown)}")
+    wanted = set(numbers)
+
+    def keep(rs: RenderedSlot) -> bool:
+        if not rs.is_stem:
+            return rs.slot.number in wanted
+        return any(n.startswith(rs.slot.number + ".") for n in wanted)
+
+    return [rs for rs in rendered if keep(rs)]
+
+
 def _masthead_html(
-    spec: PaperSpec, *, seed: int | None = None, name_line: bool = True
+    spec: PaperSpec,
+    *,
+    seed: int | None = None,
+    name_line: bool = True,
+    sub: str | None = None,
 ) -> str:
     """Title block. A known *seed* adds the printed paper ID (matching a student's
-    paper to its memo in a class set) and, on the student copy, a name line."""
+    paper to its memo in a class set) and, on the student copy, a name line. *sub*
+    replaces the line under the title, for a page that is part of the paper."""
     meta = ""
     if seed is not None:
         name = '<span>Name: <span class="name-line"></span></span>' if name_line else ""
@@ -716,11 +750,12 @@ def _masthead_html(
             f'<div class="paper-meta">{name}'
             f'<span class="paper-id">{_paper_id(seed)}</span></div>'
         )
+    if sub is None:
+        sub = f"Variable instantiation of {spec.source} · {spec.total_marks} marks"
     return (
         '<div class="paper-header">'
         f'<div class="paper-title">{spec.title}</div>'
-        f'<div class="paper-sub">Variable instantiation of {spec.source} '
-        f"· {spec.total_marks} marks</div>"
+        f'<div class="paper-sub">{sub}</div>'
         f"{meta}"
         "</div>"
         f'<p class="disclaimer">{spec.disclaimer}</p>'
@@ -784,6 +819,7 @@ def render_paper_html(
     seed: int | None = None,
     memo: bool = True,
     questions: bool = True,
+    sub: str | None = None,
 ) -> str:
     # One continuous document: masthead, then a section per question, then the
     # memo. Native paged media (print) or the notebook tabs (screen) decide how
@@ -799,7 +835,7 @@ def render_paper_html(
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
     nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
     doc = (
-        f'<div class="doc">{_masthead_html(spec, seed=seed)}'
+        f'<div class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
         f"{''.join(html for _, html in sections)}"
         f"{_memo_section_html(rendered, seed=seed) if memo else ''}</div>"
     )

@@ -42,11 +42,13 @@ from worksheets.paper import (
     PAPERS,
     PaperSpec,
     RenderedSlot,
+    UnknownPart,
     _memo_step_html,
     _tex_html,
     build_paper,
     render_class_print_html,
     render_paper_html,
+    select_parts,
 )
 
 MAX_SEED = 9999  # a paper prints its seed as a four-digit ID
@@ -279,14 +281,41 @@ def sheet(name: str, seed: Seed = None) -> Response:
 MemoSetting = Literal["1", "0", "only"]
 
 
+# a redo set: the parts a student dropped marks on, as "1.1.2,4.3"
+Parts = Annotated[str | None, Query(max_length=400, pattern=r"^[\d.]+(,[\d.]+)*$")]
+
+
 @app.get("/paper/{pid}")
-def paper(pid: str, seed: Seed = None, memo: MemoSetting = "1") -> Response:
+def paper(
+    pid: str, seed: Seed = None, memo: MemoSetting = "1", parts: Parts = None
+) -> Response:
     spec = _paper_spec(pid)
     if seed is None:
+        if parts:
+            raise HTTPException(422, "a redo set names its seed")
         return _pin(f"/paper/{pid}")
     rendered = _build_paper(pid, spec, seed)
+    sub = None
+    if parts:
+        # The same document at this seed, only fewer of its parts: a report or a
+        # mark given here is about exactly what the whole paper shows at this seed.
+        try:
+            rendered = select_parts(rendered, parts.split(","))
+        except UnknownPart as e:
+            raise HTTPException(404, f"{pid}: {e}") from None
+        marks = sum(rs.slot.marks for rs in rendered)
+        count = sum(not rs.is_stem for rs in rendered)
+        sub = (
+            f"Redo: {count} part{'s' * (count != 1)} of {spec.source}, "
+            f"new numbers · {marks} marks"
+        )
     page = render_paper_html(
-        spec, rendered, seed=seed, memo=memo != "0", questions=memo != "only"
+        spec,
+        rendered,
+        seed=seed,
+        memo=memo != "0",
+        questions=memo != "only",
+        sub=sub,
     )
     page = _linked_fonts(page)
     if memo != "0":
