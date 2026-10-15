@@ -5,7 +5,7 @@ Which *hand-marked* marks pay for work that is not on our page?
 other ledger: the marks a paper slot declares it cannot grade. A slot whose headline
 ``marks`` exceed its ``auto_marks`` is claiming that the difference is method the
 student writes and a human marks — NSC's setup lines, substitutions, reductions,
-sketches and show-thats. Across the six built papers that claim covers 156 marks,
+sketches and show-thats. Across the seven built papers that claim covers 170 marks,
 and ``audit_marks`` cannot see one of them: it reads verifier steps, and a
 hand-marked mark has no verifier step by definition.
 
@@ -129,6 +129,16 @@ _REVIEWED: dict[str, Verdict] = {
         hollow=False,
         work="set up f(0) = −2 and f(3) = 5 from the two given points; the graded "
         "values are p and q, the equations behind them are the method",
+    ),
+    # the same card parts as 2025 P1 6.1 and 4.3, at the same splits
+    "2026_mj_p1 4.6": Verdict(
+        hollow=False,
+        work="set up the two equations from the given points and solve for p and q",
+    ),
+    "2026_mj_p1 5.3": Verdict(
+        hollow=False,
+        work="recognise that an axis of symmetry passes through the centre M, read "
+        "M off f, then substitute it into y = x + t",
     ),
     "2025_mj_p1 9.5": Verdict(
         hollow=False,

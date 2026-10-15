@@ -2688,6 +2688,207 @@ _NOV2023_P2 = PaperSpec(
     ),
 )
 
+# 2026 May/June P1 — built cold (2026-10-15), as 2023 was: nothing added to the
+# library for it. The parts were read off the corpus tags
+# (docs/corpus-tags/2026_may_p1.yaml), which carry each part's object, what it asks
+# and the memo's per-op marks; there is no separate coverage triage for it.
+_MJ2026_P1 = PaperSpec(
+    title="Mathematics P1 — Practice (draft)",
+    source="2026 May/June P1 (partial)",
+    slots=(
+        # Question 1. The source's 1.1.1 is a difference of squares; ours factorises
+        # a monic trinomial, grading the factors, with the roots the hand mark.
+        PaperSlot(
+            "1.1.1",
+            2,
+            "quadratic — factorise and solve",
+            problem_id="monic_factorise",
+            auto_marks=1,
+        ),
+        PaperSlot(
+            "1.1.2",
+            3,
+            "quadratic — formula, two decimal places",
+            problem_id="quadratic_formula",
+            auto_marks=2,
+        ),
+        # The source prints terms on both sides, and its standard form flips the
+        # sign: the collecting mark is the hand mark.
+        PaperSlot(
+            "1.1.3",
+            4,
+            "quadratic inequality — collect to one side, then the sign analysis",
+            problem_id="quadratic_inequality",
+            auto_marks=3,
+            display="rearrange",
+        ),
+        # The source's radical shares its side with a term: isolating it is a mark.
+        PaperSlot(
+            "1.1.4",
+            4,
+            "surd equation — isolate, square, reject the extraneous root",
+            problem_id="surd_equation",
+            auto_marks=3,
+            display="rearrange",
+        ),
+        # STAND-IN (given): the source's linear equation arrives as an exponential
+        # one (equal bases, add the exponents) before the same substitution chain.
+        PaperSlot(
+            "1.2",
+            6,
+            "nonlinear simultaneous equations",
+            problem_id="nonlinear_simultaneous",
+            auto_marks=4,
+        ),
+        # 1.3 (equate the rational and surd parts of a surd identity) is a gap.
+        #
+        # Question 2.1 — one arithmetic series, filled flat as before. 2.1.2 is a
+        # show-that (Sₙ as an expression) and is out. STAND-IN (given): 2.1.3's Σ
+        # starts part-way, from the 100th term, where ours starts at 1; one answer,
+        # priced at the source's 2.
+        PaperSlot(
+            "2.1.1",
+            2,
+            "arithmetic — which term takes a given value",
+            problem_id="arith_seq_find_n",
+        ),
+        PaperSlot(
+            "2.1.3",
+            2,
+            "arithmetic series — evaluate a Σ",
+            problem_id="arith_series_sigma",
+            auto_marks=2,
+        ),
+        # 2.2.1 (a quadratic pattern with x in its terms: equal second differences)
+        # and 2.2.3 (the first differences summed, in an inequality) are gaps.
+        # STAND-IN (given): 2.2.2 is a show-that from the x found in 2.2.1; ours
+        # gives four terms and asks for the general term outright.
+        PaperSlot(
+            "2.2.2",
+            3,
+            "quadratic pattern — the general term",
+            problem_id="quad_seq_nth_term_formula",
+        ),
+        # Question 3. 3.1 builds a geometric series from words (two clocks) and is a
+        # gap. STAND-IN (given): 3.2 compares S∞ with a target; ours computes S∞
+        # from printed terms. One answer, priced at the source's 2.
+        PaperSlot(
+            "3.2",
+            2,
+            "geometric series — the sum to infinity",
+            problem_id="geo_series_infinite",
+            auto_marks=2,
+        ),
+        # Question 4. The source's stem is a parabola and an exponential sharing a
+        # point (the TP of g lies on f's asymptote). No compound has both. 4.3 is the
+        # parabola's roots, filled flat; STAND-IN (given) 4.5–4.6 is the exponential
+        # card, whose shift and base come from two points where the source's come
+        # from the shared asymptote and a vertical distance. 4.1 (TP), 4.2
+        # (increasing), 4.4 (k for two positive roots), 4.7 (why a function), 4.8
+        # (a log inverse) and 4.9 (sketch) are out.
+        PaperSlot(
+            "4.3",
+            3,
+            "parabola — the x-intercepts",
+            problem_id="quadratic_factor",
+        ),
+        PaperSlot(
+            "4",
+            5,
+            "exponential — range, then base and vertical shift",
+            problem_id="exponential_inverse",
+            parts=(PartPick("range", suffix="5"), PartPick("p_q", suffix="6")),
+        ),
+        # Question 5. STAND-IN (given): the source's hyperbola has the line through
+        # its x-intercept drawn with it; ours stands alone. Its y-intercept (5.2.1)
+        # and the axis of symmetry through M (5.3) are the same asks. 5.1 (domain),
+        # 5.2.2 (the x-intercept), 5.4 (where the axis meets the line), 5.5 (reading
+        # f ≥ −g off the graphs) and 5.6 (k from a triangle's area) are out.
+        PaperSlot(
+            "5",
+            3,
+            "hyperbola — y-intercept and axis of symmetry",
+            problem_id="hyperbola_properties",
+            parts=(PartPick("D", marks=1, suffix="2.1"), PartPick("t", suffix="3")),
+        ),
+        # Question 6. 6.1 compounds half-yearly over two years; our menu draws
+        # monthly or quarterly over whole years.
+        PaperSlot(
+            "6.1",
+            3,
+            "compound interest — the nominal rate from growth",
+            problem_id="finance_compound_periodic_rate",
+        ),
+        # The source asks for the deposit, a ninth of the loan; ours stops at the
+        # loan. The deposit line and the term are the hand marks.
+        PaperSlot(
+            "6.2.1",
+            5,
+            "home loan — the amount from the instalment",
+            problem_id="finance_pv_annuity_amount",
+            auto_marks=3,
+        ),
+        # STAND-IN (given): the source's loan is a price less a deposit, and the
+        # answer is in years; ours gives the loan and counts the payments.
+        PaperSlot(
+            "6.2.2",
+            5,
+            "home loan — how long to pay it off",
+            problem_id="finance_pv_annuity_n",
+        ),
+        # 6.2.2(b), the total paid including the deposit, is out: our card asks the
+        # interest, a different subtraction.
+        #
+        # Question 7.
+        PaperSlot(
+            "7.1",
+            5,
+            "derivative from first principles",
+            problem_id="derivative_first_principles",
+        ),
+        PaperSlot(
+            "7.2.1",
+            2,
+            "differentiate a polynomial",
+            problem_id="derivative_polynomial",
+        ),
+        PaperSlot(
+            "7.2.2",
+            4,
+            "differentiate a root of a power and a quotient, as powers",
+            problem_id="derivative_rules_rational_power",
+            auto_marks=3,
+        ),
+        # 7.3 (concavity and a shifted increasing interval, read from the turning
+        # points alone, with no equation) is a gap.
+        #
+        # Question 8. STAND-IN (given): the source's cubic is drawn with its roots
+        # and shown to have p, q, r; ours prints the cubic. 8.3 asks the point of
+        # inflection only; ours also asks the concavity. 8.1 (show the
+        # coefficients), 8.2 (the y-intercept) and 8.4 (the tangent at a given
+        # inclination, picked between two points) are out.
+        PaperSlot(
+            "8.3",
+            4,
+            "cubic — the point of inflection",
+            problem_id="concavity_inflection",
+            auto_marks=2,
+        ),
+        # Question 9. STAND-IN (given): the source's model is a cubic in t on an
+        # interval; ours is ax + b/x. 9.1 (the value at t = 0) and 9.3 (the largest
+        # rate, at the inflection or the endpoint) are out.
+        PaperSlot(
+            "9.2",
+            3,
+            "optimisation — when the quantity is least",
+            problem_id="optimisation_solve",
+        ),
+        # Question 10. 10.1 (outfits: the multiplication principle, a restriction,
+        # a probability) and 10.2 (a three-event Venn diagram with unknowns and
+        # independence) are gaps; our counting cards arrange objects in a line.
+    ),
+)
+
 PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
@@ -2699,6 +2900,7 @@ DRAFT_PAPERS: dict[str, PaperSpec] = {
     "2024_nov_p2": _NOV2024_P2,
     "2023_nov_p1": _NOV2023_P1,
     "2023_nov_p2": _NOV2023_P2,
+    "2026_mj_p1": _MJ2026_P1,
 }
 
 
