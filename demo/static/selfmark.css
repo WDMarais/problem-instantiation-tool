@@ -47,6 +47,21 @@
   font-size: 9pt;
 }
 
+/* the way back in: the parts below full marks, again with new numbers */
+.sm-redo {
+  display: inline-block;
+  margin: 0 8px 2mm 0;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sm-redo:hover { background: #334155; }
+.sm-redo[hidden] { display: none; }
+
 .sm-clear {
   font: inherit;
   font-size: 9pt;

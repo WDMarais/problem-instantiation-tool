@@ -206,6 +206,61 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     assert sum(int(m) for _, m in rows) == PAPERS[pid].total_marks
 
 
+MEMO_NUMS = re.compile(r'<span class="memo-num">([\d.]+)</span>')
+SLOT_NUMS = re.compile(r'<span class="slot-num">([\d.]+)</span>')
+
+
+@needs_deno
+def test_a_redo_set_is_those_parts_of_that_students_paper():
+    # the parts a student dropped marks on, from a fresh paper: each is word for word
+    # what the whole paper shows at that seed, so a report or a mark means the same
+    params = {"seed": 7, "parts": "1.1.2,4.3,9.1"}
+    redo = client.get("/paper/2025_mj_p1", params=params)
+    assert redo.status_code == 200
+    whole = client.get("/paper/2025_mj_p1", params={"seed": 7}).text
+    assert SLOT_NUMS.findall(redo.text) == MEMO_NUMS.findall(redo.text)
+    assert MEMO_NUMS.findall(redo.text) == ["1.1.2", "4.3", "9.1"]
+    rows = MEMO_ROW.findall(redo.text)
+    assert len(rows) == 3 and set(rows) <= set(MEMO_ROW.findall(whole))
+    assert "Redo: 3 parts of" in redo.text and "Paper #0007" in redo.text
+    assert 'data-doc="paper/2025_mj_p1" data-seed="7"' in redo.text
+
+
+MEMO_ROW = re.compile(
+    r'<div class="memo-row">.*?class="memo-meta">.*?</span></div>', re.S
+)
+# a question 4 stem, up to the first part under it
+STEM_4 = re.compile(
+    r'<section class="qsection" id="q4">.*?<div class="slot depth-', re.S
+)
+
+
+@needs_deno
+def test_a_redo_part_of_a_compound_question_brings_its_stem():
+    # 4.3 can't be done without question 4's graph and function
+    redo = client.get("/paper/2025_mj_p1", params={"seed": 7, "parts": "4.3"}).text
+    whole = client.get("/paper/2025_mj_p1", params={"seed": 7}).text
+    stem = STEM_4.search(redo).group()
+    assert 'class="slot stem' in stem and "<svg" in stem
+    # the same stem as the whole paper's, bar the question's total
+    strip = re.compile(r'<span class="q-marks">\[\d+\]</span>')
+    assert strip.sub("", stem) == strip.sub("", STEM_4.search(whole).group())
+    assert 'id="q5"' not in redo
+
+
+@pytest.mark.parametrize(
+    ("params", "status"),
+    [
+        ({"seed": 7, "parts": "4"}, 404),  # a stem carries no marks of its own
+        ({"seed": 7, "parts": "1.1.2,99.1"}, 404),
+        ({"seed": 7, "parts": "1.1.2;4.3"}, 422),
+        ({"parts": "1.1.2"}, 422),  # unseeded: a redo set is drawn by the page
+    ],
+)
+def test_a_redo_set_names_real_parts_of_a_seeded_paper(params, status):
+    assert client.get("/paper/2025_mj_p1", params=params).status_code == status
+
+
 @needs_deno
 def test_a_paper_handed_out_without_its_memo_has_nothing_to_mark_against():
     page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": 0}).text
@@ -694,6 +749,7 @@ def _words(text: str) -> str:
         ("Variant #", "index.html"),
         ("Print / PDF", "index.html"),
         ("Clear my marks", "static/selfmark.js"),
+        ("Redo what I dropped marks on", "static/selfmark.js"),
         ("Something wrong here?", "static/report.js"),
     ],
 )
@@ -702,7 +758,9 @@ def test_the_how_to_page_names_controls_the_site_has(control, where):
     # them looking for one that isn't there
     guide = _words(client.get("/help").text)
     assert control in guide
-    assert control in _words((Path(app_module.__file__).parent / where).read_text())
+    source = (Path(app_module.__file__).parent / where).read_text()
+    # a script's comparisons look like tags to _words, so it is searched as written
+    assert control in (source if where.endswith(".js") else _words(source))
 
 
 @needs_deno

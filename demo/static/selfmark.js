@@ -40,6 +40,9 @@ if (mount && parts.length) {
   const intro = el('div', { className: 'sm-intro' });
   const byQuestion = el('div', { className: 'sm-questions' });
   const clear = el('button', { type: 'button', className: 'sm-clear', textContent: 'Clear my marks' });
+  // the parts marked below full marks, again with new numbers: the same questions
+  // from another student's paper, opened beside this one so these marks stay in view
+  const redo = el('a', { className: 'sm-redo', target: '_blank', rel: 'noopener' });
   intro.append(
     el('p', {
       className: 'sm-how',
@@ -47,8 +50,23 @@ if (mount && parts.length) {
         'the marks you earned. Your marks stay in this browser; nothing is sent. ' +
         '<a href="/help#students" target="_blank" rel="noopener">How to work a paper →</a>',
     }),
-    byQuestion, clear,
+    byQuestion, redo, clear,
   );
+
+  const MAX_SEED = 9999;
+  const seed = Number(mount.dataset.seed);
+  function newSeed() {
+    let s;
+    do { s = 1 + Math.floor(Math.random() * MAX_SEED); } while (s === seed);
+    return s;
+  }
+  // a fresh draw on every click, so redoing twice gives two new papers
+  redo.addEventListener('click', () => { redo.href = redoHref(); });
+  function dropped() { return parts.filter(p => marks[p.num] !== undefined && p.out > marks[p.num]); }
+  function redoHref() {
+    const nums = dropped().map(p => p.num).join(',');
+    return `${location.pathname}?seed=${newSeed()}&parts=${nums}`;
+  }
   memo.querySelector('h2').after(intro);
 
   clear.addEventListener('click', () => {
@@ -112,6 +130,11 @@ if (mount && parts.length) {
       if (marked.length < qs.length) q.classList.add('sm-open');
       return q;
     }));
+    const missed = dropped();
+    redo.hidden = !missed.length;
+    redo.textContent = 'Redo what I dropped marks on' +
+      ` (${missed.length} part${missed.length === 1 ? '' : 's'}), with new numbers →`;
+    redo.href = redoHref();
     const left = parts.length - done.length;
     byQuestion.append(el('span', {
       className: 'sm-left',
