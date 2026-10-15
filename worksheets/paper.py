@@ -2889,6 +2889,145 @@ _MJ2026_P1 = PaperSpec(
     ),
 )
 
+# 2026 May/June P2 — built cold (2026-10-15) from the corpus tags
+# (docs/corpus-tags/2026_may_p2.yaml), as its P1 above.
+_MJ2026_P2 = PaperSpec(
+    title="Mathematics P2 — Practice (draft)",
+    source="2026 May/June P2 (partial)",
+    slots=(
+        # Question 1 — a COMPOUND pick from regression_line. STAND-IN (given): the
+        # source's data has an outlier and its scatter plot printed; ours has
+        # neither. 1.4 (why the outlier misses the trend) is out.
+        PaperSlot(
+            "1",
+            5,
+            "regression — the line, then a prediction",
+            problem_id="regression_line",
+            parts=(PartPick("line", 3, "1"), PartPick("predict", 2, "2")),
+        ),
+        # STAND-IN (given): the source counts the values more than one σ above the
+        # mean, from the same data; ours counts those within one σ, from its own.
+        PaperSlot(
+            "1.3",
+            4,
+            "mean, standard deviation, and a count against one σ",
+            problem_id="mean_stddev",
+            auto_marks=3,
+        ),
+        # Question 2 is out: the modal class, cumulative frequencies, an ogive and a
+        # median read off it (no ogive renderer), then a box-and-whisker diagram with
+        # its five numbers in x, solved from the IQR.
+        #
+        # Question 3. 3.1 (an endpoint from the midpoint) is out.
+        PaperSlot(
+            "3.2",
+            3,
+            "line through a point parallel to a given line",
+            problem_id="line_equation",
+        ),
+        # STAND-IN (given): the source's E is where two lines of the figure meet;
+        # ours prints the two equations as a system. Equating them is the hand mark.
+        PaperSlot(
+            "3.3",
+            3,
+            "where two lines meet",
+            problem_id="simultaneous_2x2",
+            auto_marks=2,
+        ),
+        # STAND-IN (given): the source asks the circle through three points; ours
+        # stops at its centre. The radius and the equation are the hand marks.
+        PaperSlot(
+            "3.4",
+            5,
+            "the point equidistant from three points",
+            problem_id="circumcentre",
+            auto_marks=2,
+        ),
+        # STAND-IN (given): the source's angle sits in a triangle of the figure; ours
+        # is the angle between two lines from their inclinations, the same method.
+        PaperSlot(
+            "3.5",
+            4,
+            "angle between two lines from their inclinations",
+            problem_id="angle_between_lines",
+            auto_marks=3,
+        ),
+        # Question 4. 4.5 alone: the tangent at the end of a diameter, as a tangent
+        # at a given point. 4.1 (the centre, written down), 4.2 (a show-that), 4.3
+        # and 4.4 (read off the figure), 4.6 (the common chord of two circles) and
+        # 4.7 (the effect of a constant on the radius) are out.
+        PaperSlot(
+            "4.5",
+            5,
+            "tangent to a circle at a given point",
+            problem_id="circle_tangent",
+            auto_marks=3,
+        ),
+        # Question 5. 5.1.1 — derive one compound-angle expansion from another
+        # (hand-marked static pool). 5.1.2 (an equation that folds back into a
+        # compound angle) and 5.3 (a show-that via a double angle) are out.
+        PaperSlot(
+            "5.1.1",
+            2,
+            "derive a compound-angle formula (hand-marked — outside the variable set)",
+            static=_COMPOUND_ANGLE_DERIVATIONS,
+        ),
+        # STAND-IN (given): the pool's identities, not the source's.
+        PaperSlot(
+            "5.2",
+            5,
+            "prove a trigonometric identity (hand-marked — outside the variable set)",
+            static=_Q6_IDENTITY_PROOFS,
+        ),
+        # Question 6. STAND-IN (given): 6.1.1's reductions are on special angles past
+        # 360°; ours on x. 6.1.2 (sin 70° in terms of p) and 6.2 (an exponential
+        # equation whose exponents are a quadratic in sin x) are out.
+        PaperSlot(
+            "6.1.1",
+            5,
+            "simplify to a single trigonometric ratio",
+            problem_id="trig_simplify_reduce",
+            auto_marks=3,
+        ),
+        # Question 7. STAND-IN (given): the source asks where 2sin(x − 45°) has
+        # f′ ≥ 0, i.e. is increasing; ours asks where an unshifted a·sin x is
+        # decreasing. 7.1 (amplitude), and 7.3–7.6 (a tan graph sketched, then read
+        # with f) are out.
+        PaperSlot(
+            "7.2",
+            2,
+            "trig graph — the interval where f is increasing or decreasing",
+            problem_id="trig_graph_decreasing",
+        ),
+        # Question 8 is out: 8.1 is the sine-rule proof, which no pool holds, and
+        # 8.2 two show-thats in a 3-D figure with a symbolic answer.
+        #
+        # 9.1 — the cyclic-quad proof is in this hand-marked pool, which draws one
+        # of its circle-theorem proofs.
+        PaperSlot(
+            "9.1",
+            5,
+            "prove a circle theorem (hand-marked — outside the variable set)",
+            static=_Q9_CIRCLE_PROOFS,
+        ),
+        # 9.2 — a COMPOUND pick from cyclic_quad_opposite_angles. STAND-IN (given):
+        # the source's 9.2.3 finds a triangle's angle before the exterior angle, and
+        # its 3rd mark pays for that; ours gives the angle, so the part is priced at
+        # the card's 2 — a hand mark there would pay for nothing on our page.
+        # 9.2.2 (equal chords, equal angles) is out.
+        PaperSlot(
+            "9",
+            4,
+            "cyclic quad — the opposite angle, then the exterior angle",
+            problem_id="cyclic_quad_opposite_angles",
+            parts=(PartPick("opposite", 2, "2.1"), PartPick("exterior", 2, "2.3")),
+        ),
+        # Question 10 is out: its chases carry the angles as expressions in x, and
+        # 10.3 is a cyclic-quad rider. Question 11 is out: similar-triangle riders
+        # and a length from the similarity ratio.
+    ),
+)
+
 PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
@@ -2901,6 +3040,7 @@ DRAFT_PAPERS: dict[str, PaperSpec] = {
     "2023_nov_p1": _NOV2023_P1,
     "2023_nov_p2": _NOV2023_P2,
     "2026_mj_p1": _MJ2026_P1,
+    "2026_mj_p2": _MJ2026_P2,
 }
 
 
