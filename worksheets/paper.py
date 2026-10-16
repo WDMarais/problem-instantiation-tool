@@ -2026,7 +2026,7 @@ _NOV2024_P2 = PaperSpec(
 )
 
 # Paper 1 of 2024 November, a DRAFT on the same terms as the P2 above: only the
-# slots the library fills today, so 68 of the source's 150 marks. The whole paper
+# slots the library fills today, so 88 of the source's 150 marks. The whole paper
 # is triaged in docs/past-paper-coverage/2024_nov_p1.md, which classes it A 14 /
 # V 96 / G 29 / R 11 — "fits as-is" is only 14 marks, so most of what follows is a
 # STAND-IN: an existing generator asking the source slot's skill about its own
@@ -2196,10 +2196,25 @@ _NOV2024_P1 = PaperSpec(
                 PartPick("sign", 3, "4"),
             ),
         ),
-        # Question 6 is wholly out: no generator finds a quadratic's turning point
-        # (parabola_properties is given it), 6.2 is a show-that, 6.3 wants a
-        # parabola-minus-line vertical gap where we have cubic-minus-tangent, and
-        # 6.4 — translate a parabola until a given line is tangent — is a gap.
+        # Question 6 — parabola_and_line, built for the corpus's most-set function
+        # question (2026-10-16). 6.1 and 6.3 fit as-is. 6.2 is a STAND-IN for the
+        # source's show-that: ours asks for g outright, with the same gradient and
+        # point-substituted lines. 6.4 is a STAND-IN for the source's translate-f-
+        # until-g-is-tangent: ours moves the line (y = mx + k) rather than the
+        # parabola, through the same f′(x) = m chain, so the marks land on the
+        # same lines; the translation reading is the gap left.
+        PaperSlot(
+            "6",
+            15,
+            "parabola and line — turning point, g, the largest gap, tangency",
+            problem_id="parabola_and_line",
+            parts=(
+                PartPick("turning_point", 3, "1"),
+                PartPick("g", 3, "2"),
+                PartPick("max_distance", 4, "3"),
+                PartPick("k_tangent", 5, "4"),
+            ),
+        ),
         #
         # Question 7 — finance. 7.1 fits as-is.
         PaperSlot(
