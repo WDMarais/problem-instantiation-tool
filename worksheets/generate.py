@@ -176,6 +176,7 @@ from content.examples.nonlinear_simultaneous import (
     nonlinear_simultaneous_conic,
 )
 from content.examples.optimisation_solve import optimisation_solve
+from content.examples.parabola_and_line import parabola_and_line
 from content.examples.parabola_from_graph import parabola_from_graph
 from content.examples.parabola_from_turning_point import parabola_from_turning_point
 from content.examples.parabola_properties import parabola_properties
@@ -390,6 +391,7 @@ from worksheets.templates.functions import (
     template_hyperbola_from_graph,
     template_hyperbola_properties,
     template_line_from_graph,
+    template_parabola_and_line,
     template_parabola_from_graph,
     template_parabola_from_turning_point,
     template_parabola_properties,
@@ -910,6 +912,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     parabola_properties.id: WorksheetEntry(
         problem=parabola_properties,
         template=template_parabola_properties,
+    ),
+    parabola_and_line.id: WorksheetEntry(
+        problem=parabola_and_line,
+        template=template_parabola_and_line,
     ),
     exponential_inverse.id: WorksheetEntry(
         problem=exponential_inverse,

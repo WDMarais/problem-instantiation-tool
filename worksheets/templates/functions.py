@@ -13,6 +13,7 @@ import sympy
 from content.examples.exponential_inverse import exponential_inverse
 from content.examples.hyperbola_from_features import hyperbola_from_features
 from content.examples.hyperbola_properties import hyperbola_properties
+from content.examples.parabola_and_line import parabola_and_line
 from content.examples.parabola_properties import parabola_properties
 from render.cartesian import (
     CartesianScene,
@@ -802,3 +803,266 @@ def template_circle_from_graph(params: dict, detail: str = "full") -> ProblemCar
         worked_steps=steps if detail == "full" else steps[-1:],
         graph_svg=svg,
     )
+
+
+def _desc(e: sympy.Expr) -> str:
+    """A polynomial in descending powers, as the papers print it: −x² + 16, not
+    16 − x²."""
+    return sympy.latex(e, order="lex")
+
+
+def _coef(a) -> str:
+    """A leading coefficient before a bracket: 1 → "", −1 → "-", else itself."""
+    return "" if a == 1 else "-" if a == -1 else str(a)
+
+
+def _parabola_line_scene(v: _ParabolaLineValues) -> CartesianScene:
+    """The parabola-and-line stem: f, the line g through B and C, and the four
+    named points A, B, C, D (by letter; their coordinates are what the parts ask)."""
+    xs = (v.s, v.r, 0, v.dx)
+    x_lo, x_hi = min(xs) - 1.5, max(xs) + 1.5
+    ys = [0.0, float(v.cy), float(v.dy)]
+    pad = max(2.0, 0.12 * (max(ys) - min(ys)))  # room above and below for labels
+    y_lo, y_hi = min(ys) - pad, max(ys) + pad
+    span = y_hi - y_lo
+
+    def f(x: float) -> float:
+        return v.a * (x - v.r) * (x - v.s)
+
+    def _xs(i: int) -> float:
+        return x_lo + (x_hi - x_lo) * i / 160
+
+    # clip far outside the window so the curve's arms leave the frame cleanly
+    curve = tuple(
+        (_xs(i), min(max(f(_xs(i)), y_lo - span), y_hi + span)) for i in range(161)
+    )
+    m, c = float(v.m), float(v.cy)
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            Polyline(points=curve),
+            Polyline(
+                points=((x_lo, m * x_lo + c), (x_hi, m * x_hi + c)), color="#16A34A"
+            ),
+            ScenePoint(float(v.s), 0.0, label="A", color="#DC2626"),
+            ScenePoint(float(v.r), 0.0, label="B", color="#DC2626"),
+            ScenePoint(0.0, c, label="C", color="#16A34A"),
+            ScenePoint(float(v.dx), float(v.dy), label="D", color="#2563EB"),
+        ),
+    )
+
+
+def template_parabola_and_line(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 parabola-and-line question: one
+    drawing of f and g with A, B, C, D named, and nine parts off it (see
+    ``content/examples/parabola_and_line.py``). Papers pick the parts they ask."""
+    v = _parabola_line_values(params)
+    return ProblemCard(
+        instruction=(
+            rf"The graphs of $f(x) = {_desc(v.f)}$ and the straight line $g$ "
+            r"are drawn below. A and B are the $x$-intercepts of $f$, C is the "
+            r"$y$-intercept of $f$ and D is the turning point of $f$. The line $g$ "
+            r"passes through B and C."
+        ),
+        display_math=rf"f(x) = {_desc(v.f)}",
+        worked_steps=[],
+        graph_svg=render_scene(_parabola_line_scene(v)),
+        subparts=compose_parts(PARABOLA_LINE_PARTS, parabola_and_line, v, detail),
+    )
+
+
+@dataclass(frozen=True)
+class _ParabolaLineValues:
+    """The values the parabola-and-line stem shares with its parts."""
+
+    a: int  # f(x) = a(x − r)(x − s)
+    r: int  # B = (r; 0), where g meets the x-axis
+    s: int  # A = (s; 0)
+    b: int  # f(x) = ax² + bx + c
+    f: sympy.Expr
+    cy: int  # C = (0; cy)
+    dx: int  # D, the turning point
+    dy: int
+    m: int  # g(x) = mx + cy
+    g: sympy.Expr
+    max_distance: int
+    tx: int  # where the tangent to f is parallel to g
+    ty: int
+    k_tangent: int
+
+
+def _parabola_line_values(params: dict) -> _ParabolaLineValues:
+    return _ParabolaLineValues(
+        a=params["a"],
+        r=params["r"],
+        s=params["s"],
+        b=params["b_coeff"],
+        f=params["f_expanded"],
+        cy=params["c_y"],
+        dx=params["d_x"],
+        dy=params["d_y"],
+        m=params["g_slope"],
+        g=params["g_expr"],
+        max_distance=params["max_distance"],
+        tx=params["t_x"],
+        ty=params["t_y"],
+        k_tangent=params["k_tangent"],
+    )
+
+
+def _pl_intercepts(v: _ParabolaLineValues) -> PartText:
+    f_tex = _desc(v.f)
+    factors = _factor_tex(v.r) + _factor_tex(v.s)
+    monic = _desc(sympy.expand(v.f / v.a))
+    steps = [rf"{f_tex} = 0"]
+    if v.a != 1:
+        steps.append(rf"{monic} = 0 \quad (\div {_par(v.a)})")
+    steps += [
+        rf"{factors} = 0",
+        rf"x = {min(v.r, v.s)} \text{{ or }} x = {max(v.r, v.s)}",
+    ]
+    return PartText("Calculate the $x$-coordinates of A and B.", steps)
+
+
+def _pl_turning_point(v: _ParabolaLineValues) -> PartText:
+    f_at = rf"{_coef(v.a)}({v.dx})^2"
+    if v.b:
+        f_at += rf" {_signed(v.b)}({v.dx})"
+    f_at += rf" {_signed(v.cy)}"
+    return PartText(
+        "Calculate the coordinates of D.",
+        [
+            rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2({v.a})}} = {v.dx}",
+            rf"f({v.dx}) = {f_at} = {v.dy}",
+            rf"D = ({v.dx};\ {v.dy})",
+        ],
+    )
+
+
+def _pl_range(v: _ParabolaLineValues) -> PartText:
+    if v.a < 0:
+        why, rel = r"a < 0:\ \text{D is a maximum}", r"\le"
+    else:
+        why, rel = r"a > 0:\ \text{D is a minimum}", r"\ge"
+    return PartText(
+        "Write down the range of $f$.", [rf"{why} \;\Rightarrow\; y {rel} {v.dy}"]
+    )
+
+
+def _pl_g(v: _ParabolaLineValues) -> PartText:
+    return PartText(
+        "Determine the equation of $g$.",
+        [
+            rf"C = (0;\ {v.cy}),\ B = ({v.r};\ 0)",
+            rf"m = \dfrac{{{v.cy} - 0}}{{0 - {_par(v.r)}}} = {v.m}",
+            rf"g(x) = {_desc(v.g)}",
+        ],
+    )
+
+
+def _pl_f_vs_g(v: _ParabolaLineValues) -> PartText:
+    lo, hi = sorted((0, v.r))
+    rel, side = (r"\ge", "above") if v.a < 0 else (r"\le", "below")
+    return PartText(
+        rf"Determine the values of $x$ for which $f(x) {rel} g(x)$.",
+        [
+            rf"f \text{{ and }} g \text{{ meet at C }} (x = 0) "
+            rf"\text{{ and B }} (x = {v.r})",
+            rf"f \text{{ lies {side} }} g \text{{ between them}}: \quad "
+            rf"{lo} \le x \le {hi}",
+        ],
+    )
+
+
+def _pl_max_distance(v: _ParabolaLineValues) -> PartText:
+    x = sympy.Symbol("x")
+    lo, hi = sorted((0, v.r))
+    fx, gx = rf"\left({_desc(v.f)}\right)", rf"\left({_desc(v.g)}\right)"
+    if v.a < 0:
+        name, gap = f"{fx} - {gx}", sympy.expand(v.f - v.g)
+    else:
+        name, gap = f"{gx} - {fx}", sympy.expand(v.g - v.f)
+    lead = gap.coeff(x, 2)
+    return PartText(
+        rf"Calculate the maximum vertical distance between $f$ and $g$ for "
+        rf"${lo} \le x \le {hi}$.",
+        [
+            rf"d(x) = {name}",
+            rf"d(x) = {_desc(gap)}",
+            rf"d'(x) = {_desc(sympy.diff(gap, x))} = 0 \;\Rightarrow\; "
+            rf"x = {v.tx}",
+            rf"d({v.tx}) = {_coef(lead)}({v.tx})^2 {_signed(gap.coeff(x, 1))}({v.tx}) "
+            rf"= {v.max_distance}",
+        ],
+    )
+
+
+def _pl_tangent_point(v: _ParabolaLineValues) -> PartText:
+    x = sympy.Symbol("x")
+    return PartText(
+        "Determine the coordinates of the point on $f$ at which the tangent to $f$ "
+        "is parallel to $g$.",
+        [
+            rf"f'(x) = {_desc(sympy.diff(v.f, x))}",
+            rf"f'(x) = m_g = {v.m} \;\Rightarrow\; x = {v.tx}",
+            rf"f({v.tx}) = {v.ty} \;\Rightarrow\; ({v.tx};\ {v.ty})",
+        ],
+    )
+
+
+def _pl_line(v: _ParabolaLineValues) -> str:
+    """y = mx + k with this paper's m, as printed in the k parts."""
+    mx = "x" if v.m == 1 else "-x" if v.m == -1 else f"{v.m}x"
+    return f"y = {mx} + k"
+
+
+def _pl_k_tangent(v: _ParabolaLineValues) -> PartText:
+    # self-contained: a paper may ask this without the tangent-point part before it
+    x = sympy.Symbol("x")
+    return PartText(
+        rf"Determine the value of $k$ for which the line ${_pl_line(v)}$ is a "
+        r"tangent to $f$.",
+        [
+            rf"f'(x) = {_desc(sympy.diff(v.f, x))}",
+            rf"{_desc(sympy.diff(v.f, x))} = {v.m}",
+            rf"x = {v.tx}",
+            rf"f({v.tx}) = {v.ty}:\ \text{{it touches }} f \text{{ at }} "
+            rf"({v.tx};\ {v.ty})",
+            rf"{v.ty} = {_par(v.m)}({v.tx}) + k \;\Rightarrow\; k = {v.k_tangent}",
+        ],
+    )
+
+
+def _pl_k_two_meets(v: _ParabolaLineValues) -> PartText:
+    x, k = sympy.Symbol("x"), sympy.Symbol("k")
+    eq = sympy.expand(v.f - v.m * x)
+    a, b, c0 = eq.coeff(x, 2), eq.coeff(x, 1), eq.coeff(x, 0)
+    disc = sympy.expand(b**2 - 4 * a * (c0 - k))
+    # Δ > 0 solved for k: Δ = b² − 4ac₀ + 4ak, so dividing by 4a flips it when a < 0
+    k_rel = "<" if a < 0 else ">"
+    return PartText(
+        rf"Determine the values of $k$ for which the line ${_pl_line(v)}$ meets $f$ "
+        r"at two points.",
+        [
+            rf"{_desc(v.f)} = {_pl_line(v)[4:]} \;\Rightarrow\; "
+            rf"{_desc(eq)} - k = 0",
+            rf"\Delta = {_desc(disc)} > 0",
+            rf"\therefore\; k {k_rel} {v.k_tangent}",
+        ],
+    )
+
+
+PARABOLA_LINE_PARTS = (
+    PartSpec("intercepts", _pl_intercepts, default_marks=3),
+    PartSpec("turning_point", _pl_turning_point, default_marks=3),
+    PartSpec("range", _pl_range, default_marks=1),
+    PartSpec("g", _pl_g, default_marks=3),
+    PartSpec("f_vs_g", _pl_f_vs_g, default_marks=2),
+    PartSpec("max_distance", _pl_max_distance, default_marks=4),
+    PartSpec("tangent_point", _pl_tangent_point, default_marks=4),
+    PartSpec("k_tangent", _pl_k_tangent, default_marks=2),
+    PartSpec("k_two_meets", _pl_k_two_meets, default_marks=3),
+)

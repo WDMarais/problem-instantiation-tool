@@ -38,6 +38,7 @@ COMPOUND_IDS = (
     "hyperbola_properties",
     "hyperbola_from_features",
     "parabola_properties",
+    "parabola_and_line",
     "exponential_inverse",
     "cubic_shared_analysis",
     "digit_count_exactly_one",
