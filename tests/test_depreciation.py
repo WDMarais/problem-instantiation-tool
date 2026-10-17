@@ -12,7 +12,7 @@ import math
 
 import pytest
 
-from content.examples.depreciation import (
+from content.problems.depreciation import (
     depreciation_amount,
     depreciation_rate,
     depreciation_to_zero,

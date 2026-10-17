@@ -10,9 +10,9 @@ from dataclasses import dataclass
 
 import sympy
 
-from content.examples.analytic_geometry_acd import problem as analytic_geometry_acd
-from content.examples.analytic_geometry_srt import problem as analytic_geometry_srt
-from content.examples.circle_tangent_chain import problem as circle_tangent_chain
+from content.problems.analytic_geometry_acd import problem as analytic_geometry_acd
+from content.problems.analytic_geometry_srt import problem as analytic_geometry_srt
+from content.problems.circle_tangent_chain import problem as circle_tangent_chain
 from render.cartesian import (
     CartesianScene,
     Circle,

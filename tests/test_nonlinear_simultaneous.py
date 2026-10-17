@@ -10,7 +10,7 @@ skill is actually exercised) and that both slope signs appear.
 
 import sympy
 
-from content.examples.nonlinear_simultaneous import nonlinear_simultaneous
+from content.problems.nonlinear_simultaneous import nonlinear_simultaneous
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

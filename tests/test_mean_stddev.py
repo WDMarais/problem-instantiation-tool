@@ -12,7 +12,7 @@ from __future__ import annotations
 import random
 import statistics
 
-from content.examples.mean_stddev import _gen, mean_stddev
+from content.problems.mean_stddev import _gen, mean_stddev
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

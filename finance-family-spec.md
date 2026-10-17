@@ -4,7 +4,7 @@ Deep per-archetype spec for **Family 2** of `family-build-specs.md` (the summary
 the index; this is the build sheet the generators are authored against — same role Family 1's
 detail played for `geometric_sequence.py` / `series.py`).
 
-**Template:** `content/examples/finance.py` (Gr10 annual simple/compound/reverse). Same
+**Template:** `content/problems/finance.py` (Gr10 annual simple/compound/reverse). Same
 numeric-answer shape; the Gr12 work is (a) **compounding frequency**, (b) the **annuity
 formulae**, and (c) — the real payload — **NSC rounding & payment-timing conventions**.
 

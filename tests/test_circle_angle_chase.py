@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import random
 
-from content.examples.circle_geometry_angle_chase import (
+from content.problems.circle_geometry_angle_chase import (
     CIRCLE_ANGLE_REASONS,
     _generate,
     problem,

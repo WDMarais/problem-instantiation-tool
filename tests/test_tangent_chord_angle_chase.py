@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 import random
 
-from content.examples.tangent_chord_angle_chase import (
+from content.problems.tangent_chord_angle_chase import (
     TANGENT_CHORD_REASONS,
     _generate,
     problem,

@@ -10,7 +10,7 @@ per-root partial credit.
 
 import math
 
-from content.examples.quadratic_formula import quadratic_formula
+from content.problems.quadratic_formula import quadratic_formula
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

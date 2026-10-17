@@ -11,7 +11,7 @@ import types
 
 import sympy
 
-from content.examples.cubic_shared_analysis import cubic_shared_analysis
+from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.scope_predicates import cubic_shared_analysis_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry

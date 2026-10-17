@@ -10,11 +10,11 @@ from dataclasses import dataclass
 
 import sympy
 
-from content.examples.exponential_inverse import exponential_inverse
-from content.examples.hyperbola_from_features import hyperbola_from_features
-from content.examples.hyperbola_properties import hyperbola_properties
-from content.examples.parabola_and_line import parabola_and_line
-from content.examples.parabola_properties import parabola_properties
+from content.problems.exponential_inverse import exponential_inverse
+from content.problems.hyperbola_from_features import hyperbola_from_features
+from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_properties import parabola_properties
 from render.cartesian import (
     CartesianScene,
     ConstantLine,
@@ -858,7 +858,7 @@ def _parabola_line_scene(v: _ParabolaLineValues) -> CartesianScene:
 def template_parabola_and_line(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 parabola-and-line question: one
     drawing of f and g with A, B, C, D named, and nine parts off it (see
-    ``content/examples/parabola_and_line.py``). Papers pick the parts they ask."""
+    ``content/problems/parabola_and_line.py``). Papers pick the parts they ask."""
     v = _parabola_line_values(params)
     return ProblemCard(
         instruction=(

@@ -13,7 +13,7 @@ irrational radii are produced (no cosmetic clamping to whole radii).
 
 import sympy
 
-from content.examples.circle_equation import circle_equation
+from content.problems.circle_equation import circle_equation
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

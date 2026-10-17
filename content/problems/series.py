@@ -21,7 +21,7 @@ import random
 
 import sympy
 
-from content.examples.geometric_sequence import _shrinking_term
+from content.problems.geometric_sequence import _shrinking_term
 from problem_instantiation_tool.schemas import Problem
 
 _A_RANGE = [a for a in range(-6, 7) if a != 0]

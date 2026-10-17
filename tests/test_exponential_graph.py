@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import sympy
 
-from content.examples.exponential_from_graph import exponential_from_graph
+from content.problems.exponential_from_graph import exponential_from_graph
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

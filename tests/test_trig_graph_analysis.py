@@ -15,7 +15,7 @@ import random
 
 import sympy
 
-from content.examples.trig_graph_analysis import _gen, trig_graph_analysis
+from content.problems.trig_graph_analysis import _gen, trig_graph_analysis
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

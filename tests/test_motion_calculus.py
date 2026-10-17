@@ -10,7 +10,7 @@ that the time of maximum velocity is physical (t* > 0).
 
 import sympy
 
-from content.examples.motion_calculus import motion_calculus
+from content.problems.motion_calculus import motion_calculus
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

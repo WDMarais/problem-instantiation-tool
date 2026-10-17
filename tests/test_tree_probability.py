@@ -20,7 +20,7 @@ from itertools import permutations
 import pytest
 import sympy
 
-from content.examples.tree_probability import (
+from content.problems.tree_probability import (
     tree_draw_both,
     tree_draw_one_each,
     tree_total_probability,

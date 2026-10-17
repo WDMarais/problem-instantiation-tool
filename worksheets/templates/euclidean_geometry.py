@@ -8,13 +8,13 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from content.examples.circle_geometry_angle_chase import (
+from content.problems.circle_geometry_angle_chase import (
     problem as circle_geometry_angle_chase,
 )
-from content.examples.cyclic_quad_opposite_angles import (
+from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
-from content.examples.tangent_chord_angle_chase import (
+from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
 )
 from render.geometry import (

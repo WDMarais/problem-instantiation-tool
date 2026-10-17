@@ -191,7 +191,7 @@ proofs) are free — `generate.py` already ships this. The three delivery spines
 ### 3b. Coverage snapshot — worksheet spine (A), P1 + P2
 
 Inventory (2026-07-11) of `content/` against NSC P1+P2. **Critical correction: there are no
-true stubs.** Every `content/examples` file is a real, verifier-backed `Problem`. The
+true stubs.** Every `content/problems` file is a real, verifier-backed `Problem`. The
 "stub" strands are **engine-ready but not worksheet-wired** — they lack only a `template_*`
 in `generate.py`. **Coverage is a wiring problem, not a solver problem** — so the
 general-solver fear that would trigger the glossary pivot does *not* apply to spine A.
@@ -270,7 +270,7 @@ sampled sweep (§1d); (b) smoke-test round-trip — canonical accepted, wrong an
 ### 4a. Prioritized build list (3 weekends)
 
 **Weekend 1 — wire the built, highest ROI (no new render code).** Wire existing
-`content/examples` Problems into `template_*` + memo: linear equations/inequalities/
+`content/problems` Problems into `template_*` + memo: linear equations/inequalities/
 simultaneous, arithmetic sequences (+ geometric clone), exponents & surds, finance (3),
 probability-Venn (numeric), trig ratios/equations/special-angles, analytic geometry (text),
 stats one-var (numeric). Apply the per-generator trust gate to each.

@@ -9,7 +9,7 @@ param layer) and is consumed by the template for both the figure and the prose.
 
 import pytest
 
-from content.examples.parallelogram_angles import (
+from content.problems.parallelogram_angles import (
     parallelogram_alternate,
     parallelogram_cointerior,
     parallelogram_opposite,

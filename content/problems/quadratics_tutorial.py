@@ -13,8 +13,8 @@ Skill chain:
   6  monic_factorise          (×3)  integrate all: factorise + solve
 
 Usage (from project root):
-    .venv/bin/python content/examples/quadratics_tutorial.py
-    .venv/bin/python content/examples/quadratics_tutorial.py --seed 3
+    .venv/bin/python content/problems/quadratics_tutorial.py
+    .venv/bin/python content/problems/quadratics_tutorial.py --seed 3
         --output quad_tut.html
 """
 

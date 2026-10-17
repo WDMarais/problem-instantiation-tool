@@ -10,7 +10,7 @@ quarter, and grades from the decimal a student would write.
 
 import sympy
 
-from content.examples.nonlinear_simultaneous import nonlinear_simultaneous_conic
+from content.problems.nonlinear_simultaneous import nonlinear_simultaneous_conic
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

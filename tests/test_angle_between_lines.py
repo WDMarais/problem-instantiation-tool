@@ -13,7 +13,7 @@ import math
 
 import sympy
 
-from content.examples.angle_between_lines import angle_between_lines
+from content.problems.angle_between_lines import angle_between_lines
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

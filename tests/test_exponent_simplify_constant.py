@@ -8,7 +8,7 @@ round-trips; the shipped source value 8/3 is reproduced.
 
 import sympy
 
-from content.examples.exponent_simplify_constant import exponent_simplify_constant
+from content.problems.exponent_simplify_constant import exponent_simplify_constant
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

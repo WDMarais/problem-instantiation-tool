@@ -20,7 +20,7 @@ import random
 
 import sympy
 
-from content.examples.trig_given_ratio import _gen, trig_given_ratio
+from content.problems.trig_given_ratio import _gen, trig_given_ratio
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

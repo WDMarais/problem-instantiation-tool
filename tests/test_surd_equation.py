@@ -13,7 +13,7 @@ import math
 
 import sympy
 
-from content.examples.surd_equation import surd_equation
+from content.problems.surd_equation import surd_equation
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

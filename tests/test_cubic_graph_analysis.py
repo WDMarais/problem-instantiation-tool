@@ -13,7 +13,7 @@ import types
 
 import sympy
 
-from content.examples.cubic_graph_analysis import cubic_graph_analysis
+from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.scope_predicates import cubic_graph_analysis_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry

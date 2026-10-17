@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import sympy
 
-from content.examples.digit_count_exactly_one import digit_count_exactly_one
+from content.problems.digit_count_exactly_one import digit_count_exactly_one
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (

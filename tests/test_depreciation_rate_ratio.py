@@ -9,7 +9,7 @@ lost is sometimes given instead of the fraction kept) and the pool width.
 
 from fractions import Fraction
 
-from content.examples.depreciation import depreciation_rate_ratio
+from content.problems.depreciation import depreciation_rate_ratio
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

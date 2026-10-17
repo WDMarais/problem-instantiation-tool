@@ -24,7 +24,7 @@ deferred class-c siblings).
 ---
 
 ## Family 1 — Sequences & Series  ·  ~23 marks/P1  ·  engine-proximity HIGHEST
-**Template:** `content/examples/arithmetic_sequence.py` already exists (AP nth-term/find-term/
+**Template:** `content/problems/arithmetic_sequence.py` already exists (AP nth-term/find-term/
 find-n). Every archetype below is structurally identical: param ranges → sympy closed-form
 expr → expected value. **This is the warm-up family — start here.**
 **Anchors:** 2023 P1 Q2–3, 2024 P1 Q2–3, 2025 M/J P1 Q2–3, 2025 Nov P1 Q2–3.
@@ -45,7 +45,7 @@ expr → expected value. **This is the warm-up family — start here.**
 ---
 
 ## Family 2 — Finance / Annuities  ·  ~15 marks/P1  ·  engine-proximity HIGH
-**Template:** `content/examples/finance.py` (Gr10 annual simple/compound) — same numeric-answer
+**Template:** `content/problems/finance.py` (Gr10 annual simple/compound) — same numeric-answer
 shape; these are more formulae of the same kind. **The real work is not the maths — it's the
 NSC rounding/timing conventions** (round to cents, when the first payment falls, deferred
 periods). That convention-fidelity is the F3 payload and where memo care goes.

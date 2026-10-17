@@ -12,7 +12,7 @@ and that no radius is horizontal/vertical.
 
 import sympy
 
-from content.examples.circle_tangent import circle_tangent
+from content.problems.circle_tangent import circle_tangent
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

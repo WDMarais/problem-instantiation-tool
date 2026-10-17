@@ -13,7 +13,7 @@ from itertools import permutations
 
 import pytest
 
-from content.examples.counting_arrangements import (
+from content.problems.counting_arrangements import (
     counting_all,
     counting_not_together,
     counting_together,

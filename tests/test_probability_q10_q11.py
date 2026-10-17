@@ -11,9 +11,9 @@ round-trip, and each shipped source instance is reproduced.
 
 import sympy
 
-from content.examples.digit_count_exactly_one import digit_count_exactly_one
-from content.examples.game_expected_payout import game_expected_payout
-from content.examples.prob_mutually_exclusive import prob_mutually_exclusive
+from content.problems.digit_count_exactly_one import digit_count_exactly_one
+from content.problems.game_expected_payout import game_expected_payout
+from content.problems.prob_mutually_exclusive import prob_mutually_exclusive
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

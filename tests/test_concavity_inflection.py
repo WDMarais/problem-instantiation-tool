@@ -11,7 +11,7 @@ occur.
 
 import sympy
 
-from content.examples.concavity_inflection import concavity_inflection
+from content.problems.concavity_inflection import concavity_inflection
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

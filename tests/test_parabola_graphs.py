@@ -16,8 +16,8 @@ from __future__ import annotations
 
 import sympy
 
-from content.examples.parabola_from_graph import parabola_from_graph
-from content.examples.parabola_from_turning_point import parabola_from_turning_point
+from content.problems.parabola_from_graph import parabola_from_graph
+from content.problems.parabola_from_turning_point import parabola_from_turning_point
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

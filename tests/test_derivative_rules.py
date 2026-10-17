@@ -10,7 +10,7 @@ present) and that the constant differentiates away.
 
 import sympy
 
-from content.examples.derivative_rules import derivative_rules
+from content.problems.derivative_rules import derivative_rules
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

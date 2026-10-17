@@ -15,7 +15,7 @@ import types
 
 import sympy
 
-from content.examples.parabola_properties import parabola_properties
+from content.problems.parabola_properties import parabola_properties
 from content.scope_predicates import parabola_properties_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry

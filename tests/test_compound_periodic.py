@@ -13,13 +13,13 @@ import math
 
 import pytest
 
-from content.examples.compound_periodic import (
+from content.problems.compound_periodic import (
     appreciation,
     compound_amount,
     compound_principal,
     compound_rate,
 )
-from content.examples.finance import (
+from content.problems.finance import (
     compound_growth,
     compound_reverse,
     simple_interest,

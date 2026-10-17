@@ -12,7 +12,7 @@ import math
 
 import sympy
 
-from content.examples.premium_increase_analysis import premium_increase_analysis
+from content.problems.premium_increase_analysis import premium_increase_analysis
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

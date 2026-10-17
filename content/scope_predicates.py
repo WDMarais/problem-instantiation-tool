@@ -19,75 +19,75 @@ import math
 import sympy
 
 # Generators under trust gate. Imported here so the sweep test has a registry to drive.
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     find_missing as arith_seq_find_missing,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     find_n as arith_seq_find_n,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     from_two_terms as arith_seq_from_two_terms,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     nth_term_formula,
 )
-from content.examples.circle_equation import circle_equation
-from content.examples.circle_tangent import circle_tangent
-from content.examples.circumcentre import circumcentre
-from content.examples.cubic_graph_analysis import LIMIT as _CG_LIMIT
-from content.examples.cubic_graph_analysis import cubic_graph_analysis
-from content.examples.cubic_shared_analysis import cubic_shared_analysis
-from content.examples.cubic_stationary_points import cubic_stationary_points
-from content.examples.discriminant_nature import discriminant_nature
-from content.examples.exponential_equation import (
+from content.problems.circle_equation import circle_equation
+from content.problems.circle_tangent import circle_tangent
+from content.problems.circumcentre import circumcentre
+from content.problems.cubic_graph_analysis import LIMIT as _CG_LIMIT
+from content.problems.cubic_graph_analysis import cubic_graph_analysis
+from content.problems.cubic_shared_analysis import cubic_shared_analysis
+from content.problems.cubic_stationary_points import cubic_stationary_points
+from content.problems.discriminant_nature import discriminant_nature
+from content.problems.exponential_equation import (
     exponential_equation,
     exponential_equation_split,
 )
-from content.examples.exponential_inverse import exponential_inverse
-from content.examples.geometric_sequence import (
+from content.problems.exponential_inverse import exponential_inverse
+from content.problems.geometric_sequence import (
     find_missing as geo_seq_find_missing,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     find_n as geo_seq_find_n,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     from_two_terms as geo_seq_from_two_terms,
 )
-from content.examples.grouped_mean_solve import grouped_mean_solve
-from content.examples.hyperbola_from_features import hyperbola_from_features
-from content.examples.hyperbola_properties import hyperbola_properties
-from content.examples.line_equation import line_equation
-from content.examples.linear_equation import problem as linear_add_pos
-from content.examples.linear_equations import (
+from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.hyperbola_from_features import hyperbola_from_features
+from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.line_equation import line_equation
+from content.problems.linear_equation import problem as linear_add_pos
+from content.problems.linear_equations import (
     linear_double_inequality,
     linear_expand,
     linear_literal,
     linear_rational,
     simultaneous_2x2,
 )
-from content.examples.monic_factorise import problem as monic_factorise
-from content.examples.motion_calculus import motion_calculus
-from content.examples.nonlinear_simultaneous import (
+from content.problems.monic_factorise import problem as monic_factorise
+from content.problems.motion_calculus import motion_calculus
+from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous,
     nonlinear_simultaneous_conic,
 )
-from content.examples.optimisation_solve import optimisation_solve
-from content.examples.parabola_and_line import LIMIT as _PL_LIMIT
-from content.examples.parabola_and_line import parabola_and_line
-from content.examples.parabola_properties import parabola_properties
-from content.examples.perpendicular_foot import perpendicular_foot
-from content.examples.probability_venn import (
+from content.problems.optimisation_solve import optimisation_solve
+from content.problems.parabola_and_line import LIMIT as _PL_LIMIT
+from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_properties import parabola_properties
+from content.problems.perpendicular_foot import perpendicular_foot
+from content.problems.probability_venn import (
     prob_count_intersection,
     prob_venn_intersection,
 )
-from content.examples.quadratic_inequality import quadratic_inequality
-from content.examples.quadratic_roots import problem as quadratic_factor
-from content.examples.quadratic_sequence import find_n as quad_seq_find_n
-from content.examples.rform_skills import rform_solve
-from content.examples.series import find_n_from_sum as arith_series_find_n
-from content.examples.surd_equation import surd_equation
-from content.examples.trig import trig_special_angles
-from content.examples.trig_graph_properties import trig_graph_solve
+from content.problems.quadratic_inequality import quadratic_inequality
+from content.problems.quadratic_roots import problem as quadratic_factor
+from content.problems.quadratic_sequence import find_n as quad_seq_find_n
+from content.problems.rform_skills import rform_solve
+from content.problems.series import find_n_from_sum as arith_series_find_n
+from content.problems.surd_equation import surd_equation
+from content.problems.trig import trig_special_angles
+from content.problems.trig_graph_properties import trig_graph_solve
 from problem_instantiation_tool.schemas import ProblemInstance
 
 # Bounds mirror each generator's declared draw ranges. Kept here (not imported from the

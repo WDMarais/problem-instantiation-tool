@@ -12,7 +12,7 @@ differentiates away" is exercised), and both signs of ``a`` occur.
 
 import sympy
 
-from content.examples.derivative_first_principles import derivative_first_principles
+from content.problems.derivative_first_principles import derivative_first_principles
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

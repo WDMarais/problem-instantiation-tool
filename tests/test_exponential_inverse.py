@@ -14,7 +14,7 @@ import types
 
 import sympy
 
-from content.examples.exponential_inverse import exponential_inverse
+from content.problems.exponential_inverse import exponential_inverse
 from content.scope_predicates import exponential_inverse_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry

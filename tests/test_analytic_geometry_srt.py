@@ -15,7 +15,7 @@ import random
 
 import sympy
 
-from content.examples.analytic_geometry_srt import (
+from content.problems.analytic_geometry_srt import (
     _ABS_R,
     _K,
     _S_Y,

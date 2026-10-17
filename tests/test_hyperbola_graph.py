@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import sympy
 
-from content.examples.hyperbola_from_graph import hyperbola_from_graph
+from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

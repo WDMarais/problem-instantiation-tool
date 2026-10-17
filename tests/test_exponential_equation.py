@@ -12,7 +12,7 @@ the smaller root so "reject the smaller root" is never a passing shortcut.
 
 import sympy
 
-from content.examples.exponential_equation import exponential_equation
+from content.problems.exponential_equation import exponential_equation
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
