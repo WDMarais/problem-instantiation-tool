@@ -5,8 +5,8 @@ Compose by listing (problem_id, count) pairs in EXAM_MIX.
 Problems are shuffled so same-type questions don't cluster.
 
 Usage (from project root):
-    .venv/bin/python content/examples/exam.py
-    .venv/bin/python content/examples/exam.py --seed 7 --output revision.html
+    .venv/bin/python content/problems/exam.py
+    .venv/bin/python content/problems/exam.py --seed 7 --output revision.html
 """
 
 from __future__ import annotations

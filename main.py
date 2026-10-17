@@ -1,5 +1,5 @@
 """
-Smoke test: exercise the engine against real content/examples generators — each
+Smoke test: exercise the engine against real content/problems generators — each
 must instantiate, round-trip (the canonical solution is accepted), reconstruct
 from stored params, and reject a wrong answer.
 
@@ -15,13 +15,13 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass
 
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     find_term,
     next_terms,
     nth_term_formula,
 )
-from content.examples.monic_factorise import problem as monic_factorise
-from content.examples.quadratic_roots import problem as quadratic_factor
+from content.problems.monic_factorise import problem as monic_factorise
+from content.problems.quadratic_roots import problem as quadratic_factor
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import Problem, SolutionAttempt, SubmittedStep

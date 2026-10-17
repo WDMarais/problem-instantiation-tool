@@ -20,7 +20,7 @@ from fractions import Fraction
 import pytest
 import sympy
 
-from content.examples.analytic_geometry_acd import (
+from content.problems.analytic_geometry_acd import (
     _DIRECTIONS,
     _MAX_STEP,
     _SPLITS,

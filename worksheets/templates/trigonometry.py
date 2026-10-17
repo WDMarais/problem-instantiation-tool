@@ -11,10 +11,10 @@ from dataclasses import dataclass
 
 import sympy
 
-from content.examples.trig_3d_tower import problem as trig_3d_tower
-from content.examples.trig_given_ratio import trig_given_ratio
-from content.examples.trig_graph_analysis import trig_graph_analysis
-from content.examples.trig_sum_to_product import trig_sum_to_product
+from content.problems.trig_3d_tower import problem as trig_3d_tower
+from content.problems.trig_given_ratio import trig_given_ratio
+from content.problems.trig_graph_analysis import trig_graph_analysis
+from content.problems.trig_sum_to_product import trig_sum_to_product
 from render.geometry import (
     Angle,
     Segment,
@@ -771,7 +771,7 @@ def template_trig_special_angles(params: dict, detail: str = "full") -> ProblemC
 
 
 def template_trig_simplify_reduce(params: dict, detail: str = "full") -> ProblemCard:
-    from content.examples.trig_simplify import arg_latex, ratio_latex, reduced_latex
+    from content.problems.trig_simplify import arg_latex, ratio_latex, reduced_latex
 
     num, den = params["num"], params["den"]
 
@@ -810,7 +810,7 @@ def template_trig_simplify_reduce(params: dict, detail: str = "full") -> Problem
 def template_trig_simplify_product(params: dict, detail: str = "full") -> ProblemCard:
     import sympy
 
-    from content.examples.trig_simplify import special_value_latex
+    from content.problems.trig_simplify import special_value_latex
 
     factors = params["factors"]
     expr = r" \cdot ".join(rf"\{f}\,{d}^\circ" for f, d in factors)

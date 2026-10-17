@@ -21,7 +21,7 @@ from __future__ import annotations
 import math
 import random
 
-from content.examples.cyclic_quad_opposite_angles import (
+from content.problems.cyclic_quad_opposite_angles import (
     CYCLIC_QUAD_REASONS,
     _generate,
     problem,

@@ -18,7 +18,7 @@ from fractions import Fraction
 
 import sympy
 
-from content.examples.regression_line import _fit, _gen, regression_line
+from content.problems.regression_line import _fit, _gen, regression_line
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

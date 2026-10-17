@@ -51,7 +51,7 @@ must branch.**
 
 ## Implementation (exact touch-points)
 
-1. **`content/examples/hyperbola_properties.py`**
+1. **`content/problems/hyperbola_properties.py`**
    - `~line 49`: draw `q` from *all nonzero* divisors of `a` (currently
      `range(1, a+1)`), e.g. `d for d in range(-a, a+1) if d != 0 and a % d == 0`.
    - `~line 60`: `solution_set` is built as `Interval(cx, mx, left_open=False,

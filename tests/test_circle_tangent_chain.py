@@ -17,7 +17,7 @@ from fractions import Fraction
 
 import sympy
 
-from content.examples.circle_tangent_chain import (
+from content.problems.circle_tangent_chain import (
     _BY_TAN,
     _generate,
     _instance,

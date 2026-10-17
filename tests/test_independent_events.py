@@ -17,7 +17,7 @@ from fractions import Fraction
 import pytest
 import sympy
 
-from content.examples.independent_events import (
+from content.problems.independent_events import (
     independent_decide,
     independent_intersection,
     independent_union,

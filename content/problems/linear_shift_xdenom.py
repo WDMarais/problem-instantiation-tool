@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Acquisition sheet: ax + b = cx + d (collect x terms, shift, divide).
+Acquisition sheet: a/x ± b = 0 (shift, multiply by x, divide).
 
-Prerequisites: linear_shift_divide.py (ax±b=0).
+Prerequisites: linear_balance.py (x±a=0), linear_xdenom.py (a/x=b).
 
 Usage:
-    .venv/bin/python content/examples/linear_collect.py
-    .venv/bin/python content/examples/linear_collect.py --seed 42
+    .venv/bin/python content/problems/linear_shift_xdenom.py
+    .venv/bin/python content/problems/linear_shift_xdenom.py --seed 42
         --kinds integer fraction
 """
 
@@ -16,14 +16,14 @@ import argparse
 from pathlib import Path
 
 from content.generators import Kind
-from content.generators.linear_collect import make_sheet
+from content.generators.linear_shift_xdenom import make_sheet
 from content.renderers.a4 import build_html
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(
-        description="Generate ax+b=cx+d collect-x-terms sheet."
+        description="Generate a/x±b=0 shift-multiply-divide sheet."
     )
-    ap.add_argument("--output", default="linear_collect.html")
+    ap.add_argument("--output", default="linear_shift_xdenom.html")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument(
         "--kinds",

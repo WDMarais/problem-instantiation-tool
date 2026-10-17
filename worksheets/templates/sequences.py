@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import sympy
 
-from content.examples.sequence_classification import (
+from content.problems.sequence_classification import (
     admissible_types,
     is_arithmetic,
     is_geometric,

@@ -13,7 +13,7 @@ import random
 
 import sympy
 
-from content.examples.perpendicular_foot import _gen, perpendicular_foot
+from content.problems.perpendicular_foot import _gen, perpendicular_foot
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

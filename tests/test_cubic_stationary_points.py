@@ -11,7 +11,7 @@ constraint holds).
 
 import sympy
 
-from content.examples.cubic_stationary_points import cubic_stationary_points
+from content.problems.cubic_stationary_points import cubic_stationary_points
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

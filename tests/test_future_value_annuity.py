@@ -11,7 +11,7 @@ import math
 
 import pytest
 
-from content.examples.future_value_annuity import (
+from content.problems.future_value_annuity import (
     fv_annuity_amount,
     fv_annuity_deposit,
     fv_annuity_n,

@@ -10,8 +10,8 @@ from decimal import Decimal
 
 import sympy
 
-from content.examples.premium_increase_analysis import premium_increase_analysis
-from content.examples.regression_line import regression_line
+from content.problems.premium_increase_analysis import premium_increase_analysis
+from content.problems.regression_line import regression_line
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (

@@ -10,7 +10,7 @@ both leading-coefficient signs appear.
 
 import sympy
 
-from content.examples.discriminant_nature import discriminant_nature
+from content.problems.discriminant_nature import discriminant_nature
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

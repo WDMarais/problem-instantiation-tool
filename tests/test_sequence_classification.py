@@ -9,8 +9,8 @@ then compose it back in via an unlabelled, mixed bundle.
 
 import pytest
 
-from content.examples.arithmetic_sequence import nth_term_formula as arith_nth
-from content.examples.sequence_classification import (
+from content.problems.arithmetic_sequence import nth_term_formula as arith_nth
+from content.problems.sequence_classification import (
     admissible_types,
     identify_sequence_type,
     is_arithmetic,

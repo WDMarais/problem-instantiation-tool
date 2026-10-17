@@ -5,8 +5,8 @@ Acquisition sheet: x/a ± b = 0 (shift then multiply).
 Prerequisites: linear_balance.py (x±a=0), linear_multiply.py (x/a=b).
 
 Usage:
-    .venv/bin/python content/examples/linear_shift_multiply.py
-    .venv/bin/python content/examples/linear_shift_multiply.py --seed 42
+    .venv/bin/python content/problems/linear_shift_multiply.py
+    .venv/bin/python content/problems/linear_shift_multiply.py --seed 42
         --kinds integer fraction
 """
 

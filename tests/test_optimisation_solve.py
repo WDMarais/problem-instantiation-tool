@@ -10,7 +10,7 @@ minimum (never a maximum or inflection).
 
 import sympy
 
-from content.examples.optimisation_solve import optimisation_solve
+from content.problems.optimisation_solve import optimisation_solve
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

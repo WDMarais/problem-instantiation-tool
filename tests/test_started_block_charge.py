@@ -13,7 +13,7 @@ from __future__ import annotations
 import math
 import random
 
-from content.examples.started_block_charge import _gen, started_block_charge
+from content.problems.started_block_charge import _gen, started_block_charge
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

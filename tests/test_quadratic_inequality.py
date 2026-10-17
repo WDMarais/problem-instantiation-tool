@@ -11,7 +11,7 @@ including the proof that an independently-constructed correct set is accepted.
 
 import sympy
 
-from content.examples.quadratic_inequality import quadratic_inequality
+from content.problems.quadratic_inequality import quadratic_inequality
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

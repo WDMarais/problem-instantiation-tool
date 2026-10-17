@@ -14,7 +14,7 @@ import random
 
 import sympy
 
-from content.examples.circumcentre import _gen, _lattice_offsets, circumcentre
+from content.problems.circumcentre import _gen, _lattice_offsets, circumcentre
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
@@ -78,7 +78,7 @@ def test_the_three_vertices_are_distinct():
 
 
 def test_every_declared_radius_actually_carries_three_lattice_points():
-    from content.examples.circumcentre import _LATTICE_RADII_SQ
+    from content.problems.circumcentre import _LATTICE_RADII_SQ
 
     for r_sq in _LATTICE_RADII_SQ:
         offs = _lattice_offsets(r_sq)

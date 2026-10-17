@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import sympy
 
-from content.examples.factorise_skills import (
+from content.problems.factorise_skills import (
     factor_pairs_for_display,
 )
 from worksheets.cards import (

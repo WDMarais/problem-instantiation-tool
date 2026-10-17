@@ -13,7 +13,7 @@ import random
 
 import sympy
 
-from content.examples.grouped_mean_solve import _MIDPOINTS, _gen, grouped_mean_solve
+from content.problems.grouped_mean_solve import _MIDPOINTS, _gen, grouped_mean_solve
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

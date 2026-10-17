@@ -9,7 +9,7 @@ converts ~15–19 P2 marks from "apparent wall" into gradeable.
 - `~/coding-projects/srs-tool/curriculum-analysis/siyavula-graph-probe-geometry.md` §1–3 — the
   three-layer structure and why the reason is a first-class gradeable object.
 - `~/coding-projects/srs-tool/curriculum-analysis/build-priority-map.md` Tier 3 — yield + placement.
-- `content/examples/parallelogram_angles.py` — **already generates reason-bearing angle-chases**;
+- `content/problems/parallelogram_angles.py` — **already generates reason-bearing angle-chases**;
   the reason currently lives in display-only worked steps. This archetype is the zero-risk pilot.
 
 ---

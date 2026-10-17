@@ -15,7 +15,7 @@ import random
 
 import sympy
 
-from content.examples.trig_simplify import (
+from content.problems.trig_simplify import (
     _FUNCS,
     _TRANSFORMS,
     _gen_product,

@@ -130,7 +130,7 @@ staying is a decision, not a stopgap.
 ## If C is approved — sketch
 
 - **Id** `finance_depreciation_reducing_periods`, straight-line's sibling in
-  `content/examples/depreciation.py`, sharing `_RATES` and `_PRINCIPALS`.
+  `content/problems/depreciation.py`, sharing `_RATES` and `_PRINCIPALS`.
 - **Answer** `⌈log(A/P) / log(1−i)⌉`, an exact integer count — same verifier kind as
   to-zero (`numeric_equality`, exact).
 - **Marks** 3 (formula, log-substitution, round up), against to-zero's 2. Nearest corpus

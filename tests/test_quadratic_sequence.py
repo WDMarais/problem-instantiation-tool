@@ -10,7 +10,7 @@ scope property (unique positive-integer term index) that its F1 predicate enforc
 
 import sympy
 
-from content.examples.quadratic_sequence import (
+from content.problems.quadratic_sequence import (
     consecutive_diff,
     find_n,
     find_term,

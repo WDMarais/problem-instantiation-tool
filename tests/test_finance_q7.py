@@ -10,7 +10,7 @@ instance is reproduced to the cent / basis point.
 
 import math
 
-from content.examples.finance import effective_rate, lump_plus_annuity
+from content.problems.finance import effective_rate, lump_plus_annuity
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

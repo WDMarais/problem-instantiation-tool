@@ -17,7 +17,7 @@ from sympy.parsing.sympy_parser import (
     standard_transformations,
 )
 
-from content.examples.derivative_rules import derivative_rules_rational_power
+from content.problems.derivative_rules import derivative_rules_rational_power
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

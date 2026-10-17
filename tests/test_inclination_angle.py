@@ -13,7 +13,7 @@ import math
 
 import sympy
 
-from content.examples.inclination_angle import inclination_angle
+from content.problems.inclination_angle import inclination_angle
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

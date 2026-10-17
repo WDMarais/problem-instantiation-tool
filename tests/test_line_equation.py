@@ -10,7 +10,7 @@ guard that both relations occur and that no horizontal/vertical L is emitted.
 
 import sympy
 
-from content.examples.line_equation import line_equation
+from content.problems.line_equation import line_equation
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

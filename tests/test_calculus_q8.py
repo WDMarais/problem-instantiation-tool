@@ -11,10 +11,10 @@ round-tripped through the verifier, and the shipped source instance reproduced.
 
 import sympy
 
-from content.examples.common_tangent_parabolas import common_tangent_parabolas
-from content.examples.derivative_first_principles import derivative_first_principles
-from content.examples.derivative_polynomial import derivative_polynomial
-from content.examples.derivative_surd_product import derivative_surd_product
+from content.problems.common_tangent_parabolas import common_tangent_parabolas
+from content.problems.derivative_first_principles import derivative_first_principles
+from content.problems.derivative_polynomial import derivative_polynomial
+from content.problems.derivative_surd_product import derivative_surd_product
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

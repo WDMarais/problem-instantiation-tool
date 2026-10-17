@@ -7,7 +7,7 @@ checking it equals N, and by checking a^x resolves to a^n. Distribution tests
 guard that every base and more than one exponent gap are actually exercised.
 """
 
-from content.examples.exponential_common_base import exponential_common_base
+from content.problems.exponential_common_base import exponential_common_base
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """
-Acquisition sheet: a/x ± b = 0 (shift, multiply by x, divide).
-
-Prerequisites: linear_balance.py (x±a=0), linear_xdenom.py (a/x=b).
+Acquisition sheet: x ± a = 0 (balance method).
 
 Usage:
-    .venv/bin/python content/examples/linear_shift_xdenom.py
-    .venv/bin/python content/examples/linear_shift_xdenom.py --seed 42
+    .venv/bin/python content/problems/linear_balance.py
+    .venv/bin/python content/problems/linear_balance.py --seed 42
         --kinds integer fraction
 """
 
@@ -16,14 +14,12 @@ import argparse
 from pathlib import Path
 
 from content.generators import Kind
-from content.generators.linear_shift_xdenom import make_sheet
+from content.generators.linear_balance import make_sheet
 from content.renderers.a4 import build_html
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(
-        description="Generate a/x±b=0 shift-multiply-divide sheet."
-    )
-    ap.add_argument("--output", default="linear_shift_xdenom.html")
+    ap = argparse.ArgumentParser(description="Generate x±a=0 balance method sheet.")
+    ap.add_argument("--output", default="linear_balance.html")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument(
         "--kinds",

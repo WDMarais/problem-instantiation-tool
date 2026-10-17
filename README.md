@@ -14,7 +14,7 @@ vocabulary cards) is a second consumer kept in view as a cross-domain check.
 | Path | What it is |
 |---|---|
 | `problem_instantiation_tool/` | The engine (pure data). `schemas.py` (`Problem`, `ProblemInstance`, attempts), `engine.py` (`instantiate` / `rate`), `verifier.py` (verifier kinds: mcq, exact/numeric/symbolic/set equality, self-graded), `registry.py`, `normalizers/`, `exceptions.py`. |
-| `content/` | Content definitions. `examples/` — per-topic `Problem`s and acquisition-sheet entry points; `generators/` — acquisition-sheet builders producing `SheetData`; `sheet.py` — the sheet dataclasses; `renderers/a4.py` — A4 HTML renderer. |
+| `content/` | Content definitions. `problems/` — per-topic `Problem`s and acquisition-sheet entry points; `generators/` — acquisition-sheet builders producing `SheetData`; `sheet.py` — the sheet dataclasses; `renderers/a4.py` — A4 HTML renderer. |
 | `render/` | Figures → SVG (presentation, kept out of the engine). `graph.py` (trig curves), `geometry.py` (`GeometryFigure` for Euclidean figures), demo/acquisition-sheet scripts. See `render/DESIGN.md`. |
 | `worksheets/generate.py` | Assembles instantiated problems into an HTML worksheet. |
 | `demo/` | The demo site: a FastAPI app that generates acquisition sheets and papers live, one variant per seed, behind a small picker UI; a class set puts four students' variants side by side. |

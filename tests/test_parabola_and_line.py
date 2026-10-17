@@ -16,7 +16,7 @@ import types
 
 import sympy
 
-from content.examples.parabola_and_line import parabola_and_line
+from content.problems.parabola_and_line import parabola_and_line
 from content.scope_predicates import parabola_and_line_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry

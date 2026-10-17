@@ -121,7 +121,7 @@ coefficients, not structure — plus a small placement kernel when needed
 
 - `render/graph.py` — trig curves (standalone; pre-dates this design).
 - `render/geometry.py` — `GeometryFigure` schema + emitter. **First consumer:
-  parallelogram angle-chases** (`content/examples/parallelogram_angles.py`):
+  parallelogram angle-chases** (`content/problems/parallelogram_angles.py`):
   co-interior, opposite, and alternate-angle ("Z-angle", diagonal as transversal)
   variants. Display-only; reason-chain in `worked_steps`.
 - Shared SVG emitter extraction + porting trig onto `CartesianScene`: follow-up,

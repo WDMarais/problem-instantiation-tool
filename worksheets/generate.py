@@ -33,253 +33,253 @@ from typing import Iterator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from content.examples.analytic_geometry_acd import problem as analytic_geometry_acd
-from content.examples.analytic_geometry_srt import problem as analytic_geometry_srt
-from content.examples.analytic_geometry_triangle import (
+from content.problems.analytic_geometry_acd import problem as analytic_geometry_acd
+from content.problems.analytic_geometry_srt import problem as analytic_geometry_srt
+from content.problems.analytic_geometry_triangle import (
     problem as analytic_geometry_triangle,
 )
-from content.examples.angle_between_lines import angle_between_lines
-from content.examples.arithmetic_sequence import (
+from content.problems.angle_between_lines import angle_between_lines
+from content.problems.arithmetic_sequence import (
     find_missing as arith_find_missing,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     find_n as arith_find_n,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     find_term as arith_find_term,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     from_two_terms as arith_from_two_terms,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     next_terms as arith_next_terms,
 )
-from content.examples.arithmetic_sequence import (
+from content.problems.arithmetic_sequence import (
     nth_term_formula as arith_nth_term_formula,
 )
-from content.examples.circle_equation import circle_equation
-from content.examples.circle_from_graph import circle_from_graph
-from content.examples.circle_geometry_angle_chase import (
+from content.problems.circle_equation import circle_equation
+from content.problems.circle_from_graph import circle_from_graph
+from content.problems.circle_geometry_angle_chase import (
     problem as circle_geometry_angle_chase,
 )
-from content.examples.circle_tangent import circle_tangent
-from content.examples.circle_tangent_chain import problem as circle_tangent_chain
-from content.examples.circumcentre import circumcentre
-from content.examples.common_tangent_parabolas import common_tangent_parabolas
-from content.examples.compound_periodic import (
+from content.problems.circle_tangent import circle_tangent
+from content.problems.circle_tangent_chain import problem as circle_tangent_chain
+from content.problems.circumcentre import circumcentre
+from content.problems.common_tangent_parabolas import common_tangent_parabolas
+from content.problems.compound_periodic import (
     appreciation,
     compound_amount,
     compound_principal,
     compound_rate,
 )
-from content.examples.concavity_inflection import concavity_inflection
-from content.examples.counting_arrangements import (
+from content.problems.concavity_inflection import concavity_inflection
+from content.problems.counting_arrangements import (
     counting_all,
     counting_not_together,
     counting_together,
 )
-from content.examples.cubic_graph_analysis import cubic_graph_analysis
-from content.examples.cubic_shared_analysis import cubic_shared_analysis
-from content.examples.cubic_stationary_points import cubic_stationary_points
-from content.examples.cyclic_quad_opposite_angles import (
+from content.problems.cubic_graph_analysis import cubic_graph_analysis
+from content.problems.cubic_shared_analysis import cubic_shared_analysis
+from content.problems.cubic_stationary_points import cubic_stationary_points
+from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
-from content.examples.depreciation import (
+from content.problems.depreciation import (
     depreciation_amount,
     depreciation_rate,
     depreciation_rate_ratio,
     depreciation_to_zero,
 )
-from content.examples.derivative_first_principles import derivative_first_principles
-from content.examples.derivative_polynomial import derivative_polynomial
-from content.examples.derivative_rules import (
+from content.problems.derivative_first_principles import derivative_first_principles
+from content.problems.derivative_polynomial import derivative_polynomial
+from content.problems.derivative_rules import (
     derivative_rules,
     derivative_rules_rational_power,
 )
-from content.examples.derivative_surd_product import derivative_surd_product
-from content.examples.digit_count_exactly_one import digit_count_exactly_one
-from content.examples.discriminant_nature import discriminant_nature
-from content.examples.exponent_laws import (
+from content.problems.derivative_surd_product import derivative_surd_product
+from content.problems.digit_count_exactly_one import digit_count_exactly_one
+from content.problems.discriminant_nature import discriminant_nature
+from content.problems.exponent_laws import (
     exponent_algebraic_simplify,
     exponent_variable_simplify,
 )
-from content.examples.exponent_simplify_constant import exponent_simplify_constant
-from content.examples.exponential_common_base import exponential_common_base
-from content.examples.exponential_equation import (
+from content.problems.exponent_simplify_constant import exponent_simplify_constant
+from content.problems.exponential_common_base import exponential_common_base
+from content.problems.exponential_equation import (
     exponential_equation,
     exponential_equation_split,
 )
-from content.examples.exponential_from_graph import exponential_from_graph
-from content.examples.exponential_inverse import exponential_inverse
-from content.examples.factorise_skills import (
+from content.problems.exponential_from_graph import exponential_from_graph
+from content.problems.exponential_inverse import exponential_inverse
+from content.problems.factorise_skills import (
     factorise_constraints,
     factorise_enumerate,
     factorise_sign_case,
 )
-from content.examples.finance import (
+from content.problems.finance import (
     effective_rate,
     lump_plus_annuity,
     simple_interest,
 )
-from content.examples.future_value_annuity import (
+from content.problems.future_value_annuity import (
     fv_annuity_amount,
     fv_annuity_deposit,
     fv_annuity_n,
 )
-from content.examples.game_expected_payout import game_expected_payout
-from content.examples.geometric_sequence import (
+from content.problems.game_expected_payout import game_expected_payout
+from content.problems.geometric_sequence import (
     find_missing as geo_find_missing,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     find_n as geo_find_n,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     find_term as geo_find_term,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     from_two_terms as geo_from_two_terms,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     next_terms as geo_next_terms,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     nth_term_formula as geo_nth_term_formula,
 )
-from content.examples.grouped_mean_solve import grouped_mean_solve
-from content.examples.hyperbola_from_features import hyperbola_from_features
-from content.examples.hyperbola_from_graph import hyperbola_from_graph
-from content.examples.hyperbola_properties import hyperbola_properties
-from content.examples.inclination_angle import inclination_angle
-from content.examples.independent_events import (
+from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.hyperbola_from_features import hyperbola_from_features
+from content.problems.hyperbola_from_graph import hyperbola_from_graph
+from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.inclination_angle import inclination_angle
+from content.problems.independent_events import (
     independent_decide,
     independent_intersection,
     independent_union,
 )
-from content.examples.line_equation import line_equation
-from content.examples.line_from_graph import line_from_graph
-from content.examples.linear_equation import problem as linear_add_pos_problem
-from content.examples.linear_equations import (
+from content.problems.line_equation import line_equation
+from content.problems.line_from_graph import line_from_graph
+from content.problems.linear_equation import problem as linear_add_pos_problem
+from content.problems.linear_equations import (
     linear_double_inequality,
     linear_expand,
     linear_literal,
     linear_rational,
     simultaneous_2x2,
 )
-from content.examples.mean_stddev import mean_stddev
-from content.examples.monic_factorise import problem as monic_factorise_problem
-from content.examples.motion_calculus import motion_calculus
-from content.examples.nominal_effective import (
+from content.problems.mean_stddev import mean_stddev
+from content.problems.monic_factorise import problem as monic_factorise_problem
+from content.problems.motion_calculus import motion_calculus
+from content.problems.nominal_effective import (
     effective_to_nominal,
     nominal_to_effective,
 )
-from content.examples.nonlinear_simultaneous import (
+from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous,
     nonlinear_simultaneous_conic,
 )
-from content.examples.optimisation_solve import optimisation_solve
-from content.examples.parabola_and_line import parabola_and_line
-from content.examples.parabola_from_graph import parabola_from_graph
-from content.examples.parabola_from_turning_point import parabola_from_turning_point
-from content.examples.parabola_properties import parabola_properties
-from content.examples.parallelogram_angles import (
+from content.problems.optimisation_solve import optimisation_solve
+from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_from_graph import parabola_from_graph
+from content.problems.parabola_from_turning_point import parabola_from_turning_point
+from content.problems.parabola_properties import parabola_properties
+from content.problems.parallelogram_angles import (
     parallelogram_alternate,
     parallelogram_cointerior,
     parallelogram_opposite,
 )
-from content.examples.perpendicular_foot import perpendicular_foot
-from content.examples.premium_increase_analysis import premium_increase_analysis
-from content.examples.present_value_annuity import (
+from content.problems.perpendicular_foot import perpendicular_foot
+from content.problems.premium_increase_analysis import premium_increase_analysis
+from content.problems.present_value_annuity import (
     pv_annuity_amount,
     pv_annuity_n,
     pv_annuity_payment,
     pv_annuity_total_interest,
 )
-from content.examples.prob_mutually_exclusive import prob_mutually_exclusive
-from content.examples.probability_venn import (
+from content.problems.prob_mutually_exclusive import prob_mutually_exclusive
+from content.problems.probability_venn import (
     prob_count_intersection,
     prob_venn_intersection,
 )
-from content.examples.quadratic_formula import quadratic_formula
-from content.examples.quadratic_inequality import quadratic_inequality
-from content.examples.quadratic_roots import problem as quadratic_factor_problem
-from content.examples.quadratic_sequence import (
+from content.problems.quadratic_formula import quadratic_formula
+from content.problems.quadratic_inequality import quadratic_inequality
+from content.problems.quadratic_roots import problem as quadratic_factor_problem
+from content.problems.quadratic_sequence import (
     consecutive_diff as quad_consecutive_diff,
 )
-from content.examples.quadratic_sequence import (
+from content.problems.quadratic_sequence import (
     find_n as quad_find_n,
 )
-from content.examples.quadratic_sequence import (
+from content.problems.quadratic_sequence import (
     find_term as quad_find_term,
 )
-from content.examples.quadratic_sequence import (
+from content.problems.quadratic_sequence import (
     next_terms as quad_next_terms,
 )
-from content.examples.quadratic_sequence import (
+from content.problems.quadratic_sequence import (
     nth_term_formula as quad_nth_term_formula,
 )
-from content.examples.quadratic_sequence import (
+from content.problems.quadratic_sequence import (
     shift_negative as quad_shift_negative,
 )
-from content.examples.regression_line import regression_line
-from content.examples.rform_skills import (
+from content.problems.regression_line import regression_line
+from content.problems.rform_skills import (
     rform_find_phi,
     rform_find_R,
     rform_match_coefficients,
     rform_solve,
 )
-from content.examples.sequence_classification import (
+from content.problems.sequence_classification import (
     identify_sequence_type,
     possible_sequence_types,
 )
-from content.examples.series import (
+from content.problems.series import (
     arithmetic_series_sum,
     geometric_series_finite,
     geometric_series_infinite,
 )
-from content.examples.series import (
+from content.problems.series import (
     find_n_from_sum as arith_series_find_n,
 )
-from content.examples.series import (
+from content.problems.series import (
     sigma_evaluate as arith_series_sigma,
 )
-from content.examples.started_block_charge import started_block_charge
-from content.examples.statistics_grouped import problem as stats_grouped
-from content.examples.statistics_one_var import problem as stats_one_var
-from content.examples.surd_equation import surd_equation
-from content.examples.tangent_chord_angle_chase import (
+from content.problems.started_block_charge import started_block_charge
+from content.problems.statistics_grouped import problem as stats_grouped
+from content.problems.statistics_one_var import problem as stats_one_var
+from content.problems.surd_equation import surd_equation
+from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
 )
-from content.examples.tangent_line import tangent_line
-from content.examples.tree_probability import (
+from content.problems.tangent_line import tangent_line
+from content.problems.tree_probability import (
     tree_draw_both,
     tree_draw_one_each,
     tree_total_probability,
 )
-from content.examples.triangle_angles import (
+from content.problems.triangle_angles import (
     triangle_angle_sum,
     triangle_exterior,
     triangle_isosceles,
 )
-from content.examples.trig import (
+from content.problems.trig import (
     trig_cast_ratios,
     trig_equation,
     trig_special_angles,
 )
-from content.examples.trig_3d_tower import problem as trig_3d_tower
-from content.examples.trig_given_ratio import trig_given_ratio
-from content.examples.trig_graph_analysis import trig_graph_analysis
-from content.examples.trig_graph_properties import (
+from content.problems.trig_3d_tower import problem as trig_3d_tower
+from content.problems.trig_given_ratio import trig_given_ratio
+from content.problems.trig_graph_analysis import trig_graph_analysis
+from content.problems.trig_graph_properties import (
     trig_graph_amplitude,
     trig_graph_decreasing,
     trig_graph_range,
     trig_graph_solve,
 )
-from content.examples.trig_simplify import (
+from content.problems.trig_simplify import (
     trig_simplify_product,
     trig_simplify_reduce,
 )
-from content.examples.trig_sum_to_product import trig_sum_to_product
-from content.examples.zero_product_rule import (
+from content.problems.trig_sum_to_product import trig_sum_to_product
+from content.problems.zero_product_rule import (
     atomic_shuffled_n,
     zero_product_atomic,
     zero_product_extension,

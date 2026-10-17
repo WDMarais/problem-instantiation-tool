@@ -13,7 +13,7 @@ import math
 
 import pytest
 
-from content.examples.nominal_effective import (
+from content.problems.nominal_effective import (
     effective_to_nominal,
     nominal_to_effective,
 )

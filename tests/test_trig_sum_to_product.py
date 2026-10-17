@@ -29,7 +29,7 @@ import math
 import pytest
 import sympy
 
-from content.examples.trig_sum_to_product import (
+from content.problems.trig_sum_to_product import (
     _CASES,
     _FN,
     _solution_families,

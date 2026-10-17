@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from content.examples.parallelogram_angles import (
+from content.problems.parallelogram_angles import (
     PARALLELOGRAM_REASONS,
     parallelogram_alternate,
     parallelogram_cointerior,

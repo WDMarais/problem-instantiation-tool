@@ -13,7 +13,7 @@ import math
 
 import pytest
 
-from content.examples.present_value_annuity import (
+from content.problems.present_value_annuity import (
     pv_annuity_amount,
     pv_annuity_n,
     pv_annuity_payment,

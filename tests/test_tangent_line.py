@@ -11,7 +11,7 @@ the cubic is genuine (a ≠ 0).
 
 import sympy
 
-from content.examples.tangent_line import tangent_line
+from content.problems.tangent_line import tangent_line
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

@@ -19,7 +19,7 @@ of matric tutees, shippable by **September 2026**.
 - **Content**: ~12 algebra generators (linear-equation family deep; quadratics
   factorise/roots/zero-product; arithmetic sequences; functions eval/inverse).
   Plus 6 geometry angle-chase generators (these are **Paper 2**, out of scope).
-  Many `content/examples/` entries (finance, statistics, probability, analytic
+  Many `content/problems/` entries (finance, statistics, probability, analytic
   geometry, trig, exponents) are **stubs, not generators**.
 - **Delivery**: `worksheets/generate.py` (HTML worksheet); `exam.py` (shuffle +
   count — a worksheet, not a real paper). SRS (`srs-tool`) is the *intended primary

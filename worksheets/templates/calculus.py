@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 import sympy
 
-from content.examples.cubic_graph_analysis import cubic_graph_analysis
-from content.examples.cubic_shared_analysis import cubic_shared_analysis
+from content.problems.cubic_graph_analysis import cubic_graph_analysis
+from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
@@ -492,7 +492,7 @@ def _cubic_graph_scene(v: _CubicGraphValues) -> CartesianScene:
 def template_cubic_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for a cubic read off its graph: the drawn f
     with its turning points, and parts on f′ and f″ (see
-    ``content/examples/cubic_graph_analysis.py``). Papers pick the parts they ask."""
+    ``content/problems/cubic_graph_analysis.py``). Papers pick the parts they ask."""
     v = _cubic_graph_values(params)
     return ProblemCard(
         instruction=(

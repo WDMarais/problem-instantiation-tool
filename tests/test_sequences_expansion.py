@@ -9,20 +9,20 @@ template is smoke-rendered.
 
 import pytest
 
-from content.examples.arithmetic_sequence import from_two_terms as arith_from_two
-from content.examples.geometric_sequence import (
+from content.problems.arithmetic_sequence import from_two_terms as arith_from_two
+from content.problems.geometric_sequence import (
     find_missing as geo_find_missing,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     find_n as geo_find_n,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     from_two_terms as geo_from_two,
 )
-from content.examples.geometric_sequence import (
+from content.problems.geometric_sequence import (
     next_terms as geo_next_terms,
 )
-from content.examples.series import find_n_from_sum, sigma_evaluate
+from content.problems.series import find_n_from_sum, sigma_evaluate
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

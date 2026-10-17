@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """
-Acquisition sheet: f(x) = ax + b — evaluate a function.
+Acquisition sheet: ax + b = cx + d (collect x terms, shift, divide).
+
+Prerequisites: linear_shift_divide.py (ax±b=0).
 
 Usage:
-    .venv/bin/python content/examples/func_eval.py
-    .venv/bin/python content/examples/func_eval.py --seed 42 --kinds integer fraction
+    .venv/bin/python content/problems/linear_collect.py
+    .venv/bin/python content/problems/linear_collect.py --seed 42
+        --kinds integer fraction
 """
 
 from __future__ import annotations
@@ -13,12 +16,14 @@ import argparse
 from pathlib import Path
 
 from content.generators import Kind
-from content.generators.func_eval import make_sheet
+from content.generators.linear_collect import make_sheet
 from content.renderers.a4 import build_html
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Generate function evaluation sheet.")
-    ap.add_argument("--output", default="func_eval.html")
+    ap = argparse.ArgumentParser(
+        description="Generate ax+b=cx+d collect-x-terms sheet."
+    )
+    ap.add_argument("--output", default="linear_collect.html")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument(
         "--kinds",
