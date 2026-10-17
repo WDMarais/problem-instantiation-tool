@@ -34,7 +34,11 @@ if (mount && parts.length) {
 
   // the running total, in the tab bar so it shows while scrolling the memo
   const tally = el('span', { className: 'sm-tally' });
-  document.querySelector('.qnav')?.append(tally);
+  // and the way back in beside it, where the eye goes, not only at the memo's top; a
+  // button, not a link, so the tabs script never takes it for a tab
+  const barRedo = el('button', { type: 'button', className: 'sm-bar-redo' });
+  barRedo.addEventListener('click', () => window.open(redoHref(), '_blank', 'noopener'));
+  document.querySelector('.qnav')?.append(tally, barRedo);
 
   // what to do, and where each question stands, at the top of the memo
   const intro = el('div', { className: 'sm-intro' });
@@ -135,6 +139,11 @@ if (mount && parts.length) {
     redo.textContent = 'Redo what I dropped marks on' +
       ` (${missed.length} part${missed.length === 1 ? '' : 's'}), with new numbers →`;
     redo.href = redoHref();
+    barRedo.hidden = !missed.length;
+    // "dropped" gives way on a phone, so the bar stays one row
+    barRedo.replaceChildren(`Redo ${missed.length}`,
+      el('span', { className: 'sm-wide', textContent: ' dropped' }), ' →');
+    barRedo.title = redo.textContent;
     const left = parts.length - done.length;
     byQuestion.append(el('span', {
       className: 'sm-left',
