@@ -17,6 +17,7 @@ Settings come from ``deploy/box.env`` (untracked; see box.env.example).
 from __future__ import annotations
 
 import argparse
+import gzip
 import ipaddress
 import json
 import os
@@ -24,6 +25,7 @@ import shlex
 import subprocess
 import sys
 import time
+import tomllib
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterable, Iterator
@@ -91,6 +93,10 @@ class CommandFailed(DeployError):
 
 class CheckFailed(DeployError):
     """The site answered, but not the way it should."""
+
+
+class BadNetworks(DeployError):
+    """deploy/networks.toml is missing a table or has a block that isn't one."""
 
 
 # ── settings ──────────────────────────────────────────────────────────────────
@@ -268,20 +274,27 @@ _BOTS = (
     "preview",
     "pit-check",  # `box.py check`: the box asking itself, after every deploy
 )
-# Meta checks a shared link from these with an ordinary browser's name, script and all,
-# so they would otherwise pass for readers (seven of them did on launch day).
-_META = tuple(
-    ipaddress.ip_network(net)
-    for net in (
-        "57.141.0.0/16",
-        "31.13.24.0/21",
-        "31.13.64.0/18",
-        "66.220.144.0/20",
-        "69.63.176.0/20",
-        "69.171.224.0/19",
-        "173.252.64.0/18",
-    )
-)
+# Meta's link checkers and the data centres, kept as data: see the file's own notes.
+NETWORKS = HERE / "networks.toml"
+
+
+class Networks(NamedTuple):
+    meta: tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ...]
+    cloud: dict[ipaddress.IPv4Network | ipaddress.IPv6Network, str]
+
+
+def load_networks(path: Path = NETWORKS) -> Networks:
+    """Read *path*; a block that isn't one names itself and the file."""
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    try:
+        return Networks(
+            meta=tuple(ipaddress.ip_network(n) for n in data["meta"]["networks"]),
+            cloud={ipaddress.ip_network(n): name for n, name in data["cloud"].items()},
+        )
+    except (KeyError, ValueError) as e:
+        raise BadNetworks(f"{path}: {e}") from e
+
+
 # A visitor is an address that opened a question or a paper. The landing page's script
 # fetches its sample question, the tool's loads the paper, and a handed-out link goes
 # straight to one; scanners only ever ask for /, /help, or paths the site never had.
@@ -335,19 +348,33 @@ def _percentile(values: list[float], share: float) -> float:
     return ordered[min(len(ordered) - 1, int(share * len(ordered)))]
 
 
-def summarise(lines: Iterable[str], *, since: datetime, site: str = "") -> str:
+def summarise(
+    lines: Iterable[str],
+    *,
+    since: datetime,
+    site: str = "",
+    networks: Networks | None = None,
+) -> str:
     """What the log says since *since*: visitors, pages by kind, how fast, how full."""
+    nets = networks or load_networks()
     logged = [
         (line, kind)
         for line in filter(None, map(parse_log_line, lines))
         if line.at >= since and (kind := kind_of(line, site))
     ]
     seen = [(line, kind) for line, kind in logged if kind != PROBE]
-    people = [(line, kind) for line, kind in seen if not _is_bot(line)]
-    visitors = {line.address for line, kind in people if kind in OPENED}
+    people = [(line, kind) for line, kind in seen if not _is_bot(line, nets)]
+    opened = {line.address for line, kind in people if kind in OPENED}
+    clouds = {address: name for address in opened if (name := _cloud(address, nets))}
     out = [
         f"since {since.astimezone(SAST):%Y-%m-%d %H:%M %Z}",
-        f"  {len(visitors)} visitors opened a question or a paper",
+        f"  {len(opened) - len(clouds)} visitors opened a question or a paper",
+    ]
+    if clouds:
+        names = sorted(set(clouds.values()))
+        counts = ", ".join(f"{n} {list(clouds.values()).count(n)}" for n in names)
+        out.append(f"  + {len(clouds)} from data centres, likely automated: {counts}")
+    out += [
         f"  {len(people)} requests from {len({line.address for line, _ in people})} "
         f"addresses (plus {len(seen) - len(people)} from bots, link previews and our "
         "own checks)",
@@ -379,7 +406,7 @@ def summarise(lines: Iterable[str], *, since: datetime, site: str = "") -> str:
     return "\n".join(out)
 
 
-def _is_bot(line: LogLine) -> bool:
+def _is_bot(line: LogLine, nets: Networks) -> bool:
     agent = line.agent.lower()
     if any(word in agent for word in _BOTS):
         return True
@@ -387,21 +414,44 @@ def _is_bot(line: LogLine) -> bool:
         address = ipaddress.ip_address(line.address)
     except ValueError:
         return False
-    return any(address in net for net in _META)
+    return any(address in net for net in nets.meta)
 
 
-def read_access_log(path: Path = ACCESS_LOG) -> Iterator[str]:
-    """Today's log and yesterday's (logrotate keeps the one before uncompressed)."""
-    for older in (path.with_name(path.name + ".1"), path):
-        if older.exists():
-            with older.open(encoding="utf-8", errors="replace") as f:
-                yield from f
+def _cloud(address: str, nets: Networks) -> str | None:
+    """Whose data centre *address* is in, or None for anyone else."""
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return None
+    return next((name for net, name in nets.cloud.items() if ip in net), None)
+
+
+def read_access_log(
+    path: Path = ACCESS_LOG, since: datetime | None = None
+) -> Iterator[str]:
+    """The log and its rotated days, oldest first: pit.log.1 as it is, pit.log.2.gz
+    and older compressed. A rotated file last written before *since* is skipped."""
+    days = {
+        int(n): p
+        for p in path.parent.glob(path.name + ".*")
+        if (n := p.name[len(path.name) + 1 :].removesuffix(".gz")).isdigit()
+    }
+    rotated = [days[n] for n in sorted(days, reverse=True)]
+    for older in (*rotated, path):
+        if not older.exists():
+            continue
+        written = datetime.fromtimestamp(older.stat().st_mtime, timezone.utc)
+        if since and older != path and written < since:
+            continue
+        opener = gzip.open if older.suffix == ".gz" else open
+        with opener(older, "rt", encoding="utf-8", errors="replace") as f:
+            yield from f
 
 
 def show_stats(env: dict[str, str], hours: float) -> None:
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
     _, site, _ = domains(env)
-    print(summarise(read_access_log(), since=since, site=site), flush=True)
+    print(summarise(read_access_log(since=since), since=since, site=site), flush=True)
 
 
 def wait_for_local_health(seconds: int = 60) -> None:

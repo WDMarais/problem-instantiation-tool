@@ -1,0 +1,29 @@
+# Networks `box.py stats` sorts requests by. Read on every `stats` run: edit, commit,
+# deploy. Each block is a registered allocation (look an address up with
+# `curl -sL https://rdap.org/ip/<address>`), so entries rarely go wrong; the list goes
+# stale by missing new ones, which then show as ordinary visitors.
+
+# Meta checks a shared link from these with an ordinary browser's name, script and all,
+# so they would otherwise pass for readers (seven of them did on launch day). Counted
+# with the bots and link previews.
+[meta]
+networks = [
+    "57.141.0.0/16",
+    "31.13.24.0/21",
+    "31.13.64.0/18",
+    "66.220.144.0/20",
+    "69.63.176.0/20",
+    "69.171.224.0/19",
+    "173.252.64.0/18",
+]
+
+# Data centres that open a paper in a real headless browser, fonts and all, so neither
+# their name nor their requests mark them out. Still counted, beside the visitors
+# rather than among them. Block = name; the comment is the RDAP record and when seen.
+[cloud]
+"192.178.0.0/15" = "Google"  # GOOGLE, 2026-10-16
+"13.216.0.0/13" = "Amazon"  # AMAZON-IAD, 2026-10-17
+"32.192.0.0/12" = "Amazon"  # AMAZO-4, 2026-10-17
+"43.160.0.0/16" = "Tencent Cloud"  # ACEVILLEPTELTD-SG, 2026-10-16
+"51.158.128.0/17" = "Scaleway"  # SCALEWAY-AMS, 2026-10-17
+"152.163.12.0/22" = "Code200 proxies"  # US_broadband_Internet, 2026-10-16
