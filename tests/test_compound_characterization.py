@@ -41,6 +41,7 @@ COMPOUND_IDS = (
     "parabola_and_line",
     "exponential_inverse",
     "cubic_shared_analysis",
+    "cubic_graph_analysis",
     "digit_count_exactly_one",
     "premium_increase_analysis",
     "regression_line",

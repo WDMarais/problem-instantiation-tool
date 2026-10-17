@@ -371,6 +371,10 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("8.1.2", 4, 3),
         ("8.2", 3, 3),
         ("8.3.1", 5, 5),
+        ("9.1", 2, 1),
+        ("9.2", 2, 2),
+        ("9.3", 2, 1),
+        ("9.4", 2, 1),
         ("10.1", 3, 3),
         ("11.3", 4, 2),
     ]
@@ -381,12 +385,12 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # The number this whole exercise is for. 150 is the source's total (a fact off
     # its cover page, the numbers-and-citation case the provenance rule allows);
     # the coverage doc classed only 14 of those marks as fitting as-is, so most of
-    # the 88 comes from stand-ins whose cost is written next to each slot. When the
+    # the 96 comes from stand-ins whose cost is written next to each slot. When the
     # generalising pass lands after 2023, this is the number that has to move.
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 88
-    assert sum(rs.auto_marks or 0 for rs in asked) == 65
+    assert sum(rs.slot.marks for rs in asked) == 96
+    assert sum(rs.auto_marks or 0 for rs in asked) == 70
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

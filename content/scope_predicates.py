@@ -34,6 +34,8 @@ from content.examples.arithmetic_sequence import (
 from content.examples.circle_equation import circle_equation
 from content.examples.circle_tangent import circle_tangent
 from content.examples.circumcentre import circumcentre
+from content.examples.cubic_graph_analysis import LIMIT as _CG_LIMIT
+from content.examples.cubic_graph_analysis import cubic_graph_analysis
 from content.examples.cubic_shared_analysis import cubic_shared_analysis
 from content.examples.cubic_stationary_points import cubic_stationary_points
 from content.examples.discriminant_nature import discriminant_nature
@@ -1730,6 +1732,36 @@ def parabola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+def cubic_graph_analysis_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the drawn f (its expanded form is what is plotted) and the two
+    turning points printed on it. Re-deriving from f alone (f′'s roots solved
+    afresh), the archetype is well-posed only when:
+
+    - f is a cubic with integer coefficients;
+    - f′ has two distinct integer roots, and they are the printed turning points;
+    - their sum is even, so the point of inflection is whole;
+    - both turning points are within the printable scale.
+    """
+    p = instance.params
+    f = p["f_expanded"]
+    x = sympy.Symbol("x")
+    poly = sympy.Poly(f, x)
+    if poly.degree() != 3 or not all(c.is_integer for c in poly.all_coeffs()):
+        return [f"f = {f} is not a cubic with integer coefficients"]
+    roots = sorted(sympy.solve(sympy.diff(f, x), x))
+    if len(roots) != 2 or not all(t.is_integer for t in roots):
+        return [f"f′ roots {roots} are not two distinct integers"]
+    reasons: list[str] = []
+    printed = [(p["t1"], p["y1"]), (p["t2"], p["y2"])]
+    if printed != [(t, f.subs(x, t)) for t in roots]:
+        reasons.append(f"printed turning points {printed} are not f's")
+    if (roots[0] + roots[1]) % 2:
+        reasons.append("the turning points' x sum is odd: a half-integer inflection")
+    if any(abs(f.subs(x, t)) > _CG_LIMIT for t in roots):
+        reasons.append(f"a turning point beyond ±{_CG_LIMIT}")
+    return reasons
+
+
 # problem_id → its Problem object (drives the sweep registry)
 PROBLEMS = {
     monic_factorise.id: monic_factorise,
@@ -1758,6 +1790,7 @@ PROBLEMS = {
     circumcentre.id: circumcentre,
     cubic_stationary_points.id: cubic_stationary_points,
     cubic_shared_analysis.id: cubic_shared_analysis,
+    cubic_graph_analysis.id: cubic_graph_analysis,
     motion_calculus.id: motion_calculus,
     optimisation_solve.id: optimisation_solve,
     trig_special_angles.id: trig_special_angles,
@@ -1801,6 +1834,7 @@ PREDICATES = {
     circumcentre.id: circumcentre_in_scope,
     cubic_stationary_points.id: cubic_stationary_points_in_scope,
     cubic_shared_analysis.id: cubic_shared_analysis_in_scope,
+    cubic_graph_analysis.id: cubic_graph_analysis_in_scope,
     motion_calculus.id: motion_calculus_in_scope,
     optimisation_solve.id: optimisation_solve_in_scope,
     trig_special_angles.id: trig_special_angles_in_scope,

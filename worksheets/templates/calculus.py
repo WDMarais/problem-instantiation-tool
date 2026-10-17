@@ -9,11 +9,15 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.examples.cubic_graph_analysis import cubic_graph_analysis
 from content.examples.cubic_shared_analysis import cubic_shared_analysis
+from render.cartesian import CartesianScene, Label, Polyline, render_scene
+from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _numtex,
+    _par,
     _signed,
 )
 
@@ -388,4 +392,225 @@ CUBIC_PARTS = (
     PartSpec("concavity", _cubic_concavity, default_marks=2),
     PartSpec("sketch", _cubic_sketch, default_marks=4),
     PartSpec("max_distance", _cubic_max_distance, default_marks=6),
+)
+
+
+# ── the cubic read off its graph (cubic_graph_analysis) ───────────────────────
+def _ineq(s: sympy.Set) -> str:
+    """A solution set as the memo writes it: ``-2 < x < 4``, ``x < -2 or x > 4``."""
+    if isinstance(s, sympy.Union):
+        return r" \text{ or } ".join(_ineq(part) for part in s.args)
+    lo, hi = s.inf, s.sup
+    lop = r"<" if s.left_open else r"\le"
+    hip = r"<" if s.right_open else r"\le"
+    if lo == -sympy.oo:
+        return rf"x {hip} {hi}"
+    if hi == sympy.oo:
+        gt = r">" if s.left_open else r"\ge"
+        return rf"x {gt} {lo}"
+    return rf"{lo} {lop} x {hip} {hi}"
+
+
+@dataclass(frozen=True)
+class _CubicGraphValues:
+    """The values the drawn-cubic stem shares with its parts."""
+
+    a: int  # f′(x) = 3a(x − t1)(x − t2)
+    t1: int
+    t2: int
+    y1: int  # f(t1)
+    y2: int  # f(t2)
+    d: int  # f(0)
+    p: int  # the point of inflection's x
+    f: sympy.Expr
+    sign_ask: str  # "<" | ">": which sign of f′ is asked
+    concave_ask: str  # "up" | "down"
+    k_form: str  # "equals" | "plus"
+    h: int  # g(x) = f(x − h)
+    f_prime_set: sympy.Set
+    concave_set: sympy.Set
+    k_set: sympy.Set
+    shifted_set: sympy.Set
+    product_set: sympy.Set
+    decreasing_set: sympy.Set
+    increasing_set: sympy.Set
+    concave_up_set: sympy.Set
+    concave_down_set: sympy.Set
+
+
+def _cubic_graph_values(params: dict) -> _CubicGraphValues:
+    return _CubicGraphValues(
+        **{
+            k: params[k]
+            for k in (
+                "a t1 t2 y1 y2 d p sign_ask concave_ask k_form h f_prime_set "
+                "concave_set k_set shifted_set product_set decreasing_set "
+                "increasing_set concave_up_set concave_down_set"
+            ).split()
+        },
+        f=params["f_expanded"],
+    )
+
+
+def _cubic_graph_scene(v: _CubicGraphValues) -> CartesianScene:
+    """f, both turning points labelled with their coordinates, the y-intercept."""
+    reach = (v.t2 - v.t1) / 2 + 1  # past each turning point, so both arms show
+    x_lo, x_hi = min(v.t1 - reach, -1.0), max(v.t2 + reach, 1.0)
+    ys = [0.0, float(v.y1), float(v.y2), float(v.d)]
+    pad = max(2.0, 0.15 * (max(ys) - min(ys)))
+    y_lo, y_hi = min(ys) - pad, max(ys) + pad
+    span = y_hi - y_lo
+    fn = sympy.lambdify(_X, v.f)
+
+    def _xs(i: int) -> float:
+        return x_lo + (x_hi - x_lo) * i / 200
+
+    curve = tuple(
+        (_xs(i), min(max(float(fn(_xs(i))), y_lo - span), y_hi + span))
+        for i in range(201)
+    )
+    # each label clear of the curve: above a maximum, below a minimum
+    t1_is_max = v.a > 0
+    labels = []
+    for t, y, is_max in ((v.t1, v.y1, t1_is_max), (v.t2, v.y2, not t1_is_max)):
+        dy = 0.07 * span if is_max else -0.11 * span
+        # on the y-axis, start the label just right of it rather than across it
+        lx, anchor = (0.15, "start") if t == 0 else (float(t), "middle")
+        labels += [
+            ScenePoint(float(t), float(y)),
+            Label(lx, float(y) + dy, f"({t}; {y})", anchor=anchor),
+        ]
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo - 0.1 * span,  # room for a label below the lowest minimum
+        y_max=y_hi + 0.1 * span,  # and above the highest maximum
+        items=(Polyline(points=curve), *labels),
+    )
+
+
+def template_cubic_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for a cubic read off its graph: the drawn f
+    with its turning points, and parts on f′ and f″ (see
+    ``content/examples/cubic_graph_analysis.py``). Papers pick the parts they ask."""
+    v = _cubic_graph_values(params)
+    return ProblemCard(
+        instruction=(
+            r"The graph of a cubic function $f$ is drawn below. Its turning points "
+            rf"are $({v.t1};\ {v.y1})$ and $({v.t2};\ {v.y2})$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_cubic_graph_scene(v)),
+        subparts=compose_parts(CUBIC_GRAPH_PARTS, cubic_graph_analysis, v, detail),
+    )
+
+
+def _shape(v: _CubicGraphValues) -> str:
+    """Why f rises and falls where it does: the leading coefficient's sign."""
+    first, second = ("maximum", "minimum") if v.a > 0 else ("minimum", "maximum")
+    rel = ">" if v.a > 0 else "<"
+    return (
+        rf"a {rel} 0:\ \text{{a {first} at }} x = {v.t1},\ "
+        rf"\text{{a {second} at }} x = {v.t2}"
+    )
+
+
+def _cg_derivative_roots(v: _CubicGraphValues) -> PartText:
+    return PartText(
+        r"Write down the $x$-coordinates of the points where $f'(x) = 0$.",
+        [
+            r"f'(x) = 0 \text{ at the turning points}",
+            rf"x = {v.t1} \text{{ or }} x = {v.t2}",
+        ],
+    )
+
+
+def _cg_f_prime_sign(v: _CubicGraphValues) -> PartText:
+    trend = "decreasing" if v.sign_ask == "<" else "increasing"
+    return PartText(
+        rf"Determine the values of $x$ for which $f'(x) {v.sign_ask} 0$.",
+        [
+            rf"{_shape(v)}:\ f'(x) {v.sign_ask} 0 \text{{ where }} f "
+            rf"\text{{ is {trend}}}",
+            _ineq(v.f_prime_set),
+        ],
+    )
+
+
+def _cg_inflection(v: _CubicGraphValues) -> PartText:
+    return PartText(
+        r"Write down the $x$-coordinate of the point of inflection of $f$.",
+        [
+            r"x = \dfrac{x_1 + x_2}{2} \text{ (halfway between the turning points)}",
+            rf"x = \dfrac{{{v.t1} + {_par(v.t2)}}}{{2}} = {v.p}",
+        ],
+    )
+
+
+def _cg_concavity(v: _CubicGraphValues) -> PartText:
+    side = "minimum" if (v.concave_ask == "up") else "maximum"
+    return PartText(
+        rf"For which values of $x$ is $f$ concave {v.concave_ask}?",
+        [
+            r"\text{point of inflection at }"
+            rf" x = \dfrac{{{v.t1} + {_par(v.t2)}}}{{2}} = {v.p}",
+            rf"\text{{concave {v.concave_ask} on the side of the {side}: }} "
+            rf"{_ineq(v.concave_set)}",
+        ],
+    )
+
+
+def _cg_k_three_roots(v: _CubicGraphValues) -> PartText:
+    lo, hi = sorted((v.y1, v.y2))
+    if v.k_form == "equals":
+        eq, lines = "f(x) = k", [rf"{lo} < k < {hi}"]
+    else:
+        eq = "f(x) + k = 0"
+        lines = [rf"f(x) = -k:\quad {lo} < -k < {hi}", _ineq(v.k_set).replace("x", "k")]
+    return PartText(
+        rf"For which values of $k$ will ${eq}$ have three distinct real roots?",
+        [
+            r"\text{three meets when the line } y = "
+            + ("k" if v.k_form == "equals" else "-k")
+            + r" \text{ lies between the turning points' } y\text{-values}",
+            *lines,
+        ],
+    )
+
+
+def _cg_shifted(v: _CubicGraphValues) -> PartText:
+    shift = f"x - {v.h}" if v.h > 0 else f"x + {-v.h}"
+    way = "right" if v.h > 0 else "left"
+    return PartText(
+        rf"If $g(x) = f({shift})$, for which values of $x$ is $g$ increasing?",
+        [
+            rf"f \text{{ increasing: }} {_ineq(v.increasing_set)}",
+            rf"g \text{{ is }} f \text{{ moved }} {abs(v.h)} \text{{ {way}: }} "
+            rf"{_ineq(v.shifted_set)}",
+        ],
+    )
+
+
+def _cg_product_sign(v: _CubicGraphValues) -> PartText:
+    return PartText(
+        r"Determine the values of $x$ for which $f'(x) \cdot f''(x) < 0$.",
+        [
+            rf"f'(x) < 0:\ {_ineq(v.decreasing_set)};\quad "
+            rf"f'(x) > 0:\ {_ineq(v.increasing_set)}",
+            rf"f''(x) < 0 \text{{ (concave down)}}:\ {_ineq(v.concave_down_set)};\quad "
+            rf"f''(x) > 0:\ {_ineq(v.concave_up_set)}",
+            rf"\text{{opposite signs: }} {_ineq(v.product_set)}",
+        ],
+    )
+
+
+CUBIC_GRAPH_PARTS = (
+    PartSpec("derivative_roots", _cg_derivative_roots, default_marks=2),
+    PartSpec("f_prime_sign", _cg_f_prime_sign, default_marks=2),
+    PartSpec("inflection", _cg_inflection, default_marks=2),
+    PartSpec("concavity", _cg_concavity, default_marks=2),
+    PartSpec("k_three_roots", _cg_k_three_roots, default_marks=2),
+    PartSpec("shifted", _cg_shifted, default_marks=2),
+    PartSpec("product_sign", _cg_product_sign, default_marks=3),
 )
