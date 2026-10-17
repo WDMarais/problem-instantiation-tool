@@ -78,6 +78,7 @@ from content.examples.counting_arrangements import (
     counting_not_together,
     counting_together,
 )
+from content.examples.cubic_graph_analysis import cubic_graph_analysis
 from content.examples.cubic_shared_analysis import cubic_shared_analysis
 from content.examples.cubic_stationary_points import cubic_stationary_points
 from content.examples.cyclic_quad_opposite_angles import (
@@ -332,6 +333,7 @@ from worksheets.templates.analytic_geometry import (
 from worksheets.templates.calculus import (
     template_common_tangent_parabolas,
     template_concavity_inflection,
+    template_cubic_graph_analysis,
     template_cubic_shared_analysis,
     template_cubic_stationary_points,
     template_derivative_first_principles,
@@ -1119,6 +1121,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     cubic_shared_analysis.id: WorksheetEntry(
         problem=cubic_shared_analysis,
         template=template_cubic_shared_analysis,
+    ),
+    cubic_graph_analysis.id: WorksheetEntry(
+        problem=cubic_graph_analysis,
+        template=template_cubic_graph_analysis,
     ),
     tangent_line.id: WorksheetEntry(
         problem=tangent_line,

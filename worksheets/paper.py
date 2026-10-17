@@ -2026,7 +2026,7 @@ _NOV2024_P2 = PaperSpec(
 )
 
 # Paper 1 of 2024 November, a DRAFT on the same terms as the P2 above: only the
-# slots the library fills today, so 88 of the source's 150 marks. The whole paper
+# slots the library fills today, so 96 of the source's 150 marks. The whole paper
 # is triaged in docs/past-paper-coverage/2024_nov_p1.md, which classes it A 14 /
 # V 96 / G 29 / R 11 — "fits as-is" is only 14 marks, so most of what follows is a
 # STAND-IN: an existing generator asking the source slot's skill about its own
@@ -2271,8 +2271,23 @@ _NOV2024_P1 = PaperSpec(
             "derivative from first principles",
             problem_id="derivative_first_principles",
         ),
-        # Question 9 is wholly out until a cubic plot builder exists: all four
-        # sub-parts read their givens off a drawn cubic.
+        # Question 9 — cubic_graph_analysis, built for the drawn cubic's closing
+        # parts (2026-10-16): f′ and f″ read off the turning points. 9.2 fits
+        # as-is. STAND-INS: 9.1 asks where f decreases, ours asks f′'s sign
+        # either way round; 9.3 asks concave up, ours up or down; 9.4 also wants
+        # the three roots positive (a y-intercept bound), ours only three.
+        PaperSlot(
+            "9",
+            8,
+            "cubic read off its graph — f′'s sign and roots, concavity, k",
+            problem_id="cubic_graph_analysis",
+            parts=(
+                PartPick("f_prime_sign", 2, "1"),
+                PartPick("derivative_roots", 2, "2"),
+                PartPick("concavity", 2, "3"),
+                PartPick("k_three_roots", 2, "4"),
+            ),
+        ),
         #
         # STAND-IN (given): the source gives a speed function and asks for its
         # maximum; ours gives displacement, so the same "differentiate, set the
@@ -2874,8 +2889,19 @@ _MJ2026_P1 = PaperSpec(
             problem_id="derivative_rules_rational_power",
             auto_marks=3,
         ),
-        # 7.3 (concavity and a shifted increasing interval, read from the turning
-        # points alone, with no equation) is a gap.
+        # 7.3 — cubic_graph_analysis. STAND-IN (given): the source gives only the
+        # turning points and the sign of a, ours also draws the graph. 7.3.1 (the
+        # roots of f′, 1 mark) is out: ours grades a tick per root, 2.
+        PaperSlot(
+            "7.3",
+            4,
+            "cubic from its turning points — concavity, a shifted increasing set",
+            problem_id="cubic_graph_analysis",
+            parts=(
+                PartPick("concavity", 2, "2"),
+                PartPick("shifted", 2, "3"),
+            ),
+        ),
         #
         # Question 8. STAND-IN (given): the source's cubic is drawn with its roots
         # and shown to have p, q, r; ours prints the cubic. 8.3 asks the point of
