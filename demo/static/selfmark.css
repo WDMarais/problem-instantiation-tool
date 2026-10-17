@@ -62,6 +62,26 @@
 .sm-redo:hover { background: #334155; }
 .sm-redo[hidden] { display: none; }
 
+/* the same, small, in the tab bar beside the running total */
+.sm-bar-redo {
+  align-self: center;
+  padding: 3px 10px;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  background: #1a1a1a;
+  color: #fff;
+  font: 600 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-bar-redo:hover { background: #334155; }
+.sm-bar-redo[hidden] { display: none; }
+
+@media screen and (max-width: 560px) {
+  .sm-bar-redo .sm-wide { display: none; }
+}
+
 .sm-clear {
   font: inherit;
   font-size: 9pt;
