@@ -344,3 +344,57 @@ def test_stats_leave_out_redirects_and_scanner_probes():
     assert "1 requests from 1 addresses" in out
     assert "left out: 2 probes" in out
     assert "probe " not in out.split("left out")[1]  # not a row in the table
+
+
+def test_stats_count_data_centres_beside_the_visitors_not_among_them():
+    # Headless browsers in data centres load a paper like a reader does; they are
+    # shown, by whose data centre, rather than either passed off or dropped.
+    lines = [
+        _log("2026-10-12T07:00:01+00:00", "41.1.1.1", "/paper/2025_mj_p1?seed=7"),
+        _log("2026-10-12T07:00:02+00:00", "13.220.155.86", "/paper/2025_mj_p1?seed=3"),
+        _log("2026-10-12T07:00:03+00:00", "32.195.47.164", "/paper/2025_mj_p1?seed=4"),
+        _log("2026-10-12T07:00:04+00:00", "51.158.248.207", "/home/paper/2025_mj_p1"),
+    ]
+    out = box.summarise(lines, since=_SINCE)
+    assert "1 visitors opened a question or a paper" in out
+    assert "+ 3 from data centres, likely automated: Amazon 2, Scaleway 1" in out
+    assert "4 requests from 4 addresses" in out  # their requests still counted
+
+
+def test_the_shipped_networks_file_loads():
+    nets = box.load_networks()
+    assert nets.meta and nets.cloud
+    assert set(nets.cloud.values()) >= {"Amazon", "Google"}
+
+
+def test_a_bad_block_in_the_networks_file_names_the_file(tmp_path):
+    bad = tmp_path / "networks.toml"
+    meta = '[meta]\nnetworks = ["57.141.0.0/16"]\n'
+    bad.write_text(meta + '[cloud]\n"13.999.0.0/13" = "X"\n')
+    with pytest.raises(box.BadNetworks, match="networks.toml"):
+        box.load_networks(bad)
+    bad.write_text('[cloud]\n"13.216.0.0/13" = "Amazon"\n')  # no [meta]
+    with pytest.raises(box.BadNetworks):
+        box.load_networks(bad)
+
+
+def test_the_log_is_read_with_its_rotated_days_oldest_first(tmp_path):
+    import gzip
+    import os
+
+    log = tmp_path / "pit.log"
+    log.write_text("today\n")
+    (tmp_path / "pit.log.1").write_text("yesterday\n")
+    for n, text in ((2, "two days ago\n"), (10, "ten days ago\n")):
+        with gzip.open(tmp_path / f"pit.log.{n}.gz", "wt") as f:
+            f.write(text)
+    old = box.datetime.fromisoformat("2026-10-01T00:00:00+00:00").timestamp()
+    os.utime(tmp_path / "pit.log.10.gz", (old, old))
+    assert list(box.read_access_log(log)) == [
+        "ten days ago\n",
+        "two days ago\n",
+        "yesterday\n",
+        "today\n",
+    ]
+    since = box.datetime.fromisoformat("2026-10-05T00:00:00+00:00")
+    assert "ten days ago\n" not in list(box.read_access_log(log, since=since))
