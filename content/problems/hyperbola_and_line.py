@@ -20,16 +20,16 @@ A and B, "use the graphs" works: ``f + g = −s·x(x − x_A)/(x + p)`` with s t
 gradient of AB, three simple critical points, so the answer is always two intervals.
 
 Every answer is an integer or an integer-bounded set: q and p divide a (A and B
-whole), and the draws keep only those where g meets h at a lattice point other
-than A. The
-triangle in k_area has its right angle at D on the x-axis: legs |k − x_A| and
+whole), and the draws keep only those where g meets h at a lattice point (about
+one in nine of them at A itself, which the memo points out). The triangle in
+k_area has its right angle at D on the x-axis: legs |k − x_A| and
 |g(k)| = |m||k − x_A|, so ``k = x_A ± d`` with ``|m|d²/2 = S``; d is drawn so S is
 whole. Nine marks are engine-graded; the paper layer splits each part's headline
 marks into those and hand-marked method lines.
 
 **F1-gated** (``hyperbola_and_line_in_scope``): from the presented a, p and q, A
 and B are whole and off the origin, g is not parallel to h, the two meet at a
-lattice point other than A, and the figures stay on a printable scale.
+lattice point, and the figures stay on a printable scale.
 """
 
 from __future__ import annotations
@@ -63,8 +63,9 @@ def analyse(a: int, p: int, q: int) -> dict | None:
     if m == 1:  # g parallel to h
         return None
     t = p + q  # h(x) = x + t through M(−p; q)
-    if xa + t == 0:  # A on h: g meets h at A, an answer the student already has
-        return None
+    # A on h (x_A + t = 0) is kept: g then meets h at A, a coincidence the method
+    # still reaches honestly, and the memo says so; dropping it would teach that a
+    # familiar answer must be a mistake
     gh_x = (t + yb) / (m - 1)  # m·x − y_B = x + t
     if not gh_x.is_integer:
         return None

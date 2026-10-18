@@ -191,8 +191,24 @@ def test_predicate_rejects_g_parallel_to_h():
     assert hyperbola_and_line_in_scope(_fake(-6, 2, -1, g=_x + 8))
 
 
-def test_predicate_rejects_g_meeting_h_at_A():
-    assert hyperbola_and_line_in_scope(_fake(9, 3, 3))  # g = −x − 6 meets h at A
+def test_g_meeting_h_at_A_is_kept_and_the_memo_says_so():
+    # a coincidence, not an ill-posed question: in scope, drawn, and named in the memo
+    from content.problems.hyperbola_and_line import _BY_SLOPE, analyse
+    from worksheets.generate import template_hyperbola_and_line
+
+    assert hyperbola_and_line_in_scope(_fake(9, 3, 3)) == []  # g = −x − 6 meets h at A
+    assert (9, 3, 3) in _BY_SLOPE[-1]
+    eng = _eng()
+    at_a = [
+        p
+        for p in (eng.instantiate(hyperbola_and_line.id, seed=s).params for s in _SEEDS)
+        if (p["gh_x"], p["gh_y"]) == (p["a_x"], 0)
+    ]
+    assert at_a  # reached by the seeds, not only constructible
+    memo = template_hyperbola_and_line(at_a[0]).subparts[4].memo_steps
+    assert any("This is A" in step for step in memo)
+    other = analyse(-6, 2, -1)
+    assert (other["gh_x"], other["gh_y"]) != (other["a_x"], 0)
 
 
 def test_predicate_rejects_a_k_pair_off_its_area():
