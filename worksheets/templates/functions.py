@@ -14,6 +14,7 @@ from content.problems.exponential_inverse import exponential_inverse
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import parabola_and_line
 from content.problems.parabola_properties import parabola_properties
 from render.cartesian import (
@@ -1274,4 +1275,256 @@ HYPERBOLA_LINE_PARTS = (
     PartSpec("g_h", _hl_g_h, default_marks=3),
     PartSpec("f_plus_g", _hl_f_plus_g, default_marks=3),
     PartSpec("k_area", _hl_k_area, default_marks=4),
+)
+
+
+@dataclass(frozen=True)
+class _ParabolaExpValues:
+    """The values the parabola-and-exponential stem shares with its parts."""
+
+    a: int  # g(x) = a(x − r)(x − s)
+    r: int  # the roots, r < s: B = (r; 0), C = (s; 0)
+    s: int
+    g: sympy.Expr
+    b: int  # g(x) = ax² + bx + c
+    cy: int  # g(0)
+    xd: int  # D, g's turning point, on f's asymptote
+    yd: int
+    monotone: str  # "increasing" | "decreasing"
+    monotone_set: sympy.Set
+    k_set: sympy.Set
+    root_sign: str  # "positive" | "negative"
+    sign: int  # f(x) = sign·base^x + q
+    q: int
+    range_set: sympy.Set
+    base: sympy.Rational
+    dt: sympy.Rational
+    ty: sympy.Rational  # T = (x_D; ty) on f
+
+
+def _parabola_exp_values(params: dict) -> _ParabolaExpValues:
+    return _ParabolaExpValues(
+        a=params["a"],
+        r=params["r"],
+        s=params["s"],
+        g=params["g_expr"],
+        b=params["b_coeff"],
+        cy=params["c_y"],
+        xd=params["d_x"],
+        yd=params["d_y"],
+        monotone=params["monotone"],
+        monotone_set=params["monotone_set"],
+        k_set=params["k_set"],
+        root_sign=params["root_sign"],
+        sign=params["f_sign"],
+        q=params["q"],
+        range_set=params["range_set"],
+        base=params["base"],
+        dt=params["dt"],
+        ty=params["t_y"],
+    )
+
+
+def _base_tex(b: sympy.Rational) -> str:
+    """An exponential's base as printed before ^x: 2, or a fraction in brackets."""
+    return str(b) if b.is_integer else rf"\left(\dfrac{{{b.p}}}{{{b.q}}}\right)"
+
+
+def _pe_f_tex(v: _ParabolaExpValues) -> str:
+    """f with its numbers in: -\\left(\\dfrac{3}{2}\\right)^{x} + 4."""
+    return rf"{'-' if v.sign < 0 else ''}{_base_tex(v.base)}^{{x}} {_signed(v.q)}"
+
+
+def _parabola_exp_scene(v: _ParabolaExpValues) -> CartesianScene:
+    """The parabola-and-exponential stem: g, f with its asymptote through D, the
+    segment DT, and B, C, D and T named (by letter; their coordinates are what the
+    parts ask)."""
+    xs = (v.r, v.s, 0, v.xd)
+    x_lo, x_hi = min(xs) - 1.5, max(xs) + 1.5
+    ys = [0.0, float(v.cy), float(v.yd), float(v.ty)]
+    pad = max(1.5, 0.12 * (max(ys) - min(ys)))
+    y_lo, y_hi = min(ys) - pad, max(ys) + pad
+    span = y_hi - y_lo
+
+    def _xs(i: int) -> float:
+        return x_lo + (x_hi - x_lo) * i / 160
+
+    def _clip(y: float) -> float:
+        return min(max(y, y_lo - span), y_hi + span)
+
+    base = float(v.base)
+    g_pts = tuple(
+        (_xs(i), _clip(v.a * (_xs(i) - v.r) * (_xs(i) - v.s))) for i in range(161)
+    )
+    f_pts = tuple((_xs(i), _clip(v.sign * base ** _xs(i) + v.q)) for i in range(161))
+    xd, yd, ty = float(v.xd), float(v.yd), float(v.ty)
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            Polyline(points=g_pts),
+            Polyline(points=f_pts, color="#16A34A"),
+            ConstantLine("h", yd),  # f's asymptote, through D; unlabelled: q is asked
+            Polyline(points=((xd, yd), (xd, ty)), color="#6B7280", width=1.5),
+            ScenePoint(float(v.r), 0.0, label="B", color="#DC2626"),
+            ScenePoint(float(v.s), 0.0, label="C", color="#DC2626"),
+            ScenePoint(xd, yd, label="D", color="#2563EB"),
+            ScenePoint(xd, ty, label="T", color="#16A34A"),
+        ),
+    )
+
+
+def template_parabola_and_exponential(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for the P1 parabola-and-exponential question: one
+    drawing of g and f, D on f's asymptote, and nine parts off it (see
+    ``content/problems/parabola_and_exponential.py``). Papers pick the parts they
+    ask."""
+    v = _parabola_exp_values(params)
+    f_form = rf"{'-' if v.sign < 0 else ''}a^{{x}} + q"
+    side = "below" if v.ty < v.yd else "above"
+    return ProblemCard(
+        instruction=(
+            rf"The graphs of $f(x) = {f_form}$ and $g(x) = {_desc(v.g)}$ are drawn "
+            r"below. B and C are the $x$-intercepts of $g$ and D is the turning point "
+            rf"of $g$; D lies on the asymptote of $f$. T is the point on $f$ "
+            rf"directly {side} D, so DT is parallel to the $y$-axis."
+        ),
+        display_math=rf"f(x) = {f_form} \qquad g(x) = {_desc(v.g)}",
+        worked_steps=[],
+        graph_svg=render_scene(_parabola_exp_scene(v)),
+        subparts=compose_parts(PARABOLA_EXP_PARTS, parabola_and_exponential, v, detail),
+    )
+
+
+def _pe_turning_point(v: _ParabolaExpValues) -> PartText:
+    g_at = rf"{_coef(v.a)}({v.xd})^2 {_signed(v.b)}({v.xd}) {_signed(v.cy)}"
+    return PartText(
+        "Calculate the coordinates of D.",
+        [
+            rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2{_par(v.a)}}} = {v.xd}",
+            rf"g({v.xd}) = {g_at} = {v.yd}",
+            rf"D = ({v.xd};\ {v.yd})",
+        ],
+    )
+
+
+def _pe_monotone(v: _ParabolaExpValues) -> PartText:
+    opens = "downward" if v.a < 0 else "upward"
+    return PartText(
+        rf"Write down the values of $x$ for which $g$ is {v.monotone}.",
+        [
+            rf"g \text{{ opens {opens}, its axis at }} x = {v.xd}",
+            _ineq(v.monotone_set),
+        ],
+    )
+
+
+def _pe_roots(v: _ParabolaExpValues) -> PartText:
+    g_tex = _desc(v.g)
+    steps = [rf"{g_tex} = 0"]
+    if v.a != 1:
+        steps.append(rf"{_desc(sympy.expand(v.g / v.a))} = 0 \quad (\div {_par(v.a)})")
+    steps += [
+        rf"{_factor_tex(v.r)}{_factor_tex(v.s)} = 0",
+        rf"x = {v.r} \text{{ or }} x = {v.s}",
+    ]
+    return PartText("Calculate the $x$-intercepts of $g$.", steps)
+
+
+def _pe_k_roots(v: _ParabolaExpValues) -> PartText:
+    extreme = "maximum" if v.a < 0 else "minimum"
+    side = "right" if v.xd > 0 else "left"
+    return PartText(
+        rf"Determine the values of $k$ for which $g(x) = k$ has two distinct "
+        rf"{v.root_sign} roots.",
+        [
+            rf"g(0) = {v.cy},\quad \text{{{extreme} }} g({v.xd}) = {v.yd}",
+            rf"y = k \text{{ cuts }} g \text{{ twice, {side} of the }} y\text{{-axis}}",
+            _ineq(v.k_set, "k"),
+        ],
+    )
+
+
+def _pe_range(v: _ParabolaExpValues) -> PartText:
+    side = "below" if v.sign < 0 else "above"
+    return PartText(
+        "Write down the range of $f$.",
+        [
+            rf"\text{{asymptote }} y = {v.yd} \text{{ (through D)}},\ f "
+            rf"\text{{ {side} it}}",
+            _ineq(v.range_set, "y"),
+        ],
+    )
+
+
+def _pe_base_q(v: _ParabolaExpValues) -> PartText:
+    dt, ty = sympy.latex(v.dt), sympy.latex(v.ty)
+    minus = "-" if v.sign < 0 else ""
+    root = r"\quad (a > 0)" if v.xd % 2 == 0 else ""
+    return PartText(
+        rf"If DT $= {dt}$ units, calculate the values of $a$ and $q$.",
+        [
+            rf"q = {v.q} \quad (\text{{D lies on the asymptote}})",
+            rf"T = ({v.xd};\ {ty})",
+            rf"{ty} = {minus}a^{{{v.xd}}} {_signed(v.q)}",
+            rf"a^{{{v.xd}}} = {dt} \;\Rightarrow\; a = {sympy.latex(v.base)}{root}",
+        ],
+    )
+
+
+def _pe_is_function(v: _ParabolaExpValues) -> PartText:
+    return PartText(
+        "Why is $f$ a function?",
+        [r"\text{Every } x\text{-value has exactly one } y\text{-value.}"],
+    )
+
+
+def _pe_h_def(v: _ParabolaExpValues) -> str:
+    return rf"-f(x) {_signed(v.q)}" if v.sign < 0 else rf"f(x) {_signed(-v.q)}"
+
+
+def _pe_h_inverse(v: _ParabolaExpValues) -> PartText:
+    base = _base_tex(v.base)
+    return PartText(
+        rf"It is further given that $f(x) = {_pe_f_tex(v)}$ and "
+        rf"$h(x) = {_pe_h_def(v)}$. Determine the equation of $h^{{-1}}$, the inverse "
+        r"of $h$, in the form $y = \ldots$",
+        [
+            rf"h(x) = {_pe_h_def(v)} = {base}^{{x}}",
+            rf"x = {base}^{{y}}",
+            rf"y = \log_{{{sympy.latex(v.base)}}} x",
+        ],
+    )
+
+
+def _pe_sketch(v: _ParabolaExpValues) -> PartText:
+    dt = sympy.latex(v.dt)
+    shape = "increasing" if v.base > 1 else "decreasing"
+    return PartText(
+        r"T$'$ is the image of T on $h$. Sketch the graph of $h^{-1}$. Show clearly "
+        r"its intercept with the axes, its asymptote, and T$''$, the image of T$'$ "
+        r"on $h^{-1}$.",
+        [
+            rf"T' = ({v.xd};\ {dt}) \text{{ on }} h",
+            rf"T'' = ({dt};\ {v.xd}) \text{{ on }} h^{{-1}}",
+            r"x\text{-intercept } (1;\ 0),\quad \text{asymptote } x = 0",
+            rf"\text{{a log graph, {shape}, through }} (1;\ 0) \text{{ and }} T''",
+        ],
+    )
+
+
+PARABOLA_EXP_PARTS = (
+    PartSpec("turning_point", _pe_turning_point, default_marks=3),
+    PartSpec("monotone", _pe_monotone, default_marks=1),
+    PartSpec("roots", _pe_roots, default_marks=3),
+    PartSpec("k_roots", _pe_k_roots, default_marks=2),
+    PartSpec("range", _pe_range, default_marks=1),
+    PartSpec("base_q", _pe_base_q, default_marks=4),
+    PartSpec("is_function", _pe_is_function, default_marks=1),
+    PartSpec("h_inverse", _pe_h_inverse, default_marks=3),
+    PartSpec("sketch", _pe_sketch, default_marks=3),
 )

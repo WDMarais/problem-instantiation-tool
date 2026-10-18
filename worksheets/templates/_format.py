@@ -83,16 +83,17 @@ def _dp2tex(x: float) -> str:
     return _numtex(f"{x:.2f}")
 
 
-def _ineq(s: sympy.Set) -> str:
-    """A solution set as the memo writes it: ``-2 < x < 4``, ``x < -2 or x > 4``."""
+def _ineq(s: sympy.Set, var: str = "x") -> str:
+    """A solution set as the memo writes it: ``-2 < x < 4``, ``x < -2 or x > 4``;
+    ``var`` names the variable (``k``, ``y``)."""
     if isinstance(s, sympy.Union):
-        return r" \text{ or } ".join(_ineq(part) for part in s.args)
+        return r" \text{ or } ".join(_ineq(part, var) for part in s.args)
     lo, hi = s.inf, s.sup
     lop = r"<" if s.left_open else r"\le"
     hip = r"<" if s.right_open else r"\le"
     if lo == -sympy.oo:
-        return rf"x {hip} {hi}"
+        return rf"{var} {hip} {hi}"
     if hi == sympy.oo:
         gt = r">" if s.left_open else r"\ge"
-        return rf"x {gt} {lo}"
-    return rf"{lo} {lop} x {hip} {hi}"
+        return rf"{var} {gt} {lo}"
+    return rf"{lo} {lop} {var} {hip} {hi}"
