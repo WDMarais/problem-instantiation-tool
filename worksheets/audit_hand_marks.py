@@ -130,7 +130,7 @@ _REVIEWED: dict[str, Verdict] = {
         work="set up f(0) = −2 and f(3) = 5 from the two given points; the graded "
         "values are p and q, the equations behind them are the method",
     ),
-    # the same card parts as 2025 P1 6.1 and 4.3, at the same splits
+    # the same card part as 2025 P1 6.1, at the same split
     "2026_mj_p1 4.6": Verdict(
         hollow=False,
         work="set up the two equations from the given points and solve for p and q",
@@ -144,11 +144,6 @@ _REVIEWED: dict[str, Verdict] = {
         work="reduce each factor to a ratio of x before cancelling. NB as 2025 P2 "
         "5.2, the *graded* marks are the hollow ones (SymPy reduces on construction)",
         lever="none for these marks; the auto half needs evaluate=False parsing",
-    ),
-    "2026_mj_p1 5.3": Verdict(
-        hollow=False,
-        work="recognise that an axis of symmetry passes through the centre M, read "
-        "M off f, then substitute it into y = x + t",
     ),
     "2025_mj_p1 9.5": Verdict(
         hollow=False,

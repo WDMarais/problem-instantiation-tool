@@ -146,6 +146,7 @@ from content.problems.geometric_sequence import (
     nth_term_formula as geo_nth_term_formula,
 )
 from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from content.problems.hyperbola_properties import hyperbola_properties
@@ -389,6 +390,7 @@ from worksheets.templates.functions import (
     template_circle_from_graph,
     template_exponential_from_graph,
     template_exponential_inverse,
+    template_hyperbola_and_line,
     template_hyperbola_from_features,
     template_hyperbola_from_graph,
     template_hyperbola_properties,
@@ -914,6 +916,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     parabola_properties.id: WorksheetEntry(
         problem=parabola_properties,
         template=template_parabola_properties,
+    ),
+    hyperbola_and_line.id: WorksheetEntry(
+        problem=hyperbola_and_line,
+        template=template_hyperbola_and_line,
     ),
     parabola_and_line.id: WorksheetEntry(
         problem=parabola_and_line,

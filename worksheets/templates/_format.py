@@ -2,7 +2,8 @@
 Formatting helpers used by more than one topic module: ``_signed``, ``_par`` and
 ``_par_tex`` for
 LaTeX terms, ``_half_up`` for rounding, and the ``_zar`` / ``_rand`` / ``_dec`` /
-``_num`` / ``_numtex`` / ``_dp2tex`` number formatters.
+``_num`` / ``_numtex`` / ``_dp2tex`` number formatters, and ``_ineq`` for a
+solution set in x.
 """
 
 from __future__ import annotations
@@ -80,3 +81,18 @@ def _dp2tex(x: float) -> str:
     """``_numtex`` to exactly two places, as a memo prints a rounded answer:
     ``28.0`` → ``28{,}00``, not ``28{,}0``."""
     return _numtex(f"{x:.2f}")
+
+
+def _ineq(s: sympy.Set) -> str:
+    """A solution set as the memo writes it: ``-2 < x < 4``, ``x < -2 or x > 4``."""
+    if isinstance(s, sympy.Union):
+        return r" \text{ or } ".join(_ineq(part) for part in s.args)
+    lo, hi = s.inf, s.sup
+    lop = r"<" if s.left_open else r"\le"
+    hip = r"<" if s.right_open else r"\le"
+    if lo == -sympy.oo:
+        return rf"x {hip} {hi}"
+    if hi == sympy.oo:
+        gt = r">" if s.left_open else r"\ge"
+        return rf"x {gt} {lo}"
+    return rf"{lo} {lop} x {hip} {hi}"

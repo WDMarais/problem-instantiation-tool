@@ -1,0 +1,217 @@
+"""
+Functions & Graphs — ``hyperbola_and_line`` (the shared-stem compound, NSC P1
+hyperbola-and-line question).
+
+The generator's arithmetic is never trusted: each instance is re-derived from the
+*presented* f and g with independent SymPy — the domain by ``continuous_domain``,
+the intercepts by ``solve`` and substitution, M from f's limits, g ∩ h by ``solve``,
+f + g ≥ 0 by ``solveset``, and the two k by solving the triangle's area afresh —
+then all nine marks are round-tripped through the verifier. The F1 predicate is
+exercised both ways: every draw is in scope, and each out-of-scope construction is
+individually rejected.
+"""
+
+import types
+
+import sympy
+
+from content.problems.hyperbola_and_line import hyperbola_and_line
+from content.scope_predicates import hyperbola_and_line_in_scope
+from problem_instantiation_tool.engine import Engine
+from problem_instantiation_tool.registry import InMemoryRegistry
+from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
+
+_x = sympy.Symbol("x")
+_k = sympy.Symbol("k", real=True)
+_KEYS = [
+    "domain_set",
+    "b_y",
+    "a_x",
+    "h_expr",
+    "gh_x",
+    "gh_y",
+    "f_plus_g_set",
+    "k_set",
+]
+_SEEDS = range(150)
+
+
+def _eng():
+    return Engine(
+        registry=InMemoryRegistry({hyperbola_and_line.id: hyperbola_and_line})
+    )
+
+
+def _rate(inst, overrides=None):
+    vals = {key: inst.params[key] for key in _KEYS}
+    if overrides:
+        vals.update(overrides)
+    return inst.verifier.rate(
+        SolutionAttempt(steps=[SubmittedStep(vals[key]) for key in _KEYS])
+    )
+
+
+def _independent(f, g, area) -> dict:
+    """Re-solve every answer from the presented f and g and the printed area."""
+    (xa,) = sympy.solve(f, _x)
+    mx = sympy.solve(sympy.denom(sympy.together(f)), _x)[0]
+    my = sympy.limit(f, _x, sympy.oo)
+    h = _x + (my - mx)  # gradient 1 through M
+    gh = sympy.solve(sympy.Eq(g, h), _x)[0]
+    # right angle at D(k; 0): legs AD and the height up to g at x = k, squared so
+    # no absolute value is solved
+    ks = sympy.solve(((_k - xa) * g.subs(_x, _k) / 2) ** 2 - area**2, _k)
+    return {
+        "domain_set": sympy.calculus.util.continuous_domain(f, _x, sympy.S.Reals),
+        "b_y": f.subs(_x, 0),
+        "a_x": xa,
+        "h_expr": h,
+        "gh_x": gh,
+        "gh_y": h.subs(_x, gh),
+        "f_plus_g_set": sympy.solveset(f + g >= 0, _x, sympy.S.Reals),
+        "k_set": frozenset(ks),
+    }
+
+
+# --- generator correctness (independently re-derived) -----------------------
+
+
+def test_every_answer_matches_an_independent_solve():
+    eng = _eng()
+    for seed in _SEEDS:
+        p = eng.instantiate(hyperbola_and_line.id, seed=seed).params
+        indep = _independent(p["f_expr"], p["g_expr"], p["area"])
+        for key in _KEYS:
+            got, want = p[key], indep[key]
+            if isinstance(want, (sympy.Set, frozenset)):
+                assert got == want, (seed, key, got, want)
+            else:
+                assert sympy.simplify(sympy.sympify(got) - want) == 0, (seed, key)
+
+
+def test_minus_g_is_the_line_through_A_and_B():
+    # the coupling that makes "use the graphs" work: f and −g meet at A and B
+    eng = _eng()
+    for seed in _SEEDS:
+        p = eng.instantiate(hyperbola_and_line.id, seed=seed).params
+        f, g = p["f_expr"], p["g_expr"]
+        assert f.subs(_x, p["a_x"]) == 0 == g.subs(_x, p["a_x"])  # A on both
+        assert -g.subs(_x, 0) == p["b_y"] == f.subs(_x, 0)  # B on f and −g
+
+
+def test_the_source_numbers_reproduce_its_answers():
+    # 2026 May/June P1 Q5: a = −6, p = 2, q = −1 (numbers, not words)
+    from content.problems.hyperbola_and_line import analyse
+
+    res = analyse(-6, 2, -1)
+    assert (res["a_x"], res["b_y"], res["gh_x"], res["gh_y"]) == (-8, -4, 6, 7)
+    assert res["g_slope"] == sympy.Rational(1, 2)
+    assert res["f_plus_g_set"] == sympy.Union(
+        sympy.Interval.Ropen(-8, -2), sympy.Interval(0, sympy.oo)
+    )
+
+
+def test_draws_exercise_variety():
+    eng = _eng()
+    seen_a_sign, seen_slopes, seen_q_sign = set(), set(), set()
+    for seed in _SEEDS:
+        p = eng.instantiate(hyperbola_and_line.id, seed=seed).params
+        seen_a_sign.add(p["a"] > 0)
+        seen_q_sign.add(p["q"] > 0)
+        seen_slopes.add(p["g_slope"])
+    assert seen_a_sign == {True, False}
+    assert seen_q_sign == {True, False}
+    assert len(seen_slopes) >= 10  # the gradient is drawn first, so −1 doesn't crowd
+
+
+# --- verifier round trip ----------------------------------------------------
+
+
+def test_all_correct_scores_full_nine():
+    eng = _eng()
+    for seed in range(20):
+        r = _rate(eng.instantiate(hyperbola_and_line.id, seed=seed))
+        assert r.marks_awarded == 9 == r.marks_possible, seed
+
+
+def test_a_wrong_answer_loses_only_its_mark():
+    inst = _eng().instantiate(hyperbola_and_line.id, seed=3)
+    p = inst.params
+    assert _rate(inst, {"gh_y": p["gh_y"] + 1}).marks_awarded == 8
+    # one k only: the ± is the mark
+    one_k = frozenset([min(p["k_set"])])
+    assert _rate(inst, {"k_set": one_k}).marks_awarded == 8
+    # the asymptote included: x = −p is not in the set
+    with_pole = sympy.Union(p["f_plus_g_set"], sympy.FiniteSet(-p["p"]))
+    assert _rate(inst, {"f_plus_g_set": with_pole}).marks_awarded == 7
+
+
+# --- F1 predicate (independent, both directions) ----------------------------
+
+
+def test_every_draw_is_in_scope():
+    eng = _eng()
+    for seed in _SEEDS:
+        inst = eng.instantiate(hyperbola_and_line.id, seed=seed)
+        assert hyperbola_and_line_in_scope(inst) == []
+
+
+def _fake(a, p, q, g=None, k_set=None, area=None):
+    f = a / (_x + p) + q
+    xa, yb = -sympy.Rational(a, q) - p, sympy.Rational(a, p) + q
+    if g is None:
+        g = yb / xa * _x - yb
+    m = abs(sympy.diff(g, _x))
+    if k_set is None:
+        k_set = frozenset((xa - 2, xa + 2))
+    if area is None:
+        area = m * 2
+    return types.SimpleNamespace(
+        params={"f_expr": f, "g_expr": g, "k_set": k_set, "area": area}
+    )
+
+
+def test_predicate_accepts_the_source_construction():
+    assert hyperbola_and_line_in_scope(_fake(-6, 2, -1)) == []
+
+
+def test_predicate_rejects_a_curve_through_the_origin():
+    assert hyperbola_and_line_in_scope(_fake(-6, 2, 3))  # A = B = O
+
+
+def test_predicate_rejects_a_fractional_intercept():
+    assert hyperbola_and_line_in_scope(_fake(-6, 2, -4))  # A = (−1/2; 0)
+
+
+def test_predicate_rejects_g_off_A_and_B():
+    assert hyperbola_and_line_in_scope(_fake(-6, 2, -1, g=_x / 2 + 3))
+
+
+def test_predicate_rejects_g_parallel_to_h():
+    assert hyperbola_and_line_in_scope(_fake(-6, 2, -1, g=_x + 8))
+
+
+def test_predicate_rejects_g_meeting_h_at_A():
+    assert hyperbola_and_line_in_scope(_fake(9, 3, 3))  # g = −x − 6 meets h at A
+
+
+def test_predicate_rejects_a_k_pair_off_its_area():
+    assert hyperbola_and_line_in_scope(_fake(-6, 2, -1, area=5))
+
+
+# --- template + registration ------------------------------------------------
+
+
+def test_template_builds_seven_parts_and_is_registered():
+    from worksheets.generate import PROBLEMS, template_hyperbola_and_line
+
+    p = _eng().instantiate(hyperbola_and_line.id, seed=2).params
+    for detail in ("full", "short"):
+        card = template_hyperbola_and_line(p, detail=detail)
+        assert len(card.subparts) == 7
+        assert card.graph_svg  # the shared drawing
+        assert all(sp.memo_steps for sp in card.subparts)
+    full = template_hyperbola_and_line(p)
+    assert sum(sp.auto_marks for sp in full.subparts) == 9
+    assert sum(sp.marks for sp in full.subparts) == 16
+    assert hyperbola_and_line.id in PROBLEMS

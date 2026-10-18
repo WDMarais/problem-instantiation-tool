@@ -16,6 +16,7 @@ from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
+    _ineq,
     _numtex,
     _par,
     _signed,
@@ -396,21 +397,6 @@ CUBIC_PARTS = (
 
 
 # ── the cubic read off its graph (cubic_graph_analysis) ───────────────────────
-def _ineq(s: sympy.Set) -> str:
-    """A solution set as the memo writes it: ``-2 < x < 4``, ``x < -2 or x > 4``."""
-    if isinstance(s, sympy.Union):
-        return r" \text{ or } ".join(_ineq(part) for part in s.args)
-    lo, hi = s.inf, s.sup
-    lop = r"<" if s.left_open else r"\le"
-    hip = r"<" if s.right_open else r"\le"
-    if lo == -sympy.oo:
-        return rf"x {hip} {hi}"
-    if hi == sympy.oo:
-        gt = r">" if s.left_open else r"\ge"
-        return rf"x {gt} {lo}"
-    return rf"{lo} {lop} x {hip} {hi}"
-
-
 @dataclass(frozen=True)
 class _CubicGraphValues:
     """The values the drawn-cubic stem shares with its parts."""
