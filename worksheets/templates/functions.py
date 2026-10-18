@@ -1225,6 +1225,12 @@ def _hl_g_h(v: _HyperbolaLineValues) -> PartText:
             rf"x = {v.gh_x}",
             rf"y = {v.gh_x} {_signed(v.t)} = {v.gh_y}"
             rf" \;\Rightarrow\; ({v.gh_x};\ {v.gh_y})",
+            # a coincidence, not a slip: say so, so a familiar answer isn't doubted
+            *(
+                [r"\text{This is A: A lies on } g \text{ and on } h \text{.}"]
+                if (v.gh_x, v.gh_y) == (v.xa, 0)
+                else []
+            ),
         ],
     )
 

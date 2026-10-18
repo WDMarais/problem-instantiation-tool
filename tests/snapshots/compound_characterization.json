@@ -52661,18 +52661,18 @@
    "0": {
     "canonicals": [
      "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
-     "-12",
-     "-4",
+     "-6",
+     "-2",
      "x + 2",
-     "-5",
-     "-3",
-     "Union(Interval(-4, 0), Interval.open(1, oo))",
-     "frozenset({10, -18})"
+     "-2",
+     "0",
+     "Union(Interval(-2, 0), Interval.open(1, oo))",
+     "frozenset({-16, 12})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{15}{x - 1} + 3 \\qquad g(x) = 3x + 12",
-     "graph_svg": "e6b8470242e432c7",
-     "instruction": "The graphs of $f(x) = \\dfrac{15}{x - 1} + 3$ and $g(x) = 3x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{9}{x - 1} + 3 \\qquad g(x) = 3x + 6",
+     "graph_svg": "a3b730b74f1b4f1c",
+     "instruction": "The graphs of $f(x) = \\dfrac{9}{x - 1} + 3$ and $g(x) = 3x + 6$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -52692,8 +52692,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{15}{0 - 1} + 3 = -12",
-        "B = (0;\\ -12)"
+        "f(0) = \\dfrac{9}{0 - 1} + 3 = -6",
+        "B = (0;\\ -6)"
        ],
        "suffix": "2"
       },
@@ -52703,10 +52703,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{15}{x - 1} + 3 = 0",
-        "\\dfrac{15}{x - 1} = -3",
-        "x - 1 = -5 \\;\\Rightarrow\\; x = -4",
-        "A = (-4;\\ 0)"
+        "\\dfrac{9}{x - 1} + 3 = 0",
+        "\\dfrac{9}{x - 1} = -3",
+        "x - 1 = -3 \\;\\Rightarrow\\; x = -2",
+        "A = (-2;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -52728,10 +52728,11 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "3x + 12 = x + 2",
-        "2x = -10",
-        "x = -5",
-        "y = -5 + 2 = -3 \\;\\Rightarrow\\; (-5;\\ -3)"
+        "3x + 6 = x + 2",
+        "2x = -4",
+        "x = -2",
+        "y = -2 + 2 = 0 \\;\\Rightarrow\\; (-2;\\ 0)",
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
        ],
        "suffix": "5"
       },
@@ -52742,8 +52743,8 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = -3x - 12:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad -4 \\le x \\le 0 \\text{ or } x > 1"
+        "-g(x) = -3x - 6:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 1"
        ],
        "suffix": "6"
       },
@@ -52753,10 +52754,10 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 294 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k + 4 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 3\\lvert k + 4 \\rvert",
-        "\\tfrac{1}{2} \\cdot 3(k + 4)^2 = 294",
-        "(k + 4)^2 = 196 \\;\\Rightarrow\\; k + 4 = \\pm 14",
-        "k = -18 \\text{ or } k = 10"
+        "AD = \\lvert k + 2 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 3\\lvert k + 2 \\rvert",
+        "\\tfrac{1}{2} \\cdot 3(k + 2)^2 = 294",
+        "(k + 2)^2 = 196 \\;\\Rightarrow\\; k + 2 = \\pm 14",
+        "k = -16 \\text{ or } k = 12"
        ],
        "suffix": "7"
       }
@@ -52764,9 +52765,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{15}{x - 1} + 3 \\qquad g(x) = 3x + 12",
-     "graph_svg": "e6b8470242e432c7",
-     "instruction": "The graphs of $f(x) = \\dfrac{15}{x - 1} + 3$ and $g(x) = 3x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{9}{x - 1} + 3 \\qquad g(x) = 3x + 6",
+     "graph_svg": "a3b730b74f1b4f1c",
+     "instruction": "The graphs of $f(x) = \\dfrac{9}{x - 1} + 3$ and $g(x) = 3x + 6$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -52785,7 +52786,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ -12)"
+        "B = (0;\\ -6)"
        ],
        "suffix": "2"
       },
@@ -52795,7 +52796,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (-4;\\ 0)"
+        "A = (-2;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -52815,7 +52816,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = -5 + 2 = -3 \\;\\Rightarrow\\; (-5;\\ -3)"
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
        ],
        "suffix": "5"
       },
@@ -52825,7 +52826,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad -4 \\le x \\le 0 \\text{ or } x > 1"
+        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 1"
        ],
        "suffix": "6"
       },
@@ -52835,7 +52836,7 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 294 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -18 \\text{ or } k = 10"
+        "k = -16 \\text{ or } k = 12"
        ],
        "suffix": "7"
       }
@@ -52843,20 +52844,20 @@
      "worked_steps": []
     },
     "params": {
-     "a": 15,
-     "a_x": -4,
+     "a": 9,
+     "a_x": -2,
      "area": 294,
-     "b_y": -12,
+     "b_y": -6,
      "d": 14,
      "domain_set": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
-     "f_expr": "3 + 15/(x - 1)",
-     "f_plus_g_set": "Union(Interval(-4, 0), Interval.open(1, oo))",
-     "g_expr": "3*x + 12",
+     "f_expr": "3 + 9/(x - 1)",
+     "f_plus_g_set": "Union(Interval(-2, 0), Interval.open(1, oo))",
+     "g_expr": "3*x + 6",
      "g_slope": "3",
-     "gh_x": -5,
-     "gh_y": -3,
+     "gh_x": -2,
+     "gh_y": 0,
      "h_expr": "x + 2",
-     "k_set": "frozenset({10, -18})",
+     "k_set": "frozenset({-16, 12})",
      "p": -1,
      "q": 3,
      "t": 2
@@ -52906,19 +52907,19 @@
    },
    "1": {
     "canonicals": [
-     "Union(Interval.open(-oo, 5), Interval.open(5, oo))",
-     "-8",
-     "8",
-     "x - 10",
-     "9",
-     "-1",
-     "Union(Interval(-oo, 0), Interval.Lopen(5, 8))",
-     "frozenset({4, 12})"
+     "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+     "-12",
+     "12",
+     "x - 2",
+     "7",
+     "5",
+     "Union(Interval(-oo, 0), Interval.Lopen(1, 12))",
+     "frozenset({8, 16})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{15}{x - 5} - 5 \\qquad g(x) = -x + 8",
-     "graph_svg": "d11d02bf9f772973",
-     "instruction": "The graphs of $f(x) = \\dfrac{15}{x - 5} - 5$ and $g(x) = -x + 8$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{11}{x - 1} - 1 \\qquad g(x) = -x + 12",
+     "graph_svg": "2c046b924da50778",
+     "instruction": "The graphs of $f(x) = \\dfrac{11}{x - 1} - 1$ and $g(x) = -x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -52927,8 +52928,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x - 5 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne 5"
+        "x - 1 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne 1"
        ],
        "suffix": "1"
       },
@@ -52938,8 +52939,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{15}{0 - 5} - 5 = -8",
-        "B = (0;\\ -8)"
+        "f(0) = \\dfrac{11}{0 - 1} - 1 = -12",
+        "B = (0;\\ -12)"
        ],
        "suffix": "2"
       },
@@ -52949,10 +52950,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{15}{x - 5} - 5 = 0",
-        "\\dfrac{15}{x - 5} = 5",
-        "x - 5 = 3 \\;\\Rightarrow\\; x = 8",
-        "A = (8;\\ 0)"
+        "\\dfrac{11}{x - 1} - 1 = 0",
+        "\\dfrac{11}{x - 1} = 1",
+        "x - 1 = 11 \\;\\Rightarrow\\; x = 12",
+        "A = (12;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -52962,9 +52963,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (5;\\ -5)",
-        "y = x + c:\\quad -5 = 5 + c \\;\\Rightarrow\\; c = -10",
-        "h(x) = x - 10"
+        "M = (1;\\ -1)",
+        "y = x + c:\\quad -1 = 1 + c \\;\\Rightarrow\\; c = -2",
+        "h(x) = x - 2"
        ],
        "suffix": "4"
       },
@@ -52974,10 +52975,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "-x + 8 = x - 10",
-        "-2x = -18",
-        "x = 9",
-        "y = 9 - 10 = -1 \\;\\Rightarrow\\; (9;\\ -1)"
+        "-x + 12 = x - 2",
+        "-2x = -14",
+        "x = 7",
+        "y = 7 - 2 = 5 \\;\\Rightarrow\\; (7;\\ 5)"
        ],
        "suffix": "5"
       },
@@ -52988,8 +52989,8 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = x - 8:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 5 < x \\le 8"
+        "-g(x) = x - 12:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 1 < x \\le 12"
        ],
        "suffix": "6"
       },
@@ -52999,10 +53000,10 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 8 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k - 8 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\lvert k - 8 \\rvert",
-        "\\tfrac{1}{2} (k - 8)^2 = 8",
-        "(k - 8)^2 = 16 \\;\\Rightarrow\\; k - 8 = \\pm 4",
-        "k = 4 \\text{ or } k = 12"
+        "AD = \\lvert k - 12 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\lvert k - 12 \\rvert",
+        "\\tfrac{1}{2} (k - 12)^2 = 8",
+        "(k - 12)^2 = 16 \\;\\Rightarrow\\; k - 12 = \\pm 4",
+        "k = 8 \\text{ or } k = 16"
        ],
        "suffix": "7"
       }
@@ -53010,9 +53011,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{15}{x - 5} - 5 \\qquad g(x) = -x + 8",
-     "graph_svg": "d11d02bf9f772973",
-     "instruction": "The graphs of $f(x) = \\dfrac{15}{x - 5} - 5$ and $g(x) = -x + 8$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{11}{x - 1} - 1 \\qquad g(x) = -x + 12",
+     "graph_svg": "2c046b924da50778",
+     "instruction": "The graphs of $f(x) = \\dfrac{11}{x - 1} - 1$ and $g(x) = -x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -53021,7 +53022,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne 5"
+        "x \\in \\mathbb{R},\\ x \\ne 1"
        ],
        "suffix": "1"
       },
@@ -53031,7 +53032,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ -8)"
+        "B = (0;\\ -12)"
        ],
        "suffix": "2"
       },
@@ -53041,7 +53042,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (8;\\ 0)"
+        "A = (12;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -53051,7 +53052,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x - 10"
+        "h(x) = x - 2"
        ],
        "suffix": "4"
       },
@@ -53061,7 +53062,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = 9 - 10 = -1 \\;\\Rightarrow\\; (9;\\ -1)"
+        "y = 7 - 2 = 5 \\;\\Rightarrow\\; (7;\\ 5)"
        ],
        "suffix": "5"
       },
@@ -53071,7 +53072,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 5 < x \\le 8"
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 1 < x \\le 12"
        ],
        "suffix": "6"
       },
@@ -53081,7 +53082,7 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 8 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = 4 \\text{ or } k = 12"
+        "k = 8 \\text{ or } k = 16"
        ],
        "suffix": "7"
       }
@@ -53089,23 +53090,23 @@
      "worked_steps": []
     },
     "params": {
-     "a": 15,
-     "a_x": 8,
+     "a": 11,
+     "a_x": 12,
      "area": 8,
-     "b_y": -8,
+     "b_y": -12,
      "d": 4,
-     "domain_set": "Union(Interval.open(-oo, 5), Interval.open(5, oo))",
-     "f_expr": "-5 + 15/(x - 5)",
-     "f_plus_g_set": "Union(Interval(-oo, 0), Interval.Lopen(5, 8))",
-     "g_expr": "8 - x",
+     "domain_set": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+     "f_expr": "-1 + 11/(x - 1)",
+     "f_plus_g_set": "Union(Interval(-oo, 0), Interval.Lopen(1, 12))",
+     "g_expr": "12 - x",
      "g_slope": "-1",
-     "gh_x": 9,
-     "gh_y": -1,
-     "h_expr": "x - 10",
-     "k_set": "frozenset({4, 12})",
-     "p": -5,
-     "q": -5,
-     "t": -10
+     "gh_x": 7,
+     "gh_y": 5,
+     "h_expr": "x - 2",
+     "k_set": "frozenset({8, 16})",
+     "p": -1,
+     "q": -1,
+     "t": -2
     },
     "verifier_steps": [
      {
@@ -53398,19 +53399,19 @@
    },
    "11": {
     "canonicals": [
-     "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
-     "-1",
-     "-2",
-     "x - 2",
-     "6",
+     "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
      "4",
-     "Union(Interval(-2, 0), Interval.open(4, oo))",
-     "frozenset({-18, 14})"
+     "8",
+     "x + 1",
+     "-10",
+     "-9",
+     "Union(Interval.Lopen(-2, 0), Interval(8, oo))",
+     "frozenset({-8, 24})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{12}{x - 4} + 2 \\qquad g(x) = \\frac{1}{2}x + 1",
-     "graph_svg": "1ce8fb45b8778041",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x - 4} + 2$ and $g(x) = \\frac{1}{2}x + 1$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{10}{x + 2} - 1 \\qquad g(x) = \\frac{1}{2}x - 4",
+     "graph_svg": "4c8d358ce5f80327",
+     "instruction": "The graphs of $f(x) = \\dfrac{10}{x + 2} - 1$ and $g(x) = \\frac{1}{2}x - 4$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -53419,8 +53420,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x - 4 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne 4"
+        "x + 2 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne -2"
        ],
        "suffix": "1"
       },
@@ -53430,8 +53431,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{12}{0 - 4} + 2 = -1",
-        "B = (0;\\ -1)"
+        "f(0) = \\dfrac{10}{0 + 2} - 1 = 4",
+        "B = (0;\\ 4)"
        ],
        "suffix": "2"
       },
@@ -53441,10 +53442,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{12}{x - 4} + 2 = 0",
-        "\\dfrac{12}{x - 4} = -2",
-        "x - 4 = -6 \\;\\Rightarrow\\; x = -2",
-        "A = (-2;\\ 0)"
+        "\\dfrac{10}{x + 2} - 1 = 0",
+        "\\dfrac{10}{x + 2} = 1",
+        "x + 2 = 10 \\;\\Rightarrow\\; x = 8",
+        "A = (8;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -53454,9 +53455,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (4;\\ 2)",
-        "y = x + c:\\quad 2 = 4 + c \\;\\Rightarrow\\; c = -2",
-        "h(x) = x - 2"
+        "M = (-2;\\ -1)",
+        "y = x + c:\\quad -1 = -2 + c \\;\\Rightarrow\\; c = 1",
+        "h(x) = x + 1"
        ],
        "suffix": "4"
       },
@@ -53466,10 +53467,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "\\frac{1}{2}x + 1 = x - 2",
-        "- \\frac{1}{2}x = -3",
-        "x = 6",
-        "y = 6 - 2 = 4 \\;\\Rightarrow\\; (6;\\ 4)"
+        "\\frac{1}{2}x - 4 = x + 1",
+        "- \\frac{1}{2}x = 5",
+        "x = -10",
+        "y = -10 + 1 = -9 \\;\\Rightarrow\\; (-10;\\ -9)"
        ],
        "suffix": "5"
       },
@@ -53480,8 +53481,8 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = - \\frac{1}{2}x - 1:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 4"
+        "-g(x) = - \\frac{1}{2}x + 4:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad -2 < x \\le 0 \\text{ or } x \\ge 8"
        ],
        "suffix": "6"
       },
@@ -53491,10 +53492,10 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 64 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k + 2 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k + 2 \\rvert",
-        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k + 2)^2 = 64",
-        "(k + 2)^2 = 256 \\;\\Rightarrow\\; k + 2 = \\pm 16",
-        "k = -18 \\text{ or } k = 14"
+        "AD = \\lvert k - 8 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k - 8 \\rvert",
+        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k - 8)^2 = 64",
+        "(k - 8)^2 = 256 \\;\\Rightarrow\\; k - 8 = \\pm 16",
+        "k = -8 \\text{ or } k = 24"
        ],
        "suffix": "7"
       }
@@ -53502,9 +53503,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{12}{x - 4} + 2 \\qquad g(x) = \\frac{1}{2}x + 1",
-     "graph_svg": "1ce8fb45b8778041",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x - 4} + 2$ and $g(x) = \\frac{1}{2}x + 1$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{10}{x + 2} - 1 \\qquad g(x) = \\frac{1}{2}x - 4",
+     "graph_svg": "4c8d358ce5f80327",
+     "instruction": "The graphs of $f(x) = \\dfrac{10}{x + 2} - 1$ and $g(x) = \\frac{1}{2}x - 4$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -53513,7 +53514,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne 4"
+        "x \\in \\mathbb{R},\\ x \\ne -2"
        ],
        "suffix": "1"
       },
@@ -53523,7 +53524,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ -1)"
+        "B = (0;\\ 4)"
        ],
        "suffix": "2"
       },
@@ -53533,7 +53534,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (-2;\\ 0)"
+        "A = (8;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -53543,7 +53544,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x - 2"
+        "h(x) = x + 1"
        ],
        "suffix": "4"
       },
@@ -53553,7 +53554,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = 6 - 2 = 4 \\;\\Rightarrow\\; (6;\\ 4)"
+        "y = -10 + 1 = -9 \\;\\Rightarrow\\; (-10;\\ -9)"
        ],
        "suffix": "5"
       },
@@ -53563,7 +53564,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 4"
+        "f \\text{ on or above } {-g}:\\quad -2 < x \\le 0 \\text{ or } x \\ge 8"
        ],
        "suffix": "6"
       },
@@ -53573,7 +53574,7 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 64 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -18 \\text{ or } k = 14"
+        "k = -8 \\text{ or } k = 24"
        ],
        "suffix": "7"
       }
@@ -53581,23 +53582,23 @@
      "worked_steps": []
     },
     "params": {
-     "a": 12,
-     "a_x": -2,
+     "a": 10,
+     "a_x": 8,
      "area": 64,
-     "b_y": -1,
+     "b_y": 4,
      "d": 16,
-     "domain_set": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
-     "f_expr": "2 + 12/(x - 4)",
-     "f_plus_g_set": "Union(Interval(-2, 0), Interval.open(4, oo))",
-     "g_expr": "x/2 + 1",
+     "domain_set": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+     "f_expr": "-1 + 10/(x + 2)",
+     "f_plus_g_set": "Union(Interval.Lopen(-2, 0), Interval(8, oo))",
+     "g_expr": "x/2 - 4",
      "g_slope": "1/2",
-     "gh_x": 6,
-     "gh_y": 4,
-     "h_expr": "x - 2",
-     "k_set": "frozenset({-18, 14})",
-     "p": -4,
-     "q": 2,
-     "t": -2
+     "gh_x": -10,
+     "gh_y": -9,
+     "h_expr": "x + 1",
+     "k_set": "frozenset({-8, 24})",
+     "p": 2,
+     "q": -1,
+     "t": 1
     },
     "verifier_steps": [
      {
@@ -54136,19 +54137,19 @@
    },
    "14": {
     "canonicals": [
-     "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
-     "-12",
-     "6",
-     "x + 3",
-     "3",
-     "6",
-     "Union(Interval.open(-oo, -1), Interval(0, 6))",
-     "frozenset({16, -4})"
+     "Union(Interval.open(-oo, -3), Interval.open(-3, oo))",
+     "12",
+     "-6",
+     "x + 9",
+     "-7",
+     "2",
+     "Union(Interval(-oo, -6), Interval.Lopen(-3, 0))",
+     "frozenset({-24, 12})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{-14}{x + 1} + 2 \\qquad g(x) = -2x + 12",
-     "graph_svg": "b874887c64c77a34",
-     "instruction": "The graphs of $f(x) = \\dfrac{-14}{x + 1} + 2$ and $g(x) = -2x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{18}{x + 3} + 6 \\qquad g(x) = -2x - 12",
+     "graph_svg": "a16a622221ec545a",
+     "instruction": "The graphs of $f(x) = \\dfrac{18}{x + 3} + 6$ and $g(x) = -2x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -54157,8 +54158,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x + 1 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne -1"
+        "x + 3 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne -3"
        ],
        "suffix": "1"
       },
@@ -54168,8 +54169,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{-14}{0 + 1} + 2 = -12",
-        "B = (0;\\ -12)"
+        "f(0) = \\dfrac{18}{0 + 3} + 6 = 12",
+        "B = (0;\\ 12)"
        ],
        "suffix": "2"
       },
@@ -54179,10 +54180,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{-14}{x + 1} + 2 = 0",
-        "\\dfrac{-14}{x + 1} = -2",
-        "x + 1 = 7 \\;\\Rightarrow\\; x = 6",
-        "A = (6;\\ 0)"
+        "\\dfrac{18}{x + 3} + 6 = 0",
+        "\\dfrac{18}{x + 3} = -6",
+        "x + 3 = -3 \\;\\Rightarrow\\; x = -6",
+        "A = (-6;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -54192,9 +54193,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (-1;\\ 2)",
-        "y = x + c:\\quad 2 = -1 + c \\;\\Rightarrow\\; c = 3",
-        "h(x) = x + 3"
+        "M = (-3;\\ 6)",
+        "y = x + c:\\quad 6 = -3 + c \\;\\Rightarrow\\; c = 9",
+        "h(x) = x + 9"
        ],
        "suffix": "4"
       },
@@ -54204,10 +54205,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "-2x + 12 = x + 3",
-        "-3x = -9",
-        "x = 3",
-        "y = 3 + 3 = 6 \\;\\Rightarrow\\; (3;\\ 6)"
+        "-2x - 12 = x + 9",
+        "-3x = 21",
+        "x = -7",
+        "y = -7 + 9 = 2 \\;\\Rightarrow\\; (-7;\\ 2)"
        ],
        "suffix": "5"
       },
@@ -54218,21 +54219,21 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = 2x - 12:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad x < -1 \\text{ or } 0 \\le x \\le 6"
+        "-g(x) = 2x + 12:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad x \\le -6 \\text{ or } -3 < x \\le 0"
        ],
        "suffix": "6"
       },
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 100 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 324 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k - 6 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 2\\lvert k - 6 \\rvert",
-        "\\tfrac{1}{2} \\cdot 2(k - 6)^2 = 100",
-        "(k - 6)^2 = 100 \\;\\Rightarrow\\; k - 6 = \\pm 10",
-        "k = -4 \\text{ or } k = 16"
+        "AD = \\lvert k + 6 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 2\\lvert k + 6 \\rvert",
+        "\\tfrac{1}{2} \\cdot 2(k + 6)^2 = 324",
+        "(k + 6)^2 = 324 \\;\\Rightarrow\\; k + 6 = \\pm 18",
+        "k = -24 \\text{ or } k = 12"
        ],
        "suffix": "7"
       }
@@ -54240,9 +54241,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{-14}{x + 1} + 2 \\qquad g(x) = -2x + 12",
-     "graph_svg": "b874887c64c77a34",
-     "instruction": "The graphs of $f(x) = \\dfrac{-14}{x + 1} + 2$ and $g(x) = -2x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{18}{x + 3} + 6 \\qquad g(x) = -2x - 12",
+     "graph_svg": "a16a622221ec545a",
+     "instruction": "The graphs of $f(x) = \\dfrac{18}{x + 3} + 6$ and $g(x) = -2x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -54251,7 +54252,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne -1"
+        "x \\in \\mathbb{R},\\ x \\ne -3"
        ],
        "suffix": "1"
       },
@@ -54261,7 +54262,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ -12)"
+        "B = (0;\\ 12)"
        ],
        "suffix": "2"
       },
@@ -54271,7 +54272,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (6;\\ 0)"
+        "A = (-6;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -54281,7 +54282,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x + 3"
+        "h(x) = x + 9"
        ],
        "suffix": "4"
       },
@@ -54291,7 +54292,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = 3 + 3 = 6 \\;\\Rightarrow\\; (3;\\ 6)"
+        "y = -7 + 9 = 2 \\;\\Rightarrow\\; (-7;\\ 2)"
        ],
        "suffix": "5"
       },
@@ -54301,17 +54302,17 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad x < -1 \\text{ or } 0 \\le x \\le 6"
+        "f \\text{ on or above } {-g}:\\quad x \\le -6 \\text{ or } -3 < x \\le 0"
        ],
        "suffix": "6"
       },
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 100 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 324 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -4 \\text{ or } k = 16"
+        "k = -24 \\text{ or } k = 12"
        ],
        "suffix": "7"
       }
@@ -54319,23 +54320,23 @@
      "worked_steps": []
     },
     "params": {
-     "a": -14,
-     "a_x": 6,
-     "area": 100,
-     "b_y": -12,
-     "d": 10,
-     "domain_set": "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
-     "f_expr": "2 - 14/(x + 1)",
-     "f_plus_g_set": "Union(Interval.open(-oo, -1), Interval(0, 6))",
-     "g_expr": "12 - 2*x",
+     "a": 18,
+     "a_x": -6,
+     "area": 324,
+     "b_y": 12,
+     "d": 18,
+     "domain_set": "Union(Interval.open(-oo, -3), Interval.open(-3, oo))",
+     "f_expr": "6 + 18/(x + 3)",
+     "f_plus_g_set": "Union(Interval(-oo, -6), Interval.Lopen(-3, 0))",
+     "g_expr": "-2*x - 12",
      "g_slope": "-2",
-     "gh_x": 3,
-     "gh_y": 6,
-     "h_expr": "x + 3",
-     "k_set": "frozenset({16, -4})",
-     "p": 1,
-     "q": 2,
-     "t": 3
+     "gh_x": -7,
+     "gh_y": 2,
+     "h_expr": "x + 9",
+     "k_set": "frozenset({-24, 12})",
+     "p": 3,
+     "q": 6,
+     "t": 9
     },
     "verifier_steps": [
      {
@@ -55612,19 +55613,19 @@
    },
    "2": {
     "canonicals": [
-     "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+     "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
      "12",
      "4",
-     "x + 4",
-     "8",
-     "12",
-     "Union(Interval.Ropen(0, 2), Interval(4, oo))",
-     "frozenset({0, 8})"
+     "x - 4",
+     "4",
+     "0",
+     "Union(Interval.Lopen(-2, 0), Interval(4, oo))",
+     "frozenset({2, 6})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{-12}{x - 2} + 6 \\qquad g(x) = 3x - 12",
-     "graph_svg": "e5db0ff467ca11c9",
-     "instruction": "The graphs of $f(x) = \\dfrac{-12}{x - 2} + 6$ and $g(x) = 3x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{36}{x + 2} - 6 \\qquad g(x) = 3x - 12",
+     "graph_svg": "5da3ee1da324e956",
+     "instruction": "The graphs of $f(x) = \\dfrac{36}{x + 2} - 6$ and $g(x) = 3x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -55633,8 +55634,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x - 2 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne 2"
+        "x + 2 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne -2"
        ],
        "suffix": "1"
       },
@@ -55644,7 +55645,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{-12}{0 - 2} + 6 = 12",
+        "f(0) = \\dfrac{36}{0 + 2} - 6 = 12",
         "B = (0;\\ 12)"
        ],
        "suffix": "2"
@@ -55655,9 +55656,9 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{-12}{x - 2} + 6 = 0",
-        "\\dfrac{-12}{x - 2} = -6",
-        "x - 2 = 2 \\;\\Rightarrow\\; x = 4",
+        "\\dfrac{36}{x + 2} - 6 = 0",
+        "\\dfrac{36}{x + 2} = 6",
+        "x + 2 = 6 \\;\\Rightarrow\\; x = 4",
         "A = (4;\\ 0)"
        ],
        "suffix": "3"
@@ -55668,9 +55669,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (2;\\ 6)",
-        "y = x + c:\\quad 6 = 2 + c \\;\\Rightarrow\\; c = 4",
-        "h(x) = x + 4"
+        "M = (-2;\\ -6)",
+        "y = x + c:\\quad -6 = -2 + c \\;\\Rightarrow\\; c = -4",
+        "h(x) = x - 4"
        ],
        "suffix": "4"
       },
@@ -55680,10 +55681,11 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "3x - 12 = x + 4",
-        "2x = 16",
-        "x = 8",
-        "y = 8 + 4 = 12 \\;\\Rightarrow\\; (8;\\ 12)"
+        "3x - 12 = x - 4",
+        "2x = 8",
+        "x = 4",
+        "y = 4 - 4 = 0 \\;\\Rightarrow\\; (4;\\ 0)",
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
        ],
        "suffix": "5"
       },
@@ -55695,20 +55697,20 @@
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
         "-g(x) = -3x + 12:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad 0 \\le x < 2 \\text{ or } x \\ge 4"
+        "f \\text{ on or above } {-g}:\\quad -2 < x \\le 0 \\text{ or } x \\ge 4"
        ],
        "suffix": "6"
       },
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 24 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 6 square units.",
        "marks": 4,
        "memo_steps": [
         "AD = \\lvert k - 4 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 3\\lvert k - 4 \\rvert",
-        "\\tfrac{1}{2} \\cdot 3(k - 4)^2 = 24",
-        "(k - 4)^2 = 16 \\;\\Rightarrow\\; k - 4 = \\pm 4",
-        "k = 0 \\text{ or } k = 8"
+        "\\tfrac{1}{2} \\cdot 3(k - 4)^2 = 6",
+        "(k - 4)^2 = 4 \\;\\Rightarrow\\; k - 4 = \\pm 2",
+        "k = 2 \\text{ or } k = 6"
        ],
        "suffix": "7"
       }
@@ -55716,9 +55718,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{-12}{x - 2} + 6 \\qquad g(x) = 3x - 12",
-     "graph_svg": "e5db0ff467ca11c9",
-     "instruction": "The graphs of $f(x) = \\dfrac{-12}{x - 2} + 6$ and $g(x) = 3x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{36}{x + 2} - 6 \\qquad g(x) = 3x - 12",
+     "graph_svg": "5da3ee1da324e956",
+     "instruction": "The graphs of $f(x) = \\dfrac{36}{x + 2} - 6$ and $g(x) = 3x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -55727,7 +55729,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne 2"
+        "x \\in \\mathbb{R},\\ x \\ne -2"
        ],
        "suffix": "1"
       },
@@ -55757,7 +55759,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x + 4"
+        "h(x) = x - 4"
        ],
        "suffix": "4"
       },
@@ -55767,7 +55769,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = 8 + 4 = 12 \\;\\Rightarrow\\; (8;\\ 12)"
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
        ],
        "suffix": "5"
       },
@@ -55777,17 +55779,17 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad 0 \\le x < 2 \\text{ or } x \\ge 4"
+        "f \\text{ on or above } {-g}:\\quad -2 < x \\le 0 \\text{ or } x \\ge 4"
        ],
        "suffix": "6"
       },
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 24 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 6 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = 0 \\text{ or } k = 8"
+        "k = 2 \\text{ or } k = 6"
        ],
        "suffix": "7"
       }
@@ -55795,23 +55797,23 @@
      "worked_steps": []
     },
     "params": {
-     "a": -12,
+     "a": 36,
      "a_x": 4,
-     "area": 24,
+     "area": 6,
      "b_y": 12,
-     "d": 4,
-     "domain_set": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
-     "f_expr": "6 - 12/(x - 2)",
-     "f_plus_g_set": "Union(Interval.Ropen(0, 2), Interval(4, oo))",
+     "d": 2,
+     "domain_set": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+     "f_expr": "-6 + 36/(x + 2)",
+     "f_plus_g_set": "Union(Interval.Lopen(-2, 0), Interval(4, oo))",
      "g_expr": "3*x - 12",
      "g_slope": "3",
-     "gh_x": 8,
-     "gh_y": 12,
-     "h_expr": "x + 4",
-     "k_set": "frozenset({0, 8})",
-     "p": -2,
-     "q": 6,
-     "t": 4
+     "gh_x": 4,
+     "gh_y": 0,
+     "h_expr": "x - 4",
+     "k_set": "frozenset({2, 6})",
+     "p": 2,
+     "q": -6,
+     "t": -4
     },
     "verifier_steps": [
      {
@@ -55858,744 +55860,6 @@
    },
    "20": {
     "canonicals": [
-     "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
-     "12",
-     "3",
-     "x + 3",
-     "5",
-     "8",
-     "Union(Interval.Ropen(0, 1), Interval(3, oo))",
-     "frozenset({-7, 13})"
-    ],
-    "card": {
-     "display_math": "f(x) = \\dfrac{-8}{x - 1} + 4 \\qquad g(x) = 4x - 12",
-     "graph_svg": "8bbf4326fae5aae9",
-     "instruction": "The graphs of $f(x) = \\dfrac{-8}{x - 1} + 4$ and $g(x) = 4x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
-     "marks": null,
-     "subparts": [
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Write down the domain of $f$.",
-       "marks": 1,
-       "memo_steps": [
-        "x - 1 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne 1"
-       ],
-       "suffix": "1"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of B.",
-       "marks": 1,
-       "memo_steps": [
-        "f(0) = \\dfrac{-8}{0 - 1} + 4 = 12",
-        "B = (0;\\ 12)"
-       ],
-       "suffix": "2"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of A.",
-       "marks": 2,
-       "memo_steps": [
-        "\\dfrac{-8}{x - 1} + 4 = 0",
-        "\\dfrac{-8}{x - 1} = -4",
-        "x - 1 = 2 \\;\\Rightarrow\\; x = 3",
-        "A = (3;\\ 0)"
-       ],
-       "suffix": "3"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
-       "marks": 2,
-       "memo_steps": [
-        "M = (1;\\ 4)",
-        "y = x + c:\\quad 4 = 1 + c \\;\\Rightarrow\\; c = 3",
-        "h(x) = x + 3"
-       ],
-       "suffix": "4"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
-       "marks": 3,
-       "memo_steps": [
-        "4x - 12 = x + 3",
-        "3x = 15",
-        "x = 5",
-        "y = 5 + 3 = 8 \\;\\Rightarrow\\; (5;\\ 8)"
-       ],
-       "suffix": "5"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
-       "marks": 3,
-       "memo_steps": [
-        "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = -4x + 12:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad 0 \\le x < 1 \\text{ or } x \\ge 3"
-       ],
-       "suffix": "6"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 200 square units.",
-       "marks": 4,
-       "memo_steps": [
-        "AD = \\lvert k - 3 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 4\\lvert k - 3 \\rvert",
-        "\\tfrac{1}{2} \\cdot 4(k - 3)^2 = 200",
-        "(k - 3)^2 = 100 \\;\\Rightarrow\\; k - 3 = \\pm 10",
-        "k = -7 \\text{ or } k = 13"
-       ],
-       "suffix": "7"
-      }
-     ],
-     "worked_steps": []
-    },
-    "card_short": {
-     "display_math": "f(x) = \\dfrac{-8}{x - 1} + 4 \\qquad g(x) = 4x - 12",
-     "graph_svg": "8bbf4326fae5aae9",
-     "instruction": "The graphs of $f(x) = \\dfrac{-8}{x - 1} + 4$ and $g(x) = 4x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
-     "marks": null,
-     "subparts": [
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Write down the domain of $f$.",
-       "marks": 1,
-       "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne 1"
-       ],
-       "suffix": "1"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of B.",
-       "marks": 1,
-       "memo_steps": [
-        "B = (0;\\ 12)"
-       ],
-       "suffix": "2"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of A.",
-       "marks": 2,
-       "memo_steps": [
-        "A = (3;\\ 0)"
-       ],
-       "suffix": "3"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
-       "marks": 2,
-       "memo_steps": [
-        "h(x) = x + 3"
-       ],
-       "suffix": "4"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
-       "marks": 3,
-       "memo_steps": [
-        "y = 5 + 3 = 8 \\;\\Rightarrow\\; (5;\\ 8)"
-       ],
-       "suffix": "5"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
-       "marks": 3,
-       "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad 0 \\le x < 1 \\text{ or } x \\ge 3"
-       ],
-       "suffix": "6"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 200 square units.",
-       "marks": 4,
-       "memo_steps": [
-        "k = -7 \\text{ or } k = 13"
-       ],
-       "suffix": "7"
-      }
-     ],
-     "worked_steps": []
-    },
-    "params": {
-     "a": -8,
-     "a_x": 3,
-     "area": 200,
-     "b_y": 12,
-     "d": 10,
-     "domain_set": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
-     "f_expr": "4 - 8/(x - 1)",
-     "f_plus_g_set": "Union(Interval.Ropen(0, 1), Interval(3, oo))",
-     "g_expr": "4*x - 12",
-     "g_slope": "4",
-     "gh_x": 5,
-     "gh_y": 8,
-     "h_expr": "x + 3",
-     "k_set": "frozenset({-7, 13})",
-     "p": -1,
-     "q": 4,
-     "t": 3
-    },
-    "verifier_steps": [
-     {
-      "kind": "set_solution",
-      "marks_possible": 1,
-      "param_key": "domain_set"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "b_y"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "a_x"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "h_expr"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "gh_x"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "gh_y"
-     },
-     {
-      "kind": "set_solution",
-      "marks_possible": 2,
-      "param_key": "f_plus_g_set"
-     },
-     {
-      "kind": "set_equality",
-      "marks_possible": 1,
-      "param_key": "k_set"
-     }
-    ]
-   },
-   "21": {
-    "canonicals": [
-     "Union(Interval.open(-oo, -3), Interval.open(-3, oo))",
-     "4",
-     "-4",
-     "x + 6",
-     "-5",
-     "1",
-     "Union(Interval(-oo, -4), Interval.Lopen(-3, 0))",
-     "frozenset({10, -18})"
-    ],
-    "card": {
-     "display_math": "f(x) = \\dfrac{3}{x + 3} + 3 \\qquad g(x) = -x - 4",
-     "graph_svg": "82606eec9fe4b3a6",
-     "instruction": "The graphs of $f(x) = \\dfrac{3}{x + 3} + 3$ and $g(x) = -x - 4$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
-     "marks": null,
-     "subparts": [
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Write down the domain of $f$.",
-       "marks": 1,
-       "memo_steps": [
-        "x + 3 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne -3"
-       ],
-       "suffix": "1"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of B.",
-       "marks": 1,
-       "memo_steps": [
-        "f(0) = \\dfrac{3}{0 + 3} + 3 = 4",
-        "B = (0;\\ 4)"
-       ],
-       "suffix": "2"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of A.",
-       "marks": 2,
-       "memo_steps": [
-        "\\dfrac{3}{x + 3} + 3 = 0",
-        "\\dfrac{3}{x + 3} = -3",
-        "x + 3 = -1 \\;\\Rightarrow\\; x = -4",
-        "A = (-4;\\ 0)"
-       ],
-       "suffix": "3"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
-       "marks": 2,
-       "memo_steps": [
-        "M = (-3;\\ 3)",
-        "y = x + c:\\quad 3 = -3 + c \\;\\Rightarrow\\; c = 6",
-        "h(x) = x + 6"
-       ],
-       "suffix": "4"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
-       "marks": 3,
-       "memo_steps": [
-        "-x - 4 = x + 6",
-        "-2x = 10",
-        "x = -5",
-        "y = -5 + 6 = 1 \\;\\Rightarrow\\; (-5;\\ 1)"
-       ],
-       "suffix": "5"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
-       "marks": 3,
-       "memo_steps": [
-        "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = x + 4:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad x \\le -4 \\text{ or } -3 < x \\le 0"
-       ],
-       "suffix": "6"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 98 square units.",
-       "marks": 4,
-       "memo_steps": [
-        "AD = \\lvert k + 4 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\lvert k + 4 \\rvert",
-        "\\tfrac{1}{2} (k + 4)^2 = 98",
-        "(k + 4)^2 = 196 \\;\\Rightarrow\\; k + 4 = \\pm 14",
-        "k = -18 \\text{ or } k = 10"
-       ],
-       "suffix": "7"
-      }
-     ],
-     "worked_steps": []
-    },
-    "card_short": {
-     "display_math": "f(x) = \\dfrac{3}{x + 3} + 3 \\qquad g(x) = -x - 4",
-     "graph_svg": "82606eec9fe4b3a6",
-     "instruction": "The graphs of $f(x) = \\dfrac{3}{x + 3} + 3$ and $g(x) = -x - 4$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
-     "marks": null,
-     "subparts": [
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Write down the domain of $f$.",
-       "marks": 1,
-       "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne -3"
-       ],
-       "suffix": "1"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of B.",
-       "marks": 1,
-       "memo_steps": [
-        "B = (0;\\ 4)"
-       ],
-       "suffix": "2"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of A.",
-       "marks": 2,
-       "memo_steps": [
-        "A = (-4;\\ 0)"
-       ],
-       "suffix": "3"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
-       "marks": 2,
-       "memo_steps": [
-        "h(x) = x + 6"
-       ],
-       "suffix": "4"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
-       "marks": 3,
-       "memo_steps": [
-        "y = -5 + 6 = 1 \\;\\Rightarrow\\; (-5;\\ 1)"
-       ],
-       "suffix": "5"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
-       "marks": 3,
-       "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad x \\le -4 \\text{ or } -3 < x \\le 0"
-       ],
-       "suffix": "6"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 98 square units.",
-       "marks": 4,
-       "memo_steps": [
-        "k = -18 \\text{ or } k = 10"
-       ],
-       "suffix": "7"
-      }
-     ],
-     "worked_steps": []
-    },
-    "params": {
-     "a": 3,
-     "a_x": -4,
-     "area": 98,
-     "b_y": 4,
-     "d": 14,
-     "domain_set": "Union(Interval.open(-oo, -3), Interval.open(-3, oo))",
-     "f_expr": "3 + 3/(x + 3)",
-     "f_plus_g_set": "Union(Interval(-oo, -4), Interval.Lopen(-3, 0))",
-     "g_expr": "-x - 4",
-     "g_slope": "-1",
-     "gh_x": -5,
-     "gh_y": 1,
-     "h_expr": "x + 6",
-     "k_set": "frozenset({10, -18})",
-     "p": 3,
-     "q": 3,
-     "t": 6
-    },
-    "verifier_steps": [
-     {
-      "kind": "set_solution",
-      "marks_possible": 1,
-      "param_key": "domain_set"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "b_y"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "a_x"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "h_expr"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "gh_x"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "gh_y"
-     },
-     {
-      "kind": "set_solution",
-      "marks_possible": 2,
-      "param_key": "f_plus_g_set"
-     },
-     {
-      "kind": "set_equality",
-      "marks_possible": 1,
-      "param_key": "k_set"
-     }
-    ]
-   },
-   "22": {
-    "canonicals": [
-     "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
-     "12",
-     "3",
-     "x + 3",
-     "5",
-     "8",
-     "Union(Interval.Ropen(0, 1), Interval(3, oo))",
-     "frozenset({-6, 12})"
-    ],
-    "card": {
-     "display_math": "f(x) = \\dfrac{-8}{x - 1} + 4 \\qquad g(x) = 4x - 12",
-     "graph_svg": "8bbf4326fae5aae9",
-     "instruction": "The graphs of $f(x) = \\dfrac{-8}{x - 1} + 4$ and $g(x) = 4x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
-     "marks": null,
-     "subparts": [
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Write down the domain of $f$.",
-       "marks": 1,
-       "memo_steps": [
-        "x - 1 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne 1"
-       ],
-       "suffix": "1"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of B.",
-       "marks": 1,
-       "memo_steps": [
-        "f(0) = \\dfrac{-8}{0 - 1} + 4 = 12",
-        "B = (0;\\ 12)"
-       ],
-       "suffix": "2"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of A.",
-       "marks": 2,
-       "memo_steps": [
-        "\\dfrac{-8}{x - 1} + 4 = 0",
-        "\\dfrac{-8}{x - 1} = -4",
-        "x - 1 = 2 \\;\\Rightarrow\\; x = 3",
-        "A = (3;\\ 0)"
-       ],
-       "suffix": "3"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
-       "marks": 2,
-       "memo_steps": [
-        "M = (1;\\ 4)",
-        "y = x + c:\\quad 4 = 1 + c \\;\\Rightarrow\\; c = 3",
-        "h(x) = x + 3"
-       ],
-       "suffix": "4"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
-       "marks": 3,
-       "memo_steps": [
-        "4x - 12 = x + 3",
-        "3x = 15",
-        "x = 5",
-        "y = 5 + 3 = 8 \\;\\Rightarrow\\; (5;\\ 8)"
-       ],
-       "suffix": "5"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
-       "marks": 3,
-       "memo_steps": [
-        "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = -4x + 12:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad 0 \\le x < 1 \\text{ or } x \\ge 3"
-       ],
-       "suffix": "6"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 162 square units.",
-       "marks": 4,
-       "memo_steps": [
-        "AD = \\lvert k - 3 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 4\\lvert k - 3 \\rvert",
-        "\\tfrac{1}{2} \\cdot 4(k - 3)^2 = 162",
-        "(k - 3)^2 = 81 \\;\\Rightarrow\\; k - 3 = \\pm 9",
-        "k = -6 \\text{ or } k = 12"
-       ],
-       "suffix": "7"
-      }
-     ],
-     "worked_steps": []
-    },
-    "card_short": {
-     "display_math": "f(x) = \\dfrac{-8}{x - 1} + 4 \\qquad g(x) = 4x - 12",
-     "graph_svg": "8bbf4326fae5aae9",
-     "instruction": "The graphs of $f(x) = \\dfrac{-8}{x - 1} + 4$ and $g(x) = 4x - 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
-     "marks": null,
-     "subparts": [
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Write down the domain of $f$.",
-       "marks": 1,
-       "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne 1"
-       ],
-       "suffix": "1"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of B.",
-       "marks": 1,
-       "memo_steps": [
-        "B = (0;\\ 12)"
-       ],
-       "suffix": "2"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of A.",
-       "marks": 2,
-       "memo_steps": [
-        "A = (3;\\ 0)"
-       ],
-       "suffix": "3"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
-       "marks": 2,
-       "memo_steps": [
-        "h(x) = x + 3"
-       ],
-       "suffix": "4"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
-       "marks": 3,
-       "memo_steps": [
-        "y = 5 + 3 = 8 \\;\\Rightarrow\\; (5;\\ 8)"
-       ],
-       "suffix": "5"
-      },
-      {
-       "auto_marks": 2,
-       "display_math": "",
-       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
-       "marks": 3,
-       "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad 0 \\le x < 1 \\text{ or } x \\ge 3"
-       ],
-       "suffix": "6"
-      },
-      {
-       "auto_marks": 1,
-       "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 162 square units.",
-       "marks": 4,
-       "memo_steps": [
-        "k = -6 \\text{ or } k = 12"
-       ],
-       "suffix": "7"
-      }
-     ],
-     "worked_steps": []
-    },
-    "params": {
-     "a": -8,
-     "a_x": 3,
-     "area": 162,
-     "b_y": 12,
-     "d": 9,
-     "domain_set": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
-     "f_expr": "4 - 8/(x - 1)",
-     "f_plus_g_set": "Union(Interval.Ropen(0, 1), Interval(3, oo))",
-     "g_expr": "4*x - 12",
-     "g_slope": "4",
-     "gh_x": 5,
-     "gh_y": 8,
-     "h_expr": "x + 3",
-     "k_set": "frozenset({-6, 12})",
-     "p": -1,
-     "q": 4,
-     "t": 3
-    },
-    "verifier_steps": [
-     {
-      "kind": "set_solution",
-      "marks_possible": 1,
-      "param_key": "domain_set"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "b_y"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "a_x"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "h_expr"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "gh_x"
-     },
-     {
-      "kind": "symbolic_equality",
-      "marks_possible": 1,
-      "param_key": "gh_y"
-     },
-     {
-      "kind": "set_solution",
-      "marks_possible": 2,
-      "param_key": "f_plus_g_set"
-     },
-     {
-      "kind": "set_equality",
-      "marks_possible": 1,
-      "param_key": "k_set"
-     }
-    ]
-   },
-   "23": {
-    "canonicals": [
      "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
      "-12",
      "-3",
@@ -56603,7 +55867,7 @@
      "-5",
      "-8",
      "Union(Interval.Ropen(-3, -1), Interval(0, oo))",
-     "frozenset({-7, 1})"
+     "frozenset({-13, 7})"
     ],
     "card": {
      "display_math": "f(x) = \\dfrac{-8}{x + 1} - 4 \\qquad g(x) = 4x + 12",
@@ -56686,13 +55950,13 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 32 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 200 square units.",
        "marks": 4,
        "memo_steps": [
         "AD = \\lvert k + 3 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 4\\lvert k + 3 \\rvert",
-        "\\tfrac{1}{2} \\cdot 4(k + 3)^2 = 32",
-        "(k + 3)^2 = 16 \\;\\Rightarrow\\; k + 3 = \\pm 4",
-        "k = -7 \\text{ or } k = 1"
+        "\\tfrac{1}{2} \\cdot 4(k + 3)^2 = 200",
+        "(k + 3)^2 = 100 \\;\\Rightarrow\\; k + 3 = \\pm 10",
+        "k = -13 \\text{ or } k = 7"
        ],
        "suffix": "7"
       }
@@ -56768,10 +56032,10 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 32 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 200 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -7 \\text{ or } k = 1"
+        "k = -13 \\text{ or } k = 7"
        ],
        "suffix": "7"
       }
@@ -56781,9 +56045,9 @@
     "params": {
      "a": -8,
      "a_x": -3,
-     "area": 32,
+     "area": 200,
      "b_y": -12,
-     "d": 4,
+     "d": 10,
      "domain_set": "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
      "f_expr": "-4 - 8/(x + 1)",
      "f_plus_g_set": "Union(Interval.Ropen(-3, -1), Interval(0, oo))",
@@ -56792,7 +56056,7 @@
      "gh_x": -5,
      "gh_y": -8,
      "h_expr": "x - 3",
-     "k_set": "frozenset({-7, 1})",
+     "k_set": "frozenset({-13, 7})",
      "p": 1,
      "q": -4,
      "t": -3
@@ -56840,21 +56104,21 @@
      }
     ]
    },
-   "24": {
+   "21": {
     "canonicals": [
-     "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
-     "-3",
-     "-2",
+     "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+     "-4",
+     "4",
      "x - 2",
-     "-10",
-     "-12",
-     "Union(Interval.Lopen(-4, -2), Interval(0, oo))",
-     "frozenset({-22, 18})"
+     "3",
+     "1",
+     "Union(Interval(-oo, 0), Interval.Lopen(1, 4))",
+     "frozenset({18, -10})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{12}{x + 4} - 6 \\qquad g(x) = \\frac{3}{2}x + 3",
-     "graph_svg": "36b8d66dd92c9911",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 4} - 6$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{3}{x - 1} - 1 \\qquad g(x) = -x + 4",
+     "graph_svg": "5a50fe73eddeb007",
+     "instruction": "The graphs of $f(x) = \\dfrac{3}{x - 1} - 1$ and $g(x) = -x + 4$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -56863,8 +56127,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x + 4 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne -4"
+        "x - 1 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne 1"
        ],
        "suffix": "1"
       },
@@ -56874,8 +56138,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{12}{0 + 4} - 6 = -3",
-        "B = (0;\\ -3)"
+        "f(0) = \\dfrac{3}{0 - 1} - 1 = -4",
+        "B = (0;\\ -4)"
        ],
        "suffix": "2"
       },
@@ -56885,10 +56149,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{12}{x + 4} - 6 = 0",
-        "\\dfrac{12}{x + 4} = 6",
-        "x + 4 = 2 \\;\\Rightarrow\\; x = -2",
-        "A = (-2;\\ 0)"
+        "\\dfrac{3}{x - 1} - 1 = 0",
+        "\\dfrac{3}{x - 1} = 1",
+        "x - 1 = 3 \\;\\Rightarrow\\; x = 4",
+        "A = (4;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -56898,8 +56162,8 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (-4;\\ -6)",
-        "y = x + c:\\quad -6 = -4 + c \\;\\Rightarrow\\; c = -2",
+        "M = (1;\\ -1)",
+        "y = x + c:\\quad -1 = 1 + c \\;\\Rightarrow\\; c = -2",
         "h(x) = x - 2"
        ],
        "suffix": "4"
@@ -56910,10 +56174,750 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "\\frac{3}{2}x + 3 = x - 2",
-        "\\frac{1}{2}x = -5",
-        "x = -10",
-        "y = -10 - 2 = -12 \\;\\Rightarrow\\; (-10;\\ -12)"
+        "-x + 4 = x - 2",
+        "-2x = -6",
+        "x = 3",
+        "y = 3 - 2 = 1 \\;\\Rightarrow\\; (3;\\ 1)"
+       ],
+       "suffix": "5"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
+        "-g(x) = x - 4:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 1 < x \\le 4"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 98 square units.",
+       "marks": 4,
+       "memo_steps": [
+        "AD = \\lvert k - 4 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\lvert k - 4 \\rvert",
+        "\\tfrac{1}{2} (k - 4)^2 = 98",
+        "(k - 4)^2 = 196 \\;\\Rightarrow\\; k - 4 = \\pm 14",
+        "k = -10 \\text{ or } k = 18"
+       ],
+       "suffix": "7"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = \\dfrac{3}{x - 1} - 1 \\qquad g(x) = -x + 4",
+     "graph_svg": "5a50fe73eddeb007",
+     "instruction": "The graphs of $f(x) = \\dfrac{3}{x - 1} - 1$ and $g(x) = -x + 4$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the domain of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "x \\in \\mathbb{R},\\ x \\ne 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of B.",
+       "marks": 1,
+       "memo_steps": [
+        "B = (0;\\ -4)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of A.",
+       "marks": 2,
+       "memo_steps": [
+        "A = (4;\\ 0)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
+       "marks": 2,
+       "memo_steps": [
+        "h(x) = x - 2"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 3 - 2 = 1 \\;\\Rightarrow\\; (3;\\ 1)"
+       ],
+       "suffix": "5"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 1 < x \\le 4"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 98 square units.",
+       "marks": 4,
+       "memo_steps": [
+        "k = -10 \\text{ or } k = 18"
+       ],
+       "suffix": "7"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "a_x": 4,
+     "area": 98,
+     "b_y": -4,
+     "d": 14,
+     "domain_set": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+     "f_expr": "-1 + 3/(x - 1)",
+     "f_plus_g_set": "Union(Interval(-oo, 0), Interval.Lopen(1, 4))",
+     "g_expr": "4 - x",
+     "g_slope": "-1",
+     "gh_x": 3,
+     "gh_y": 1,
+     "h_expr": "x - 2",
+     "k_set": "frozenset({18, -10})",
+     "p": -1,
+     "q": -1,
+     "t": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "domain_set"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "b_y"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "h_expr"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "gh_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "gh_y"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "f_plus_g_set"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "k_set"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
+     "-12",
+     "-3",
+     "x - 3",
+     "-5",
+     "-8",
+     "Union(Interval.Ropen(-3, -1), Interval(0, oo))",
+     "frozenset({-12, 6})"
+    ],
+    "card": {
+     "display_math": "f(x) = \\dfrac{-8}{x + 1} - 4 \\qquad g(x) = 4x + 12",
+     "graph_svg": "d544fbd0d764c3cf",
+     "instruction": "The graphs of $f(x) = \\dfrac{-8}{x + 1} - 4$ and $g(x) = 4x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the domain of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "x + 1 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of B.",
+       "marks": 1,
+       "memo_steps": [
+        "f(0) = \\dfrac{-8}{0 + 1} - 4 = -12",
+        "B = (0;\\ -12)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of A.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{-8}{x + 1} - 4 = 0",
+        "\\dfrac{-8}{x + 1} = 4",
+        "x + 1 = -2 \\;\\Rightarrow\\; x = -3",
+        "A = (-3;\\ 0)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
+       "marks": 2,
+       "memo_steps": [
+        "M = (-1;\\ -4)",
+        "y = x + c:\\quad -4 = -1 + c \\;\\Rightarrow\\; c = -3",
+        "h(x) = x - 3"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
+       "marks": 3,
+       "memo_steps": [
+        "4x + 12 = x - 3",
+        "3x = -15",
+        "x = -5",
+        "y = -5 - 3 = -8 \\;\\Rightarrow\\; (-5;\\ -8)"
+       ],
+       "suffix": "5"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
+        "-g(x) = -4x - 12:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad -3 \\le x < -1 \\text{ or } x \\ge 0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 162 square units.",
+       "marks": 4,
+       "memo_steps": [
+        "AD = \\lvert k + 3 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 4\\lvert k + 3 \\rvert",
+        "\\tfrac{1}{2} \\cdot 4(k + 3)^2 = 162",
+        "(k + 3)^2 = 81 \\;\\Rightarrow\\; k + 3 = \\pm 9",
+        "k = -12 \\text{ or } k = 6"
+       ],
+       "suffix": "7"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = \\dfrac{-8}{x + 1} - 4 \\qquad g(x) = 4x + 12",
+     "graph_svg": "d544fbd0d764c3cf",
+     "instruction": "The graphs of $f(x) = \\dfrac{-8}{x + 1} - 4$ and $g(x) = 4x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the domain of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "x \\in \\mathbb{R},\\ x \\ne -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of B.",
+       "marks": 1,
+       "memo_steps": [
+        "B = (0;\\ -12)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of A.",
+       "marks": 2,
+       "memo_steps": [
+        "A = (-3;\\ 0)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
+       "marks": 2,
+       "memo_steps": [
+        "h(x) = x - 3"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
+       "marks": 3,
+       "memo_steps": [
+        "y = -5 - 3 = -8 \\;\\Rightarrow\\; (-5;\\ -8)"
+       ],
+       "suffix": "5"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "f \\text{ on or above } {-g}:\\quad -3 \\le x < -1 \\text{ or } x \\ge 0"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 162 square units.",
+       "marks": 4,
+       "memo_steps": [
+        "k = -12 \\text{ or } k = 6"
+       ],
+       "suffix": "7"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -8,
+     "a_x": -3,
+     "area": 162,
+     "b_y": -12,
+     "d": 9,
+     "domain_set": "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
+     "f_expr": "-4 - 8/(x + 1)",
+     "f_plus_g_set": "Union(Interval.Ropen(-3, -1), Interval(0, oo))",
+     "g_expr": "4*x + 12",
+     "g_slope": "4",
+     "gh_x": -5,
+     "gh_y": -8,
+     "h_expr": "x - 3",
+     "k_set": "frozenset({-12, 6})",
+     "p": 1,
+     "q": -4,
+     "t": -3
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "domain_set"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "b_y"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "h_expr"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "gh_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "gh_y"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "f_plus_g_set"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "k_set"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+     "-12",
+     "-3",
+     "x + 3",
+     "-3",
+     "0",
+     "Union(Interval(-3, 0), Interval.open(1, oo))",
+     "frozenset({-7, 1})"
+    ],
+    "card": {
+     "display_math": "f(x) = \\dfrac{16}{x - 1} + 4 \\qquad g(x) = 4x + 12",
+     "graph_svg": "51935ea55e299d0b",
+     "instruction": "The graphs of $f(x) = \\dfrac{16}{x - 1} + 4$ and $g(x) = 4x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the domain of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "x - 1 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of B.",
+       "marks": 1,
+       "memo_steps": [
+        "f(0) = \\dfrac{16}{0 - 1} + 4 = -12",
+        "B = (0;\\ -12)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of A.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{16}{x - 1} + 4 = 0",
+        "\\dfrac{16}{x - 1} = -4",
+        "x - 1 = -4 \\;\\Rightarrow\\; x = -3",
+        "A = (-3;\\ 0)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
+       "marks": 2,
+       "memo_steps": [
+        "M = (1;\\ 4)",
+        "y = x + c:\\quad 4 = 1 + c \\;\\Rightarrow\\; c = 3",
+        "h(x) = x + 3"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
+       "marks": 3,
+       "memo_steps": [
+        "4x + 12 = x + 3",
+        "3x = -9",
+        "x = -3",
+        "y = -3 + 3 = 0 \\;\\Rightarrow\\; (-3;\\ 0)",
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
+       ],
+       "suffix": "5"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
+        "-g(x) = -4x - 12:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad -3 \\le x \\le 0 \\text{ or } x > 1"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 32 square units.",
+       "marks": 4,
+       "memo_steps": [
+        "AD = \\lvert k + 3 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 4\\lvert k + 3 \\rvert",
+        "\\tfrac{1}{2} \\cdot 4(k + 3)^2 = 32",
+        "(k + 3)^2 = 16 \\;\\Rightarrow\\; k + 3 = \\pm 4",
+        "k = -7 \\text{ or } k = 1"
+       ],
+       "suffix": "7"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = \\dfrac{16}{x - 1} + 4 \\qquad g(x) = 4x + 12",
+     "graph_svg": "51935ea55e299d0b",
+     "instruction": "The graphs of $f(x) = \\dfrac{16}{x - 1} + 4$ and $g(x) = 4x + 12$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the domain of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "x \\in \\mathbb{R},\\ x \\ne 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of B.",
+       "marks": 1,
+       "memo_steps": [
+        "B = (0;\\ -12)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of A.",
+       "marks": 2,
+       "memo_steps": [
+        "A = (-3;\\ 0)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
+       "marks": 2,
+       "memo_steps": [
+        "h(x) = x + 3"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
+       ],
+       "suffix": "5"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "f \\text{ on or above } {-g}:\\quad -3 \\le x \\le 0 \\text{ or } x > 1"
+       ],
+       "suffix": "6"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 32 square units.",
+       "marks": 4,
+       "memo_steps": [
+        "k = -7 \\text{ or } k = 1"
+       ],
+       "suffix": "7"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 16,
+     "a_x": -3,
+     "area": 32,
+     "b_y": -12,
+     "d": 4,
+     "domain_set": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+     "f_expr": "4 + 16/(x - 1)",
+     "f_plus_g_set": "Union(Interval(-3, 0), Interval.open(1, oo))",
+     "g_expr": "4*x + 12",
+     "g_slope": "4",
+     "gh_x": -3,
+     "gh_y": 0,
+     "h_expr": "x + 3",
+     "k_set": "frozenset({-7, 1})",
+     "p": -1,
+     "q": 4,
+     "t": 3
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "domain_set"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "b_y"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "h_expr"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "gh_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "gh_y"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "f_plus_g_set"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "k_set"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+     "-3",
+     "-2",
+     "x + 2",
+     "-2",
+     "0",
+     "Union(Interval(-2, 0), Interval.open(4, oo))",
+     "frozenset({-22, 18})"
+    ],
+    "card": {
+     "display_math": "f(x) = \\dfrac{36}{x - 4} + 6 \\qquad g(x) = \\frac{3}{2}x + 3",
+     "graph_svg": "96c3d44c456d8072",
+     "instruction": "The graphs of $f(x) = \\dfrac{36}{x - 4} + 6$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the domain of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "x - 4 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of B.",
+       "marks": 1,
+       "memo_steps": [
+        "f(0) = \\dfrac{36}{0 - 4} + 6 = -3",
+        "B = (0;\\ -3)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of A.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{36}{x - 4} + 6 = 0",
+        "\\dfrac{36}{x - 4} = -6",
+        "x - 4 = -6 \\;\\Rightarrow\\; x = -2",
+        "A = (-2;\\ 0)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
+       "marks": 2,
+       "memo_steps": [
+        "M = (4;\\ 6)",
+        "y = x + c:\\quad 6 = 4 + c \\;\\Rightarrow\\; c = 2",
+        "h(x) = x + 2"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{3}{2}x + 3 = x + 2",
+        "\\frac{1}{2}x = -1",
+        "x = -2",
+        "y = -2 + 2 = 0 \\;\\Rightarrow\\; (-2;\\ 0)",
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
        ],
        "suffix": "5"
       },
@@ -56925,7 +56929,7 @@
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
         "-g(x) = - \\frac{3}{2}x - 3:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad -4 < x \\le -2 \\text{ or } x \\ge 0"
+        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 4"
        ],
        "suffix": "6"
       },
@@ -56946,9 +56950,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{12}{x + 4} - 6 \\qquad g(x) = \\frac{3}{2}x + 3",
-     "graph_svg": "36b8d66dd92c9911",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 4} - 6$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{36}{x - 4} + 6 \\qquad g(x) = \\frac{3}{2}x + 3",
+     "graph_svg": "96c3d44c456d8072",
+     "instruction": "The graphs of $f(x) = \\dfrac{36}{x - 4} + 6$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -56957,7 +56961,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne -4"
+        "x \\in \\mathbb{R},\\ x \\ne 4"
        ],
        "suffix": "1"
       },
@@ -56987,7 +56991,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x - 2"
+        "h(x) = x + 2"
        ],
        "suffix": "4"
       },
@@ -56997,7 +57001,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = -10 - 2 = -12 \\;\\Rightarrow\\; (-10;\\ -12)"
+        "\\text{This is A: A lies on } g \\text{ and on } h \\text{.}"
        ],
        "suffix": "5"
       },
@@ -57007,7 +57011,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad -4 < x \\le -2 \\text{ or } x \\ge 0"
+        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 4"
        ],
        "suffix": "6"
       },
@@ -57025,23 +57029,23 @@
      "worked_steps": []
     },
     "params": {
-     "a": 12,
+     "a": 36,
      "a_x": -2,
      "area": 300,
      "b_y": -3,
      "d": 20,
-     "domain_set": "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
-     "f_expr": "-6 + 12/(x + 4)",
-     "f_plus_g_set": "Union(Interval.Lopen(-4, -2), Interval(0, oo))",
+     "domain_set": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+     "f_expr": "6 + 36/(x - 4)",
+     "f_plus_g_set": "Union(Interval(-2, 0), Interval.open(4, oo))",
      "g_expr": "3*x/2 + 3",
      "g_slope": "3/2",
-     "gh_x": -10,
-     "gh_y": -12,
-     "h_expr": "x - 2",
+     "gh_x": -2,
+     "gh_y": 0,
+     "h_expr": "x + 2",
      "k_set": "frozenset({-22, 18})",
-     "p": 4,
-     "q": -6,
-     "t": -2
+     "p": -4,
+     "q": 6,
+     "t": 2
     },
     "verifier_steps": [
      {
@@ -57334,19 +57338,19 @@
    },
    "26": {
     "canonicals": [
-     "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+     "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
      "-3",
      "-2",
-     "x + 1",
-     "-4",
-     "-3",
-     "Union(Interval(-2, 0), Interval.open(2, oo))",
+     "x - 2",
+     "-10",
+     "-12",
+     "Union(Interval.Lopen(-4, -2), Interval(0, oo))",
      "frozenset({-10, 6})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{12}{x - 2} + 3 \\qquad g(x) = \\frac{3}{2}x + 3",
-     "graph_svg": "4f0fee71a9586bb6",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x - 2} + 3$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{12}{x + 4} - 6 \\qquad g(x) = \\frac{3}{2}x + 3",
+     "graph_svg": "36b8d66dd92c9911",
+     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 4} - 6$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -57355,8 +57359,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x - 2 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne 2"
+        "x + 4 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne -4"
        ],
        "suffix": "1"
       },
@@ -57366,7 +57370,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{12}{0 - 2} + 3 = -3",
+        "f(0) = \\dfrac{12}{0 + 4} - 6 = -3",
         "B = (0;\\ -3)"
        ],
        "suffix": "2"
@@ -57377,9 +57381,9 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{12}{x - 2} + 3 = 0",
-        "\\dfrac{12}{x - 2} = -3",
-        "x - 2 = -4 \\;\\Rightarrow\\; x = -2",
+        "\\dfrac{12}{x + 4} - 6 = 0",
+        "\\dfrac{12}{x + 4} = 6",
+        "x + 4 = 2 \\;\\Rightarrow\\; x = -2",
         "A = (-2;\\ 0)"
        ],
        "suffix": "3"
@@ -57390,9 +57394,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (2;\\ 3)",
-        "y = x + c:\\quad 3 = 2 + c \\;\\Rightarrow\\; c = 1",
-        "h(x) = x + 1"
+        "M = (-4;\\ -6)",
+        "y = x + c:\\quad -6 = -4 + c \\;\\Rightarrow\\; c = -2",
+        "h(x) = x - 2"
        ],
        "suffix": "4"
       },
@@ -57402,10 +57406,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "\\frac{3}{2}x + 3 = x + 1",
-        "\\frac{1}{2}x = -2",
-        "x = -4",
-        "y = -4 + 1 = -3 \\;\\Rightarrow\\; (-4;\\ -3)"
+        "\\frac{3}{2}x + 3 = x - 2",
+        "\\frac{1}{2}x = -5",
+        "x = -10",
+        "y = -10 - 2 = -12 \\;\\Rightarrow\\; (-10;\\ -12)"
        ],
        "suffix": "5"
       },
@@ -57417,7 +57421,7 @@
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
         "-g(x) = - \\frac{3}{2}x - 3:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 2"
+        "f \\text{ on or above } {-g}:\\quad -4 < x \\le -2 \\text{ or } x \\ge 0"
        ],
        "suffix": "6"
       },
@@ -57438,9 +57442,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{12}{x - 2} + 3 \\qquad g(x) = \\frac{3}{2}x + 3",
-     "graph_svg": "4f0fee71a9586bb6",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x - 2} + 3$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{12}{x + 4} - 6 \\qquad g(x) = \\frac{3}{2}x + 3",
+     "graph_svg": "36b8d66dd92c9911",
+     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 4} - 6$ and $g(x) = \\frac{3}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -57449,7 +57453,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne 2"
+        "x \\in \\mathbb{R},\\ x \\ne -4"
        ],
        "suffix": "1"
       },
@@ -57479,7 +57483,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x + 1"
+        "h(x) = x - 2"
        ],
        "suffix": "4"
       },
@@ -57489,7 +57493,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = -4 + 1 = -3 \\;\\Rightarrow\\; (-4;\\ -3)"
+        "y = -10 - 2 = -12 \\;\\Rightarrow\\; (-10;\\ -12)"
        ],
        "suffix": "5"
       },
@@ -57499,7 +57503,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad -2 \\le x \\le 0 \\text{ or } x > 2"
+        "f \\text{ on or above } {-g}:\\quad -4 < x \\le -2 \\text{ or } x \\ge 0"
        ],
        "suffix": "6"
       },
@@ -57522,18 +57526,18 @@
      "area": 48,
      "b_y": -3,
      "d": 8,
-     "domain_set": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
-     "f_expr": "3 + 12/(x - 2)",
-     "f_plus_g_set": "Union(Interval(-2, 0), Interval.open(2, oo))",
+     "domain_set": "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
+     "f_expr": "-6 + 12/(x + 4)",
+     "f_plus_g_set": "Union(Interval.Lopen(-4, -2), Interval(0, oo))",
      "g_expr": "3*x/2 + 3",
      "g_slope": "3/2",
-     "gh_x": -4,
-     "gh_y": -3,
-     "h_expr": "x + 1",
+     "gh_x": -10,
+     "gh_y": -12,
+     "h_expr": "x - 2",
      "k_set": "frozenset({-10, 6})",
-     "p": -2,
-     "q": 3,
-     "t": 1
+     "p": 4,
+     "q": -6,
+     "t": -2
     },
     "verifier_steps": [
      {
@@ -58318,19 +58322,19 @@
    },
    "3": {
     "canonicals": [
-     "Union(Interval.open(-oo, -6), Interval.open(-6, oo))",
-     "6",
-     "-12",
-     "x + 9",
-     "-10",
-     "-1",
-     "Union(Interval(-oo, -12), Interval.Lopen(-6, 0))",
-     "frozenset({-6, -18})"
+     "Union(Interval.open(-oo, 6), Interval.open(6, oo))",
+     "-6",
+     "12",
+     "x - 9",
+     "10",
+     "1",
+     "Union(Interval(-oo, 0), Interval.Lopen(6, 12))",
+     "frozenset({-6, 30})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{18}{x + 6} + 3 \\qquad g(x) = - \\frac{1}{2}x - 6",
-     "graph_svg": "fa70d3a3bae63d9e",
-     "instruction": "The graphs of $f(x) = \\dfrac{18}{x + 6} + 3$ and $g(x) = - \\frac{1}{2}x - 6$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{18}{x - 6} - 3 \\qquad g(x) = - \\frac{1}{2}x + 6",
+     "graph_svg": "1a2db8278ee43545",
+     "instruction": "The graphs of $f(x) = \\dfrac{18}{x - 6} - 3$ and $g(x) = - \\frac{1}{2}x + 6$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -58339,8 +58343,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x + 6 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne -6"
+        "x - 6 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne 6"
        ],
        "suffix": "1"
       },
@@ -58350,8 +58354,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{18}{0 + 6} + 3 = 6",
-        "B = (0;\\ 6)"
+        "f(0) = \\dfrac{18}{0 - 6} - 3 = -6",
+        "B = (0;\\ -6)"
        ],
        "suffix": "2"
       },
@@ -58361,10 +58365,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{18}{x + 6} + 3 = 0",
-        "\\dfrac{18}{x + 6} = -3",
-        "x + 6 = -6 \\;\\Rightarrow\\; x = -12",
-        "A = (-12;\\ 0)"
+        "\\dfrac{18}{x - 6} - 3 = 0",
+        "\\dfrac{18}{x - 6} = 3",
+        "x - 6 = 6 \\;\\Rightarrow\\; x = 12",
+        "A = (12;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -58374,9 +58378,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (-6;\\ 3)",
-        "y = x + c:\\quad 3 = -6 + c \\;\\Rightarrow\\; c = 9",
-        "h(x) = x + 9"
+        "M = (6;\\ -3)",
+        "y = x + c:\\quad -3 = 6 + c \\;\\Rightarrow\\; c = -9",
+        "h(x) = x - 9"
        ],
        "suffix": "4"
       },
@@ -58386,10 +58390,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "- \\frac{1}{2}x - 6 = x + 9",
-        "- \\frac{3}{2}x = 15",
-        "x = -10",
-        "y = -10 + 9 = -1 \\;\\Rightarrow\\; (-10;\\ -1)"
+        "- \\frac{1}{2}x + 6 = x - 9",
+        "- \\frac{3}{2}x = -15",
+        "x = 10",
+        "y = 10 - 9 = 1 \\;\\Rightarrow\\; (10;\\ 1)"
        ],
        "suffix": "5"
       },
@@ -58400,21 +58404,21 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = \\frac{1}{2}x + 6:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad x \\le -12 \\text{ or } -6 < x \\le 0"
+        "-g(x) = \\frac{1}{2}x - 6:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 6 < x \\le 12"
        ],
        "suffix": "6"
       },
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 9 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 81 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k + 12 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k + 12 \\rvert",
-        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k + 12)^2 = 9",
-        "(k + 12)^2 = 36 \\;\\Rightarrow\\; k + 12 = \\pm 6",
-        "k = -18 \\text{ or } k = -6"
+        "AD = \\lvert k - 12 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k - 12 \\rvert",
+        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k - 12)^2 = 81",
+        "(k - 12)^2 = 324 \\;\\Rightarrow\\; k - 12 = \\pm 18",
+        "k = -6 \\text{ or } k = 30"
        ],
        "suffix": "7"
       }
@@ -58422,9 +58426,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{18}{x + 6} + 3 \\qquad g(x) = - \\frac{1}{2}x - 6",
-     "graph_svg": "fa70d3a3bae63d9e",
-     "instruction": "The graphs of $f(x) = \\dfrac{18}{x + 6} + 3$ and $g(x) = - \\frac{1}{2}x - 6$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{18}{x - 6} - 3 \\qquad g(x) = - \\frac{1}{2}x + 6",
+     "graph_svg": "1a2db8278ee43545",
+     "instruction": "The graphs of $f(x) = \\dfrac{18}{x - 6} - 3$ and $g(x) = - \\frac{1}{2}x + 6$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -58433,7 +58437,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne -6"
+        "x \\in \\mathbb{R},\\ x \\ne 6"
        ],
        "suffix": "1"
       },
@@ -58443,7 +58447,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ 6)"
+        "B = (0;\\ -6)"
        ],
        "suffix": "2"
       },
@@ -58453,7 +58457,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (-12;\\ 0)"
+        "A = (12;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -58463,7 +58467,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x + 9"
+        "h(x) = x - 9"
        ],
        "suffix": "4"
       },
@@ -58473,7 +58477,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = -10 + 9 = -1 \\;\\Rightarrow\\; (-10;\\ -1)"
+        "y = 10 - 9 = 1 \\;\\Rightarrow\\; (10;\\ 1)"
        ],
        "suffix": "5"
       },
@@ -58483,17 +58487,17 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad x \\le -12 \\text{ or } -6 < x \\le 0"
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 6 < x \\le 12"
        ],
        "suffix": "6"
       },
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 9 square units.",
+       "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 81 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -18 \\text{ or } k = -6"
+        "k = -6 \\text{ or } k = 30"
        ],
        "suffix": "7"
       }
@@ -58502,22 +58506,22 @@
     },
     "params": {
      "a": 18,
-     "a_x": -12,
-     "area": 9,
-     "b_y": 6,
-     "d": 6,
-     "domain_set": "Union(Interval.open(-oo, -6), Interval.open(-6, oo))",
-     "f_expr": "3 + 18/(x + 6)",
-     "f_plus_g_set": "Union(Interval(-oo, -12), Interval.Lopen(-6, 0))",
-     "g_expr": "-x/2 - 6",
+     "a_x": 12,
+     "area": 81,
+     "b_y": -6,
+     "d": 18,
+     "domain_set": "Union(Interval.open(-oo, 6), Interval.open(6, oo))",
+     "f_expr": "-3 + 18/(x - 6)",
+     "f_plus_g_set": "Union(Interval(-oo, 0), Interval.Lopen(6, 12))",
+     "g_expr": "6 - x/2",
      "g_slope": "-1/2",
-     "gh_x": -10,
-     "gh_y": -1,
-     "h_expr": "x + 9",
-     "k_set": "frozenset({-6, -18})",
-     "p": 6,
-     "q": 3,
-     "t": 9
+     "gh_x": 10,
+     "gh_y": 1,
+     "h_expr": "x - 9",
+     "k_set": "frozenset({-6, 30})",
+     "p": -6,
+     "q": -3,
+     "t": -9
     },
     "verifier_steps": [
      {
@@ -59056,19 +59060,19 @@
    },
    "6": {
     "canonicals": [
-     "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
-     "-10",
-     "-5",
-     "x + 2",
-     "-8",
-     "-6",
-     "Union(Interval(-5, 0), Interval.open(2, oo))",
-     "frozenset({-1, -9})"
+     "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+     "-2",
+     "-1",
+     "x + 3",
+     "1",
+     "4",
+     "Union(Interval(-1, 0), Interval.open(3, oo))",
+     "frozenset({3, -5})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{28}{x - 2} + 4 \\qquad g(x) = 2x + 10",
-     "graph_svg": "f42dbd495182dec3",
-     "instruction": "The graphs of $f(x) = \\dfrac{28}{x - 2} + 4$ and $g(x) = 2x + 10$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{24}{x - 3} + 6 \\qquad g(x) = 2x + 2",
+     "graph_svg": "9ed3af1431424c94",
+     "instruction": "The graphs of $f(x) = \\dfrac{24}{x - 3} + 6$ and $g(x) = 2x + 2$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -59077,8 +59081,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x - 2 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne 2"
+        "x - 3 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne 3"
        ],
        "suffix": "1"
       },
@@ -59088,8 +59092,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{28}{0 - 2} + 4 = -10",
-        "B = (0;\\ -10)"
+        "f(0) = \\dfrac{24}{0 - 3} + 6 = -2",
+        "B = (0;\\ -2)"
        ],
        "suffix": "2"
       },
@@ -59099,10 +59103,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{28}{x - 2} + 4 = 0",
-        "\\dfrac{28}{x - 2} = -4",
-        "x - 2 = -7 \\;\\Rightarrow\\; x = -5",
-        "A = (-5;\\ 0)"
+        "\\dfrac{24}{x - 3} + 6 = 0",
+        "\\dfrac{24}{x - 3} = -6",
+        "x - 3 = -4 \\;\\Rightarrow\\; x = -1",
+        "A = (-1;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -59112,9 +59116,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (2;\\ 4)",
-        "y = x + c:\\quad 4 = 2 + c \\;\\Rightarrow\\; c = 2",
-        "h(x) = x + 2"
+        "M = (3;\\ 6)",
+        "y = x + c:\\quad 6 = 3 + c \\;\\Rightarrow\\; c = 3",
+        "h(x) = x + 3"
        ],
        "suffix": "4"
       },
@@ -59124,10 +59128,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "2x + 10 = x + 2",
-        "1x = -8",
-        "x = -8",
-        "y = -8 + 2 = -6 \\;\\Rightarrow\\; (-8;\\ -6)"
+        "2x + 2 = x + 3",
+        "1x = 1",
+        "x = 1",
+        "y = 1 + 3 = 4 \\;\\Rightarrow\\; (1;\\ 4)"
        ],
        "suffix": "5"
       },
@@ -59138,8 +59142,8 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = -2x - 10:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad -5 \\le x \\le 0 \\text{ or } x > 2"
+        "-g(x) = -2x - 2:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad -1 \\le x \\le 0 \\text{ or } x > 3"
        ],
        "suffix": "6"
       },
@@ -59149,10 +59153,10 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 16 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k + 5 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 2\\lvert k + 5 \\rvert",
-        "\\tfrac{1}{2} \\cdot 2(k + 5)^2 = 16",
-        "(k + 5)^2 = 16 \\;\\Rightarrow\\; k + 5 = \\pm 4",
-        "k = -9 \\text{ or } k = -1"
+        "AD = \\lvert k + 1 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = 2\\lvert k + 1 \\rvert",
+        "\\tfrac{1}{2} \\cdot 2(k + 1)^2 = 16",
+        "(k + 1)^2 = 16 \\;\\Rightarrow\\; k + 1 = \\pm 4",
+        "k = -5 \\text{ or } k = 3"
        ],
        "suffix": "7"
       }
@@ -59160,9 +59164,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{28}{x - 2} + 4 \\qquad g(x) = 2x + 10",
-     "graph_svg": "f42dbd495182dec3",
-     "instruction": "The graphs of $f(x) = \\dfrac{28}{x - 2} + 4$ and $g(x) = 2x + 10$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{24}{x - 3} + 6 \\qquad g(x) = 2x + 2",
+     "graph_svg": "9ed3af1431424c94",
+     "instruction": "The graphs of $f(x) = \\dfrac{24}{x - 3} + 6$ and $g(x) = 2x + 2$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -59171,7 +59175,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne 2"
+        "x \\in \\mathbb{R},\\ x \\ne 3"
        ],
        "suffix": "1"
       },
@@ -59181,7 +59185,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ -10)"
+        "B = (0;\\ -2)"
        ],
        "suffix": "2"
       },
@@ -59191,7 +59195,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (-5;\\ 0)"
+        "A = (-1;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -59201,7 +59205,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x + 2"
+        "h(x) = x + 3"
        ],
        "suffix": "4"
       },
@@ -59211,7 +59215,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = -8 + 2 = -6 \\;\\Rightarrow\\; (-8;\\ -6)"
+        "y = 1 + 3 = 4 \\;\\Rightarrow\\; (1;\\ 4)"
        ],
        "suffix": "5"
       },
@@ -59221,7 +59225,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad -5 \\le x \\le 0 \\text{ or } x > 2"
+        "f \\text{ on or above } {-g}:\\quad -1 \\le x \\le 0 \\text{ or } x > 3"
        ],
        "suffix": "6"
       },
@@ -59231,7 +59235,7 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 16 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -9 \\text{ or } k = -1"
+        "k = -5 \\text{ or } k = 3"
        ],
        "suffix": "7"
       }
@@ -59239,23 +59243,23 @@
      "worked_steps": []
     },
     "params": {
-     "a": 28,
-     "a_x": -5,
+     "a": 24,
+     "a_x": -1,
      "area": 16,
-     "b_y": -10,
+     "b_y": -2,
      "d": 4,
-     "domain_set": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
-     "f_expr": "4 + 28/(x - 2)",
-     "f_plus_g_set": "Union(Interval(-5, 0), Interval.open(2, oo))",
-     "g_expr": "2*x + 10",
+     "domain_set": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+     "f_expr": "6 + 24/(x - 3)",
+     "f_plus_g_set": "Union(Interval(-1, 0), Interval.open(3, oo))",
+     "g_expr": "2*x + 2",
      "g_slope": "2",
-     "gh_x": -8,
-     "gh_y": -6,
-     "h_expr": "x + 2",
-     "k_set": "frozenset({-1, -9})",
-     "p": -2,
-     "q": 4,
-     "t": 2
+     "gh_x": 1,
+     "gh_y": 4,
+     "h_expr": "x + 3",
+     "k_set": "frozenset({3, -5})",
+     "p": -3,
+     "q": 6,
+     "t": 3
     },
     "verifier_steps": [
      {
@@ -59548,19 +59552,19 @@
    },
    "8": {
     "canonicals": [
-     "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
-     "3",
-     "-6",
-     "x + 3",
-     "-4",
-     "-1",
-     "Union(Interval(-oo, -6), Interval.Lopen(-2, 0))",
-     "frozenset({8, -20})"
+     "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+     "-3",
+     "6",
+     "x - 3",
+     "4",
+     "1",
+     "Union(Interval(-oo, 0), Interval.Lopen(2, 6))",
+     "frozenset({-8, 20})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{4}{x + 2} + 1 \\qquad g(x) = - \\frac{1}{2}x - 3",
-     "graph_svg": "ff9718d1f6fc59d0",
-     "instruction": "The graphs of $f(x) = \\dfrac{4}{x + 2} + 1$ and $g(x) = - \\frac{1}{2}x - 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{4}{x - 2} - 1 \\qquad g(x) = - \\frac{1}{2}x + 3",
+     "graph_svg": "34fe32ae6cba1a91",
+     "instruction": "The graphs of $f(x) = \\dfrac{4}{x - 2} - 1$ and $g(x) = - \\frac{1}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -59569,8 +59573,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x + 2 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne -2"
+        "x - 2 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne 2"
        ],
        "suffix": "1"
       },
@@ -59580,8 +59584,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{4}{0 + 2} + 1 = 3",
-        "B = (0;\\ 3)"
+        "f(0) = \\dfrac{4}{0 - 2} - 1 = -3",
+        "B = (0;\\ -3)"
        ],
        "suffix": "2"
       },
@@ -59591,10 +59595,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{4}{x + 2} + 1 = 0",
-        "\\dfrac{4}{x + 2} = -1",
-        "x + 2 = -4 \\;\\Rightarrow\\; x = -6",
-        "A = (-6;\\ 0)"
+        "\\dfrac{4}{x - 2} - 1 = 0",
+        "\\dfrac{4}{x - 2} = 1",
+        "x - 2 = 4 \\;\\Rightarrow\\; x = 6",
+        "A = (6;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -59604,9 +59608,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (-2;\\ 1)",
-        "y = x + c:\\quad 1 = -2 + c \\;\\Rightarrow\\; c = 3",
-        "h(x) = x + 3"
+        "M = (2;\\ -1)",
+        "y = x + c:\\quad -1 = 2 + c \\;\\Rightarrow\\; c = -3",
+        "h(x) = x - 3"
        ],
        "suffix": "4"
       },
@@ -59616,10 +59620,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "- \\frac{1}{2}x - 3 = x + 3",
-        "- \\frac{3}{2}x = 6",
-        "x = -4",
-        "y = -4 + 3 = -1 \\;\\Rightarrow\\; (-4;\\ -1)"
+        "- \\frac{1}{2}x + 3 = x - 3",
+        "- \\frac{3}{2}x = -6",
+        "x = 4",
+        "y = 4 - 3 = 1 \\;\\Rightarrow\\; (4;\\ 1)"
        ],
        "suffix": "5"
       },
@@ -59630,8 +59634,8 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = \\frac{1}{2}x + 3:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad x \\le -6 \\text{ or } -2 < x \\le 0"
+        "-g(x) = \\frac{1}{2}x - 3:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 2 < x \\le 6"
        ],
        "suffix": "6"
       },
@@ -59641,10 +59645,10 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 49 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k + 6 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k + 6 \\rvert",
-        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k + 6)^2 = 49",
-        "(k + 6)^2 = 196 \\;\\Rightarrow\\; k + 6 = \\pm 14",
-        "k = -20 \\text{ or } k = 8"
+        "AD = \\lvert k - 6 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k - 6 \\rvert",
+        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k - 6)^2 = 49",
+        "(k - 6)^2 = 196 \\;\\Rightarrow\\; k - 6 = \\pm 14",
+        "k = -8 \\text{ or } k = 20"
        ],
        "suffix": "7"
       }
@@ -59652,9 +59656,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{4}{x + 2} + 1 \\qquad g(x) = - \\frac{1}{2}x - 3",
-     "graph_svg": "ff9718d1f6fc59d0",
-     "instruction": "The graphs of $f(x) = \\dfrac{4}{x + 2} + 1$ and $g(x) = - \\frac{1}{2}x - 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{4}{x - 2} - 1 \\qquad g(x) = - \\frac{1}{2}x + 3",
+     "graph_svg": "34fe32ae6cba1a91",
+     "instruction": "The graphs of $f(x) = \\dfrac{4}{x - 2} - 1$ and $g(x) = - \\frac{1}{2}x + 3$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -59663,7 +59667,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne -2"
+        "x \\in \\mathbb{R},\\ x \\ne 2"
        ],
        "suffix": "1"
       },
@@ -59673,7 +59677,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ 3)"
+        "B = (0;\\ -3)"
        ],
        "suffix": "2"
       },
@@ -59683,7 +59687,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (-6;\\ 0)"
+        "A = (6;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -59693,7 +59697,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x + 3"
+        "h(x) = x - 3"
        ],
        "suffix": "4"
       },
@@ -59703,7 +59707,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = -4 + 3 = -1 \\;\\Rightarrow\\; (-4;\\ -1)"
+        "y = 4 - 3 = 1 \\;\\Rightarrow\\; (4;\\ 1)"
        ],
        "suffix": "5"
       },
@@ -59713,7 +59717,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad x \\le -6 \\text{ or } -2 < x \\le 0"
+        "f \\text{ on or above } {-g}:\\quad x \\le 0 \\text{ or } 2 < x \\le 6"
        ],
        "suffix": "6"
       },
@@ -59723,7 +59727,7 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 49 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -20 \\text{ or } k = 8"
+        "k = -8 \\text{ or } k = 20"
        ],
        "suffix": "7"
       }
@@ -59732,22 +59736,22 @@
     },
     "params": {
      "a": 4,
-     "a_x": -6,
+     "a_x": 6,
      "area": 49,
-     "b_y": 3,
+     "b_y": -3,
      "d": 14,
-     "domain_set": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
-     "f_expr": "1 + 4/(x + 2)",
-     "f_plus_g_set": "Union(Interval(-oo, -6), Interval.Lopen(-2, 0))",
-     "g_expr": "-x/2 - 3",
+     "domain_set": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+     "f_expr": "-1 + 4/(x - 2)",
+     "f_plus_g_set": "Union(Interval(-oo, 0), Interval.Lopen(2, 6))",
+     "g_expr": "3 - x/2",
      "g_slope": "-1/2",
-     "gh_x": -4,
-     "gh_y": -1,
-     "h_expr": "x + 3",
-     "k_set": "frozenset({8, -20})",
-     "p": 2,
-     "q": 1,
-     "t": 3
+     "gh_x": 4,
+     "gh_y": 1,
+     "h_expr": "x - 3",
+     "k_set": "frozenset({-8, 20})",
+     "p": -2,
+     "q": -1,
+     "t": -3
     },
     "verifier_steps": [
      {
@@ -59794,19 +59798,19 @@
    },
    "9": {
     "canonicals": [
-     "Union(Interval.open(-oo, -6), Interval.open(-6, oo))",
-     "-1",
-     "-2",
-     "x + 3",
-     "-4",
-     "-1",
-     "Union(Interval.Lopen(-6, -2), Interval(0, oo))",
-     "frozenset({-14, 10})"
+     "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+     "5",
+     "10",
+     "x + 1",
+     "-12",
+     "-11",
+     "Union(Interval.Lopen(-2, 0), Interval(10, oo))",
+     "frozenset({-2, 22})"
     ],
     "card": {
-     "display_math": "f(x) = \\dfrac{12}{x + 6} - 3 \\qquad g(x) = \\frac{1}{2}x + 1",
-     "graph_svg": "1fc5678f898e3362",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 6} - 3$ and $g(x) = \\frac{1}{2}x + 1$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{12}{x + 2} - 1 \\qquad g(x) = \\frac{1}{2}x - 5",
+     "graph_svg": "a47b41452596bb4d",
+     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 2} - 1$ and $g(x) = \\frac{1}{2}x - 5$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -59815,8 +59819,8 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x + 6 \\ne 0",
-        "x \\in \\mathbb{R},\\ x \\ne -6"
+        "x + 2 \\ne 0",
+        "x \\in \\mathbb{R},\\ x \\ne -2"
        ],
        "suffix": "1"
       },
@@ -59826,8 +59830,8 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "f(0) = \\dfrac{12}{0 + 6} - 3 = -1",
-        "B = (0;\\ -1)"
+        "f(0) = \\dfrac{12}{0 + 2} - 1 = 5",
+        "B = (0;\\ 5)"
        ],
        "suffix": "2"
       },
@@ -59837,10 +59841,10 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "\\dfrac{12}{x + 6} - 3 = 0",
-        "\\dfrac{12}{x + 6} = 3",
-        "x + 6 = 4 \\;\\Rightarrow\\; x = -2",
-        "A = (-2;\\ 0)"
+        "\\dfrac{12}{x + 2} - 1 = 0",
+        "\\dfrac{12}{x + 2} = 1",
+        "x + 2 = 12 \\;\\Rightarrow\\; x = 10",
+        "A = (10;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -59850,9 +59854,9 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "M = (-6;\\ -3)",
-        "y = x + c:\\quad -3 = -6 + c \\;\\Rightarrow\\; c = 3",
-        "h(x) = x + 3"
+        "M = (-2;\\ -1)",
+        "y = x + c:\\quad -1 = -2 + c \\;\\Rightarrow\\; c = 1",
+        "h(x) = x + 1"
        ],
        "suffix": "4"
       },
@@ -59862,10 +59866,10 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "\\frac{1}{2}x + 1 = x + 3",
-        "- \\frac{1}{2}x = 2",
-        "x = -4",
-        "y = -4 + 3 = -1 \\;\\Rightarrow\\; (-4;\\ -1)"
+        "\\frac{1}{2}x - 5 = x + 1",
+        "- \\frac{1}{2}x = 6",
+        "x = -12",
+        "y = -12 + 1 = -11 \\;\\Rightarrow\\; (-12;\\ -11)"
        ],
        "suffix": "5"
       },
@@ -59876,8 +59880,8 @@
        "marks": 3,
        "memo_steps": [
         "f(x) + g(x) \\ge 0 \\iff f(x) \\ge -g(x)",
-        "-g(x) = - \\frac{1}{2}x - 1:\\ \\text{the line through A and B}",
-        "f \\text{ on or above } {-g}:\\quad -6 < x \\le -2 \\text{ or } x \\ge 0"
+        "-g(x) = - \\frac{1}{2}x + 5:\\ \\text{the line through A and B}",
+        "f \\text{ on or above } {-g}:\\quad -2 < x \\le 0 \\text{ or } x \\ge 10"
        ],
        "suffix": "6"
       },
@@ -59887,10 +59891,10 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 36 square units.",
        "marks": 4,
        "memo_steps": [
-        "AD = \\lvert k + 2 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k + 2 \\rvert",
-        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k + 2)^2 = 36",
-        "(k + 2)^2 = 144 \\;\\Rightarrow\\; k + 2 = \\pm 12",
-        "k = -14 \\text{ or } k = 10"
+        "AD = \\lvert k - 10 \\rvert,\\quad \\text{height} = \\lvert g(k) \\rvert = \\frac{1}{2}\\lvert k - 10 \\rvert",
+        "\\tfrac{1}{2} \\cdot \\frac{1}{2}(k - 10)^2 = 36",
+        "(k - 10)^2 = 144 \\;\\Rightarrow\\; k - 10 = \\pm 12",
+        "k = -2 \\text{ or } k = 22"
        ],
        "suffix": "7"
       }
@@ -59898,9 +59902,9 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "f(x) = \\dfrac{12}{x + 6} - 3 \\qquad g(x) = \\frac{1}{2}x + 1",
-     "graph_svg": "1fc5678f898e3362",
-     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 6} - 3$ and $g(x) = \\frac{1}{2}x + 1$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
+     "display_math": "f(x) = \\dfrac{12}{x + 2} - 1 \\qquad g(x) = \\frac{1}{2}x - 5",
+     "graph_svg": "a47b41452596bb4d",
+     "instruction": "The graphs of $f(x) = \\dfrac{12}{x + 2} - 1$ and $g(x) = \\frac{1}{2}x - 5$ are drawn below. A is the $x$-intercept of $f$ and B is its $y$-intercept. The line $g$ passes through A.",
      "marks": null,
      "subparts": [
       {
@@ -59909,7 +59913,7 @@
        "instruction": "Write down the domain of $f$.",
        "marks": 1,
        "memo_steps": [
-        "x \\in \\mathbb{R},\\ x \\ne -6"
+        "x \\in \\mathbb{R},\\ x \\ne -2"
        ],
        "suffix": "1"
       },
@@ -59919,7 +59923,7 @@
        "instruction": "Calculate the coordinates of B.",
        "marks": 1,
        "memo_steps": [
-        "B = (0;\\ -1)"
+        "B = (0;\\ 5)"
        ],
        "suffix": "2"
       },
@@ -59929,7 +59933,7 @@
        "instruction": "Calculate the coordinates of A.",
        "marks": 2,
        "memo_steps": [
-        "A = (-2;\\ 0)"
+        "A = (10;\\ 0)"
        ],
        "suffix": "3"
       },
@@ -59939,7 +59943,7 @@
        "instruction": "$h$ is the axis of symmetry of $f$ with a positive gradient. Determine the equation of $h$ in the form $h(x) = \\ldots$",
        "marks": 2,
        "memo_steps": [
-        "h(x) = x + 3"
+        "h(x) = x + 1"
        ],
        "suffix": "4"
       },
@@ -59949,7 +59953,7 @@
        "instruction": "Calculate the coordinates of the point where $g$ and $h$ intersect.",
        "marks": 3,
        "memo_steps": [
-        "y = -4 + 3 = -1 \\;\\Rightarrow\\; (-4;\\ -1)"
+        "y = -12 + 1 = -11 \\;\\Rightarrow\\; (-12;\\ -11)"
        ],
        "suffix": "5"
       },
@@ -59959,7 +59963,7 @@
        "instruction": "Use the graphs to determine the values of $x$ for which $f(x) + g(x) \\ge 0$.",
        "marks": 3,
        "memo_steps": [
-        "f \\text{ on or above } {-g}:\\quad -6 < x \\le -2 \\text{ or } x \\ge 0"
+        "f \\text{ on or above } {-g}:\\quad -2 < x \\le 0 \\text{ or } x \\ge 10"
        ],
        "suffix": "6"
       },
@@ -59969,7 +59973,7 @@
        "instruction": "A right-angled triangle has vertices A and D($k$; 0), its right angle at D and its third vertex on $g$. Calculate the values of $k$ for which its area is 36 square units.",
        "marks": 4,
        "memo_steps": [
-        "k = -14 \\text{ or } k = 10"
+        "k = -2 \\text{ or } k = 22"
        ],
        "suffix": "7"
       }
@@ -59978,22 +59982,22 @@
     },
     "params": {
      "a": 12,
-     "a_x": -2,
+     "a_x": 10,
      "area": 36,
-     "b_y": -1,
+     "b_y": 5,
      "d": 12,
-     "domain_set": "Union(Interval.open(-oo, -6), Interval.open(-6, oo))",
-     "f_expr": "-3 + 12/(x + 6)",
-     "f_plus_g_set": "Union(Interval.Lopen(-6, -2), Interval(0, oo))",
-     "g_expr": "x/2 + 1",
+     "domain_set": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+     "f_expr": "-1 + 12/(x + 2)",
+     "f_plus_g_set": "Union(Interval.Lopen(-2, 0), Interval(10, oo))",
+     "g_expr": "x/2 - 5",
      "g_slope": "1/2",
-     "gh_x": -4,
-     "gh_y": -1,
-     "h_expr": "x + 3",
-     "k_set": "frozenset({-14, 10})",
-     "p": 6,
-     "q": -3,
-     "t": 3
+     "gh_x": -12,
+     "gh_y": -11,
+     "h_expr": "x + 1",
+     "k_set": "frozenset({-2, 22})",
+     "p": 2,
+     "q": -1,
+     "t": 1
     },
     "verifier_steps": [
      {

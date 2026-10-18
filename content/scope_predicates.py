@@ -1771,8 +1771,8 @@ def hyperbola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     - f has one whole x-intercept A and a whole y-intercept B, neither at O;
     - g passes through A and through B's mirror (0; −y_B), so −g is the line AB
       and f + g ≥ 0 can be read off f and −g;
-    - g is not parallel to h(x) = x + p + q, and meets it at a lattice point
-      other than A;
+    - g is not parallel to h(x) = x + p + q, and meets it at a lattice point (A
+      itself is allowed: a coincidence, not an ill-posed question);
     - A, B and that point are within the printable scale;
     - k_area's two k sit d either side of A with |m|d²/2 the printed area.
     """
@@ -1796,8 +1796,6 @@ def hyperbola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     gh_x = sympy.solve(sympy.Eq(g, x + t), x)[0]
     if not gh_x.is_integer:
         reasons.append(f"g meets h at x = {gh_x}, not a lattice point")
-    if gh_x == xa:
-        reasons.append("g meets h at A, which 5.2.2 already found")
     if max(abs(xa), abs(yb), abs(gh_x), abs(gh_x + t)) > _HL_LIMIT:
         reasons.append(f"A, B or g ∩ h is beyond ±{_HL_LIMIT}")
     lo, hi = sorted(p["k_set"])
