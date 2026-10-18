@@ -130,10 +130,10 @@ _REVIEWED: dict[str, Verdict] = {
         work="set up f(0) = −2 and f(3) = 5 from the two given points; the graded "
         "values are p and q, the equations behind them are the method",
     ),
-    # the same card part as 2025 P1 6.1, at the same split
-    "2026_mj_p1 4.6": Verdict(
+    "2026_mj_p1 4.7": Verdict(
         hollow=False,
-        work="set up the two equations from the given points and solve for p and q",
+        work="state the reason (one y for every x); the memo line is the answer, "
+        "there is no working behind it to show",
     ),
     "2026_mj_p2 1.2": Verdict(
         hollow=False,

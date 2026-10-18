@@ -2809,25 +2809,26 @@ _MJ2026_P1 = PaperSpec(
             problem_id="geo_series_infinite",
             auto_marks=2,
         ),
-        # Question 4. The source's stem is a parabola and an exponential sharing a
-        # point (the TP of g lies on f's asymptote). No compound has both. 4.3 is the
-        # parabola's roots, filled flat; STAND-IN (given) 4.5–4.6 is the exponential
-        # card, whose shift and base come from two points where the source's come
-        # from the shared asymptote and a vertical distance. 4.1 (TP), 4.2
-        # (increasing), 4.4 (k for two positive roots), 4.7 (why a function), 4.8
-        # (a log inverse) and 4.9 (sketch) are out.
-        PaperSlot(
-            "4.3",
-            3,
-            "parabola — the x-intercepts",
-            problem_id="quadratic_factor",
-        ),
+        # Question 4 — parabola_and_exponential, built for it (2026-10-18): the whole
+        # question. 4.2 asks "increasing" or "decreasing" by the draw, and 4.4's
+        # "positive roots" turns "negative" when D is left of the y-axis. 4.7 (a
+        # reason) and 4.9 (a sketch) are hand-marked throughout.
         PaperSlot(
             "4",
-            5,
-            "exponential — range, then base and vertical shift",
-            problem_id="exponential_inverse",
-            parts=(PartPick("range", suffix="5"), PartPick("p_q", suffix="6")),
+            21,
+            "parabola and exponential — D on the asymptote, DT, a log inverse",
+            problem_id="parabola_and_exponential",
+            parts=(
+                PartPick("turning_point", suffix="1"),
+                PartPick("monotone", suffix="2"),
+                PartPick("roots", suffix="3"),
+                PartPick("k_roots", suffix="4"),
+                PartPick("range", suffix="5"),
+                PartPick("base_q", suffix="6"),
+                PartPick("is_function", suffix="7"),
+                PartPick("h_inverse", suffix="8"),
+                PartPick("sketch", suffix="9"),
+            ),
         ),
         # Question 5 — hyperbola_and_line, built for it (2026-10-17): the whole
         # question. 5.6 says where the right angle is (at D); the source leaves it

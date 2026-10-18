@@ -40,6 +40,7 @@ COMPOUND_IDS = (
     "hyperbola_from_features",
     "parabola_properties",
     "parabola_and_line",
+    "parabola_and_exponential",
     "exponential_inverse",
     "cubic_shared_analysis",
     "cubic_graph_analysis",
