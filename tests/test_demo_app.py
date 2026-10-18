@@ -840,3 +840,33 @@ def test_head_on_the_landing_host():
     assert site.head("/").status_code == 200
     sent = site.head("/paper/2025_mj_p1?seed=7", follow_redirects=False)
     assert sent.status_code == 302
+
+
+# --- drafts, behind PIT_DRAFTS ---------------------------------------------
+
+
+def test_drafts_stay_off_the_site_unless_the_flag_is_set():
+    from worksheets.paper import DRAFT_PAPERS, PAPERS
+
+    assert app_module._site_papers("") == PAPERS
+    assert app_module._site_papers("1") == {**PAPERS, **DRAFT_PAPERS}
+    with pytest.raises(app_module.BadDraftsFlag):
+        app_module._site_papers("yes")
+    # the suite runs without the flag, so a draft is a 404 like any unknown paper
+    draft = next(iter(DRAFT_PAPERS))
+    assert app_module.SITE_PAPERS == PAPERS
+    assert client.get(f"/paper/{draft}?seed=1").status_code == 404
+    assert "Draft" not in _menu_html()
+
+
+def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch):
+    from worksheets.paper import DRAFT_PAPERS
+
+    monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
+    _menu_html.cache_clear()
+    try:
+        assert "Draft — 2026 May/June P1" in _menu_html()
+        assert client.get("/paper/2026_mj_p1?seed=1").status_code == 200
+        assert set(DRAFT_PAPERS) <= set(app_module.SITE_PAPERS)
+    finally:
+        _menu_html.cache_clear()

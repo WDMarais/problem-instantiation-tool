@@ -6,6 +6,9 @@ ID), so any variant a link names can be reproduced exactly. A class set puts
 several students' variants side by side. Run locally:
 
     uv run uvicorn demo.app:app --reload     # then open http://127.0.0.1:8000/
+
+``PIT_DRAFTS=1`` adds the unfinished papers to the menu, labelled as drafts, for
+clicking through new work locally. The box never sets it.
 """
 
 from __future__ import annotations
@@ -39,6 +42,7 @@ from content.renderers.katex_static import inline_style, prerender_body
 from content.sheet import CollapsedEx
 from demo.api import router as api_router
 from worksheets.paper import (
+    DRAFT_PAPERS,
     PAPERS,
     PaperSpec,
     RenderedSlot,
@@ -66,6 +70,21 @@ CLASS_SIZE = 4  # students side by side in a class set
 _HERE = Path(__file__).parent
 
 log = logging.getLogger(__name__)
+
+
+class BadDraftsFlag(ValueError):
+    """PIT_DRAFTS is set to something other than "1" or nothing."""
+
+
+def _site_papers(flag: str) -> dict[str, PaperSpec]:
+    """The papers the tool serves: the finished ones, plus the drafts when *flag*
+    is "1". The landing page and the API keep to the finished ones regardless."""
+    if flag not in ("", "1"):
+        raise BadDraftsFlag(f"PIT_DRAFTS={flag!r}: set it to 1 or leave it unset")
+    return {**PAPERS, **DRAFT_PAPERS} if flag == "1" else dict(PAPERS)
+
+
+SITE_PAPERS = _site_papers(os.environ.get("PIT_DRAFTS", "").strip())
 app = FastAPI(title="problem-instantiation-tool demo", docs_url=None, redoc_url=None)
 
 
@@ -232,7 +251,7 @@ def _make_sheet(name: str):
 
 
 def _paper_spec(pid: str) -> PaperSpec:
-    spec = PAPERS.get(pid)
+    spec = SITE_PAPERS.get(pid)
     if spec is None:
         raise HTTPException(404, f"no paper {pid!r}")
     return spec
@@ -819,6 +838,15 @@ def _menu_html() -> str:
             short=spec.source,
         )
         for pid, spec in PAPERS.items()
+    ] + [
+        _button(
+            f"paper/{pid}",
+            f"Draft — {spec.source}",
+            f"{spec.total_marks} of 150 marks drafted",
+            short=f"Draft {spec.source}",
+        )
+        for pid, spec in SITE_PAPERS.items()
+        if pid not in PAPERS
     ]
     parts = [_section("Exam papers", _PAPER_TIER, papers)]
     for heading, prefix, tier in _SHEET_SECTIONS:
