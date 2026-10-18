@@ -11,6 +11,7 @@ from dataclasses import dataclass
 import sympy
 
 from content.problems.exponential_inverse import exponential_inverse
+from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.parabola_and_line import parabola_and_line
@@ -30,6 +31,7 @@ from render.parabola import parabola_scene, parabola_vertex_scene
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
+    _ineq,
     _par,
     _signed,
 )
@@ -1065,4 +1067,205 @@ PARABOLA_LINE_PARTS = (
     PartSpec("tangent_point", _pl_tangent_point, default_marks=4),
     PartSpec("k_tangent", _pl_k_tangent, default_marks=2),
     PartSpec("k_two_meets", _pl_k_two_meets, default_marks=3),
+)
+
+
+@dataclass(frozen=True)
+class _HyperbolaLineValues:
+    """The values the hyperbola-and-line stem shares with its parts."""
+
+    a: int  # f(x) = a/(x + p) + q
+    p: int
+    q: int
+    denom: str  # "x + 2" / "x - 3", as printed
+    m: sympy.Rational  # g(x) = mx − y_B, so −g runs through A and B
+    xa: int  # A, the x-intercept of f, on g too
+    yb: int  # B, the y-intercept of f
+    t: int  # h(x) = x + t, the axis of symmetry with positive gradient
+    gh_x: int  # where g meets h
+    gh_y: int
+    f_plus_g_set: sympy.Set
+    d: int  # the triangle's base |k − x_A|
+    area: int
+    k_set: frozenset
+
+
+def _hyperbola_line_values(params: dict) -> _HyperbolaLineValues:
+    p = params["p"]
+    return _HyperbolaLineValues(
+        a=params["a"],
+        p=p,
+        q=params["q"],
+        denom=_factor_tex(-p)[1:-1],
+        m=params["g_slope"],
+        xa=params["a_x"],
+        yb=params["b_y"],
+        t=params["t"],
+        gh_x=params["gh_x"],
+        gh_y=params["gh_y"],
+        f_plus_g_set=params["f_plus_g_set"],
+        d=params["d"],
+        area=params["area"],
+        k_set=params["k_set"],
+    )
+
+
+def _line_tex(m: sympy.Rational, c: int) -> str:
+    """mx + c as the papers print a line: \\frac{1}{2}x + 4, -x + 12, 3x."""
+    if m == 1:
+        mx = "x"
+    elif m == -1:
+        mx = "-x"
+    else:
+        mx = sympy.latex(m) + "x"
+    return f"{mx} {_signed(c)}" if c else mx
+
+
+def _hl_f_tex(v: _HyperbolaLineValues) -> str:
+    return rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)}"
+
+
+def _hyperbola_line_scene(v: _HyperbolaLineValues) -> CartesianScene:
+    """The hyperbola-and-line stem: f with its asymptotes, the line g through A,
+    and A and B named (by letter; their coordinates are what the parts ask)."""
+    # f is symmetric about M, so A's and B's images through M are on f too: holding
+    # them shows the far branch as fully as the near one, where f ≥ −g is read;
+    # the wider pad leaves room past A and B, where those answers' rays run
+    mx, my = -v.p, v.q
+    named = ((v.xa, 0), (0, v.yb))
+    hold = tuple(
+        (float(x), float(y))
+        for px, py in named
+        for x, y in ((px, py), (2 * mx - px, 2 * my - py))
+    )
+    scene = hyperbola_scene(v.a, v.p, v.q, hold=hold, width_pad=3.0)
+    m, c = float(v.m), float(-v.yb)
+    lo, hi = scene.x_min, scene.x_max
+    return scene.__class__(
+        **{
+            **scene.__dict__,
+            "items": scene.items
+            + (
+                Polyline(points=((lo, m * lo + c), (hi, m * hi + c)), color="#16A34A"),
+                ScenePoint(float(v.xa), 0.0, label="A", color="#DC2626"),
+                ScenePoint(0.0, float(v.yb), label="B", color="#DC2626"),
+            ),
+        }
+    )
+
+
+def template_hyperbola_and_line(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 hyperbola-and-line question: one
+    drawing of f and g with A and B named, and seven parts off it (see
+    ``content/problems/hyperbola_and_line.py``). Papers pick the parts they ask."""
+    v = _hyperbola_line_values(params)
+    f_tex, g_tex = _hl_f_tex(v), _line_tex(v.m, -v.yb)
+    return ProblemCard(
+        instruction=(
+            rf"The graphs of $f(x) = {f_tex}$ and $g(x) = {g_tex}$ are drawn below. "
+            r"A is the $x$-intercept of $f$ and B is its $y$-intercept. The line "
+            r"$g$ passes through A."
+        ),
+        display_math=rf"f(x) = {f_tex} \qquad g(x) = {g_tex}",
+        worked_steps=[],
+        graph_svg=render_scene(_hyperbola_line_scene(v)),
+        subparts=compose_parts(HYPERBOLA_LINE_PARTS, hyperbola_and_line, v, detail),
+    )
+
+
+def _hl_domain(v: _HyperbolaLineValues) -> PartText:
+    return PartText(
+        "Write down the domain of $f$.",
+        [rf"{v.denom} \ne 0", rf"x \in \mathbb{{R}},\ x \ne {-v.p}"],
+    )
+
+
+def _hl_b(v: _HyperbolaLineValues) -> PartText:
+    return PartText(
+        "Calculate the coordinates of B.",
+        [
+            rf"f(0) = \dfrac{{{v.a}}}{{0 {_signed(v.p)}}} {_signed(v.q)} = {v.yb}",
+            rf"B = (0;\ {v.yb})",
+        ],
+    )
+
+
+def _hl_a(v: _HyperbolaLineValues) -> PartText:
+    return PartText(
+        "Calculate the coordinates of A.",
+        [
+            rf"{_hl_f_tex(v)} = 0",
+            rf"\dfrac{{{v.a}}}{{{v.denom}}} = {-v.q}",
+            rf"{v.denom} = {sympy.Rational(v.a, -v.q)} \;\Rightarrow\; x = {v.xa}",
+            rf"A = ({v.xa};\ 0)",
+        ],
+    )
+
+
+def _hl_h(v: _HyperbolaLineValues) -> PartText:
+    h = rf"x {_signed(v.t)}" if v.t else "x"
+    return PartText(
+        r"$h$ is the axis of symmetry of $f$ with a positive gradient. Determine "
+        r"the equation of $h$ in the form $h(x) = \ldots$",
+        [
+            rf"M = ({-v.p};\ {v.q})",
+            rf"y = x + c:\quad {v.q} = {-v.p} + c \;\Rightarrow\; c = {v.t}",
+            rf"h(x) = {h}",
+        ],
+    )
+
+
+def _hl_g_h(v: _HyperbolaLineValues) -> PartText:
+    h = rf"x {_signed(v.t)}" if v.t else "x"
+    return PartText(
+        "Calculate the coordinates of the point where $g$ and $h$ intersect.",
+        [
+            rf"{_line_tex(v.m, -v.yb)} = {h}",
+            rf"{sympy.latex(v.m - 1)}x = {v.t + v.yb}",
+            rf"x = {v.gh_x}",
+            rf"y = {v.gh_x} {_signed(v.t)} = {v.gh_y}"
+            rf" \;\Rightarrow\; ({v.gh_x};\ {v.gh_y})",
+        ],
+    )
+
+
+def _hl_f_plus_g(v: _HyperbolaLineValues) -> PartText:
+    return PartText(
+        r"Use the graphs to determine the values of $x$ for which "
+        r"$f(x) + g(x) \ge 0$.",
+        [
+            r"f(x) + g(x) \ge 0 \iff f(x) \ge -g(x)",
+            rf"-g(x) = {_line_tex(-v.m, v.yb)}:\ \text{{the line through A and B}}",
+            rf"f \text{{ on or above }} {{-g}}:\quad {_ineq(v.f_plus_g_set)}",
+        ],
+    )
+
+
+def _hl_k_area(v: _HyperbolaLineValues) -> PartText:
+    lo, hi = sorted(v.k_set)
+    base = rf"(k {_signed(-v.xa)})"
+    m_abs = "" if abs(v.m) == 1 else sympy.latex(abs(v.m))
+    times = r" \cdot " + m_abs if m_abs else " "
+    return PartText(
+        rf"A right-angled triangle has vertices A and D($k$; 0), its right angle at "
+        rf"D and its third vertex on $g$. Calculate the values of $k$ for which its "
+        rf"area is {v.area} square units.",
+        [
+            rf"AD = \lvert k {_signed(-v.xa)} \rvert,\quad \text{{height}} = "
+            rf"\lvert g(k) \rvert = {m_abs}\lvert k {_signed(-v.xa)} \rvert",
+            rf"\tfrac{{1}}{{2}}{times}{base}^2 = {v.area}",
+            rf"{base}^2 = {v.d * v.d} \;\Rightarrow\; k {_signed(-v.xa)} = \pm {v.d}",
+            rf"k = {lo} \text{{ or }} k = {hi}",
+        ],
+    )
+
+
+HYPERBOLA_LINE_PARTS = (
+    PartSpec("domain", _hl_domain, default_marks=1),
+    PartSpec("B", _hl_b, default_marks=1),
+    PartSpec("A", _hl_a, default_marks=2),
+    PartSpec("h", _hl_h, default_marks=2),
+    PartSpec("g_h", _hl_g_h, default_marks=3),
+    PartSpec("f_plus_g", _hl_f_plus_g, default_marks=3),
+    PartSpec("k_area", _hl_k_area, default_marks=4),
 )

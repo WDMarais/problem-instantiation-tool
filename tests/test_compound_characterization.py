@@ -36,6 +36,7 @@ SNAPSHOT = Path(__file__).parent / "snapshots" / "compound_characterization.json
 
 COMPOUND_IDS = (
     "hyperbola_properties",
+    "hyperbola_and_line",
     "hyperbola_from_features",
     "parabola_properties",
     "parabola_and_line",

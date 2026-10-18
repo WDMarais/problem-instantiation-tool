@@ -2829,17 +2829,23 @@ _MJ2026_P1 = PaperSpec(
             problem_id="exponential_inverse",
             parts=(PartPick("range", suffix="5"), PartPick("p_q", suffix="6")),
         ),
-        # Question 5. STAND-IN (given): the source's hyperbola has the line through
-        # its x-intercept drawn with it; ours stands alone. Its y-intercept (5.2.1)
-        # and the axis of symmetry through M (5.3) are the same asks. 5.1 (domain),
-        # 5.2.2 (the x-intercept), 5.4 (where the axis meets the line), 5.5 (reading
-        # f ≥ −g off the graphs) and 5.6 (k from a triangle's area) are out.
+        # Question 5 — hyperbola_and_line, built for it (2026-10-17): the whole
+        # question. 5.6 says where the right angle is (at D); the source leaves it
+        # open and its memo accepts the right angle on g too, a second k pair.
         PaperSlot(
             "5",
-            3,
-            "hyperbola — y-intercept and axis of symmetry",
-            problem_id="hyperbola_properties",
-            parts=(PartPick("D", marks=1, suffix="2.1"), PartPick("t", suffix="3")),
+            16,
+            "hyperbola and line — intercepts, the axis h, f + g ≥ 0, k from an area",
+            problem_id="hyperbola_and_line",
+            parts=(
+                PartPick("domain", suffix="1"),
+                PartPick("B", suffix="2.1"),
+                PartPick("A", suffix="2.2"),
+                PartPick("h", suffix="3"),
+                PartPick("g_h", suffix="4"),
+                PartPick("f_plus_g", suffix="5"),
+                PartPick("k_area", suffix="6"),
+            ),
         ),
         # Question 6. 6.1 compounds half-yearly over two years; our menu draws
         # monthly or quarterly over whole years.
