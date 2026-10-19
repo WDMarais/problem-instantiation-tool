@@ -91,6 +91,7 @@ from content.problems.quadratic_sequence import find_n as quad_seq_find_n
 from content.problems.rform_skills import rform_solve
 from content.problems.series import find_n_from_sum as arith_series_find_n
 from content.problems.surd_equation import surd_equation
+from content.problems.three_event_venn import three_event_venn
 from content.problems.trig import trig_special_angles
 from content.problems.trig_graph_properties import trig_graph_solve
 from problem_instantiation_tool.schemas import ProblemInstance
@@ -576,6 +577,44 @@ def prob_count_intersection_in_scope(instance: ProblemInstance) -> list[str]:
         )
     if na > nt or nb > nt:
         reasons.append(f"a single-set count exceeds the total {nt}")
+    return reasons
+
+
+def three_event_venn_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: N, P(A and B and C), n(B and C), n(A and B, not C), n(B), A and C
+    never without B, A and B independent, and only C = none. The tutee recovers
+    n(A) from independence and then every region; in scope when each comes out a
+    whole number of people, none is negative, at least one person is in none (the
+    stem says so), and independence holds for the n(A) it gives."""
+    p = instance.params
+    n, n_b = p["n_total"], p["n_b"]
+    reasons: list[str] = []
+    abc = p["p_abc"] * n
+    if not abc.is_integer or abc < 1:
+        reasons.append(f"P(A and B and C) × N = {abc} is not a whole count of people")
+        return reasons
+    n_ab = p["ab_only"] + abc
+    n_a = sympy.Rational(n_ab * n, n_b)
+    if not n_a.is_integer:
+        reasons.append(f"independence gives n(A) = {n_a}, not a whole count")
+        return reasons
+    if n_a * n_b != n_ab * n:
+        reasons.append("A and B are not independent for the n(A) recovered")
+    regions = {
+        "only A": n_a - n_ab,
+        "only B and C": p["n_bc"] - abc,
+        "only B": n_b - n_ab - (p["n_bc"] - abc),
+    }
+    rest = n - (n_a + n_b - n_ab)  # outside A and B: only C + none
+    for name, k in regions.items():
+        if k < 0:
+            reasons.append(f"{name} = {k} is negative")
+    if rest % 2:
+        reasons.append(
+            f"only C + none = {rest} is odd: the halving gives no whole count"
+        )
+    elif rest // 2 < 1:
+        reasons.append(f"none = {rest // 2}, but the stem says someone is in none")
     return reasons
 
 
@@ -1859,6 +1898,7 @@ PROBLEMS = {
     arith_series_find_n.id: arith_series_find_n,
     prob_venn_intersection.id: prob_venn_intersection,
     prob_count_intersection.id: prob_count_intersection,
+    three_event_venn.id: three_event_venn,
     grouped_mean_solve.id: grouped_mean_solve,
     hyperbola_properties.id: hyperbola_properties,
     hyperbola_and_line.id: hyperbola_and_line,
@@ -1910,6 +1950,7 @@ PREDICATES = {
     arith_series_find_n.id: arith_series_find_n_in_scope,
     prob_venn_intersection.id: prob_venn_intersection_in_scope,
     prob_count_intersection.id: prob_count_intersection_in_scope,
+    three_event_venn.id: three_event_venn_in_scope,
     grouped_mean_solve.id: grouped_mean_solve_in_scope,
     line_equation.id: line_equation_in_scope,
     circle_equation.id: circle_equation_in_scope,

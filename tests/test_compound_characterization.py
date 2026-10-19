@@ -45,6 +45,8 @@ COMPOUND_IDS = (
     "cubic_shared_analysis",
     "cubic_graph_analysis",
     "digit_count_exactly_one",
+    "outfit_counting",
+    "three_event_venn",
     "premium_increase_analysis",
     "regression_line",
     "analytic_geometry_srt",

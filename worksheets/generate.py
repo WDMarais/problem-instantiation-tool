@@ -178,6 +178,7 @@ from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous_conic,
 )
 from content.problems.optimisation_solve import optimisation_solve
+from content.problems.outfit_counting import outfit_counting
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import parabola_and_line
 from content.problems.parabola_from_graph import parabola_from_graph
@@ -252,6 +253,7 @@ from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
 )
 from content.problems.tangent_line import tangent_line
+from content.problems.three_event_venn import three_event_venn
 from content.problems.tree_probability import (
     tree_draw_both,
     tree_draw_one_each,
@@ -411,9 +413,11 @@ from worksheets.templates.probability import (
     template_independent_decide,
     template_independent_intersection,
     template_independent_union,
+    template_outfit_counting,
     template_prob_count_intersection,
     template_prob_mutually_exclusive,
     template_prob_venn_intersection,
+    template_three_event_venn,
     template_tree_draw_both,
     template_tree_draw_one_each,
     template_tree_total_probability,
@@ -1002,6 +1006,14 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     digit_count_exactly_one.id: WorksheetEntry(
         problem=digit_count_exactly_one,
         template=template_digit_count_exactly_one,
+    ),
+    outfit_counting.id: WorksheetEntry(
+        problem=outfit_counting,
+        template=template_outfit_counting,
+    ),
+    three_event_venn.id: WorksheetEntry(
+        problem=three_event_venn,
+        template=template_three_event_venn,
     ),
     # ── statistics family (ladder 6) ──
     grouped_mean_solve.id: WorksheetEntry(
