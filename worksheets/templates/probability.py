@@ -1,6 +1,7 @@
 """
 Probability templates: counting, independent events, Venn and tree diagrams,
-mutually exclusive events, expected payout and the digit-count compound.
+mutually exclusive events, expected payout, and the digit-count, outfit and
+three-event Venn compounds.
 """
 
 from __future__ import annotations
@@ -10,9 +11,13 @@ from dataclasses import dataclass
 import sympy
 
 from content.problems.digit_count_exactly_one import digit_count_exactly_one
+from content.problems.outfit_counting import CATEGORIES, outfit_counting
+from content.problems.three_event_venn import three_event_venn
+from render.venn import blank_venn3
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
+    _half_up,
     _numtex,
     _rand,
     _zar,
@@ -420,4 +425,233 @@ DIGIT_COUNT_PARTS = (
         _digit_count_complement,
         default_marks=3,
     ),
+)
+
+
+# ── a wardrobe of outfits (outfit_counting) ───────────────────────────────────
+
+
+def template_outfit_counting(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 outfit question: one wardrobe table and
+    three parts off it — every outfit, outfits that keep two colours apart, and the
+    chance of an outfit in two colours only (see
+    ``content/problems/outfit_counting.py``)."""
+    v = _outfit_values(params)
+    return ProblemCard(
+        instruction=(
+            "A wardrobe holds the ties, trousers and shirts below, listed by colour. "
+            "An outfit is one tie, one pair of trousers and one shirt."
+        ),
+        display_math=_wardrobe_tex(v.wardrobe),
+        worked_steps=[],
+        subparts=compose_parts(OUTFIT_PARTS, outfit_counting, v, detail),
+    )
+
+
+@dataclass(frozen=True)
+class _OutfitValues:
+    """The values the wardrobe stem shares with its parts."""
+
+    wardrobe: dict[str, tuple[tuple[str, int], ...]]
+    sizes: dict[str, int]
+    pair: tuple[str, str]  # the two colours kept apart, in the question's order
+    c1: str  # the pair's colour that comes as a tie
+    c2: str  # the pair's colour that comes only as a shirt
+    c1_ties: int
+    c2_shirts: int
+    s: tuple[str, str]  # the two colours of the "only" outfit
+    only: dict[str, int]
+    total: int
+    forbidden: int
+    restricted: int
+    only_prob: sympy.Rational
+
+
+def _outfit_values(params: dict) -> _OutfitValues:
+    return _OutfitValues(
+        wardrobe={cat: params[cat] for cat in CATEGORIES},
+        sizes=params["sizes"],
+        pair=params["pair"],
+        c1=params["c1"],
+        c2=params["c2"],
+        c1_ties=params["c1_ties"],
+        c2_shirts=params["c2_shirts"],
+        s=params["s"],
+        only=params["only"],
+        total=params["total"],
+        forbidden=params["forbidden"],
+        restricted=params["restricted"],
+        only_prob=params["only_prob"],
+    )
+
+
+def _wardrobe_tex(wardrobe: dict) -> str:
+    rows = max(len(items) for items in wardrobe.values())
+    head = " & ".join(rf"\textbf{{{cat.capitalize()}}}" for cat in CATEGORIES)
+    body = []
+    for i in range(rows):
+        cells = []
+        for cat in CATEGORIES:
+            items = wardrobe[cat]
+            cells.append(
+                rf"{items[i][1]}\text{{ {items[i][0]}}}" if i < len(items) else ""
+            )
+        body.append(" & ".join(cells))
+    return (
+        r"\begin{array}{lll}"
+        + head
+        + r" \\ \hline "
+        + r" \\ ".join(body)
+        + r"\end{array}"
+    )
+
+
+def _dfrac(q: sympy.Rational) -> str:
+    """A fraction at full size, as an answer line prints it."""
+    return sympy.latex(q).replace(r"\frac", r"\dfrac")
+
+
+def _exact_or_approx(q: sympy.Rational) -> str:
+    """'= 0{,}0375' when the fraction ends as a decimal within four places, else
+    '\\approx 0{,}1282'."""
+    if sympy.Rational(round(q * 10**4), 10**4) == q:
+        return "= " + _numtex(f"{float(q):.4f}".rstrip("0").rstrip("."))
+    return r"\approx " + _numtex(f"{_half_up(q, 4):.4f}")
+
+
+def _oc_total(v: _OutfitValues) -> PartText:
+    t, r, s = (v.sizes[cat] for cat in CATEGORIES)
+    return PartText(
+        "How many different outfits can be made from this wardrobe?",
+        [
+            rf"\text{{ties }} {t},\ \text{{trousers }} {r},\ \text{{shirts }} {s}",
+            rf"{t} \times {r} \times {s} = {v.total}",
+        ],
+    )
+
+
+def _oc_restricted(v: _OutfitValues) -> PartText:
+    p0, p1 = v.pair
+    r = v.sizes["trousers"]
+    return PartText(
+        f"How many different outfits are possible if {p0} and {p1} are never worn "
+        "together?",
+        [
+            rf"\text{{{v.c1} with {v.c2}: a {v.c1} tie and a {v.c2} shirt: }} "
+            rf"{v.c1_ties} \times {r} \times {v.c2_shirts} = {v.forbidden}",
+            rf"{v.total} - {v.forbidden} = {v.restricted}",
+        ],
+    )
+
+
+def _oc_only_prob(v: _OutfitValues) -> PartText:
+    s1, s2 = v.s
+    t, r, s = (v.only[cat] for cat in CATEGORIES)
+    return PartText(
+        "An outfit is chosen at random. Calculate the probability that it uses only "
+        f"{s1} and {s2} items.",
+        [
+            rf"\text{{{s1} or {s2}: ties }} {t},\ \text{{trousers }} {r},\ "
+            rf"\text{{shirts }} {s}",
+            rf"P = \dfrac{{{t} \times {r} \times {s}}}{{{v.total}}} = "
+            rf"{_dfrac(v.only_prob)} {_exact_or_approx(v.only_prob)}",
+        ],
+    )
+
+
+OUTFIT_PARTS = (
+    PartSpec("total", _oc_total, default_marks=1),
+    PartSpec("restricted", _oc_restricted, default_marks=2),
+    PartSpec("only_prob", _oc_only_prob, default_marks=2),
+)
+
+
+# ── a three-event Venn diagram from clues (three_event_venn) ──────────────────
+
+
+def template_three_event_venn(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 three-event Venn question: one survey's
+    clues, n(A) by independence, then the whole diagram (see
+    ``content/problems/three_event_venn.py``). The blank diagram is drawn in the
+    stem for the student to fill in."""
+    p = params
+    n = p["n_total"]
+    clues = [
+        r"\text{At least one person takes part in none of the three.}",
+        rf"P(A \text{{ and }} B \text{{ and }} C) = {_dfrac(p['p_abc'])}",
+        rf"\text{{{_people(p['n_bc'])} part in B and C.}}",
+        rf"\text{{{_people(p['ab_only'])} part in A and B but not C.}}",
+        rf"\text{{{_people(p['n_b'])} part in B.}}",
+        r"\text{Nobody takes part in A and C but not B.}",
+        r"\text{Taking part in A is independent of taking part in B.}",
+        r"P(\text{not } (A \text{ or } B)) = "
+        r"2\,P(\text{not } (A \text{ or } B \text{ or } C))",
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A survey asked {n} people which of three activities, A, B and C, they "
+            "take part in. It found:"
+        ),
+        display_math=(
+            r"\begin{array}{l}"
+            + r" \\ ".join(rf"\bullet\ \ {c}" for c in clues)
+            + r"\end{array}"
+        ),
+        worked_steps=[],
+        graph_svg=blank_venn3(),
+        subparts=compose_parts(VENN3_PARTS, three_event_venn, p, detail),
+    )
+
+
+def _people(k: int) -> str:
+    return "1 person takes" if k == 1 else f"{k} people take"
+
+
+def _venn_n_a(p: dict) -> PartText:
+    n = p["n_total"]
+    return PartText(
+        "Calculate how many people take part in A.",
+        [
+            rf"n(A \text{{ and }} B \text{{ and }} C) = {_dfrac(p['p_abc'])} "
+            rf"\times {n} = {p['abc']}",
+            rf"n(A \text{{ and }} B) = {p['ab_only']} + {p['abc']} = {p['n_ab']}",
+            r"P(A \text{ and } B) = P(A) \times P(B)",
+            rf"\dfrac{{{p['n_ab']}}}{{{n}}} = \dfrac{{n(A)}}{{{n}}} \times "
+            rf"\dfrac{{{p['n_b']}}}{{{n}}}",
+            rf"n(A) = {p['n_a']}",
+        ],
+    )
+
+
+def _venn_diagram(p: dict) -> PartText:
+    n = p["n_total"]
+    inner = (
+        p["a_only"]
+        + p["ab_only"]
+        + p["abc"]
+        + p["bc_only"]
+        + p["b_only"]
+        + p["ac_only"]
+    )
+    return PartText(
+        "Complete the Venn diagram with the number of people in each region.",
+        [
+            r"\text{only A and C: } 0",
+            rf"\text{{A, B and C: }} {p['abc']}",
+            rf"\text{{only B and C: }} {p['n_bc']} - {p['abc']} = {p['bc_only']}",
+            rf"\text{{only B: }} {p['n_b']} - {p['ab_only']} - {p['abc']} - "
+            rf"{p['bc_only']} = {p['b_only']}",
+            rf"\text{{only A: }} {p['n_a']} - {p['ab_only']} - {p['abc']} - 0 = "
+            rf"{p['a_only']}",
+            r"P(\text{not } (A \text{ or } B)) = 2\,P(\text{none}) \Rightarrow "
+            r"\text{only C} = \text{none}",
+            rf"\text{{only C}} = \text{{none}} = \dfrac{{{n} - {inner}}}{{2}} = "
+            rf"{p['none']}",
+        ],
+    )
+
+
+VENN3_PARTS = (
+    PartSpec("n_a", _venn_n_a, default_marks=3),
+    PartSpec("diagram", _venn_diagram, default_marks=6),
 )

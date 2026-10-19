@@ -2931,9 +2931,28 @@ _MJ2026_P1 = PaperSpec(
             "optimisation — when the quantity is least",
             problem_id="optimisation_solve",
         ),
-        # Question 10. 10.1 (outfits: the multiplication principle, a restriction,
-        # a probability) and 10.2 (a three-event Venn diagram with unknowns and
-        # independence) are gaps; our counting cards arrange objects in a line.
+        # Question 10 — outfit_counting and three_event_venn, built for it
+        # (2026-10-19). 10.1's restriction keeps two colours apart that can only
+        # meet as a tie and a shirt, as the source's do; 10.2's diagram marks the
+        # six regions the memo ticks.
+        PaperSlot(
+            "10.1",
+            5,
+            "outfits — every one, two colours kept apart, two colours only",
+            problem_id="outfit_counting",
+            parts=(
+                PartPick("total", suffix="1"),
+                PartPick("restricted", suffix="2"),
+                PartPick("only_prob", suffix="3"),
+            ),
+        ),
+        PaperSlot(
+            "10.2",
+            9,
+            "three-event Venn — n(A) by independence, then the diagram",
+            problem_id="three_event_venn",
+            parts=(PartPick("n_a", suffix="1"), PartPick("diagram", suffix="2")),
+        ),
     ),
 )
 
