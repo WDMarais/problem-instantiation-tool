@@ -90,6 +90,8 @@ def _card_record(card) -> dict:
                 "marks": sp.marks,
                 "auto_marks": sp.auto_marks,
                 "memo_steps": list(sp.memo_steps),
+                # only where there is one, so a figure's arrival touches only its part
+                **({"memo_svg": _sha(sp.memo_svg)} if sp.memo_svg else {}),
             }
             for sp in card.subparts or []
         ],
@@ -130,6 +132,7 @@ def _paper_record(spec, seed: int) -> list[dict]:
                 "auto_marks": rs.auto_marks,
                 "warnings": rs.warnings,
                 "is_stem": rs.is_stem,
+                **({"memo_svg": _sha(rs.memo_svg)} if rs.memo_svg else {}),
             }
             for rs in build_paper(spec, seed=seed)
         ]

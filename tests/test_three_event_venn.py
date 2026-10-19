@@ -178,7 +178,53 @@ def test_template_builds_two_parts_and_is_registered():
         assert len(card.subparts) == 2
         assert card.graph_svg and card.graph_svg.count("<circle") == 3
         assert all(sp.memo_steps for sp in card.subparts)
+        # the diagram part's memo is the filled diagram, the short memo too
+        n_a_part, diagram = card.subparts
+        assert n_a_part.memo_svg is None and diagram.memo_svg
     full = template_three_event_venn(p)
     assert [sp.marks for sp in full.subparts] == [3, 6]
     assert [sp.auto_marks for sp in full.subparts] == [1, 6]
     assert three_event_venn.id in PROBLEMS
+
+
+def test_the_memo_diagram_puts_each_count_in_its_region():
+    from math import dist
+
+    from render.venn import _CENTRES, _R, REGION_SPOTS, VennCountsError, filled_venn3
+
+    inside = {
+        "a_only": "A",
+        "b_only": "B",
+        "c_only": "C",
+        "ab_only": "AB",
+        "ac_only": "AC",
+        "bc_only": "BC",
+        "abc": "ABC",
+        "none": "",
+    }
+    for region, spot in REGION_SPOTS.items():
+        hit = "".join(n for n, c in zip("ABC", _CENTRES) if dist(spot, c) < _R)
+        assert hit == inside[region], region
+        # room for a two-digit count either side of the spot
+        assert all(abs(dist(spot, c) - _R) > 15 for c in _CENTRES), region
+    p = _eng().instantiate(three_event_venn.id, seed=5).params
+    svg = filled_venn3({r: p[r] for r in REGIONS})
+    for r in REGIONS:
+        assert f">{p[r]}</text>" in svg
+    try:
+        filled_venn3({r: p[r] for r in REGIONS if r != "none"})
+    except VennCountsError:
+        pass
+    else:
+        raise AssertionError("a missing region must be refused")
+
+
+def test_the_paper_memo_shows_the_filled_diagram():
+    from worksheets.paper import DRAFT_PAPERS, build_paper, render_paper_html
+
+    spec = DRAFT_PAPERS["2026_mj_p1"]
+    rendered = build_paper(spec, seed=4)
+    (row,) = [rs for rs in rendered if rs.slot.number == "10.2.2"]
+    assert row.memo_svg and row.memo_svg.count("<circle") == 3
+    page = render_paper_html(spec, rendered, seed=4)
+    assert page.count('class="memo-figure"') == 1

@@ -208,6 +208,7 @@ class RenderedSlot:
     mark_warning: str | None = None  # loud when a divergence is left unacknowledged
     warnings: list[str] = field(default_factory=list)
     is_stem: bool = False  # compound shared stem: instruction + diagram, no marks/memo
+    memo_svg: str | None = None  # a figure under the memo lines
 
     @property
     def manual_marks(self) -> int:
@@ -341,6 +342,7 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
                 memo_steps=list(sp.memo_steps),
                 generated=True,
                 auto_marks=sp.auto_marks,
+                memo_svg=sp.memo_svg,
             )
         )
     return rendered
@@ -517,6 +519,8 @@ body.tabbed .qsection.active { display: block; }
    CSS coerce overflow-y to auto, and MathJax's few px of extra height would then
    raise a spurious vertical scrollbar on every line. */
 .memo-steps > div { margin: .5mm 0; overflow-x: auto; overflow-y: hidden; }
+/* a filled diagram under the memo lines: whole, never scrolled */
+.memo-steps > .memo-figure { margin: 1.5mm 0; overflow: visible; }
 .memo-meta { position: absolute; right: 0; top: 1.5mm; white-space: nowrap; }
 .memo-marks { font-weight: bold; font-size: 9.5pt; }
 .memo-badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px;
@@ -666,6 +670,8 @@ def _slot_html(rs: RenderedSlot) -> str:
 
 def _memo_row_html(rs: RenderedSlot) -> str:
     steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
+    if rs.memo_svg:
+        steps += f'<div class="memo-figure">{rs.memo_svg}</div>'
     # The engine's auto/manual split is deliberately *not* published. It describes
     # our grader rather than the reader's marking — nobody marking a paper can act
     # on "3 auto, 3 manual" — and worse, ``auto`` overstates what was actually
