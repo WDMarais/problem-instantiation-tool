@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
@@ -599,4 +600,146 @@ CUBIC_GRAPH_PARTS = (
     PartSpec("k_three_roots", _cg_k_three_roots, default_marks=2),
     PartSpec("shifted", _cg_shifted, default_marks=2),
     PartSpec("product_sign", _cg_product_sign, default_marks=3),
+)
+
+
+# ── the cubic with a turning point on the x-axis (compound) ──────────────────
+
+
+def _cubic_double_root_scene(p: dict) -> CartesianScene:
+    """h, with A and C on the x-axis and B on the y-axis, labelled."""
+    r, s, t2 = p["c_x"], p["a_x"], p["t2"]
+    h = sympy.lambdify(_X, p["a"] * (_X - r) ** 2 * (_X - s))
+    xs = (0, r, s, t2)
+    x_lo, x_hi = min(xs) - 1.5, max(xs) + 1.5
+    ys = [0.0, float(h(t2)), float(p["r"])]
+    pad = max(2.0, 0.15 * (max(ys) - min(ys)))
+    y_lo, y_hi = min(ys) - pad, max(ys) + pad
+    span = y_hi - y_lo
+
+    def _xs(i: int) -> float:
+        return x_lo + (x_hi - x_lo) * i / 200
+
+    curve = tuple(
+        (_xs(i), min(max(float(h(_xs(i))), y_lo - span), y_hi + span))
+        for i in range(201)
+    )
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo - 0.1 * span,
+        y_max=y_hi + 0.1 * span,
+        items=(
+            Polyline(points=curve),
+            ScenePoint(float(s), 0.0, label="A"),
+            ScenePoint(0.0, float(p["r"]), label="B"),
+            ScenePoint(float(r), 0.0, label="C"),
+        ),
+    )
+
+
+def _cubic_tex(a: int) -> str:
+    """The printed form, its leading coefficient a number and the rest letters."""
+    lead = {1: "", -1: "-"}.get(a, str(a))
+    return rf"h(x) = {lead}x^3 + px^2 + qx + r"
+
+
+def template_cubic_double_root(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 cubic drawn with a turning point on
+    the x-axis (see ``content/problems/cubic_double_root.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            rf"The graph of ${_cubic_tex(p['a'])}$ is drawn below. "
+            rf"$A({p['a_x']};\ 0)$ and $C({p['c_x']};\ 0)$ are the $x$-intercepts "
+            r"of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_cubic_double_root_scene(p)),
+        subparts=compose_parts(DOUBLE_ROOT_PARTS, cubic_double_root, p, detail),
+    )
+
+
+def _dr_coefficients(p: dict) -> PartText:
+    a, r, s = p["a"], p["c_x"], p["a_x"]
+    lead = {1: "", -1: "-"}.get(a, str(a))
+    sq = sympy.expand((_X - r) ** 2)
+    return PartText(
+        r"Determine the values of $p$, $q$ and $r$.",
+        [
+            rf"h(x) = {lead}(x {_signed(-r)})^2(x {_signed(-s)})",
+            rf"= {lead}({sympy.latex(sq)})(x {_signed(-s)})",
+            rf"= {sympy.latex(h_double_root(p))}",
+            rf"p = {p['p']},\quad q = {p['q']},\quad r = {p['r']}",
+        ],
+    )
+
+
+def h_double_root(p: dict) -> sympy.Expr:
+    return sympy.expand(p["a"] * (_X - p["c_x"]) ** 2 * (_X - p["a_x"]))
+
+
+def _dr_ob(p: dict) -> PartText:
+    return PartText(
+        r"Write down the length of $OB$.",
+        [rf"B(0;\ {p['r']})", rf"OB = {p['ob']}"],
+    )
+
+
+def _dr_inflection(p: dict) -> PartText:
+    h = h_double_root(p)
+    hp, hpp = sympy.diff(h, _X), sympy.expand(sympy.diff(h, _X, 2))
+    xi, yi = p["inflection_x"], p["inflection_y"]
+    return PartText(
+        r"Determine the coordinates of the point of inflection of $h$.",
+        [
+            rf"h'(x) = {sympy.latex(hp)}",
+            rf"h''(x) = {sympy.latex(hpp)}",
+            rf"{sympy.latex(hpp)} = 0 \;\Rightarrow\; x = {xi}",
+            rf"h({xi}) = {yi}",
+            rf"({xi};\ {yi})",
+        ],
+    )
+
+
+def _dr_tangent(p: dict) -> PartText:
+    h = h_double_root(p)
+    hp = sympy.diff(h, _X)
+    m, xt, xo, yt = p["m"], p["tangent_x"], p["other_x"], p["tangent_y"]
+    monic = sympy.expand((hp - m) / (3 * p["a"]))
+    lo, hi = sorted((xt, xo))
+    return PartText(
+        rf"A tangent to $h$ at a point {_math_letters(p['side'])} makes an angle "
+        rf"$\theta$ with the positive $x$-axis, where $\tan\theta = {m}$. "
+        "Determine the equation of this tangent.",
+        [
+            rf"m = \tan\theta = {m}",
+            rf"{sympy.latex(hp)} = {m}",
+            rf"{sympy.latex(monic)} = 0",
+            rf"(x {_signed(-lo)})(x {_signed(-hi)}) = 0",
+            rf"x = {lo} \text{{ or }} x = {hi}",
+            rf"x = {xt}\ \ (x = {xo} \text{{ is not {p['side']}}})",
+            rf"h({xt}) = {yt}",
+            rf"y = {_line_tex(m, yt - m * xt)}",
+        ],
+    )
+
+
+def _math_letters(words: str) -> str:
+    """'between B and C' → 'between $B$ and $C$' for the instruction."""
+    return words.replace("B", "$B$").replace("C", "$C$")
+
+
+def _line_tex(m: int, c: int) -> str:
+    """y = mx + c as a memo writes it, x first: '-9x + 13', 'x - 2', '-3x'."""
+    head = {1: "x", -1: "-x"}.get(m, f"{m}x")
+    return head if c == 0 else f"{head} {_signed(c)}"
+
+
+DOUBLE_ROOT_PARTS = (
+    PartSpec("coefficients", _dr_coefficients, default_marks=3),
+    PartSpec("ob", _dr_ob, default_marks=1),
+    PartSpec("inflection", _dr_inflection, default_marks=4),
+    PartSpec("tangent", _dr_tangent, default_marks=5),
 )

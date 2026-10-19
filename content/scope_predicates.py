@@ -34,6 +34,7 @@ from content.problems.arithmetic_sequence import (
 from content.problems.circle_equation import circle_equation
 from content.problems.circle_tangent import circle_tangent
 from content.problems.circumcentre import circumcentre
+from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import LIMIT as _CG_LIMIT
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
@@ -660,6 +661,45 @@ def quad_pattern_in_x_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(
             f"counting gives n = {count}, the inequality n = {by_inequality}"
         )
+    return reasons
+
+
+def cubic_double_root_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: h's leading coefficient a, its x-intercepts A and C with a turning
+    point at C, B its y-intercept, and a tangent's tan θ and side. The tutee writes
+    h = a(x − C)²(x − A) and works from it. In scope when A and C are distinct and
+    off the y-axis (else B sits on one of them), the point of inflection is whole,
+    and h′(x) = tan θ has two roots of which the side keeps exactly one, a whole
+    number."""
+    p = instance.params
+    x = sympy.Symbol("x")
+    a, cx, ax = p["a"], p["c_x"], p["a_x"]
+    reasons: list[str] = []
+    if cx == ax:
+        reasons.append("A and C coincide: the cubic has one root, not two")
+        return reasons
+    if 0 in (cx, ax):
+        reasons.append("an x-intercept is on the y-axis, so B is A or C")
+    h = a * (x - cx) ** 2 * (x - ax)
+    (xi,) = sympy.solve(sympy.diff(h, x, 2), x)
+    if not xi.is_integer:
+        reasons.append(f"the point of inflection's x = {xi} is not whole")
+    roots = sympy.solve(sympy.diff(h, x) - p["m"], x)
+    if len(roots) != 2 or not all(r.is_real for r in roots):
+        reasons.append(f"h'(x) = {p['m']} has roots {roots}, not two")
+        return reasons
+    side = p["side"]
+
+    def on_side(r) -> bool:
+        if side == "between B and C":
+            return min(0, cx) < r < max(0, cx)
+        return r < cx if side == "to the left of C" else r > cx
+
+    kept = [r for r in roots if on_side(r)]
+    if len(kept) != 1:
+        reasons.append(f"'{side}' keeps {kept} of {roots}, not one point")
+    elif not kept[0].is_integer:
+        reasons.append(f"the tangent touches at x = {kept[0]}, not a whole number")
     return reasons
 
 
@@ -1945,6 +1985,7 @@ PROBLEMS = {
     prob_count_intersection.id: prob_count_intersection,
     three_event_venn.id: three_event_venn,
     quad_pattern_in_x.id: quad_pattern_in_x,
+    cubic_double_root.id: cubic_double_root,
     grouped_mean_solve.id: grouped_mean_solve,
     hyperbola_properties.id: hyperbola_properties,
     hyperbola_and_line.id: hyperbola_and_line,
@@ -1998,6 +2039,7 @@ PREDICATES = {
     prob_count_intersection.id: prob_count_intersection_in_scope,
     three_event_venn.id: three_event_venn_in_scope,
     quad_pattern_in_x.id: quad_pattern_in_x_in_scope,
+    cubic_double_root.id: cubic_double_root_in_scope,
     grouped_mean_solve.id: grouped_mean_solve_in_scope,
     line_equation.id: line_equation_in_scope,
     circle_equation.id: circle_equation_in_scope,
