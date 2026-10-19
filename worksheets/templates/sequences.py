@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import sympy
 
+from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.sequence_classification import (
     admissible_types,
     is_arithmetic,
@@ -15,6 +16,8 @@ from content.problems.sequence_classification import (
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
+from worksheets.templates._format import _half_up, _numtex
 
 # ── sequences & series: display helpers ────────────────────────────────────────
 
@@ -737,3 +740,109 @@ def template_arith_series_sigma(params: dict, detail: str = "full") -> ProblemCa
         display_math=sigma,
         worked_steps=steps,
     )
+
+
+# ── sequences & series: the quadratic pattern with x in its terms (compound) ────
+
+
+def _lin(p: int, q: int) -> str:
+    """``px + q`` as a pattern prints it, x first: ``2x + 5``, ``-x - 3``, ``4``."""
+    if p == 0:
+        return str(q)
+    head = {1: "x", -1: "-x"}.get(p, f"{p}x")
+    if q == 0:
+        return head
+    return f"{head} {'+' if q > 0 else '-'} {abs(q)}"
+
+
+def _root_tex(r: sympy.Expr, below: int) -> str:
+    """A critical value to two places, or more if two would round it up to the
+    whole number ``below`` it must stay under; exact when it is whole."""
+    if r.is_integer:
+        return str(r)
+    for dp in range(2, 7):
+        v = _half_up(float(r), dp)
+        if v < below:
+            return _numtex(f"{v:.{dp}f}")
+    raise ValueError(f"{r} rounds up to {below} at every precision tried")
+
+
+def template_quad_pattern_in_x(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 quadratic pattern with x in its
+    terms: x, the general term, then a sum of first differences against a target
+    (see ``content/problems/quad_pattern_in_x.py``)."""
+    p = params
+    shown = [_lin(pi, qi) for pi, qi in zip(p["ps"], p["qs"], strict=True)]
+    return ProblemCard(
+        instruction="The first four terms of a quadratic pattern are:",
+        display_math=r";\ ".join(shown) + r";\ \dots",
+        worked_steps=[],
+        subparts=compose_parts(QUAD_X_PARTS, quad_pattern_in_x, p, detail),
+    )
+
+
+def _quad_x_value(p: dict) -> PartText:
+    ps, qs = p["ps"], p["qs"]
+    d = [(ps[i + 1] - ps[i], qs[i + 1] - qs[i]) for i in range(3)]
+    s = [(d[i + 1][0] - d[i][0], d[i + 1][1] - d[i][1]) for i in range(2)]
+    coef, rhs = s[0][0] - s[1][0], s[1][1] - s[0][1]
+    return PartText(
+        "Determine the value of $x$.",
+        [
+            r"\text{First differences: } "
+            + r";\ ".join(f"{{{_lin(*di)}}}" for di in d),
+            rf"\text{{Second differences: }} {{{_lin(*s[0])}}};\ {_lin(*s[1])}",
+            rf"{_lin(*s[0])} = {_lin(*s[1])}",
+            rf"{_lin(coef, 0)} = {rhs}",
+            rf"x = {p['x']}",
+        ],
+    )
+
+
+def _quad_x_general(p: dict) -> PartText:
+    a, b, c = p["a"], p["b"], p["c"]
+    t = p["values"]
+    d = [t[i + 1] - t[i] for i in range(3)]
+    return PartText(
+        "Hence, determine the general term $T_n$ of the pattern.",
+        [
+            rf"x = {p['x']}:\quad " + r";\ ".join(str(v) for v in t),
+            rf"\Delta:\ {d[0]};\ {d[1]};\ {d[2]}\qquad \Delta^2:\ {2 * a}",
+            rf"2a = {2 * a} \;\Rightarrow\; a = {a}",
+            rf"3a + b = {d[0]} \;\Rightarrow\; b = {b}",
+            rf"a + b + c = {t[0]} \;\Rightarrow\; c = {c}",
+            rf"T_n = {sympy.latex(p['general_term'])}",
+        ],
+    )
+
+
+def _quad_x_sum(p: dict) -> PartText:
+    a, b, k, n_ans = p["a"], p["b"], p["target"], p["n_answer"]
+    n = sympy.Symbol("n")
+    d1 = 3 * a + b
+    s_n = a * n**2 + (2 * a + b) * n
+    sign = 1 if a > 0 else -1
+    standard = sympy.expand(sign * (s_n - k))
+    lo, hi = sorted(sympy.solve(standard, n), key=float)
+    word, rel = ("greater", ">") if a > 0 else ("less", "<")
+    return PartText(
+        f"Determine the smallest value of $n$ for which the sum of the first $n$ "
+        f"first differences of the pattern is {word} than ${k}$.",
+        [
+            rf"\text{{First differences: }} {{{d1}}};\ {d1 + 2 * a};\ {d1 + 4 * a};\ "
+            rf"\dots\quad d = {2 * a}",
+            rf"S_n = \frac{{n}}{{2}}\left[\,2({d1}) + (n-1)({2 * a})\,\right] "
+            rf"= {sympy.latex(s_n)}",
+            rf"{sympy.latex(s_n)} {rel} {k}",
+            rf"{sympy.latex(standard)} > 0",
+            rf"n < {_root_tex(lo, n_ans)} \ \text{{or}}\ n > {_root_tex(hi, n_ans)}",
+            rf"n > {_root_tex(hi, n_ans)}\ \ (n > 0) \;\Rightarrow\; n = {n_ans}",
+        ],
+    )
+
+
+QUAD_X_PARTS = (
+    PartSpec("x", _quad_x_value, default_marks=4),
+    PartSpec("general", _quad_x_general, default_marks=3),
+    PartSpec("n_sum", _quad_x_sum, default_marks=4),
+)

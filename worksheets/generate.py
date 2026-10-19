@@ -202,6 +202,7 @@ from content.problems.probability_venn import (
     prob_count_intersection,
     prob_venn_intersection,
 )
+from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.quadratic_formula import quadratic_formula
 from content.problems.quadratic_inequality import quadratic_inequality
 from content.problems.quadratic_roots import problem as quadratic_factor_problem
@@ -447,6 +448,7 @@ from worksheets.templates.sequences import (
     template_quad_find_term,
     template_quad_next_terms,
     template_quad_nth_term_formula,
+    template_quad_pattern_in_x,
     template_quad_shift_negative,
 )
 from worksheets.templates.statistics import (
@@ -624,6 +626,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     quad_shift_negative.id: WorksheetEntry(
         problem=quad_shift_negative,
         template=template_quad_shift_negative,
+    ),
+    quad_pattern_in_x.id: WorksheetEntry(
+        problem=quad_pattern_in_x,
+        template=template_quad_pattern_in_x,
     ),
     arith_series_find_n.id: WorksheetEntry(
         problem=arith_series_find_n,

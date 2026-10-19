@@ -2795,15 +2795,20 @@ _MJ2026_P1 = PaperSpec(
             problem_id="arith_series_sigma",
             auto_marks=2,
         ),
-        # 2.2.1 (a quadratic pattern with x in its terms: equal second differences)
-        # and 2.2.3 (the first differences summed, in an inequality) are gaps.
-        # STAND-IN (given): 2.2.2 is a show-that from the x found in 2.2.1; ours
-        # gives four terms and asks for the general term outright.
+        # Question 2.2 — quad_pattern_in_x, built for it (2026-10-19): the whole
+        # question. STAND-IN (given): 2.2.2 is a show-that from the x found in
+        # 2.2.1; ours asks for the general term outright. 2.2.3's target is
+        # "less than" or "greater than" by the sign of the second difference.
         PaperSlot(
-            "2.2.2",
-            3,
-            "quadratic pattern — the general term",
-            problem_id="quad_seq_nth_term_formula",
+            "2.2",
+            11,
+            "quadratic pattern with x — x, Tₙ, the first differences summed",
+            problem_id="quad_pattern_in_x",
+            parts=(
+                PartPick("x", suffix="1"),
+                PartPick("general", suffix="2"),
+                PartPick("n_sum", suffix="3"),
+            ),
         ),
         # Question 3. 3.1 builds a geometric series from words (two clocks) and is a
         # gap. STAND-IN (given): 3.2 compares S∞ with a target; ours computes S∞
