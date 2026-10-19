@@ -229,7 +229,8 @@ def summary(tallies: dict[tuple[str, str], Tally], secs: float) -> str:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    from demo.app import MAX_SEED
+    from demo.app import GUARD, MAX_SEED
+    from demo.guard import ENV
 
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     parser.add_argument("kind", nargs="+", choices=KINDS)
@@ -239,6 +240,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", type=Path, help="also write every page as JSONL")
     args = parser.parse_args(argv)
+    if GUARD.timeout is not None:
+        # the guard's process would hold the stuck frame, out of the alarm's reach
+        parser.error(f"unset {ENV} to sweep: pages must generate in-process")
     if not 1 <= args.first <= args.last <= MAX_SEED:
         parser.error(f"seeds run 1..{MAX_SEED}: got {args.first}..{args.last}")
     try:

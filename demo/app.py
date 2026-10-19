@@ -9,6 +9,9 @@ several students' variants side by side. Run locally:
 
 ``PIT_DRAFTS=1`` adds the unfinished papers to the menu, labelled as drafts, for
 clicking through new work locally. The box never sets it.
+
+``PIT_GENERATION_TIMEOUT`` (seconds) generates each page in a separate process that
+is killed past that limit (``demo.guard``); the box's unit file sets it.
 """
 
 from __future__ import annotations
@@ -20,6 +23,7 @@ import logging
 import os
 import random
 import urllib.request
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -41,6 +45,8 @@ from content.renderers.a4 import build_html
 from content.renderers.katex_static import inline_style, prerender_body
 from content.sheet import CollapsedEx
 from demo.api import router as api_router
+from demo.guard import ENV as GUARD_ENV
+from demo.guard import GenerationTimedOut, Guard, timeout_from
 from worksheets.paper import (
     DRAFT_PAPERS,
     PAPERS,
@@ -85,7 +91,34 @@ def _site_papers(flag: str) -> dict[str, PaperSpec]:
 
 
 SITE_PAPERS = _site_papers(os.environ.get("PIT_DRAFTS", "").strip())
-app = FastAPI(title="problem-instantiation-tool demo", docs_url=None, redoc_url=None)
+# every visitor's page is generated through this: under a time limit on the box
+GUARD = Guard(timeout_from(os.environ.get(GUARD_ENV, "").strip()))
+
+
+@asynccontextmanager
+async def _lifespan(_app):
+    GUARD.start()
+    yield
+    GUARD.stop()
+
+
+app = FastAPI(
+    title="problem-instantiation-tool demo",
+    docs_url=None,
+    redoc_url=None,
+    lifespan=_lifespan,
+)
+
+
+@app.exception_handler(GenerationTimedOut)
+def _timed_out(request: Request, e: GenerationTimedOut) -> PlainTextResponse:
+    # loud in the log (it's a generator bug to find), short for the visitor
+    log.error("%s: %s", request.url, e)
+    return PlainTextResponse(
+        "This page took too long to build, so it was stopped. Try another student "
+        "number; and if you can, send us this link so we can fix it.",
+        status_code=503,
+    )
 
 
 # ── the KaTeX fonts, linked once rather than sent with every page ─────────────
@@ -250,6 +283,10 @@ def _make_sheet(name: str):
     return importlib.import_module(f"content.generators.{name}").make_sheet
 
 
+def _build_sheet(name: str, seed: int):
+    return GUARD.run(_make_sheet(name), seed=seed)
+
+
 def _paper_spec(pid: str) -> PaperSpec:
     spec = SITE_PAPERS.get(pid)
     if spec is None:
@@ -273,7 +310,7 @@ def _check_doc(doc: str) -> None:
 
 
 def _build_paper(pid: str, spec: PaperSpec, seed: int) -> list[RenderedSlot]:
-    rendered = build_paper(spec, seed=seed)
+    rendered = GUARD.run(build_paper, spec, seed=seed)
     for warning in (w for rs in rendered for w in rs.warnings):
         log.warning("%s seed %d: %s", pid, seed, warning)
     return rendered
@@ -291,7 +328,7 @@ def sheet(name: str, seed: Seed = None) -> Response:
     _check_sheet(name)
     if seed is None:
         return _pin(f"/sheet/{name}")
-    page = _linked_fonts(build_html(_make_sheet(name)(seed=seed)))
+    page = _linked_fonts(build_html(_build_sheet(name, seed)))
     return HTMLResponse(_with_report_form(page, f"sheet/{name}", seed))
 
 
@@ -476,7 +513,7 @@ def sheet_class_set(name: str, seed: Seed = None) -> Response:
     if seed is None:
         return _pin(f"/classset/sheet/{name}")
     seeds = _class_seeds(seed)
-    sheets = [_make_sheet(name)(seed=s) for s in seeds]
+    sheets = [_build_sheet(name, s) for s in seeds]
     # the shorthand examples: each is a whole problem with its answer, in one line
     rows = [
         (f"{i}.", [_shorthand_cell(ex) for ex in exs])
