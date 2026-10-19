@@ -103503,6 +103503,4298 @@
     ]
    }
   },
+  "quad_pattern_in_x": {
+   "0": {
+    "canonicals": [
+     "-2",
+     "n**2 + 6*n - 18",
+     "40"
+    ],
+    "card": {
+     "display_math": "-11;\\ x;\\ 3x + 15;\\ -x + 20;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {x + 11};\\ {2x + 15};\\ {-4x + 5}",
+        "\\text{Second differences: } {x + 4};\\ -6x - 10",
+        "x + 4 = -6x - 10",
+        "7x = -14",
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2:\\quad -11;\\ -2;\\ 9;\\ 22",
+        "\\Delta:\\ 9;\\ 11;\\ 13\\qquad \\Delta^2:\\ 2",
+        "2a = 2 \\;\\Rightarrow\\; a = 1",
+        "3a + b = 9 \\;\\Rightarrow\\; b = 6",
+        "a + b + c = -11 \\;\\Rightarrow\\; c = -18",
+        "T_n = n^{2} + 6 n - 18"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $1860$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {9};\\ 11;\\ 13;\\ \\dots\\quad d = 2",
+        "S_n = \\frac{n}{2}\\left[\\,2(9) + (n-1)(2)\\,\\right] = n^{2} + 8 n",
+        "n^{2} + 8 n > 1860",
+        "n^{2} + 8 n - 1860 > 0",
+        "n < -47{,}31 \\ \\text{or}\\ n > 39{,}31",
+        "n > 39{,}31\\ \\ (n > 0) \\;\\Rightarrow\\; n = 40"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-11;\\ x;\\ 3x + 15;\\ -x + 20;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = n^{2} + 6 n - 18"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $1860$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 39{,}31\\ \\ (n > 0) \\;\\Rightarrow\\; n = 40"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "b": 6,
+     "c": -18,
+     "general_term": "n**2 + 6*n - 18",
+     "n_answer": 40,
+     "ps": [
+      0,
+      1,
+      3,
+      -1
+     ],
+     "qs": [
+      -11,
+      0,
+      15,
+      20
+     ],
+     "target": 1860,
+     "values": [
+      -11,
+      -2,
+      9,
+      22
+     ],
+     "x": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "-2",
+     "-2*n**2 + 16*n - 16",
+     "21"
+    ],
+    "card": {
+     "display_math": "-2;\\ 2x + 12;\\ 14;\\ 2x + 20;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x + 14};\\ {-2x + 2};\\ {2x + 6}",
+        "\\text{Second differences: } {-4x - 12};\\ 4x + 4",
+        "-4x - 12 = 4x + 4",
+        "-8x = 16",
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2:\\quad -2;\\ 8;\\ 14;\\ 16",
+        "\\Delta:\\ 10;\\ 6;\\ 2\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = 10 \\;\\Rightarrow\\; b = 16",
+        "a + b + c = -2 \\;\\Rightarrow\\; c = -16",
+        "T_n = - 2 n^{2} + 16 n - 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-620$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {10};\\ 6;\\ 2;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(10) + (n-1)(-4)\\,\\right] = - 2 n^{2} + 12 n",
+        "- 2 n^{2} + 12 n < -620",
+        "2 n^{2} - 12 n - 620 > 0",
+        "n < -14{,}86 \\ \\text{or}\\ n > 20{,}86",
+        "n > 20{,}86\\ \\ (n > 0) \\;\\Rightarrow\\; n = 21"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-2;\\ 2x + 12;\\ 14;\\ 2x + 20;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} + 16 n - 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-620$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 20{,}86\\ \\ (n > 0) \\;\\Rightarrow\\; n = 21"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": 16,
+     "c": -16,
+     "general_term": "-2*n**2 + 16*n - 16",
+     "n_answer": 21,
+     "ps": [
+      0,
+      2,
+      0,
+      2
+     ],
+     "qs": [
+      -2,
+      12,
+      14,
+      20
+     ],
+     "target": -620,
+     "values": [
+      -2,
+      8,
+      14,
+      16
+     ],
+     "x": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "2",
+     "2*n**2 - 18*n + 7",
+     "18"
+    ],
+    "card": {
+     "display_math": "-9;\\ 2x - 25;\\ -29;\\ x - 35;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x - 16};\\ {-2x - 4};\\ {x - 6}",
+        "\\text{Second differences: } {-4x + 12};\\ 3x - 2",
+        "-4x + 12 = 3x - 2",
+        "-7x = -14",
+        "x = 2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 2:\\quad -9;\\ -21;\\ -29;\\ -33",
+        "\\Delta:\\ -12;\\ -8;\\ -4\\qquad \\Delta^2:\\ 4",
+        "2a = 4 \\;\\Rightarrow\\; a = 2",
+        "3a + b = -12 \\;\\Rightarrow\\; b = -18",
+        "a + b + c = -9 \\;\\Rightarrow\\; c = 7",
+        "T_n = 2 n^{2} - 18 n + 7"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $370$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-12};\\ -8;\\ -4;\\ \\dots\\quad d = 4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-12) + (n-1)(4)\\,\\right] = 2 n^{2} - 14 n",
+        "2 n^{2} - 14 n > 370",
+        "2 n^{2} - 14 n - 370 > 0",
+        "n < -10{,}54 \\ \\text{or}\\ n > 17{,}54",
+        "n > 17{,}54\\ \\ (n > 0) \\;\\Rightarrow\\; n = 18"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-9;\\ 2x - 25;\\ -29;\\ x - 35;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 2 n^{2} - 18 n + 7"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $370$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 17{,}54\\ \\ (n > 0) \\;\\Rightarrow\\; n = 18"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "b": -18,
+     "c": 7,
+     "general_term": "2*n**2 - 18*n + 7",
+     "n_answer": 18,
+     "ps": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "qs": [
+      -9,
+      -25,
+      -29,
+      -35
+     ],
+     "target": 370,
+     "values": [
+      -9,
+      -21,
+      -29,
+      -33
+     ],
+     "x": 2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "2",
+     "n**2 + 15*n + 9",
+     "19"
+    ],
+    "card": {
+     "display_math": "25;\\ 2x + 39;\\ 3x + 57;\\ 85;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x + 14};\\ {x + 18};\\ {-3x + 28}",
+        "\\text{Second differences: } {-x + 4};\\ -4x + 10",
+        "-x + 4 = -4x + 10",
+        "3x = 6",
+        "x = 2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 2:\\quad 25;\\ 43;\\ 63;\\ 85",
+        "\\Delta:\\ 18;\\ 20;\\ 22\\qquad \\Delta^2:\\ 2",
+        "2a = 2 \\;\\Rightarrow\\; a = 1",
+        "3a + b = 18 \\;\\Rightarrow\\; b = 15",
+        "a + b + c = 25 \\;\\Rightarrow\\; c = 9",
+        "T_n = n^{2} + 15 n + 9"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $650$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {18};\\ 20;\\ 22;\\ \\dots\\quad d = 2",
+        "S_n = \\frac{n}{2}\\left[\\,2(18) + (n-1)(2)\\,\\right] = n^{2} + 17 n",
+        "n^{2} + 17 n > 650",
+        "n^{2} + 17 n - 650 > 0",
+        "n < -35{,}37 \\ \\text{or}\\ n > 18{,}37",
+        "n > 18{,}37\\ \\ (n > 0) \\;\\Rightarrow\\; n = 19"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "25;\\ 2x + 39;\\ 3x + 57;\\ 85;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = n^{2} + 15 n + 9"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $650$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 18{,}37\\ \\ (n > 0) \\;\\Rightarrow\\; n = 19"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "b": 15,
+     "c": 9,
+     "general_term": "n**2 + 15*n + 9",
+     "n_answer": 19,
+     "ps": [
+      0,
+      2,
+      3,
+      0
+     ],
+     "qs": [
+      25,
+      39,
+      57,
+      85
+     ],
+     "target": 650,
+     "values": [
+      25,
+      43,
+      63,
+      85
+     ],
+     "x": 2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "5",
+     "n**2 - 3*n + 13",
+     "37"
+    ],
+    "card": {
+     "display_math": "x + 6;\\ 2x + 1;\\ 13;\\ x + 12;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {x - 5};\\ {-2x + 12};\\ {x - 1}",
+        "\\text{Second differences: } {-3x + 17};\\ 3x - 13",
+        "-3x + 17 = 3x - 13",
+        "-6x = -30",
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 5:\\quad 11;\\ 11;\\ 13;\\ 17",
+        "\\Delta:\\ 0;\\ 2;\\ 4\\qquad \\Delta^2:\\ 2",
+        "2a = 2 \\;\\Rightarrow\\; a = 1",
+        "3a + b = 0 \\;\\Rightarrow\\; b = -3",
+        "a + b + c = 11 \\;\\Rightarrow\\; c = 13",
+        "T_n = n^{2} - 3 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $1290$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {0};\\ 2;\\ 4;\\ \\dots\\quad d = 2",
+        "S_n = \\frac{n}{2}\\left[\\,2(0) + (n-1)(2)\\,\\right] = n^{2} - n",
+        "n^{2} - n > 1290",
+        "n^{2} - n - 1290 > 0",
+        "n < -35{,}42 \\ \\text{or}\\ n > 36{,}42",
+        "n > 36{,}42\\ \\ (n > 0) \\;\\Rightarrow\\; n = 37"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "x + 6;\\ 2x + 1;\\ 13;\\ x + 12;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = n^{2} - 3 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $1290$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 36{,}42\\ \\ (n > 0) \\;\\Rightarrow\\; n = 37"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "b": -3,
+     "c": 13,
+     "general_term": "n**2 - 3*n + 13",
+     "n_answer": 37,
+     "ps": [
+      1,
+      2,
+      0,
+      1
+     ],
+     "qs": [
+      6,
+      1,
+      13,
+      12
+     ],
+     "target": 1290,
+     "values": [
+      11,
+      11,
+      13,
+      17
+     ],
+     "x": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "5",
+     "-n**2 - 2*n - 9",
+     "12"
+    ],
+    "card": {
+     "display_math": "-x - 7;\\ -x - 12;\\ -24;\\ -33;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-5};\\ {x - 12};\\ {-9}",
+        "\\text{Second differences: } {x - 7};\\ -x + 3",
+        "x - 7 = -x + 3",
+        "2x = 10",
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 5:\\quad -12;\\ -17;\\ -24;\\ -33",
+        "\\Delta:\\ -5;\\ -7;\\ -9\\qquad \\Delta^2:\\ -2",
+        "2a = -2 \\;\\Rightarrow\\; a = -1",
+        "3a + b = -5 \\;\\Rightarrow\\; b = -2",
+        "a + b + c = -12 \\;\\Rightarrow\\; c = -9",
+        "T_n = - n^{2} - 2 n - 9"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-190$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-5};\\ -7;\\ -9;\\ \\dots\\quad d = -2",
+        "S_n = \\frac{n}{2}\\left[\\,2(-5) + (n-1)(-2)\\,\\right] = - n^{2} - 4 n",
+        "- n^{2} - 4 n < -190",
+        "n^{2} + 4 n - 190 > 0",
+        "n < -15{,}93 \\ \\text{or}\\ n > 11{,}93",
+        "n > 11{,}93\\ \\ (n > 0) \\;\\Rightarrow\\; n = 12"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-x - 7;\\ -x - 12;\\ -24;\\ -33;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - n^{2} - 2 n - 9"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-190$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 11{,}93\\ \\ (n > 0) \\;\\Rightarrow\\; n = 12"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "b": -2,
+     "c": -9,
+     "general_term": "-n**2 - 2*n - 9",
+     "n_answer": 12,
+     "ps": [
+      -1,
+      -1,
+      0,
+      0
+     ],
+     "qs": [
+      -7,
+      -12,
+      -24,
+      -33
+     ],
+     "target": -190,
+     "values": [
+      -12,
+      -17,
+      -24,
+      -33
+     ],
+     "x": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "-3",
+     "-3*n**2 + 19*n + 13",
+     "33"
+    ],
+    "card": {
+     "display_math": "2x + 35;\\ x + 42;\\ 2x + 49;\\ 41;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-x + 7};\\ {x + 7};\\ {-2x - 8}",
+        "\\text{Second differences: } {2x};\\ -3x - 15",
+        "2x = -3x - 15",
+        "5x = -15",
+        "x = -3"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -3:\\quad 29;\\ 39;\\ 43;\\ 41",
+        "\\Delta:\\ 10;\\ 4;\\ -2\\qquad \\Delta^2:\\ -6",
+        "2a = -6 \\;\\Rightarrow\\; a = -3",
+        "3a + b = 10 \\;\\Rightarrow\\; b = 19",
+        "a + b + c = 29 \\;\\Rightarrow\\; c = 13",
+        "T_n = - 3 n^{2} + 19 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-2800$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {10};\\ 4;\\ -2;\\ \\dots\\quad d = -6",
+        "S_n = \\frac{n}{2}\\left[\\,2(10) + (n-1)(-6)\\,\\right] = - 3 n^{2} + 13 n",
+        "- 3 n^{2} + 13 n < -2800",
+        "3 n^{2} - 13 n - 2800 > 0",
+        "n < -28{,}46 \\ \\text{or}\\ n > 32{,}79",
+        "n > 32{,}79\\ \\ (n > 0) \\;\\Rightarrow\\; n = 33"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "2x + 35;\\ x + 42;\\ 2x + 49;\\ 41;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -3"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 3 n^{2} + 19 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-2800$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 32{,}79\\ \\ (n > 0) \\;\\Rightarrow\\; n = 33"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "b": 19,
+     "c": 13,
+     "general_term": "-3*n**2 + 19*n + 13",
+     "n_answer": 33,
+     "ps": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "qs": [
+      35,
+      42,
+      49,
+      41
+     ],
+     "target": -2800,
+     "values": [
+      29,
+      39,
+      43,
+      41
+     ],
+     "x": -3
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "6",
+     "-2*n**2 - 20*n + 13",
+     "17"
+    ],
+    "card": {
+     "display_math": "-2x + 3;\\ -2x - 23;\\ -65;\\ -99;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-26};\\ {2x - 42};\\ {-34}",
+        "\\text{Second differences: } {2x - 16};\\ -2x + 8",
+        "2x - 16 = -2x + 8",
+        "4x = 24",
+        "x = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 6:\\quad -9;\\ -35;\\ -65;\\ -99",
+        "\\Delta:\\ -26;\\ -30;\\ -34\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = -26 \\;\\Rightarrow\\; b = -20",
+        "a + b + c = -9 \\;\\Rightarrow\\; c = 13",
+        "T_n = - 2 n^{2} - 20 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-938$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-26};\\ -30;\\ -34;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-26) + (n-1)(-4)\\,\\right] = - 2 n^{2} - 24 n",
+        "- 2 n^{2} - 24 n < -938",
+        "2 n^{2} + 24 n - 938 > 0",
+        "n < -28{,}47 \\ \\text{or}\\ n > 16{,}47",
+        "n > 16{,}47\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-2x + 3;\\ -2x - 23;\\ -65;\\ -99;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} - 20 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-938$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 16{,}47\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": -20,
+     "c": 13,
+     "general_term": "-2*n**2 - 20*n + 13",
+     "n_answer": 17,
+     "ps": [
+      -2,
+      -2,
+      0,
+      0
+     ],
+     "qs": [
+      3,
+      -23,
+      -65,
+      -99
+     ],
+     "target": -938,
+     "values": [
+      -9,
+      -35,
+      -65,
+      -99
+     ],
+     "x": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "-2",
+     "-n**2 + 10*n + 10",
+     "17"
+    ],
+    "card": {
+     "display_math": "x + 21;\\ x + 28;\\ 31;\\ 34;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {7};\\ {-x + 3};\\ {3}",
+        "\\text{Second differences: } {-x - 4};\\ x",
+        "-x - 4 = x",
+        "-2x = 4",
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2:\\quad 19;\\ 26;\\ 31;\\ 34",
+        "\\Delta:\\ 7;\\ 5;\\ 3\\qquad \\Delta^2:\\ -2",
+        "2a = -2 \\;\\Rightarrow\\; a = -1",
+        "3a + b = 7 \\;\\Rightarrow\\; b = 10",
+        "a + b + c = 19 \\;\\Rightarrow\\; c = 10",
+        "T_n = - n^{2} + 10 n + 10"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-133$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {7};\\ 5;\\ 3;\\ \\dots\\quad d = -2",
+        "S_n = \\frac{n}{2}\\left[\\,2(7) + (n-1)(-2)\\,\\right] = - n^{2} + 8 n",
+        "- n^{2} + 8 n < -133",
+        "n^{2} - 8 n - 133 > 0",
+        "n < -8{,}21 \\ \\text{or}\\ n > 16{,}21",
+        "n > 16{,}21\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "x + 21;\\ x + 28;\\ 31;\\ 34;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - n^{2} + 10 n + 10"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-133$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 16{,}21\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "b": 10,
+     "c": 10,
+     "general_term": "-n**2 + 10*n + 10",
+     "n_answer": 17,
+     "ps": [
+      1,
+      1,
+      0,
+      0
+     ],
+     "qs": [
+      21,
+      28,
+      31,
+      34
+     ],
+     "target": -133,
+     "values": [
+      19,
+      26,
+      31,
+      34
+     ],
+     "x": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "-1",
+     "2*n**2 + 6*n - 1",
+     "32"
+    ],
+    "card": {
+     "display_math": "7;\\ -2x + 17;\\ -2x + 33;\\ -x + 54;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-2x + 10};\\ {16};\\ {x + 21}",
+        "\\text{Second differences: } {2x + 6};\\ x + 5",
+        "2x + 6 = x + 5",
+        "x = -1",
+        "x = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -1:\\quad 7;\\ 19;\\ 35;\\ 55",
+        "\\Delta:\\ 12;\\ 16;\\ 20\\qquad \\Delta^2:\\ 4",
+        "2a = 4 \\;\\Rightarrow\\; a = 2",
+        "3a + b = 12 \\;\\Rightarrow\\; b = 6",
+        "a + b + c = 7 \\;\\Rightarrow\\; c = -1",
+        "T_n = 2 n^{2} + 6 n - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $2339$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {12};\\ 16;\\ 20;\\ \\dots\\quad d = 4",
+        "S_n = \\frac{n}{2}\\left[\\,2(12) + (n-1)(4)\\,\\right] = 2 n^{2} + 10 n",
+        "2 n^{2} + 10 n > 2339",
+        "2 n^{2} + 10 n - 2339 > 0",
+        "n < -36{,}79 \\ \\text{or}\\ n > 31{,}79",
+        "n > 31{,}79\\ \\ (n > 0) \\;\\Rightarrow\\; n = 32"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "7;\\ -2x + 17;\\ -2x + 33;\\ -x + 54;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 2 n^{2} + 6 n - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $2339$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 31{,}79\\ \\ (n > 0) \\;\\Rightarrow\\; n = 32"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "b": 6,
+     "c": -1,
+     "general_term": "2*n**2 + 6*n - 1",
+     "n_answer": 32,
+     "ps": [
+      0,
+      -2,
+      -2,
+      -1
+     ],
+     "qs": [
+      7,
+      17,
+      33,
+      54
+     ],
+     "target": 2339,
+     "values": [
+      7,
+      19,
+      35,
+      55
+     ],
+     "x": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "-1",
+     "-2*n**2 - 13*n + 8",
+     "38"
+    ],
+    "card": {
+     "display_math": "-7;\\ 2x - 24;\\ -49;\\ -x - 77;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x - 17};\\ {-2x - 25};\\ {-x - 28}",
+        "\\text{Second differences: } {-4x - 8};\\ x - 3",
+        "-4x - 8 = x - 3",
+        "-5x = 5",
+        "x = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -1:\\quad -7;\\ -26;\\ -49;\\ -76",
+        "\\Delta:\\ -19;\\ -23;\\ -27\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = -19 \\;\\Rightarrow\\; b = -13",
+        "a + b + c = -7 \\;\\Rightarrow\\; c = 8",
+        "T_n = - 2 n^{2} - 13 n + 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-3450$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-19};\\ -23;\\ -27;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-19) + (n-1)(-4)\\,\\right] = - 2 n^{2} - 17 n",
+        "- 2 n^{2} - 17 n < -3450",
+        "2 n^{2} + 17 n - 3450 > 0",
+        "n < -46 \\ \\text{or}\\ n > 37{,}50",
+        "n > 37{,}50\\ \\ (n > 0) \\;\\Rightarrow\\; n = 38"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-7;\\ 2x - 24;\\ -49;\\ -x - 77;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} - 13 n + 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-3450$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 37{,}50\\ \\ (n > 0) \\;\\Rightarrow\\; n = 38"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": -13,
+     "c": 8,
+     "general_term": "-2*n**2 - 13*n + 8",
+     "n_answer": 38,
+     "ps": [
+      0,
+      2,
+      0,
+      -1
+     ],
+     "qs": [
+      -7,
+      -24,
+      -49,
+      -77
+     ],
+     "target": -3450,
+     "values": [
+      -7,
+      -26,
+      -49,
+      -76
+     ],
+     "x": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "-5",
+     "3*n**2 - 18*n + 13",
+     "17"
+    ],
+    "card": {
+     "display_math": "-2;\\ 3x + 4;\\ -14;\\ x - 6;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {3x + 6};\\ {-3x - 18};\\ {x + 8}",
+        "\\text{Second differences: } {-6x - 24};\\ 4x + 26",
+        "-6x - 24 = 4x + 26",
+        "-10x = 50",
+        "x = -5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -5:\\quad -2;\\ -11;\\ -14;\\ -11",
+        "\\Delta:\\ -9;\\ -3;\\ 3\\qquad \\Delta^2:\\ 6",
+        "2a = 6 \\;\\Rightarrow\\; a = 3",
+        "3a + b = -9 \\;\\Rightarrow\\; b = -18",
+        "a + b + c = -2 \\;\\Rightarrow\\; c = 13",
+        "T_n = 3 n^{2} - 18 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $590$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-9};\\ -3;\\ 3;\\ \\dots\\quad d = 6",
+        "S_n = \\frac{n}{2}\\left[\\,2(-9) + (n-1)(6)\\,\\right] = 3 n^{2} - 12 n",
+        "3 n^{2} - 12 n > 590",
+        "3 n^{2} - 12 n - 590 > 0",
+        "n < -12{,}17 \\ \\text{or}\\ n > 16{,}17",
+        "n > 16{,}17\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-2;\\ 3x + 4;\\ -14;\\ x - 6;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 3 n^{2} - 18 n + 13"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $590$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 16{,}17\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "b": -18,
+     "c": 13,
+     "general_term": "3*n**2 - 18*n + 13",
+     "n_answer": 17,
+     "ps": [
+      0,
+      3,
+      0,
+      1
+     ],
+     "qs": [
+      -2,
+      4,
+      -14,
+      -6
+     ],
+     "target": 590,
+     "values": [
+      -2,
+      -11,
+      -14,
+      -11
+     ],
+     "x": -5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "-1",
+     "-3*n**2 - 15*n - 15",
+     "10"
+    ],
+    "card": {
+     "display_math": "-33;\\ 3x - 54;\\ -x - 88;\\ -123;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {3x - 21};\\ {-4x - 34};\\ {x - 35}",
+        "\\text{Second differences: } {-7x - 13};\\ 5x - 1",
+        "-7x - 13 = 5x - 1",
+        "-12x = 12",
+        "x = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -1:\\quad -33;\\ -57;\\ -87;\\ -123",
+        "\\Delta:\\ -24;\\ -30;\\ -36\\qquad \\Delta^2:\\ -6",
+        "2a = -6 \\;\\Rightarrow\\; a = -3",
+        "3a + b = -24 \\;\\Rightarrow\\; b = -15",
+        "a + b + c = -33 \\;\\Rightarrow\\; c = -15",
+        "T_n = - 3 n^{2} - 15 n - 15"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-490$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-24};\\ -30;\\ -36;\\ \\dots\\quad d = -6",
+        "S_n = \\frac{n}{2}\\left[\\,2(-24) + (n-1)(-6)\\,\\right] = - 3 n^{2} - 21 n",
+        "- 3 n^{2} - 21 n < -490",
+        "3 n^{2} + 21 n - 490 > 0",
+        "n < -16{,}75 \\ \\text{or}\\ n > 9{,}75",
+        "n > 9{,}75\\ \\ (n > 0) \\;\\Rightarrow\\; n = 10"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-33;\\ 3x - 54;\\ -x - 88;\\ -123;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 3 n^{2} - 15 n - 15"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-490$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 9{,}75\\ \\ (n > 0) \\;\\Rightarrow\\; n = 10"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "b": -15,
+     "c": -15,
+     "general_term": "-3*n**2 - 15*n - 15",
+     "n_answer": 10,
+     "ps": [
+      0,
+      3,
+      -1,
+      0
+     ],
+     "qs": [
+      -33,
+      -54,
+      -88,
+      -123
+     ],
+     "target": -490,
+     "values": [
+      -33,
+      -57,
+      -87,
+      -123
+     ],
+     "x": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "5",
+     "3*n**2 - 11*n - 4",
+     "34"
+    ],
+    "card": {
+     "display_math": "-12;\\ -14;\\ -x - 5;\\ -2x + 10;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-2};\\ {-x + 9};\\ {-x + 15}",
+        "\\text{Second differences: } {-x + 11};\\ 6",
+        "-x + 11 = 6",
+        "-x = -5",
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 5:\\quad -12;\\ -14;\\ -10;\\ 0",
+        "\\Delta:\\ -2;\\ 4;\\ 10\\qquad \\Delta^2:\\ 6",
+        "2a = 6 \\;\\Rightarrow\\; a = 3",
+        "3a + b = -2 \\;\\Rightarrow\\; b = -11",
+        "a + b + c = -12 \\;\\Rightarrow\\; c = -4",
+        "T_n = 3 n^{2} - 11 n - 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $3130$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-2};\\ 4;\\ 10;\\ \\dots\\quad d = 6",
+        "S_n = \\frac{n}{2}\\left[\\,2(-2) + (n-1)(6)\\,\\right] = 3 n^{2} - 5 n",
+        "3 n^{2} - 5 n > 3130",
+        "3 n^{2} - 5 n - 3130 > 0",
+        "n < -31{,}48 \\ \\text{or}\\ n > 33{,}14",
+        "n > 33{,}14\\ \\ (n > 0) \\;\\Rightarrow\\; n = 34"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-12;\\ -14;\\ -x - 5;\\ -2x + 10;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 3 n^{2} - 11 n - 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $3130$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 33{,}14\\ \\ (n > 0) \\;\\Rightarrow\\; n = 34"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "b": -11,
+     "c": -4,
+     "general_term": "3*n**2 - 11*n - 4",
+     "n_answer": 34,
+     "ps": [
+      0,
+      0,
+      -1,
+      -2
+     ],
+     "qs": [
+      -12,
+      -14,
+      -5,
+      10
+     ],
+     "target": 3130,
+     "values": [
+      -12,
+      -14,
+      -10,
+      0
+     ],
+     "x": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "5",
+     "-2*n**2 + 6*n + 6",
+     "23"
+    ],
+    "card": {
+     "display_math": "3x - 5;\\ -x + 15;\\ 6;\\ 3x - 17;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-4x + 20};\\ {x - 9};\\ {3x - 23}",
+        "\\text{Second differences: } {5x - 29};\\ 2x - 14",
+        "5x - 29 = 2x - 14",
+        "3x = 15",
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 5:\\quad 10;\\ 10;\\ 6;\\ -2",
+        "\\Delta:\\ 0;\\ -4;\\ -8\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = 0 \\;\\Rightarrow\\; b = 6",
+        "a + b + c = 10 \\;\\Rightarrow\\; c = 6",
+        "T_n = - 2 n^{2} + 6 n + 6"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1010$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {0};\\ -4;\\ -8;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(0) + (n-1)(-4)\\,\\right] = - 2 n^{2} + 2 n",
+        "- 2 n^{2} + 2 n < -1010",
+        "2 n^{2} - 2 n - 1010 > 0",
+        "n < -21{,}98 \\ \\text{or}\\ n > 22{,}98",
+        "n > 22{,}98\\ \\ (n > 0) \\;\\Rightarrow\\; n = 23"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "3x - 5;\\ -x + 15;\\ 6;\\ 3x - 17;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} + 6 n + 6"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1010$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 22{,}98\\ \\ (n > 0) \\;\\Rightarrow\\; n = 23"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": 6,
+     "c": 6,
+     "general_term": "-2*n**2 + 6*n + 6",
+     "n_answer": 23,
+     "ps": [
+      3,
+      -1,
+      0,
+      3
+     ],
+     "qs": [
+      -5,
+      15,
+      6,
+      -17
+     ],
+     "target": -1010,
+     "values": [
+      10,
+      10,
+      6,
+      -2
+     ],
+     "x": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "4",
+     "-2*n**2 - 5*n - 19",
+     "25"
+    ],
+    "card": {
+     "display_math": "x - 30;\\ -2x - 29;\\ -x - 48;\\ -71;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-3x + 1};\\ {x - 19};\\ {x - 23}",
+        "\\text{Second differences: } {4x - 20};\\ -4",
+        "4x - 20 = -4",
+        "4x = 16",
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 4:\\quad -26;\\ -37;\\ -52;\\ -71",
+        "\\Delta:\\ -11;\\ -15;\\ -19\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = -11 \\;\\Rightarrow\\; b = -5",
+        "a + b + c = -26 \\;\\Rightarrow\\; c = -19",
+        "T_n = - 2 n^{2} - 5 n - 19"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1434$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-11};\\ -15;\\ -19;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-11) + (n-1)(-4)\\,\\right] = - 2 n^{2} - 9 n",
+        "- 2 n^{2} - 9 n < -1434",
+        "2 n^{2} + 9 n - 1434 > 0",
+        "n < -29{,}12 \\ \\text{or}\\ n > 24{,}62",
+        "n > 24{,}62\\ \\ (n > 0) \\;\\Rightarrow\\; n = 25"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "x - 30;\\ -2x - 29;\\ -x - 48;\\ -71;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} - 5 n - 19"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1434$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 24{,}62\\ \\ (n > 0) \\;\\Rightarrow\\; n = 25"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": -5,
+     "c": -19,
+     "general_term": "-2*n**2 - 5*n - 19",
+     "n_answer": 25,
+     "ps": [
+      1,
+      -2,
+      -1,
+      0
+     ],
+     "qs": [
+      -30,
+      -29,
+      -48,
+      -71
+     ],
+     "target": -1434,
+     "values": [
+      -26,
+      -37,
+      -52,
+      -71
+     ],
+     "x": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "4",
+     "-n**2 - 15*n - 19",
+     "36"
+    ],
+    "card": {
+     "display_math": "-35;\\ -x - 49;\\ -x - 69;\\ x - 99;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-x - 14};\\ {-20};\\ {2x - 30}",
+        "\\text{Second differences: } {x - 6};\\ 2x - 10",
+        "x - 6 = 2x - 10",
+        "-x = -4",
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 4:\\quad -35;\\ -53;\\ -73;\\ -95",
+        "\\Delta:\\ -18;\\ -20;\\ -22\\qquad \\Delta^2:\\ -2",
+        "2a = -2 \\;\\Rightarrow\\; a = -1",
+        "3a + b = -18 \\;\\Rightarrow\\; b = -15",
+        "a + b + c = -35 \\;\\Rightarrow\\; c = -19",
+        "T_n = - n^{2} - 15 n - 19"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1830$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-18};\\ -20;\\ -22;\\ \\dots\\quad d = -2",
+        "S_n = \\frac{n}{2}\\left[\\,2(-18) + (n-1)(-2)\\,\\right] = - n^{2} - 17 n",
+        "- n^{2} - 17 n < -1830",
+        "n^{2} + 17 n - 1830 > 0",
+        "n < -52{,}11 \\ \\text{or}\\ n > 35{,}11",
+        "n > 35{,}11\\ \\ (n > 0) \\;\\Rightarrow\\; n = 36"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-35;\\ -x - 49;\\ -x - 69;\\ x - 99;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - n^{2} - 15 n - 19"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1830$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 35{,}11\\ \\ (n > 0) \\;\\Rightarrow\\; n = 36"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "b": -15,
+     "c": -19,
+     "general_term": "-n**2 - 15*n - 19",
+     "n_answer": 36,
+     "ps": [
+      0,
+      -1,
+      -1,
+      1
+     ],
+     "qs": [
+      -35,
+      -49,
+      -69,
+      -99
+     ],
+     "target": -1830,
+     "values": [
+      -35,
+      -53,
+      -73,
+      -95
+     ],
+     "x": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "-4",
+     "3*n**2 + 4*n + 17",
+     "17"
+    ],
+    "card": {
+     "display_math": "-x + 20;\\ -2x + 29;\\ 56;\\ 81;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-x + 9};\\ {2x + 27};\\ {25}",
+        "\\text{Second differences: } {3x + 18};\\ -2x - 2",
+        "3x + 18 = -2x - 2",
+        "5x = -20",
+        "x = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -4:\\quad 24;\\ 37;\\ 56;\\ 81",
+        "\\Delta:\\ 13;\\ 19;\\ 25\\qquad \\Delta^2:\\ 6",
+        "2a = 6 \\;\\Rightarrow\\; a = 3",
+        "3a + b = 13 \\;\\Rightarrow\\; b = 4",
+        "a + b + c = 24 \\;\\Rightarrow\\; c = 17",
+        "T_n = 3 n^{2} + 4 n + 17"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $964$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {13};\\ 19;\\ 25;\\ \\dots\\quad d = 6",
+        "S_n = \\frac{n}{2}\\left[\\,2(13) + (n-1)(6)\\,\\right] = 3 n^{2} + 10 n",
+        "3 n^{2} + 10 n > 964",
+        "3 n^{2} + 10 n - 964 > 0",
+        "n < -19{,}67 \\ \\text{or}\\ n > 16{,}34",
+        "n > 16{,}34\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-x + 20;\\ -2x + 29;\\ 56;\\ 81;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 3 n^{2} + 4 n + 17"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $964$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 16{,}34\\ \\ (n > 0) \\;\\Rightarrow\\; n = 17"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "b": 4,
+     "c": 17,
+     "general_term": "3*n**2 + 4*n + 17",
+     "n_answer": 17,
+     "ps": [
+      -1,
+      -2,
+      0,
+      0
+     ],
+     "qs": [
+      20,
+      29,
+      56,
+      81
+     ],
+     "target": 964,
+     "values": [
+      24,
+      37,
+      56,
+      81
+     ],
+     "x": -4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "-2",
+     "n**2 - 20*n - 7",
+     "20"
+    ],
+    "card": {
+     "display_math": "x - 24;\\ 3x - 37;\\ -58;\\ 2x - 67;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x - 13};\\ {-3x - 21};\\ {2x - 9}",
+        "\\text{Second differences: } {-5x - 8};\\ 5x + 12",
+        "-5x - 8 = 5x + 12",
+        "-10x = 20",
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2:\\quad -26;\\ -43;\\ -58;\\ -71",
+        "\\Delta:\\ -17;\\ -15;\\ -13\\qquad \\Delta^2:\\ 2",
+        "2a = 2 \\;\\Rightarrow\\; a = 1",
+        "3a + b = -17 \\;\\Rightarrow\\; b = -20",
+        "a + b + c = -26 \\;\\Rightarrow\\; c = -7",
+        "T_n = n^{2} - 20 n - 7"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $30$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-17};\\ -15;\\ -13;\\ \\dots\\quad d = 2",
+        "S_n = \\frac{n}{2}\\left[\\,2(-17) + (n-1)(2)\\,\\right] = n^{2} - 18 n",
+        "n^{2} - 18 n > 30",
+        "n^{2} - 18 n - 30 > 0",
+        "n < -1{,}54 \\ \\text{or}\\ n > 19{,}54",
+        "n > 19{,}54\\ \\ (n > 0) \\;\\Rightarrow\\; n = 20"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "x - 24;\\ 3x - 37;\\ -58;\\ 2x - 67;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = n^{2} - 20 n - 7"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $30$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 19{,}54\\ \\ (n > 0) \\;\\Rightarrow\\; n = 20"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "b": -20,
+     "c": -7,
+     "general_term": "n**2 - 20*n - 7",
+     "n_answer": 20,
+     "ps": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "qs": [
+      -24,
+      -37,
+      -58,
+      -67
+     ],
+     "target": 30,
+     "values": [
+      -26,
+      -43,
+      -58,
+      -71
+     ],
+     "x": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "1",
+     "3*n**2 - 8*n - 7",
+     "40"
+    ],
+    "card": {
+     "display_math": "-12;\\ -2x - 9;\\ -4;\\ 3x + 6;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-2x + 3};\\ {2x + 5};\\ {3x + 10}",
+        "\\text{Second differences: } {4x + 2};\\ x + 5",
+        "4x + 2 = x + 5",
+        "3x = 3",
+        "x = 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 1:\\quad -12;\\ -11;\\ -4;\\ 9",
+        "\\Delta:\\ 1;\\ 7;\\ 13\\qquad \\Delta^2:\\ 6",
+        "2a = 6 \\;\\Rightarrow\\; a = 3",
+        "3a + b = 1 \\;\\Rightarrow\\; b = -8",
+        "a + b + c = -12 \\;\\Rightarrow\\; c = -7",
+        "T_n = 3 n^{2} - 8 n - 7"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $4620$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {1};\\ 7;\\ 13;\\ \\dots\\quad d = 6",
+        "S_n = \\frac{n}{2}\\left[\\,2(1) + (n-1)(6)\\,\\right] = 3 n^{2} - 2 n",
+        "3 n^{2} - 2 n > 4620",
+        "3 n^{2} - 2 n - 4620 > 0",
+        "n < -38{,}91 \\ \\text{or}\\ n > 39{,}58",
+        "n > 39{,}58\\ \\ (n > 0) \\;\\Rightarrow\\; n = 40"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-12;\\ -2x - 9;\\ -4;\\ 3x + 6;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 3 n^{2} - 8 n - 7"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $4620$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 39{,}58\\ \\ (n > 0) \\;\\Rightarrow\\; n = 40"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "b": -8,
+     "c": -7,
+     "general_term": "3*n**2 - 8*n - 7",
+     "n_answer": 40,
+     "ps": [
+      0,
+      -2,
+      0,
+      3
+     ],
+     "qs": [
+      -12,
+      -9,
+      -4,
+      6
+     ],
+     "target": 4620,
+     "values": [
+      -12,
+      -11,
+      -4,
+      9
+     ],
+     "x": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "-2",
+     "3*n**2 + 10*n - 3",
+     "29"
+    ],
+    "card": {
+     "display_math": "x + 12;\\ 29;\\ 54;\\ 3x + 91;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-x + 17};\\ {25};\\ {3x + 37}",
+        "\\text{Second differences: } {x + 8};\\ 3x + 12",
+        "x + 8 = 3x + 12",
+        "-2x = 4",
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2:\\quad 10;\\ 29;\\ 54;\\ 85",
+        "\\Delta:\\ 19;\\ 25;\\ 31\\qquad \\Delta^2:\\ 6",
+        "2a = 6 \\;\\Rightarrow\\; a = 3",
+        "3a + b = 19 \\;\\Rightarrow\\; b = 10",
+        "a + b + c = 10 \\;\\Rightarrow\\; c = -3",
+        "T_n = 3 n^{2} + 10 n - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $2920$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {19};\\ 25;\\ 31;\\ \\dots\\quad d = 6",
+        "S_n = \\frac{n}{2}\\left[\\,2(19) + (n-1)(6)\\,\\right] = 3 n^{2} + 16 n",
+        "3 n^{2} + 16 n > 2920",
+        "3 n^{2} + 16 n - 2920 > 0",
+        "n < -33{,}98 \\ \\text{or}\\ n > 28{,}65",
+        "n > 28{,}65\\ \\ (n > 0) \\;\\Rightarrow\\; n = 29"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "x + 12;\\ 29;\\ 54;\\ 3x + 91;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 3 n^{2} + 10 n - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $2920$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 28{,}65\\ \\ (n > 0) \\;\\Rightarrow\\; n = 29"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "b": 10,
+     "c": -3,
+     "general_term": "3*n**2 + 10*n - 3",
+     "n_answer": 29,
+     "ps": [
+      1,
+      0,
+      0,
+      3
+     ],
+     "qs": [
+      12,
+      29,
+      54,
+      91
+     ],
+     "target": 2920,
+     "values": [
+      10,
+      29,
+      54,
+      85
+     ],
+     "x": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "4",
+     "-3*n**2 - 12*n + 14",
+     "21"
+    ],
+    "card": {
+     "display_math": "2x - 9;\\ 2x - 30;\\ -49;\\ -82;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-21};\\ {-2x - 19};\\ {-33}",
+        "\\text{Second differences: } {-2x + 2};\\ 2x - 14",
+        "-2x + 2 = 2x - 14",
+        "-4x = -16",
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 4:\\quad -1;\\ -22;\\ -49;\\ -82",
+        "\\Delta:\\ -21;\\ -27;\\ -33\\qquad \\Delta^2:\\ -6",
+        "2a = -6 \\;\\Rightarrow\\; a = -3",
+        "3a + b = -21 \\;\\Rightarrow\\; b = -12",
+        "a + b + c = -1 \\;\\Rightarrow\\; c = 14",
+        "T_n = - 3 n^{2} - 12 n + 14"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1640$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-21};\\ -27;\\ -33;\\ \\dots\\quad d = -6",
+        "S_n = \\frac{n}{2}\\left[\\,2(-21) + (n-1)(-6)\\,\\right] = - 3 n^{2} - 18 n",
+        "- 3 n^{2} - 18 n < -1640",
+        "3 n^{2} + 18 n - 1640 > 0",
+        "n < -26{,}57 \\ \\text{or}\\ n > 20{,}57",
+        "n > 20{,}57\\ \\ (n > 0) \\;\\Rightarrow\\; n = 21"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "2x - 9;\\ 2x - 30;\\ -49;\\ -82;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 3 n^{2} - 12 n + 14"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1640$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 20{,}57\\ \\ (n > 0) \\;\\Rightarrow\\; n = 21"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "b": -12,
+     "c": 14,
+     "general_term": "-3*n**2 - 12*n + 14",
+     "n_answer": 21,
+     "ps": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "qs": [
+      -9,
+      -30,
+      -49,
+      -82
+     ],
+     "target": -1640,
+     "values": [
+      -1,
+      -22,
+      -49,
+      -82
+     ],
+     "x": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "4",
+     "2*n**2 - 16*n + 2",
+     "10"
+    ],
+    "card": {
+     "display_math": "2x - 20;\\ 2x - 30;\\ -2x - 20;\\ -30;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-10};\\ {-4x + 10};\\ {2x - 10}",
+        "\\text{Second differences: } {-4x + 20};\\ 6x - 20",
+        "-4x + 20 = 6x - 20",
+        "-10x = -40",
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 4:\\quad -12;\\ -22;\\ -28;\\ -30",
+        "\\Delta:\\ -10;\\ -6;\\ -2\\qquad \\Delta^2:\\ 4",
+        "2a = 4 \\;\\Rightarrow\\; a = 2",
+        "3a + b = -10 \\;\\Rightarrow\\; b = -16",
+        "a + b + c = -12 \\;\\Rightarrow\\; c = 2",
+        "T_n = 2 n^{2} - 16 n + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $70$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-10};\\ -6;\\ -2;\\ \\dots\\quad d = 4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-10) + (n-1)(4)\\,\\right] = 2 n^{2} - 12 n",
+        "2 n^{2} - 12 n > 70",
+        "2 n^{2} - 12 n - 70 > 0",
+        "n < -3{,}63 \\ \\text{or}\\ n > 9{,}63",
+        "n > 9{,}63\\ \\ (n > 0) \\;\\Rightarrow\\; n = 10"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "2x - 20;\\ 2x - 30;\\ -2x - 20;\\ -30;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 2 n^{2} - 16 n + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $70$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 9{,}63\\ \\ (n > 0) \\;\\Rightarrow\\; n = 10"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "b": -16,
+     "c": 2,
+     "general_term": "2*n**2 - 16*n + 2",
+     "n_answer": 10,
+     "ps": [
+      2,
+      2,
+      -2,
+      0
+     ],
+     "qs": [
+      -20,
+      -30,
+      -20,
+      -30
+     ],
+     "target": 70,
+     "values": [
+      -12,
+      -22,
+      -28,
+      -30
+     ],
+     "x": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "-4",
+     "-2*n**2 + 17*n + 14",
+     "24"
+    ],
+    "card": {
+     "display_math": "3x + 41;\\ 40;\\ -2x + 39;\\ 2x + 58;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-3x - 1};\\ {-2x - 1};\\ {4x + 19}",
+        "\\text{Second differences: } {x};\\ 6x + 20",
+        "x = 6x + 20",
+        "-5x = 20",
+        "x = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -4:\\quad 29;\\ 40;\\ 47;\\ 50",
+        "\\Delta:\\ 11;\\ 7;\\ 3\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = 11 \\;\\Rightarrow\\; b = 17",
+        "a + b + c = 29 \\;\\Rightarrow\\; c = 14",
+        "T_n = - 2 n^{2} + 17 n + 14"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-800$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {11};\\ 7;\\ 3;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(11) + (n-1)(-4)\\,\\right] = - 2 n^{2} + 13 n",
+        "- 2 n^{2} + 13 n < -800",
+        "2 n^{2} - 13 n - 800 > 0",
+        "n < -17{,}01 \\ \\text{or}\\ n > 23{,}51",
+        "n > 23{,}51\\ \\ (n > 0) \\;\\Rightarrow\\; n = 24"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "3x + 41;\\ 40;\\ -2x + 39;\\ 2x + 58;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} + 17 n + 14"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-800$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 23{,}51\\ \\ (n > 0) \\;\\Rightarrow\\; n = 24"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": 17,
+     "c": 14,
+     "general_term": "-2*n**2 + 17*n + 14",
+     "n_answer": 24,
+     "ps": [
+      3,
+      0,
+      -2,
+      2
+     ],
+     "qs": [
+      41,
+      40,
+      39,
+      58
+     ],
+     "target": -800,
+     "values": [
+      29,
+      40,
+      47,
+      50
+     ],
+     "x": -4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "6",
+     "-2*n**2 - n - 14",
+     "26"
+    ],
+    "card": {
+     "display_math": "-2x - 5;\\ -24;\\ -2x - 23;\\ 2x - 62;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x - 19};\\ {-2x + 1};\\ {4x - 39}",
+        "\\text{Second differences: } {-4x + 20};\\ 6x - 40",
+        "-4x + 20 = 6x - 40",
+        "-10x = -60",
+        "x = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 6:\\quad -17;\\ -24;\\ -35;\\ -50",
+        "\\Delta:\\ -7;\\ -11;\\ -15\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = -7 \\;\\Rightarrow\\; b = -1",
+        "a + b + c = -17 \\;\\Rightarrow\\; c = -14",
+        "T_n = - 2 n^{2} - n - 14"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1384$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-7};\\ -11;\\ -15;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-7) + (n-1)(-4)\\,\\right] = - 2 n^{2} - 5 n",
+        "- 2 n^{2} - 5 n < -1384",
+        "2 n^{2} + 5 n - 1384 > 0",
+        "n < -27{,}59 \\ \\text{or}\\ n > 25{,}09",
+        "n > 25{,}09\\ \\ (n > 0) \\;\\Rightarrow\\; n = 26"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-2x - 5;\\ -24;\\ -2x - 23;\\ 2x - 62;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} - n - 14"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-1384$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 25{,}09\\ \\ (n > 0) \\;\\Rightarrow\\; n = 26"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": -1,
+     "c": -14,
+     "general_term": "-2*n**2 - n - 14",
+     "n_answer": 26,
+     "ps": [
+      -2,
+      0,
+      -2,
+      2
+     ],
+     "qs": [
+      -5,
+      -24,
+      -23,
+      -62
+     ],
+     "target": -1384,
+     "values": [
+      -17,
+      -24,
+      -35,
+      -50
+     ],
+     "x": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "6",
+     "2*n**2 - 4*n + 2",
+     "15"
+    ],
+    "card": {
+     "display_math": "-2x + 12;\\ 2;\\ 8;\\ -x + 24;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x - 10};\\ {6};\\ {-x + 16}",
+        "\\text{Second differences: } {-2x + 16};\\ -x + 10",
+        "-2x + 16 = -x + 10",
+        "-x = -6",
+        "x = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 6:\\quad 0;\\ 2;\\ 8;\\ 18",
+        "\\Delta:\\ 2;\\ 6;\\ 10\\qquad \\Delta^2:\\ 4",
+        "2a = 4 \\;\\Rightarrow\\; a = 2",
+        "3a + b = 2 \\;\\Rightarrow\\; b = -4",
+        "a + b + c = 0 \\;\\Rightarrow\\; c = 2",
+        "T_n = 2 n^{2} - 4 n + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $410$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2};\\ 6;\\ 10;\\ \\dots\\quad d = 4",
+        "S_n = \\frac{n}{2}\\left[\\,2(2) + (n-1)(4)\\,\\right] = 2 n^{2}",
+        "2 n^{2} > 410",
+        "2 n^{2} - 410 > 0",
+        "n < -14{,}32 \\ \\text{or}\\ n > 14{,}32",
+        "n > 14{,}32\\ \\ (n > 0) \\;\\Rightarrow\\; n = 15"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-2x + 12;\\ 2;\\ 8;\\ -x + 24;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 2 n^{2} - 4 n + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $410$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 14{,}32\\ \\ (n > 0) \\;\\Rightarrow\\; n = 15"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "b": -4,
+     "c": 2,
+     "general_term": "2*n**2 - 4*n + 2",
+     "n_answer": 15,
+     "ps": [
+      -2,
+      0,
+      0,
+      -1
+     ],
+     "qs": [
+      12,
+      2,
+      8,
+      24
+     ],
+     "target": 410,
+     "values": [
+      0,
+      2,
+      8,
+      18
+     ],
+     "x": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "-2",
+     "2*n**2 - 15*n + 11",
+     "31"
+    ],
+    "card": {
+     "display_math": "3x + 4;\\ -11;\\ -16;\\ 2x - 13;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-3x - 15};\\ {-5};\\ {2x + 3}",
+        "\\text{Second differences: } {3x + 10};\\ 2x + 8",
+        "3x + 10 = 2x + 8",
+        "x = -2",
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2:\\quad -2;\\ -11;\\ -16;\\ -17",
+        "\\Delta:\\ -9;\\ -5;\\ -1\\qquad \\Delta^2:\\ 4",
+        "2a = 4 \\;\\Rightarrow\\; a = 2",
+        "3a + b = -9 \\;\\Rightarrow\\; b = -15",
+        "a + b + c = -2 \\;\\Rightarrow\\; c = 11",
+        "T_n = 2 n^{2} - 15 n + 11"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $1470$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-9};\\ -5;\\ -1;\\ \\dots\\quad d = 4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-9) + (n-1)(4)\\,\\right] = 2 n^{2} - 11 n",
+        "2 n^{2} - 11 n > 1470",
+        "2 n^{2} - 11 n - 1470 > 0",
+        "n < -24{,}50 \\ \\text{or}\\ n > 30",
+        "n > 30\\ \\ (n > 0) \\;\\Rightarrow\\; n = 31"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "3x + 4;\\ -11;\\ -16;\\ 2x - 13;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 2 n^{2} - 15 n + 11"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $1470$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 30\\ \\ (n > 0) \\;\\Rightarrow\\; n = 31"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "b": -15,
+     "c": 11,
+     "general_term": "2*n**2 - 15*n + 11",
+     "n_answer": 31,
+     "ps": [
+      3,
+      0,
+      0,
+      2
+     ],
+     "qs": [
+      4,
+      -11,
+      -16,
+      -13
+     ],
+     "target": 1470,
+     "values": [
+      -2,
+      -11,
+      -16,
+      -17
+     ],
+     "x": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "5",
+     "-n**2 - 11*n + 5",
+     "11"
+    ],
+    "card": {
+     "display_math": "-2x + 3;\\ -21;\\ x - 42;\\ -55;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {2x - 24};\\ {x - 21};\\ {-x - 13}",
+        "\\text{Second differences: } {-x + 3};\\ -2x + 8",
+        "-x + 3 = -2x + 8",
+        "x = 5",
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 5:\\quad -7;\\ -21;\\ -37;\\ -55",
+        "\\Delta:\\ -14;\\ -16;\\ -18\\qquad \\Delta^2:\\ -2",
+        "2a = -2 \\;\\Rightarrow\\; a = -1",
+        "3a + b = -14 \\;\\Rightarrow\\; b = -11",
+        "a + b + c = -7 \\;\\Rightarrow\\; c = 5",
+        "T_n = - n^{2} - 11 n + 5"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-250$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-14};\\ -16;\\ -18;\\ \\dots\\quad d = -2",
+        "S_n = \\frac{n}{2}\\left[\\,2(-14) + (n-1)(-2)\\,\\right] = - n^{2} - 13 n",
+        "- n^{2} - 13 n < -250",
+        "n^{2} + 13 n - 250 > 0",
+        "n < -23{,}60 \\ \\text{or}\\ n > 10{,}60",
+        "n > 10{,}60\\ \\ (n > 0) \\;\\Rightarrow\\; n = 11"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "-2x + 3;\\ -21;\\ x - 42;\\ -55;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - n^{2} - 11 n + 5"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-250$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 10{,}60\\ \\ (n > 0) \\;\\Rightarrow\\; n = 11"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "b": -11,
+     "c": 5,
+     "general_term": "-n**2 - 11*n + 5",
+     "n_answer": 11,
+     "ps": [
+      -2,
+      0,
+      1,
+      0
+     ],
+     "qs": [
+      3,
+      -21,
+      -42,
+      -55
+     ],
+     "target": -250,
+     "values": [
+      -7,
+      -21,
+      -37,
+      -55
+     ],
+     "x": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "-4",
+     "-2*n**2 + 3*n + 4",
+     "39"
+    ],
+    "card": {
+     "display_math": "5;\\ 2;\\ -2x - 13;\\ 2x - 8;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-3};\\ {-2x - 15};\\ {4x + 5}",
+        "\\text{Second differences: } {-2x - 12};\\ 6x + 20",
+        "-2x - 12 = 6x + 20",
+        "-8x = 32",
+        "x = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -4:\\quad 5;\\ 2;\\ -5;\\ -16",
+        "\\Delta:\\ -3;\\ -7;\\ -11\\qquad \\Delta^2:\\ -4",
+        "2a = -4 \\;\\Rightarrow\\; a = -2",
+        "3a + b = -3 \\;\\Rightarrow\\; b = 3",
+        "a + b + c = 5 \\;\\Rightarrow\\; c = 4",
+        "T_n = - 2 n^{2} + 3 n + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-2930$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-3};\\ -7;\\ -11;\\ \\dots\\quad d = -4",
+        "S_n = \\frac{n}{2}\\left[\\,2(-3) + (n-1)(-4)\\,\\right] = - 2 n^{2} - n",
+        "- 2 n^{2} - n < -2930",
+        "2 n^{2} + n - 2930 > 0",
+        "n < -38{,}53 \\ \\text{or}\\ n > 38{,}03",
+        "n > 38{,}03\\ \\ (n > 0) \\;\\Rightarrow\\; n = 39"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "5;\\ 2;\\ -2x - 13;\\ 2x - 8;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = - 2 n^{2} + 3 n + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is less than $-2930$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 38{,}03\\ \\ (n > 0) \\;\\Rightarrow\\; n = 39"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "b": 3,
+     "c": 4,
+     "general_term": "-2*n**2 + 3*n + 4",
+     "n_answer": 39,
+     "ps": [
+      0,
+      0,
+      -2,
+      2
+     ],
+     "qs": [
+      5,
+      2,
+      -13,
+      -8
+     ],
+     "target": -2930,
+     "values": [
+      5,
+      2,
+      -5,
+      -16
+     ],
+     "x": -4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "-2",
+     "n**2 + 19*n + 3",
+     "40"
+    ],
+    "card": {
+     "display_math": "23;\\ -2x + 41;\\ x + 71;\\ 95;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {-2x + 18};\\ {3x + 30};\\ {-x + 24}",
+        "\\text{Second differences: } {5x + 12};\\ -4x - 6",
+        "5x + 12 = -4x - 6",
+        "9x = -18",
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2:\\quad 23;\\ 45;\\ 69;\\ 95",
+        "\\Delta:\\ 22;\\ 24;\\ 26\\qquad \\Delta^2:\\ 2",
+        "2a = 2 \\;\\Rightarrow\\; a = 1",
+        "3a + b = 22 \\;\\Rightarrow\\; b = 19",
+        "a + b + c = 23 \\;\\Rightarrow\\; c = 3",
+        "T_n = n^{2} + 19 n + 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $2430$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{First differences: } {22};\\ 24;\\ 26;\\ \\dots\\quad d = 2",
+        "S_n = \\frac{n}{2}\\left[\\,2(22) + (n-1)(2)\\,\\right] = n^{2} + 21 n",
+        "n^{2} + 21 n > 2430",
+        "n^{2} + 21 n - 2430 > 0",
+        "n < -60{,}90 \\ \\text{or}\\ n > 39{,}90",
+        "n > 39{,}90\\ \\ (n > 0) \\;\\Rightarrow\\; n = 40"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "23;\\ -2x + 41;\\ x + 71;\\ 95;\\ \\dots",
+     "graph_svg": null,
+     "instruction": "The first four terms of a quadratic pattern are:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the value of $x$.",
+       "marks": 4,
+       "memo_steps": [
+        "x = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Hence, determine the general term $T_n$ of the pattern.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = n^{2} + 19 n + 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Determine the smallest value of $n$ for which the sum of the first $n$ first differences of the pattern is greater than $2430$.",
+       "marks": 4,
+       "memo_steps": [
+        "n > 39{,}90\\ \\ (n > 0) \\;\\Rightarrow\\; n = 40"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "b": 19,
+     "c": 3,
+     "general_term": "n**2 + 19*n + 3",
+     "n_answer": 40,
+     "ps": [
+      0,
+      -2,
+      1,
+      0
+     ],
+     "qs": [
+      23,
+      41,
+      71,
+      95
+     ],
+     "target": 2430,
+     "values": [
+      23,
+      45,
+      69,
+      95
+     ],
+     "x": -2
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n_answer"
+     }
+    ]
+   }
+  },
   "regression_line": {
    "0": {
     "canonicals": [
