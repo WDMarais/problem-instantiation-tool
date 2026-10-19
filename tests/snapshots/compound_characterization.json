@@ -26905,6 +26905,5558 @@
     ]
    }
   },
+  "cubic_double_root": {
+   "0": {
+    "canonicals": [
+     "0",
+     "-12",
+     "16",
+     "16",
+     "0",
+     "16",
+     "4",
+     "36*x - 112"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e2f26204a93e7a6d",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = (x - 2)^2(x + 4)",
+        "= (x^{2} - 4 x + 4)(x + 4)",
+        "= x^{3} - 12 x + 16",
+        "p = 0,\\quad q = -12,\\quad r = 16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 16)",
+        "OB = 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 x^{2} - 12",
+        "h''(x) = 6 x",
+        "6 x = 0 \\;\\Rightarrow\\; x = 0",
+        "h(0) = 16",
+        "(0;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 36",
+        "3 x^{2} - 12 = 36",
+        "x^{2} - 16 = 0",
+        "(x + 4)(x - 4) = 0",
+        "x = -4 \\text{ or } x = 4",
+        "x = 4\\ \\ (x = -4 \\text{ is not to the right of C})",
+        "h(4) = 32",
+        "y = 36x - 112"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e2f26204a93e7a6d",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 0,\\quad q = -12,\\quad r = 16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(0;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 36x - 112"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "a_x": -4,
+     "c_x": 2,
+     "inflection_x": 0,
+     "inflection_y": 16,
+     "m": 36,
+     "ob": 16,
+     "other_x": -4,
+     "p": 0,
+     "q": -12,
+     "r": 16,
+     "side": "to the right of C",
+     "t2": -2,
+     "tangent_rhs": "36*x - 112",
+     "tangent_x": 4,
+     "tangent_y": 32
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "-3",
+     "0",
+     "4",
+     "4",
+     "-1",
+     "2",
+     "-5",
+     "-45*x - 171"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a94df8467eaa3bdc",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x + 2)^2(x - 1)",
+        "= -(x^{2} + 4 x + 4)(x - 1)",
+        "= - x^{3} - 3 x^{2} + 4",
+        "p = -3,\\quad q = 0,\\quad r = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} - 6 x",
+        "h''(x) = - 6 x - 6",
+        "- 6 x - 6 = 0 \\;\\Rightarrow\\; x = -1",
+        "h(-1) = 2",
+        "(-1;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -45$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -45",
+        "- 3 x^{2} - 6 x = -45",
+        "x^{2} + 2 x - 15 = 0",
+        "(x + 5)(x - 3) = 0",
+        "x = -5 \\text{ or } x = 3",
+        "x = -5\\ \\ (x = 3 \\text{ is not to the left of C})",
+        "h(-5) = 54",
+        "y = -45x - 171"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a94df8467eaa3bdc",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -3,\\quad q = 0,\\quad r = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-1;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -45$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -45x - 171"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": 1,
+     "c_x": -2,
+     "inflection_x": -1,
+     "inflection_y": 2,
+     "m": -45,
+     "ob": 4,
+     "other_x": 3,
+     "p": -3,
+     "q": 0,
+     "r": 4,
+     "side": "to the left of C",
+     "t2": 0,
+     "tangent_rhs": "-45*x - 171",
+     "tangent_x": -5,
+     "tangent_y": 54
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "0",
+     "6",
+     "4",
+     "4",
+     "0",
+     "4",
+     "-3",
+     "-48*x - 104"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "03fab97091f29395",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -2(x + 1)^2(x - 2)",
+        "= -2(x^{2} + 2 x + 1)(x - 2)",
+        "= - 2 x^{3} + 6 x + 4",
+        "p = 0,\\quad q = 6,\\quad r = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 6 - 6 x^{2}",
+        "h''(x) = - 12 x",
+        "- 12 x = 0 \\;\\Rightarrow\\; x = 0",
+        "h(0) = 4",
+        "(0;\\ 4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -48",
+        "6 - 6 x^{2} = -48",
+        "x^{2} - 9 = 0",
+        "(x + 3)(x - 3) = 0",
+        "x = -3 \\text{ or } x = 3",
+        "x = -3\\ \\ (x = 3 \\text{ is not to the left of C})",
+        "h(-3) = 40",
+        "y = -48x - 104"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "03fab97091f29395",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 0,\\quad q = 6,\\quad r = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(0;\\ 4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -48x - 104"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "a_x": 2,
+     "c_x": -1,
+     "inflection_x": 0,
+     "inflection_y": 4,
+     "m": -48,
+     "ob": 4,
+     "other_x": 3,
+     "p": 0,
+     "q": 6,
+     "r": 4,
+     "side": "to the left of C",
+     "t2": 1,
+     "tangent_rhs": "-48*x - 104",
+     "tangent_x": -3,
+     "tangent_y": 40
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "-12",
+     "45",
+     "-50",
+     "50",
+     "4",
+     "2",
+     "8",
+     "45*x - 306"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "afc87e5d6d84dc9a",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = (x - 5)^2(x - 2)",
+        "= (x^{2} - 10 x + 25)(x - 2)",
+        "= x^{3} - 12 x^{2} + 45 x - 50",
+        "p = -12,\\quad q = 45,\\quad r = -50"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -50)",
+        "OB = 50"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 x^{2} - 24 x + 45",
+        "h''(x) = 6 x - 24",
+        "6 x - 24 = 0 \\;\\Rightarrow\\; x = 4",
+        "h(4) = 2",
+        "(4;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 45$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 45",
+        "3 x^{2} - 24 x + 45 = 45",
+        "x^{2} - 8 x = 0",
+        "(x + 0)(x - 8) = 0",
+        "x = 0 \\text{ or } x = 8",
+        "x = 8\\ \\ (x = 0 \\text{ is not to the right of C})",
+        "h(8) = 54",
+        "y = 45x - 306"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "afc87e5d6d84dc9a",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -12,\\quad q = 45,\\quad r = -50"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 50"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(4;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 45$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 45x - 306"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "a_x": 2,
+     "c_x": 5,
+     "inflection_x": 4,
+     "inflection_y": 2,
+     "m": 45,
+     "ob": 50,
+     "other_x": 0,
+     "p": -12,
+     "q": 45,
+     "r": -50,
+     "side": "to the right of C",
+     "t2": 3,
+     "tangent_rhs": "45*x - 306",
+     "tangent_x": 8,
+     "tangent_y": 54
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "6",
+     "0",
+     "-8",
+     "8",
+     "-1",
+     "-4",
+     "-4",
+     "48*x + 152"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "05efc1eefb980ce1",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = 2(x + 2)^2(x - 1)",
+        "= 2(x^{2} + 4 x + 4)(x - 1)",
+        "= 2 x^{3} + 6 x^{2} - 8",
+        "p = 6,\\quad q = 0,\\quad r = -8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -8)",
+        "OB = 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 6 x^{2} + 12 x",
+        "h''(x) = 12 x + 12",
+        "12 x + 12 = 0 \\;\\Rightarrow\\; x = -1",
+        "h(-1) = -4",
+        "(-1;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 48",
+        "6 x^{2} + 12 x = 48",
+        "x^{2} + 2 x - 8 = 0",
+        "(x + 4)(x - 2) = 0",
+        "x = -4 \\text{ or } x = 2",
+        "x = -4\\ \\ (x = 2 \\text{ is not to the left of C})",
+        "h(-4) = -40",
+        "y = 48x + 152"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "05efc1eefb980ce1",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 6,\\quad q = 0,\\quad r = -8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-1;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 48x + 152"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "a_x": 1,
+     "c_x": -2,
+     "inflection_x": -1,
+     "inflection_y": -4,
+     "m": 48,
+     "ob": 8,
+     "other_x": 2,
+     "p": 6,
+     "q": 0,
+     "r": -8,
+     "side": "to the left of C",
+     "t2": 0,
+     "tangent_rhs": "48*x + 152",
+     "tangent_x": -4,
+     "tangent_y": -40
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "12",
+     "-45",
+     "50",
+     "50",
+     "4",
+     "-2",
+     "7",
+     "148 - 24*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f1e1d291d8030c70",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 5)^2(x - 2)",
+        "= -(x^{2} - 10 x + 25)(x - 2)",
+        "= - x^{3} + 12 x^{2} - 45 x + 50",
+        "p = 12,\\quad q = -45,\\quad r = 50"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 50)",
+        "OB = 50"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} + 24 x - 45",
+        "h''(x) = 24 - 6 x",
+        "24 - 6 x = 0 \\;\\Rightarrow\\; x = 4",
+        "h(4) = -2",
+        "(4;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -24",
+        "- 3 x^{2} + 24 x - 45 = -24",
+        "x^{2} - 8 x + 7 = 0",
+        "(x - 1)(x - 7) = 0",
+        "x = 1 \\text{ or } x = 7",
+        "x = 7\\ \\ (x = 1 \\text{ is not to the right of C})",
+        "h(7) = -20",
+        "y = -24x + 148"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f1e1d291d8030c70",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 12,\\quad q = -45,\\quad r = 50"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 50"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(4;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -24x + 148"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": 2,
+     "c_x": 5,
+     "inflection_x": 4,
+     "inflection_y": -2,
+     "m": -24,
+     "ob": 50,
+     "other_x": 1,
+     "p": 12,
+     "q": -45,
+     "r": 50,
+     "side": "to the right of C",
+     "t2": 3,
+     "tangent_rhs": "148 - 24*x",
+     "tangent_x": 7,
+     "tangent_y": -20
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "-6",
+     "0",
+     "32",
+     "32",
+     "-2",
+     "16",
+     "-7",
+     "-63*x - 360"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "46d491fd74c9ab6f",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(-4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x + 4)^2(x - 2)",
+        "= -(x^{2} + 8 x + 16)(x - 2)",
+        "= - x^{3} - 6 x^{2} + 32",
+        "p = -6,\\quad q = 0,\\quad r = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 32)",
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} - 12 x",
+        "h''(x) = - 6 x - 12",
+        "- 6 x - 12 = 0 \\;\\Rightarrow\\; x = -2",
+        "h(-2) = 16",
+        "(-2;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -63",
+        "- 3 x^{2} - 12 x = -63",
+        "x^{2} + 4 x - 21 = 0",
+        "(x + 7)(x - 3) = 0",
+        "x = -7 \\text{ or } x = 3",
+        "x = -7\\ \\ (x = 3 \\text{ is not to the left of C})",
+        "h(-7) = 81",
+        "y = -63x - 360"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "46d491fd74c9ab6f",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(-4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -6,\\quad q = 0,\\quad r = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-2;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -63x - 360"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": 2,
+     "c_x": -4,
+     "inflection_x": -2,
+     "inflection_y": 16,
+     "m": -63,
+     "ob": 32,
+     "other_x": 3,
+     "p": -6,
+     "q": 0,
+     "r": 32,
+     "side": "to the left of C",
+     "t2": 0,
+     "tangent_rhs": "-63*x - 360",
+     "tangent_x": -7,
+     "tangent_y": 81
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "3",
+     "0",
+     "-4",
+     "4",
+     "1",
+     "-2",
+     "3",
+     "23 - 9*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d6d327a475f88cf4",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-1;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 2)^2(x + 1)",
+        "= -(x^{2} - 4 x + 4)(x + 1)",
+        "= - x^{3} + 3 x^{2} - 4",
+        "p = 3,\\quad q = 0,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} + 6 x",
+        "h''(x) = 6 - 6 x",
+        "6 - 6 x = 0 \\;\\Rightarrow\\; x = 1",
+        "h(1) = -2",
+        "(1;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -9",
+        "- 3 x^{2} + 6 x = -9",
+        "x^{2} - 2 x - 3 = 0",
+        "(x + 1)(x - 3) = 0",
+        "x = -1 \\text{ or } x = 3",
+        "x = 3\\ \\ (x = -1 \\text{ is not to the right of C})",
+        "h(3) = -4",
+        "y = -9x + 23"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d6d327a475f88cf4",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-1;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 3,\\quad q = 0,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(1;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -9x + 23"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -1,
+     "c_x": 2,
+     "inflection_x": 1,
+     "inflection_y": -2,
+     "m": -9,
+     "ob": 4,
+     "other_x": -1,
+     "p": 3,
+     "q": 0,
+     "r": -4,
+     "side": "to the right of C",
+     "t2": 0,
+     "tangent_rhs": "23 - 9*x",
+     "tangent_x": 3,
+     "tangent_y": -4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "3",
+     "-9",
+     "5",
+     "5",
+     "-1",
+     "16",
+     "3",
+     "36*x - 76"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ece282f1efe6aa19",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(-5;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = (x - 1)^2(x + 5)",
+        "= (x^{2} - 2 x + 1)(x + 5)",
+        "= x^{3} + 3 x^{2} - 9 x + 5",
+        "p = 3,\\quad q = -9,\\quad r = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 5)",
+        "OB = 5"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 x^{2} + 6 x - 9",
+        "h''(x) = 6 x + 6",
+        "6 x + 6 = 0 \\;\\Rightarrow\\; x = -1",
+        "h(-1) = 16",
+        "(-1;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 36",
+        "3 x^{2} + 6 x - 9 = 36",
+        "x^{2} + 2 x - 15 = 0",
+        "(x + 5)(x - 3) = 0",
+        "x = -5 \\text{ or } x = 3",
+        "x = 3\\ \\ (x = -5 \\text{ is not to the right of C})",
+        "h(3) = 32",
+        "y = 36x - 76"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ece282f1efe6aa19",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(-5;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 3,\\quad q = -9,\\quad r = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 5"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-1;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 36x - 76"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "a_x": -5,
+     "c_x": 1,
+     "inflection_x": -1,
+     "inflection_y": 16,
+     "m": 36,
+     "ob": 5,
+     "other_x": -5,
+     "p": 3,
+     "q": -9,
+     "r": 5,
+     "side": "to the right of C",
+     "t2": -3,
+     "tangent_rhs": "36*x - 76",
+     "tangent_x": 3,
+     "tangent_y": 32
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "-18",
+     "48",
+     "-40",
+     "40",
+     "3",
+     "-4",
+     "0",
+     "48*x - 40"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c49aebda6f45c18f",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(5;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = 2(x - 2)^2(x - 5)",
+        "= 2(x^{2} - 4 x + 4)(x - 5)",
+        "= 2 x^{3} - 18 x^{2} + 48 x - 40",
+        "p = -18,\\quad q = 48,\\quad r = -40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -40)",
+        "OB = 40"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 6 x^{2} - 36 x + 48",
+        "h''(x) = 12 x - 36",
+        "12 x - 36 = 0 \\;\\Rightarrow\\; x = 3",
+        "h(3) = -4",
+        "(3;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 48",
+        "6 x^{2} - 36 x + 48 = 48",
+        "x^{2} - 6 x = 0",
+        "(x + 0)(x - 6) = 0",
+        "x = 0 \\text{ or } x = 6",
+        "x = 0\\ \\ (x = 6 \\text{ is not to the left of C})",
+        "h(0) = -40",
+        "y = 48x - 40"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c49aebda6f45c18f",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(5;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -18,\\quad q = 48,\\quad r = -40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 40"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(3;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 48x - 40"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "a_x": 5,
+     "c_x": 2,
+     "inflection_x": 3,
+     "inflection_y": -4,
+     "m": 48,
+     "ob": 40,
+     "other_x": 6,
+     "p": -18,
+     "q": 48,
+     "r": -40,
+     "side": "to the left of C",
+     "t2": 4,
+     "tangent_rhs": "48*x - 40",
+     "tangent_x": 0,
+     "tangent_y": -40
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "0",
+     "3",
+     "-2",
+     "2",
+     "0",
+     "-2",
+     "2",
+     "14 - 9*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "239d3ae33a8ac05d",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 1)^2(x + 2)",
+        "= -(x^{2} - 2 x + 1)(x + 2)",
+        "= - x^{3} + 3 x - 2",
+        "p = 0,\\quad q = 3,\\quad r = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -2)",
+        "OB = 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 - 3 x^{2}",
+        "h''(x) = - 6 x",
+        "- 6 x = 0 \\;\\Rightarrow\\; x = 0",
+        "h(0) = -2",
+        "(0;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -9",
+        "3 - 3 x^{2} = -9",
+        "x^{2} - 4 = 0",
+        "(x + 2)(x - 2) = 0",
+        "x = -2 \\text{ or } x = 2",
+        "x = 2\\ \\ (x = -2 \\text{ is not to the right of C})",
+        "h(2) = -4",
+        "y = -9x + 14"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "239d3ae33a8ac05d",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 0,\\quad q = 3,\\quad r = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(0;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -9x + 14"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -2,
+     "c_x": 1,
+     "inflection_x": 0,
+     "inflection_y": -2,
+     "m": -9,
+     "ob": 2,
+     "other_x": -2,
+     "p": 0,
+     "q": 3,
+     "r": -2,
+     "side": "to the right of C",
+     "t2": -1,
+     "tangent_rhs": "14 - 9*x",
+     "tangent_x": 2,
+     "tangent_y": -4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "0",
+     "6",
+     "-4",
+     "4",
+     "0",
+     "-4",
+     "4",
+     "252 - 90*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "b876411a5d2a8f16",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -2(x - 1)^2(x + 2)",
+        "= -2(x^{2} - 2 x + 1)(x + 2)",
+        "= - 2 x^{3} + 6 x - 4",
+        "p = 0,\\quad q = 6,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 6 - 6 x^{2}",
+        "h''(x) = - 12 x",
+        "- 12 x = 0 \\;\\Rightarrow\\; x = 0",
+        "h(0) = -4",
+        "(0;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -90$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -90",
+        "6 - 6 x^{2} = -90",
+        "x^{2} - 16 = 0",
+        "(x + 4)(x - 4) = 0",
+        "x = -4 \\text{ or } x = 4",
+        "x = 4\\ \\ (x = -4 \\text{ is not to the right of C})",
+        "h(4) = -108",
+        "y = -90x + 252"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "b876411a5d2a8f16",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 0,\\quad q = 6,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(0;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -90$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -90x + 252"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "a_x": -2,
+     "c_x": 1,
+     "inflection_x": 0,
+     "inflection_y": -4,
+     "m": -90,
+     "ob": 4,
+     "other_x": -4,
+     "p": 0,
+     "q": 6,
+     "r": -4,
+     "side": "to the right of C",
+     "t2": -1,
+     "tangent_rhs": "252 - 90*x",
+     "tangent_x": 4,
+     "tangent_y": -108
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "6",
+     "0",
+     "-8",
+     "8",
+     "1",
+     "-4",
+     "3",
+     "46 - 18*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "94651f417ce6c1e3",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(-1;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -2(x - 2)^2(x + 1)",
+        "= -2(x^{2} - 4 x + 4)(x + 1)",
+        "= - 2 x^{3} + 6 x^{2} - 8",
+        "p = 6,\\quad q = 0,\\quad r = -8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -8)",
+        "OB = 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 6 x^{2} + 12 x",
+        "h''(x) = 12 - 12 x",
+        "12 - 12 x = 0 \\;\\Rightarrow\\; x = 1",
+        "h(1) = -4",
+        "(1;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -18$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -18",
+        "- 6 x^{2} + 12 x = -18",
+        "x^{2} - 2 x - 3 = 0",
+        "(x + 1)(x - 3) = 0",
+        "x = -1 \\text{ or } x = 3",
+        "x = 3\\ \\ (x = -1 \\text{ is not to the right of C})",
+        "h(3) = -8",
+        "y = -18x + 46"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "94651f417ce6c1e3",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(-1;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 6,\\quad q = 0,\\quad r = -8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(1;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -18$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -18x + 46"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "a_x": -1,
+     "c_x": 2,
+     "inflection_x": 1,
+     "inflection_y": -4,
+     "m": -18,
+     "ob": 8,
+     "other_x": -1,
+     "p": 6,
+     "q": 0,
+     "r": -8,
+     "side": "to the right of C",
+     "t2": 0,
+     "tangent_rhs": "46 - 18*x",
+     "tangent_x": 3,
+     "tangent_y": -8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "-6",
+     "-9",
+     "-4",
+     "4",
+     "-2",
+     "-2",
+     "1",
+     "4 - 24*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1ff43f7d44f692ff",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x + 1)^2(x + 4)",
+        "= -(x^{2} + 2 x + 1)(x + 4)",
+        "= - x^{3} - 6 x^{2} - 9 x - 4",
+        "p = -6,\\quad q = -9,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} - 12 x - 9",
+        "h''(x) = - 6 x - 12",
+        "- 6 x - 12 = 0 \\;\\Rightarrow\\; x = -2",
+        "h(-2) = -2",
+        "(-2;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -24",
+        "- 3 x^{2} - 12 x - 9 = -24",
+        "x^{2} + 4 x - 5 = 0",
+        "(x + 5)(x - 1) = 0",
+        "x = -5 \\text{ or } x = 1",
+        "x = 1\\ \\ (x = -5 \\text{ is not to the right of C})",
+        "h(1) = -20",
+        "y = -24x + 4"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1ff43f7d44f692ff",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -6,\\quad q = -9,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-2;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -24x + 4"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -4,
+     "c_x": -1,
+     "inflection_x": -2,
+     "inflection_y": -2,
+     "m": -24,
+     "ob": 4,
+     "other_x": -5,
+     "p": -6,
+     "q": -9,
+     "r": -4,
+     "side": "to the right of C",
+     "t2": -3,
+     "tangent_rhs": "4 - 24*x",
+     "tangent_x": 1,
+     "tangent_y": -20
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "3",
+     "9",
+     "5",
+     "5",
+     "1",
+     "16",
+     "-3",
+     "-36*x - 76"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f8d36181830cb86f",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(5;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x + 1)^2(x - 5)",
+        "= -(x^{2} + 2 x + 1)(x - 5)",
+        "= - x^{3} + 3 x^{2} + 9 x + 5",
+        "p = 3,\\quad q = 9,\\quad r = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 5)",
+        "OB = 5"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} + 6 x + 9",
+        "h''(x) = 6 - 6 x",
+        "6 - 6 x = 0 \\;\\Rightarrow\\; x = 1",
+        "h(1) = 16",
+        "(1;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -36",
+        "- 3 x^{2} + 6 x + 9 = -36",
+        "x^{2} - 2 x - 15 = 0",
+        "(x + 3)(x - 5) = 0",
+        "x = -3 \\text{ or } x = 5",
+        "x = -3\\ \\ (x = 5 \\text{ is not to the left of C})",
+        "h(-3) = 32",
+        "y = -36x - 76"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f8d36181830cb86f",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(5;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 3,\\quad q = 9,\\quad r = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 5"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(1;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -36x - 76"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": 5,
+     "c_x": -1,
+     "inflection_x": 1,
+     "inflection_y": 16,
+     "m": -36,
+     "ob": 5,
+     "other_x": 5,
+     "p": 3,
+     "q": 9,
+     "r": 5,
+     "side": "to the left of C",
+     "t2": 3,
+     "tangent_rhs": "-36*x - 76",
+     "tangent_x": -3,
+     "tangent_y": 32
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "-3",
+     "0",
+     "4",
+     "4",
+     "-1",
+     "2",
+     "-3",
+     "-9*x - 23"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a94df8467eaa3bdc",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x + 2)^2(x - 1)",
+        "= -(x^{2} + 4 x + 4)(x - 1)",
+        "= - x^{3} - 3 x^{2} + 4",
+        "p = -3,\\quad q = 0,\\quad r = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} - 6 x",
+        "h''(x) = - 6 x - 6",
+        "- 6 x - 6 = 0 \\;\\Rightarrow\\; x = -1",
+        "h(-1) = 2",
+        "(-1;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -9",
+        "- 3 x^{2} - 6 x = -9",
+        "x^{2} + 2 x - 3 = 0",
+        "(x + 3)(x - 1) = 0",
+        "x = -3 \\text{ or } x = 1",
+        "x = -3\\ \\ (x = 1 \\text{ is not to the left of C})",
+        "h(-3) = 4",
+        "y = -9x - 23"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a94df8467eaa3bdc",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -3,\\quad q = 0,\\quad r = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-1;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -9x - 23"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": 1,
+     "c_x": -2,
+     "inflection_x": -1,
+     "inflection_y": 2,
+     "m": -9,
+     "ob": 4,
+     "other_x": 1,
+     "p": -3,
+     "q": 0,
+     "r": 4,
+     "side": "to the left of C",
+     "t2": 0,
+     "tangent_rhs": "-9*x - 23",
+     "tangent_x": -3,
+     "tangent_y": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "6",
+     "0",
+     "-32",
+     "32",
+     "-2",
+     "-16",
+     "-5",
+     "15*x + 68"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1bbb263dfec0f037",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(-4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = (x + 4)^2(x - 2)",
+        "= (x^{2} + 8 x + 16)(x - 2)",
+        "= x^{3} + 6 x^{2} - 32",
+        "p = 6,\\quad q = 0,\\quad r = -32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -32)",
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 x^{2} + 12 x",
+        "h''(x) = 6 x + 12",
+        "6 x + 12 = 0 \\;\\Rightarrow\\; x = -2",
+        "h(-2) = -16",
+        "(-2;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 15$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 15",
+        "3 x^{2} + 12 x = 15",
+        "x^{2} + 4 x - 5 = 0",
+        "(x + 5)(x - 1) = 0",
+        "x = -5 \\text{ or } x = 1",
+        "x = -5\\ \\ (x = 1 \\text{ is not to the left of C})",
+        "h(-5) = -7",
+        "y = 15x + 68"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1bbb263dfec0f037",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(2;\\ 0)$ and $C(-4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 6,\\quad q = 0,\\quad r = -32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-2;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 15$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 15x + 68"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "a_x": 2,
+     "c_x": -4,
+     "inflection_x": -2,
+     "inflection_y": -16,
+     "m": 15,
+     "ob": 32,
+     "other_x": 1,
+     "p": 6,
+     "q": 0,
+     "r": -32,
+     "side": "to the left of C",
+     "t2": 0,
+     "tangent_rhs": "15*x + 68",
+     "tangent_x": -5,
+     "tangent_y": -7
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "0",
+     "-12",
+     "16",
+     "16",
+     "0",
+     "16",
+     "5",
+     "63*x - 234"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e2f26204a93e7a6d",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = (x - 2)^2(x + 4)",
+        "= (x^{2} - 4 x + 4)(x + 4)",
+        "= x^{3} - 12 x + 16",
+        "p = 0,\\quad q = -12,\\quad r = 16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 16)",
+        "OB = 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 x^{2} - 12",
+        "h''(x) = 6 x",
+        "6 x = 0 \\;\\Rightarrow\\; x = 0",
+        "h(0) = 16",
+        "(0;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 63",
+        "3 x^{2} - 12 = 63",
+        "x^{2} - 25 = 0",
+        "(x + 5)(x - 5) = 0",
+        "x = -5 \\text{ or } x = 5",
+        "x = 5\\ \\ (x = -5 \\text{ is not to the right of C})",
+        "h(5) = 81",
+        "y = 63x - 234"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e2f26204a93e7a6d",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 0,\\quad q = -12,\\quad r = 16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(0;\\ 16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 63x - 234"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "a_x": -4,
+     "c_x": 2,
+     "inflection_x": 0,
+     "inflection_y": 16,
+     "m": 63,
+     "ob": 16,
+     "other_x": -5,
+     "p": 0,
+     "q": -12,
+     "r": 16,
+     "side": "to the right of C",
+     "t2": -2,
+     "tangent_rhs": "63*x - 234",
+     "tangent_x": 5,
+     "tangent_y": 81
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "-6",
+     "9",
+     "-4",
+     "4",
+     "2",
+     "-2",
+     "0",
+     "9*x - 4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "31ddff10ac66f8ca",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(4;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = (x - 1)^2(x - 4)",
+        "= (x^{2} - 2 x + 1)(x - 4)",
+        "= x^{3} - 6 x^{2} + 9 x - 4",
+        "p = -6,\\quad q = 9,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 x^{2} - 12 x + 9",
+        "h''(x) = 6 x - 12",
+        "6 x - 12 = 0 \\;\\Rightarrow\\; x = 2",
+        "h(2) = -2",
+        "(2;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 9",
+        "3 x^{2} - 12 x + 9 = 9",
+        "x^{2} - 4 x = 0",
+        "(x + 0)(x - 4) = 0",
+        "x = 0 \\text{ or } x = 4",
+        "x = 0\\ \\ (x = 4 \\text{ is not to the left of C})",
+        "h(0) = -4",
+        "y = 9x - 4"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "31ddff10ac66f8ca",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(4;\\ 0)$ and $C(1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -6,\\quad q = 9,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(2;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 9x - 4"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "a_x": 4,
+     "c_x": 1,
+     "inflection_x": 2,
+     "inflection_y": -2,
+     "m": 9,
+     "ob": 4,
+     "other_x": 4,
+     "p": -6,
+     "q": 9,
+     "r": -4,
+     "side": "to the left of C",
+     "t2": 3,
+     "tangent_rhs": "9*x - 4",
+     "tangent_x": 0,
+     "tangent_y": -4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "0",
+     "12",
+     "-16",
+     "16",
+     "0",
+     "-16",
+     "5",
+     "234 - 63*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "987bd9c362cc3319",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 2)^2(x + 4)",
+        "= -(x^{2} - 4 x + 4)(x + 4)",
+        "= - x^{3} + 12 x - 16",
+        "p = 0,\\quad q = 12,\\quad r = -16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -16)",
+        "OB = 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 12 - 3 x^{2}",
+        "h''(x) = - 6 x",
+        "- 6 x = 0 \\;\\Rightarrow\\; x = 0",
+        "h(0) = -16",
+        "(0;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -63",
+        "12 - 3 x^{2} = -63",
+        "x^{2} - 25 = 0",
+        "(x + 5)(x - 5) = 0",
+        "x = -5 \\text{ or } x = 5",
+        "x = 5\\ \\ (x = -5 \\text{ is not to the right of C})",
+        "h(5) = -81",
+        "y = -63x + 234"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "987bd9c362cc3319",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 0,\\quad q = 12,\\quad r = -16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 16"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(0;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -63x + 234"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -4,
+     "c_x": 2,
+     "inflection_x": 0,
+     "inflection_y": -16,
+     "m": -63,
+     "ob": 16,
+     "other_x": -5,
+     "p": 0,
+     "q": 12,
+     "r": -16,
+     "side": "to the right of C",
+     "t2": -2,
+     "tangent_rhs": "234 - 63*x",
+     "tangent_x": 5,
+     "tangent_y": -81
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "12",
+     "18",
+     "8",
+     "8",
+     "-2",
+     "4",
+     "2",
+     "90*x - 72"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9a23fadc2403959e",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = 2(x + 1)^2(x + 4)",
+        "= 2(x^{2} + 2 x + 1)(x + 4)",
+        "= 2 x^{3} + 12 x^{2} + 18 x + 8",
+        "p = 12,\\quad q = 18,\\quad r = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 8)",
+        "OB = 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 6 x^{2} + 24 x + 18",
+        "h''(x) = 12 x + 24",
+        "12 x + 24 = 0 \\;\\Rightarrow\\; x = -2",
+        "h(-2) = 4",
+        "(-2;\\ 4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 90$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 90",
+        "6 x^{2} + 24 x + 18 = 90",
+        "x^{2} + 4 x - 12 = 0",
+        "(x + 6)(x - 2) = 0",
+        "x = -6 \\text{ or } x = 2",
+        "x = 2\\ \\ (x = -6 \\text{ is not to the right of C})",
+        "h(2) = 108",
+        "y = 90x - 72"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9a23fadc2403959e",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(-4;\\ 0)$ and $C(-1;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 12,\\quad q = 18,\\quad r = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 8"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-2;\\ 4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 90$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 90x - 72"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "a_x": -4,
+     "c_x": -1,
+     "inflection_x": -2,
+     "inflection_y": 4,
+     "m": 90,
+     "ob": 8,
+     "other_x": -6,
+     "p": 12,
+     "q": 18,
+     "r": 8,
+     "side": "to the right of C",
+     "t2": -3,
+     "tangent_rhs": "90*x - 72",
+     "tangent_x": 2,
+     "tangent_y": 108
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "-12",
+     "-45",
+     "-54",
+     "54",
+     "-4",
+     "-2",
+     "0",
+     "-45*x - 54"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6431fcc092f123b3",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-6;\\ 0)$ and $C(-3;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x + 3)^2(x + 6)",
+        "= -(x^{2} + 6 x + 9)(x + 6)",
+        "= - x^{3} - 12 x^{2} - 45 x - 54",
+        "p = -12,\\quad q = -45,\\quad r = -54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -54)",
+        "OB = 54"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} - 24 x - 45",
+        "h''(x) = - 6 x - 24",
+        "- 6 x - 24 = 0 \\;\\Rightarrow\\; x = -4",
+        "h(-4) = -2",
+        "(-4;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -45$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -45",
+        "- 3 x^{2} - 24 x - 45 = -45",
+        "x^{2} + 8 x = 0",
+        "(x + 8)(x + 0) = 0",
+        "x = -8 \\text{ or } x = 0",
+        "x = 0\\ \\ (x = -8 \\text{ is not to the right of C})",
+        "h(0) = -54",
+        "y = -45x - 54"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6431fcc092f123b3",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-6;\\ 0)$ and $C(-3;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -12,\\quad q = -45,\\quad r = -54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 54"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-4;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -45$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -45x - 54"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -6,
+     "c_x": -3,
+     "inflection_x": -4,
+     "inflection_y": -2,
+     "m": -45,
+     "ob": 54,
+     "other_x": -8,
+     "p": -12,
+     "q": -45,
+     "r": -54,
+     "side": "to the right of C",
+     "t2": -5,
+     "tangent_rhs": "-45*x - 54",
+     "tangent_x": 0,
+     "tangent_y": -54
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "18",
+     "-48",
+     "32",
+     "32",
+     "3",
+     "-4",
+     "6",
+     "248 - 48*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e9acb765053ef236",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -2(x - 4)^2(x - 1)",
+        "= -2(x^{2} - 8 x + 16)(x - 1)",
+        "= - 2 x^{3} + 18 x^{2} - 48 x + 32",
+        "p = 18,\\quad q = -48,\\quad r = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 32)",
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 6 x^{2} + 36 x - 48",
+        "h''(x) = 36 - 12 x",
+        "36 - 12 x = 0 \\;\\Rightarrow\\; x = 3",
+        "h(3) = -4",
+        "(3;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -48",
+        "- 6 x^{2} + 36 x - 48 = -48",
+        "x^{2} - 6 x = 0",
+        "(x + 0)(x - 6) = 0",
+        "x = 0 \\text{ or } x = 6",
+        "x = 6\\ \\ (x = 0 \\text{ is not to the right of C})",
+        "h(6) = -40",
+        "y = -48x + 248"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e9acb765053ef236",
+     "instruction": "The graph of $h(x) = -2x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 18,\\quad q = -48,\\quad r = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(3;\\ -4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -48$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -48x + 248"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "a_x": 1,
+     "c_x": 4,
+     "inflection_x": 3,
+     "inflection_y": -4,
+     "m": -48,
+     "ob": 32,
+     "other_x": 0,
+     "p": 18,
+     "q": -48,
+     "r": 32,
+     "side": "to the right of C",
+     "t2": 2,
+     "tangent_rhs": "248 - 48*x",
+     "tangent_x": 6,
+     "tangent_y": -40
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "6",
+     "0",
+     "-32",
+     "32",
+     "2",
+     "-16",
+     "7",
+     "360 - 63*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "97acee00c4e622b9",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 4)^2(x + 2)",
+        "= -(x^{2} - 8 x + 16)(x + 2)",
+        "= - x^{3} + 6 x^{2} - 32",
+        "p = 6,\\quad q = 0,\\quad r = -32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -32)",
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} + 12 x",
+        "h''(x) = 12 - 6 x",
+        "12 - 6 x = 0 \\;\\Rightarrow\\; x = 2",
+        "h(2) = -16",
+        "(2;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -63",
+        "- 3 x^{2} + 12 x = -63",
+        "x^{2} - 4 x - 21 = 0",
+        "(x + 3)(x - 7) = 0",
+        "x = -3 \\text{ or } x = 7",
+        "x = 7\\ \\ (x = -3 \\text{ is not to the right of C})",
+        "h(7) = -81",
+        "y = -63x + 360"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "97acee00c4e622b9",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 6,\\quad q = 0,\\quad r = -32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(2;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -63x + 360"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -2,
+     "c_x": 4,
+     "inflection_x": 2,
+     "inflection_y": -16,
+     "m": -63,
+     "ob": 32,
+     "other_x": -3,
+     "p": 6,
+     "q": 0,
+     "r": -32,
+     "side": "to the right of C",
+     "t2": 0,
+     "tangent_rhs": "360 - 63*x",
+     "tangent_x": 7,
+     "tangent_y": -81
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "6",
+     "0",
+     "-32",
+     "32",
+     "2",
+     "-16",
+     "6",
+     "184 - 36*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "97acee00c4e622b9",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 4)^2(x + 2)",
+        "= -(x^{2} - 8 x + 16)(x + 2)",
+        "= - x^{3} + 6 x^{2} - 32",
+        "p = 6,\\quad q = 0,\\quad r = -32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -32)",
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} + 12 x",
+        "h''(x) = 12 - 6 x",
+        "12 - 6 x = 0 \\;\\Rightarrow\\; x = 2",
+        "h(2) = -16",
+        "(2;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -36",
+        "- 3 x^{2} + 12 x = -36",
+        "x^{2} - 4 x - 12 = 0",
+        "(x + 2)(x - 6) = 0",
+        "x = -2 \\text{ or } x = 6",
+        "x = 6\\ \\ (x = -2 \\text{ is not to the right of C})",
+        "h(6) = -32",
+        "y = -36x + 184"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "97acee00c4e622b9",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(4;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 6,\\quad q = 0,\\quad r = -32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(2;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -36$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -36x + 184"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -2,
+     "c_x": 4,
+     "inflection_x": 2,
+     "inflection_y": -16,
+     "m": -36,
+     "ob": 32,
+     "other_x": -2,
+     "p": 6,
+     "q": 0,
+     "r": -32,
+     "side": "to the right of C",
+     "t2": 0,
+     "tangent_rhs": "184 - 36*x",
+     "tangent_x": 6,
+     "tangent_y": -32
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "9",
+     "-15",
+     "-25",
+     "25",
+     "3",
+     "-16",
+     "8",
+     "423 - 63*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "16ea05ce6777b945",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-1;\\ 0)$ and $C(5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 5)^2(x + 1)",
+        "= -(x^{2} - 10 x + 25)(x + 1)",
+        "= - x^{3} + 9 x^{2} - 15 x - 25",
+        "p = 9,\\quad q = -15,\\quad r = -25"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -25)",
+        "OB = 25"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} + 18 x - 15",
+        "h''(x) = 18 - 6 x",
+        "18 - 6 x = 0 \\;\\Rightarrow\\; x = 3",
+        "h(3) = -16",
+        "(3;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -63",
+        "- 3 x^{2} + 18 x - 15 = -63",
+        "x^{2} - 6 x - 16 = 0",
+        "(x + 2)(x - 8) = 0",
+        "x = -2 \\text{ or } x = 8",
+        "x = 8\\ \\ (x = -2 \\text{ is not to the right of C})",
+        "h(8) = -81",
+        "y = -63x + 423"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "16ea05ce6777b945",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-1;\\ 0)$ and $C(5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 9,\\quad q = -15,\\quad r = -25"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 25"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(3;\\ -16)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -63$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -63x + 423"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -1,
+     "c_x": 5,
+     "inflection_x": 3,
+     "inflection_y": -16,
+     "m": -63,
+     "ob": 25,
+     "other_x": -2,
+     "p": 9,
+     "q": -15,
+     "r": -25,
+     "side": "to the right of C",
+     "t2": 1,
+     "tangent_rhs": "423 - 63*x",
+     "tangent_x": 8,
+     "tangent_y": -81
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "-12",
+     "-45",
+     "-50",
+     "50",
+     "-4",
+     "2",
+     "-7",
+     "-24*x - 148"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d6a836e9b0ff5d57",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(-5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x + 5)^2(x + 2)",
+        "= -(x^{2} + 10 x + 25)(x + 2)",
+        "= - x^{3} - 12 x^{2} - 45 x - 50",
+        "p = -12,\\quad q = -45,\\quad r = -50"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -50)",
+        "OB = 50"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} - 24 x - 45",
+        "h''(x) = - 6 x - 24",
+        "- 6 x - 24 = 0 \\;\\Rightarrow\\; x = -4",
+        "h(-4) = 2",
+        "(-4;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -24",
+        "- 3 x^{2} - 24 x - 45 = -24",
+        "x^{2} + 8 x + 7 = 0",
+        "(x + 7)(x + 1) = 0",
+        "x = -7 \\text{ or } x = -1",
+        "x = -7\\ \\ (x = -1 \\text{ is not to the left of C})",
+        "h(-7) = 20",
+        "y = -24x - 148"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d6a836e9b0ff5d57",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(-2;\\ 0)$ and $C(-5;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = -12,\\quad q = -45,\\quad r = -50"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 50"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-4;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -24x - 148"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": -2,
+     "c_x": -5,
+     "inflection_x": -4,
+     "inflection_y": 2,
+     "m": -24,
+     "ob": 50,
+     "other_x": -1,
+     "p": -12,
+     "q": -45,
+     "r": -50,
+     "side": "to the left of C",
+     "t2": -3,
+     "tangent_rhs": "-24*x - 148",
+     "tangent_x": -7,
+     "tangent_y": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "3",
+     "0",
+     "-4",
+     "4",
+     "-1",
+     "-2",
+     "-3",
+     "9*x + 23"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a5d32b9b2aa273cc",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = (x + 2)^2(x - 1)",
+        "= (x^{2} + 4 x + 4)(x - 1)",
+        "= x^{3} + 3 x^{2} - 4",
+        "p = 3,\\quad q = 0,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ -4)",
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 3 x^{2} + 6 x",
+        "h''(x) = 6 x + 6",
+        "6 x + 6 = 0 \\;\\Rightarrow\\; x = -1",
+        "h(-1) = -2",
+        "(-1;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 9",
+        "3 x^{2} + 6 x = 9",
+        "x^{2} + 2 x - 3 = 0",
+        "(x + 3)(x - 1) = 0",
+        "x = -3 \\text{ or } x = 1",
+        "x = -3\\ \\ (x = 1 \\text{ is not to the left of C})",
+        "h(-3) = -4",
+        "y = 9x + 23"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a5d32b9b2aa273cc",
+     "instruction": "The graph of $h(x) = x^3 + px^2 + qx + r$ is drawn below. $A(1;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 3,\\quad q = 0,\\quad r = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-1;\\ -2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the left of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 9$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 9x + 23"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "a_x": 1,
+     "c_x": -2,
+     "inflection_x": -1,
+     "inflection_y": -2,
+     "m": 9,
+     "ob": 4,
+     "other_x": 1,
+     "p": 3,
+     "q": 0,
+     "r": -4,
+     "side": "to the left of C",
+     "t2": 0,
+     "tangent_rhs": "9*x + 23",
+     "tangent_x": -3,
+     "tangent_y": -4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "12",
+     "-45",
+     "54",
+     "54",
+     "4",
+     "2",
+     "1",
+     "44 - 24*x"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "12b3d2b75742680c",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(6;\\ 0)$ and $C(3;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = -(x - 3)^2(x - 6)",
+        "= -(x^{2} - 6 x + 9)(x - 6)",
+        "= - x^{3} + 12 x^{2} - 45 x + 54",
+        "p = 12,\\quad q = -45,\\quad r = 54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 54)",
+        "OB = 54"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = - 3 x^{2} + 24 x - 45",
+        "h''(x) = 24 - 6 x",
+        "24 - 6 x = 0 \\;\\Rightarrow\\; x = 4",
+        "h(4) = 2",
+        "(4;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point between $B$ and $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = -24",
+        "- 3 x^{2} + 24 x - 45 = -24",
+        "x^{2} - 8 x + 7 = 0",
+        "(x - 1)(x - 7) = 0",
+        "x = 1 \\text{ or } x = 7",
+        "x = 1\\ \\ (x = 7 \\text{ is not between B and C})",
+        "h(1) = 20",
+        "y = -24x + 44"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "12b3d2b75742680c",
+     "instruction": "The graph of $h(x) = -x^3 + px^2 + qx + r$ is drawn below. $A(6;\\ 0)$ and $C(3;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 12,\\quad q = -45,\\quad r = 54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 54"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(4;\\ 2)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point between $B$ and $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = -24$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = -24x + 44"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "a_x": 6,
+     "c_x": 3,
+     "inflection_x": 4,
+     "inflection_y": 2,
+     "m": -24,
+     "ob": 54,
+     "other_x": 7,
+     "p": 12,
+     "q": -45,
+     "r": 54,
+     "side": "between B and C",
+     "t2": 5,
+     "tangent_rhs": "44 - 24*x",
+     "tangent_x": 1,
+     "tangent_y": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "18",
+     "48",
+     "40",
+     "40",
+     "-3",
+     "4",
+     "1",
+     "90*x + 18"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6fccbd0fe898cee1",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(-5;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "h(x) = 2(x + 2)^2(x + 5)",
+        "= 2(x^{2} + 4 x + 4)(x + 5)",
+        "= 2 x^{3} + 18 x^{2} + 48 x + 40",
+        "p = 18,\\quad q = 48,\\quad r = 40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "B(0;\\ 40)",
+        "OB = 40"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "h'(x) = 6 x^{2} + 36 x + 48",
+        "h''(x) = 12 x + 36",
+        "12 x + 36 = 0 \\;\\Rightarrow\\; x = -3",
+        "h(-3) = 4",
+        "(-3;\\ 4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 90$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "m = \\tan\\theta = 90",
+        "6 x^{2} + 36 x + 48 = 90",
+        "x^{2} + 6 x - 7 = 0",
+        "(x + 7)(x - 1) = 0",
+        "x = -7 \\text{ or } x = 1",
+        "x = 1\\ \\ (x = -7 \\text{ is not to the right of C})",
+        "h(1) = 108",
+        "y = 90x + 18"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6fccbd0fe898cee1",
+     "instruction": "The graph of $h(x) = 2x^3 + px^2 + qx + r$ is drawn below. $A(-5;\\ 0)$ and $C(-2;\\ 0)$ are the $x$-intercepts of $h$, and $h$ has a turning point at $C$. $B$ is the $y$-intercept.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $p$, $q$ and $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "p = 18,\\quad q = 48,\\quad r = 40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the length of $OB$.",
+       "marks": 1,
+       "memo_steps": [
+        "OB = 40"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the coordinates of the point of inflection of $h$.",
+       "marks": 4,
+       "memo_steps": [
+        "(-3;\\ 4)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "A tangent to $h$ at a point to the right of $C$ makes an angle $\\theta$ with the positive $x$-axis, where $\\tan\\theta = 90$. Determine the equation of this tangent.",
+       "marks": 5,
+       "memo_steps": [
+        "y = 90x + 18"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "a_x": -5,
+     "c_x": -2,
+     "inflection_x": -3,
+     "inflection_y": 4,
+     "m": 90,
+     "ob": 40,
+     "other_x": -7,
+     "p": 18,
+     "q": 48,
+     "r": 40,
+     "side": "to the right of C",
+     "t2": -4,
+     "tangent_rhs": "90*x + 18",
+     "tangent_x": 1,
+     "tangent_y": 108
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "p"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "ob"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_x"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "inflection_y"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_x"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "tangent_rhs"
+     }
+    ]
+   }
+  },
   "cubic_graph_analysis": {
    "0": {
     "canonicals": [

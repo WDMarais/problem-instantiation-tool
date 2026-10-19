@@ -2921,17 +2921,22 @@ _MJ2026_P1 = PaperSpec(
             ),
         ),
         #
-        # Question 8. STAND-IN (given): the source's cubic is drawn with its roots
-        # and shown to have p, q, r; ours prints the cubic. 8.3 asks the point of
-        # inflection only; ours also asks the concavity. 8.1 (show the
-        # coefficients), 8.2 (the y-intercept) and 8.4 (the tangent at a given
-        # inclination, picked between two points) are out.
+        # Question 8 — cubic_double_root, built for it (2026-10-19): the whole
+        # question. STAND-IN (given): 8.1 is a show-that; ours asks for p, q and r.
+        # 8.4's tangent point is "between B and C" when the draw allows it, as the
+        # source's is, else "to the left (right) of C".
         PaperSlot(
-            "8.3",
-            4,
-            "cubic — the point of inflection",
-            problem_id="concavity_inflection",
-            auto_marks=2,
+            "8",
+            13,
+            "cubic with a turning point on the x-axis — p, q, r, OB, inflection, a "
+            "tangent",
+            problem_id="cubic_double_root",
+            parts=(
+                PartPick("coefficients", suffix="1"),
+                PartPick("ob", suffix="2"),
+                PartPick("inflection", suffix="3"),
+                PartPick("tangent", suffix="4"),
+            ),
         ),
         # Question 9. STAND-IN (given): the source's model is a cubic in t on an
         # interval; ours is ax + b/x. 9.1 (the value at t = 0) and 9.3 (the largest
