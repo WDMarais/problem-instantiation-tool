@@ -13,7 +13,7 @@ import sympy
 from content.problems.digit_count_exactly_one import digit_count_exactly_one
 from content.problems.outfit_counting import CATEGORIES, outfit_counting
 from content.problems.three_event_venn import three_event_venn
-from render.venn import blank_venn3
+from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -648,6 +648,7 @@ def _venn_diagram(p: dict) -> PartText:
             rf"\text{{only C}} = \text{{none}} = \dfrac{{{n} - {inner}}}{{2}} = "
             rf"{p['none']}",
         ],
+        memo_svg=filled_venn3({region: p[region] for region in REGION_SPOTS}),
     )
 
 

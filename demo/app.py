@@ -750,8 +750,9 @@ def _home_part(rs: RenderedSlot) -> str:
     if rs.memo_steps:
         answer = _memo_step_html(rs.memo_steps[-1])
         working = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
+        figure = f'<div class="graph">{rs.memo_svg}</div>' if rs.memo_svg else ""
         memo = (
-            f'<div class="memo"><span class="memo-tag">Memo</span>{answer}'
+            f'<div class="memo"><span class="memo-tag">Memo</span>{answer}{figure}'
             + (
                 f"<details><summary>Full working</summary>{working}</details>"
                 if len(rs.memo_steps) > 1

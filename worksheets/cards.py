@@ -44,6 +44,9 @@ class SubPart:
     # key within the compound (e.g. "M", "f_le_0"); the verifier steps this
     # sub-part owns carry the same key as "part"
     part: str | None = None
+    # a figure the memo shows under its lines (kept by the short memo too: for a
+    # part answered on a diagram, the filled diagram is the answer)
+    memo_svg: str | None = None
 
 
 @dataclass

@@ -34,6 +34,7 @@ class PartText:
     instruction: str  # plain text; inline math in $...$
     memo_steps: list[str]  # LaTeX bodies (no $ delimiters)
     display_math: str = ""  # optional per-part givens (LaTeX body)
+    memo_svg: str | None = None  # a figure under the memo lines (e.g. a filled Venn)
 
 
 @dataclass(frozen=True)
@@ -92,6 +93,7 @@ def compose_parts(
                 auto_marks=auto[spec.key],
                 display_math=text.display_math,
                 part=spec.key,
+                memo_svg=text.memo_svg,
             )
         )
     return subparts
