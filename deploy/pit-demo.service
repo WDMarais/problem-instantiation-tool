@@ -9,6 +9,10 @@ ExecStart=/home/ubuntu/problem-instantiation-tool/.venv/bin/uvicorn demo.app:app
     --host 127.0.0.1 --port 8000 --workers 2 \
     --proxy-headers --forwarded-allow-ips 127.0.0.1 \
     --timeout-graceful-shutdown 10
+# A page whose generation runs past this many seconds is stopped and its process
+# replaced (demo/guard.py), so a seed that loops can't hold a worker. The slowest
+# page in the 2026-10-19 sweep took 1.6 s.
+Environment=PIT_GENERATION_TIMEOUT=10
 Restart=on-failure
 RestartSec=5
 
