@@ -62261,6 +62261,3578 @@
     ]
    }
   },
+  "home_loan_term_total": {
+   "0": {
+    "canonicals": [
+     "1510000",
+     "127.5907410061174",
+     "10.632561750509783",
+     "2268000",
+     "2558000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0800\u00a0000. The buyer pays a deposit of R290\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R21\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,800\\,000 - \\text{R}\\,290\\,000 = \\text{R}\\,1\\,510\\,000",
+        "\\text{R}\\,1\\,510\\,000 = \\dfrac{\\text{R}\\,21\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "\\left(1 + \\frac{0{,}12}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,510\\,000 \\times \\frac{0{,}12}{12}}{\\text{R}\\,21\\,000} = \\dfrac{59}{210}",
+        "n = -\\dfrac{\\log \\dfrac{59}{210}}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 127{,}59 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{127{,}59}{12} = 10{,}63 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 9 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,21\\,000 \\times 12 \\times 9 = \\text{R}\\,2\\,268\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,268\\,000 + \\text{R}\\,290\\,000 = \\text{R}\\,2\\,558\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0800\u00a0000. The buyer pays a deposit of R290\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R21\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{127{,}59}{12} = 10{,}63 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 9 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,268\\,000 + \\text{R}\\,290\\,000 = \\text{R}\\,2\\,558\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 290000,
+     "loan": 1510000,
+     "months": 127.5907410061174,
+     "paid": 2268000,
+     "payment": 21000,
+     "price": 1800000,
+     "rate": 12,
+     "total": 2558000,
+     "years": 10.632561750509783,
+     "years_on": 9
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "860000",
+     "204.72425331172607",
+     "17.06035444264384",
+     "1734000",
+     "1874000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0000\u00a0000. The buyer pays a deposit of R140\u00a0000 and takes a loan for the rest at 9,5% p.a. compounded monthly. The loan is repaid in instalments of R8\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,000\\,000 - \\text{R}\\,140\\,000 = \\text{R}\\,860\\,000",
+        "\\text{R}\\,860\\,000 = \\dfrac{\\text{R}\\,8\\,500\\left[1 - \\left(1 + \\frac{0{,}095}{12}\\right)^{-n}\\right]}{\\frac{0{,}095}{12}}",
+        "\\left(1 + \\frac{0{,}095}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,860\\,000 \\times \\frac{0{,}095}{12}}{\\text{R}\\,8\\,500} = \\dfrac{203}{1020}",
+        "n = -\\dfrac{\\log \\dfrac{203}{1020}}{\\log\\left(1 + \\frac{0{,}095}{12}\\right)} = 204{,}72 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{204{,}72}{12} = 17{,}06 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 17 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,8\\,500 \\times 12 \\times 17 = \\text{R}\\,1\\,734\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,734\\,000 + \\text{R}\\,140\\,000 = \\text{R}\\,1\\,874\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0000\u00a0000. The buyer pays a deposit of R140\u00a0000 and takes a loan for the rest at 9,5% p.a. compounded monthly. The loan is repaid in instalments of R8\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{204{,}72}{12} = 17{,}06 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 17 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,734\\,000 + \\text{R}\\,140\\,000 = \\text{R}\\,1\\,874\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 140000,
+     "loan": 860000,
+     "months": 204.72425331172607,
+     "paid": 1734000,
+     "payment": 8500,
+     "price": 1000000,
+     "rate": 9.5,
+     "total": 1874000,
+     "years": 17.06035444264384,
+     "years_on": 17
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "2270000",
+     "118.08127070927775",
+     "9.840105892439812",
+     "3618000",
+     "3748000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0400\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R33\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,400\\,000 - \\text{R}\\,130\\,000 = \\text{R}\\,2\\,270\\,000",
+        "\\text{R}\\,2\\,270\\,000 = \\dfrac{\\text{R}\\,33\\,500\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-n}\\right]}{\\frac{0{,}125}{12}}",
+        "\\left(1 + \\frac{0{,}125}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,2\\,270\\,000 \\times \\frac{0{,}125}{12}}{\\text{R}\\,33\\,500} = \\dfrac{473}{1608}",
+        "n = -\\dfrac{\\log \\dfrac{473}{1608}}{\\log\\left(1 + \\frac{0{,}125}{12}\\right)} = 118{,}08 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{118{,}08}{12} = 9{,}84 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 9 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,33\\,500 \\times 12 \\times 9 = \\text{R}\\,3\\,618\\,000",
+        "\\text{Total} = \\text{R}\\,3\\,618\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,3\\,748\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0400\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R33\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{118{,}08}{12} = 9{,}84 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 9 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,3\\,618\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,3\\,748\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 130000,
+     "loan": 2270000,
+     "months": 118.08127070927775,
+     "paid": 3618000,
+     "payment": 33500,
+     "price": 2400000,
+     "rate": 12.5,
+     "total": 3748000,
+     "years": 9.840105892439812,
+     "years_on": 9
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "1640000",
+     "287.3149013554662",
+     "23.94290844628885",
+     "4968000",
+     "5328000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0000\u00a0000. The buyer pays a deposit of R360\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R18\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,000\\,000 - \\text{R}\\,360\\,000 = \\text{R}\\,1\\,640\\,000",
+        "\\text{R}\\,1\\,640\\,000 = \\dfrac{\\text{R}\\,18\\,000\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-n}\\right]}{\\frac{0{,}125}{12}}",
+        "\\left(1 + \\frac{0{,}125}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,640\\,000 \\times \\frac{0{,}125}{12}}{\\text{R}\\,18\\,000} = \\dfrac{11}{216}",
+        "n = -\\dfrac{\\log \\dfrac{11}{216}}{\\log\\left(1 + \\frac{0{,}125}{12}\\right)} = 287{,}31 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{287{,}31}{12} = 23{,}94 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 23 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,18\\,000 \\times 12 \\times 23 = \\text{R}\\,4\\,968\\,000",
+        "\\text{Total} = \\text{R}\\,4\\,968\\,000 + \\text{R}\\,360\\,000 = \\text{R}\\,5\\,328\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0000\u00a0000. The buyer pays a deposit of R360\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R18\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{287{,}31}{12} = 23{,}94 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 23 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,4\\,968\\,000 + \\text{R}\\,360\\,000 = \\text{R}\\,5\\,328\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 360000,
+     "loan": 1640000,
+     "months": 287.3149013554662,
+     "paid": 4968000,
+     "payment": 18000,
+     "price": 2000000,
+     "rate": 12.5,
+     "total": 5328000,
+     "years": 23.94290844628885,
+     "years_on": 23
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "1910000",
+     "233.97610941046204",
+     "19.498009117538505",
+     "5130000",
+     "5320000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0100\u00a0000. The buyer pays a deposit of R190\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R22\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,100\\,000 - \\text{R}\\,190\\,000 = \\text{R}\\,1\\,910\\,000",
+        "\\text{R}\\,1\\,910\\,000 = \\dfrac{\\text{R}\\,22\\,500\\left[1 - \\left(1 + \\frac{0{,}13}{12}\\right)^{-n}\\right]}{\\frac{0{,}13}{12}}",
+        "\\left(1 + \\frac{0{,}13}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,910\\,000 \\times \\frac{0{,}13}{12}}{\\text{R}\\,22\\,500} = \\dfrac{217}{2700}",
+        "n = -\\dfrac{\\log \\dfrac{217}{2700}}{\\log\\left(1 + \\frac{0{,}13}{12}\\right)} = 233{,}98 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{233{,}98}{12} = 19{,}50 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 19 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,22\\,500 \\times 12 \\times 19 = \\text{R}\\,5\\,130\\,000",
+        "\\text{Total} = \\text{R}\\,5\\,130\\,000 + \\text{R}\\,190\\,000 = \\text{R}\\,5\\,320\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0100\u00a0000. The buyer pays a deposit of R190\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R22\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{233{,}98}{12} = 19{,}50 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 19 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,5\\,130\\,000 + \\text{R}\\,190\\,000 = \\text{R}\\,5\\,320\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 190000,
+     "loan": 1910000,
+     "months": 233.97610941046204,
+     "paid": 5130000,
+     "payment": 22500,
+     "price": 2100000,
+     "rate": 13,
+     "total": 5320000,
+     "years": 19.498009117538505,
+     "years_on": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "1270000",
+     "202.74733775860753",
+     "16.89561147988396",
+     "2496000",
+     "2626000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0400\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 10% p.a. compounded monthly. The loan is repaid in instalments of R13\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,400\\,000 - \\text{R}\\,130\\,000 = \\text{R}\\,1\\,270\\,000",
+        "\\text{R}\\,1\\,270\\,000 = \\dfrac{\\text{R}\\,13\\,000\\left[1 - \\left(1 + \\frac{0{,}1}{12}\\right)^{-n}\\right]}{\\frac{0{,}1}{12}}",
+        "\\left(1 + \\frac{0{,}1}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,270\\,000 \\times \\frac{0{,}1}{12}}{\\text{R}\\,13\\,000} = \\dfrac{29}{156}",
+        "n = -\\dfrac{\\log \\dfrac{29}{156}}{\\log\\left(1 + \\frac{0{,}1}{12}\\right)} = 202{,}75 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{202{,}75}{12} = 16{,}90 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,13\\,000 \\times 12 \\times 16 = \\text{R}\\,2\\,496\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,496\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,2\\,626\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0400\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 10% p.a. compounded monthly. The loan is repaid in instalments of R13\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{202{,}75}{12} = 16{,}90 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,496\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,2\\,626\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 130000,
+     "loan": 1270000,
+     "months": 202.74733775860753,
+     "paid": 2496000,
+     "payment": 13000,
+     "price": 1400000,
+     "rate": 10,
+     "total": 2626000,
+     "years": 16.89561147988396,
+     "years_on": 16
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "770000",
+     "195.29422913947298",
+     "16.27451909495608",
+     "1710000",
+     "1840000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R900\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R9\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,900\\,000 - \\text{R}\\,130\\,000 = \\text{R}\\,770\\,000",
+        "\\text{R}\\,770\\,000 = \\dfrac{\\text{R}\\,9\\,500\\left[1 - \\left(1 + \\frac{0{,}13}{12}\\right)^{-n}\\right]}{\\frac{0{,}13}{12}}",
+        "\\left(1 + \\frac{0{,}13}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,770\\,000 \\times \\frac{0{,}13}{12}}{\\text{R}\\,9\\,500} = \\dfrac{139}{1140}",
+        "n = -\\dfrac{\\log \\dfrac{139}{1140}}{\\log\\left(1 + \\frac{0{,}13}{12}\\right)} = 195{,}29 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{195{,}29}{12} = 16{,}27 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 15 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,9\\,500 \\times 12 \\times 15 = \\text{R}\\,1\\,710\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,710\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,1\\,840\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R900\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R9\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{195{,}29}{12} = 16{,}27 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 15 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,710\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,1\\,840\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 130000,
+     "loan": 770000,
+     "months": 195.29422913947298,
+     "paid": 1710000,
+     "payment": 9500,
+     "price": 900000,
+     "rate": 13,
+     "total": 1840000,
+     "years": 16.27451909495608,
+     "years_on": 15
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "1190000",
+     "167.52689805684224",
+     "13.960574838070187",
+     "1950000",
+     "2010000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0250\u00a0000. The buyer pays a deposit of R60\u00a0000 and takes a loan for the rest at 9% p.a. compounded monthly. The loan is repaid in instalments of R12\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,250\\,000 - \\text{R}\\,60\\,000 = \\text{R}\\,1\\,190\\,000",
+        "\\text{R}\\,1\\,190\\,000 = \\dfrac{\\text{R}\\,12\\,500\\left[1 - \\left(1 + \\frac{0{,}09}{12}\\right)^{-n}\\right]}{\\frac{0{,}09}{12}}",
+        "\\left(1 + \\frac{0{,}09}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,190\\,000 \\times \\frac{0{,}09}{12}}{\\text{R}\\,12\\,500} = \\dfrac{143}{500}",
+        "n = -\\dfrac{\\log \\dfrac{143}{500}}{\\log\\left(1 + \\frac{0{,}09}{12}\\right)} = 167{,}53 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{167{,}53}{12} = 13{,}96 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,12\\,500 \\times 12 \\times 13 = \\text{R}\\,1\\,950\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,950\\,000 + \\text{R}\\,60\\,000 = \\text{R}\\,2\\,010\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0250\u00a0000. The buyer pays a deposit of R60\u00a0000 and takes a loan for the rest at 9% p.a. compounded monthly. The loan is repaid in instalments of R12\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{167{,}53}{12} = 13{,}96 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,950\\,000 + \\text{R}\\,60\\,000 = \\text{R}\\,2\\,010\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 60000,
+     "loan": 1190000,
+     "months": 167.52689805684224,
+     "paid": 1950000,
+     "payment": 12500,
+     "price": 1250000,
+     "rate": 9,
+     "total": 2010000,
+     "years": 13.960574838070187,
+     "years_on": 13
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "1540000",
+     "264.8074958566812",
+     "22.0672913213901",
+     "4092000",
+     "4302000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0750\u00a0000. The buyer pays a deposit of R210\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R15\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,750\\,000 - \\text{R}\\,210\\,000 = \\text{R}\\,1\\,540\\,000",
+        "\\text{R}\\,1\\,540\\,000 = \\dfrac{\\text{R}\\,15\\,500\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "\\left(1 + \\frac{0{,}11}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,540\\,000 \\times \\frac{0{,}11}{12}}{\\text{R}\\,15\\,500} = \\dfrac{83}{930}",
+        "n = -\\dfrac{\\log \\dfrac{83}{930}}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 264{,}81 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{264{,}81}{12} = 22{,}07 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 22 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,15\\,500 \\times 12 \\times 22 = \\text{R}\\,4\\,092\\,000",
+        "\\text{Total} = \\text{R}\\,4\\,092\\,000 + \\text{R}\\,210\\,000 = \\text{R}\\,4\\,302\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0750\u00a0000. The buyer pays a deposit of R210\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R15\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{264{,}81}{12} = 22{,}07 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 22 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,4\\,092\\,000 + \\text{R}\\,210\\,000 = \\text{R}\\,4\\,302\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 210000,
+     "loan": 1540000,
+     "months": 264.8074958566812,
+     "paid": 4092000,
+     "payment": 15500,
+     "price": 1750000,
+     "rate": 11,
+     "total": 4302000,
+     "years": 22.0672913213901,
+     "years_on": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "2000000",
+     "246.27481754665354",
+     "20.522901462221128",
+     "4674000",
+     "4924000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0250\u00a0000. The buyer pays a deposit of R250\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R20\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,250\\,000 - \\text{R}\\,250\\,000 = \\text{R}\\,2\\,000\\,000",
+        "\\text{R}\\,2\\,000\\,000 = \\dfrac{\\text{R}\\,20\\,500\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "\\left(1 + \\frac{0{,}11}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,2\\,000\\,000 \\times \\frac{0{,}11}{12}}{\\text{R}\\,20\\,500} = \\dfrac{13}{123}",
+        "n = -\\dfrac{\\log \\dfrac{13}{123}}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 246{,}27 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{246{,}27}{12} = 20{,}52 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 19 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,20\\,500 \\times 12 \\times 19 = \\text{R}\\,4\\,674\\,000",
+        "\\text{Total} = \\text{R}\\,4\\,674\\,000 + \\text{R}\\,250\\,000 = \\text{R}\\,4\\,924\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0250\u00a0000. The buyer pays a deposit of R250\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R20\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{246{,}27}{12} = 20{,}52 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 19 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,4\\,674\\,000 + \\text{R}\\,250\\,000 = \\text{R}\\,4\\,924\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 250000,
+     "loan": 2000000,
+     "months": 246.27481754665354,
+     "paid": 4674000,
+     "payment": 20500,
+     "price": 2250000,
+     "rate": 11,
+     "total": 4924000,
+     "years": 20.522901462221128,
+     "years_on": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "1070000",
+     "214.47342087574467",
+     "17.872785072978722",
+     "2550000",
+     "2630000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0150\u00a0000. The buyer pays a deposit of R80\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R12\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,150\\,000 - \\text{R}\\,80\\,000 = \\text{R}\\,1\\,070\\,000",
+        "\\text{R}\\,1\\,070\\,000 = \\dfrac{\\text{R}\\,12\\,500\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-n}\\right]}{\\frac{0{,}125}{12}}",
+        "\\left(1 + \\frac{0{,}125}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,070\\,000 \\times \\frac{0{,}125}{12}}{\\text{R}\\,12\\,500} = \\dfrac{13}{120}",
+        "n = -\\dfrac{\\log \\dfrac{13}{120}}{\\log\\left(1 + \\frac{0{,}125}{12}\\right)} = 214{,}47 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{214{,}47}{12} = 17{,}87 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 17 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,12\\,500 \\times 12 \\times 17 = \\text{R}\\,2\\,550\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,550\\,000 + \\text{R}\\,80\\,000 = \\text{R}\\,2\\,630\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0150\u00a0000. The buyer pays a deposit of R80\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R12\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{214{,}47}{12} = 17{,}87 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 17 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,550\\,000 + \\text{R}\\,80\\,000 = \\text{R}\\,2\\,630\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 80000,
+     "loan": 1070000,
+     "months": 214.47342087574467,
+     "paid": 2550000,
+     "payment": 12500,
+     "price": 1150000,
+     "rate": 12.5,
+     "total": 2630000,
+     "years": 17.872785072978722,
+     "years_on": 17
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "580000",
+     "142.8349572835353",
+     "11.902913106961273",
+     "1056000",
+     "1176000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R700\u00a0000. The buyer pays a deposit of R120\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R8\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,700\\,000 - \\text{R}\\,120\\,000 = \\text{R}\\,580\\,000",
+        "\\text{R}\\,580\\,000 = \\dfrac{\\text{R}\\,8\\,000\\left[1 - \\left(1 + \\frac{0{,}13}{12}\\right)^{-n}\\right]}{\\frac{0{,}13}{12}}",
+        "\\left(1 + \\frac{0{,}13}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,580\\,000 \\times \\frac{0{,}13}{12}}{\\text{R}\\,8\\,000} = \\dfrac{103}{480}",
+        "n = -\\dfrac{\\log \\dfrac{103}{480}}{\\log\\left(1 + \\frac{0{,}13}{12}\\right)} = 142{,}83 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{142{,}83}{12} = 11{,}90 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 11 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,8\\,000 \\times 12 \\times 11 = \\text{R}\\,1\\,056\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,056\\,000 + \\text{R}\\,120\\,000 = \\text{R}\\,1\\,176\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R700\u00a0000. The buyer pays a deposit of R120\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R8\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{142{,}83}{12} = 11{,}90 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 11 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,056\\,000 + \\text{R}\\,120\\,000 = \\text{R}\\,1\\,176\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 120000,
+     "loan": 580000,
+     "months": 142.8349572835353,
+     "paid": 1056000,
+     "payment": 8000,
+     "price": 700000,
+     "rate": 13,
+     "total": 1176000,
+     "years": 11.902913106961273,
+     "years_on": 11
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "700000",
+     "163.2384271640676",
+     "13.6032022636723",
+     "1224000",
+     "1274000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R750\u00a0000. The buyer pays a deposit of R50\u00a0000 and takes a loan for the rest at 11,5% p.a. compounded monthly. The loan is repaid in instalments of R8\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,750\\,000 - \\text{R}\\,50\\,000 = \\text{R}\\,700\\,000",
+        "\\text{R}\\,700\\,000 = \\dfrac{\\text{R}\\,8\\,500\\left[1 - \\left(1 + \\frac{0{,}115}{12}\\right)^{-n}\\right]}{\\frac{0{,}115}{12}}",
+        "\\left(1 + \\frac{0{,}115}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,700\\,000 \\times \\frac{0{,}115}{12}}{\\text{R}\\,8\\,500} = \\dfrac{43}{204}",
+        "n = -\\dfrac{\\log \\dfrac{43}{204}}{\\log\\left(1 + \\frac{0{,}115}{12}\\right)} = 163{,}24 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{163{,}24}{12} = 13{,}60 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 12 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,8\\,500 \\times 12 \\times 12 = \\text{R}\\,1\\,224\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,224\\,000 + \\text{R}\\,50\\,000 = \\text{R}\\,1\\,274\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R750\u00a0000. The buyer pays a deposit of R50\u00a0000 and takes a loan for the rest at 11,5% p.a. compounded monthly. The loan is repaid in instalments of R8\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{163{,}24}{12} = 13{,}60 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 12 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,224\\,000 + \\text{R}\\,50\\,000 = \\text{R}\\,1\\,274\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 50000,
+     "loan": 700000,
+     "months": 163.2384271640676,
+     "paid": 1224000,
+     "payment": 8500,
+     "price": 750000,
+     "rate": 11.5,
+     "total": 1274000,
+     "years": 13.6032022636723,
+     "years_on": 12
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "960000",
+     "235.97155435805547",
+     "19.664296196504623",
+     "2052000",
+     "2142000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0050\u00a0000. The buyer pays a deposit of R90\u00a0000 and takes a loan for the rest at 9,5% p.a. compounded monthly. The loan is repaid in instalments of R9\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,050\\,000 - \\text{R}\\,90\\,000 = \\text{R}\\,960\\,000",
+        "\\text{R}\\,960\\,000 = \\dfrac{\\text{R}\\,9\\,000\\left[1 - \\left(1 + \\frac{0{,}095}{12}\\right)^{-n}\\right]}{\\frac{0{,}095}{12}}",
+        "\\left(1 + \\frac{0{,}095}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,960\\,000 \\times \\frac{0{,}095}{12}}{\\text{R}\\,9\\,000} = \\dfrac{7}{45}",
+        "n = -\\dfrac{\\log \\dfrac{7}{45}}{\\log\\left(1 + \\frac{0{,}095}{12}\\right)} = 235{,}97 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{235{,}97}{12} = 19{,}66 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 19 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,9\\,000 \\times 12 \\times 19 = \\text{R}\\,2\\,052\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,052\\,000 + \\text{R}\\,90\\,000 = \\text{R}\\,2\\,142\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0050\u00a0000. The buyer pays a deposit of R90\u00a0000 and takes a loan for the rest at 9,5% p.a. compounded monthly. The loan is repaid in instalments of R9\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{235{,}97}{12} = 19{,}66 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 19 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,052\\,000 + \\text{R}\\,90\\,000 = \\text{R}\\,2\\,142\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 90000,
+     "loan": 960000,
+     "months": 235.97155435805547,
+     "paid": 2052000,
+     "payment": 9000,
+     "price": 1050000,
+     "rate": 9.5,
+     "total": 2142000,
+     "years": 19.664296196504623,
+     "years_on": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "980000",
+     "222.66332132051647",
+     "18.555276776709707",
+     "2112000",
+     "2232000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0100\u00a0000. The buyer pays a deposit of R120\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R11\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,100\\,000 - \\text{R}\\,120\\,000 = \\text{R}\\,980\\,000",
+        "\\text{R}\\,980\\,000 = \\dfrac{\\text{R}\\,11\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "\\left(1 + \\frac{0{,}12}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,980\\,000 \\times \\frac{0{,}12}{12}}{\\text{R}\\,11\\,000} = \\dfrac{6}{55}",
+        "n = -\\dfrac{\\log \\dfrac{6}{55}}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 222{,}66 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{222{,}66}{12} = 18{,}56 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,11\\,000 \\times 12 \\times 16 = \\text{R}\\,2\\,112\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,112\\,000 + \\text{R}\\,120\\,000 = \\text{R}\\,2\\,232\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0100\u00a0000. The buyer pays a deposit of R120\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R11\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{222{,}66}{12} = 18{,}56 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,112\\,000 + \\text{R}\\,120\\,000 = \\text{R}\\,2\\,232\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 120000,
+     "loan": 980000,
+     "months": 222.66332132051647,
+     "paid": 2112000,
+     "payment": 11000,
+     "price": 1100000,
+     "rate": 12,
+     "total": 2232000,
+     "years": 18.555276776709707,
+     "years_on": 16
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "910000",
+     "167.79627544299768",
+     "13.98302295358314",
+     "1794000",
+     "1884000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0000\u00a0000. The buyer pays a deposit of R90\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R11\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,000\\,000 - \\text{R}\\,90\\,000 = \\text{R}\\,910\\,000",
+        "\\text{R}\\,910\\,000 = \\dfrac{\\text{R}\\,11\\,500\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-n}\\right]}{\\frac{0{,}125}{12}}",
+        "\\left(1 + \\frac{0{,}125}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,910\\,000 \\times \\frac{0{,}125}{12}}{\\text{R}\\,11\\,500} = \\dfrac{97}{552}",
+        "n = -\\dfrac{\\log \\dfrac{97}{552}}{\\log\\left(1 + \\frac{0{,}125}{12}\\right)} = 167{,}80 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{167{,}80}{12} = 13{,}98 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,11\\,500 \\times 12 \\times 13 = \\text{R}\\,1\\,794\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,794\\,000 + \\text{R}\\,90\\,000 = \\text{R}\\,1\\,884\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0000\u00a0000. The buyer pays a deposit of R90\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R11\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{167{,}80}{12} = 13{,}98 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,794\\,000 + \\text{R}\\,90\\,000 = \\text{R}\\,1\\,884\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 90000,
+     "loan": 910000,
+     "months": 167.79627544299768,
+     "paid": 1794000,
+     "payment": 11500,
+     "price": 1000000,
+     "rate": 12.5,
+     "total": 1884000,
+     "years": 13.98302295358314,
+     "years_on": 13
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "1220000",
+     "117.3606973772935",
+     "9.780058114774459",
+     "1536000",
+     "1816000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0500\u00a0000. The buyer pays a deposit of R280\u00a0000 and takes a loan for the rest at 9,5% p.a. compounded monthly. The loan is repaid in instalments of R16\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,500\\,000 - \\text{R}\\,280\\,000 = \\text{R}\\,1\\,220\\,000",
+        "\\text{R}\\,1\\,220\\,000 = \\dfrac{\\text{R}\\,16\\,000\\left[1 - \\left(1 + \\frac{0{,}095}{12}\\right)^{-n}\\right]}{\\frac{0{,}095}{12}}",
+        "\\left(1 + \\frac{0{,}095}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,220\\,000 \\times \\frac{0{,}095}{12}}{\\text{R}\\,16\\,000} = \\dfrac{761}{1920}",
+        "n = -\\dfrac{\\log \\dfrac{761}{1920}}{\\log\\left(1 + \\frac{0{,}095}{12}\\right)} = 117{,}36 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{117{,}36}{12} = 9{,}78 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 8 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,16\\,000 \\times 12 \\times 8 = \\text{R}\\,1\\,536\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,536\\,000 + \\text{R}\\,280\\,000 = \\text{R}\\,1\\,816\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0500\u00a0000. The buyer pays a deposit of R280\u00a0000 and takes a loan for the rest at 9,5% p.a. compounded monthly. The loan is repaid in instalments of R16\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{117{,}36}{12} = 9{,}78 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 8 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,536\\,000 + \\text{R}\\,280\\,000 = \\text{R}\\,1\\,816\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 280000,
+     "loan": 1220000,
+     "months": 117.3606973772935,
+     "paid": 1536000,
+     "payment": 16000,
+     "price": 1500000,
+     "rate": 9.5,
+     "total": 1816000,
+     "years": 9.780058114774459,
+     "years_on": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "1480000",
+     "191.37224361742736",
+     "15.947686968118946",
+     "2790000",
+     "3110000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0800\u00a0000. The buyer pays a deposit of R320\u00a0000 and takes a loan for the rest at 10% p.a. compounded monthly. The loan is repaid in instalments of R15\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,800\\,000 - \\text{R}\\,320\\,000 = \\text{R}\\,1\\,480\\,000",
+        "\\text{R}\\,1\\,480\\,000 = \\dfrac{\\text{R}\\,15\\,500\\left[1 - \\left(1 + \\frac{0{,}1}{12}\\right)^{-n}\\right]}{\\frac{0{,}1}{12}}",
+        "\\left(1 + \\frac{0{,}1}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,480\\,000 \\times \\frac{0{,}1}{12}}{\\text{R}\\,15\\,500} = \\dfrac{19}{93}",
+        "n = -\\dfrac{\\log \\dfrac{19}{93}}{\\log\\left(1 + \\frac{0{,}1}{12}\\right)} = 191{,}37 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{191{,}37}{12} = 15{,}95 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 15 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,15\\,500 \\times 12 \\times 15 = \\text{R}\\,2\\,790\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,790\\,000 + \\text{R}\\,320\\,000 = \\text{R}\\,3\\,110\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0800\u00a0000. The buyer pays a deposit of R320\u00a0000 and takes a loan for the rest at 10% p.a. compounded monthly. The loan is repaid in instalments of R15\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{191{,}37}{12} = 15{,}95 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 15 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,790\\,000 + \\text{R}\\,320\\,000 = \\text{R}\\,3\\,110\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 320000,
+     "loan": 1480000,
+     "months": 191.37224361742736,
+     "paid": 2790000,
+     "payment": 15500,
+     "price": 1800000,
+     "rate": 10,
+     "total": 3110000,
+     "years": 15.947686968118946,
+     "years_on": 15
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "1500000",
+     "185.5315321296773",
+     "15.460961010806441",
+     "2520000",
+     "2820000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0800\u00a0000. The buyer pays a deposit of R300\u00a0000 and takes a loan for the rest at 9% p.a. compounded monthly. The loan is repaid in instalments of R15\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,800\\,000 - \\text{R}\\,300\\,000 = \\text{R}\\,1\\,500\\,000",
+        "\\text{R}\\,1\\,500\\,000 = \\dfrac{\\text{R}\\,15\\,000\\left[1 - \\left(1 + \\frac{0{,}09}{12}\\right)^{-n}\\right]}{\\frac{0{,}09}{12}}",
+        "\\left(1 + \\frac{0{,}09}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,500\\,000 \\times \\frac{0{,}09}{12}}{\\text{R}\\,15\\,000} = \\dfrac{1}{4}",
+        "n = -\\dfrac{\\log \\dfrac{1}{4}}{\\log\\left(1 + \\frac{0{,}09}{12}\\right)} = 185{,}53 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{185{,}53}{12} = 15{,}46 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 14 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,15\\,000 \\times 12 \\times 14 = \\text{R}\\,2\\,520\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,520\\,000 + \\text{R}\\,300\\,000 = \\text{R}\\,2\\,820\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0800\u00a0000. The buyer pays a deposit of R300\u00a0000 and takes a loan for the rest at 9% p.a. compounded monthly. The loan is repaid in instalments of R15\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{185{,}53}{12} = 15{,}46 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 14 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,520\\,000 + \\text{R}\\,300\\,000 = \\text{R}\\,2\\,820\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 300000,
+     "loan": 1500000,
+     "months": 185.5315321296773,
+     "paid": 2520000,
+     "payment": 15000,
+     "price": 1800000,
+     "rate": 9,
+     "total": 2820000,
+     "years": 15.460961010806441,
+     "years_on": 14
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "1020000",
+     "131.05657310557862",
+     "10.921381092131552",
+     "1680000",
+     "1860000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0200\u00a0000. The buyer pays a deposit of R180\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R14\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,200\\,000 - \\text{R}\\,180\\,000 = \\text{R}\\,1\\,020\\,000",
+        "\\text{R}\\,1\\,020\\,000 = \\dfrac{\\text{R}\\,14\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "\\left(1 + \\frac{0{,}12}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,020\\,000 \\times \\frac{0{,}12}{12}}{\\text{R}\\,14\\,000} = \\dfrac{19}{70}",
+        "n = -\\dfrac{\\log \\dfrac{19}{70}}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 131{,}06 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{131{,}06}{12} = 10{,}92 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 10 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,14\\,000 \\times 12 \\times 10 = \\text{R}\\,1\\,680\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,680\\,000 + \\text{R}\\,180\\,000 = \\text{R}\\,1\\,860\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0200\u00a0000. The buyer pays a deposit of R180\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R14\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{131{,}06}{12} = 10{,}92 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 10 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,680\\,000 + \\text{R}\\,180\\,000 = \\text{R}\\,1\\,860\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 180000,
+     "loan": 1020000,
+     "months": 131.05657310557862,
+     "paid": 1680000,
+     "payment": 14000,
+     "price": 1200000,
+     "rate": 12,
+     "total": 1860000,
+     "years": 10.921381092131552,
+     "years_on": 10
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "1770000",
+     "182.72314982245766",
+     "15.226929151871472",
+     "3600000",
+     "3930000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0100\u00a0000. The buyer pays a deposit of R330\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R20\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,100\\,000 - \\text{R}\\,330\\,000 = \\text{R}\\,1\\,770\\,000",
+        "\\text{R}\\,1\\,770\\,000 = \\dfrac{\\text{R}\\,20\\,000\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "\\left(1 + \\frac{0{,}11}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,770\\,000 \\times \\frac{0{,}11}{12}}{\\text{R}\\,20\\,000} = \\dfrac{151}{800}",
+        "n = -\\dfrac{\\log \\dfrac{151}{800}}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 182{,}72 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{182{,}72}{12} = 15{,}23 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 15 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,20\\,000 \\times 12 \\times 15 = \\text{R}\\,3\\,600\\,000",
+        "\\text{Total} = \\text{R}\\,3\\,600\\,000 + \\text{R}\\,330\\,000 = \\text{R}\\,3\\,930\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0100\u00a0000. The buyer pays a deposit of R330\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R20\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{182{,}72}{12} = 15{,}23 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 15 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,3\\,600\\,000 + \\text{R}\\,330\\,000 = \\text{R}\\,3\\,930\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 330000,
+     "loan": 1770000,
+     "months": 182.72314982245766,
+     "paid": 3600000,
+     "payment": 20000,
+     "price": 2100000,
+     "rate": 11,
+     "total": 3930000,
+     "years": 15.226929151871472,
+     "years_on": 15
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "800000",
+     "161.97007912511881",
+     "13.497506593759901",
+     "1638000",
+     "1788000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R950\u00a0000. The buyer pays a deposit of R150\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R10\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,950\\,000 - \\text{R}\\,150\\,000 = \\text{R}\\,800\\,000",
+        "\\text{R}\\,800\\,000 = \\dfrac{\\text{R}\\,10\\,500\\left[1 - \\left(1 + \\frac{0{,}13}{12}\\right)^{-n}\\right]}{\\frac{0{,}13}{12}}",
+        "\\left(1 + \\frac{0{,}13}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,800\\,000 \\times \\frac{0{,}13}{12}}{\\text{R}\\,10\\,500} = \\dfrac{11}{63}",
+        "n = -\\dfrac{\\log \\dfrac{11}{63}}{\\log\\left(1 + \\frac{0{,}13}{12}\\right)} = 161{,}97 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{161{,}97}{12} = 13{,}50 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,10\\,500 \\times 12 \\times 13 = \\text{R}\\,1\\,638\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,638\\,000 + \\text{R}\\,150\\,000 = \\text{R}\\,1\\,788\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R950\u00a0000. The buyer pays a deposit of R150\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R10\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{161{,}97}{12} = 13{,}50 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,638\\,000 + \\text{R}\\,150\\,000 = \\text{R}\\,1\\,788\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 150000,
+     "loan": 800000,
+     "months": 161.97007912511881,
+     "paid": 1638000,
+     "payment": 10500,
+     "price": 950000,
+     "rate": 13,
+     "total": 1788000,
+     "years": 13.497506593759901,
+     "years_on": 13
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "2210000",
+     "140.88772681996133",
+     "11.740643901663445",
+     "3360000",
+     "3500000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0350\u00a0000. The buyer pays a deposit of R140\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R28\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,350\\,000 - \\text{R}\\,140\\,000 = \\text{R}\\,2\\,210\\,000",
+        "\\text{R}\\,2\\,210\\,000 = \\dfrac{\\text{R}\\,28\\,000\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "\\left(1 + \\frac{0{,}11}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,2\\,210\\,000 \\times \\frac{0{,}11}{12}}{\\text{R}\\,28\\,000} = \\dfrac{929}{3360}",
+        "n = -\\dfrac{\\log \\dfrac{929}{3360}}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 140{,}89 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{140{,}89}{12} = 11{,}74 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 10 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,28\\,000 \\times 12 \\times 10 = \\text{R}\\,3\\,360\\,000",
+        "\\text{Total} = \\text{R}\\,3\\,360\\,000 + \\text{R}\\,140\\,000 = \\text{R}\\,3\\,500\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0350\u00a0000. The buyer pays a deposit of R140\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R28\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{140{,}89}{12} = 11{,}74 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 10 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,3\\,360\\,000 + \\text{R}\\,140\\,000 = \\text{R}\\,3\\,500\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 140000,
+     "loan": 2210000,
+     "months": 140.88772681996133,
+     "paid": 3360000,
+     "payment": 28000,
+     "price": 2350000,
+     "rate": 11,
+     "total": 3500000,
+     "years": 11.740643901663445,
+     "years_on": 10
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "1160000",
+     "221.26218357031289",
+     "18.438515297526074",
+     "2208000",
+     "2398000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0350\u00a0000. The buyer pays a deposit of R190\u00a0000 and takes a loan for the rest at 10% p.a. compounded monthly. The loan is repaid in instalments of R11\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,350\\,000 - \\text{R}\\,190\\,000 = \\text{R}\\,1\\,160\\,000",
+        "\\text{R}\\,1\\,160\\,000 = \\dfrac{\\text{R}\\,11\\,500\\left[1 - \\left(1 + \\frac{0{,}1}{12}\\right)^{-n}\\right]}{\\frac{0{,}1}{12}}",
+        "\\left(1 + \\frac{0{,}1}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,160\\,000 \\times \\frac{0{,}1}{12}}{\\text{R}\\,11\\,500} = \\dfrac{11}{69}",
+        "n = -\\dfrac{\\log \\dfrac{11}{69}}{\\log\\left(1 + \\frac{0{,}1}{12}\\right)} = 221{,}26 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{221{,}26}{12} = 18{,}44 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,11\\,500 \\times 12 \\times 16 = \\text{R}\\,2\\,208\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,208\\,000 + \\text{R}\\,190\\,000 = \\text{R}\\,2\\,398\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0350\u00a0000. The buyer pays a deposit of R190\u00a0000 and takes a loan for the rest at 10% p.a. compounded monthly. The loan is repaid in instalments of R11\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{221{,}26}{12} = 18{,}44 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,208\\,000 + \\text{R}\\,190\\,000 = \\text{R}\\,2\\,398\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 190000,
+     "loan": 1160000,
+     "months": 221.26218357031289,
+     "paid": 2208000,
+     "payment": 11500,
+     "price": 1350000,
+     "rate": 10,
+     "total": 2398000,
+     "years": 18.438515297526074,
+     "years_on": 16
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "1220000",
+     "280.20102546520286",
+     "23.35008545543357",
+     "3588000",
+     "3718000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0350\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R13\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,350\\,000 - \\text{R}\\,130\\,000 = \\text{R}\\,1\\,220\\,000",
+        "\\text{R}\\,1\\,220\\,000 = \\dfrac{\\text{R}\\,13\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "\\left(1 + \\frac{0{,}12}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,220\\,000 \\times \\frac{0{,}12}{12}}{\\text{R}\\,13\\,000} = \\dfrac{4}{65}",
+        "n = -\\dfrac{\\log \\dfrac{4}{65}}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 280{,}20 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{280{,}20}{12} = 23{,}35 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 23 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,13\\,000 \\times 12 \\times 23 = \\text{R}\\,3\\,588\\,000",
+        "\\text{Total} = \\text{R}\\,3\\,588\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,3\\,718\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0350\u00a0000. The buyer pays a deposit of R130\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R13\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{280{,}20}{12} = 23{,}35 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 23 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,3\\,588\\,000 + \\text{R}\\,130\\,000 = \\text{R}\\,3\\,718\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 130000,
+     "loan": 1220000,
+     "months": 280.20102546520286,
+     "paid": 3588000,
+     "payment": 13000,
+     "price": 1350000,
+     "rate": 12,
+     "total": 3718000,
+     "years": 23.35008545543357,
+     "years_on": 23
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "1170000",
+     "119.57135938248479",
+     "9.9642799485404",
+     "1470000",
+     "1700000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0400\u00a0000. The buyer pays a deposit of R230\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R17\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,400\\,000 - \\text{R}\\,230\\,000 = \\text{R}\\,1\\,170\\,000",
+        "\\text{R}\\,1\\,170\\,000 = \\dfrac{\\text{R}\\,17\\,500\\left[1 - \\left(1 + \\frac{0{,}13}{12}\\right)^{-n}\\right]}{\\frac{0{,}13}{12}}",
+        "\\left(1 + \\frac{0{,}13}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,170\\,000 \\times \\frac{0{,}13}{12}}{\\text{R}\\,17\\,500} = \\dfrac{193}{700}",
+        "n = -\\dfrac{\\log \\dfrac{193}{700}}{\\log\\left(1 + \\frac{0{,}13}{12}\\right)} = 119{,}57 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{119{,}57}{12} = 9{,}96 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 7 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,17\\,500 \\times 12 \\times 7 = \\text{R}\\,1\\,470\\,000",
+        "\\text{Total} = \\text{R}\\,1\\,470\\,000 + \\text{R}\\,230\\,000 = \\text{R}\\,1\\,700\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0400\u00a0000. The buyer pays a deposit of R230\u00a0000 and takes a loan for the rest at 13% p.a. compounded monthly. The loan is repaid in instalments of R17\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{119{,}57}{12} = 9{,}96 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 7 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,1\\,470\\,000 + \\text{R}\\,230\\,000 = \\text{R}\\,1\\,700\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 230000,
+     "loan": 1170000,
+     "months": 119.57135938248479,
+     "paid": 1470000,
+     "payment": 17500,
+     "price": 1400000,
+     "rate": 13,
+     "total": 1700000,
+     "years": 9.9642799485404,
+     "years_on": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "1980000",
+     "202.73964327300004",
+     "16.894970272750005",
+     "4512000",
+     "4932000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0400\u00a0000. The buyer pays a deposit of R420\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R23\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,400\\,000 - \\text{R}\\,420\\,000 = \\text{R}\\,1\\,980\\,000",
+        "\\text{R}\\,1\\,980\\,000 = \\dfrac{\\text{R}\\,23\\,500\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-n}\\right]}{\\frac{0{,}125}{12}}",
+        "\\left(1 + \\frac{0{,}125}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,980\\,000 \\times \\frac{0{,}125}{12}}{\\text{R}\\,23\\,500} = \\dfrac{23}{188}",
+        "n = -\\dfrac{\\log \\dfrac{23}{188}}{\\log\\left(1 + \\frac{0{,}125}{12}\\right)} = 202{,}74 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{202{,}74}{12} = 16{,}89 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,23\\,500 \\times 12 \\times 16 = \\text{R}\\,4\\,512\\,000",
+        "\\text{Total} = \\text{R}\\,4\\,512\\,000 + \\text{R}\\,420\\,000 = \\text{R}\\,4\\,932\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0400\u00a0000. The buyer pays a deposit of R420\u00a0000 and takes a loan for the rest at 12,5% p.a. compounded monthly. The loan is repaid in instalments of R23\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{202{,}74}{12} = 16{,}89 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 16 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,4\\,512\\,000 + \\text{R}\\,420\\,000 = \\text{R}\\,4\\,932\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 420000,
+     "loan": 1980000,
+     "months": 202.73964327300004,
+     "paid": 4512000,
+     "payment": 23500,
+     "price": 2400000,
+     "rate": 12.5,
+     "total": 4932000,
+     "years": 16.894970272750005,
+     "years_on": 16
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "1290000",
+     "126.74264170465773",
+     "10.561886808721477",
+     "2160000",
+     "2470000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0600\u00a0000. The buyer pays a deposit of R310\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R18\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,600\\,000 - \\text{R}\\,310\\,000 = \\text{R}\\,1\\,290\\,000",
+        "\\text{R}\\,1\\,290\\,000 = \\dfrac{\\text{R}\\,18\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "\\left(1 + \\frac{0{,}12}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,290\\,000 \\times \\frac{0{,}12}{12}}{\\text{R}\\,18\\,000} = \\dfrac{17}{60}",
+        "n = -\\dfrac{\\log \\dfrac{17}{60}}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 126{,}74 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{126{,}74}{12} = 10{,}56 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 10 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,18\\,000 \\times 12 \\times 10 = \\text{R}\\,2\\,160\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,160\\,000 + \\text{R}\\,310\\,000 = \\text{R}\\,2\\,470\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0600\u00a0000. The buyer pays a deposit of R310\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R18\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{126{,}74}{12} = 10{,}56 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 10 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,160\\,000 + \\text{R}\\,310\\,000 = \\text{R}\\,2\\,470\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 310000,
+     "loan": 1290000,
+     "months": 126.74264170465773,
+     "paid": 2160000,
+     "payment": 18000,
+     "price": 1600000,
+     "rate": 12,
+     "total": 2470000,
+     "years": 10.561886808721477,
+     "years_on": 10
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "1160000",
+     "161.7471756651861",
+     "13.478931305432175",
+     "2262000",
+     "2402000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0300\u00a0000. The buyer pays a deposit of R140\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R14\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,1\\,300\\,000 - \\text{R}\\,140\\,000 = \\text{R}\\,1\\,160\\,000",
+        "\\text{R}\\,1\\,160\\,000 = \\dfrac{\\text{R}\\,14\\,500\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "\\left(1 + \\frac{0{,}12}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,160\\,000 \\times \\frac{0{,}12}{12}}{\\text{R}\\,14\\,500} = \\dfrac{1}{5}",
+        "n = -\\dfrac{\\log \\dfrac{1}{5}}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 161{,}75 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{161{,}75}{12} = 13{,}48 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,14\\,500 \\times 12 \\times 13 = \\text{R}\\,2\\,262\\,000",
+        "\\text{Total} = \\text{R}\\,2\\,262\\,000 + \\text{R}\\,140\\,000 = \\text{R}\\,2\\,402\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R1\u00a0300\u00a0000. The buyer pays a deposit of R140\u00a0000 and takes a loan for the rest at 12% p.a. compounded monthly. The loan is repaid in instalments of R14\u00a0500 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{161{,}75}{12} = 13{,}48 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,2\\,262\\,000 + \\text{R}\\,140\\,000 = \\text{R}\\,2\\,402\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 140000,
+     "loan": 1160000,
+     "months": 161.7471756651861,
+     "paid": 2262000,
+     "payment": 14500,
+     "price": 1300000,
+     "rate": 12,
+     "total": 2402000,
+     "years": 13.478931305432175,
+     "years_on": 13
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "1760000",
+     "160.23320272479882",
+     "13.352766893733234",
+     "3276000",
+     "3566000"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0050\u00a0000. The buyer pays a deposit of R290\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R21\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "P = \\text{R}\\,2\\,050\\,000 - \\text{R}\\,290\\,000 = \\text{R}\\,1\\,760\\,000",
+        "\\text{R}\\,1\\,760\\,000 = \\dfrac{\\text{R}\\,21\\,000\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "\\left(1 + \\frac{0{,}11}{12}\\right)^{-n} = 1 - \\dfrac{\\text{R}\\,1\\,760\\,000 \\times \\frac{0{,}11}{12}}{\\text{R}\\,21\\,000} = \\dfrac{73}{315}",
+        "n = -\\dfrac{\\log \\dfrac{73}{315}}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 160{,}23 \\ \\text{months}",
+        "\\dfrac{n}{12} = \\dfrac{160{,}23}{12} = 13{,}35 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Instalments} = \\text{R}\\,21\\,000 \\times 12 \\times 13 = \\text{R}\\,3\\,276\\,000",
+        "\\text{Total} = \\text{R}\\,3\\,276\\,000 + \\text{R}\\,290\\,000 = \\text{R}\\,3\\,566\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A house costs R2\u00a0050\u00a0000. The buyer pays a deposit of R290\u00a0000 and takes a loan for the rest at 11% p.a. compounded monthly. The loan is repaid in instalments of R21\u00a0000 at the end of each month, the first one month after the loan is granted.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "How long, in years, will it take to pay off the loan? Give your answer correct to two decimal places.",
+       "marks": 5,
+       "memo_steps": [
+        "\\dfrac{n}{12} = \\dfrac{160{,}23}{12} = 13{,}35 \\ \\text{years}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "How much will the buyer have paid in total towards the house by the end of 13 years after the loan is granted?",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{Total} = \\text{R}\\,3\\,276\\,000 + \\text{R}\\,290\\,000 = \\text{R}\\,3\\,566\\,000"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "deposit": 290000,
+     "loan": 1760000,
+     "months": 160.23320272479882,
+     "paid": 3276000,
+     "payment": 21000,
+     "price": 2050000,
+     "rate": 11,
+     "total": 3566000,
+     "years": 13.352766893733234,
+     "years_on": 13
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "loan",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "months",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "years",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "total",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     }
+    ]
+   }
+  },
   "hyperbola_and_line": {
    "0": {
     "canonicals": [

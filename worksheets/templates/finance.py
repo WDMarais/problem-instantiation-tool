@@ -8,9 +8,11 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
+from content.problems.home_loan_term_total import home_loan_term_total
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _dec,
     _half_up,
@@ -364,6 +366,68 @@ def template_pv_annuity_total_interest(
         display_math="",
         worked_steps=full if detail == "full" else [full[0], rf"= {_zar(ans)}"],
     )
+
+
+def template_home_loan_term_total(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for a house bought with a deposit and a loan:
+    the term, then the total paid by a whole year (see
+    ``content/problems/home_loan_term_total.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"A house costs {_rand(p['price'], 0)}. The buyer pays a deposit of "
+            f"{_rand(p['deposit'], 0)} and takes a loan for the rest at "
+            f"{_num(p['rate'])}% p.a. compounded monthly. The loan is repaid in "
+            f"instalments of {_rand(p['payment'], 0)} at the end of each month, the "
+            f"first one month after the loan is granted."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(HOME_LOAN_PARTS, home_loan_term_total, p, detail),
+    )
+
+
+def _loan_term(p: dict) -> PartText:
+    loan, x = p["loan"], p["payment"]
+    i = rf"\frac{{{_dec(p['rate'] / 100)}}}{{12}}"
+    rest = Fraction(1) - Fraction(loan) * Fraction(str(p["rate"])) / (1200 * x)
+    rest_tex = rf"\dfrac{{{rest.numerator}}}{{{rest.denominator}}}"
+    months = _numtex(f"{_half_up(p['months']):.2f}")
+    years = _numtex(f"{_half_up(p['years']):.2f}")
+    return PartText(
+        "How long, in years, will it take to pay off the loan? Give your answer "
+        "correct to two decimal places.",
+        [
+            rf"P = {_zar(p['price'], 0)} - {_zar(p['deposit'], 0)} = {_zar(loan, 0)}",
+            rf"{_zar(loan, 0)} = \dfrac{{{_zar(x, 0)}\left[1 - \left(1 + {i}\right)"
+            rf"^{{-n}}\right]}}{{{i}}}",
+            rf"\left(1 + {i}\right)^{{-n}} = 1 - \dfrac{{{_zar(loan, 0)} \times {i}}}"
+            rf"{{{_zar(x, 0)}}} = {rest_tex}",
+            rf"n = -\dfrac{{\log {rest_tex}}}{{\log\left(1 + {i}\right)}} = {months}"
+            r" \ \text{months}",
+            rf"\dfrac{{n}}{{12}} = \dfrac{{{months}}}{{12}} = {years} \ \text{{years}}",
+        ],
+    )
+
+
+def _loan_total(p: dict) -> PartText:
+    x, y = p["payment"], p["years_on"]
+    return PartText(
+        f"How much will the buyer have paid in total towards the house by the end of "
+        f"{y} years after the loan is granted?",
+        [
+            rf"\text{{Instalments}} = {_zar(x, 0)} \times 12 \times {y} = "
+            rf"{_zar(p['paid'], 0)}",
+            rf"\text{{Total}} = {_zar(p['paid'], 0)} + {_zar(p['deposit'], 0)} = "
+            rf"{_zar(p['total'], 0)}",
+        ],
+    )
+
+
+HOME_LOAN_PARTS = (
+    PartSpec("term", _loan_term, default_marks=5),
+    PartSpec("total", _loan_total, default_marks=3),
+)
 
 
 def template_effective_rate(params: dict, detail: str = "full") -> ProblemCard:

@@ -56,6 +56,7 @@ from content.problems.geometric_sequence import (
     from_two_terms as geo_seq_from_two_terms,
 )
 from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.home_loan_term_total import home_loan_term_total
 from content.problems.hyperbola_and_line import LIMIT as _HL_LIMIT
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
@@ -703,6 +704,35 @@ def slow_clock_series_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"T is {k} minutes on, not past the time clock B shows")
     if k == a / (1 - r):
         reasons.append(f"T is on S∞ = {k}, the limit the clock never reaches")
+    return reasons
+
+
+def home_loan_term_total_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the price, the deposit, the rate (p.a. compounded monthly), the
+    monthly instalment and a whole number of years Y. The tutee takes the loan as
+    price less deposit, solves the present-value annuity for n by logs, then adds
+    Y years of instalments to the deposit. In scope when the deposit leaves a
+    loan, the instalment beats the first month's interest (else the debt never
+    clears), and the loan is still being repaid at the end of year Y."""
+    p = instance.params
+    reasons: list[str] = []
+    loan = p["price"] - p["deposit"]
+    if loan <= 0:
+        reasons.append(f"a deposit of {p['deposit']} leaves no loan")
+        return reasons
+    i = p["rate"] / 1200
+    if p["payment"] <= loan * i:
+        reasons.append(
+            f"an instalment of {p['payment']} does not beat the interest "
+            f"{loan * i:.2f}: the loan never clears"
+        )
+        return reasons
+    months = -math.log(1 - loan * i / p["payment"]) / math.log(1 + i)
+    if not 1 <= p["years_on"] <= months / 12:
+        reasons.append(
+            f"Y = {p['years_on']} is not a whole year within the "
+            f"{months:.2f}-month term"
+        )
     return reasons
 
 
@@ -2092,6 +2122,7 @@ PROBLEMS = {
     slow_clock_series.id: slow_clock_series,
     cubic_double_root.id: cubic_double_root,
     cubic_level_model.id: cubic_level_model,
+    home_loan_term_total.id: home_loan_term_total,
     grouped_mean_solve.id: grouped_mean_solve,
     hyperbola_properties.id: hyperbola_properties,
     hyperbola_and_line.id: hyperbola_and_line,
@@ -2149,6 +2180,7 @@ PREDICATES = {
     slow_clock_series.id: slow_clock_series_in_scope,
     cubic_double_root.id: cubic_double_root_in_scope,
     cubic_level_model.id: cubic_level_model_in_scope,
+    home_loan_term_total.id: home_loan_term_total_in_scope,
     grouped_mean_solve.id: grouped_mean_solve_in_scope,
     line_equation.id: line_equation_in_scope,
     circle_equation.id: circle_equation_in_scope,

@@ -62,7 +62,9 @@ def tag_paper_id(paper_id: str) -> str:
 
 def _matches(number: str, q: str) -> bool:
     """A slot numbered ``2.2.1`` sets the tagged ``2.2.1``, and ``2.2.1a`` and
-    ``2.2.1b`` when the memo splits a part the paper prints as one."""
+    ``2.2.1b`` when the memo splits a part the paper prints as one. A part the
+    paper prints lettered, ``6.2.2(a)``, is tagged ``6.2.2a``."""
+    number = re.sub(r"\(([a-z])\)$", r"\1", number)
     return q == number or bool(re.fullmatch(re.escape(number) + r"[a-z]", q))
 
 
