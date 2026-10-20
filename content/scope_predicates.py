@@ -92,6 +92,7 @@ from content.problems.quadratic_roots import problem as quadratic_factor
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
 from content.problems.rform_skills import rform_solve
 from content.problems.series import find_n_from_sum as arith_series_find_n
+from content.problems.slow_clock_series import slow_clock_series
 from content.problems.surd_equation import surd_equation
 from content.problems.three_event_venn import three_event_venn
 from content.problems.trig import trig_special_angles
@@ -661,6 +662,45 @@ def quad_pattern_in_x_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(
             f"counting gives n = {count}, the inequality n = {by_inequality}"
         )
+    return reasons
+
+
+def slow_clock_series_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the start and end times on clock A, the interval b, the fraction
+    f clock B moves in the first interval and the ratio r after it, and a later
+    time T. The tutee counts the intervals, sums the geometric series, rounds to
+    the nearest minute, then compares T with S∞. In scope when the intervals fit
+    the time exactly, the hand slows (0 < r < 1), a = f·b has one decimal place at
+    most, Sₙ is not near enough a half minute to make the rounding a judgement
+    call, and T is past the rounded time and not on S∞ itself."""
+    p = instance.params
+
+    def minutes(t: str) -> int:
+        h, m = t.split(":")
+        return 60 * int(h) + int(m)
+
+    reasons: list[str] = []
+    b, f, r = p["b"], sympy.Rational(p["f"]), sympy.Rational(p["r"])
+    start = minutes(p["start"])
+    d = minutes(p["end"]) - start
+    if d <= 0 or d % b:
+        reasons.append(f"{d} minutes is not a whole number of {b}-minute intervals")
+        return reasons
+    if not 0 < r < 1:
+        reasons.append(f"r = {r}: the hand does not slow, no S∞")
+        return reasons
+    a = f * b
+    if not (10 * a).is_integer:
+        reasons.append(f"a = {a} has more than one decimal place")
+    n = d // b
+    s_n = a * (1 - r**n) / (1 - r)
+    if abs(s_n - sympy.floor(s_n) - sympy.Rational(1, 2)) < sympy.Rational(1, 20):
+        reasons.append(f"S_{n} = {float(s_n):.3f} is too near a half minute to round")
+    k = minutes(p["target"]) - start
+    if k <= sympy.floor(s_n + sympy.Rational(1, 2)):
+        reasons.append(f"T is {k} minutes on, not past the time clock B shows")
+    if k == a / (1 - r):
+        reasons.append(f"T is on S∞ = {k}, the limit the clock never reaches")
     return reasons
 
 
@@ -1985,6 +2025,7 @@ PROBLEMS = {
     prob_count_intersection.id: prob_count_intersection,
     three_event_venn.id: three_event_venn,
     quad_pattern_in_x.id: quad_pattern_in_x,
+    slow_clock_series.id: slow_clock_series,
     cubic_double_root.id: cubic_double_root,
     grouped_mean_solve.id: grouped_mean_solve,
     hyperbola_properties.id: hyperbola_properties,
@@ -2039,6 +2080,7 @@ PREDICATES = {
     prob_count_intersection.id: prob_count_intersection_in_scope,
     three_event_venn.id: three_event_venn_in_scope,
     quad_pattern_in_x.id: quad_pattern_in_x_in_scope,
+    slow_clock_series.id: slow_clock_series_in_scope,
     cubic_double_root.id: cubic_double_root_in_scope,
     grouped_mean_solve.id: grouped_mean_solve_in_scope,
     line_equation.id: line_equation_in_scope,
