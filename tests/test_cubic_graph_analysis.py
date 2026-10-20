@@ -28,6 +28,7 @@ _KEYS = [
     "k_set",
     "shifted_set",
     "product_set",
+    "derivative_roots",  # the paper-only stationary_x, one mark for both
 ]
 _SEEDS = range(150)
 _R = sympy.S.Reals
@@ -122,24 +123,24 @@ def test_draws_exercise_every_mode():
 # --- verifier round trip ----------------------------------------------------
 
 
-def test_all_correct_scores_full_eight():
+def test_all_correct_scores_full_nine():
     eng = _eng()
     for seed in range(20):
         r = _rate(eng.instantiate(cubic_graph_analysis.id, seed=seed))
-        assert r.marks_awarded == 8 == r.marks_possible, seed
+        assert r.marks_awarded == 9 == r.marks_possible, seed
 
 
-def test_one_turning_point_earns_one_of_two():
+def test_one_turning_point_earns_one_of_two_and_none_of_the_one_mark_part():
     inst = _eng().instantiate(cubic_graph_analysis.id, seed=3)
     one = frozenset({inst.params["t1"]})
-    assert _rate(inst, {"derivative_roots": one}).marks_awarded == 7
+    assert _rate(inst, {"derivative_roots": one}).marks_awarded == 9 - 1 - 1
 
 
 def test_the_wrong_side_of_the_inflection_loses_its_mark():
     inst = _eng().instantiate(cubic_graph_analysis.id, seed=3)
     p = inst.params
     other = p["concave_up_set" if p["concave_ask"] == "down" else "concave_down_set"]
-    assert _rate(inst, {"concave_set": other}).marks_awarded == 7
+    assert _rate(inst, {"concave_set": other}).marks_awarded == 8
 
 
 # --- F1 predicate (independent, both directions) ----------------------------
@@ -200,3 +201,27 @@ def test_template_builds_seven_parts_and_is_registered():
     assert sum(sp.auto_marks for sp in full.subparts) == 8
     assert sum(sp.marks for sp in full.subparts) == 15
     assert cubic_graph_analysis.id in PROBLEMS
+
+
+def test_the_one_mark_part_is_on_papers_only():
+    from worksheets.generate import template_cubic_graph_analysis
+    from worksheets.paper import DRAFT_PAPERS, build_paper
+
+    p = _eng().instantiate(cubic_graph_analysis.id, seed=2).params
+    card = template_cubic_graph_analysis(p)
+    assert "stationary_x" not in [sp.part for sp in card.subparts]
+    (alias,) = card.paper_parts
+    assert (alias.part, alias.marks, alias.auto_marks) == ("stationary_x", 1, 1)
+    # 2026 May/June 7.3.1 picks it; 2024 Nov 9.2 keeps the two-mark part
+    rows = build_paper(DRAFT_PAPERS["2026_mj_p1"], seed=4)
+    q73 = [rs for rs in rows if rs.slot.number.startswith("7.3")]
+    assert [(rs.slot.number, rs.slot.marks) for rs in q73] == [
+        ("7.3", 0),
+        ("7.3.1", 1),
+        ("7.3.2", 2),
+        ("7.3.3", 2),
+    ]
+    assert not any(rs.warnings or rs.mark_warning for rs in q73)
+    rows = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=4)
+    (q92,) = [rs for rs in rows if rs.slot.number == "9.2"]
+    assert (q92.slot.marks, q92.auto_marks) == (2, 2)

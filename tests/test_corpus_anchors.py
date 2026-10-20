@@ -19,7 +19,9 @@ import math
 
 import pytest
 
-from worksheets.generate import PROBLEMS
+from problem_instantiation_tool.engine import Engine
+from problem_instantiation_tool.registry import InMemoryRegistry
+from worksheets.generate import PROBLEMS, REGISTRY
 
 # Every anchored problem in the registry. Derived, not hand-kept: a hand list
 # fell 34 anchors behind the registry before anyone noticed.
@@ -29,10 +31,18 @@ ANCHORED = sorted(
 )
 
 
+def _paper_only_parts(problem) -> set[str]:
+    """A compound's paper-only parts: another paper's marking of a part already
+    on the card, so no one paper asks both."""
+    params = Engine(registry=InMemoryRegistry(REGISTRY)).instantiate(problem.id).params
+    return {sp.part for sp in PROBLEMS[problem.id].template(params).paper_parts}
+
+
 def _verifier_marks(problem) -> int:
     spec = problem.verifier_spec
     specs = spec if isinstance(spec, list) else [spec]
-    return sum(s.get("marks_possible", 1) for s in specs)
+    skip = _paper_only_parts(problem) if any("part" in s for s in specs) else set()
+    return sum(s.get("marks_possible", 1) for s in specs if s.get("part") not in skip)
 
 
 # Independent re-derivations of each anchor's memo figure, keyed by problem id.

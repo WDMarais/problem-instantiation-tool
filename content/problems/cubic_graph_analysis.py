@@ -15,6 +15,10 @@ Nov, 2026 May) set these as the closing parts of the cubic question:
     shifted           where g(x) = f(x − h) is increasing                    (2)
     product_sign      where f′(x) · f″(x) < 0                                (3)
 
+and one paper-only part, picked by a paper and never shown on the worksheet:
+
+    stationary_x      derivative_roots marked as one, both x or nothing      (1)
+
 The equation is not printed: every part follows from the turning points and the
 leading coefficient's sign, which is the skill these parts test. Deriving the
 turning points from an equation is ``cubic_shared_analysis``'s.
@@ -125,8 +129,8 @@ cubic_graph_analysis = Problem(
     name="A cubic read off its graph: f′ and f″ from the turning points (NSC P1)",
     artifact_type="practice",
     problem_spec=_gen,
-    # Eight answer-value marks; the paper layer splits each part's headline marks
-    # into these and hand-marked method lines.
+    # Eight answer-value marks, nine with the paper-only part; the paper layer
+    # splits each part's headline marks into these and hand-marked method lines.
     verifier_spec=[
         _step("set_equality", "derivative_roots", "derivative_roots", marks=2),
         _step("set_solution", "f_prime_set", "f_prime_sign"),
@@ -135,6 +139,8 @@ cubic_graph_analysis = Problem(
         _step("set_solution", "k_set", "k_three_roots"),
         _step("set_solution", "shifted_set", "shifted"),
         _step("set_solution", "product_set", "product_sign"),
+        # 2026 May/June 7.3.1 gives the two x one mark: the same answer, all or none
+        _step("set_equality", "derivative_roots", "stationary_x"),
     ],
     corpus_anchor=CorpusAnchor(
         paper="2024 Nov P1",

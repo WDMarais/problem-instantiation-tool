@@ -601,6 +601,7 @@ CUBIC_GRAPH_PARTS = (
     PartSpec("k_three_roots", _cg_k_three_roots, default_marks=2),
     PartSpec("shifted", _cg_shifted, default_marks=2),
     PartSpec("product_sign", _cg_product_sign, default_marks=3),
+    PartSpec("stationary_x", _cg_derivative_roots, default_marks=1, paper_only=True),
 )
 
 
