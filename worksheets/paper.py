@@ -313,7 +313,8 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
     slot's declared total — the compound analogue of the per-slot check."""
     subparts = card.subparts
     if slot.parts is not None:
-        subparts = _pick_subparts(slot, subparts)
+        # a pick may name a paper-only part, another marking of one on the card
+        subparts = _pick_subparts(slot, subparts + card.paper_parts)
     auto_sum = sum(sp.auto_marks for sp in subparts)
     marks_sum = sum(sp.marks for sp in subparts)
     if gen_marks is not None and auto_sum != gen_marks:
@@ -2925,14 +2926,16 @@ _MJ2026_P1 = PaperSpec(
             auto_marks=3,
         ),
         # 7.3 — cubic_graph_analysis. STAND-IN (given): the source gives only the
-        # turning points and the sign of a, ours also draws the graph. 7.3.1 (the
-        # roots of f′, 1 mark) is out: ours grades a tick per root, 2.
+        # turning points and the sign of a, ours also draws the graph. 7.3.1 is
+        # the paper-only stationary_x: both roots of f′ for one mark.
         PaperSlot(
             "7.3",
-            4,
-            "cubic from its turning points — concavity, a shifted increasing set",
+            5,
+            "cubic from its turning points — f′ = 0, concavity, a shifted "
+            "increasing set",
             problem_id="cubic_graph_analysis",
             parts=(
+                PartPick("stationary_x", 1, "1"),
                 PartPick("concavity", 2, "2"),
                 PartPick("shifted", 2, "3"),
             ),

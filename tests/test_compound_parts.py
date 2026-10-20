@@ -110,6 +110,6 @@ def test_show_that_parts_grade_no_stated_result(pid):
 @pytest.mark.parametrize("pid", COMPOUND_IDS)
 def test_steps_run_in_sub_part_order(pid):
     _, card = next(_cards(pid))
-    keys = [sp.part for sp in card.subparts]
+    keys = [sp.part for sp in card.subparts + card.paper_parts]
     order = [keys.index(s["part"]) for s in _steps(pid)]
     assert order == sorted(order), f"{pid}: step parts out of sub-part order"

@@ -8,7 +8,7 @@ problem, the card carries its numbered ``SubPart`` list.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 
 
@@ -47,6 +47,9 @@ class SubPart:
     # a figure the memo shows under its lines (kept by the short memo too: for a
     # part answered on a diagram, the filled diagram is the answer)
     memo_svg: str | None = None
+    # another paper's marking of a part already on the card (one mark where the
+    # usual part gives two): only a paper that picks it shows it, never a worksheet
+    paper_only: bool = False
 
 
 @dataclass
@@ -59,3 +62,10 @@ class ProblemCard:
     graph_svg: str | None = None  # inline SVG string; None if no graph
     marks: int | None = None  # total marks; set by _generate_cards from the spec
     subparts: list[SubPart] | None = None  # set → this is a compound (shared-stem)
+    # the compound's paper-only parts, kept off ``subparts`` (see SubPart)
+    paper_parts: list[SubPart] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if self.subparts and any(sp.paper_only for sp in self.subparts):
+            self.paper_parts = [sp for sp in self.subparts if sp.paper_only]
+            self.subparts = [sp for sp in self.subparts if not sp.paper_only]

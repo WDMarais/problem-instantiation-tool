@@ -48,6 +48,7 @@ class PartSpec:
     render: Callable[[Any], PartText]
     default_marks: int  # headline marks
     suffix: str | None = None  # printed number; None → its 1-based position
+    paper_only: bool = False  # another paper's marking of a part (see SubPart)
 
 
 def part_auto_marks(parts: tuple[PartSpec, ...], problem: Problem) -> dict[str, int]:
@@ -94,6 +95,7 @@ def compose_parts(
                 display_math=text.display_math,
                 part=spec.key,
                 memo_svg=text.memo_svg,
+                paper_only=spec.paper_only,
             )
         )
     return subparts
