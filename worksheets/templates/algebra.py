@@ -597,3 +597,80 @@ def template_quadratic_formula(
         ),
         worked_steps=steps if detail == "full" else steps[-1:],
     )
+
+
+# ── algebra: a surd identity, rational and surd parts equated ─────────────────
+
+
+def _lin2(terms: list[tuple[int, str]], const: int = 0) -> str:
+    """A linear form in letters, first term signed: ``2p - 3``, ``a - 2p``."""
+    live = [(c, sym) for c, sym in terms if c]
+    head = _term(*live[0])
+    tail = " ".join(_add_term(c, sym) for c, sym in live[1:])
+    return " ".join(part for part in (head, tail, _add_const(const)) if part)
+
+
+def _chain(
+    form: str,
+    value: int,
+    coeff: int,
+    sym: str,
+    rhs: int,
+    ans: int,
+    given: str | None = None,
+) -> str:
+    """``form = value ⇒ coeff·sym = rhs ⇒ sym = ans``, the middle link dropped
+    when it says nothing new; ``given`` leads, for a form with a value put in."""
+    links = ([given] if given else []) + [f"{form} = {value}"]
+    if _term(coeff, sym) != form:
+        links.append(f"{_term(coeff, sym)} = {rhs}")
+    if coeff != 1:
+        links.append(f"{sym} = {ans}")
+    elif len(links) == 1:
+        links.append(f"{sym} = {ans}")
+    return r" \;\Rightarrow\; ".join(links)
+
+
+def template_surd_identity_coefficients(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    p = params
+    b, k, u, s = p["b"], p["k"], p["u"], p["s"]
+    radicand = s * s * b
+    first = str(u) if p["form"] == "int" else rf"\sqrt{{{u}}}"
+    square = str(u * u) if p["form"] == "int" else str(u)
+    sign = "+" if p["sign"] > 0 else "-"
+    product = rf"({first} + \sqrt{{{k}}})({first} - \sqrt{{{k}}})"
+    lhs = rf"{product} {sign} \sqrt{{{radicand}}}"
+    rat = _lin2([(p["alpha"], "p")], p["beta"])
+    sur = _lin2([(p["gamma"], "a"), (p["delta"], "p")])
+    rat_part = f"({rat})" if p["beta"] else rat
+    rhs = rf"{rat_part} + ({sur})\sqrt{{{b}}}"
+    surd_val = p["sign"] * s
+    gamma_a = surd_val - p["delta"] * p["p"]
+    steps = [
+        rf"{product} = {square} - {k} = {p['rational']}",
+        rf"\sqrt{{{radicand}}} = \sqrt{{{s * s} \times {b}}} = {s}\sqrt{{{b}}}",
+        rf"{p['rational']} {sign} {s}\sqrt{{{b}}} = {rhs}",
+        _chain(rat, p["rational"], p["alpha"], "p", p["rational"] - p["beta"], p["p"]),
+        _chain(
+            rf"{_term(p['gamma'], 'a')} {_add_const(p['delta'] * p['p'])}",
+            surd_val,
+            p["gamma"],
+            "a",
+            gamma_a,
+            p["a"],
+            given=rf"{sur} = {surd_val}",
+        ),
+        rf"{p['combo']} = {p['answer']}",
+    ]
+    if detail != "full":
+        steps = [steps[0], steps[1], steps[3], steps[4], steps[5]]
+    return ProblemCard(
+        instruction=(
+            rf"If $p$ and $a$ are integers and the following is true, determine the "
+            rf"value of ${p['combo']}$."
+        ),
+        display_math=rf"{lhs} = {rhs}",
+        worked_steps=steps,
+    )

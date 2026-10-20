@@ -252,6 +252,7 @@ from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import problem as stats_grouped
 from content.problems.statistics_one_var import problem as stats_one_var
 from content.problems.surd_equation import surd_equation
+from content.problems.surd_identity_coefficients import surd_identity_coefficients
 from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
 )
@@ -320,6 +321,7 @@ from worksheets.templates.algebra import (
     template_quadratic_inequality,
     template_simultaneous_2x2,
     template_surd_equation,
+    template_surd_identity_coefficients,
     template_zero_product_atomic,
     template_zero_product_extension,
     template_zero_product_standard,
@@ -862,6 +864,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     discriminant_nature.id: WorksheetEntry(
         problem=discriminant_nature,
         template=template_discriminant_nature,
+    ),
+    surd_identity_coefficients.id: WorksheetEntry(
+        problem=surd_identity_coefficients,
+        template=template_surd_identity_coefficients,
     ),
     surd_equation.id: WorksheetEntry(
         problem=surd_equation,
