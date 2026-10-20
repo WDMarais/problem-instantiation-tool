@@ -120697,6 +120697,4088 @@
     ]
    }
   },
+  "slow_clock_series": {
+   "0": {
+    "canonicals": [
+     "12",
+     "5/2",
+     "4/5",
+     "227363409/19531250",
+     "8:32",
+     "25/2",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:20. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:20. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{10} = 12 \\ \\text{intervals of 10 minutes}",
+        "a = \\frac{1}{4} \\times 10 = 2{,}5, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{12} = \\frac{2{,}5\\left(1 - \\left(\\frac{4}{5}\\right)^{12}\\right)}{1 - \\frac{4}{5}} = 11{,}64 \\ \\text{minutes}",
+        "\\text{8:20 + 11,64 minutes} \\approx \\text{8:32}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:33? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{2{,}5}{1 - \\frac{4}{5}} = 12{,}5 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:33 is 13 minutes after 8:20}",
+        "13 > 12{,}5",
+        "\\text{No: clock B never shows 8:33}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:20. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:20. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{8:20 + 11,64 minutes} \\approx \\text{8:32}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:33? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 8:33}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "5/2",
+     "b": 10,
+     "duration": 120,
+     "end": "10:20",
+     "ever": "no",
+     "f": "1/4",
+     "n": 12,
+     "r": "4/5",
+     "s_inf": "25/2",
+     "s_n": "227363409/19531250",
+     "start": "8:20",
+     "target": "8:33",
+     "target_minutes": 13,
+     "time": "8:32"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "10",
+     "48/5",
+     "3/4",
+     "2968581/81920",
+     "11:01",
+     "192/5",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:25. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 12 minutes after that, it moves three quarters as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{4}{5} \\times 12 = 9{,}6, \\quad r = \\frac{3}{4}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{9{,}6\\left(1 - \\left(\\frac{3}{4}\\right)^{10}\\right)}{1 - \\frac{3}{4}} = 36{,}24 \\ \\text{minutes}",
+        "\\text{10:25 + 36,24 minutes} \\approx \\text{11:01}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:02? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{9{,}6}{1 - \\frac{3}{4}} = 38{,}4 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:02 is 37 minutes after 10:25}",
+        "37 < 38{,}4",
+        "\\text{Yes: the sums pass 37 minutes, so clock B shows 11:02}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:25. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 12 minutes after that, it moves three quarters as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{10:25 + 36,24 minutes} \\approx \\text{11:01}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:02? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 37 minutes, so clock B shows 11:02}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "48/5",
+     "b": 12,
+     "duration": 120,
+     "end": "12:25",
+     "ever": "yes",
+     "f": "4/5",
+     "n": 10,
+     "r": "3/4",
+     "s_inf": "192/5",
+     "s_n": "2968581/81920",
+     "start": "10:25",
+     "target": "11:02",
+     "target_minutes": 37,
+     "time": "11:01"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "10",
+     "3",
+     "4/5",
+     "26151147/1953125",
+     "9:28",
+     "15",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:15. Clock A keeps correct time. During the first 4 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 4 minutes after that, it moves four fifths as far as it did during the 4 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:55. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{40}{4} = 10 \\ \\text{intervals of 4 minutes}",
+        "a = \\frac{3}{4} \\times 4 = 3, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{3\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 13{,}39 \\ \\text{minutes}",
+        "\\text{9:15 + 13,39 minutes} \\approx \\text{9:28}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:29? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{3}{1 - \\frac{4}{5}} = 15 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{9:29 is 14 minutes after 9:15}",
+        "14 < 15",
+        "\\text{Yes: the sums pass 14 minutes, so clock B shows 9:29}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:15. Clock A keeps correct time. During the first 4 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 4 minutes after that, it moves four fifths as far as it did during the 4 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:55. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{9:15 + 13,39 minutes} \\approx \\text{9:28}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:29? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 14 minutes, so clock B shows 9:29}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "3",
+     "b": 4,
+     "duration": 40,
+     "end": "9:55",
+     "ever": "yes",
+     "f": "3/4",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "15",
+     "s_n": "26151147/1953125",
+     "start": "9:15",
+     "target": "9:29",
+     "target_minutes": 14,
+     "time": "9:28"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "8",
+     "10",
+     "1/2",
+     "1275/64",
+     "11:25",
+     "20",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:05. Clock A keeps correct time. During the first 15 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 15 minutes after that, it moves half as far as it did during the 15 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:05. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{15} = 8 \\ \\text{intervals of 15 minutes}",
+        "a = \\frac{2}{3} \\times 15 = 10, \\quad r = \\frac{1}{2}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{8} = \\frac{10\\left(1 - \\left(\\frac{1}{2}\\right)^{8}\\right)}{1 - \\frac{1}{2}} = 19{,}92 \\ \\text{minutes}",
+        "\\text{11:05 + 19,92 minutes} \\approx \\text{11:25}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:26? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{10}{1 - \\frac{1}{2}} = 20 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:26 is 21 minutes after 11:05}",
+        "21 > 20",
+        "\\text{No: clock B never shows 11:26}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:05. Clock A keeps correct time. During the first 15 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 15 minutes after that, it moves half as far as it did during the 15 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:05. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{11:05 + 19,92 minutes} \\approx \\text{11:25}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:26? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 11:26}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "10",
+     "b": 15,
+     "duration": 120,
+     "end": "13:05",
+     "ever": "no",
+     "f": "2/3",
+     "n": 8,
+     "r": "1/2",
+     "s_inf": "20",
+     "s_n": "1275/64",
+     "start": "11:05",
+     "target": "11:26",
+     "target_minutes": 21,
+     "time": "11:25"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "15",
+     "4",
+     "2/5",
+     "40690060476/6103515625",
+     "7:32",
+     "20/3",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:25. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 6 minutes after that, it moves two fifths as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 8:55. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{90}{6} = 15 \\ \\text{intervals of 6 minutes}",
+        "a = \\frac{2}{3} \\times 6 = 4, \\quad r = \\frac{2}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{15} = \\frac{4\\left(1 - \\left(\\frac{2}{5}\\right)^{15}\\right)}{1 - \\frac{2}{5}} = 6{,}67 \\ \\text{minutes}",
+        "\\text{7:25 + 6,67 minutes} \\approx \\text{7:32}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:34? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{4}{1 - \\frac{2}{5}} = \\frac{20}{3} \\approx 6{,}67 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{7:34 is 9 minutes after 7:25}",
+        "9 > 6{,}67",
+        "\\text{No: clock B never shows 7:34}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:25. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 6 minutes after that, it moves two fifths as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 8:55. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{7:25 + 6,67 minutes} \\approx \\text{7:32}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:34? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 7:34}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "4",
+     "b": 6,
+     "duration": 90,
+     "end": "8:55",
+     "ever": "no",
+     "f": "2/3",
+     "n": 15,
+     "r": "2/5",
+     "s_inf": "20/3",
+     "s_n": "40690060476/6103515625",
+     "start": "7:25",
+     "target": "7:34",
+     "target_minutes": 9,
+     "time": "7:32"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "10",
+     "3/2",
+     "2/3",
+     "58025/13122",
+     "8:54",
+     "9/2",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:50. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 6 minutes after that, it moves two thirds as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{6} = 10 \\ \\text{intervals of 6 minutes}",
+        "a = \\frac{1}{4} \\times 6 = 1{,}5, \\quad r = \\frac{2}{3}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{1{,}5\\left(1 - \\left(\\frac{2}{3}\\right)^{10}\\right)}{1 - \\frac{2}{3}} = 4{,}42 \\ \\text{minutes}",
+        "\\text{8:50 + 4,42 minutes} \\approx \\text{8:54}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:55? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{1{,}5}{1 - \\frac{2}{3}} = 4{,}5 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:55 is 5 minutes after 8:50}",
+        "5 > 4{,}5",
+        "\\text{No: clock B never shows 8:55}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:50. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 6 minutes after that, it moves two thirds as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{8:50 + 4,42 minutes} \\approx \\text{8:54}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:55? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 8:55}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "3/2",
+     "b": 6,
+     "duration": 60,
+     "end": "9:50",
+     "ever": "no",
+     "f": "1/4",
+     "n": 10,
+     "r": "2/3",
+     "s_inf": "9/2",
+     "s_n": "58025/13122",
+     "start": "8:50",
+     "target": "8:55",
+     "target_minutes": 5,
+     "time": "8:54"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "6",
+     "2",
+     "4/5",
+     "23058/3125",
+     "8:17",
+     "10",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:10. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only a fifth as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:10. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{10} = 6 \\ \\text{intervals of 10 minutes}",
+        "a = \\frac{1}{5} \\times 10 = 2, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{6} = \\frac{2\\left(1 - \\left(\\frac{4}{5}\\right)^{6}\\right)}{1 - \\frac{4}{5}} = 7{,}38 \\ \\text{minutes}",
+        "\\text{8:10 + 7,38 minutes} \\approx \\text{8:17}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:19? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{2}{1 - \\frac{4}{5}} = 10 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:19 is 9 minutes after 8:10}",
+        "9 < 10",
+        "\\text{Yes: the sums pass 9 minutes, so clock B shows 8:19}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:10. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only a fifth as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:10. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{8:10 + 7,38 minutes} \\approx \\text{8:17}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:19? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 9 minutes, so clock B shows 8:19}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "2",
+     "b": 10,
+     "duration": 60,
+     "end": "9:10",
+     "ever": "yes",
+     "f": "1/5",
+     "n": 6,
+     "r": "4/5",
+     "s_inf": "10",
+     "s_n": "23058/3125",
+     "start": "8:10",
+     "target": "8:19",
+     "target_minutes": 9,
+     "time": "8:17"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "10",
+     "18/5",
+     "4/5",
+     "156906882/9765625",
+     "8:26",
+     "18",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:10. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 6 minutes after that, it moves four fifths as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:10. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{6} = 10 \\ \\text{intervals of 6 minutes}",
+        "a = \\frac{3}{5} \\times 6 = 3{,}6, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{3{,}6\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 16{,}07 \\ \\text{minutes}",
+        "\\text{8:10 + 16,07 minutes} \\approx \\text{8:26}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:27? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{3{,}6}{1 - \\frac{4}{5}} = 18 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:27 is 17 minutes after 8:10}",
+        "17 < 18",
+        "\\text{Yes: the sums pass 17 minutes, so clock B shows 8:27}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:10. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 6 minutes after that, it moves four fifths as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:10. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{8:10 + 16,07 minutes} \\approx \\text{8:26}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:27? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 17 minutes, so clock B shows 8:27}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "18/5",
+     "b": 6,
+     "duration": 60,
+     "end": "9:10",
+     "ever": "yes",
+     "f": "3/5",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "18",
+     "s_n": "156906882/9765625",
+     "start": "8:10",
+     "target": "8:27",
+     "target_minutes": 17,
+     "time": "8:26"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "12",
+     "5/2",
+     "2/5",
+     "81378843/19531250",
+     "9:19",
+     "25/6",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:15. Clock A keeps correct time. During the first 5 minutes, the minute hand of clock B moves only half as far as that of clock A. During each 5 minutes after that, it moves two fifths as far as it did during the 5 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:15. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{5} = 12 \\ \\text{intervals of 5 minutes}",
+        "a = \\frac{1}{2} \\times 5 = 2{,}5, \\quad r = \\frac{2}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{12} = \\frac{2{,}5\\left(1 - \\left(\\frac{2}{5}\\right)^{12}\\right)}{1 - \\frac{2}{5}} = 4{,}17 \\ \\text{minutes}",
+        "\\text{9:15 + 4,17 minutes} \\approx \\text{9:19}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:20? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{2{,}5}{1 - \\frac{2}{5}} = \\frac{25}{6} \\approx 4{,}17 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{9:20 is 5 minutes after 9:15}",
+        "5 > 4{,}17",
+        "\\text{No: clock B never shows 9:20}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:15. Clock A keeps correct time. During the first 5 minutes, the minute hand of clock B moves only half as far as that of clock A. During each 5 minutes after that, it moves two fifths as far as it did during the 5 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:15. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{9:15 + 4,17 minutes} \\approx \\text{9:19}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:20? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 9:20}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "5/2",
+     "b": 5,
+     "duration": 60,
+     "end": "10:15",
+     "ever": "no",
+     "f": "1/2",
+     "n": 12,
+     "r": "2/5",
+     "s_inf": "25/6",
+     "s_n": "81378843/19531250",
+     "start": "9:15",
+     "target": "9:20",
+     "target_minutes": 5,
+     "time": "9:19"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "10",
+     "9",
+     "4/5",
+     "78453441/1953125",
+     "10:30",
+     "45",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:50. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{3}{4} \\times 12 = 9, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{9\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 40{,}17 \\ \\text{minutes}",
+        "\\text{9:50 + 40,17 minutes} \\approx \\text{10:30}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 10:37? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{9}{1 - \\frac{4}{5}} = 45 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{10:37 is 47 minutes after 9:50}",
+        "47 > 45",
+        "\\text{No: clock B never shows 10:37}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:50. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{9:50 + 40,17 minutes} \\approx \\text{10:30}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 10:37? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 10:37}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "9",
+     "b": 12,
+     "duration": 120,
+     "end": "11:50",
+     "ever": "no",
+     "f": "3/4",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "45",
+     "s_n": "78453441/1953125",
+     "start": "9:50",
+     "target": "10:37",
+     "target_minutes": 47,
+     "time": "10:30"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "10",
+     "8",
+     "3/4",
+     "989527/32768",
+     "11:20",
+     "32",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:50. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 12 minutes after that, it moves three quarters as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{2}{3} \\times 12 = 8, \\quad r = \\frac{3}{4}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{8\\left(1 - \\left(\\frac{3}{4}\\right)^{10}\\right)}{1 - \\frac{3}{4}} = 30{,}20 \\ \\text{minutes}",
+        "\\text{10:50 + 30,20 minutes} \\approx \\text{11:20}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:21? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{8}{1 - \\frac{3}{4}} = 32 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:21 is 31 minutes after 10:50}",
+        "31 < 32",
+        "\\text{Yes: the sums pass 31 minutes, so clock B shows 11:21}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:50. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 12 minutes after that, it moves three quarters as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{10:50 + 30,20 minutes} \\approx \\text{11:20}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:21? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 31 minutes, so clock B shows 11:21}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "8",
+     "b": 12,
+     "duration": 120,
+     "end": "12:50",
+     "ever": "yes",
+     "f": "2/3",
+     "n": 10,
+     "r": "3/4",
+     "s_inf": "32",
+     "s_n": "989527/32768",
+     "start": "10:50",
+     "target": "11:21",
+     "target_minutes": 31,
+     "time": "11:20"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "10",
+     "6",
+     "4/5",
+     "52302294/1953125",
+     "11:52",
+     "30",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:25. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only half as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{1}{2} \\times 12 = 6, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{6\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 26{,}78 \\ \\text{minutes}",
+        "\\text{11:25 + 26,78 minutes} \\approx \\text{11:52}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:54? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{6}{1 - \\frac{4}{5}} = 30 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:54 is 29 minutes after 11:25}",
+        "29 < 30",
+        "\\text{Yes: the sums pass 29 minutes, so clock B shows 11:54}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:25. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only half as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{11:25 + 26,78 minutes} \\approx \\text{11:52}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:54? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 29 minutes, so clock B shows 11:54}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "6",
+     "b": 12,
+     "duration": 120,
+     "end": "13:25",
+     "ever": "yes",
+     "f": "1/2",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "30",
+     "s_n": "52302294/1953125",
+     "start": "11:25",
+     "target": "11:54",
+     "target_minutes": 29,
+     "time": "11:52"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "12",
+     "6",
+     "4/5",
+     "1364180454/48828125",
+     "9:28",
+     "30",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:00. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{10} = 12 \\ \\text{intervals of 10 minutes}",
+        "a = \\frac{3}{5} \\times 10 = 6, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{12} = \\frac{6\\left(1 - \\left(\\frac{4}{5}\\right)^{12}\\right)}{1 - \\frac{4}{5}} = 27{,}94 \\ \\text{minutes}",
+        "\\text{9:00 + 27,94 minutes} \\approx \\text{9:28}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:29? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{6}{1 - \\frac{4}{5}} = 30 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{9:29 is 29 minutes after 9:00}",
+        "29 < 30",
+        "\\text{Yes: the sums pass 29 minutes, so clock B shows 9:29}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:00. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{9:00 + 27,94 minutes} \\approx \\text{9:28}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:29? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 29 minutes, so clock B shows 9:29}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "6",
+     "b": 10,
+     "duration": 120,
+     "end": "11:00",
+     "ever": "yes",
+     "f": "3/5",
+     "n": 12,
+     "r": "4/5",
+     "s_inf": "30",
+     "s_n": "1364180454/48828125",
+     "start": "9:00",
+     "target": "9:29",
+     "target_minutes": 29,
+     "time": "9:28"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "9",
+     "6",
+     "4/5",
+     "10145886/390625",
+     "8:16",
+     "30",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:50. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:20. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{90}{10} = 9 \\ \\text{intervals of 10 minutes}",
+        "a = \\frac{3}{5} \\times 10 = 6, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{9} = \\frac{6\\left(1 - \\left(\\frac{4}{5}\\right)^{9}\\right)}{1 - \\frac{4}{5}} = 25{,}97 \\ \\text{minutes}",
+        "\\text{7:50 + 25,97 minutes} \\approx \\text{8:16}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:17? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{6}{1 - \\frac{4}{5}} = 30 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:17 is 27 minutes after 7:50}",
+        "27 < 30",
+        "\\text{Yes: the sums pass 27 minutes, so clock B shows 8:17}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:50. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:20. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{7:50 + 25,97 minutes} \\approx \\text{8:16}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:17? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 27 minutes, so clock B shows 8:17}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "6",
+     "b": 10,
+     "duration": 90,
+     "end": "9:20",
+     "ever": "yes",
+     "f": "3/5",
+     "n": 9,
+     "r": "4/5",
+     "s_inf": "30",
+     "s_n": "10145886/390625",
+     "start": "7:50",
+     "target": "8:17",
+     "target_minutes": 27,
+     "time": "8:16"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "6",
+     "5",
+     "4/5",
+     "11529/625",
+     "11:18",
+     "25",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:00. Clock A keeps correct time. During the first 15 minutes, the minute hand of clock B moves only a third as far as that of clock A. During each 15 minutes after that, it moves four fifths as far as it did during the 15 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:30. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{90}{15} = 6 \\ \\text{intervals of 15 minutes}",
+        "a = \\frac{1}{3} \\times 15 = 5, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{6} = \\frac{5\\left(1 - \\left(\\frac{4}{5}\\right)^{6}\\right)}{1 - \\frac{4}{5}} = 18{,}45 \\ \\text{minutes}",
+        "\\text{11:00 + 18,45 minutes} \\approx \\text{11:18}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:23? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{5}{1 - \\frac{4}{5}} = 25 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:23 is 23 minutes after 11:00}",
+        "23 < 25",
+        "\\text{Yes: the sums pass 23 minutes, so clock B shows 11:23}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:00. Clock A keeps correct time. During the first 15 minutes, the minute hand of clock B moves only a third as far as that of clock A. During each 15 minutes after that, it moves four fifths as far as it did during the 15 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:30. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{11:00 + 18,45 minutes} \\approx \\text{11:18}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:23? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 23 minutes, so clock B shows 11:23}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "5",
+     "b": 15,
+     "duration": 90,
+     "end": "12:30",
+     "ever": "yes",
+     "f": "1/3",
+     "n": 6,
+     "r": "4/5",
+     "s_inf": "25",
+     "s_n": "11529/625",
+     "start": "11:00",
+     "target": "11:23",
+     "target_minutes": 23,
+     "time": "11:18"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "10",
+     "4",
+     "4/5",
+     "34868196/1953125",
+     "8:18",
+     "20",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:00. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only a third as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{1}{3} \\times 12 = 4, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{4\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 17{,}85 \\ \\text{minutes}",
+        "\\text{8:00 + 17,85 minutes} \\approx \\text{8:18}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:19? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{4}{1 - \\frac{4}{5}} = 20 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:19 is 19 minutes after 8:00}",
+        "19 < 20",
+        "\\text{Yes: the sums pass 19 minutes, so clock B shows 8:19}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:00. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only a third as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{8:00 + 17,85 minutes} \\approx \\text{8:18}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:19? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 19 minutes, so clock B shows 8:19}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "4",
+     "b": 12,
+     "duration": 120,
+     "end": "10:00",
+     "ever": "yes",
+     "f": "1/3",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "20",
+     "s_n": "34868196/1953125",
+     "start": "8:00",
+     "target": "8:19",
+     "target_minutes": 19,
+     "time": "8:18"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "10",
+     "8",
+     "1/4",
+     "349525/32768",
+     "9:46",
+     "32/3",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:35. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 12 minutes after that, it moves a quarter as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:35. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{2}{3} \\times 12 = 8, \\quad r = \\frac{1}{4}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{8\\left(1 - \\left(\\frac{1}{4}\\right)^{10}\\right)}{1 - \\frac{1}{4}} = 10{,}67 \\ \\text{minutes}",
+        "\\text{9:35 + 10,67 minutes} \\approx \\text{9:46}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:47? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{8}{1 - \\frac{1}{4}} = \\frac{32}{3} \\approx 10{,}67 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{9:47 is 12 minutes after 9:35}",
+        "12 > 10{,}67",
+        "\\text{No: clock B never shows 9:47}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 9:35. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only two thirds as far as that of clock A. During each 12 minutes after that, it moves a quarter as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:35. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{9:35 + 10,67 minutes} \\approx \\text{9:46}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 9:47? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 9:47}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "8",
+     "b": 12,
+     "duration": 120,
+     "end": "11:35",
+     "ever": "no",
+     "f": "2/3",
+     "n": 10,
+     "r": "1/4",
+     "s_inf": "32/3",
+     "s_n": "349525/32768",
+     "start": "9:35",
+     "target": "9:47",
+     "target_minutes": 12,
+     "time": "9:46"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "10",
+     "12/5",
+     "2/3",
+     "46420/6561",
+     "11:02",
+     "36/5",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:55. Clock A keeps correct time. During the first 3 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 3 minutes after that, it moves two thirds as far as it did during the 3 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{30}{3} = 10 \\ \\text{intervals of 3 minutes}",
+        "a = \\frac{4}{5} \\times 3 = 2{,}4, \\quad r = \\frac{2}{3}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{2{,}4\\left(1 - \\left(\\frac{2}{3}\\right)^{10}\\right)}{1 - \\frac{2}{3}} = 7{,}08 \\ \\text{minutes}",
+        "\\text{10:55 + 7,08 minutes} \\approx \\text{11:02}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:04? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{2{,}4}{1 - \\frac{2}{3}} = 7{,}2 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:04 is 9 minutes after 10:55}",
+        "9 > 7{,}2",
+        "\\text{No: clock B never shows 11:04}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:55. Clock A keeps correct time. During the first 3 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 3 minutes after that, it moves two thirds as far as it did during the 3 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{10:55 + 7,08 minutes} \\approx \\text{11:02}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:04? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 11:04}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "12/5",
+     "b": 3,
+     "duration": 30,
+     "end": "11:25",
+     "ever": "no",
+     "f": "4/5",
+     "n": 10,
+     "r": "2/3",
+     "s_inf": "36/5",
+     "s_n": "46420/6561",
+     "start": "10:55",
+     "target": "11:04",
+     "target_minutes": 9,
+     "time": "11:02"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "20",
+     "3/2",
+     "3/5",
+     "71522958642168/19073486328125",
+     "7:24",
+     "15/4",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:20. Clock A keeps correct time. During the first 2 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 2 minutes after that, it moves three fifths as far as it did during the 2 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 8:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{40}{2} = 20 \\ \\text{intervals of 2 minutes}",
+        "a = \\frac{3}{4} \\times 2 = 1{,}5, \\quad r = \\frac{3}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{20} = \\frac{1{,}5\\left(1 - \\left(\\frac{3}{5}\\right)^{20}\\right)}{1 - \\frac{3}{5}} = 3{,}75 \\ \\text{minutes}",
+        "\\text{7:20 + 3,75 minutes} \\approx \\text{7:24}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:25? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{1{,}5}{1 - \\frac{3}{5}} = 3{,}75 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{7:25 is 5 minutes after 7:20}",
+        "5 > 3{,}75",
+        "\\text{No: clock B never shows 7:25}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:20. Clock A keeps correct time. During the first 2 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 2 minutes after that, it moves three fifths as far as it did during the 2 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 8:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{7:20 + 3,75 minutes} \\approx \\text{7:24}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:25? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 7:25}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "3/2",
+     "b": 2,
+     "duration": 40,
+     "end": "8:00",
+     "ever": "no",
+     "f": "3/4",
+     "n": 20,
+     "r": "3/5",
+     "s_inf": "15/4",
+     "s_n": "71522958642168/19073486328125",
+     "start": "7:20",
+     "target": "7:25",
+     "target_minutes": 5,
+     "time": "7:24"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "10",
+     "4",
+     "4/5",
+     "34868196/1953125",
+     "8:13",
+     "20",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:55. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only a third as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:55. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{1}{3} \\times 12 = 4, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{4\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 17{,}85 \\ \\text{minutes}",
+        "\\text{7:55 + 17,85 minutes} \\approx \\text{8:13}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:14? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{4}{1 - \\frac{4}{5}} = 20 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:14 is 19 minutes after 7:55}",
+        "19 < 20",
+        "\\text{Yes: the sums pass 19 minutes, so clock B shows 8:14}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:55. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only a third as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:55. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{7:55 + 17,85 minutes} \\approx \\text{8:13}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:14? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 19 minutes, so clock B shows 8:14}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "4",
+     "b": 12,
+     "duration": 120,
+     "end": "9:55",
+     "ever": "yes",
+     "f": "1/3",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "20",
+     "s_n": "34868196/1953125",
+     "start": "7:55",
+     "target": "8:14",
+     "target_minutes": 19,
+     "time": "8:13"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "15",
+     "3/2",
+     "1/3",
+     "7174453/3188646",
+     "7:22",
+     "9/4",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:20. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 6 minutes after that, it moves a third as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 8:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{90}{6} = 15 \\ \\text{intervals of 6 minutes}",
+        "a = \\frac{1}{4} \\times 6 = 1{,}5, \\quad r = \\frac{1}{3}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{15} = \\frac{1{,}5\\left(1 - \\left(\\frac{1}{3}\\right)^{15}\\right)}{1 - \\frac{1}{3}} = 2{,}25 \\ \\text{minutes}",
+        "\\text{7:20 + 2,25 minutes} \\approx \\text{7:22}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:24? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{1{,}5}{1 - \\frac{1}{3}} = 2{,}25 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{7:24 is 4 minutes after 7:20}",
+        "4 > 2{,}25",
+        "\\text{No: clock B never shows 7:24}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:20. Clock A keeps correct time. During the first 6 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 6 minutes after that, it moves a third as far as it did during the 6 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 8:50. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{7:20 + 2,25 minutes} \\approx \\text{7:22}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:24? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 7:24}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "3/2",
+     "b": 6,
+     "duration": 90,
+     "end": "8:50",
+     "ever": "no",
+     "f": "1/4",
+     "n": 15,
+     "r": "1/3",
+     "s_inf": "9/4",
+     "s_n": "7174453/3188646",
+     "start": "7:20",
+     "target": "7:24",
+     "target_minutes": 4,
+     "time": "7:22"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "10",
+     "24/5",
+     "4/5",
+     "209209176/9765625",
+     "8:36",
+     "24",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:15. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only two fifths as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:15. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{2}{5} \\times 12 = 4{,}8, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{4{,}8\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 21{,}42 \\ \\text{minutes}",
+        "\\text{8:15 + 21,42 minutes} \\approx \\text{8:36}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:37? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{4{,}8}{1 - \\frac{4}{5}} = 24 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:37 is 22 minutes after 8:15}",
+        "22 < 24",
+        "\\text{Yes: the sums pass 22 minutes, so clock B shows 8:37}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:15. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only two fifths as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:15. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{8:15 + 21,42 minutes} \\approx \\text{8:36}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:37? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 22 minutes, so clock B shows 8:37}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "24/5",
+     "b": 12,
+     "duration": 120,
+     "end": "10:15",
+     "ever": "yes",
+     "f": "2/5",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "24",
+     "s_n": "209209176/9765625",
+     "start": "8:15",
+     "target": "8:37",
+     "target_minutes": 22,
+     "time": "8:36"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "6",
+     "8",
+     "3/4",
+     "3367/128",
+     "12:06",
+     "32",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:40. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 10 minutes after that, it moves three quarters as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:40. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{10} = 6 \\ \\text{intervals of 10 minutes}",
+        "a = \\frac{4}{5} \\times 10 = 8, \\quad r = \\frac{3}{4}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{6} = \\frac{8\\left(1 - \\left(\\frac{3}{4}\\right)^{6}\\right)}{1 - \\frac{3}{4}} = 26{,}30 \\ \\text{minutes}",
+        "\\text{11:40 + 26,30 minutes} \\approx \\text{12:06}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 12:08? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{8}{1 - \\frac{3}{4}} = 32 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{12:08 is 28 minutes after 11:40}",
+        "28 < 32",
+        "\\text{Yes: the sums pass 28 minutes, so clock B shows 12:08}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:40. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 10 minutes after that, it moves three quarters as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:40. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{11:40 + 26,30 minutes} \\approx \\text{12:06}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 12:08? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 28 minutes, so clock B shows 12:08}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "8",
+     "b": 10,
+     "duration": 60,
+     "end": "12:40",
+     "ever": "yes",
+     "f": "4/5",
+     "n": 6,
+     "r": "3/4",
+     "s_inf": "32",
+     "s_n": "3367/128",
+     "start": "11:40",
+     "target": "12:08",
+     "target_minutes": 28,
+     "time": "12:06"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "12",
+     "15/2",
+     "4/5",
+     "682090227/19531250",
+     "8:35",
+     "75/2",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:00. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{10} = 12 \\ \\text{intervals of 10 minutes}",
+        "a = \\frac{3}{4} \\times 10 = 7{,}5, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{12} = \\frac{7{,}5\\left(1 - \\left(\\frac{4}{5}\\right)^{12}\\right)}{1 - \\frac{4}{5}} = 34{,}92 \\ \\text{minutes}",
+        "\\text{8:00 + 34,92 minutes} \\approx \\text{8:35}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:37? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{7{,}5}{1 - \\frac{4}{5}} = 37{,}5 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{8:37 is 37 minutes after 8:00}",
+        "37 < 37{,}5",
+        "\\text{Yes: the sums pass 37 minutes, so clock B shows 8:37}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 8:00. Clock A keeps correct time. During the first 10 minutes, the minute hand of clock B moves only three quarters as far as that of clock A. During each 10 minutes after that, it moves four fifths as far as it did during the 10 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 10:00. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{8:00 + 34,92 minutes} \\approx \\text{8:35}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 8:37? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 37 minutes, so clock B shows 8:37}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "15/2",
+     "b": 10,
+     "duration": 120,
+     "end": "10:00",
+     "ever": "yes",
+     "f": "3/4",
+     "n": 12,
+     "r": "4/5",
+     "s_inf": "75/2",
+     "s_n": "682090227/19531250",
+     "start": "8:00",
+     "target": "8:37",
+     "target_minutes": 37,
+     "time": "8:35"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "10",
+     "3",
+     "4/5",
+     "26151147/1953125",
+     "7:28",
+     "15",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:15. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:15. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{1}{4} \\times 12 = 3, \\quad r = \\frac{4}{5}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{3\\left(1 - \\left(\\frac{4}{5}\\right)^{10}\\right)}{1 - \\frac{4}{5}} = 13{,}39 \\ \\text{minutes}",
+        "\\text{7:15 + 13,39 minutes} \\approx \\text{7:28}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:29? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{3}{1 - \\frac{4}{5}} = 15 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{7:29 is 14 minutes after 7:15}",
+        "14 < 15",
+        "\\text{Yes: the sums pass 14 minutes, so clock B shows 7:29}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 7:15. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only a quarter as far as that of clock A. During each 12 minutes after that, it moves four fifths as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 9:15. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{7:15 + 13,39 minutes} \\approx \\text{7:28}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 7:29? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 14 minutes, so clock B shows 7:29}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "3",
+     "b": 12,
+     "duration": 120,
+     "end": "9:15",
+     "ever": "yes",
+     "f": "1/4",
+     "n": 10,
+     "r": "4/5",
+     "s_inf": "15",
+     "s_n": "26151147/1953125",
+     "start": "7:15",
+     "target": "7:29",
+     "target_minutes": 14,
+     "time": "7:28"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "20",
+     "9/5",
+     "1/4",
+     "659706976665/274877906944",
+     "10:42",
+     "12/5",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:40. Clock A keeps correct time. During the first 3 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 3 minutes after that, it moves a quarter as far as it did during the 3 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:40. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{3} = 20 \\ \\text{intervals of 3 minutes}",
+        "a = \\frac{3}{5} \\times 3 = 1{,}8, \\quad r = \\frac{1}{4}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{20} = \\frac{1{,}8\\left(1 - \\left(\\frac{1}{4}\\right)^{20}\\right)}{1 - \\frac{1}{4}} = 2{,}40 \\ \\text{minutes}",
+        "\\text{10:40 + 2,40 minutes} \\approx \\text{10:42}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 10:43? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{1{,}8}{1 - \\frac{1}{4}} = 2{,}4 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{10:43 is 3 minutes after 10:40}",
+        "3 > 2{,}4",
+        "\\text{No: clock B never shows 10:43}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:40. Clock A keeps correct time. During the first 3 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 3 minutes after that, it moves a quarter as far as it did during the 3 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:40. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{10:40 + 2,40 minutes} \\approx \\text{10:42}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 10:43? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 10:43}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "9/5",
+     "b": 3,
+     "duration": 60,
+     "end": "11:40",
+     "ever": "no",
+     "f": "3/5",
+     "n": 20,
+     "r": "1/4",
+     "s_inf": "12/5",
+     "s_n": "659706976665/274877906944",
+     "start": "10:40",
+     "target": "10:43",
+     "target_minutes": 3,
+     "time": "10:42"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "10",
+     "36/5",
+     "3/4",
+     "8905743/327680",
+     "12:02",
+     "144/5",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:35. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 12 minutes after that, it moves three quarters as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:35. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{12} = 10 \\ \\text{intervals of 12 minutes}",
+        "a = \\frac{3}{5} \\times 12 = 7{,}2, \\quad r = \\frac{3}{4}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{10} = \\frac{7{,}2\\left(1 - \\left(\\frac{3}{4}\\right)^{10}\\right)}{1 - \\frac{3}{4}} = 27{,}18 \\ \\text{minutes}",
+        "\\text{11:35 + 27,18 minutes} \\approx \\text{12:02}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 12:03? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{7{,}2}{1 - \\frac{3}{4}} = 28{,}8 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{12:03 is 28 minutes after 11:35}",
+        "28 < 28{,}8",
+        "\\text{Yes: the sums pass 28 minutes, so clock B shows 12:03}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:35. Clock A keeps correct time. During the first 12 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 12 minutes after that, it moves three quarters as far as it did during the 12 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:35. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{11:35 + 27,18 minutes} \\approx \\text{12:02}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 12:03? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 28 minutes, so clock B shows 12:03}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "36/5",
+     "b": 12,
+     "duration": 120,
+     "end": "13:35",
+     "ever": "yes",
+     "f": "3/5",
+     "n": 10,
+     "r": "3/4",
+     "s_inf": "144/5",
+     "s_n": "8905743/327680",
+     "start": "11:35",
+     "target": "12:03",
+     "target_minutes": 28,
+     "time": "12:02"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "15",
+     "2",
+     "1/3",
+     "14348906/4782969",
+     "11:08",
+     "3",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:05. Clock A keeps correct time. During the first 4 minutes, the minute hand of clock B moves only half as far as that of clock A. During each 4 minutes after that, it moves a third as far as it did during the 4 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:05. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{4} = 15 \\ \\text{intervals of 4 minutes}",
+        "a = \\frac{1}{2} \\times 4 = 2, \\quad r = \\frac{1}{3}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{15} = \\frac{2\\left(1 - \\left(\\frac{1}{3}\\right)^{15}\\right)}{1 - \\frac{1}{3}} = 3{,}00 \\ \\text{minutes}",
+        "\\text{11:05 + 3,00 minutes} \\approx \\text{11:08}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:10? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{2}{1 - \\frac{1}{3}} = 3 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:10 is 5 minutes after 11:05}",
+        "5 > 3",
+        "\\text{No: clock B never shows 11:10}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:05. Clock A keeps correct time. During the first 4 minutes, the minute hand of clock B moves only half as far as that of clock A. During each 4 minutes after that, it moves a third as far as it did during the 4 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 12:05. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{11:05 + 3,00 minutes} \\approx \\text{11:08}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:10? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 11:10}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "2",
+     "b": 4,
+     "duration": 60,
+     "end": "12:05",
+     "ever": "no",
+     "f": "1/2",
+     "n": 15,
+     "r": "1/3",
+     "s_inf": "3",
+     "s_n": "14348906/4782969",
+     "start": "11:05",
+     "target": "11:10",
+     "target_minutes": 5,
+     "time": "11:08"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "8",
+     "9",
+     "3/4",
+     "530775/16384",
+     "11:57",
+     "36",
+     "yes"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:25. Clock A keeps correct time. During the first 15 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 15 minutes after that, it moves three quarters as far as it did during the 15 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{120}{15} = 8 \\ \\text{intervals of 15 minutes}",
+        "a = \\frac{3}{5} \\times 15 = 9, \\quad r = \\frac{3}{4}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{8} = \\frac{9\\left(1 - \\left(\\frac{3}{4}\\right)^{8}\\right)}{1 - \\frac{3}{4}} = 32{,}40 \\ \\text{minutes}",
+        "\\text{11:25 + 32,40 minutes} \\approx \\text{11:57}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:59? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{9}{1 - \\frac{3}{4}} = 36 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{11:59 is 34 minutes after 11:25}",
+        "34 < 36",
+        "\\text{Yes: the sums pass 34 minutes, so clock B shows 11:59}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 11:25. Clock A keeps correct time. During the first 15 minutes, the minute hand of clock B moves only three fifths as far as that of clock A. During each 15 minutes after that, it moves three quarters as far as it did during the 15 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 13:25. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{11:25 + 32,40 minutes} \\approx \\text{11:57}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 11:59? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Yes: the sums pass 34 minutes, so clock B shows 11:59}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "9",
+     "b": 15,
+     "duration": 120,
+     "end": "13:25",
+     "ever": "yes",
+     "f": "3/5",
+     "n": 8,
+     "r": "3/4",
+     "s_inf": "36",
+     "s_n": "530775/16384",
+     "start": "11:25",
+     "target": "11:59",
+     "target_minutes": 34,
+     "time": "11:57"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "20",
+     "12/5",
+     "1/2",
+     "629145/131072",
+     "10:15",
+     "24/5",
+     "no"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:10. Clock A keeps correct time. During the first 3 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 3 minutes after that, it moves half as far as it did during the 3 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:10. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "n = \\frac{60}{3} = 20 \\ \\text{intervals of 3 minutes}",
+        "a = \\frac{4}{5} \\times 3 = 2{,}4, \\quad r = \\frac{1}{2}",
+        "S_n = \\frac{a\\left(1 - r^{\\,n}\\right)}{1 - r}",
+        "S_{20} = \\frac{2{,}4\\left(1 - \\left(\\frac{1}{2}\\right)^{20}\\right)}{1 - \\frac{1}{2}} = 4{,}80 \\ \\text{minutes}",
+        "\\text{10:10 + 4,80 minutes} \\approx \\text{10:15}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 10:17? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "S_\\infty = \\frac{a}{1 - r} = \\frac{2{,}4}{1 - \\frac{1}{2}} = 4{,}8 \\ \\text{minutes}",
+        "S_n < S_\\infty \\ \\text{for every } n",
+        "\\text{10:17 is 7 minutes after 10:10}",
+        "7 > 4{,}8",
+        "\\text{No: clock B never shows 10:17}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Two clocks, A and B, both show 10:10. Clock A keeps correct time. During the first 3 minutes, the minute hand of clock B moves only four fifths as far as that of clock A. During each 3 minutes after that, it moves half as far as it did during the 3 minutes before.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine the time clock B shows when clock A shows 11:10. Give the time to the nearest minute.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{10:10 + 4,80 minutes} \\approx \\text{10:15}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "If both clocks keep running in this way, will clock B ever show 10:17? Support your answer with a calculation.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{No: clock B never shows 10:17}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": "12/5",
+     "b": 3,
+     "duration": 60,
+     "end": "11:10",
+     "ever": "no",
+     "f": "4/5",
+     "n": 20,
+     "r": "1/2",
+     "s_inf": "24/5",
+     "s_n": "629145/131072",
+     "start": "10:10",
+     "target": "10:17",
+     "target_minutes": 7,
+     "time": "10:15"
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "n"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_n"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "time"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "ever"
+     }
+    ]
+   }
+  },
   "tangent_chord_angle_chase": {
    "0": {
     "canonicals": [

@@ -2810,15 +2810,15 @@ _MJ2026_P1 = PaperSpec(
                 PartPick("n_sum", suffix="3"),
             ),
         ),
-        # Question 3. 3.1 builds a geometric series from words (two clocks) and is a
-        # gap. STAND-IN (given): 3.2 compares S∞ with a target; ours computes S∞
-        # from printed terms. One answer, priced at the source's 2.
+        # Question 3 — slow_clock_series, built for it (2026-10-20): the whole
+        # question, one geometric series from words (two clocks). 3.2's later time
+        # is reached in half the draws, so "never" is not a given.
         PaperSlot(
-            "3.2",
-            2,
-            "geometric series — the sum to infinity",
-            problem_id="geo_series_infinite",
-            auto_marks=2,
+            "3",
+            7,
+            "geometric series from words — a slowing clock, then S∞ against a time",
+            problem_id="slow_clock_series",
+            parts=(PartPick("time", suffix="1"), PartPick("ever", suffix="2")),
         ),
         # Question 4 — parabola_and_exponential, built for it (2026-10-18): the whole
         # question. 4.2 asks "increasing" or "decreasing" by the draw, and 4.4's

@@ -13,11 +13,12 @@ from content.problems.sequence_classification import (
     is_arithmetic,
     is_geometric,
 )
+from content.problems.slow_clock_series import FRACTIONS, slow_clock_series
 from worksheets.cards import (
     ProblemCard,
 )
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
-from worksheets.templates._format import _half_up, _numtex
+from worksheets.templates._format import _dec, _dp2tex, _half_up, _numtex
 
 # ── sequences & series: display helpers ────────────────────────────────────────
 
@@ -845,4 +846,94 @@ QUAD_X_PARTS = (
     PartSpec("x", _quad_x_value, default_marks=4),
     PartSpec("general", _quad_x_general, default_marks=3),
     PartSpec("n_sum", _quad_x_sum, default_marks=4),
+)
+
+
+# ── sequences & series: a geometric series from words, two clocks (compound) ────
+
+
+def _exact_or_dp2(q: sympy.Rational) -> tuple[str, str]:
+    """A rational as a memo prints it, and the value to compare against: a short
+    decimal when it ends within six places, else the fraction and its value to
+    two places."""
+    if (q * 10**6).is_integer:
+        return _dec(float(q)), _dec(float(q))
+    value = _dp2tex(_half_up(q))
+    return rf"{sympy.latex(q)} \approx {value}", value
+
+
+def template_slow_clock_series(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 geometric series from words: the
+    time a slowing clock shows, then whether it ever shows a later time (see
+    ``content/problems/slow_clock_series.py``)."""
+    p = params
+    b = p["b"]
+    return ProblemCard(
+        instruction=(
+            f"Two clocks, A and B, both show {p['start']}. Clock A keeps correct "
+            f"time. During the first {b} minutes, the minute hand of clock B moves "
+            f"only {FRACTIONS[p['f']]} as far as that of clock A. During each "
+            f"{b} minutes after that, it moves {FRACTIONS[p['r']]} as far as it "
+            f"did during the {b} minutes before."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(SLOW_CLOCK_PARTS, slow_clock_series, p, detail),
+    )
+
+
+def _clock_time(p: dict) -> PartText:
+    b, d, n, f, a, r = p["b"], p["duration"], p["n"], p["f"], p["a"], p["r"]
+    a_l, r_l = _dec(float(a)), sympy.latex(r)
+    s_n = _dp2tex(_half_up(p["s_n"]))
+    return PartText(
+        f"Determine the time clock B shows when clock A shows {p['end']}. Give "
+        "the time to the nearest minute.",
+        [
+            rf"n = \frac{{{d}}}{{{b}}} = {n} \ \text{{intervals of {b} minutes}}",
+            rf"a = {sympy.latex(f)} \times {b} = {a_l}, \quad r = {r_l}",
+            r"S_n = \frac{a\left(1 - r^{\,n}\right)}{1 - r}",
+            rf"S_{{{n}}} = \frac{{{a_l}\left(1 - \left({r_l}\right)^{{{n}}}\right)}}"
+            rf"{{1 - {r_l}}} = {s_n} \ \text{{minutes}}",
+            rf"\text{{{p['start']} + {_num_text(s_n)} minutes}} \approx "
+            rf"\text{{{p['time']}}}",
+        ],
+    )
+
+
+def _num_text(tex: str) -> str:
+    """A ``_numtex`` number for use inside ``\\text{}``: the comma unbraced."""
+    return tex.replace("{,}", ",")
+
+
+def _clock_ever(p: dict) -> PartText:
+    a_l, r_l = _dec(float(p["a"])), sympy.latex(p["r"])
+    k, target = p["target_minutes"], p["target"]
+    inf_l, inf_v = _exact_or_dp2(p["s_inf"])
+    if p["ever"] == "yes":
+        verdict = [
+            rf"{k} < {inf_v}",
+            rf"\text{{Yes: the sums pass {k} minutes, so clock B shows {target}}}",
+        ]
+    else:
+        verdict = [
+            rf"{k} > {inf_v}",
+            rf"\text{{No: clock B never shows {target}}}",
+        ]
+    return PartText(
+        f"If both clocks keep running in this way, will clock B ever show "
+        f"{target}? Support your answer with a calculation.",
+        [
+            rf"S_\infty = \frac{{a}}{{1 - r}} = \frac{{{a_l}}}{{1 - {r_l}}} = {inf_l}"
+            r" \ \text{minutes}",
+            r"S_n < S_\infty \ \text{for every } n",
+            rf"\text{{{target} is {k} minutes after {p['start']}}}",
+            *verdict,
+        ],
+    )
+
+
+SLOW_CLOCK_PARTS = (
+    PartSpec("time", _clock_time, default_marks=5),
+    PartSpec("ever", _clock_ever, default_marks=2),
 )

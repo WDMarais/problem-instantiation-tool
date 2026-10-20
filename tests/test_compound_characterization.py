@@ -48,6 +48,7 @@ COMPOUND_IDS = (
     "outfit_counting",
     "three_event_venn",
     "quad_pattern_in_x",
+    "slow_clock_series",
     "cubic_double_root",
     "premium_increase_analysis",
     "regression_line",

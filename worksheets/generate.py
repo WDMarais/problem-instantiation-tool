@@ -247,6 +247,7 @@ from content.problems.series import (
 from content.problems.series import (
     sigma_evaluate as arith_series_sigma,
 )
+from content.problems.slow_clock_series import slow_clock_series
 from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import problem as stats_grouped
 from content.problems.statistics_one_var import problem as stats_one_var
@@ -452,6 +453,7 @@ from worksheets.templates.sequences import (
     template_quad_nth_term_formula,
     template_quad_pattern_in_x,
     template_quad_shift_negative,
+    template_slow_clock_series,
 )
 from worksheets.templates.statistics import (
     template_grouped_mean_solve,
@@ -632,6 +634,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     quad_pattern_in_x.id: WorksheetEntry(
         problem=quad_pattern_in_x,
         template=template_quad_pattern_in_x,
+    ),
+    slow_clock_series.id: WorksheetEntry(
+        problem=slow_clock_series,
+        template=template_slow_clock_series,
     ),
     arith_series_find_n.id: WorksheetEntry(
         problem=arith_series_find_n,
