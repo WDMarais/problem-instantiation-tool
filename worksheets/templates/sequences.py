@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import sympy
 
+from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.sequence_classification import (
     admissible_types,
@@ -936,4 +937,94 @@ def _clock_ever(p: dict) -> PartText:
 SLOW_CLOCK_PARTS = (
     PartSpec("time", _clock_time, default_marks=5),
     PartSpec("ever", _clock_ever, default_marks=2),
+)
+
+
+# ── sequences & series: the arithmetic question, one series (compound) ─────────
+
+
+_N = sympy.Symbol("n")
+
+
+def _lin_n(p: int, q: int) -> str:
+    """``pn + q`` in LaTeX, n first: ``4n + 2``, ``-2n - 3``, ``8n``."""
+    head = sympy.latex(p * _N)
+    if q == 0:
+        return head
+    return f"{head} {'+' if q > 0 else '-'} {abs(q)}"
+
+
+def _s_at(s: sympy.Expr, k: int) -> str:
+    """Sₙ = c₂n² + c₁n with k put in, unevaluated: ``2(150)^2 + 4(150)``."""
+    c2, c1 = int(s.coeff(_N, 2)), int(s.coeff(_N, 1))
+    lead = {1: "", -1: "-"}.get(c2, str(c2))
+    tail = "" if abs(c1) == 1 else str(abs(c1))
+    return rf"{lead}({k})^2 {'+' if c1 > 0 else '-'} {tail}({k})"
+
+
+def _arith_sigma_tex(p: dict) -> str:
+    general = _lin_n(p["d"], p["a"] - p["d"])
+    return rf"\sum_{{n={p['m']}}}^{{{p['n_term']}}}\left({general}\right)"
+
+
+def template_arith_series_term_sum_sigma(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for one arithmetic series: which term takes a
+    value, Sₙ in terms of n, then a Σ from part-way (see
+    ``content/problems/arith_series_term_sum_sigma.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=rf"Given the arithmetic series ${_series_display(p['terms'])}$",
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            ARITH_SERIES_PARTS, arith_series_term_sum_sigma, p, detail
+        ),
+    )
+
+
+def _as_term(p: dict) -> PartText:
+    a, d, v, n = p["a"], p["d"], p["value"], p["n_term"]
+    return PartText(
+        f"Which term of the series is equal to ${v}$?",
+        [
+            rf"T_n = {a} + (n - 1)({d}) = {v}",
+            rf"{_lin_n(d, a - d)} = {v}",
+            rf"n = {n}",
+        ],
+    )
+
+
+def _as_sum(p: dict) -> PartText:
+    a, d = p["a"], p["d"]
+    return PartText(
+        r"Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify "
+        "fully.",
+        [
+            rf"S_n = \frac{{n}}{{2}}\left[2({a}) + (n - 1)({d})\right]",
+            rf"S_n = \frac{{n}}{{2}}\left[{_lin_n(d, 2 * a - d)}\right]",
+            rf"S_n = {sympy.latex(p['sum_expr'])}",
+        ],
+    )
+
+
+def _as_sigma(p: dict) -> PartText:
+    big_n, below = p["n_term"], p["m"] - 1
+    s = p["sum_expr"]
+    return PartText(
+        "Calculate the value of:",
+        [
+            rf"S_{{{big_n}}} - S_{{{below}}}",
+            rf"= \left[{_s_at(s, big_n)}\right] - \left[{_s_at(s, below)}\right]",
+            rf"= {p['sigma']}",
+        ],
+        display_math=_arith_sigma_tex(p),
+    )
+
+
+ARITH_SERIES_PARTS = (
+    PartSpec("term", _as_term, default_marks=2),
+    PartSpec("sum_formula", _as_sum, default_marks=2),
+    PartSpec("sigma", _as_sigma, default_marks=2),
 )

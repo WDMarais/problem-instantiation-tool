@@ -19,6 +19,7 @@ import math
 import sympy
 
 # Generators under trust gate. Imported here so the sweep test has a registry to drive.
+from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.arithmetic_sequence import (
     find_missing as arith_seq_find_missing,
 )
@@ -704,6 +705,35 @@ def slow_clock_series_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"T is {k} minutes on, not past the time clock B shows")
     if k == a / (1 - r):
         reasons.append(f"T is on S∞ = {k}, the limit the clock never reaches")
+    return reasons
+
+
+def arith_series_term_sum_sigma_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the first three terms of a series, a value v, and a Σ from n = m
+    to N of a linear term. The tutee checks the series is arithmetic, solves
+    Tₙ = v, finds Sₙ, and evaluates the Σ as S_N − S_(m−1). In scope when the
+    three terms step by the same d, v is a whole term of the series, the Σ's
+    term is the series' own and it runs from part-way to that term, and Sₙ
+    simplifies to two terms with whole coefficients."""
+    p = instance.params
+    reasons: list[str] = []
+    t1, t2, t3 = p["terms"]
+    d = t2 - t1
+    if t3 - t2 != d or d == 0:
+        reasons.append(f"{t1}; {t2}; {t3} is not an arithmetic series")
+        return reasons
+    big_n = sympy.Rational(p["value"] - t1, d) + 1
+    if not (big_n.is_integer and big_n >= 1):
+        reasons.append(f"{p['value']} is not a term: n = {big_n}")
+        return reasons
+    if p["n_term"] != big_n or not 1 < p["m"] < big_n:
+        reasons.append(
+            f"the Σ from {p['m']} to {p['n_term']} does not end at T_{big_n}"
+        )
+    if d % 2:
+        reasons.append(f"d = {d} is odd: Sₙ has halves")
+    if 2 * t1 == d:
+        reasons.append(f"a = d/2 = {t1}: Sₙ has no n term")
     return reasons
 
 
@@ -2123,6 +2153,7 @@ PROBLEMS = {
     cubic_double_root.id: cubic_double_root,
     cubic_level_model.id: cubic_level_model,
     home_loan_term_total.id: home_loan_term_total,
+    arith_series_term_sum_sigma.id: arith_series_term_sum_sigma,
     grouped_mean_solve.id: grouped_mean_solve,
     hyperbola_properties.id: hyperbola_properties,
     hyperbola_and_line.id: hyperbola_and_line,
@@ -2181,6 +2212,7 @@ PREDICATES = {
     cubic_double_root.id: cubic_double_root_in_scope,
     cubic_level_model.id: cubic_level_model_in_scope,
     home_loan_term_total.id: home_loan_term_total_in_scope,
+    arith_series_term_sum_sigma.id: arith_series_term_sum_sigma_in_scope,
     grouped_mean_solve.id: grouped_mean_solve_in_scope,
     line_equation.id: line_equation_in_scope,
     circle_equation.id: circle_equation_in_scope,
