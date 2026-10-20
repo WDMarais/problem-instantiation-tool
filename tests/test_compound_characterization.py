@@ -49,6 +49,7 @@ COMPOUND_IDS = (
     "three_event_venn",
     "quad_pattern_in_x",
     "slow_clock_series",
+    "home_loan_term_total",
     "cubic_double_root",
     "cubic_level_model",
     "premium_increase_analysis",

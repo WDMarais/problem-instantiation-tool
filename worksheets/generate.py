@@ -148,6 +148,7 @@ from content.problems.geometric_sequence import (
     nth_term_formula as geo_nth_term_formula,
 )
 from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.home_loan_term_total import home_loan_term_total
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
@@ -389,6 +390,7 @@ from worksheets.templates.finance import (
     template_fv_annuity_amount,
     template_fv_annuity_deposit,
     template_fv_annuity_n,
+    template_home_loan_term_total,
     template_lump_plus_annuity,
     template_nominal_to_effective,
     template_pv_annuity_amount,
@@ -812,6 +814,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     pv_annuity_total_interest.id: WorksheetEntry(
         problem=pv_annuity_total_interest,
         template=template_pv_annuity_total_interest,
+    ),
+    home_loan_term_total.id: WorksheetEntry(
+        problem=home_loan_term_total,
+        template=template_home_loan_term_total,
     ),
     depreciation_amount.id: WorksheetEntry(
         problem=depreciation_amount,

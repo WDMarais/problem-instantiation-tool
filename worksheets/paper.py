@@ -225,6 +225,16 @@ def _picks(slot) -> list[PartPick]:
     return [PartPick(p) if isinstance(p, str) else p for p in slot.parts]
 
 
+def part_number(parent: str, suffix: str) -> str:
+    """A sub-part's printed number: ``"4"`` + ``"1"`` → ``"4.1"``, and a lettered
+    suffix joins as written, ``"6.2.2"`` + ``"(a)"`` → ``"6.2.2(a)"``."""
+    return f"{parent}{suffix}" if suffix.startswith("(") else f"{parent}.{suffix}"
+
+
+def _is_part_of(number: str, parent: str) -> bool:
+    return number.startswith(parent + ".") or number.startswith(parent + "(")
+
+
 def _pick_subparts(slot, subparts) -> list:
     """The sub-parts ``slot.parts`` asks for, in its order, each with the pick's
     marks (default: the part's own) and number (default: its 1-based position
@@ -331,7 +341,7 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
         rendered.append(
             RenderedSlot(
                 slot=PaperSlot(
-                    f"{slot.number}.{sp.suffix}",
+                    part_number(slot.number, sp.suffix),
                     sp.marks,
                     slot.topic,
                     problem_id=slot.problem_id,
@@ -734,7 +744,7 @@ def select_parts(
     def keep(rs: RenderedSlot) -> bool:
         if not rs.is_stem:
             return rs.slot.number in wanted
-        return any(n.startswith(rs.slot.number + ".") for n in wanted)
+        return any(_is_part_of(n, rs.slot.number) for n in wanted)
 
     return [rs for rs in rendered if keep(rs)]
 
@@ -2885,16 +2895,16 @@ _MJ2026_P1 = PaperSpec(
             problem_id="finance_pv_annuity_amount",
             auto_marks=3,
         ),
-        # STAND-IN (given): the source's loan is a price less a deposit, and the
-        # answer is in years; ours gives the loan and counts the payments.
+        # 6.2.2 — home_loan_term_total, built for it (2026-10-20): (a) and (b)
+        # whole, the loan a price less a deposit, the term in years, then the
+        # instalments by a whole year plus the deposit.
         PaperSlot(
             "6.2.2",
-            5,
-            "home loan — how long to pay it off",
-            problem_id="finance_pv_annuity_n",
+            8,
+            "home loan with a deposit — the term in years, the total paid",
+            problem_id="home_loan_term_total",
+            parts=(PartPick("term", suffix="(a)"), PartPick("total", suffix="(b)")),
         ),
-        # 6.2.2(b), the total paid including the deposit, is out: our card asks the
-        # interest, a different subtraction.
         #
         # Question 7.
         PaperSlot(

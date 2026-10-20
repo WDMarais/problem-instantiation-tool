@@ -56,6 +56,11 @@ def test_a_slot_covers_the_letter_split_of_its_number_in_order():
     assert learned.filled[("2099_nov_p1", "1.2b")] == 1
 
 
+def test_a_printed_letter_sets_its_tagged_part():
+    learned = learn(_RECORDS, [Filled("2099_nov_p1", "1.2(b)", 1, "loan_gen")])
+    assert learned.filled == {("2099_nov_p1", "1.2b"): 1}
+
+
 def test_a_slot_does_not_cover_a_longer_number_it_prefixes():
     learned = learn(_RECORDS, [Filled("2099_nov_p1", "1", 7, STATIC)])
     assert not learned.by_key
