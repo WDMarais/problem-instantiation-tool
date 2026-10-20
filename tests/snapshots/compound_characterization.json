@@ -39702,6 +39702,4058 @@
     ]
    }
   },
+  "cubic_level_model": {
+   "0": {
+    "canonicals": [
+     "4546",
+     "6*t**2 - 96*t",
+     "16",
+     "12*t - 96",
+     "8"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 24) + 4546, \\quad 0 \\le t \\le 24",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 24) + 4546",
+        "V(0) = 4546 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 48 t^{2} + 4546",
+        "V'(t) = 6 t^{2} - 96 t = 0",
+        "6 t \\left(t - 16\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 16",
+        "V(16) = 450 < V(0) = V(24) = 4546",
+        "t = 16 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 96 t",
+        "V''(t) = 12 t - 96 = 0",
+        "t = 8 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 24) + 4546, \\quad 0 \\le t \\le 24",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 4546 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 16 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 8 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 4546,
+     "derivative": "6*t**2 - 96*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 24,
+     "second_derivative": "12*t - 96",
+     "start": 4546,
+     "t_extreme": 16,
+     "t_fastest": 8,
+     "v_extreme": 450
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "30",
+     "-3*t**2 + 18*t",
+     "6",
+     "18 - 6*t",
+     "3"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 9) + 30, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 9) + 30",
+        "V(0) = 30 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 9 t^{2} + 30",
+        "V'(t) = - 3 t^{2} + 18 t = 0",
+        "- 3 t \\left(t - 6\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 6",
+        "V(6) = 138 > V(0) = V(9) = 30",
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 18 t",
+        "V''(t) = 18 - 6 t = 0",
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 9) + 30, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 30 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 30,
+     "derivative": "-3*t**2 + 18*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 9,
+     "second_derivative": "18 - 6*t",
+     "start": 30,
+     "t_extreme": 6,
+     "t_fastest": 3,
+     "v_extreme": 138
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "810",
+     "-6*t**2 + 96*t",
+     "16",
+     "96 - 12*t",
+     "8"
+    ],
+    "card": {
+     "display_math": "V(t) = -2t^2(t - 24) + 810, \\quad 0 \\le t \\le 24",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -2(0)^2(0 - 24) + 810",
+        "V(0) = 810 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - 2 t^{3} + 48 t^{2} + 810",
+        "V'(t) = - 6 t^{2} + 96 t = 0",
+        "- 6 t \\left(t - 16\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 16",
+        "V(16) = 4906 > V(0) = V(24) = 810",
+        "t = 16 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 6 t^{2} + 96 t",
+        "V''(t) = 96 - 12 t = 0",
+        "t = 8 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -2t^2(t - 24) + 810, \\quad 0 \\le t \\le 24",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 810 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 16 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 8 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "c": 810,
+     "derivative": "-6*t**2 + 96*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 24,
+     "second_derivative": "96 - 12*t",
+     "start": 810,
+     "t_extreme": 16,
+     "t_fastest": 8,
+     "v_extreme": 4906
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "10180",
+     "6*t**2 - 120*t",
+     "20",
+     "12*t - 120",
+     "10"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 30) + 10180, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 30) + 10180",
+        "V(0) = 10180 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 60 t^{2} + 10180",
+        "V'(t) = 6 t^{2} - 120 t = 0",
+        "6 t \\left(t - 20\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 20",
+        "V(20) = 2180 < V(0) = V(30) = 10180",
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 120 t",
+        "V''(t) = 12 t - 120 = 0",
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 30) + 10180, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 10180 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 10180,
+     "derivative": "6*t**2 - 120*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 30,
+     "second_derivative": "12*t - 120",
+     "start": 10180,
+     "t_extreme": 20,
+     "t_fastest": 10,
+     "v_extreme": 2180
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "2138",
+     "6*t**2 - 72*t",
+     "12",
+     "12*t - 72",
+     "6"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 18) + 2138, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 18) + 2138",
+        "V(0) = 2138 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 36 t^{2} + 2138",
+        "V'(t) = 6 t^{2} - 72 t = 0",
+        "6 t \\left(t - 12\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 12",
+        "V(12) = 410 < V(0) = V(18) = 2138",
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 72 t",
+        "V''(t) = 12 t - 72 = 0",
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 18) + 2138, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2138 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 2138,
+     "derivative": "6*t**2 - 72*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 18,
+     "second_derivative": "12*t - 72",
+     "start": 2138,
+     "t_extreme": 12,
+     "t_fastest": 6,
+     "v_extreme": 410
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "1074",
+     "3*t**2 - 36*t",
+     "12",
+     "6*t - 36",
+     "6"
+    ],
+    "card": {
+     "display_math": "V(t) = t^2(t - 18) + 1074, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = (0)^2(0 - 18) + 1074",
+        "V(0) = 1074 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = t^{3} - 18 t^{2} + 1074",
+        "V'(t) = 3 t^{2} - 36 t = 0",
+        "3 t \\left(t - 12\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 12",
+        "V(12) = 210 < V(0) = V(18) = 1074",
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 3 t^{2} - 36 t",
+        "V''(t) = 6 t - 36 = 0",
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = t^2(t - 18) + 1074, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 1074 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "c": 1074,
+     "derivative": "3*t**2 - 36*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 18,
+     "second_derivative": "6*t - 36",
+     "start": 1074,
+     "t_extreme": 12,
+     "t_fastest": 6,
+     "v_extreme": 210
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "2310",
+     "-6*t**2 + 120*t",
+     "20",
+     "120 - 12*t",
+     "10"
+    ],
+    "card": {
+     "display_math": "V(t) = -2t^2(t - 30) + 2310, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -2(0)^2(0 - 30) + 2310",
+        "V(0) = 2310 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - 2 t^{3} + 60 t^{2} + 2310",
+        "V'(t) = - 6 t^{2} + 120 t = 0",
+        "- 6 t \\left(t - 20\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 20",
+        "V(20) = 10310 > V(0) = V(30) = 2310",
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 6 t^{2} + 120 t",
+        "V''(t) = 120 - 12 t = 0",
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -2t^2(t - 30) + 2310, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2310 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "c": 2310,
+     "derivative": "-6*t**2 + 120*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 30,
+     "second_derivative": "120 - 12*t",
+     "start": 2310,
+     "t_extreme": 20,
+     "t_fastest": 10,
+     "v_extreme": 10310
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "20",
+     "-3*t**2 + 12*t",
+     "4",
+     "12 - 6*t",
+     "2"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 6) + 20, \\quad 0 \\le t \\le 6",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 6) + 20",
+        "V(0) = 20 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 6 t^{2} + 20",
+        "V'(t) = - 3 t^{2} + 12 t = 0",
+        "- 3 t \\left(t - 4\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 4",
+        "V(4) = 52 > V(0) = V(6) = 20",
+        "t = 4 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 12 t",
+        "V''(t) = 12 - 6 t = 0",
+        "t = 2 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 6) + 20, \\quad 0 \\le t \\le 6",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 20 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 4 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 2 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 20,
+     "derivative": "-3*t**2 + 12*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 6,
+     "second_derivative": "12 - 6*t",
+     "start": 20,
+     "t_extreme": 4,
+     "t_fastest": 2,
+     "v_extreme": 52
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "3496",
+     "3*t**2 - 54*t",
+     "18",
+     "6*t - 54",
+     "9"
+    ],
+    "card": {
+     "display_math": "V(t) = t^2(t - 27) + 3496, \\quad 0 \\le t \\le 27",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = (0)^2(0 - 27) + 3496",
+        "V(0) = 3496 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = t^{3} - 27 t^{2} + 3496",
+        "V'(t) = 3 t^{2} - 54 t = 0",
+        "3 t \\left(t - 18\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 18",
+        "V(18) = 580 < V(0) = V(27) = 3496",
+        "t = 18 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 3 t^{2} - 54 t",
+        "V''(t) = 6 t - 54 = 0",
+        "t = 9 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = t^2(t - 27) + 3496, \\quad 0 \\le t \\le 27",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 3496 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 18 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 9 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "c": 3496,
+     "derivative": "3*t**2 - 54*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 27,
+     "second_derivative": "6*t - 54",
+     "start": 3496,
+     "t_extreme": 18,
+     "t_fastest": 9,
+     "v_extreme": 580
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "2238",
+     "6*t**2 - 72*t",
+     "12",
+     "12*t - 72",
+     "6"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 18) + 2238, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 18) + 2238",
+        "V(0) = 2238 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 36 t^{2} + 2238",
+        "V'(t) = 6 t^{2} - 72 t = 0",
+        "6 t \\left(t - 12\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 12",
+        "V(12) = 510 < V(0) = V(18) = 2238",
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 72 t",
+        "V''(t) = 12 t - 72 = 0",
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 18) + 2238, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2238 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 2238,
+     "derivative": "6*t**2 - 72*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 18,
+     "second_derivative": "12*t - 72",
+     "start": 2238,
+     "t_extreme": 12,
+     "t_fastest": 6,
+     "v_extreme": 510
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "40",
+     "-3*t**2 + 18*t",
+     "6",
+     "18 - 6*t",
+     "3"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 9) + 40, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 9) + 40",
+        "V(0) = 40 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 9 t^{2} + 40",
+        "V'(t) = - 3 t^{2} + 18 t = 0",
+        "- 3 t \\left(t - 6\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 6",
+        "V(6) = 148 > V(0) = V(9) = 40",
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 18 t",
+        "V''(t) = 18 - 6 t = 0",
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 9) + 40, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 40 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 40,
+     "derivative": "-3*t**2 + 18*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 9,
+     "second_derivative": "18 - 6*t",
+     "start": 40,
+     "t_extreme": 6,
+     "t_fastest": 3,
+     "v_extreme": 148
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "1000",
+     "-6*t**2 + 120*t",
+     "20",
+     "120 - 12*t",
+     "10"
+    ],
+    "card": {
+     "display_math": "V(t) = -2t^2(t - 30) + 1000, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -2(0)^2(0 - 30) + 1000",
+        "V(0) = 1000 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - 2 t^{3} + 60 t^{2} + 1000",
+        "V'(t) = - 6 t^{2} + 120 t = 0",
+        "- 6 t \\left(t - 20\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 20",
+        "V(20) = 9000 > V(0) = V(30) = 1000",
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 6 t^{2} + 120 t",
+        "V''(t) = 120 - 12 t = 0",
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -2t^2(t - 30) + 1000, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 1000 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "c": 1000,
+     "derivative": "-6*t**2 + 120*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 30,
+     "second_derivative": "120 - 12*t",
+     "start": 1000,
+     "t_extreme": 20,
+     "t_fastest": 10,
+     "v_extreme": 9000
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "40",
+     "-6*t**2 + 36*t",
+     "6",
+     "36 - 12*t",
+     "3"
+    ],
+    "card": {
+     "display_math": "V(t) = -2t^2(t - 9) + 40, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -2(0)^2(0 - 9) + 40",
+        "V(0) = 40 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - 2 t^{3} + 18 t^{2} + 40",
+        "V'(t) = - 6 t^{2} + 36 t = 0",
+        "- 6 t \\left(t - 6\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 6",
+        "V(6) = 256 > V(0) = V(9) = 40",
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 6 t^{2} + 36 t",
+        "V''(t) = 36 - 12 t = 0",
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -2t^2(t - 9) + 40, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 40 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "c": 40,
+     "derivative": "-6*t**2 + 36*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 9,
+     "second_derivative": "36 - 12*t",
+     "start": 40,
+     "t_extreme": 6,
+     "t_fastest": 3,
+     "v_extreme": 256
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "210",
+     "-3*t**2 + 36*t",
+     "12",
+     "36 - 6*t",
+     "6"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 18) + 210, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 18) + 210",
+        "V(0) = 210 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 18 t^{2} + 210",
+        "V'(t) = - 3 t^{2} + 36 t = 0",
+        "- 3 t \\left(t - 12\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 12",
+        "V(12) = 1074 > V(0) = V(18) = 210",
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 36 t",
+        "V''(t) = 36 - 6 t = 0",
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 18) + 210, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 210 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 210,
+     "derivative": "-3*t**2 + 36*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 18,
+     "second_derivative": "36 - 6*t",
+     "start": 210,
+     "t_extreme": 12,
+     "t_fastest": 6,
+     "v_extreme": 1074
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "500",
+     "-3*t**2 + 48*t",
+     "16",
+     "48 - 6*t",
+     "8"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 24) + 500, \\quad 0 \\le t \\le 24",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 24) + 500",
+        "V(0) = 500 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 24 t^{2} + 500",
+        "V'(t) = - 3 t^{2} + 48 t = 0",
+        "- 3 t \\left(t - 16\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 16",
+        "V(16) = 2548 > V(0) = V(24) = 500",
+        "t = 16 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 48 t",
+        "V''(t) = 48 - 6 t = 0",
+        "t = 8 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 24) + 500, \\quad 0 \\le t \\le 24",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 500 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 16 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 8 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 500,
+     "derivative": "-3*t**2 + 48*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 24,
+     "second_derivative": "48 - 6*t",
+     "start": 500,
+     "t_extreme": 16,
+     "t_fastest": 8,
+     "v_extreme": 2548
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "60",
+     "-3*t**2 + 30*t",
+     "10",
+     "30 - 6*t",
+     "5"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 15) + 60, \\quad 0 \\le t \\le 15",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 15) + 60",
+        "V(0) = 60 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 15 t^{2} + 60",
+        "V'(t) = - 3 t^{2} + 30 t = 0",
+        "- 3 t \\left(t - 10\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 10",
+        "V(10) = 560 > V(0) = V(15) = 60",
+        "t = 10 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 30 t",
+        "V''(t) = 30 - 6 t = 0",
+        "t = 5 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 15) + 60, \\quad 0 \\le t \\le 15",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 60 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 5 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 60,
+     "derivative": "-3*t**2 + 30*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 15,
+     "second_derivative": "30 - 6*t",
+     "start": 60,
+     "t_extreme": 10,
+     "t_fastest": 5,
+     "v_extreme": 560
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "128",
+     "3*t**2 - 18*t",
+     "6",
+     "6*t - 18",
+     "3"
+    ],
+    "card": {
+     "display_math": "V(t) = t^2(t - 9) + 128, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = (0)^2(0 - 9) + 128",
+        "V(0) = 128 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = t^{3} - 9 t^{2} + 128",
+        "V'(t) = 3 t^{2} - 18 t = 0",
+        "3 t \\left(t - 6\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 6",
+        "V(6) = 20 < V(0) = V(9) = 128",
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 3 t^{2} - 18 t",
+        "V''(t) = 6 t - 18 = 0",
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = t^2(t - 9) + 128, \\quad 0 \\le t \\le 9",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 128 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 3 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "c": 128,
+     "derivative": "3*t**2 - 18*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 9,
+     "second_derivative": "6*t - 18",
+     "start": 128,
+     "t_extreme": 6,
+     "t_fastest": 3,
+     "v_extreme": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "592",
+     "6*t**2 - 48*t",
+     "8",
+     "12*t - 48",
+     "4"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 12) + 592, \\quad 0 \\le t \\le 12",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 12) + 592",
+        "V(0) = 592 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 24 t^{2} + 592",
+        "V'(t) = 6 t^{2} - 48 t = 0",
+        "6 t \\left(t - 8\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 8",
+        "V(8) = 80 < V(0) = V(12) = 592",
+        "t = 8 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 48 t",
+        "V''(t) = 12 t - 48 = 0",
+        "t = 4 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 12) + 592, \\quad 0 \\le t \\le 12",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 592 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 8 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 4 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 592,
+     "derivative": "6*t**2 - 48*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 12,
+     "second_derivative": "12*t - 48",
+     "start": 592,
+     "t_extreme": 8,
+     "t_fastest": 4,
+     "v_extreme": 80
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "84",
+     "6*t**2 - 24*t",
+     "4",
+     "12*t - 24",
+     "2"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 6) + 84, \\quad 0 \\le t \\le 6",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 6) + 84",
+        "V(0) = 84 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 12 t^{2} + 84",
+        "V'(t) = 6 t^{2} - 24 t = 0",
+        "6 t \\left(t - 4\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 4",
+        "V(4) = 20 < V(0) = V(6) = 84",
+        "t = 4 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 24 t",
+        "V''(t) = 12 t - 24 = 0",
+        "t = 2 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 6) + 84, \\quad 0 \\le t \\le 6",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 84 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 4 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 2 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 84,
+     "derivative": "6*t**2 - 24*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 6,
+     "second_derivative": "12*t - 24",
+     "start": 84,
+     "t_extreme": 4,
+     "t_fastest": 2,
+     "v_extreme": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "100",
+     "-3*t**2 + 30*t",
+     "10",
+     "30 - 6*t",
+     "5"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 15) + 100, \\quad 0 \\le t \\le 15",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 15) + 100",
+        "V(0) = 100 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 15 t^{2} + 100",
+        "V'(t) = - 3 t^{2} + 30 t = 0",
+        "- 3 t \\left(t - 10\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 10",
+        "V(10) = 600 > V(0) = V(15) = 100",
+        "t = 10 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 30 t",
+        "V''(t) = 30 - 6 t = 0",
+        "t = 5 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 15) + 100, \\quad 0 \\le t \\le 15",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 100 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 5 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 100,
+     "derivative": "-3*t**2 + 30*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 15,
+     "second_derivative": "30 - 6*t",
+     "start": 100,
+     "t_extreme": 10,
+     "t_fastest": 5,
+     "v_extreme": 600
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "2238",
+     "6*t**2 - 72*t",
+     "12",
+     "12*t - 72",
+     "6"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 18) + 2238, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 18) + 2238",
+        "V(0) = 2238 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 36 t^{2} + 2238",
+        "V'(t) = 6 t^{2} - 72 t = 0",
+        "6 t \\left(t - 12\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 12",
+        "V(12) = 510 < V(0) = V(18) = 2238",
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 72 t",
+        "V''(t) = 12 t - 72 = 0",
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 18) + 2238, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2238 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 2238,
+     "derivative": "6*t**2 - 72*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 18,
+     "second_derivative": "12*t - 72",
+     "start": 2238,
+     "t_extreme": 12,
+     "t_fastest": 6,
+     "v_extreme": 510
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "120",
+     "-6*t**2 + 48*t",
+     "8",
+     "48 - 12*t",
+     "4"
+    ],
+    "card": {
+     "display_math": "V(t) = -2t^2(t - 12) + 120, \\quad 0 \\le t \\le 12",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -2(0)^2(0 - 12) + 120",
+        "V(0) = 120 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - 2 t^{3} + 24 t^{2} + 120",
+        "V'(t) = - 6 t^{2} + 48 t = 0",
+        "- 6 t \\left(t - 8\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 8",
+        "V(8) = 632 > V(0) = V(12) = 120",
+        "t = 8 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 6 t^{2} + 48 t",
+        "V''(t) = 48 - 12 t = 0",
+        "t = 4 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -2t^2(t - 12) + 120, \\quad 0 \\le t \\le 12",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 120 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 8 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 4 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "c": 120,
+     "derivative": "-6*t**2 + 48*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 12,
+     "second_derivative": "48 - 12*t",
+     "start": 120,
+     "t_extreme": 8,
+     "t_fastest": 4,
+     "v_extreme": 632
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "610",
+     "-6*t**2 + 84*t",
+     "14",
+     "84 - 12*t",
+     "7"
+    ],
+    "card": {
+     "display_math": "V(t) = -2t^2(t - 21) + 610, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -2(0)^2(0 - 21) + 610",
+        "V(0) = 610 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - 2 t^{3} + 42 t^{2} + 610",
+        "V'(t) = - 6 t^{2} + 84 t = 0",
+        "- 6 t \\left(t - 14\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 14",
+        "V(14) = 3354 > V(0) = V(21) = 610",
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 6 t^{2} + 84 t",
+        "V''(t) = 84 - 12 t = 0",
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -2t^2(t - 21) + 610, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 610 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "c": 610,
+     "derivative": "-6*t**2 + 84*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 21,
+     "second_derivative": "84 - 12*t",
+     "start": 610,
+     "t_extreme": 14,
+     "t_fastest": 7,
+     "v_extreme": 3354
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "510",
+     "-3*t**2 + 60*t",
+     "20",
+     "60 - 6*t",
+     "10"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 30) + 510, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 30) + 510",
+        "V(0) = 510 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 30 t^{2} + 510",
+        "V'(t) = - 3 t^{2} + 60 t = 0",
+        "- 3 t \\left(t - 20\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 20",
+        "V(20) = 4510 > V(0) = V(30) = 510",
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 60 t",
+        "V''(t) = 60 - 6 t = 0",
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 30) + 510, \\quad 0 \\le t \\le 30",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 510 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 20 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 10 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 510,
+     "derivative": "-3*t**2 + 60*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 30,
+     "second_derivative": "60 - 6*t",
+     "start": 510,
+     "t_extreme": 20,
+     "t_fastest": 10,
+     "v_extreme": 4510
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "110",
+     "-3*t**2 + 36*t",
+     "12",
+     "36 - 6*t",
+     "6"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 18) + 110, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 18) + 110",
+        "V(0) = 110 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 18 t^{2} + 110",
+        "V'(t) = - 3 t^{2} + 36 t = 0",
+        "- 3 t \\left(t - 12\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 12",
+        "V(12) = 974 > V(0) = V(18) = 110",
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 36 t",
+        "V''(t) = 36 - 6 t = 0",
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 18) + 110, \\quad 0 \\le t \\le 18",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 110 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 12 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 6 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 110,
+     "derivative": "-3*t**2 + 36*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 18,
+     "second_derivative": "36 - 6*t",
+     "start": 110,
+     "t_extreme": 12,
+     "t_fastest": 6,
+     "v_extreme": 974
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "1742",
+     "3*t**2 - 42*t",
+     "14",
+     "6*t - 42",
+     "7"
+    ],
+    "card": {
+     "display_math": "V(t) = t^2(t - 21) + 1742, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = (0)^2(0 - 21) + 1742",
+        "V(0) = 1742 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = t^{3} - 21 t^{2} + 1742",
+        "V'(t) = 3 t^{2} - 42 t = 0",
+        "3 t \\left(t - 14\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 14",
+        "V(14) = 370 < V(0) = V(21) = 1742",
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 3 t^{2} - 42 t",
+        "V''(t) = 6 t - 42 = 0",
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = t^2(t - 21) + 1742, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 1742 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "c": 1742,
+     "derivative": "3*t**2 - 42*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 21,
+     "second_derivative": "6*t - 42",
+     "start": 1742,
+     "t_extreme": 14,
+     "t_fastest": 7,
+     "v_extreme": 370
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "1480",
+     "-6*t**2 + 108*t",
+     "18",
+     "108 - 12*t",
+     "9"
+    ],
+    "card": {
+     "display_math": "V(t) = -2t^2(t - 27) + 1480, \\quad 0 \\le t \\le 27",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -2(0)^2(0 - 27) + 1480",
+        "V(0) = 1480 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - 2 t^{3} + 54 t^{2} + 1480",
+        "V'(t) = - 6 t^{2} + 108 t = 0",
+        "- 6 t \\left(t - 18\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 18",
+        "V(18) = 7312 > V(0) = V(27) = 1480",
+        "t = 18 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 6 t^{2} + 108 t",
+        "V''(t) = 108 - 12 t = 0",
+        "t = 9 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -2t^2(t - 27) + 1480, \\quad 0 \\le t \\le 27",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 1480 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 18 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 9 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "c": 1480,
+     "derivative": "-6*t**2 + 108*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 27,
+     "second_derivative": "108 - 12*t",
+     "start": 1480,
+     "t_extreme": 18,
+     "t_fastest": 9,
+     "v_extreme": 7312
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "316",
+     "3*t**2 - 24*t",
+     "8",
+     "6*t - 24",
+     "4"
+    ],
+    "card": {
+     "display_math": "V(t) = t^2(t - 12) + 316, \\quad 0 \\le t \\le 12",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = (0)^2(0 - 12) + 316",
+        "V(0) = 316 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = t^{3} - 12 t^{2} + 316",
+        "V'(t) = 3 t^{2} - 24 t = 0",
+        "3 t \\left(t - 8\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 8",
+        "V(8) = 60 < V(0) = V(12) = 316",
+        "t = 8 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 3 t^{2} - 24 t",
+        "V''(t) = 6 t - 24 = 0",
+        "t = 4 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = t^2(t - 12) + 316, \\quad 0 \\le t \\le 12",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 316 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 8 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 4 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "c": 316,
+     "derivative": "3*t**2 - 24*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 12,
+     "second_derivative": "6*t - 24",
+     "start": 316,
+     "t_extreme": 8,
+     "t_fastest": 4,
+     "v_extreme": 60
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "410",
+     "-3*t**2 + 42*t",
+     "14",
+     "42 - 6*t",
+     "7"
+    ],
+    "card": {
+     "display_math": "V(t) = -t^2(t - 21) + 410, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = -(0)^2(0 - 21) + 410",
+        "V(0) = 410 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = - t^{3} + 21 t^{2} + 410",
+        "V'(t) = - 3 t^{2} + 42 t = 0",
+        "- 3 t \\left(t - 14\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 14",
+        "V(14) = 1782 > V(0) = V(21) = 410",
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = - 3 t^{2} + 42 t",
+        "V''(t) = 42 - 6 t = 0",
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = -t^2(t - 21) + 410, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 410 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the greatest?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water increasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its maximum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "c": 410,
+     "derivative": "-3*t**2 + 42*t",
+     "extreme_word": "greatest",
+     "fastest_word": "increasing",
+     "q": 21,
+     "second_derivative": "42 - 6*t",
+     "start": 410,
+     "t_extreme": 14,
+     "t_fastest": 7,
+     "v_extreme": 1782
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "3174",
+     "6*t**2 - 84*t",
+     "14",
+     "12*t - 84",
+     "7"
+    ],
+    "card": {
+     "display_math": "V(t) = 2t^2(t - 21) + 3174, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 2(0)^2(0 - 21) + 3174",
+        "V(0) = 3174 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "V(t) = 2 t^{3} - 42 t^{2} + 3174",
+        "V'(t) = 6 t^{2} - 84 t = 0",
+        "6 t \\left(t - 14\\right) = 0",
+        "t = 0 \\ \\text{(the start) or } t = 14",
+        "V(14) = 430 < V(0) = V(21) = 3174",
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "V'(t) = 6 t^{2} - 84 t",
+        "V''(t) = 12 t - 84 = 0",
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "V(t) = 2t^2(t - 21) + 3174, \\quad 0 \\le t \\le 21",
+     "graph_svg": null,
+     "instruction": "The volume of water, in kilolitres, in a dam $t$ days after measuring starts is given by:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How much water is in the dam when measuring starts?",
+       "marks": 2,
+       "memo_steps": [
+        "V(0) = 3174 \\ \\text{kilolitres}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water in the dam the least?",
+       "marks": 3,
+       "memo_steps": [
+        "t = 14 \\ \\text{days}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "After how many days is the volume of water decreasing at the greatest rate?",
+       "marks": 2,
+       "memo_steps": [
+        "t = 7 \\ \\text{days} \\quad (V' \\text{ has its minimum there})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 3174,
+     "derivative": "6*t**2 - 84*t",
+     "extreme_word": "least",
+     "fastest_word": "decreasing",
+     "q": 21,
+     "second_derivative": "12*t - 84",
+     "start": 3174,
+     "t_extreme": 14,
+     "t_fastest": 7,
+     "v_extreme": 430
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "start"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_extreme"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "second_derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "t_fastest"
+     }
+    ]
+   }
+  },
   "cubic_shared_analysis": {
    "0": {
     "canonicals": [

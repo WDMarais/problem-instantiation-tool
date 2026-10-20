@@ -11,6 +11,7 @@ import sympy
 
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
+from content.problems.cubic_level_model import cubic_level_model, v_of
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
@@ -742,4 +743,81 @@ DOUBLE_ROOT_PARTS = (
     PartSpec("ob", _dr_ob, default_marks=1),
     PartSpec("inflection", _dr_inflection, default_marks=4),
     PartSpec("tangent", _dr_tangent, default_marks=5),
+)
+
+
+# ── calculus: a cubic model on an interval (compound) ───────────────────────────
+
+_T = sympy.Symbol("t")
+
+
+def _lead_tex(a: int) -> str:
+    return {1: "", -1: "-"}.get(a, str(a))
+
+
+def template_cubic_level_model(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 calculus-in-context cubic: the value
+    at the start, the turning point inside the interval, and where it changes
+    fastest (see ``content/problems/cubic_level_model.py``)."""
+    p = params
+    a, q, c = p["a"], p["q"], p["c"]
+    return ProblemCard(
+        instruction=(
+            "The volume of water, in kilolitres, in a dam $t$ days after "
+            "measuring starts is given by:"
+        ),
+        display_math=rf"V(t) = {_lead_tex(a)}t^2(t - {q}) + {c}, \quad 0 \le t \le {q}",
+        worked_steps=[],
+        subparts=compose_parts(LEVEL_PARTS, cubic_level_model, p, detail),
+    )
+
+
+def _lv_start(p: dict) -> PartText:
+    a, q, c = p["a"], p["q"], p["c"]
+    return PartText(
+        "How much water is in the dam when measuring starts?",
+        [
+            rf"V(0) = {_lead_tex(a)}(0)^2(0 - {q}) + {c}",
+            rf"V(0) = {c} \ \text{{kilolitres}}",
+        ],
+    )
+
+
+def _lv_extreme(p: dict) -> PartText:
+    a, q, c = p["a"], p["q"], p["c"]
+    v = sympy.expand(v_of(a, q, c))
+    te, ve = p["t_extreme"], p["v_extreme"]
+    rel = "<" if a > 0 else ">"
+    return PartText(
+        f"After how many days is the volume of water in the dam the "
+        f"{p['extreme_word']}?",
+        [
+            rf"V(t) = {sympy.latex(v)}",
+            rf"V'(t) = {sympy.latex(p['derivative'])} = 0",
+            rf"{sympy.latex(sympy.factor(p['derivative']))} = 0",
+            rf"t = 0 \ \text{{(the start) or }} t = {te}",
+            rf"V({te}) = {ve} {rel} V(0) = V({q}) = {c}",
+            rf"t = {te} \ \text{{days}}",
+        ],
+    )
+
+
+def _lv_fastest(p: dict) -> PartText:
+    tf = p["t_fastest"]
+    shape = "minimum" if p["a"] > 0 else "maximum"
+    return PartText(
+        f"After how many days is the volume of water {p['fastest_word']} at the "
+        "greatest rate?",
+        [
+            rf"V'(t) = {sympy.latex(p['derivative'])}",
+            rf"V''(t) = {sympy.latex(p['second_derivative'])} = 0",
+            rf"t = {tf} \ \text{{days}} \quad (V' \text{{ has its {shape} there}})",
+        ],
+    )
+
+
+LEVEL_PARTS = (
+    PartSpec("start", _lv_start, default_marks=2),
+    PartSpec("extreme", _lv_extreme, default_marks=3),
+    PartSpec("fastest", _lv_fastest, default_marks=2),
 )

@@ -50,6 +50,7 @@ COMPOUND_IDS = (
     "quad_pattern_in_x",
     "slow_clock_series",
     "cubic_double_root",
+    "cubic_level_model",
     "premium_increase_analysis",
     "regression_line",
     "analytic_geometry_srt",

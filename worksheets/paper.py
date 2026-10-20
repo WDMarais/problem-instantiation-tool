@@ -2947,14 +2947,20 @@ _MJ2026_P1 = PaperSpec(
                 PartPick("tangent", suffix="4"),
             ),
         ),
-        # Question 9. STAND-IN (given): the source's model is a cubic in t on an
-        # interval; ours is ax + b/x. 9.1 (the value at t = 0) and 9.3 (the largest
-        # rate, at the inflection or the endpoint) are out.
+        # Question 9 — cubic_level_model, built for it (2026-10-20): the whole
+        # question. 9.3 asks where V is decreasing (increasing) fastest, the
+        # inflection, so the endpoint the source's memo also accepts never arises.
         PaperSlot(
-            "9.2",
-            3,
-            "optimisation — when the quantity is least",
-            problem_id="optimisation_solve",
+            "9",
+            7,
+            "cubic model on an interval — the start, the turning point, the fastest "
+            "change",
+            problem_id="cubic_level_model",
+            parts=(
+                PartPick("start", suffix="1"),
+                PartPick("extreme", suffix="2"),
+                PartPick("fastest", suffix="3"),
+            ),
         ),
         # Question 10 — outfit_counting and three_event_venn, built for it
         # (2026-10-19). 10.1's restriction keeps two colours apart that can only
