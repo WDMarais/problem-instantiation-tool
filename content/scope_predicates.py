@@ -94,6 +94,7 @@ from content.problems.rform_skills import rform_solve
 from content.problems.series import find_n_from_sum as arith_series_find_n
 from content.problems.slow_clock_series import slow_clock_series
 from content.problems.surd_equation import surd_equation
+from content.problems.surd_identity_coefficients import surd_identity_coefficients
 from content.problems.three_event_venn import three_event_venn
 from content.problems.trig import trig_special_angles
 from content.problems.trig_graph_properties import trig_graph_solve
@@ -1522,6 +1523,38 @@ def discriminant_nature_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+def surd_identity_coefficients_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: (u + √k)(u − √k) ± √N on the left (u itself √m in the surd
+    form), (αp + β) + (γa + δp)√b on the right, p and a integers. The tutee
+    expands, simplifies √N to a multiple of √b, and equates the rational and the
+    √b parts. In scope when √b and √k are irrational (so the parts are what they
+    look like), √N is a whole multiple, more than one, of √b, and the two linear
+    equations give integers p and a."""
+    p = instance.params
+    reasons: list[str] = []
+    b, k, u, s = p["b"], p["k"], p["u"], p["s"]
+    if sympy.sqrt(b).is_rational or any(b % (q * q) == 0 for q in range(2, b)):
+        reasons.append(f"b = {b} is not square-free: √{b} is not the surd basis")
+        return reasons
+    if sympy.sqrt(k).is_rational:
+        reasons.append(f"√{k} is rational: the product is not a surd conjugate pair")
+    first = u * u if p["form"] == "int" else u
+    if p["form"] == "surd" and sympy.sqrt(u).is_rational:
+        reasons.append(f"√{u} is rational: write the surd form as a whole number")
+    rational = first - k
+    n = s * s * b
+    if s < 2:
+        reasons.append(f"√{n} is already √{b}: nothing to simplify")
+    pp = sympy.Rational(rational - p["beta"], p["alpha"])
+    if not pp.is_integer:
+        reasons.append(f"the rational parts give p = {pp}, not an integer")
+        return reasons
+    aa = sympy.Rational(p["sign"] * s - p["delta"] * pp, p["gamma"])
+    if not aa.is_integer:
+        reasons.append(f"the √{b} parts give a = {aa}, not an integer")
+    return reasons
+
+
 def surd_equation_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: √(ax+b) = sx+c. Re-derive the squared quadratic x²+(2sc−a)x+(c²−b)=0,
     solve for the candidate roots, and independently reject where sx+c < 0. Cross-check
@@ -2057,6 +2090,7 @@ PROBLEMS = {
     quadratic_inequality.id: quadratic_inequality,
     discriminant_nature.id: discriminant_nature,
     surd_equation.id: surd_equation,
+    surd_identity_coefficients.id: surd_identity_coefficients,
     nonlinear_simultaneous.id: nonlinear_simultaneous,
     nonlinear_simultaneous_conic.id: nonlinear_simultaneous_conic,
     exponential_equation.id: exponential_equation,
@@ -2105,6 +2139,7 @@ PREDICATES = {
     quadratic_inequality.id: quadratic_inequality_in_scope,
     discriminant_nature.id: discriminant_nature_in_scope,
     surd_equation.id: surd_equation_in_scope,
+    surd_identity_coefficients.id: surd_identity_coefficients_in_scope,
     nonlinear_simultaneous.id: nonlinear_simultaneous_in_scope,
     nonlinear_simultaneous_conic.id: nonlinear_simultaneous_conic_in_scope,
     exponential_equation.id: exponential_equation_in_scope,

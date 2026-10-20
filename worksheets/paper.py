@@ -2776,7 +2776,16 @@ _MJ2026_P1 = PaperSpec(
             problem_id="nonlinear_simultaneous",
             auto_marks=4,
         ),
-        # 1.3 (equate the rational and surd parts of a surd identity) is a gap.
+        # 1.3 — surd_identity_coefficients, built for it (2026-10-20): a conjugate
+        # product and an unsimplified surd equal to linear parts in p and a. The
+        # expansion line is the hand mark.
+        PaperSlot(
+            "1.3",
+            4,
+            "surd identity — equate the rational and surd parts",
+            problem_id="surd_identity_coefficients",
+            auto_marks=3,
+        ),
         #
         # Question 2.1 — one arithmetic series, filled flat as before. 2.1.2 is a
         # show-that (Sₙ as an expression) and is out. STAND-IN (given): 2.1.3's Σ
