@@ -80,6 +80,7 @@ from content.problems.counting_arrangements import (
 )
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
+from content.problems.cubic_level_model import cubic_level_model
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.cyclic_quad_opposite_angles import (
@@ -344,6 +345,7 @@ from worksheets.templates.calculus import (
     template_concavity_inflection,
     template_cubic_double_root,
     template_cubic_graph_analysis,
+    template_cubic_level_model,
     template_cubic_shared_analysis,
     template_cubic_stationary_points,
     template_derivative_first_principles,
@@ -1173,6 +1175,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     cubic_double_root.id: WorksheetEntry(
         problem=cubic_double_root,
         template=template_cubic_double_root,
+    ),
+    cubic_level_model.id: WorksheetEntry(
+        problem=cubic_level_model,
+        template=template_cubic_level_model,
     ),
     tangent_line.id: WorksheetEntry(
         problem=tangent_line,

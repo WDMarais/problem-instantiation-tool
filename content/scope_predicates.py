@@ -37,6 +37,7 @@ from content.problems.circumcentre import circumcentre
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import LIMIT as _CG_LIMIT
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
+from content.problems.cubic_level_model import cubic_level_model
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.discriminant_nature import discriminant_nature
@@ -702,6 +703,36 @@ def slow_clock_series_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"T is {k} minutes on, not past the time clock B shows")
     if k == a / (1 - r):
         reasons.append(f"T is on S∞ = {k}, the limit the clock never reaches")
+    return reasons
+
+
+def cubic_level_model_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: V(t) = a·t²(t − q) + c on 0 ≤ t ≤ q, a volume, and which way it
+    turns and changes fastest. The tutee expands, solves V′ = 0 rejecting the
+    start, and solves V″ = 0. In scope when V′ = 0 has one root inside the
+    interval, a whole day, at which V is the extreme the card names over the
+    whole interval, V″ = 0 is a whole day inside it, and V stays positive."""
+    p = instance.params
+    t = sympy.Symbol("t")
+    a, q, c = p["a"], p["q"], p["c"]
+    reasons: list[str] = []
+    v = a * t**2 * (t - q) + c
+    vp = sympy.diff(v, t)
+    inside = [r for r in sympy.solve(vp, t) if 0 < r < q]
+    if len(inside) != 1 or not inside[0].is_integer:
+        reasons.append(f"V′ = 0 gives {inside} inside the interval, not one whole day")
+        return reasons
+    (te,) = inside
+    ends = (v.subs(t, 0), v.subs(t, q))
+    least = v.subs(t, te) < min(ends)
+    word = p["extreme_word"]
+    if (word == "least") != least or (word == "greatest") == least:
+        reasons.append(f"V({te}) is not the {word} volume on the interval")
+    (tf,) = sympy.solve(sympy.diff(vp, t), t)
+    if not (tf.is_integer and 0 < tf < q):
+        reasons.append(f"V″ = 0 at t = {tf}, not a whole day inside the interval")
+    if min(v.subs(t, te), *ends) <= 0:
+        reasons.append("V is not positive on the interval: not a volume")
     return reasons
 
 
@@ -2060,6 +2091,7 @@ PROBLEMS = {
     quad_pattern_in_x.id: quad_pattern_in_x,
     slow_clock_series.id: slow_clock_series,
     cubic_double_root.id: cubic_double_root,
+    cubic_level_model.id: cubic_level_model,
     grouped_mean_solve.id: grouped_mean_solve,
     hyperbola_properties.id: hyperbola_properties,
     hyperbola_and_line.id: hyperbola_and_line,
@@ -2116,6 +2148,7 @@ PREDICATES = {
     quad_pattern_in_x.id: quad_pattern_in_x_in_scope,
     slow_clock_series.id: slow_clock_series_in_scope,
     cubic_double_root.id: cubic_double_root_in_scope,
+    cubic_level_model.id: cubic_level_model_in_scope,
     grouped_mean_solve.id: grouped_mean_solve_in_scope,
     line_equation.id: line_equation_in_scope,
     circle_equation.id: circle_equation_in_scope,
