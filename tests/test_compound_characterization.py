@@ -50,6 +50,7 @@ COMPOUND_IDS = (
     "quad_pattern_in_x",
     "slow_clock_series",
     "home_loan_term_total",
+    "arith_series_term_sum_sigma",
     "cubic_double_root",
     "cubic_level_model",
     "premium_increase_analysis",

@@ -2797,22 +2797,20 @@ _MJ2026_P1 = PaperSpec(
             auto_marks=3,
         ),
         #
-        # Question 2.1 — one arithmetic series, filled flat as before. 2.1.2 is a
-        # show-that (Sₙ as an expression) and is out. STAND-IN (given): 2.1.3's Σ
-        # starts part-way, from the 100th term, where ours starts at 1; one answer,
-        # priced at the source's 2.
+        # Question 2.1 — arith_series_term_sum_sigma, built for it (2026-10-20):
+        # the whole question, one series. STAND-IN (given): 2.1.2 is a show-that;
+        # ours asks for Sₙ outright, simplified. 2.1.3's Σ runs from part-way to
+        # the term found in 2.1.1, as the source's does.
         PaperSlot(
-            "2.1.1",
-            2,
-            "arithmetic — which term takes a given value",
-            problem_id="arith_seq_find_n",
-        ),
-        PaperSlot(
-            "2.1.3",
-            2,
-            "arithmetic series — evaluate a Σ",
-            problem_id="arith_series_sigma",
-            auto_marks=2,
+            "2.1",
+            6,
+            "arithmetic series — which term, Sₙ in terms of n, a Σ from part-way",
+            problem_id="arith_series_term_sum_sigma",
+            parts=(
+                PartPick("term", suffix="1"),
+                PartPick("sum_formula", suffix="2"),
+                PartPick("sigma", suffix="3"),
+            ),
         ),
         # Question 2.2 — quad_pattern_in_x, built for it (2026-10-19): the whole
         # question. STAND-IN (given): 2.2.2 is a show-that from the x found in

@@ -39,6 +39,7 @@ from content.problems.analytic_geometry_triangle import (
     problem as analytic_geometry_triangle,
 )
 from content.problems.angle_between_lines import angle_between_lines
+from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.arithmetic_sequence import (
     find_missing as arith_find_missing,
 )
@@ -442,6 +443,7 @@ from worksheets.templates.sequences import (
     template_arith_series_find_n,
     template_arith_series_sigma,
     template_arith_series_sum,
+    template_arith_series_term_sum_sigma,
     template_geo_find_missing,
     template_geo_find_n,
     template_geo_find_term,
@@ -644,6 +646,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     slow_clock_series.id: WorksheetEntry(
         problem=slow_clock_series,
         template=template_slow_clock_series,
+    ),
+    arith_series_term_sum_sigma.id: WorksheetEntry(
+        problem=arith_series_term_sum_sigma,
+        template=template_arith_series_term_sum_sigma,
     ),
     arith_series_find_n.id: WorksheetEntry(
         problem=arith_series_find_n,
