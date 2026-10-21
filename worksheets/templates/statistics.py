@@ -5,13 +5,19 @@ and the premium-increase and regression-line compounds.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from decimal import Decimal
 
 import sympy
 
+from content.problems.box_whisker_in_x import POSITIONS, as_expr
+from content.problems.box_whisker_in_x import x as box_x
+from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
 from content.problems.premium_increase_analysis import premium_increase_analysis
 from content.problems.regression_line import regression_line
+from render.box_whisker import BoxLabel, box_whisker
+from render.cartesian import CartesianScene, Point, Polyline, render_scene
 from worksheets.cards import ProblemCard
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -488,4 +494,229 @@ def template_started_block_charge(params: dict, detail: str = "full") -> Problem
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── grouped marks: modal class, cumulative frequency, ogive, median ─────────────
+
+
+def _ogive_table_latex(labels: list[str], freqs: list[int], cum=None) -> str:
+    """The class/frequency table, with the cumulative column when ``cum`` is given."""
+    head = r"\text{marks (as a \%)} & \text{frequency}"
+    cols = "c|c"
+    if cum is not None:
+        head += r" & \text{cumulative frequency}"
+        cols += "|c"
+    rows = []
+    for i, (lab, f) in enumerate(zip(labels, freqs)):
+        row = lab.replace("≤", r"\le") + f" & {f}"
+        if cum is not None:
+            row += f" & {cum[i]}"
+        rows.append(row)
+    return (
+        rf"\begin{{array}}{{{cols}}}{head} \\ \hline "
+        + r" \\ ".join(rows)
+        + r"\end{array}"
+    )
+
+
+def _ogive_svg(points: list[tuple[int, int]], n: int, median: float) -> str:
+    """The memo's ogive: the plotted points, the smooth curve through them, and
+    the median read off at n/2."""
+    curve = monotone_cubic(points)
+    x0, x1 = points[0][0], points[-1][0]
+    samples = 160
+    line = tuple(
+        (x0 + (x1 - x0) * i / samples, curve(x0 + (x1 - x0) * i / samples))
+        for i in range(samples + 1)
+    )
+    y_step = 10 if n <= 100 else 20
+    y_max = (n // y_step + 1) * y_step
+    x_max = x1 + 10
+    items = [Polyline(line)]
+    items += [Point(px, py) for px, py in points]
+    items.append(
+        Polyline(
+            ((0, n / 2), (median, n / 2), (median, 0)),
+            color="#DC2626",
+            width=1.2,
+            dashed=True,
+        )
+    )
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=x_max,
+            y_min=0,
+            y_max=y_max,
+            items=tuple(items),
+            x_ticks=tuple(range(0, x_max + 1, 10)),
+            y_ticks=tuple(range(0, y_max + 1, y_step)),
+            x_label="marks (%)",
+            y_label="cumulative frequency",
+        ),
+        width=380,
+        height=260,
+    )
+
+
+def template_grouped_ogive(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P2 frequency-table question: the modal
+    class, the cumulative frequency column (two marks, a half each), the ogive
+    (drawn, hand-marked; the memo shows it) and the median read off it at n/2.
+    Engine-graded 1 + 2 + 0 + 1 = 4."""
+    return ProblemCard(
+        instruction=(
+            "The marks, as a percentage, that the Grade 12 learners at a school "
+            "obtained in an examination are summarised in the frequency table below."
+        ),
+        display_math=_ogive_table_latex(params["labels"], params["freqs"]),
+        worked_steps=[],
+        subparts=compose_parts(OGIVE_PARTS, grouped_ogive, params, detail),
+    )
+
+
+def _ogive_modal(p: dict) -> PartText:
+    top = max(p["freqs"])
+    return PartText(
+        "Write down the modal class interval for the data.",
+        [
+            rf"\text{{largest frequency}} = {top} \;\Rightarrow\; "
+            + p["modal_class"].replace("≤", r"\le")
+        ],
+    )
+
+
+def _ogive_cumulative(p: dict) -> PartText:
+    half = len(p["cum_first"])
+    cum = p["cum"]
+    return PartText(
+        "Complete a cumulative frequency column for the table.",
+        [
+            r"\text{running totals: } " + ";\\ ".join(str(c) for c in cum[:half]),
+            r"\text{then } "
+            + ";\\ ".join(str(c) for c in cum[half:])
+            + rf"\quad (n = {p['n']})",
+            _ogive_table_latex(p["labels"], p["freqs"], cum),
+        ],
+    )
+
+
+def _ogive_draw(p: dict) -> PartText:
+    pts = p["ogive_points"]
+    shown = [f"({x};\\ {y})" for x, y in pts[1:]]
+    cut = (len(shown) + 1) // 2  # two lines, so the list fits an A5 page
+    return PartText(
+        "Draw a cumulative frequency curve (ogive) to represent the data.",
+        [
+            rf"\text{{grounded at }} ({pts[0][0]};\ 0)",
+            r"\text{plotted at the upper boundaries: } " + ";\\ ".join(shown[:cut]),
+            ";\\ ".join(shown[cut:]),
+            r"\text{joined with a smooth curve}",
+        ],
+        memo_svg=_ogive_svg(pts, p["n"], p["median"]),
+    )
+
+
+def _ogive_median(p: dict) -> PartText:
+    n = p["n"]
+    half = _numtex(n / 2 if n % 2 else n // 2)
+    read = math.floor(p["median"] + 0.5)  # a reading off a graph, to the nearest %
+    return PartText(
+        "Use the ogive to estimate the median of the data.",
+        [
+            rf"\tfrac{{n}}{{2}} = \tfrac{{{n}}}{{2}} = {half}"
+            rf"\;\Rightarrow\; \text{{median}} \approx {read}"
+            r"\ \text{(read off the curve)}"
+        ],
+    )
+
+
+OGIVE_PARTS = (
+    PartSpec("modal", _ogive_modal, default_marks=1),
+    PartSpec("cumulative", _ogive_cumulative, default_marks=2),
+    PartSpec("ogive", _ogive_draw, default_marks=3),
+    PartSpec("median", _ogive_median, default_marks=1),
+)
+
+
+# ── a box-and-whisker diagram printed in x ──────────────────────────────────────
+
+
+def _bw_plain(c: int, e: int) -> str:
+    """c·x + e as printed on the diagram: '3x − 3', 'x + 5', '2x'."""
+    s = "x" if c == 1 else f"{c}x"
+    if e:
+        s += f" + {e}" if e > 0 else f" − {-e}"
+    return s
+
+
+def _bw_label(c: int, e: int, d: int) -> BoxLabel:
+    if d == 1:
+        return BoxLabel(f"({_bw_plain(c, e)})", suffix="%")
+    return BoxLabel(_bw_plain(c, e), den=str(d), suffix="%")
+
+
+def _bw_tex(c: int, e: int, d: int, paren: bool = False) -> str:
+    body = sympy.latex(c * box_x + e)
+    if d != 1:
+        return rf"\frac{{{body}}}{{{d}}}"
+    return f"({body})" if paren and e else body
+
+
+def _bw_sub(c: int, e: int, d: int, xv: int) -> str:
+    """The expression with x's value written in: '3(29) − 3', over d."""
+    s = f"{xv}" if c == 1 else f"{c}({xv})"
+    if e:
+        s += f" + {e}" if e > 0 else f" - {-e}"
+    return rf"\frac{{{s}}}{{{d}}}" if d != 1 else s
+
+
+_BW_ASK = {
+    "min": "the minimum percentage obtained",
+    "median": "the median percentage",
+    "range": "the range of the percentages",
+}
+
+
+def template_box_whisker_in_x(params: dict, detail: str = "full") -> ProblemCard:
+    co, xv, iqr = params["coeffs"], params["x"], params["iqr"]
+    vals, top, target = params["values"], params["maximum"], params["target"]
+    q1, q3 = co["q1"], co["q3"]
+    lin = sympy.expand(as_expr(*q3) - as_expr(*q1))
+    lcm = sympy.ilcm(q1[2], q3[2])
+    full = [
+        rf"Q_3 - Q_1 = {iqr}:\quad {_bw_tex(*q3)} - {_bw_tex(*q1, paren=True)} = {iqr}"
+    ]
+    if lcm != 1:
+        full.append(
+            rf"{sympy.latex(sympy.expand(lcm * as_expr(*q3)))} - "
+            rf"({sympy.latex(sympy.expand(lcm * as_expr(*q1)))}) = {lcm * iqr}"
+        )
+    full += [
+        rf"{sympy.latex(sympy.expand(lcm * lin))} = {lcm * iqr}",
+        rf"x = {xv}",
+    ]
+    mn = co["min"]
+    if target == "range":
+        full.append(
+            rf"\text{{range}} = {top} - ({_bw_sub(*mn, xv)}) = {top} - {vals['min']} "
+            rf"= {params['answer']}\%"
+        )
+    else:
+        name = "minimum" if target == "min" else "median"
+        cf = co[target]
+        full.append(rf"\text{{{name}}} = ({_bw_sub(*cf, xv)})\% = {params['answer']}\%")
+    labels = tuple(_bw_label(*co[pos]) for pos in POSITIONS) + (BoxLabel(f"{top}%"),)
+    five = tuple(vals[pos] for pos in POSITIONS) + (top,)
+    return ProblemCard(
+        instruction=(
+            "The marks, as a percentage, that learners at a school obtained in an "
+            "examination are represented in the box-and-whisker diagram below. The "
+            f"interquartile range (IQR) of the data is {iqr}%. Calculate "
+            f"{_BW_ASK[target]}."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-2:],
+        graph_svg=box_whisker(five, labels),
     )

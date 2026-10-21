@@ -58,6 +58,7 @@ from content.problems.arithmetic_sequence import (
 from content.problems.arithmetic_sequence import (
     nth_term_formula as arith_nth_term_formula,
 )
+from content.problems.box_whisker_in_x import box_whisker_in_x
 from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_equation import circle_equation
 from content.problems.circle_from_graph import circle_from_graph
@@ -150,6 +151,7 @@ from content.problems.geometric_sequence import (
     nth_term_formula as geo_nth_term_formula,
 )
 from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.grouped_ogive import grouped_ogive
 from content.problems.home_loan_term_total import home_loan_term_total
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
@@ -466,7 +468,9 @@ from worksheets.templates.sequences import (
     template_slow_clock_series,
 )
 from worksheets.templates.statistics import (
+    template_box_whisker_in_x,
     template_grouped_mean_solve,
+    template_grouped_ogive,
     template_mean_stddev,
     template_premium_increase_analysis,
     template_regression_line,
@@ -1075,6 +1079,14 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     regression_line.id: WorksheetEntry(
         problem=regression_line,
         template=template_regression_line,
+    ),
+    grouped_ogive.id: WorksheetEntry(
+        problem=grouped_ogive,
+        template=template_grouped_ogive,
+    ),
+    box_whisker_in_x.id: WorksheetEntry(
+        problem=box_whisker_in_x,
+        template=template_box_whisker_in_x,
     ),
     started_block_charge.id: WorksheetEntry(
         problem=started_block_charge,

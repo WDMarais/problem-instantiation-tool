@@ -3023,9 +3023,27 @@ _MJ2026_P2 = PaperSpec(
             problem_id="mean_stddev",
             auto_marks=3,
         ),
-        # Question 2 is out: the modal class, cumulative frequencies, an ogive and a
-        # median read off it (no ogive renderer), then a box-and-whisker diagram with
-        # its five numbers in x, solved from the IQR.
+        # Question 2 whole — a COMPOUND from grouped_ogive (the ogive is drawn and
+        # hand-marked; the memo shows it), then box_whisker_in_x.
+        PaperSlot(
+            "2.1",
+            7,
+            "grouped marks — modal class, cumulative frequency, ogive, median",
+            problem_id="grouped_ogive",
+            parts=(
+                PartPick("modal", 1, "1"),
+                PartPick("cumulative", 2, "2"),
+                PartPick("ogive", 3, "3"),
+                PartPick("median", 1, "4"),
+            ),
+        ),
+        PaperSlot(
+            "2.2",
+            3,
+            "box-and-whisker diagram in x, solved from the IQR",
+            problem_id="box_whisker_in_x",
+            auto_marks=2,
+        ),
         #
         # Question 3. 3.1 (an endpoint from the midpoint) is out.
         PaperSlot(
