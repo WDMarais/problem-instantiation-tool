@@ -58,6 +58,7 @@ from content.problems.arithmetic_sequence import (
 from content.problems.arithmetic_sequence import (
     nth_term_formula as arith_nth_term_formula,
 )
+from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_equation import circle_equation
 from content.problems.circle_from_graph import circle_from_graph
 from content.problems.circle_geometry_angle_chase import (
@@ -334,6 +335,7 @@ from worksheets.templates.analytic_geometry import (
     template_analytic_geometry_srt,
     template_analytic_geometry_triangle,
     template_angle_between_lines,
+    template_circle_diameter_tangent,
     template_circle_equation,
     template_circle_tangent,
     template_circle_tangent_chain,
@@ -1098,6 +1100,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     analytic_geometry_acd.id: WorksheetEntry(
         problem=analytic_geometry_acd,
         template=template_analytic_geometry_acd,
+    ),
+    circle_diameter_tangent.id: WorksheetEntry(
+        problem=circle_diameter_tangent,
+        template=template_circle_diameter_tangent,
     ),
     circle_tangent_chain.id: WorksheetEntry(
         problem=circle_tangent_chain,

@@ -3061,16 +3061,22 @@ _MJ2026_P2 = PaperSpec(
             problem_id="angle_between_lines",
             auto_marks=3,
         ),
-        # Question 4. 4.5 alone: the tangent at the end of a diameter, as a tangent
-        # at a given point. 4.1 (the centre, written down), 4.2 (a show-that), 4.3
-        # and 4.4 (read off the figure), 4.6 (the common chord of two circles) and
-        # 4.7 (the effect of a constant on the radius) are out.
+        # Question 4 whole — a COMPOUND from circle_diameter_tangent. STAND-IN
+        # (given): 4.2 shows T is a given point; ours asks for T, the same working.
         PaperSlot(
-            "4.5",
-            5,
-            "tangent to a circle at a given point",
-            problem_id="circle_tangent",
-            auto_marks=3,
+            "4",
+            22,
+            "circle — centre, a line's two points, diameter, tangent, common chord",
+            problem_id="circle_diameter_tangent",
+            parts=(
+                PartPick("centre", 2, "1"),
+                PartPick("T", 4, "2"),
+                PartPick("V", 2, "3"),
+                PartPick("grad_TR", 2, "4"),
+                PartPick("tangent", 5, "5"),
+                PartPick("chord", 6, "6"),
+                PartPick("k_effect", 1, "7"),
+            ),
         ),
         # Question 5. 5.1.1 — derive one compound-angle expansion from another
         # (hand-marked static pool). 5.1.2 (an equation that folds back into a
