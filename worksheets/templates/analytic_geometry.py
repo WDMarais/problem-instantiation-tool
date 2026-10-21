@@ -12,6 +12,7 @@ import sympy
 
 from content.problems.analytic_geometry_acd import problem as analytic_geometry_acd
 from content.problems.analytic_geometry_srt import problem as analytic_geometry_srt
+from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_tangent_chain import problem as circle_tangent_chain
 from render.cartesian import (
     CartesianScene,
@@ -36,6 +37,7 @@ from worksheets.templates._line_steps import (
     length_memo,
     line_memo,
     line_rhs,
+    midpoint_memo,
     on_line_memo,
     perpendicular_memo,
 )
@@ -660,6 +662,290 @@ CIRCLE_CHAIN_PARTS = (
     PartSpec("S", _circle_chain_s, default_marks=3),
     PartSpec("S_inside", _circle_chain_s_inside, default_marks=3),
     PartSpec("ETM", _circle_chain_etm, default_marks=5),
+)
+
+
+def _diameter_tangent_scene(params: dict) -> str:
+    """Schematic diagram for the circle-and-diameter compound: the circle about
+    M, the line through T and V produced to S, the diameter TR, the tangent RS
+    and the chord VR. Points by letter only; O is in view so the axes show."""
+    a, b, r = params["a"], params["b"], params["r"]
+    pts = {
+        "M": (a, b),
+        "T": (params["T_x"], params["T_y"]),
+        "V": (params["V_x"], params["V_y"]),
+        "R": (params["R_x"], params["R_y"]),
+        "S": (params["S_x"], params["S_y"]),
+    }
+    pts = {k: (float(x), float(y)) for k, (x, y) in pts.items()}
+    xs = [a - r, a + r, 0.0] + [x for x, _ in pts.values()]
+    ys = [b - r, b + r, 0.0] + [y for _, y in pts.values()]
+    padx = max((max(xs) - min(xs)) * 0.1, 1.0)
+    pady = max((max(ys) - min(ys)) * 0.1, 1.0)
+    t, v, rr, s = pts["T"], pts["V"], pts["R"], pts["S"]
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Circle(float(a), float(b), float(r), color=_AG_TRI_COLOR),
+            Polyline(points=(t, v, s) if _between(t, v, s) else (t, s, v)),
+            Polyline(points=(t, rr)),  # the diameter TMR
+            Polyline(points=(rr, s), color=_AG_PERP_COLOR),  # the tangent SR
+            Polyline(points=(v, rr)),
+            *(ScenePoint(x, y, label=k) for k, (x, y) in pts.items()),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=456, height=370)
+
+
+def _between(p, q, s) -> bool:
+    """Whether q lies between p and s on their line."""
+    return min(p[0], s[0]) <= q[0] <= max(p[0], s[0])
+
+
+def template_circle_diameter_tangent(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May P2 Q4: one circle, a line cutting
+    it at T and V, the diameter TMR and the tangent at R drive the centre, T, V,
+    the gradient of TR and the tangent; a second circle on a diameter AC gives
+    the common chord; a constant k in the equation, the effect on the circle."""
+    v = _diameter_tangent_values(params)
+    order = "<" if v.t_left else ">"
+    return ProblemCard(
+        instruction=(
+            rf"$M$ is the centre of the circle ${_shift_sq('x', v.a)} + "
+            rf"{_shift_sq('y', v.b)} = {v.r**2}$. $TMR$ is a diameter and $SR$ is "
+            r"the tangent to the circle at $R$. The line $ST$, with equation "
+            rf"$y = {line_rhs(v.line_m, v.line_c)}$, cuts the circle at $T$ and "
+            rf"again at $V$, with $x_T {order} x_V$. $VR$ is drawn."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            DIAMETER_TANGENT_PARTS, circle_diameter_tangent, v, detail
+        ),
+        graph_svg=_diameter_tangent_scene(params),
+    )
+
+
+@dataclass(frozen=True)
+class _DiameterTangentValues:
+    """The values the circle-and-diameter stem shares with its parts."""
+
+    a: int  # M = (a; b), the centre
+    b: int
+    r: int
+    line_m: sympy.Integer  # the line ST: y = line_m·x + line_c
+    line_c: sympy.Integer
+    t_left: bool  # x_T < x_V
+    t: tuple[int, int]
+    v: tuple[int, int]
+    grad_tr: sympy.Rational
+    rr: tuple[int, int]  # R, the far end of the diameter
+    tangent_m: sympy.Rational
+    tangent_c: sympy.Rational
+    A: tuple[int, int]  # the second circle's diameter AC
+    C: tuple[int, int]
+    chord_m: sympy.Rational
+    chord_c: sympy.Rational
+    k_sign: int  # +k (smaller) or −k (larger) on the left
+
+
+def _shift_sq(var: str, a: int) -> str:
+    """(x − a)² as written: '(x - 3)^2', '(y + 2)^2', 'x^2'."""
+    return rf"({var} {_signed(-a)})^2" if a else rf"{var}^2"
+
+
+def _diameter_tangent_values(params: dict) -> _DiameterTangentValues:
+    return _DiameterTangentValues(
+        a=params["a"],
+        b=params["b"],
+        r=params["r"],
+        line_m=params["line_m"],
+        line_c=params["line_c"],
+        t_left=params["t_left"],
+        t=(params["T_x"], params["T_y"]),
+        v=(params["V_x"], params["V_y"]),
+        grad_tr=params["grad_TR"],
+        rr=(params["R_x"], params["R_y"]),
+        tangent_m=params["tangent_m"],
+        tangent_c=params["tangent_c"],
+        A=tuple(params["A"]),
+        C=tuple(params["C"]),
+        chord_m=params["chord_m"],
+        chord_c=params["chord_c"],
+        k_sign=params["k_sign"],
+    )
+
+
+def _dt_centre(v: _DiameterTangentValues) -> PartText:
+    return PartText(
+        r"Write down the coordinates of $M$, the centre of the circle.",
+        [rf"M({v.a};{v.b})"],
+    )
+
+
+def _poly_tex(coeffs) -> str:
+    """A polynomial in x from its coefficients, highest power first."""
+    deg = len(coeffs) - 1
+    terms = []
+    for i, k in enumerate(coeffs):
+        power = deg - i
+        if k == 0:
+            continue
+        body = {0: sympy.latex(abs(k)), 1: f"{_coef(abs(k))}x"}.get(
+            power, f"{_coef(abs(k))}x^{power}"
+        )
+        if not terms:
+            terms.append(f"-{body}" if k < 0 else body)
+        else:
+            terms.append(f"{'-' if k < 0 else '+'} {body}")
+    return " ".join(terms) or "0"
+
+
+def _dt_t(v: _DiameterTangentValues) -> PartText:
+    a, b, r, m, c = v.a, v.b, v.r, v.line_m, v.line_c
+    x = sympy.Symbol("x")
+    quad = sympy.Poly(sympy.expand((x - a) ** 2 + (m * x + c - b) ** 2 - r**2), x)
+    lead = quad.all_coeffs()[0]
+    monic = [k / lead for k in quad.all_coeffs()]
+    (tx, ty), vx = v.t, v.v[0]
+    steps = [
+        rf"{_shift_sq('x', a)} + ({line_rhs(m, c - b)})^2 = {r**2}",
+        rf"{_poly_tex(quad.all_coeffs())} = 0",
+    ]
+    if lead != 1:
+        steps.append(rf"{_poly_tex(monic)} = 0")
+    steps += [
+        rf"(x {_signed(-tx)})(x {_signed(-vx)}) = 0",
+        rf"x = {tx} \text{{ or }} x = {vx};\quad x_T {'<' if v.t_left else '>'} x_V "
+        rf"\Rightarrow x_T = {tx}",
+        on_line_memo("y_T", m, c, tx) + rf" \Rightarrow T({tx};{ty})",
+    ]
+    return PartText(r"Determine the coordinates of $T$.", steps)
+
+
+def _dt_v(v: _DiameterTangentValues) -> PartText:
+    (vx, vy), m, c = v.v, v.line_m, v.line_c
+    return PartText(
+        r"Write down the coordinates of $V$.",
+        [
+            rf"x_V = {vx}:\ " + on_line_memo("y_V", m, c, vx),
+            rf"V({vx};{vy})",
+        ],
+    )
+
+
+def _dt_grad_tr(v: _DiameterTangentValues) -> PartText:
+    return PartText(
+        r"Calculate the gradient of $TR$.",
+        [
+            rf"m_{{TR}} = m_{{TM}} = \frac{{{v.t[1]} - {_par(v.b)}}}"
+            rf"{{{v.t[0]} - {_par(v.a)}}}",
+            rf"m_{{TR}} = {sympy.latex(v.grad_tr)}",
+        ],
+    )
+
+
+def _dt_tangent(v: _DiameterTangentValues) -> PartText:
+    (tx, ty), (rx, ry) = v.t, v.rr
+    return PartText(
+        r"Determine the equation of $SR$, the tangent to the circle at $R$, in the "
+        r"form $y = mx + c$.",
+        [
+            rf"M \text{{ is the midpoint of }} TR:\ R = (2({v.a}) - {_par(tx)};\ "
+            rf"2({v.b}) - {_par(ty)}) = ({rx};{ry})",
+            rf"m_{{SR}} = -\frac{{1}}{{m_{{TR}}}} = {sympy.latex(v.tangent_m)}"
+            r"\quad (\text{tangent} \perp \text{radius})",
+            intercept_memo(v.tangent_m, v.rr),
+            line_memo("SR", v.tangent_m, v.tangent_c),
+        ],
+    )
+
+
+def _expanded(D, E, F) -> str:
+    """x² + Dx + y² + Ey + F as written."""
+    out = "x^2"
+    if D:
+        out += rf" {'-' if D < 0 else '+'} {_coef(abs(D))}x"
+    out += " + y^2"
+    if E:
+        out += rf" {'-' if E < 0 else '+'} {_coef(abs(E))}y"
+    if F:
+        out += rf" {_signed(F)}"
+    return out
+
+
+def _linear_xy(p, q, g) -> str:
+    """px + qy + g as written, zero terms dropped."""
+    terms = [(p, "x"), (q, "y"), (g, "")]
+    out = ""
+    for k, var in terms:
+        if k == 0:
+            continue
+        body = f"{_coef(abs(k))}{var}" if var else f"{abs(k)}"
+        sign = "-" if k < 0 else "+"
+        out += f"{sign} {body} " if out else f"{'-' if k < 0 else ''}{body} "
+    return out.strip()
+
+
+def _dt_chord(v: _DiameterTangentValues) -> PartText:
+    a, b, r, A, C = v.a, v.b, v.r, v.A, v.C
+    D, E, F = -2 * a, -2 * b, a * a + b * b - r * r
+    P, Q, G = -(A[0] + C[0]), -(A[1] + C[1]), A[0] * C[0] + A[1] * C[1]
+    first, second = _expanded(D, E, F), _expanded(P, Q, G)
+    nx, ny = sympy.Rational(A[0] + C[0], 2), sympy.Rational(A[1] + C[1], 2)
+    rho_sq = sympy.Rational((A[0] - C[0]) ** 2 + (A[1] - C[1]) ** 2, 4)
+    return PartText(
+        rf"A second circle passes through $A({A[0]};{A[1]})$, $B(x;y)$ and "
+        rf"$C({C[0]};{C[1]})$, with $AC$ a diameter of it. It cuts the circle "
+        rf"${first} = 0$ at two points. Determine the equation of the line through "
+        r"these two points, in the form $y = mx + c$.",
+        [
+            midpoint_memo("N", A, C),
+            length_memo("AC", A, C),
+            rf"{_shift_sq('x', nx)} + {_shift_sq('y', ny)} = "
+            rf"\left(\frac{{AC}}{{2}}\right)^2 = {sympy.latex(rho_sq)}",
+            rf"{second} = 0",
+            rf"{second} = {first}",
+            rf"{_linear_xy(P - D, Q - E, G - F)} = 0",
+            line_memo(None, v.chord_m, v.chord_c),
+        ],
+    )
+
+
+def _dt_k_effect(v: _DiameterTangentValues) -> PartText:
+    r_sq, a, b = v.r**2, v.a, v.b
+    lhs = rf"{_shift_sq('x', a)} + {_shift_sq('y', b)}"
+    if v.k_sign > 0:
+        q = rf"${lhs} + k = {r_sq}$ with $0 < k < {r_sq}$"
+        steps = [
+            rf"{lhs} = {r_sq} - k,\quad 0 < {r_sq} - k < {r_sq}",
+            r"\text{the radius gets }\textbf{smaller}",
+        ]
+    else:
+        q = rf"${lhs} - k = {r_sq}$ with $k > 0$"
+        steps = [
+            rf"{lhs} = {r_sq} + k > {r_sq}",
+            r"\text{the radius gets }\textbf{larger}",
+        ]
+    return PartText(
+        rf"When the circle's equation becomes {q}, does the circle get larger or "
+        r"smaller?",
+        steps,
+    )
+
+
+DIAMETER_TANGENT_PARTS = (
+    PartSpec("centre", _dt_centre, default_marks=2),
+    PartSpec("T", _dt_t, default_marks=4),
+    PartSpec("V", _dt_v, default_marks=2),
+    PartSpec("grad_TR", _dt_grad_tr, default_marks=2),
+    PartSpec("tangent", _dt_tangent, default_marks=5),
+    PartSpec("chord", _dt_chord, default_marks=6),
+    PartSpec("k_effect", _dt_k_effect, default_marks=1),
 )
 
 
