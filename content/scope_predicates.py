@@ -32,6 +32,7 @@ from content.problems.arithmetic_sequence import (
 from content.problems.arithmetic_sequence import (
     nth_term_formula,
 )
+from content.problems.box_whisker_in_x import box_whisker_in_x
 from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_equation import circle_equation
 from content.problems.circle_tangent import circle_tangent
@@ -58,6 +59,7 @@ from content.problems.geometric_sequence import (
     from_two_terms as geo_seq_from_two_terms,
 )
 from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.grouped_ogive import grouped_ogive
 from content.problems.home_loan_term_total import home_loan_term_total
 from content.problems.hyperbola_and_line import LIMIT as _HL_LIMIT
 from content.problems.hyperbola_and_line import hyperbola_and_line
@@ -764,6 +766,50 @@ def home_loan_term_total_in_scope(instance: ProblemInstance) -> list[str]:
             f"Y = {p['years_on']} is not a whole year within the "
             f"{months:.2f}-month term"
         )
+    return reasons
+
+
+def grouped_ogive_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: classes of width 10 and their frequencies. The tutee names the
+    modal class, sums the cumulative column, draws the ogive and reads the median
+    at n/2. In scope when the classes are 10 wide inside 0–100, every frequency
+    is a positive whole number (so the ogive rises across every class) and one
+    class has the largest frequency."""
+    p = instance.params
+    bounds, freqs = p["bounds"], p["freqs"]
+    reasons: list[str] = []
+    if bounds[0] < 0 or bounds[-1] > 100:
+        reasons.append(f"classes run {bounds[0]}–{bounds[-1]}, outside 0–100")
+    if any(b - a != 10 for a, b in zip(bounds, bounds[1:])):
+        reasons.append("the classes are not all 10 wide")
+    if any(not isinstance(f, int) or f < 1 for f in freqs):
+        reasons.append(f"a frequency in {freqs} is not a positive whole number")
+    elif freqs.count(max(freqs)) != 1:
+        reasons.append(f"two classes share the largest frequency {max(freqs)}")
+    return reasons
+
+
+def box_whisker_in_x_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the minimum, quartiles and median as expressions in x, the
+    maximum as a number, and the IQR. The tutee solves Q₃ − Q₁ = IQR for x and
+    substitutes. In scope when that equation has one solution, a whole number,
+    and at it the five values are whole percentages, in order, inside 0–100."""
+    p = instance.params
+    x = sympy.Symbol("x")
+    exprs = {k: (c * x + e) / d for k, (c, e, d) in p["coeffs"].items()}
+    reasons: list[str] = []
+    sols = sympy.solve(sympy.Eq(exprs["q3"] - exprs["q1"], p["iqr"]), x)
+    if len(sols) != 1 or not sols[0].is_integer:
+        reasons.append(f"Q₃ − Q₁ = {p['iqr']} does not give one whole x: {sols}")
+        return reasons
+    five = [exprs[k].subs(x, sols[0]) for k in ("min", "q1", "median", "q3")]
+    five.append(p["maximum"])
+    if not all(sympy.sympify(v).is_integer for v in five):
+        reasons.append(f"the five values {five} are not all whole percentages")
+    elif not (0 <= five[0] and five[-1] <= 100):
+        reasons.append(f"the five values {five} leave 0–100")
+    elif any(b <= a for a, b in zip(five, five[1:])):
+        reasons.append(f"the five values {five} are not in order")
     return reasons
 
 
@@ -2172,6 +2218,8 @@ def parabola_and_exponential_in_scope(instance: ProblemInstance) -> list[str]:
 
 # problem_id → its Problem object (drives the sweep registry)
 PROBLEMS = {
+    box_whisker_in_x.id: box_whisker_in_x,
+    grouped_ogive.id: grouped_ogive,
     circle_diameter_tangent.id: circle_diameter_tangent,
     monic_factorise.id: monic_factorise,
     quadratic_factor.id: quadratic_factor,
@@ -2232,6 +2280,8 @@ PROBLEMS = {
 
 # problem_id → its in-scope predicate
 PREDICATES = {
+    box_whisker_in_x.id: box_whisker_in_x_in_scope,
+    grouped_ogive.id: grouped_ogive_in_scope,
     circle_diameter_tangent.id: circle_diameter_tangent_in_scope,
     monic_factorise.id: monic_factorise_in_scope,
     quadratic_factor.id: quadratic_factor_in_scope,
