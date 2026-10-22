@@ -90,7 +90,8 @@ def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
         ],
         "x_domain_deg": [dl, du],
     }
-    svg = render_trig_graph(graph, highlight_x=(lo, hi))
+    # no band over (lo, hi): shading the interval on the question's graph is the answer
+    svg = render_trig_graph(graph)
     steps = [
         (
             rf"f \text{{ is maximum at }} x={lo}^\circ "
