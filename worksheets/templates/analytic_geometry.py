@@ -14,6 +14,8 @@ from content.problems.analytic_geometry_acd import problem as analytic_geometry_
 from content.problems.analytic_geometry_srt import problem as analytic_geometry_srt
 from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_tangent_chain import problem as circle_tangent_chain
+from content.problems.parallel_lines_circle import parallel_lines_circle
+from content.steps import lines
 from render.cartesian import (
     CartesianScene,
     Circle,
@@ -946,6 +948,199 @@ DIAMETER_TANGENT_PARTS = (
     PartSpec("tangent", _dt_tangent, default_marks=5),
     PartSpec("chord", _dt_chord, default_marks=6),
     PartSpec("k_effect", _dt_k_effect, default_marks=1),
+)
+
+
+def _pt(p) -> str:
+    """(x;y) as LaTeX, fractions and all."""
+    return rf"({sympy.latex(p[0])};{sympy.latex(p[1])})"
+
+
+def _parallel_scene(params: dict) -> str:
+    """Schematic diagram for the parallel-lines compound: AS produced past S, LF
+    from L (past G) to F, AE and SF. Points by letter only; O is in view so the
+    axes show."""
+    A, (bx, by), S = params["A"], params["B"], params["S"]
+    c, f, g, t = params["c"], params["f"], params["G_x"], params["T_x"]
+    E = (params["E_x"], params["E_y"])
+    L = (g + (g - E[0]) / 2, params["lf_m"] * (g + (g - E[0]) / 2) + f)
+    s_far = (S[0] + (S[0] - A[0]) / 8, S[1] + (S[1] - A[1]) / 8)
+    pts = {
+        "A": A,
+        "B": (bx, by),
+        "C": (0, c),
+        "S": S,
+        "L": L,
+        "G": (g, 0),
+        "T": (t, 0),
+        "E": E,
+        "F": (0, f),
+    }
+    pts = {k: (float(x), float(y)) for k, (x, y) in pts.items()}
+    far = (float(s_far[0]), float(s_far[1]))
+    xs = [0.0, far[0]] + [x for x, _ in pts.values()]
+    ys = [0.0, far[1]] + [y for _, y in pts.values()]
+    padx = max((max(xs) - min(xs)) * 0.1, 1.0)
+    pady = max((max(ys) - min(ys)) * 0.1, 1.0)
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Polyline(points=(pts["A"], far), color=_AG_TRI_COLOR),  # AS
+            Polyline(points=(pts["L"], pts["F"]), color=_AG_TRI_COLOR),  # LF
+            Polyline(points=(pts["A"], pts["E"])),
+            Polyline(points=(pts["S"], pts["F"]), color=_AG_PERP_COLOR),
+            *(ScenePoint(x, y, label=k) for k, (x, y) in pts.items()),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=456, height=370)
+
+
+def template_parallel_lines_circle(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May P2 Q3: AS through C with B the
+    midpoint of AC, LF parallel to it through F, AE meeting LF at E, the circle
+    through C, S and F, and the angle AEG."""
+    v = _parallel_values(params)
+    return ProblemCard(
+        instruction=(
+            rf"$AS$ meets the $y$-axis at $C(0;{v.c})$, and $B{_pt(v.B)}$ is the "
+            rf"midpoint of $AC$. $F$ is the point $(0;{v.f})$. $LF$ is parallel to "
+            r"$AS$ and meets the $x$-axis at $G$. $E$ lies on $LF$, and the equation "
+            rf"of $AE$ is $y = {line_rhs(v.ae_m, v.ae_c)}$. $AE$ meets the $x$-axis "
+            r"at $T$. $SF$ is drawn."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(PARALLEL_PARTS, parallel_lines_circle, v, detail),
+        graph_svg=_parallel_scene(params),
+    )
+
+
+@dataclass(frozen=True)
+class _ParallelValues:
+    """The values the parallel-lines stem shares with its parts."""
+
+    c: int  # C = (0; c)
+    f: int  # F = (0; f)
+    B: tuple[int, int]
+    A: tuple[int, int]
+    m: sympy.Rational  # AS and LF
+    ae_m: sympy.Rational  # AE: y = ae_m·x + ae_c
+    ae_c: sympy.Rational
+    E: tuple[int, int]
+    S: tuple[sympy.Rational, sympy.Rational]
+    m_fs: sympy.Rational
+    circle_k: sympy.Rational  # the centre (0; k)
+    r_sq: sympy.Rational
+    angle: float  # ∠AEG
+
+
+def _parallel_values(params: dict) -> _ParallelValues:
+    return _ParallelValues(
+        c=params["c"],
+        f=params["f"],
+        B=tuple(params["B"]),
+        A=tuple(params["A"]),
+        m=params["m_AS"],
+        ae_m=params["ae_m"],
+        ae_c=params["ae_c"],
+        E=(params["E_x"], params["E_y"]),
+        S=tuple(params["S"]),
+        m_fs=params["m_FS"],
+        circle_k=params["circle_k"],
+        r_sq=params["r_sq"],
+        angle=params["angle_AEG"],
+    )
+
+
+def _pl_a(v: _ParallelValues) -> PartText:
+    (bx, by), (ax, ay) = v.B, v.A
+    return PartText(
+        r"Calculate the coordinates of $A$.",
+        [
+            rf"\frac{{x_A + 0}}{{2}} = {bx} \Rightarrow x_A = {ax}",
+            rf"\frac{{y_A + {_par(v.c)}}}{{2}} = {by} \Rightarrow y_A = {ay}",
+            rf"A({ax};{ay})",
+        ],
+    )
+
+
+def _pl_lf(v: _ParallelValues) -> PartText:
+    return PartText(
+        r"Determine the equation of $LF$.",
+        [
+            gradient_memo("AS", v.B, (0, v.c)),
+            rf"m_{{LF}} = m_{{AS}} = {sympy.latex(v.m)}\quad (LF \parallel AS)",
+            rf"c = {v.f}\ (F \text{{ on the }} y\text{{-axis}}):\ "
+            + line_memo("LF", v.m, v.f),
+        ],
+    )
+
+
+def _pl_e(v: _ParallelValues) -> PartText:
+    ex, ey = v.E
+    return PartText(
+        r"Calculate the coordinates of $E$.",
+        [
+            rf"{line_rhs(v.ae_m, v.ae_c)} = {line_rhs(v.m, v.f)}",
+            rf"{_coef(v.ae_m - v.m)}x = {sympy.latex(v.f - v.ae_c)} "
+            rf"\Rightarrow x_E = {ex}",
+            on_line_memo("y_E", v.m, v.f, ex) + rf" \Rightarrow E({ex};{ey})",
+        ],
+    )
+
+
+def _pl_circle(v: _ParallelValues) -> PartText:
+    C, F = (0, v.c), (0, v.f)
+    r = sympy.sqrt(v.r_sq)
+    return PartText(
+        rf"Given that $S{_pt(v.S)}$, determine the equation of the circle that "
+        r"passes through $C$, $S$ and $F$.",
+        [
+            rf"m_{{FS}} = \frac{{{sympy.latex(v.S[1])} - {_par(v.f)}}}"
+            rf"{{{sympy.latex(v.S[0])} - 0}} = {sympy.latex(v.m_fs)}",
+            rf"m_{{AS}} \times m_{{FS}} = ({sympy.latex(v.m)})"
+            rf"({sympy.latex(v.m_fs)}) = -1 \Rightarrow \hat{{CSF}} = 90^\circ",
+            r"CF \text{ is a diameter}\quad (\text{converse } \angle \text{ in "
+            r"semicircle})",
+            midpoint_memo(r"\text{centre}", C, F)
+            + rf",\quad r = \frac{{CF}}{{2}} = {sympy.latex(r)}",
+            rf"x^2 + {_shift_sq('y', v.circle_k)} = {sympy.latex(v.r_sq)}",
+        ],
+    )
+
+
+def _pl_angle(v: _ParallelValues) -> PartText:
+    t_ae = round(lines.inclination(v.ae_m), 2)
+    t_lf = round(lines.inclination(v.m), 2)
+    hi, lo = (
+        (r"\theta_{LF}", r"\theta_{AE}")
+        if t_lf > t_ae
+        else (
+            r"\theta_{AE}",
+            r"\theta_{LF}",
+        )
+    )
+    return PartText(
+        r"Calculate the size of $\hat{AEG}$.",
+        [
+            *inclination_memo(v.ae_m, "m_{AE}", r"\theta_{AE}"),
+            *inclination_memo(v.m, "m_{LF}", r"\theta_{LF}"),
+            rf"\hat{{AEG}} = {hi} - {lo} = {max(t_ae, t_lf)}^\circ - "
+            rf"{min(t_ae, t_lf)}^\circ = {v.angle}^\circ",
+        ],
+    )
+
+
+PARALLEL_PARTS = (
+    PartSpec("A", _pl_a, default_marks=3),
+    PartSpec("LF", _pl_lf, default_marks=3),
+    PartSpec("E", _pl_e, default_marks=3),
+    PartSpec("circle", _pl_circle, default_marks=5),
+    PartSpec("angle", _pl_angle, default_marks=4),
 )
 
 

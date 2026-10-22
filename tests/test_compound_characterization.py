@@ -52,6 +52,7 @@ COMPOUND_IDS = (
     "home_loan_term_total",
     "arith_series_term_sum_sigma",
     "circle_diameter_tangent",
+    "parallel_lines_circle",
     "grouped_ogive",
     "cubic_double_root",
     "cubic_level_model",
