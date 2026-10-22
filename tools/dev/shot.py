@@ -1,0 +1,127 @@
+"""
+Screenshots for checking a page by eye, through Playwright's headless Chromium
+(the project dependency; `uv run playwright install --only-shell chromium` once
+per Playwright upgrade).
+
+    uv run python tools/dev/shot.py question /paper/2026_mj_p2?seed=4 q3 out.png
+    uv run python tools/dev/shot.py label /paper/2026_mj_p2?seed=4 3.4 out.png \
+        --tab memo --height 900
+    uv run python tools/dev/shot.py svg parallel_lines_circle out.png --seeds 0 1 2
+
+- **question**: the question tab ``QID`` of a paper page (clicked in its nav), the
+  tab's element only;
+- **label**: the full page clipped from just above the first element whose whole
+  text is ``LABEL`` (a part number such as 3.4), on the paper or a nav tab;
+- **svg**: the template diagrams (``card.graph_svg``) of a problem for a few
+  seeds, side by side; no server needed.
+
+A URL starting with "/" goes to the local dev server (tools/dev/server.sh).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+BASE = "http://localhost:8790"
+
+
+class LabelNotFoundError(LookupError):
+    """No visible element on the page has exactly the asked text."""
+
+
+def _url(u: str) -> str:
+    return BASE + u if u.startswith("/") else u
+
+
+def _open_tab(page, tab: str) -> None:
+    page.click(f'.qnav a[data-target="{tab}"]')
+    page.wait_for_timeout(300)
+
+
+def question(page, url: str, qid: str, out: str) -> None:
+    page.set_viewport_size({"width": 900, "height": 1300})
+    page.goto(_url(url))
+    page.wait_for_timeout(600)
+    _open_tab(page, qid)
+    page.locator(f"#{qid}").screenshot(path=out)
+
+
+_FIND = """(lab) => {
+  const els = [...document.querySelectorAll('*')].filter(
+    e => e.offsetParent && e.children.length === 0 && e.textContent.trim() === lab);
+  return els.length ? els[0].getBoundingClientRect().top + window.scrollY : -1;
+}"""
+
+
+def label(page, url: str, lab: str, out: str, tab: str, height: int) -> None:
+    page.set_viewport_size({"width": 1200, "height": 1400})
+    page.goto(_url(url))
+    page.wait_for_timeout(600)
+    if tab != "paper":
+        _open_tab(page, tab)
+    y = page.evaluate(_FIND, lab)
+    if y < 0:
+        raise LabelNotFoundError(f"no visible element reads exactly {lab!r}")
+    clip = {"x": 0, "y": max(0, y - 120), "width": 1200, "height": height}
+    page.screenshot(path=out, full_page=True, clip=clip)
+
+
+def svg(page, problem_id: str, out: str, seeds: list[int]) -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from problem_instantiation_tool.engine import Engine
+    from problem_instantiation_tool.registry import InMemoryRegistry
+    from worksheets.generate import PROBLEMS
+
+    entry = PROBLEMS[problem_id]
+    eng = Engine(registry=InMemoryRegistry({problem_id: entry.problem}))
+    cells = "".join(
+        "<div style='display:inline-block;margin:4px;border:1px solid #ccc'>"
+        f"<b>seed {s}</b>"
+        f"{entry.template(eng.instantiate(problem_id, seed=s).params).graph_svg}"
+        "</div>"
+        for s in seeds
+    )
+    page.set_viewport_size({"width": 1440, "height": 800})
+    page.set_content(f"<body style='background:#fff;margin:0'>{cells}</body>")
+    page.screenshot(path=out, full_page=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    q = sub.add_parser("question")
+    q.add_argument("url")
+    q.add_argument("qid")
+    q.add_argument("out")
+    lb = sub.add_parser("label")
+    lb.add_argument("url")
+    lb.add_argument("label")
+    lb.add_argument("out")
+    lb.add_argument("--tab", default="paper", help="'paper' or a nav tab (memo, q3)")
+    lb.add_argument("--height", type=int, default=900)
+    sv = sub.add_parser("svg")
+    sv.add_argument("problem_id")
+    sv.add_argument("out")
+    sv.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 5, 8])
+    a = ap.parse_args()
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        try:
+            if a.cmd == "question":
+                question(page, a.url, a.qid, a.out)
+            elif a.cmd == "label":
+                label(page, a.url, a.label, a.out, a.tab, a.height)
+            else:
+                svg(page, a.problem_id, a.out, a.seeds)
+        finally:
+            browser.close()
+    print(a.out)
+
+
+if __name__ == "__main__":
+    main()
