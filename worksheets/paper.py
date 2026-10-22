@@ -3045,39 +3045,19 @@ _MJ2026_P2 = PaperSpec(
             auto_marks=2,
         ),
         #
-        # Question 3. 3.1 (an endpoint from the midpoint) is out.
+        # Question 3 whole — a COMPOUND from parallel_lines_circle.
         PaperSlot(
-            "3.2",
-            3,
-            "line through a point parallel to a given line",
-            problem_id="line_equation",
-        ),
-        # STAND-IN (given): the source's E is where two lines of the figure meet;
-        # ours prints the two equations as a system. Equating them is the hand mark.
-        PaperSlot(
-            "3.3",
-            3,
-            "where two lines meet",
-            problem_id="simultaneous_2x2",
-            auto_marks=2,
-        ),
-        # STAND-IN (given): the source asks the circle through three points; ours
-        # stops at its centre. The radius and the equation are the hand marks.
-        PaperSlot(
-            "3.4",
-            5,
-            "the point equidistant from three points",
-            problem_id="circumcentre",
-            auto_marks=2,
-        ),
-        # STAND-IN (given): the source's angle sits in a triangle of the figure; ours
-        # is the angle between two lines from their inclinations, the same method.
-        PaperSlot(
-            "3.5",
-            4,
-            "angle between two lines from their inclinations",
-            problem_id="angle_between_lines",
-            auto_marks=3,
+            "3",
+            18,
+            "midpoint, parallel line, two lines meeting, circle on a diameter, angle",
+            problem_id="parallel_lines_circle",
+            parts=(
+                PartPick("A", 3, "1"),
+                PartPick("LF", 3, "2"),
+                PartPick("E", 3, "3"),
+                PartPick("circle", 5, "4"),
+                PartPick("angle", 4, "5"),
+            ),
         ),
         # Question 4 whole — a COMPOUND from circle_diameter_tangent. STAND-IN
         # (given): 4.2 shows T is a given point; ours asks for T, the same working.

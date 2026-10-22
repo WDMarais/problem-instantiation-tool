@@ -191,6 +191,7 @@ from content.problems.parabola_and_line import parabola_and_line
 from content.problems.parabola_from_graph import parabola_from_graph
 from content.problems.parabola_from_turning_point import parabola_from_turning_point
 from content.problems.parabola_properties import parabola_properties
+from content.problems.parallel_lines_circle import parallel_lines_circle
 from content.problems.parallelogram_angles import (
     parallelogram_alternate,
     parallelogram_cointerior,
@@ -344,6 +345,7 @@ from worksheets.templates.analytic_geometry import (
     template_circumcentre,
     template_inclination_angle,
     template_line_equation,
+    template_parallel_lines_circle,
     template_perpendicular_foot,
 )
 from worksheets.templates.calculus import (
@@ -1116,6 +1118,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     circle_diameter_tangent.id: WorksheetEntry(
         problem=circle_diameter_tangent,
         template=template_circle_diameter_tangent,
+    ),
+    parallel_lines_circle.id: WorksheetEntry(
+        problem=parallel_lines_circle,
+        template=template_parallel_lines_circle,
     ),
     circle_tangent_chain.id: WorksheetEntry(
         problem=circle_tangent_chain,
