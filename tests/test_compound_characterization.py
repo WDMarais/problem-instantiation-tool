@@ -16,6 +16,8 @@ their sub-part is metadata the refactor adds, not a change in what is graded.
 Regenerate (only when a change is *meant* to alter output, and say so):
 
     PYTHONPATH=. .venv/bin/python tests/test_compound_characterization.py --write
+
+or, to record only compounds the snapshot doesn't have yet (a new one), ``--add``.
 """
 
 from __future__ import annotations
@@ -201,9 +203,23 @@ def test_paper_matches_snapshot(name, snapshot):
         assert got[seed] == want[seed], f"{name} seed {seed}"
 
 
+def _add_new() -> list[str]:
+    """Record the compounds the snapshot lacks; every existing record stays as it
+    was, so a new compound can't quietly re-pin an old one."""
+    snap = json.loads(SNAPSHOT.read_text())
+    new = [pid for pid in COMPOUND_IDS if pid not in snap["compounds"]]
+    for pid in new:
+        snap["compounds"][pid] = _collect_compound(pid)
+    SNAPSHOT.write_text(json.dumps(snap, indent=1, sort_keys=True) + "\n")
+    return new
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--add"]:
+        print("added: " + (", ".join(_add_new()) or "nothing"))
+        sys.exit()
     if sys.argv[1:] != ["--write"]:
-        sys.exit(f"usage: {sys.argv[0]} --write")
+        sys.exit(f"usage: {sys.argv[0]} --write | --add")
     SNAPSHOT.parent.mkdir(exist_ok=True)
     SNAPSHOT.write_text(json.dumps(_collect(), indent=1, sort_keys=True) + "\n")
     print(f"wrote {SNAPSHOT} ({SNAPSHOT.stat().st_size // 1024} KiB)")
