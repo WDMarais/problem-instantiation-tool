@@ -17,7 +17,8 @@ Regenerate (only when a change is *meant* to alter output, and say so):
 
     PYTHONPATH=. .venv/bin/python tests/test_compound_characterization.py --write
 
-or, to record only compounds the snapshot doesn't have yet (a new one), ``--add``.
+or, to record only compounds the snapshot doesn't have yet (a new one), ``--add``;
+to re-pin only the named ones (a change meant for them alone), ``--repin ID ...``.
 """
 
 from __future__ import annotations
@@ -203,11 +204,15 @@ def test_paper_matches_snapshot(name, snapshot):
         assert got[seed] == want[seed], f"{name} seed {seed}"
 
 
-def _add_new() -> list[str]:
-    """Record the compounds the snapshot lacks; every existing record stays as it
-    was, so a new compound can't quietly re-pin an old one."""
+def _add(pids: list[str] | None = None) -> list[str]:
+    """Record the named compounds, or (by default) the ones the snapshot lacks;
+    every other record stays as it was, so one change can't quietly re-pin
+    another compound."""
     snap = json.loads(SNAPSHOT.read_text())
-    new = [pid for pid in COMPOUND_IDS if pid not in snap["compounds"]]
+    unknown = set(pids or ()) - set(COMPOUND_IDS)
+    if unknown:
+        sys.exit(f"not in COMPOUND_IDS: {', '.join(sorted(unknown))}")
+    new = pids or [pid for pid in COMPOUND_IDS if pid not in snap["compounds"]]
     for pid in new:
         snap["compounds"][pid] = _collect_compound(pid)
     SNAPSHOT.write_text(json.dumps(snap, indent=1, sort_keys=True) + "\n")
@@ -216,10 +221,13 @@ def _add_new() -> list[str]:
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--add"]:
-        print("added: " + (", ".join(_add_new()) or "nothing"))
+        print("added: " + (", ".join(_add()) or "nothing"))
+        sys.exit()
+    if sys.argv[1:2] == ["--repin"] and sys.argv[2:]:
+        print("re-pinned: " + ", ".join(_add(sys.argv[2:])))
         sys.exit()
     if sys.argv[1:] != ["--write"]:
-        sys.exit(f"usage: {sys.argv[0]} --write | --add")
+        sys.exit(f"usage: {sys.argv[0]} --write | --add | --repin ID ...")
     SNAPSHOT.parent.mkdir(exist_ok=True)
     SNAPSHOT.write_text(json.dumps(_collect(), indent=1, sort_keys=True) + "\n")
     print(f"wrote {SNAPSHOT} ({SNAPSHOT.stat().st_size // 1024} KiB)")

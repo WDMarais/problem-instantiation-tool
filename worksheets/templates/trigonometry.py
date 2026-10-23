@@ -647,7 +647,7 @@ def _st_sketch(v: _SinTanValues) -> PartText:
         rf"${_DOMAIN}$.",
         [
             r"\text{asymptotes } x = -90^\circ \text{ and } x = 90^\circ",
-            r"x\text{-intercepts } -180^\circ,\ 0^\circ,\ 180^\circ",
+            r"x\text{-intercepts } {-180^\circ},\ 0^\circ,\ 180^\circ",
             rf"\text{{through }} (45^\circ;\ {v.k}) "
             rf"\text{{ and }} (-45^\circ;\ {-v.k})",
         ],
