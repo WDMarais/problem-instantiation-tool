@@ -3102,15 +3102,23 @@ _MJ2026_P2 = PaperSpec(
             problem_id="trig_simplify_reduce",
             auto_marks=3,
         ),
-        # Question 7. STAND-IN (given): the source asks where 2sin(x − 45°) has
-        # f′ ≥ 0, i.e. is increasing; ours asks where an unshifted a·sin x is
-        # decreasing. 7.1 (amplitude), and 7.3–7.6 (a tan graph sketched, then read
-        # with f) are out.
+        # Question 7 — sinusoid_and_tan, built for it (2026-10-23): the whole
+        # question. f is sin or cos, shifted by a multiple of 15°, either sign; 7.2
+        # asks f′ ≥ 0 or ≤ 0, and 7.6 shifts g left or right. 7.3 (the sketch of g)
+        # is hand-marked; its memo draws both graphs.
         PaperSlot(
-            "7.2",
-            2,
-            "trig graph — the interval where f is increasing or decreasing",
-            problem_id="trig_graph_decreasing",
+            "7",
+            10,
+            "trig graphs — a shifted sinusoid, a tan sketch, crossings, asymptotes",
+            problem_id="sinusoid_and_tan",
+            parts=(
+                PartPick("amplitude", suffix="1"),
+                PartPick("deriv", suffix="2"),
+                PartPick("sketch", suffix="3"),
+                PartPick("diff", suffix="4"),
+                PartPick("count", suffix="5"),
+                PartPick("asymptotes", suffix="6"),
+            ),
         ),
         # Question 8 is out: 8.1 is the sine-rule proof, which no pool holds, and
         # 8.2 two show-thats in a 3-D figure with a symbolic answer.

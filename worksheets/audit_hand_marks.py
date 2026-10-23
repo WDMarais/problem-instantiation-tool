@@ -90,6 +90,11 @@ _REVIEWED: dict[str, Verdict] = {
         work="explain why an intercept at x = 0 is meaningless in the context; "
         "prose, with no value for a verifier to hold",
     ),
+    "2026_mj_p2 7.3": Verdict(
+        hollow=False,
+        work="draw k·tan x on f's axes: asymptotes at ±90°, intercepts at 0° and "
+        "±180°, through (±45°; ±k); the memo draws both graphs to mark against",
+    ),
     # ── show-thats: the result is printed in the question, so it is never graded ──
     "2025_mj_p1 9.1": Verdict(
         hollow=False,

@@ -254,6 +254,7 @@ from content.problems.series import (
 from content.problems.series import (
     sigma_evaluate as arith_series_sigma,
 )
+from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.slow_clock_series import slow_clock_series
 from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import problem as stats_grouped
@@ -485,6 +486,7 @@ from worksheets.templates.trigonometry import (
     template_rform_find_R,
     template_rform_match_coefficients,
     template_rform_solve,
+    template_sinusoid_and_tan,
     template_trig_3d_tower,
     template_trig_cast_ratios,
     template_trig_equation,
@@ -1101,6 +1103,10 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     trig_graph_analysis.id: WorksheetEntry(
         problem=trig_graph_analysis,
         template=template_trig_graph_analysis,
+    ),
+    sinusoid_and_tan.id: WorksheetEntry(
+        problem=sinusoid_and_tan,
+        template=template_sinusoid_and_tan,
     ),
     trig_sum_to_product.id: WorksheetEntry(
         problem=trig_sum_to_product,
