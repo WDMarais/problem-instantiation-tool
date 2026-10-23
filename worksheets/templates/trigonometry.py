@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.trig_3d_tower import problem as trig_3d_tower
 from content.problems.trig_given_ratio import trig_given_ratio
 from content.problems.trig_graph_analysis import trig_graph_analysis
@@ -517,6 +518,204 @@ TRIG_GRAPH_PARTS = (
         default_marks=2,
         suffix="5",
     ),
+)
+
+
+def _sinusoid_tan_graph(v: _SinTanValues, *, with_g: bool) -> str:
+    curves = [
+        {
+            "id": "f",
+            "func": v.fn,
+            "amplitude": v.a,
+            "period_deg": 360,
+            "phase_shift_deg": -v.p,
+            "offset": 0,
+        }
+    ]
+    if with_g:
+        curves.append(
+            {
+                "id": "g",
+                "func": "tan",
+                "amplitude": v.k,
+                "period_deg": 360,  # tan of the same angle: asymptotes at ±90°
+                "asymptotes": True,
+            }
+        )
+    graph = {"curves": curves, "x_domain_deg": [-180, 180]}
+    return render_trig_graph(graph, width=500, height=250)
+
+
+def template_sinusoid_and_tan(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the 2026 May/June P2 Q7: f = a·sin(x − p)
+    (or cos) is drawn; the student sketches g = k·tan x on the same axes, then
+    reads values, a solution count and a shifted tan's asymptotes off the pair.
+    The stem draws f alone; 3's memo draws both (the answer to the sketch)."""
+    v = _sinusoid_tan_values(params)
+    return ProblemCard(
+        instruction=(
+            rf"In the diagram, $f(x) = {v.f_latex}$ is drawn for "
+            r"$x \in [-180^\circ;\ 180^\circ]$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(SINUSOID_TAN_PARTS, sinusoid_and_tan, v, detail),
+        graph_svg=_sinusoid_tan_graph(v, with_g=False),
+    )
+
+
+@dataclass(frozen=True)
+class _SinTanValues:
+    """The values the sinusoid-and-tan stem shares with its parts."""
+
+    fn: str  # "sin" | "cos"
+    a: int  # f(x) = a·fn(x − p)
+    p: int
+    k: int  # g(x) = k·tan x
+    x0: int  # where 4 evaluates g − f
+    rel: str  # "ge" | "le": 2 asks f′(x) ≥ 0 or ≤ 0
+    shift: int  # h is g moved this many degrees right (left when negative)
+    f_latex: str
+    g_latex: str
+    deriv_intervals: list
+    turning_points: list
+    roots: list
+    g_x0: sympy.Expr
+    f_x0: sympy.Expr
+    diff: sympy.Expr
+    count: int
+    asym: tuple[int, int]
+
+
+def _sinusoid_tan_values(params: dict) -> _SinTanValues:
+    return _SinTanValues(
+        fn=params["fn"],
+        a=params["a"],
+        p=params["p"],
+        k=params["k"],
+        x0=params["x0"],
+        rel=params["rel"],
+        shift=params["shift"],
+        f_latex=params["f_latex"],
+        g_latex=params["g_latex"],
+        deriv_intervals=params["deriv_intervals"],
+        turning_points=params["turning_points"],
+        roots=params["roots"],
+        g_x0=params["g_x0"],
+        f_x0=params["f_x0"],
+        diff=params["answer_diff"],
+        count=int(params["answer_count"]),
+        asym=(int(params["answer_asym_1"]), int(params["answer_asym_2"])),
+    )
+
+
+_DOMAIN = r"x \in [-180^\circ;\ 180^\circ]"
+
+
+def _st_amplitude(v: _SinTanValues) -> PartText:
+    steps = [rf"\text{{amplitude}} = |{v.a}| = {abs(v.a)}"] if v.a < 0 else []
+    return PartText(
+        "Write down the amplitude of $f$.",
+        steps + [rf"\text{{amplitude}} = {abs(v.a)}"],
+    )
+
+
+def _st_deriv(v: _SinTanValues) -> PartText:
+    rel = r"\geq" if v.rel == "ge" else r"\leq"
+    trend = "increasing" if v.rel == "ge" else "decreasing"
+    turns = r",\quad ".join(
+        rf"\text{{{'max' if y > 0 else 'min'} at }} x = {x}^\circ"
+        for x, y in v.turning_points
+    )
+    answer = r"\ \cup\ ".join(
+        rf"[{lo}^\circ;\ {hi}^\circ]" for lo, hi in v.deriv_intervals
+    )
+    return PartText(
+        rf"Determine the values of $x$, in the interval ${_DOMAIN}$, for which "
+        rf"$f'(x) {rel} 0$.",
+        [
+            rf"f'(x) {rel} 0 \iff f \text{{ is {trend} (or stationary)}}",
+            turns,
+            rf"x \in {answer}",
+        ],
+    )
+
+
+def _st_sketch(v: _SinTanValues) -> PartText:
+    return PartText(
+        rf"On the same set of axes, draw the graph of $g(x) = {v.g_latex}$ for "
+        rf"${_DOMAIN}$.",
+        [
+            r"\text{asymptotes } x = -90^\circ \text{ and } x = 90^\circ",
+            r"x\text{-intercepts } -180^\circ,\ 0^\circ,\ 180^\circ",
+            rf"\text{{through }} (45^\circ;\ {v.k}) "
+            rf"\text{{ and }} (-45^\circ;\ {-v.k})",
+        ],
+        memo_svg=_sinusoid_tan_graph(v, with_g=True),
+    )
+
+
+def _st_diff(v: _SinTanValues) -> PartText:
+    x0 = v.x0
+    angle = x0 - v.p
+    sign = "-" if v.p > 0 else "+"
+    a_fn = rf"{_coef_tex(v.a)}\{v.fn}"
+    return PartText(
+        rf"Write down the value of $g({x0}^\circ) - f({x0}^\circ)$.",
+        [
+            rf"g({x0}^\circ) = {_coef_tex(v.k)}\tan({x0}^\circ) "
+            rf"= {sympy.latex(v.g_x0)}",
+            rf"f({x0}^\circ) = {a_fn}({x0}^\circ {sign} {abs(v.p)}^\circ) "
+            rf"= {a_fn}({angle}^\circ) = {sympy.latex(v.f_x0)}",
+            rf"g({x0}^\circ) - f({x0}^\circ) = {sympy.latex(v.diff)}",
+        ],
+    )
+
+
+def _st_count(v: _SinTanValues) -> PartText:
+    near = r",\ ".join(f"{round(r)}^\\circ" for r in v.roots)
+    return PartText(
+        r"How many solutions does the equation $g(x) - f(x) = 0$ have in the "
+        rf"interval ${_DOMAIN}$?",
+        [
+            r"g(x) = f(x) \text{ where the two graphs cross}",
+            rf"\text{{they cross near }} x \approx {near}",
+            rf"{v.count} \text{{ solutions}}",
+        ],
+    )
+
+
+def _st_asymptotes(v: _SinTanValues) -> PartText:
+    s = v.shift
+    way = "right" if s > 0 else "left"
+    lo, hi = v.asym
+    moved = rf"x = -90^\circ {'+' if s > 0 else '-'} {abs(s)}^\circ \text{{ and }} "
+    moved += rf"x = 90^\circ {'+' if s > 0 else '-'} {abs(s)}^\circ"
+    steps = [r"g \text{ has asymptotes } x = -90^\circ + k \cdot 180^\circ", moved]
+    if (lo, hi) != (-90 + s, 90 + s):
+        steps.append(
+            r"\text{one lies outside the interval: add or subtract } 180^\circ"
+        )
+    steps.append(rf"x = {lo}^\circ \quad \text{{and}} \quad x = {hi}^\circ")
+    return PartText(
+        rf"Graph $h$ is obtained when $g$ is translated ${abs(s)}^\circ$ to the "
+        rf"{way}. Write down the equations of the asymptotes of $h$ in the interval "
+        rf"${_DOMAIN}$.",
+        steps,
+    )
+
+
+def _coef_tex(c: int) -> str:
+    return {1: "", -1: "-"}.get(c, str(c))
+
+
+SINUSOID_TAN_PARTS = (
+    PartSpec("amplitude", _st_amplitude, default_marks=1),
+    PartSpec("deriv", _st_deriv, default_marks=2),
+    PartSpec("sketch", _st_sketch, default_marks=3),
+    PartSpec("diff", _st_diff, default_marks=1),
+    PartSpec("count", _st_count, default_marks=1),
+    PartSpec("asymptotes", _st_asymptotes, default_marks=2),
 )
 
 

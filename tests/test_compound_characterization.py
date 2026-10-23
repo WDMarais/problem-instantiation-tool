@@ -53,6 +53,7 @@ COMPOUND_IDS = (
     "arith_series_term_sum_sigma",
     "circle_diameter_tangent",
     "parallel_lines_circle",
+    "sinusoid_and_tan",
     "grouped_ogive",
     "cubic_double_root",
     "cubic_level_model",

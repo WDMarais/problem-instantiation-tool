@@ -99,6 +99,7 @@ from content.problems.quadratic_roots import problem as quadratic_factor
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
 from content.problems.rform_skills import rform_solve
 from content.problems.series import find_n_from_sum as arith_series_find_n
+from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.slow_clock_series import slow_clock_series
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
@@ -888,6 +889,51 @@ def parallel_lines_circle_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append("S is not on AS")
     elif sx == 0 or (sy - f) / sx * m != -1:
         reasons.append("FS is not perpendicular to AS")
+    return reasons
+
+
+def sinusoid_and_tan_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: f(x) = a·sin(x − p) or a·cos(x − p) drawn on [−180°; 180°], g(x)
+    = k·tan x to sketch, x₀ and a sideways shift s. The tutee reads the amplitude
+    and where f rises or falls, sketches g, evaluates g − f at x₀ by special
+    angles, counts crossings on the sketch, and moves g's asymptotes by s. In scope
+    when f is a true shift (p not a multiple of 90°), x₀ gives special-angle values,
+    the curves cross at clearly separate points without nearly touching, and h has
+    two asymptotes strictly inside the domain."""
+    p = instance.params
+    fn, a, ph, k, x0, s = p["fn"], p["a"], p["p"], p["k"], p["x0"], p["shift"]
+    reasons: list[str] = []
+    if ph % 90 == 0:
+        reasons.append(f"p = {ph}° turns f into an unshifted sin or cos")
+    if x0 % 45 != 0 or x0 % 180 == 90:
+        reasons.append(f"tan {x0}° is not 0 or ±1")
+    if (x0 - ph) % 30 != 0 and (x0 - ph) % 45 != 0:
+        reasons.append(f"{x0}° − {ph}° is not a special angle")
+    inside = [x for x in range(-179, 180) if (x - s) % 180 == 90]
+    if len(inside) != 2:
+        reasons.append(f"h has asymptotes {inside} inside the domain, not two")
+
+    def d(x):
+        t = math.radians(x - ph)
+        wave = math.sin(t) if fn == "sin" else math.cos(t)
+        return k * math.tan(math.radians(x)) - a * wave
+
+    roots: list[float] = []
+    for lo, hi in ((-180.0, -90.0), (-90.0, 90.0), (90.0, 180.0)):
+        xs = [lo + 0.013 + i * 0.05 for i in range(int((hi - lo) / 0.05) - 1)]
+        vs = [d(x) for x in xs]
+        for i in range(1, len(xs) - 1):
+            if (vs[i] > 0) != (vs[i + 1] > 0):
+                roots.append(xs[i])
+            elif (vs[i - 1] > 0) == (vs[i] > 0) and abs(vs[i]) <= min(
+                abs(vs[i - 1]), abs(vs[i + 1])
+            ):
+                if abs(vs[i]) < 0.2:
+                    reasons.append(f"g and f nearly touch near x = {xs[i]:.0f}°")
+    if any(r1 - r0 < 5 for r0, r1 in zip(roots, roots[1:])):
+        reasons.append("two crossings of g and f are too close to count on a sketch")
+    if len(roots) != int(p["answer_count"]):
+        reasons.append(f"g = f has {len(roots)} solutions, not {p['answer_count']}")
     return reasons
 
 
@@ -2263,6 +2309,7 @@ PROBLEMS = {
     grouped_ogive.id: grouped_ogive,
     circle_diameter_tangent.id: circle_diameter_tangent,
     parallel_lines_circle.id: parallel_lines_circle,
+    sinusoid_and_tan.id: sinusoid_and_tan,
     monic_factorise.id: monic_factorise,
     quadratic_factor.id: quadratic_factor,
     nth_term_formula.id: nth_term_formula,
@@ -2326,6 +2373,7 @@ PREDICATES = {
     grouped_ogive.id: grouped_ogive_in_scope,
     circle_diameter_tangent.id: circle_diameter_tangent_in_scope,
     parallel_lines_circle.id: parallel_lines_circle_in_scope,
+    sinusoid_and_tan.id: sinusoid_and_tan_in_scope,
     monic_factorise.id: monic_factorise_in_scope,
     quadratic_factor.id: quadratic_factor_in_scope,
     nth_term_formula.id: arith_nth_term_in_scope,

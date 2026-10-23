@@ -76,13 +76,57 @@ def _sample_curve(curve: dict, x_min: float, x_max: float) -> tuple:
     return tuple(pts), y_at(x_max)
 
 
+def tan_asymptotes(curve: dict, x_min: float, x_max: float) -> list[float]:
+    """The x (degrees) of a tan curve's vertical asymptotes on [x_min; x_max]:
+    where its angle is 90° + k·180°."""
+    period = float(curve["period_deg"])
+    phase = float(curve.get("phase_shift_deg", 0))
+    xs = []
+    k = math.floor((x_min * 360 / period + phase - 90) / 180) - 1
+    while True:
+        x = (90 + 180 * k - phase) * period / 360
+        if x > x_max + 1e-9:
+            return xs
+        if x >= x_min - 1e-9:
+            xs.append(x)
+        k += 1
+
+
+def _sample_tan(curve: dict, x_min: float, x_max: float, cap: float) -> tuple:
+    """A tan curve as one polyline broken (``None``) at each asymptote, its y held
+    to ±``cap`` so the off-window ends stay finite (the clip path trims them)."""
+    amp = float(curve["amplitude"])
+    period = float(curve["period_deg"])
+    phase = float(curve.get("phase_shift_deg", 0))
+    offset = float(curve.get("offset", 0))
+    cuts = [x_min, *tan_asymptotes(curve, x_min, x_max), x_max]
+    pts: list[tuple[float, float] | None] = []
+    for lo, hi in zip(cuts, cuts[1:]):
+        if hi - lo < 1e-9:
+            continue
+        if pts:
+            pts.append(None)
+        n = max(int(_N_SAMPLES * (hi - lo) / (x_max - x_min)), 8)
+        for i in range(n + 1):
+            xd = lo + (hi - lo) * i / n
+            # stop just short of an asymptote; the domain's own ends are kept
+            if (i == 0 and lo != x_min) or (i == n and hi != x_max):
+                xd += 0.05 if i == 0 else -0.05
+            y = amp * math.tan(2 * math.pi * xd / period + math.radians(phase))
+            pts.append((xd, max(-cap, min(cap, y + offset))))
+    return tuple(pts)
+
+
 def trig_scene(
     graph: dict,
     *,
     range_band: tuple[float, float] | None = None,
     highlight_x: tuple[float, float] | None = None,
 ) -> CartesianScene:
-    """Translate a trig graph encoding into a ``CartesianScene``."""
+    """Translate a trig graph encoding into a ``CartesianScene``. A ``"tan"``
+    curve (``period_deg`` sets its angle as for sin, so 360 for tan x, whose
+    branches then repeat every 180°) is drawn branch by branch; it does not
+    stretch the window, and ``"asymptotes": True`` dashes its asymptotes in."""
     curves = graph["curves"]
     x_min = float(graph["x_domain_deg"][0])
     x_max = float(graph["x_domain_deg"][1])
@@ -92,6 +136,8 @@ def trig_scene(
     # ── y-extent from amplitude/offset (+ k-line, band), padded ──
     y_extremes = [0.0]
     for c in curves:
+        if c["func"] == "tan":
+            continue
         off, amp = float(c.get("offset", 0)), float(c["amplitude"])
         y_extremes += [off + amp, off - amp]
     if k_line is not None:
@@ -117,6 +163,8 @@ def trig_scene(
     # ── y ticks: 0, each curve's max/min/offset, k-line, band edges ──
     y_tick_set = {0.0}
     for c in curves:
+        if c["func"] == "tan":
+            continue
         off, amp = float(c.get("offset", 0)), float(c["amplitude"])
         y_tick_set.update([off + amp, off - amp])
         if off != 0.0:
@@ -152,7 +200,17 @@ def trig_scene(
     labels: list[object] = []
     for idx, curve in enumerate(curves):
         color = _CURVE_COLORS[idx % len(_CURVE_COLORS)]
-        pts, y_end = _sample_curve(curve, x_min, x_max)
+        if curve["func"] == "tan":
+            cap = 3 * (y_max - y_min)
+            pts = _sample_tan(curve, x_min, x_max, cap)
+            y_end = pts[-1][1]
+            if curve.get("asymptotes"):
+                items.extend(
+                    ConstantLine("v", x, color=color)
+                    for x in tan_asymptotes(curve, x_min, x_max)
+                )
+        else:
+            pts, y_end = _sample_curve(curve, x_min, x_max)
         items.append(Polyline(points=pts, color=color))
         if multi:
             labels.append(
