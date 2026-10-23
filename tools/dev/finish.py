@@ -1,0 +1,187 @@
+"""
+Everything after the design work on a build, in one fixed order, stopping at the
+first failure: lint the changed files, record a new compound's snapshot, run its
+tests and then the full suite, show coverage, and (with --paper) check KaTeX and
+write a review page of question and memo screenshots.
+
+    uv run python tools/dev/finish.py                              # lint .. coverage
+    uv run python tools/dev/finish.py --paper 2026_mj_p2 --q 7 5   # .. + review page
+    uv run python tools/dev/finish.py --quick                      # no full suite
+
+The full suite and the browser take a lock (var/heavy.lock), so two sessions on
+this box queue rather than run them side by side (7.8 GB of RAM). It doesn't
+commit: the message is still the author's.
+"""
+
+from __future__ import annotations
+
+import argparse
+import fcntl
+import os
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LOCK = ROOT / "var" / "heavy.lock"
+REVIEW = ROOT / "var" / "review"
+ALWAYS = ("tests/test_compound_characterization.py", "tests/test_audit_hand_marks.py")
+
+
+class StepFailedError(RuntimeError):
+    """A finish step exited non-zero; its output is above."""
+
+
+def _run(cmd: list[str], env: dict | None = None) -> str:
+    proc = subprocess.run(
+        cmd,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        env={**os.environ, **(env or {})},
+    )
+    out = proc.stdout + proc.stderr
+    if proc.returncode:
+        print(out[-6000:])
+        raise StepFailedError(" ".join(cmd))
+    return out
+
+
+@contextmanager
+def _heavy():
+    LOCK.parent.mkdir(exist_ok=True)
+    with open(LOCK, "w") as fh:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("  waiting for another session's heavy run ...", flush=True)
+            fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
+
+
+def changed_py() -> list[str]:
+    """Python files changed or added since HEAD (staged, unstaged, untracked)."""
+    lines = _run(["git", "status", "--porcelain", "--untracked-files=all"])
+    paths = [ln[3:].split(" -> ")[-1] for ln in lines.splitlines()]
+    return [p for p in paths if p.endswith(".py") and (ROOT / p).exists()]
+
+
+def targeted_tests(files: list[str]) -> list[str]:
+    tests = set(ALWAYS)
+    for f in files:
+        path = Path(f)
+        if f.startswith("tests/") and path.name.startswith("test_"):
+            tests.add(f)
+        elif f.startswith("content/problems/"):
+            mine = ROOT / "tests" / f"test_{path.stem}.py"
+            if mine.exists():
+                tests.add(str(mine.relative_to(ROOT)))
+    return sorted(tests)
+
+
+def lint(files: list[str]) -> str:
+    if not files:
+        return "nothing changed"
+    _run(["uv", "run", "ruff", "check", "--fix", "--quiet", *files])
+    _run(["uv", "run", "ruff", "format", "--quiet", *files])
+    _run(["uv", "run", "ruff", "check", *files])
+    return f"{len(files)} files"
+
+
+def snapshot() -> str:
+    out = _run(
+        ["uv", "run", "python", "tests/test_compound_characterization.py", "--add"],
+        env={"PYTHONPATH": "."},
+    )
+    return out.strip().splitlines()[-1]
+
+
+def pytest(tests: list[str] | None) -> str:
+    with _heavy():
+        out = _run(["uv", "run", "pytest", "-q", *(tests or [])])
+    return out.strip().splitlines()[-1]
+
+
+def coverage(papers: list[str]) -> str:
+    out = _run(["uv", "run", "python", "-m", "corpus.coverage", "papers"])
+    keys = [p.replace("_mj_", "_may_") for p in papers]
+    rows = [ln for ln in out.splitlines() if ln.split()[:1] and ln.split()[0] in keys]
+    return "; ".join(" ".join(r.split()) for r in rows) or "see coverage report"
+
+
+def review(paper: str, qs: list[str], seeds: list[int]) -> str:
+    sys.path.insert(0, str(Path(__file__).parent))
+    import shot
+    from playwright.sync_api import sync_playwright
+
+    _run(["tools/dev/server.sh"])
+    for s in seeds:
+        _run(["tools/dev/katex_check.sh", paper, str(s)])
+    out = REVIEW / paper
+    out.mkdir(parents=True, exist_ok=True)
+    cells = []
+    with _heavy(), sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        try:
+            for q in qs:
+                for s in seeds:
+                    url = f"/paper/{paper}?seed={s}"
+                    qpng, mpng = f"q{q}-s{s}.png", f"memo{q}-s{s}.png"
+                    shot.question(page, url, f"q{q}", str(out / qpng))
+                    shot.memo(page, url, q, str(out / mpng))
+                    cells.append(
+                        f"<h2>Q{q} · seed {s} · <a href='http://localhost:8790{url}'>"
+                        f"page</a></h2><div class=row><img src='{qpng}'>"
+                        f"<img src='{mpng}'></div>"
+                    )
+        finally:
+            browser.close()
+    index = out / "index.html"
+    index.write_text(
+        f"<!doctype html><meta charset=utf-8><title>Review {paper}</title>"
+        "<style>body{font:15px sans-serif;margin:16px}.row{display:flex;gap:12px;"
+        "align-items:flex-start}.row img{max-width:50%;border:1px solid #ccc}</style>"
+        f"<h1>{paper}: Q{', Q'.join(qs)}</h1>" + "".join(cells)
+    )
+    return str(index)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[1])
+    ap.add_argument("--paper", help="a paper id, e.g. 2026_mj_p2: adds KaTeX + review")
+    ap.add_argument("--q", nargs="+", default=[], help="question numbers to review")
+    ap.add_argument("--seeds", type=int, nargs="+", default=[4, 77])
+    ap.add_argument("--quick", action="store_true", help="skip the full suite")
+    a = ap.parse_args()
+    if a.q and not a.paper:
+        ap.error("--q needs --paper")
+
+    files = changed_py()
+    steps = [
+        ("lint", lambda: lint(files)),
+        ("snapshot", snapshot),
+        ("targeted tests", lambda: pytest(targeted_tests(files))),
+    ]
+    if not a.quick:
+        steps.append(("full suite", lambda: pytest(None)))
+    steps.append(("coverage", lambda: coverage([a.paper] if a.paper else [])))
+    if a.paper and a.q:
+        steps.append(("review", lambda: review(a.paper, a.q, a.seeds)))
+
+    for name, step in steps:
+        t = time.monotonic()
+        print(f"{name} ...", flush=True)
+        try:
+            result = step()
+        except StepFailedError as e:
+            print(f"FAILED at {name}: {e}")
+            sys.exit(1)
+        print(f"  ok ({time.monotonic() - t:.0f}s): {result}", flush=True)
+    print("done; commit when happy")
+
+
+if __name__ == "__main__":
+    main()

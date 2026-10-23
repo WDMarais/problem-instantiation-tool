@@ -29,3 +29,7 @@ node_modules/
 # Where the demo site appends problem reports when it runs outside systemd
 # (on the box, StateDirectory puts them in /var/lib/pit-demo).
 /var/
+
+# tools/dev/finish.py: review screenshots and the heavy-run lock
+/var/review/
+/var/heavy.lock

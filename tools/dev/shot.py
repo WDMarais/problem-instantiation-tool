@@ -6,12 +6,15 @@ per Playwright upgrade).
     uv run python tools/dev/shot.py question /paper/2026_mj_p2?seed=4 q3 out.png
     uv run python tools/dev/shot.py label /paper/2026_mj_p2?seed=4 3.4 out.png \
         --tab memo --height 900
+    uv run python tools/dev/shot.py memo /paper/2026_mj_p2?seed=4 7 out.png
     uv run python tools/dev/shot.py svg parallel_lines_circle out.png --seeds 0 1 2
 
 - **question**: the question tab ``QID`` of a paper page (clicked in its nav), the
   tab's element only;
 - **label**: the full page clipped from just above the first element whose whole
   text is ``LABEL`` (a part number such as 3.4), on the paper or a nav tab;
+- **memo**: the memo rows of question ``QNUM`` (7 → 7, 7.1, 7.2, …), clipped
+  together from the memo tab;
 - **svg**: the template diagrams (``card.graph_svg``) of a problem for a few
   seeds, side by side; no server needed.
 
@@ -70,6 +73,31 @@ def label(page, url: str, lab: str, out: str, tab: str, height: int) -> None:
     page.screenshot(path=out, full_page=True, clip=clip)
 
 
+_ROWS = """(q) => {
+  const rows = [...document.querySelectorAll('#memo .memo-row')].filter(r => {
+    const n = r.querySelector('.memo-num')?.textContent.trim() || '';
+    return n === q || n.startsWith(q + '.');
+  });
+  if (!rows.length) return null;
+  const top = rows[0].getBoundingClientRect().top + window.scrollY;
+  const last = rows[rows.length - 1].getBoundingClientRect();
+  return [top, last.bottom + window.scrollY - top];
+}"""
+
+
+def memo(page, url: str, qnum: str, out: str) -> None:
+    page.set_viewport_size({"width": 1200, "height": 1400})
+    page.goto(_url(url))
+    page.wait_for_timeout(600)
+    _open_tab(page, "memo")
+    span = page.evaluate(_ROWS, qnum)
+    if span is None:
+        raise LabelNotFoundError(f"no memo row is numbered {qnum} or {qnum}.*")
+    top, height = span
+    clip = {"x": 0, "y": max(0, top - 10), "width": 1200, "height": height + 20}
+    page.screenshot(path=out, full_page=True, clip=clip)
+
+
 def svg(page, problem_id: str, out: str, seeds: list[int]) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from problem_instantiation_tool.engine import Engine
@@ -103,6 +131,10 @@ def main() -> None:
     lb.add_argument("out")
     lb.add_argument("--tab", default="paper", help="'paper' or a nav tab (memo, q3)")
     lb.add_argument("--height", type=int, default=900)
+    mm = sub.add_parser("memo")
+    mm.add_argument("url")
+    mm.add_argument("qnum")
+    mm.add_argument("out")
     sv = sub.add_parser("svg")
     sv.add_argument("problem_id")
     sv.add_argument("out")
@@ -114,6 +146,8 @@ def main() -> None:
         try:
             if a.cmd == "question":
                 question(page, a.url, a.qid, a.out)
+            elif a.cmd == "memo":
+                memo(page, a.url, a.qnum, a.out)
             elif a.cmd == "label":
                 label(page, a.url, a.label, a.out, a.tab, a.height)
             else:
