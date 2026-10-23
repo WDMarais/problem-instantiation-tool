@@ -155245,7 +155245,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "25042fc05ff9055c",
@@ -155476,7 +155476,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "6c87dfd3cfa81bad",
@@ -155707,7 +155707,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -2) \\text{ and } (-45^\\circ;\\ 2)"
        ],
        "memo_svg": "c1c6663a2eefe29c",
@@ -155939,7 +155939,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 2) \\text{ and } (-45^\\circ;\\ -2)"
        ],
        "memo_svg": "55ec4e574463c68a",
@@ -156172,7 +156172,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "499581b1cf6ac928",
@@ -156405,7 +156405,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -1) \\text{ and } (-45^\\circ;\\ 1)"
        ],
        "memo_svg": "310f005524faf7ba",
@@ -156636,7 +156636,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -1) \\text{ and } (-45^\\circ;\\ 1)"
        ],
        "memo_svg": "ba4ccfc29e5dcfb6",
@@ -156868,7 +156868,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -2) \\text{ and } (-45^\\circ;\\ 2)"
        ],
        "memo_svg": "939d4b5ac902e6c4",
@@ -157100,7 +157100,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "22f70e9edb321019",
@@ -157332,7 +157332,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "25042fc05ff9055c",
@@ -157565,7 +157565,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "027bbfac22e2f99c",
@@ -157801,7 +157801,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -1) \\text{ and } (-45^\\circ;\\ 1)"
        ],
        "memo_svg": "7533ebbaede61ef9",
@@ -158034,7 +158034,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "82011b3196aa8d30",
@@ -158270,7 +158270,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "6b65c7a39b017966",
@@ -158501,7 +158501,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "6b65c7a39b017966",
@@ -158734,7 +158734,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 2) \\text{ and } (-45^\\circ;\\ -2)"
        ],
        "memo_svg": "988643713c303bf3",
@@ -158966,7 +158966,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "8c75190f40cabf35",
@@ -159202,7 +159202,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -1) \\text{ and } (-45^\\circ;\\ 1)"
        ],
        "memo_svg": "0a73cfc3073c0319",
@@ -159440,7 +159440,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -2) \\text{ and } (-45^\\circ;\\ 2)"
        ],
        "memo_svg": "82387bec2bd696c7",
@@ -159676,7 +159676,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 2) \\text{ and } (-45^\\circ;\\ -2)"
        ],
        "memo_svg": "4989363b7229cddd",
@@ -159908,7 +159908,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "b53b41d25f1246ee",
@@ -160144,7 +160144,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -1) \\text{ and } (-45^\\circ;\\ 1)"
        ],
        "memo_svg": "ffd2cf4460a38200",
@@ -160380,7 +160380,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "297f4c053d59b5ae",
@@ -160615,7 +160615,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -1) \\text{ and } (-45^\\circ;\\ 1)"
        ],
        "memo_svg": "ba91f8c71e8977d1",
@@ -160848,7 +160848,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 2) \\text{ and } (-45^\\circ;\\ -2)"
        ],
        "memo_svg": "b681e7cb46260b7d",
@@ -161080,7 +161080,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -2) \\text{ and } (-45^\\circ;\\ 2)"
        ],
        "memo_svg": "939d4b5ac902e6c4",
@@ -161312,7 +161312,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -2) \\text{ and } (-45^\\circ;\\ 2)"
        ],
        "memo_svg": "ed205286f58a180b",
@@ -161545,7 +161545,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -2) \\text{ and } (-45^\\circ;\\ 2)"
        ],
        "memo_svg": "190929dcefd9cf7b",
@@ -161781,7 +161781,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ -1) \\text{ and } (-45^\\circ;\\ 1)"
        ],
        "memo_svg": "0143c05b289392d5",
@@ -162017,7 +162017,7 @@
        "marks": 3,
        "memo_steps": [
         "\\text{asymptotes } x = -90^\\circ \\text{ and } x = 90^\\circ",
-        "x\\text{-intercepts } -180^\\circ,\\ 0^\\circ,\\ 180^\\circ",
+        "x\\text{-intercepts } {-180^\\circ},\\ 0^\\circ,\\ 180^\\circ",
         "\\text{through } (45^\\circ;\\ 1) \\text{ and } (-45^\\circ;\\ -1)"
        ],
        "memo_svg": "96aead9ae369dac0",
