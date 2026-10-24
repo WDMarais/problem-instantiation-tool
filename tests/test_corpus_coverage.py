@@ -8,12 +8,17 @@ counts can be worked out by eye, and once on the real tags and papers.
 
 from __future__ import annotations
 
+import pytest
+
 from corpus.coverage import (
     STATIC,
     Filled,
+    UnknownObjectError,
     covered,
     gaps,
+    groups,
     learn,
+    report_group,
     tag_paper_id,
 )
 from corpus.funnel import Method, Record
@@ -77,6 +82,41 @@ def test_gaps_group_by_object_and_tell_new_asks_from_new_objects():
     }
     assert found["cubic"].asks == {"inflection": 4}
     assert [g.object for g in gaps(_RECORDS, learned)] == ["quadratic", "loan", "cubic"]
+
+
+def test_groups_split_target_work_into_wire_and_build():
+    # 2099 is being drafted: its 1.1 is set (3 of 3); its 1.2a (cubic roots) is a
+    # slot away, since 2098's 7 teaches the pair; its 1.2b (turning point) is set
+    # nowhere
+    records = [*_RECORDS, _rec("2098_nov_p1", "7", 2, "cubic", "roots")]
+    slots = [
+        Filled("2099_nov_p1", "1.1", 3, "quad_gen"),
+        Filled("2098_nov_p1", "5", 4, "cubic_gen"),
+        Filled("2098_nov_p1", "7", 2, "cubic_gen"),
+    ]
+    learned = learn(records, slots)
+    found = {g.object: g for g in groups(records, learned, ["2099_nov_p1"])}
+    cubic = found["cubic"]
+    assert (cubic.wire, cubic.build) == (2, 2)
+    assert cubic.setters == {"cubic_gen"} and cubic.status == "extend"
+    assert cubic.gap_asks == {"turning_point": 2}
+    assert (found["quadratic"].wire, found["quadratic"].build) == (0, 0)
+    assert found["quadratic"].status == "built" and found["loan"].status == "new"
+    assert found["loan"].papers == {"2098_nov_p1"} and found["cubic"].last == "2099"
+    # target work first: cubic has 4 marks of it, the rest none
+    assert groups(records, learned, ["2099_nov_p1"])[0].object == "cubic"
+
+
+def test_a_static_slot_is_no_setter():
+    learned = learn(_RECORDS, [Filled("2098_nov_p1", "6", 6, STATIC)])
+    (loan,) = [g for g in groups(_RECORDS, learned) if g.object == "loan"]
+    assert loan.covered == 6 and loan.setters == set()
+
+
+def test_report_group_refuses_an_unknown_object():
+    learned = learn(_RECORDS, [])
+    with pytest.raises(UnknownObjectError, match="'kite'"):
+        report_group(_RECORDS, learned, [], "kite")
 
 
 def test_a_built_paper_id_is_named_as_its_tag_file():
