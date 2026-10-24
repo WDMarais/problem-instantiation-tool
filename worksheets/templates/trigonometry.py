@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.rform_skills import (
     rform_find_phi,
     rform_find_R,
@@ -28,6 +29,7 @@ from content.problems.trig_graph_properties import (
     trig_graph_range,
     trig_graph_solve,
 )
+from content.problems.trig_half_angle_show import trig_half_angle_show
 from content.problems.trig_simplify import trig_simplify_product, trig_simplify_reduce
 from content.problems.trig_sum_to_product import trig_sum_to_product
 from render.geometry import (
@@ -1170,4 +1172,74 @@ def template_trig_sum_to_product(params: dict, detail: str = "full") -> ProblemC
         display_math="",
         worked_steps=[],
         subparts=compose_parts(SUM_TO_PRODUCT_PARTS, trig_sum_to_product, v, detail),
+    )
+
+
+# ── P2 Q5.1 — derive a compound-angle expansion, hence solve what it collapses ──
+
+
+@registers(compound_angle_collapse)
+def template_compound_angle_collapse(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May/June P2 5.1. The stem gives one
+    compound-angle expansion; 5.1.1 derives its partner (hand-marked), and 5.1.2
+    solves an equation whose right-hand side is that partner over angles in which
+    x cancels. Engine-graded: the solution set, 2 of the 6 headline marks."""
+    return ProblemCard(
+        instruction="Given:",
+        display_math=params["given_latex"],
+        worked_steps=[],
+        subparts=compose_parts(
+            COMPOUND_ANGLE_COLLAPSE_PARTS, compound_angle_collapse, params, detail
+        ),
+    )
+
+
+def _compound_angle_collapse_derive(p: dict) -> PartText:
+    target = p["derived_latex"].split("=", 1)[0]
+    return PartText(
+        rf"Use the formula given above to derive a formula for ${target}$.",
+        list(p["derive_steps"]),
+    )
+
+
+def _compound_angle_collapse_solve(p: dict) -> PartText:
+    # The right-hand side runs to four factors, so it breaks after its first term
+    # (the A5 column is 98mm; see _s2p_prove).
+    rhs = p["rhs_latex"]
+    cut = max(rhs.rfind("+\\"), rhs.rfind("-\\"))
+    sols = r",\quad ".join(rf"x={s}^\circ" for s in p["solutions_sorted"])
+    if p["k"] == 1:
+        isolate = []
+    else:
+        isolate = [rf"\{p['g']} x={p['w_latex']}"]
+    return PartText(
+        r"Hence, without using a calculator, solve for $x \in [0^\circ;\ 360^\circ]$:",
+        [
+            rf"\text{{RHS}}={p['collapse_latex']}={p['value_latex']}",
+            rf"{p['lhs_latex']}={p['value_latex']}",
+            *isolate,
+            rf"\text{{reference angle }}{p['reference']}^\circ\ \Rightarrow\ {sols}",
+        ],
+        display_math=(
+            rf"\begin{{aligned}}{p['lhs_latex']}&={rhs[:cut]}\\"
+            rf"&\quad{rhs[cut:]}\end{{aligned}}"
+        ),
+    )
+
+
+COMPOUND_ANGLE_COLLAPSE_PARTS = (
+    PartSpec("derive", _compound_angle_collapse_derive, default_marks=2),
+    PartSpec("solve", _compound_angle_collapse_solve, default_marks=4),
+)
+
+
+@registers(trig_half_angle_show)
+def template_trig_half_angle_show(params: dict, detail: str = "full") -> ProblemCard:
+    """The card for 2026 May/June P2 5.3: show, without a calculator, that a ratio
+    past 90° is a root of a double-angle cosine. Hand-marked throughout; the memo
+    is the reduction, the co-ratio, the double angle and the root."""
+    return ProblemCard(
+        instruction="Without using a calculator, show that:",
+        display_math=rf"{params['lhs_latex']}={params['rhs_latex']}",
+        worked_steps=list(params["steps"]),
     )

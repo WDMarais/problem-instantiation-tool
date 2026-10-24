@@ -144,6 +144,11 @@ _REVIEWED: dict[str, Verdict] = {
         hollow=False,
         work="substitute the given x into the line found in 1.1 (as 2025 P2 2.4)",
     ),
+    "2026_mj_p2 5.1.1": Verdict(
+        hollow=False,
+        work="replace B with −B in the given expansion, then use cos(−B) = cos B "
+        "and sin(−B) = −sin B — two moves, a mark each, on two memo lines",
+    ),
     "2026_mj_p2 6.1.1": Verdict(
         hollow=False,
         work="reduce each factor to a ratio of x before cancelling. NB as 2025 P2 "
