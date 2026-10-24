@@ -24,6 +24,7 @@ from render.graph import render_trig_graph
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
 from worksheets.cards import ProblemCard
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import _dp2tex
 
@@ -546,6 +547,7 @@ def _sinusoid_tan_graph(v: _SinTanValues, *, with_g: bool) -> str:
     return render_trig_graph(graph, width=500, height=250)
 
 
+@registers(sinusoid_and_tan)
 def template_sinusoid_and_tan(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the 2026 May/June P2 Q7: f = a·sin(x − p)
     (or cos) is drawn; the student sketches g = k·tan x on the same axes, then

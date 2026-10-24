@@ -9,8 +9,9 @@ Usage (from project root):
 
 Extensibility:
   - Add a problem type: write template_<id>(params, detail) -> ProblemCard in
-    its topic module under worksheets/templates/, then register a
-    WorksheetEntry for it in PROBLEMS (REGISTRY and TEMPLATES derive from it).
+    its topic module under worksheets/templates/ and decorate it with
+    @registers(problem) (worksheets/registration.py); PROBLEMS picks it up, and
+    REGISTRY and TEMPLATES derive from it. No edit here.
   - The card types (ProblemCard, SubPart, WorksheetEntry) live in
     worksheets/cards.py; formatting helpers shared across topics live in
     worksheets/templates/_format.py.
@@ -21,7 +22,9 @@ from __future__ import annotations
 import argparse
 import contextlib
 import fcntl
+import importlib
 import os
+import pkgutil
 import random
 import subprocess
 import sys
@@ -33,6 +36,7 @@ from typing import Iterator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import worksheets.templates
 from content.problems.analytic_geometry_acd import problem as analytic_geometry_acd
 from content.problems.analytic_geometry_srt import problem as analytic_geometry_srt
 from content.problems.analytic_geometry_triangle import (
@@ -58,8 +62,6 @@ from content.problems.arithmetic_sequence import (
 from content.problems.arithmetic_sequence import (
     nth_term_formula as arith_nth_term_formula,
 )
-from content.problems.box_whisker_in_x import box_whisker_in_x
-from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_equation import circle_equation
 from content.problems.circle_from_graph import circle_from_graph
 from content.problems.circle_geometry_angle_chase import (
@@ -151,7 +153,6 @@ from content.problems.geometric_sequence import (
     nth_term_formula as geo_nth_term_formula,
 )
 from content.problems.grouped_mean_solve import grouped_mean_solve
-from content.problems.grouped_ogive import grouped_ogive
 from content.problems.home_loan_term_total import home_loan_term_total
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
@@ -191,7 +192,6 @@ from content.problems.parabola_and_line import parabola_and_line
 from content.problems.parabola_from_graph import parabola_from_graph
 from content.problems.parabola_from_turning_point import parabola_from_turning_point
 from content.problems.parabola_properties import parabola_properties
-from content.problems.parallel_lines_circle import parallel_lines_circle
 from content.problems.parallelogram_angles import (
     parallelogram_alternate,
     parallelogram_cointerior,
@@ -254,7 +254,6 @@ from content.problems.series import (
 from content.problems.series import (
     sigma_evaluate as arith_series_sigma,
 )
-from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.slow_clock_series import slow_clock_series
 from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import problem as stats_grouped
@@ -311,6 +310,7 @@ from worksheets.cards import (
     ProblemCard,
     WorksheetEntry,
 )
+from worksheets.registration import merge_into
 from worksheets.templates.algebra import (
     template_discriminant_nature,
     template_factorise_constraints,
@@ -339,14 +339,12 @@ from worksheets.templates.analytic_geometry import (
     template_analytic_geometry_srt,
     template_analytic_geometry_triangle,
     template_angle_between_lines,
-    template_circle_diameter_tangent,
     template_circle_equation,
     template_circle_tangent,
     template_circle_tangent_chain,
     template_circumcentre,
     template_inclination_angle,
     template_line_equation,
-    template_parallel_lines_circle,
     template_perpendicular_foot,
 )
 from worksheets.templates.calculus import (
@@ -471,9 +469,7 @@ from worksheets.templates.sequences import (
     template_slow_clock_series,
 )
 from worksheets.templates.statistics import (
-    template_box_whisker_in_x,
     template_grouped_mean_solve,
-    template_grouped_ogive,
     template_mean_stddev,
     template_premium_increase_analysis,
     template_regression_line,
@@ -486,7 +482,6 @@ from worksheets.templates.trigonometry import (
     template_rform_find_R,
     template_rform_match_coefficients,
     template_rform_solve,
-    template_sinusoid_and_tan,
     template_trig_3d_tower,
     template_trig_cast_ratios,
     template_trig_equation,
@@ -1084,14 +1079,6 @@ PROBLEMS: dict[str, WorksheetEntry] = {
         problem=regression_line,
         template=template_regression_line,
     ),
-    grouped_ogive.id: WorksheetEntry(
-        problem=grouped_ogive,
-        template=template_grouped_ogive,
-    ),
-    box_whisker_in_x.id: WorksheetEntry(
-        problem=box_whisker_in_x,
-        template=template_box_whisker_in_x,
-    ),
     started_block_charge.id: WorksheetEntry(
         problem=started_block_charge,
         template=template_started_block_charge,
@@ -1103,10 +1090,6 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     trig_graph_analysis.id: WorksheetEntry(
         problem=trig_graph_analysis,
         template=template_trig_graph_analysis,
-    ),
-    sinusoid_and_tan.id: WorksheetEntry(
-        problem=sinusoid_and_tan,
-        template=template_sinusoid_and_tan,
     ),
     trig_sum_to_product.id: WorksheetEntry(
         problem=trig_sum_to_product,
@@ -1120,14 +1103,6 @@ PROBLEMS: dict[str, WorksheetEntry] = {
     analytic_geometry_acd.id: WorksheetEntry(
         problem=analytic_geometry_acd,
         template=template_analytic_geometry_acd,
-    ),
-    circle_diameter_tangent.id: WorksheetEntry(
-        problem=circle_diameter_tangent,
-        template=template_circle_diameter_tangent,
-    ),
-    parallel_lines_circle.id: WorksheetEntry(
-        problem=parallel_lines_circle,
-        template=template_parallel_lines_circle,
     ),
     circle_tangent_chain.id: WorksheetEntry(
         problem=circle_tangent_chain,
@@ -1243,6 +1218,11 @@ PROBLEMS: dict[str, WorksheetEntry] = {
         template=template_concavity_inflection,
     ),
 }
+
+for _topic in pkgutil.iter_modules(worksheets.templates.__path__):
+    if not _topic.name.startswith("_"):
+        importlib.import_module(f"worksheets.templates.{_topic.name}")
+merge_into(PROBLEMS)  # every @registers template, from the topic modules
 
 REGISTRY = {id: e.problem for id, e in PROBLEMS.items()}
 TEMPLATES = {id: e.template for id, e in PROBLEMS.items()}

@@ -197,7 +197,8 @@ def test_predicate_rejects_a_wrong_count():
 
 
 def test_template_builds_six_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_sinusoid_and_tan
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.trigonometry import template_sinusoid_and_tan
 
     for seed in range(20):
         p = _eng().instantiate(sinusoid_and_tan.id, seed=seed).params
