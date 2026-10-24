@@ -22,8 +22,10 @@ from worksheets.paper import (
     PaperSlot,
     PaperSpec,
     PartPick,
+    RenderedSlot,
     StaticContent,
     _expand_compound,
+    _slot_html,
     build_paper,
 )
 
@@ -696,3 +698,20 @@ def test_shipped_q11_auto_manual_split():
     q11 = [rs for rs in built if rs.slot.number.startswith("11.")]
     assert sum(rs.auto_marks for rs in q11) == 2  # count + probability (canonical)
     assert sum(rs.manual_marks for rs in q11) == 5  # casework + complement setup
+
+
+@pytest.mark.parametrize("number, shown", [("5.1", True), ("4", False)])
+def test_a_sub_question_stem_prints_its_number_and_a_question_stem_does_not(
+    number, shown
+):
+    # 5.1's parts are indented under it, so it needs its number; a whole
+    # question's number is already the heading
+    stem = RenderedSlot(
+        slot=PaperSlot(number, 0, "t", problem_id="p"),
+        instruction="Given:",
+        display_math="",
+        memo_steps=[],
+        is_stem=True,
+    )
+    html = _slot_html(stem)
+    assert (f'<span class="slot-num">{number}</span>' in html) is shown
