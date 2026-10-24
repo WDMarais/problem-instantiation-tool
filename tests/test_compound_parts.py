@@ -14,7 +14,7 @@ import re
 from types import SimpleNamespace
 
 import pytest
-from test_compound_characterization import COMPOUND_IDS
+from test_compound_characterization import PINNED
 
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
@@ -40,7 +40,7 @@ def _cards(pid: str):
         yield seed, PROBLEMS[pid].template(engine.instantiate(pid, seed=seed).params)
 
 
-@pytest.mark.parametrize("pid", COMPOUND_IDS)
+@pytest.mark.parametrize("pid", PINNED)
 def test_every_step_names_its_part(pid):
     untagged = [i for i, s in enumerate(_steps(pid)) if not s.get("part")]
     assert not untagged, f"{pid}: verifier steps {untagged} have no part"
@@ -88,7 +88,7 @@ _SHOW_THAT = re.compile(r"\bshow that\b", re.IGNORECASE)
 _SHOW_THAT_INTERMEDIATES = {("parabola_properties", "f_formula"): {"a_coeff"}}
 
 
-@pytest.mark.parametrize("pid", COMPOUND_IDS)
+@pytest.mark.parametrize("pid", PINNED)
 def test_show_that_parts_grade_no_stated_result(pid):
     steps = _steps(pid)
     _, card = next(_cards(pid))
@@ -107,7 +107,7 @@ def test_show_that_parts_grade_no_stated_result(pid):
         )
 
 
-@pytest.mark.parametrize("pid", COMPOUND_IDS)
+@pytest.mark.parametrize("pid", PINNED)
 def test_steps_run_in_sub_part_order(pid):
     _, card = next(_cards(pid))
     keys = [sp.part for sp in card.subparts + card.paper_parts]

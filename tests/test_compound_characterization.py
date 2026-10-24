@@ -37,42 +37,6 @@ from worksheets.paper import _MJ2025_P1, _MJ2025_P2, build_paper
 
 SNAPSHOT = Path(__file__).parent / "snapshots" / "compound_characterization.json"
 
-COMPOUND_IDS = (
-    "hyperbola_properties",
-    "hyperbola_and_line",
-    "hyperbola_from_features",
-    "parabola_properties",
-    "parabola_and_line",
-    "parabola_and_exponential",
-    "exponential_inverse",
-    "cubic_shared_analysis",
-    "cubic_graph_analysis",
-    "digit_count_exactly_one",
-    "outfit_counting",
-    "three_event_venn",
-    "quad_pattern_in_x",
-    "slow_clock_series",
-    "home_loan_term_total",
-    "arith_series_term_sum_sigma",
-    "circle_diameter_tangent",
-    "parallel_lines_circle",
-    "sinusoid_and_tan",
-    "grouped_ogive",
-    "cubic_double_root",
-    "cubic_level_model",
-    "premium_increase_analysis",
-    "regression_line",
-    "analytic_geometry_srt",
-    "analytic_geometry_acd",
-    "circle_tangent_chain",
-    "trig_given_ratio",
-    "trig_graph_analysis",
-    "trig_3d_tower",
-    "trig_sum_to_product",
-    "circle_geometry_angle_chase",
-    "tangent_chord_angle_chase",
-    "cyclic_quad_opposite_angles",
-)
 SEEDS = range(30)
 PAPERS = {"2025_mj_p1": _MJ2025_P1, "2025_mj_p2": _MJ2025_P2}
 PAPER_SEEDS = range(3)
@@ -165,9 +129,23 @@ def _collect_paper(name: str) -> dict:
     return {str(seed): _paper_record(PAPERS[name], seed) for seed in PAPER_SEEDS}
 
 
+def compound_ids() -> list[str]:
+    """Every registered problem whose card has sub-parts: every compound."""
+    engine = _engine()
+    return sorted(
+        pid
+        for pid, entry in PROBLEMS.items()
+        if entry.template(engine.instantiate(pid, seed=0).params).subparts
+    )
+
+
+# the compounds the snapshot pins; test_every_compound_is_pinned holds it to all
+PINNED = sorted(json.loads(SNAPSHOT.read_text())["compounds"])
+
+
 def _collect() -> dict:
     return {
-        "compounds": {pid: _collect_compound(pid) for pid in COMPOUND_IDS},
+        "compounds": {pid: _collect_compound(pid) for pid in compound_ids()},
         "papers": {name: _collect_paper(name) for name in PAPERS},
     }
 
@@ -177,18 +155,15 @@ def snapshot() -> dict:
     return json.loads(SNAPSHOT.read_text())
 
 
-def test_compound_ids_are_every_compound():
-    """The snapshot must cover every compound card, so a new one can't slip past it."""
-    engine = _engine()
-    compounds = {
-        pid
-        for pid, entry in PROBLEMS.items()
-        if entry.template(engine.instantiate(pid, seed=0).params).subparts
-    }
-    assert compounds == set(COMPOUND_IDS)
+def test_every_compound_is_pinned():
+    """The snapshot must cover every compound card, so a new one can't slip past it
+    (record it with --add) and a removed one doesn't linger."""
+    compounds = set(compound_ids())
+    assert not compounds - set(PINNED), "not pinned yet; run --add"
+    assert not set(PINNED) - compounds, "pinned but no longer a compound"
 
 
-@pytest.mark.parametrize("pid", COMPOUND_IDS)
+@pytest.mark.parametrize("pid", PINNED)
 def test_compound_matches_snapshot(pid, snapshot):
     want = snapshot["compounds"][pid]
     got = _collect_compound(pid)
@@ -209,10 +184,11 @@ def _add(pids: list[str] | None = None) -> list[str]:
     every other record stays as it was, so one change can't quietly re-pin
     another compound."""
     snap = json.loads(SNAPSHOT.read_text())
-    unknown = set(pids or ()) - set(COMPOUND_IDS)
+    compounds = compound_ids()
+    unknown = set(pids or ()) - set(compounds)
     if unknown:
-        sys.exit(f"not in COMPOUND_IDS: {', '.join(sorted(unknown))}")
-    new = pids or [pid for pid in COMPOUND_IDS if pid not in snap["compounds"]]
+        sys.exit(f"not a compound: {', '.join(sorted(unknown))}")
+    new = pids or [pid for pid in compounds if pid not in snap["compounds"]]
     for pid in new:
         snap["compounds"][pid] = _collect_compound(pid)
     SNAPSHOT.write_text(json.dumps(snap, indent=1, sort_keys=True) + "\n")
