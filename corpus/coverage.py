@@ -24,8 +24,15 @@ kinds:
 A built slot that matches no tag (a renumbered block, or one part standing for
 several) is listed as **unplaced**: it adds nothing to what is learned.
 
+**groups** is the work plan: one row per object, the unit a build session takes on,
+with how often it recurs (papers, last year seen), how much is covered, and on the
+papers being drafted, how many undrafted marks are a slot away (**wire**: an existing
+generator sets that pair) or need a generator (**build**). It names the template
+modules the object's setters live in, which two parallel sessions on the same module
+would both edit. ``--object X`` lists one object's sub-questions in full.
+
 Run ``uv run python -m corpus.coverage``, or name one report: ``papers``, ``gaps``,
-``check``, ``unplaced``.
+``check``, ``unplaced``, ``groups``.
 """
 
 from __future__ import annotations
@@ -277,6 +284,161 @@ def report_check(records: Sequence[Record], learned: Learned) -> str:
     return "\n".join(lines)
 
 
+@dataclass
+class Group:
+    """Everything tagged with one object, across every paper: the unit of work a
+    build session takes on."""
+
+    object: str | None
+    caps: str = ""
+    papers: set[str] = field(default_factory=set)
+    marks: int = 0
+    covered: int = 0
+    setters: set[str] = field(default_factory=set)  # generators that set some ask
+    gap_asks: Counter = field(default_factory=Counter)  # uncovered ask → marks
+    wire: int = 0  # target marks undrafted, on a pair the library already sets
+    build: int = 0  # target marks undrafted, on a pair it does not
+
+    @property
+    def last(self) -> str:
+        return max(p.split("_")[0] for p in self.papers)
+
+    @property
+    def status(self) -> str:
+        if self.covered == self.marks:
+            return "built"
+        return "extend" if self.covered else "new"
+
+
+def groups(
+    records: Sequence[Record], learned: Learned, targets: Sequence[str] = ()
+) -> list[Group]:
+    """Tagged sub-questions grouped by object. ``targets`` are the tag ids of papers
+    being drafted: on them, the marks the draft leaves empty count as ``wire`` when
+    their pair is covered (a slot away) and as ``build`` when it is not. Most target
+    work first, then most uncovered marks."""
+    out: dict[str | None, Group] = {}
+    for r in records:
+        g = out.setdefault(r.object, Group(r.object, caps=r.caps))
+        g.papers.add(r.paper)
+        g.marks += r.marks
+        if covered(r, learned):
+            g.covered += r.marks
+            g.setters |= learned.by_key[key(r)] - {STATIC}
+        else:
+            g.gap_asks[r.asks] += r.marks
+        if r.paper in targets:
+            todo = r.marks - learned.filled.get((r.paper, r.q), 0)
+            if covered(r, learned):
+                g.wire += todo
+            else:
+                g.build += todo
+    return sorted(
+        out.values(),
+        key=lambda g: (-(g.wire + g.build), -(g.marks - g.covered), str(g.object)),
+    )
+
+
+def report_groups(
+    records: Sequence[Record],
+    learned: Learned,
+    targets: Sequence[str],
+    modules: dict[str, str],
+    top: int | None,
+) -> str:
+    """``modules`` maps a problem id to its template's topic module, the file two
+    sessions extending the same family would both touch."""
+    all_groups = groups(records, learned, targets)
+    n_papers = len({r.paper for r in records})
+    rows = []
+    for g in all_groups[:top]:
+        asks = ", ".join(f"{a} {m}" for a, m in g.gap_asks.most_common(2))
+        if len(g.gap_asks) > 2:
+            asks += f", +{len(g.gap_asks) - 2}"
+        mods = sorted({modules[s] for s in g.setters if s in modules})
+        rows.append(
+            (
+                g.object or "(none)",
+                g.caps,
+                f"{len(g.papers)}/{n_papers}",
+                g.last,
+                g.marks,
+                f"{g.covered / g.marks:.0%}",
+                g.wire or "",
+                g.build or "",
+                g.status,
+                asks,
+                ", ".join(mods),
+            )
+        )
+    status = Counter()
+    for g in all_groups:
+        status[g.status] += 1
+    return (
+        f"{len(all_groups)} objects: {status['built']} built, {status['extend']} to "
+        f"extend, {status['new']} new. Targets: {', '.join(targets) or 'none'}; "
+        f"{sum(g.wire for g in all_groups)} marks to wire, "
+        f"{sum(g.build for g in all_groups)} to build. A wire mark's pair is set "
+        "somewhere, not necessarily with this paper's givens: check with --object\n\n"
+        + _table(
+            rows,
+            (
+                "object",
+                "caps",
+                "papers",
+                "last",
+                "marks",
+                "covered",
+                "wire",
+                "build",
+                "status",
+                "uncovered asks (marks)",
+                "setters' modules",
+            ),
+            left=(0, 1, 8, 9, 10),
+        )
+    )
+
+
+def report_group(
+    records: Sequence[Record], learned: Learned, targets: Sequence[str], obj: str
+) -> str:
+    """One object in full: its setters and every tagged sub-question, marked
+    covered or not, and drafted or not on a target paper."""
+    rs = [r for r in records if r.object == obj]
+    if not rs:
+        raise UnknownObjectError(f"no sub-question is tagged with object {obj!r}")
+    setters = sorted(set().union(*(learned.by_key.get(key(r), set()) for r in rs)))
+    lines = [f"{obj}: setters {', '.join(setters) or 'none'}", ""]
+    for r in sorted(rs, key=lambda r: (r.paper, r.q)):
+        mark = "covered" if covered(r, learned) else "GAP"
+        draft = ""
+        if r.paper in targets:
+            draft = f"  drafted {learned.filled.get((r.paper, r.q), 0)}/{r.marks}"
+        lines.append(f"  {r.paper} {r.q:7} {r.marks:2}  {r.asks}  [{mark}]{draft}")
+    return "\n".join(lines)
+
+
+class UnknownObjectError(LookupError):
+    """No tagged sub-question names this object."""
+
+
+def draft_targets() -> list[str]:
+    """The tag ids of the papers being drafted (``DRAFT_PAPERS``)."""
+    from worksheets.paper import DRAFT_PAPERS
+
+    return [tag_paper_id(p) for p in DRAFT_PAPERS]
+
+
+def template_modules() -> dict[str, str]:
+    """Each registered problem's template module, by its last name."""
+    from worksheets.generate import PROBLEMS
+
+    return {
+        pid: e.template.__module__.rsplit(".", 1)[-1] for pid, e in PROBLEMS.items()
+    }
+
+
 def report_unplaced(learned: Learned) -> str:
     if not learned.unplaced:
         return "every built slot matches a tag"
@@ -288,22 +450,37 @@ def report_unplaced(learned: Learned) -> str:
     )
 
 
-REPORTS = ("papers", "gaps", "check", "unplaced")
+REPORTS = ("papers", "gaps", "check", "unplaced", "groups")
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[1].strip())
     parser.add_argument("report", nargs="?", choices=(*REPORTS, "all"), default="all")
-    parser.add_argument("--top", type=int, default=None, help="gaps: only the first N")
+    parser.add_argument(
+        "--top", type=int, default=None, help="gaps, groups: only the first N"
+    )
     parser.add_argument("--seed", type=int, default=1, help="the built papers' seed")
+    parser.add_argument(
+        "--target",
+        nargs="*",
+        default=None,
+        help="groups: tag ids of the papers being drafted (default: DRAFT_PAPERS)",
+    )
+    parser.add_argument("--object", help="groups: one object in full")
     args = parser.parse_args(argv)
     records = load(tag_files())
     learned = learn(records, built_slots(args.seed))
+    targets = draft_targets() if args.target is None else args.target
     out = {
         "papers": lambda: report_papers(records, learned),
         "gaps": lambda: report_gaps(records, learned, args.top),
         "check": lambda: report_check(records, learned),
         "unplaced": lambda: report_unplaced(learned),
+        "groups": lambda: (
+            report_group(records, learned, targets, args.object)
+            if args.object
+            else report_groups(records, learned, targets, template_modules(), args.top)
+        ),
     }
     chosen = REPORTS if args.report == "all" else (args.report,)
     print("\n\n".join(f"== {name} ==\n\n{out[name]()}" for name in chosen))
