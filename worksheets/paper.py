@@ -105,6 +105,27 @@ class PartPick:
     key: str
     marks: int | None = None
     suffix: str | None = None
+    stand_in: str | None = None  # a STAND_IN_KINDS entry; None → the slot's own
+
+
+# What a STAND-IN slot differs from its source item in, as ``PaperSlot.stand_in``
+# records it. The comment beside the slot says how; this says *that*, so the corpus
+# coverage can count a stand-in as drafted for its own paper without crediting its
+# generator with the source's (object, asks) everywhere else.
+STAND_IN_KINDS = (
+    "given",  # the source's givens or presentation differ (a show-that, a term)
+    "direction",  # the same relation, asked the other way round
+    "context",  # the same maths in another setting
+    "object",  # the source slot's skill, asked about our object rather than its
+    "figure",  # the same question on another diagram (a rider on our figure)
+)
+
+
+def _check_stand_in(number: str, kind: str | None) -> None:
+    if kind is not None and kind not in STAND_IN_KINDS:
+        raise ValueError(
+            f"slot {number}: stand_in {kind!r} is not one of {STAND_IN_KINDS}"
+        )
 
 
 @dataclass(frozen=True)
@@ -147,12 +168,19 @@ class PaperSlot:
     # standard form first). The papers differ on this and it is not cosmetic: the
     # rearranging is a mark. None → the template's own default.
     display: str | None = None
+    # a STAND_IN_KINDS entry when the slot stands in for its source item rather
+    # than setting it; a compound's PartPick can name its own
+    stand_in: str | None = None
 
     def __post_init__(self) -> None:
         if (self.problem_id is None) == (self.static is None):
             raise ValueError(
                 f"slot {self.number}: set exactly one of problem_id / static"
             )
+        _check_stand_in(self.number, self.stand_in)
+        for p in self.parts or ():
+            if isinstance(p, PartPick):
+                _check_stand_in(f"{self.number} part {p.key!r}", p.stand_in)
         if self.parts is not None:
             if self.static is not None:
                 raise ValueError(
@@ -328,6 +356,7 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
             f"slot {slot.number}: sub-part marks sum {marks_sum} ≠ slot marks "
             f"{slot.marks} ({slot.problem_id}) — the headline total must reconcile"
         )
+    picks = {p.key: p for p in _picks(slot)} if slot.parts is not None else {}
     stem = RenderedSlot(
         slot=PaperSlot(slot.number, 0, slot.topic, problem_id=slot.problem_id),
         instruction=card.instruction,
@@ -347,6 +376,8 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
                     slot.topic,
                     problem_id=slot.problem_id,
                     auto_marks=sp.auto_marks,
+                    stand_in=getattr(picks.get(sp.part), "stand_in", None)
+                    or slot.stand_in,
                 ),
                 instruction=sp.instruction,
                 display_math=sp.display_math,

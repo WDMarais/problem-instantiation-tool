@@ -21,13 +21,19 @@ kinds:
   extend (a cubic's roots are set, its point of inflection is not);
 - **new object** — nothing in the library sets this object yet.
 
+A slot marked ``stand_in`` (``PaperSlot.stand_in``) fills its own paper's marks, but
+its generator sets something other than the source's item, so it teaches the matcher
+no pair: its sub-question stays uncovered, and so does every other year's with the
+same pair, until a generator sets the real thing.
+
 A built slot that matches no tag (a renumbered block, or one part standing for
 several) is listed as **unplaced**: it adds nothing to what is learned.
 
 **groups** is the work plan: one row per object, the unit a build session takes on,
 with how often it recurs (papers, last year seen), how much is covered, and on the
-papers being drafted, how many undrafted marks are a slot away (**wire**: an existing
-generator sets that pair) or need a generator (**build**). It names the template
+papers being drafted, how many marks are drafted only as a STAND-IN (**stand-in**),
+and how many undrafted marks are a slot away (**wire**: an existing generator sets
+that pair) or need a generator (**build**). It names the template
 modules the object's setters live in, which two parallel sessions on the same module
 would both edit. ``--object X`` lists one object's sub-questions in full.
 
@@ -83,6 +89,7 @@ class Filled:
     number: str
     marks: int
     setter: str  # problem id, or STATIC
+    stand_in: str | None = None  # PaperSlot.stand_in: fills, teaches no pair
 
 
 @dataclass
@@ -93,6 +100,8 @@ class Learned:
     )  # (paper, q) → marks
     unplaced: list[Filled] = field(default_factory=list)
     built: set[str] = field(default_factory=set)  # tag paper ids
+    # (paper, q) → the marks of ``filled`` that a stand-in slot drafts
+    stood: dict[tuple[str, str], int] = field(default_factory=dict)
 
 
 def built_slots(seed: int = 1) -> list[Filled]:
@@ -106,7 +115,15 @@ def built_slots(seed: int = 1) -> list[Filled]:
             if rs.is_stem:
                 continue
             setter = rs.slot.problem_id or STATIC
-            out.append(Filled(tag_paper_id(pid), rs.slot.number, rs.slot.marks, setter))
+            out.append(
+                Filled(
+                    tag_paper_id(pid),
+                    rs.slot.number,
+                    rs.slot.marks,
+                    setter,
+                    rs.slot.stand_in,
+                )
+            )
     return out
 
 
@@ -126,13 +143,16 @@ def learn(records: Sequence[Record], slots: Sequence[Filled]) -> Learned:
         if not hits:
             out.unplaced.append(s)
             continue
-        for r in hits:
-            out.by_key[key(r)].add(s.setter)
+        if s.stand_in is None:
+            for r in hits:
+                out.by_key[key(r)].add(s.setter)
         # a slot standing for an a/b split fills its parts in tag order, as marks last
         left = s.marks
         for r in hits:
             got = min(left, r.marks)
             out.filled[(s.paper, r.q)] = out.filled.get((s.paper, r.q), 0) + got
+            if s.stand_in is not None:
+                out.stood[(s.paper, r.q)] = out.stood.get((s.paper, r.q), 0) + got
             left -= got
     return out
 
@@ -296,6 +316,7 @@ class Group:
     covered: int = 0
     setters: set[str] = field(default_factory=set)  # generators that set some ask
     gap_asks: Counter = field(default_factory=Counter)  # uncovered ask → marks
+    stand_in: int = 0  # target marks drafted only by a stand-in slot
     wire: int = 0  # target marks undrafted, on a pair the library already sets
     build: int = 0  # target marks undrafted, on a pair it does not
 
@@ -328,6 +349,7 @@ def groups(
         else:
             g.gap_asks[r.asks] += r.marks
         if r.paper in targets:
+            g.stand_in += learned.stood.get((r.paper, r.q), 0)
             todo = r.marks - learned.filled.get((r.paper, r.q), 0)
             if covered(r, learned):
                 g.wire += todo
@@ -335,7 +357,11 @@ def groups(
                 g.build += todo
     return sorted(
         out.values(),
-        key=lambda g: (-(g.wire + g.build), -(g.marks - g.covered), str(g.object)),
+        key=lambda g: (
+            -(g.stand_in + g.wire + g.build),
+            -(g.marks - g.covered),
+            str(g.object),
+        ),
     )
 
 
@@ -364,6 +390,7 @@ def report_groups(
                 g.last,
                 g.marks,
                 f"{g.covered / g.marks:.0%}",
+                g.stand_in or "",
                 g.wire or "",
                 g.build or "",
                 g.status,
@@ -377,6 +404,7 @@ def report_groups(
     return (
         f"{len(all_groups)} objects: {status['built']} built, {status['extend']} to "
         f"extend, {status['new']} new. Targets: {', '.join(targets) or 'none'}; "
+        f"{sum(g.stand_in for g in all_groups)} drafted only as stand-ins, "
         f"{sum(g.wire for g in all_groups)} marks to wire, "
         f"{sum(g.build for g in all_groups)} to build. A wire mark's pair is set "
         "somewhere, not necessarily with this paper's givens: check with --object\n\n"
@@ -389,13 +417,14 @@ def report_groups(
                 "last",
                 "marks",
                 "covered",
+                "stand-in",
                 "wire",
                 "build",
                 "status",
                 "uncovered asks (marks)",
                 "setters' modules",
             ),
-            left=(0, 1, 8, 9, 10),
+            left=(0, 1, 9, 10, 11),
         )
     )
 
@@ -415,6 +444,8 @@ def report_group(
         draft = ""
         if r.paper in targets:
             draft = f"  drafted {learned.filled.get((r.paper, r.q), 0)}/{r.marks}"
+            if (r.paper, r.q) in learned.stood:
+                draft += " (stand-in)"
         lines.append(f"  {r.paper} {r.q:7} {r.marks:2}  {r.asks}  [{mark}]{draft}")
     return "\n".join(lines)
 

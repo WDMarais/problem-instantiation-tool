@@ -107,6 +107,27 @@ def test_groups_split_target_work_into_wire_and_build():
     assert groups(records, learned, ["2099_nov_p1"])[0].object == "cubic"
 
 
+def test_a_stand_in_drafts_its_own_paper_but_teaches_no_pair():
+    # 2099's 1.2a is drafted by a stand-in: filled there, but cubic roots stay a
+    # gap, so 2098's 7 is build, not wire
+    records = [*_RECORDS, _rec("2098_nov_p1", "7", 2, "cubic", "roots")]
+    slots = [Filled("2099_nov_p1", "1.2(a)", 2, "cubic_gen", stand_in="figure")]
+    learned = learn(records, slots)
+    assert not learned.by_key
+    assert learned.filled == learned.stood == {("2099_nov_p1", "1.2a"): 2}
+    found = {g.object: g for g in groups(records, learned, ["2099_nov_p1"])}
+    assert (found["cubic"].stand_in, found["cubic"].wire, found["cubic"].build) == (
+        2,
+        0,
+        2,
+    )
+    # drafting 2098 instead: both its cubic parts need building
+    (cubic,) = [
+        g for g in groups(records, learned, ["2098_nov_p1"]) if g.object == "cubic"
+    ]
+    assert (cubic.wire, cubic.build) == (0, 6)
+
+
 def test_a_static_slot_is_no_setter():
     learned = learn(_RECORDS, [Filled("2098_nov_p1", "6", 6, STATIC)])
     (loan,) = [g for g in groups(_RECORDS, learned) if g.object == "loan"]
