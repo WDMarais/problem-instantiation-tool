@@ -113,8 +113,10 @@ paste into `worksheets/paper.py`. Then:
 | `tools/dev/shot.py` | Screenshots of a question, a label, a memo row or a figure (Playwright). |
 | `tools/dev/turns.py` | Tool calls by kind per commit from an agent transcript: how much of a build was mechanical. |
 
-The full suite and the browser steps take `var/heavy.lock`, so sessions sharing one
-machine queue rather than run them side by side.
+The full suite and the browser steps take `heavy.lock` in git's common directory,
+which every worktree shares, so sessions on one machine queue rather than run them
+side by side. Run a heavy command by hand through the same lock with
+`tools/dev/heavy.sh` (e.g. `tools/dev/heavy.sh uv run pytest -q`).
 
 Before deploying a change to a served generator, run the seed sweep
 (`uv run python -m worksheets.sweep_seeds paper sheet`, about half an hour).

@@ -8,7 +8,8 @@ write a review page of question and memo screenshots.
     uv run python tools/dev/finish.py --paper 2026_mj_p2 --q 7 5   # .. + review page
     uv run python tools/dev/finish.py --quick                      # no full suite
 
-The full suite and the browser take a lock (var/heavy.lock), so two sessions on
+The full suite and the browser take a lock (heavy.lock in git's common directory,
+which every worktree shares; tools/dev/heavy.sh takes the same one), so sessions on
 this box queue rather than run them side by side (7.8 GB of RAM). It doesn't
 commit: the message is still the author's.
 """
@@ -25,7 +26,20 @@ from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCK = ROOT / "var" / "heavy.lock"
+
+# in git's common directory, not this checkout's var/, so every worktree queues on it
+LOCK = (
+    Path(
+        subprocess.run(
+            ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    )
+    / "heavy.lock"
+)
 REVIEW = ROOT / "var" / "review"
 ALWAYS = ("tests/test_compound_characterization.py", "tests/test_audit_hand_marks.py")
 

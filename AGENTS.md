@@ -43,7 +43,9 @@ in the code.
 
 - 7.8 GB of RAM. One heavy run at a time: never the full suite and the seed sweep
   together, and never stack a rerun on a slow run (suspect swap first).
-  `finish.py`'s suite and browser steps take `var/heavy.lock` for this.
+  `finish.py`'s suite and browser steps take a lock shared by every worktree
+  (`heavy.lock` in git's common directory); run the full suite or the seed sweep
+  by hand through `tools/dev/heavy.sh` so it takes the same lock.
 - The suite runs in parallel (`-n auto --dist worksteal`) under a memory budget
   (`tests/conftest.py`); `-n0` to debug one test.
 - Local servers: `tools/dev/server.sh` picks a free port in 8790–8799 per checkout;
