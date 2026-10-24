@@ -128,6 +128,15 @@ def test_a_stand_in_drafts_its_own_paper_but_teaches_no_pair():
     assert (cubic.wire, cubic.build) == (0, 6)
 
 
+def test_a_given_stand_in_still_teaches_its_pair():
+    # same object and ask on other givens: what any learned pair claims
+    slots = [Filled("2099_nov_p1", "1.1", 3, "quad_gen", stand_in="given")]
+    learned = learn(_RECORDS, slots)
+    assert learned.by_key[("quadratic", "roots")] == {"quad_gen"}
+    assert learned.stood == {("2099_nov_p1", "1.1"): 3}
+    assert covered(_RECORDS[3], learned)
+
+
 def test_a_static_slot_is_no_setter():
     learned = learn(_RECORDS, [Filled("2098_nov_p1", "6", 6, STATIC)])
     (loan,) = [g for g in groups(_RECORDS, learned) if g.object == "loan"]

@@ -21,10 +21,13 @@ kinds:
   extend (a cubic's roots are set, its point of inflection is not);
 - **new object** — nothing in the library sets this object yet.
 
-A slot marked ``stand_in`` (``PaperSlot.stand_in``) fills its own paper's marks, but
-its generator sets something other than the source's item, so it teaches the matcher
-no pair: its sub-question stays uncovered, and so does every other year's with the
-same pair, until a generator sets the real thing.
+A slot marked ``stand_in`` (``PaperSlot.stand_in``) fills its own paper's marks and
+is counted apart. A **given** stand-in sets the source's object and ask on other
+givens, which is all a learned pair ever claims, so it teaches its pair as any slot
+does. Every other kind (direction, context, object, figure) sets something other
+than the source's item, so it teaches the matcher no pair: its sub-question stays
+uncovered, and so does every other year's with the same pair, until a generator sets
+the real thing.
 
 A built slot that matches no tag (a renumbered block, or one part standing for
 several) is listed as **unplaced**: it adds nothing to what is learned.
@@ -62,6 +65,9 @@ STATIC = "static"
 # (the renumbered block pinned in tests/test_paper_skeleton.py). Their slots are
 # unplaced rather than matched to whatever shares their number.
 RENUMBERED = {"2025_may_p2": {"9", "10", "11"}}
+
+# The stand-in kinds that still set the source's (object, asks), on other givens.
+TEACHING_STAND_INS = {"given"}
 
 
 def key(r: Record) -> Key:
@@ -143,7 +149,7 @@ def learn(records: Sequence[Record], slots: Sequence[Filled]) -> Learned:
         if not hits:
             out.unplaced.append(s)
             continue
-        if s.stand_in is None:
+        if s.stand_in is None or s.stand_in in TEACHING_STAND_INS:
             for r in hits:
                 out.by_key[key(r)].add(s.setter)
         # a slot standing for an a/b split fills its parts in tag order, as marks last
