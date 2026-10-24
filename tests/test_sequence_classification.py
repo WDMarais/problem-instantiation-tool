@@ -21,9 +21,8 @@ from content.problems.sequence_classification import (
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-from worksheets.generate import (
-    BUNDLES,
-    PROBLEMS,
+from worksheets.generate import BUNDLES, PROBLEMS
+from worksheets.templates.sequences import (
     template_arith_nth_term_formula,
     template_identify_sequence_type,
     template_possible_sequence_types,

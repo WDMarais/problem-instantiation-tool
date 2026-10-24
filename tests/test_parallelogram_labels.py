@@ -16,7 +16,7 @@ from content.problems.parallelogram_angles import (
 )
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
-from worksheets.generate import (
+from worksheets.templates.euclidean_geometry import (
     template_parallelogram_alternate,
     template_parallelogram_cointerior,
     template_parallelogram_opposite,

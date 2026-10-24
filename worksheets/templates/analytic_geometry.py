@@ -12,9 +12,19 @@ import sympy
 
 from content.problems.analytic_geometry_acd import problem as analytic_geometry_acd
 from content.problems.analytic_geometry_srt import problem as analytic_geometry_srt
+from content.problems.analytic_geometry_triangle import (
+    problem as analytic_geometry_triangle,
+)
+from content.problems.angle_between_lines import angle_between_lines
 from content.problems.circle_diameter_tangent import circle_diameter_tangent
+from content.problems.circle_equation import circle_equation
+from content.problems.circle_tangent import circle_tangent
 from content.problems.circle_tangent_chain import problem as circle_tangent_chain
+from content.problems.circumcentre import circumcentre
+from content.problems.inclination_angle import inclination_angle
+from content.problems.line_equation import line_equation
 from content.problems.parallel_lines_circle import parallel_lines_circle
+from content.problems.perpendicular_foot import perpendicular_foot
 from content.steps import lines
 from render.cartesian import (
     CartesianScene,
@@ -80,6 +90,7 @@ def _srt_scene(params: dict) -> str:
     return render_scene(scene, width=440, height=352)
 
 
+@registers(analytic_geometry_srt)
 def template_analytic_geometry_srt(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for P2 Q3. One instance of ΔSRT — R on the
     x-axis, T on the y-axis, S(m; s) left of R, line RT: kx − y + t = 0 — drives
@@ -273,6 +284,7 @@ def _acd_scene(params: dict) -> str:
     return render_scene(scene, width=440, height=352)
 
 
+@registers(analytic_geometry_acd)
 def template_analytic_geometry_acd(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for P2 Q3 in another year's shape. One ΔACD —
     C(c; 0) on the x-axis, D given, B(b; k) on DC — drives seven sub-parts: DC's
@@ -481,6 +493,7 @@ def _circle_chain_scene(params: dict) -> str:
     return render_scene(scene, width=456, height=370)
 
 
+@registers(circle_tangent_chain)
 def template_circle_tangent_chain(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for P2 Q4. One circle centred at M(a;0), a
     lattice point E on it, the tangent at E and a point C on that tangent drive
@@ -1148,6 +1161,7 @@ PARALLEL_PARTS = (
 
 
 # ── analytic geometry (ladder 7) ──────────────────────────────────────────────
+@registers(analytic_geometry_triangle)
 def template_analytic_geometry_triangle(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -1182,6 +1196,7 @@ def template_analytic_geometry_triangle(
     )
 
 
+@registers(line_equation)
 def template_line_equation(params: dict, detail: str = "full") -> ProblemCard:
     relation = params["relation"]
     mL = sympy.latex(params["given_gradient"])
@@ -1208,6 +1223,7 @@ def template_line_equation(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(circle_equation)
 def template_circle_equation(params: dict, detail: str = "full") -> ProblemCard:
     D, E, F = params["D"], params["E"], params["F"]
     h, k = params["centre_x"], params["centre_y"]
@@ -1233,6 +1249,7 @@ def template_circle_equation(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(circle_tangent)
 def template_circle_tangent(params: dict, detail: str = "full") -> ProblemCard:
     h, k = params["h"], params["k"]
     px, py = params["px"], params["py"]
@@ -1256,6 +1273,7 @@ def template_circle_tangent(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(angle_between_lines)
 def template_angle_between_lines(params: dict, detail: str = "full") -> ProblemCard:
     m1, m2 = sympy.latex(params["m1"]), sympy.latex(params["m2"])
     t1, t2 = params["theta1"], params["theta2"]
@@ -1278,6 +1296,7 @@ def template_angle_between_lines(params: dict, detail: str = "full") -> ProblemC
     )
 
 
+@registers(inclination_angle)
 def template_inclination_angle(params: dict, detail: str = "full") -> ProblemCard:
     x1, y1 = params["x1"], params["y1"]
     x2, y2 = params["x2"], params["y2"]
@@ -1295,6 +1314,7 @@ def template_inclination_angle(params: dict, detail: str = "full") -> ProblemCar
     )
 
 
+@registers(perpendicular_foot)
 def template_perpendicular_foot(params: dict, detail: str = "full") -> ProblemCard:
     A, B = params["A"], params["B"]
     px, py = params["px"], params["py"]
@@ -1320,6 +1340,7 @@ def template_perpendicular_foot(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(circumcentre)
 def template_circumcentre(params: dict, detail: str = "full") -> ProblemCard:
     ax, ay = params["ax"], params["ay"]
     bx, by = params["bx"], params["by"]

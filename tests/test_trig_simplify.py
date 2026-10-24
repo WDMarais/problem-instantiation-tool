@@ -175,7 +175,7 @@ def test_product_wrong_constant_scores_zero():
 
 
 def test_templates_emit_expression_and_memo():
-    from worksheets.generate import (
+    from worksheets.templates.trigonometry import (
         template_trig_simplify_product,
         template_trig_simplify_reduce,
     )

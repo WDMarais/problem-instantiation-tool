@@ -193,7 +193,8 @@ def test_predicate_rejects_a_graph_off_the_printable_scale():
 
 
 def test_template_builds_nine_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_parabola_and_line
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.functions import template_parabola_and_line
 
     p = _eng().instantiate(parabola_and_line.id, seed=2).params
     for detail in ("full", "short"):

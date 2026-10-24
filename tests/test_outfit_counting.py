@@ -109,7 +109,8 @@ def test_all_correct_scores_full_and_a_wrong_answer_loses_only_its_mark():
 
 
 def test_template_builds_three_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_outfit_counting
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.probability import template_outfit_counting
 
     p = _eng().instantiate(outfit_counting.id, seed=2).params
     for detail in ("full", "short"):

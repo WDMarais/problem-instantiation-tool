@@ -104,7 +104,8 @@ def test_mean_accepts_calculator_decimal():
 
 
 def test_template_is_shared_stem_compound():
-    from worksheets.generate import PROBLEMS, template_premium_increase_analysis
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.statistics import template_premium_increase_analysis
 
     p = _params(1)
     for detail in ("full", "short"):

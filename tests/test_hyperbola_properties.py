@@ -94,7 +94,7 @@ def test_solution_set_is_a_nonempty_half_open_interval():
 
 
 def test_the_inequality_asked_is_the_one_whose_region_is_an_interval():
-    from worksheets.generate import template_hyperbola_properties
+    from worksheets.templates.functions import template_hyperbola_properties
 
     eng = _eng()
     for seed in range(120):
@@ -229,7 +229,8 @@ def test_all_wrong_scores_zero():
 
 
 def test_template_builds_six_subparts_with_a_shared_diagram():
-    from worksheets.generate import PROBLEMS, template_hyperbola_properties
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.functions import template_hyperbola_properties
 
     p = _eng().instantiate(hyperbola_properties.id, seed=7).params
     for detail in ("full", "short"):
@@ -250,7 +251,7 @@ def test_printed_h_is_f_of_minus_x():
     # -a/(x - m) + q (f's own denominator) is a reflection in an asymptote instead
     import re
 
-    from worksheets.generate import template_hyperbola_properties
+    from worksheets.templates.functions import template_hyperbola_properties
 
     eng = _eng()
     for seed in range(60):

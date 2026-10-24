@@ -10,12 +10,18 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.circle_from_graph import circle_from_graph
+from content.problems.exponential_from_graph import exponential_from_graph
 from content.problems.exponential_inverse import exponential_inverse
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
+from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.line_from_graph import line_from_graph
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_from_graph import parabola_from_graph
+from content.problems.parabola_from_turning_point import parabola_from_turning_point
 from content.problems.parabola_properties import parabola_properties
 from render.cartesian import (
     CartesianScene,
@@ -30,6 +36,7 @@ from render.hyperbola import hyperbola_scene
 from render.line import line_scene
 from render.parabola import parabola_scene, parabola_vertex_scene
 from worksheets.cards import ProblemCard
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _ineq,
@@ -45,6 +52,7 @@ def _factor_tex(r: int) -> str:
     return f"(x - {r})" if r >= 0 else f"(x + {abs(r)})"
 
 
+@registers(parabola_from_graph)
 def template_parabola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
     a, r1, r2 = params["a"], params["root1"], params["root2"]
     c = params["y_intercept"]  # = a·r1·r2
@@ -79,6 +87,7 @@ def template_parabola_from_graph(params: dict, detail: str = "full") -> ProblemC
     )
 
 
+@registers(parabola_from_turning_point)
 def template_parabola_from_turning_point(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -115,6 +124,7 @@ def template_parabola_from_turning_point(
     )
 
 
+@registers(hyperbola_from_graph)
 def template_hyperbola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
     a, p, q = params["a"], params["p"], params["q"]
     x0, y0 = params["point_x"], params["point_y"]
@@ -165,6 +175,7 @@ def _hyperbola_props_scene(params: dict) -> CartesianScene:
     )
 
 
+@registers(hyperbola_properties)
 def template_hyperbola_properties(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q4 hyperbola. The stem draws f once
     with M, C, D, A marked (positions given, coordinates asked); the six sub-parts
@@ -313,6 +324,7 @@ HYPERBOLA_PARTS = (
 )
 
 
+@registers(hyperbola_from_features)
 def template_hyperbola_from_features(params: dict, detail: str = "full") -> ProblemCard:
     """Compound card for a hyperbola whose equation is unknown: the stem gives the
     excluded x, an axis of symmetry and the y-intercept; the parts find p, q and a
@@ -423,6 +435,7 @@ FEATURES_PARTS = (
 )
 
 
+@registers(parabola_properties)
 def template_parabola_properties(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q5 parabola. The stem draws the
     downward parabola once with the turning point C and a second point B marked;
@@ -558,6 +571,7 @@ PARABOLA_PARTS = (
 )
 
 
+@registers(exponential_inverse)
 def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q6 exponential + inverse. The stem
     draws both f (exponential) and g (line) once, meeting at A, with B (f's
@@ -720,6 +734,7 @@ EXPONENTIAL_PARTS = (
 )
 
 
+@registers(exponential_from_graph)
 def template_exponential_from_graph(params: dict, detail: str = "full") -> ProblemCard:
     a, b, q = params["a"], params["b"], params["q"]
     y0, y1 = params["y_intercept"], params["point_y"]
@@ -751,6 +766,7 @@ def template_exponential_from_graph(params: dict, detail: str = "full") -> Probl
     )
 
 
+@registers(line_from_graph)
 def template_line_from_graph(params: dict, detail: str = "full") -> ProblemCard:
     m, c = params["m"], params["c"]
     x1, y1 = params["point1_x"], params["point1_y"]
@@ -779,6 +795,7 @@ def template_line_from_graph(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(circle_from_graph)
 def template_circle_from_graph(params: dict, detail: str = "full") -> ProblemCard:
     a, b, r2 = params["a"], params["b"], params["radius_sq"]
     x0, y0 = params["point_x"], params["point_y"]
@@ -858,6 +875,7 @@ def _parabola_line_scene(v: _ParabolaLineValues) -> CartesianScene:
     )
 
 
+@registers(parabola_and_line)
 def template_parabola_and_line(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 parabola-and-line question: one
     drawing of f and g with A, B, C, D named, and nine parts off it (see
@@ -1155,6 +1173,7 @@ def _hyperbola_line_scene(v: _HyperbolaLineValues) -> CartesianScene:
     )
 
 
+@registers(hyperbola_and_line)
 def template_hyperbola_and_line(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 hyperbola-and-line question: one
     drawing of f and g with A and B named, and seven parts off it (see
@@ -1376,6 +1395,7 @@ def _parabola_exp_scene(v: _ParabolaExpValues) -> CartesianScene:
     )
 
 
+@registers(parabola_and_exponential)
 def template_parabola_and_exponential(
     params: dict, detail: str = "full"
 ) -> ProblemCard:

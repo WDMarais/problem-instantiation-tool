@@ -170,7 +170,8 @@ def test_predicate_rejects_nobody_in_none():
 
 
 def test_template_builds_two_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_three_event_venn
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.probability import template_three_event_venn
 
     p = _eng().instantiate(three_event_venn.id, seed=2).params
     for detail in ("full", "short"):

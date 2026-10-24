@@ -13,9 +13,14 @@ import sympy
 
 from content.problems.box_whisker_in_x import POSITIONS, as_expr, box_whisker_in_x
 from content.problems.box_whisker_in_x import x as box_x
+from content.problems.grouped_mean_solve import grouped_mean_solve
 from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
+from content.problems.mean_stddev import mean_stddev
 from content.problems.premium_increase_analysis import premium_increase_analysis
 from content.problems.regression_line import regression_line
+from content.problems.started_block_charge import started_block_charge
+from content.problems.statistics_grouped import problem as stats_grouped
+from content.problems.statistics_one_var import problem as stats_one_var
 from render.box_whisker import BoxLabel, box_whisker
 from render.cartesian import CartesianScene, Point, Polyline, render_scene
 from worksheets.cards import ProblemCard
@@ -54,6 +59,7 @@ def _grouped_table_latex(intervals: list[tuple[int, int]], freqs: list) -> str:
     return r"\begin{array}{c|c}\text{interval} & f \\ \hline " + rows + r"\end{array}"
 
 
+@registers(grouped_mean_solve)
 def template_grouped_mean_solve(params: dict, detail: str = "full") -> ProblemCard:
     mids = params["midpoints"]
     freqs = params["frequencies"]  # None at the unknown class
@@ -84,6 +90,7 @@ def template_grouped_mean_solve(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(mean_stddev)
 def template_mean_stddev(params: dict, detail: str = "full") -> ProblemCard:
     data, n = params["data"], params["n"]
     mean_dec = round(float(params["mean"]), 2)
@@ -108,6 +115,7 @@ def template_mean_stddev(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(premium_increase_analysis)
 def template_premium_increase_analysis(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -231,6 +239,7 @@ PREMIUM_PARTS = (
 )
 
 
+@registers(stats_one_var)
 def template_stats_one_var(params: dict, detail: str = "full") -> ProblemCard:
     n = params["n"]
     mode = sympy.latex(params["mode"])
@@ -258,6 +267,7 @@ def template_stats_one_var(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(stats_grouped)
 def template_stats_grouped(params: dict, detail: str = "full") -> ProblemCard:
     intervals, freqs, total = params["intervals"], params["freqs"], params["total"]
     p = params["percentile_p"]
@@ -287,6 +297,7 @@ def template_stats_grouped(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(regression_line)
 def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P2 regression block. One bivariate
     dataset (x = number of items in an order, y = minutes a packer took) drives seven
@@ -476,6 +487,7 @@ REGRESSION_PARTS = (
 # ── a step rule (the context calculation that can close a P2 statistics question) ─
 
 
+@registers(started_block_charge)
 def template_started_block_charge(params: dict, detail: str = "full") -> ProblemCard:
     free, block, rate = params["free"], params["block"], params["rate"]
     minutes, whole, extra = params["minutes"], params["whole"], params["extra"]

@@ -26,9 +26,8 @@ from content.problems.series import find_n_from_sum, sigma_evaluate
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-from worksheets.generate import (
-    BUNDLES,
-    PROBLEMS,
+from worksheets.generate import BUNDLES, PROBLEMS
+from worksheets.templates.sequences import (
     template_arith_from_two_terms,
     template_arith_series_find_n,
     template_arith_series_sigma,

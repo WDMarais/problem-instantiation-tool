@@ -159,7 +159,8 @@ def test_predicate_rejects_a_sum_with_no_n_term():
 
 
 def test_template_builds_three_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_arith_series_term_sum_sigma
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.sequences import template_arith_series_term_sum_sigma
 
     p = _eng().instantiate(arith_series_term_sum_sigma.id, seed=2).params
     for detail in ("full", "short"):

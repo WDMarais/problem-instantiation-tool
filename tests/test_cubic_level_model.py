@@ -136,7 +136,8 @@ def test_predicate_rejects_a_volume_that_runs_dry():
 
 
 def test_template_builds_three_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_cubic_level_model
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.calculus import template_cubic_level_model
 
     p = _eng().instantiate(cubic_level_model.id, seed=2).params
     for detail in ("full", "short"):

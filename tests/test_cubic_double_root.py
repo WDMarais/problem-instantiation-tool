@@ -187,7 +187,8 @@ def test_predicate_rejects_a_gradient_no_tangent_has():
 
 
 def test_template_builds_four_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_cubic_double_root
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.calculus import template_cubic_double_root
 
     p = _eng().instantiate(cubic_double_root.id, seed=2).params
     for detail in ("full", "short"):

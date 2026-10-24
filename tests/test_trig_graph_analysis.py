@@ -170,7 +170,8 @@ def test_source_instance_reachable():
 
 
 def test_template_is_shared_stem_compound():
-    from worksheets.generate import PROBLEMS, template_trig_graph_analysis
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.trigonometry import template_trig_graph_analysis
 
     p = _params(1)
     for detail in ("full", "short"):

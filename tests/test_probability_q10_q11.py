@@ -177,8 +177,8 @@ def test_digit_reproduces_source_instance():
 
 
 def test_templates_build_and_are_registered():
-    from worksheets.generate import (
-        PROBLEMS,
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.probability import (
         template_digit_count_exactly_one,
         template_game_expected_payout,
         template_prob_mutually_exclusive,

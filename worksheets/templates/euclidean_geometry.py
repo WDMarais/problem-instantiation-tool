@@ -14,8 +14,18 @@ from content.problems.circle_geometry_angle_chase import (
 from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
+from content.problems.parallelogram_angles import (
+    parallelogram_alternate,
+    parallelogram_cointerior,
+    parallelogram_opposite,
+)
 from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
+)
+from content.problems.triangle_angles import (
+    triangle_angle_sum,
+    triangle_exterior,
+    triangle_isosceles,
 )
 from render.geometry import (
     Angle,
@@ -29,6 +39,7 @@ from render.geometry import (
 )
 from render.geometry import Circle as EuclidCircle
 from worksheets.cards import ProblemCard
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
 
@@ -72,6 +83,7 @@ def _parallelogram_sides() -> list[Segment]:
     ]
 
 
+@registers(parallelogram_cointerior)
 def template_parallelogram_cointerior(params: dict, **_) -> ProblemCard:
     given = params["given_deg"]
     ans = int(params["answer"])
@@ -104,6 +116,7 @@ def template_parallelogram_cointerior(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(parallelogram_opposite)
 def template_parallelogram_opposite(params: dict, **_) -> ProblemCard:
     given = params["given_deg"]
     ans = int(params["answer"])
@@ -136,6 +149,7 @@ def template_parallelogram_opposite(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(parallelogram_alternate)
 def template_parallelogram_alternate(params: dict, **_) -> ProblemCard:
     given = params["given_deg"]
     ans = int(params["answer"])
@@ -189,6 +203,7 @@ def _triangle_sides() -> list[Segment]:
     return [Segment("A", "B"), Segment("B", "C"), Segment("C", "A")]
 
 
+@registers(triangle_angle_sum)
 def template_triangle_angle_sum(params: dict, **_) -> ProblemCard:
     alpha, beta = params["alpha_deg"], params["beta_deg"]
     ans = int(params["answer"])
@@ -220,6 +235,7 @@ def template_triangle_angle_sum(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(triangle_isosceles)
 def template_triangle_isosceles(params: dict, **_) -> ProblemCard:
     base_angle = params["base_angle_deg"]
     ans = int(params["answer"])
@@ -258,6 +274,7 @@ def template_triangle_isosceles(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(triangle_exterior)
 def template_triangle_exterior(params: dict, **_) -> ProblemCard:
     alpha, gamma = params["alpha_deg"], params["gamma_deg"]
     ans = int(params["answer"])
@@ -347,6 +364,7 @@ def _circle_angle_chase_scene(params: dict) -> str:
     return render_figure(fig)
 
 
+@registers(circle_geometry_angle_chase)
 def template_circle_geometry_angle_chase(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -484,6 +502,7 @@ def _tangent_chord_scene(params: dict) -> str:
     return render_figure(fig)
 
 
+@registers(tangent_chord_angle_chase)
 def template_tangent_chord_angle_chase(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -635,6 +654,7 @@ def _cyclic_quad_scene(params: dict) -> str:
     return render_figure(fig)
 
 
+@registers(cyclic_quad_opposite_angles)
 def template_cyclic_quad_opposite_angles(
     params: dict, detail: str = "full"
 ) -> ProblemCard:

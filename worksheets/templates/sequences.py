@@ -5,19 +5,56 @@ sequence classification, series sums and the expansion batch.
 
 from __future__ import annotations
 
+from functools import partial
+
 import sympy
 
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
+from content.problems.arithmetic_sequence import find_missing as arith_find_missing
+from content.problems.arithmetic_sequence import find_n as arith_find_n
+from content.problems.arithmetic_sequence import find_term as arith_find_term
+from content.problems.arithmetic_sequence import from_two_terms as arith_from_two_terms
+from content.problems.arithmetic_sequence import next_terms as arith_next_terms
+from content.problems.arithmetic_sequence import (
+    nth_term_formula as arith_nth_term_formula,
+)
+from content.problems.geometric_sequence import find_missing as geo_find_missing
+from content.problems.geometric_sequence import find_n as geo_find_n
+from content.problems.geometric_sequence import find_term as geo_find_term
+from content.problems.geometric_sequence import from_two_terms as geo_from_two_terms
+from content.problems.geometric_sequence import next_terms as geo_next_terms
+from content.problems.geometric_sequence import nth_term_formula as geo_nth_term_formula
 from content.problems.quad_pattern_in_x import quad_pattern_in_x
+from content.problems.quadratic_sequence import (
+    consecutive_diff as quad_consecutive_diff,
+)
+from content.problems.quadratic_sequence import find_n as quad_find_n
+from content.problems.quadratic_sequence import find_term as quad_find_term
+from content.problems.quadratic_sequence import next_terms as quad_next_terms
+from content.problems.quadratic_sequence import (
+    nth_term_formula as quad_nth_term_formula,
+)
+from content.problems.quadratic_sequence import shift_negative as quad_shift_negative
 from content.problems.sequence_classification import (
     admissible_types,
+    identify_sequence_type,
     is_arithmetic,
     is_geometric,
+    possible_sequence_types,
 )
+from content.problems.series import (
+    arithmetic_series_sum,
+    geometric_series_finite,
+    geometric_series_infinite,
+)
+from content.problems.series import find_n_from_sum as arith_series_find_n
+from content.problems.series import sigma_evaluate as arith_series_sigma
 from content.problems.slow_clock_series import FRACTIONS, slow_clock_series
+from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.registration import register, registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import _dec, _dp2tex, _half_up, _numtex
 
@@ -51,6 +88,7 @@ def _series_display(terms: list) -> str:
 # ── sequences & series: arithmetic templates ────────────────────────────────────
 
 
+@registers(arith_nth_term_formula)
 def template_arith_nth_term_formula(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
@@ -74,6 +112,7 @@ def template_arith_nth_term_formula(
     )
 
 
+@registers(arith_find_term)
 def template_arith_find_term(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
@@ -98,6 +137,7 @@ def template_arith_find_term(
     )
 
 
+@registers(arith_find_n)
 def template_arith_find_n(params: dict, detail: str = "full") -> ProblemCard:
     a, d, target, ans = params["a"], params["d"], params["target"], params["answer"]
     t1, t2, t3 = a, a + d, a + 2 * d
@@ -116,6 +156,7 @@ def template_arith_find_n(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(arith_find_missing)
 def template_arith_find_missing(params: dict, detail: str = "full") -> ProblemCard:
     tb, ta, ans = params["t_before"], params["t_after"], params["answer"]
     if detail == "full":
@@ -133,6 +174,7 @@ def template_arith_find_missing(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(arith_next_terms)
 def template_arith_next_terms(params: dict, detail: str = "full") -> ProblemCard:
     d, shown = params["d"], params["terms_shown"]
     n1, n2 = params["next_1"], params["next_2"]
@@ -155,6 +197,7 @@ def template_arith_next_terms(params: dict, detail: str = "full") -> ProblemCard
 # ── sequences & series: geometric templates ─────────────────────────────────────
 
 
+@registers(geo_nth_term_formula)
 def template_geo_nth_term_formula(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
@@ -178,6 +221,7 @@ def template_geo_nth_term_formula(
     )
 
 
+@registers(geo_find_term)
 def template_geo_find_term(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
@@ -216,6 +260,7 @@ def _quad_formula_latex(a: int, b: int, c: int) -> str:
     )
 
 
+@registers(quad_nth_term_formula)
 def template_quad_nth_term_formula(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
@@ -242,6 +287,7 @@ def template_quad_nth_term_formula(
     )
 
 
+@registers(quad_find_term)
 def template_quad_find_term(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
@@ -269,6 +315,7 @@ def template_quad_find_term(
     )
 
 
+@registers(quad_consecutive_diff)
 def template_quad_consecutive_diff(params: dict, detail: str = "full") -> ProblemCard:
     a, b = params["a"], params["b"]
     shown = params["terms_shown"]
@@ -298,6 +345,7 @@ def template_quad_consecutive_diff(params: dict, detail: str = "full") -> Proble
     )
 
 
+@registers(quad_shift_negative)
 def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemCard:
     shown = params["terms_shown"]
     gt = params["general_term_latex"]
@@ -325,6 +373,7 @@ def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemC
     )
 
 
+@registers(quad_next_terms)
 def template_quad_next_terms(params: dict, detail: str = "full") -> ProblemCard:
     shown = params["terms_shown"]
     n1, n2 = params["next_1"], params["next_2"]
@@ -347,6 +396,7 @@ def template_quad_next_terms(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(quad_find_n)
 def template_quad_find_n(params: dict, detail: str = "full") -> ProblemCard:
     a, b, c = params["a"], params["b"], params["c"]
     t1, t2, t3 = params["t1"], params["t2"], params["t3"]
@@ -425,6 +475,7 @@ def _classify_reason(terms: list[int], answer: str) -> list[str]:
     return lines
 
 
+@registers(identify_sequence_type)
 def template_identify_sequence_type(params: dict, detail: str = "full") -> ProblemCard:
     terms = [params["t1"], params["t2"], params["t3"], params["t4"]]
     reason = _classify_reason(terms, params["answer"])
@@ -479,6 +530,7 @@ def _possible_reason(terms: list[int]) -> list[str]:
     return lines
 
 
+@registers(possible_sequence_types)
 def template_possible_sequence_types(params: dict, detail: str = "full") -> ProblemCard:
     terms = [params["t1"], params["t2"], params["t3"]]
     reason = _possible_reason(terms)
@@ -497,6 +549,7 @@ def template_possible_sequence_types(params: dict, detail: str = "full") -> Prob
 # ── sequences & series: series-sum templates ────────────────────────────────────
 
 
+@registers(arithmetic_series_sum)
 def template_arith_series_sum(
     params: dict, detail: str = "full", display: str = "terms"
 ) -> ProblemCard:
@@ -537,6 +590,7 @@ def template_arith_series_sum(
     )
 
 
+@registers(geometric_series_finite)
 def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCard:
     a, r, n, ans = params["a"], params["r"], params["n"], params["answer"]
     t1, t2, t3 = a, a * r, a * r * r
@@ -564,6 +618,7 @@ def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCar
     )
 
 
+@registers(geometric_series_infinite)
 def template_geo_series_infinite(params: dict, detail: str = "full") -> ProblemCard:
     a, r, ans = params["a"], params["r"], params["answer"]
     r_l, ans_l, abs_r_l = sympy.latex(r), sympy.latex(ans), sympy.latex(abs(r))
@@ -591,6 +646,7 @@ def template_geo_series_infinite(params: dict, detail: str = "full") -> ProblemC
 # ── sequences & series: expansion batch ─────────────────────────────────────────
 
 
+@registers(arith_from_two_terms)
 def template_arith_from_two_terms(params: dict, detail: str = "full") -> ProblemCard:
     a, d, p, q = params["a"], params["d"], params["p"], params["q"]
     tp, tq = params["tp"], params["tq"]
@@ -613,6 +669,7 @@ def template_arith_from_two_terms(params: dict, detail: str = "full") -> Problem
     )
 
 
+@registers(geo_from_two_terms)
 def template_geo_from_two_terms(params: dict, detail: str = "full") -> ProblemCard:
     a, r, p, q = params["a"], params["r"], params["p"], params["q"]
     tp, tq = params["tp"], params["tq"]
@@ -637,6 +694,7 @@ def template_geo_from_two_terms(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(geo_find_missing)
 def template_geo_find_missing(params: dict, detail: str = "full") -> ProblemCard:
     tb, ta, ans = params["t_before"], params["t_after"], params["answer"]
     if detail == "full":
@@ -657,6 +715,7 @@ def template_geo_find_missing(params: dict, detail: str = "full") -> ProblemCard
     )
 
 
+@registers(geo_find_n)
 def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
     a, r, target, ans = params["a"], params["r"], params["target"], params["answer"]
     t1, t2, t3 = a, a * r, a * r * r
@@ -685,6 +744,7 @@ def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(geo_next_terms)
 def template_geo_next_terms(params: dict, detail: str = "full") -> ProblemCard:
     r, shown = params["r"], params["terms_shown"]
     n1, n2 = params["next_1"], params["next_2"]
@@ -704,6 +764,7 @@ def template_geo_next_terms(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(arith_series_find_n)
 def template_arith_series_find_n(params: dict, detail: str = "full") -> ProblemCard:
     a, d, sn, ans = params["a"], params["d"], params["sn"], params["answer"]
     if detail == "full":
@@ -725,6 +786,7 @@ def template_arith_series_find_n(params: dict, detail: str = "full") -> ProblemC
     )
 
 
+@registers(arith_series_sigma)
 def template_arith_series_sigma(params: dict, detail: str = "full") -> ProblemCard:
     p, q, n, ans = params["p"], params["q"], params["n"], params["answer"]
     term = rf"{p}k {'+' if q >= 0 else '-'} {abs(q)}" if q else rf"{p}k"
@@ -769,6 +831,7 @@ def _root_tex(r: sympy.Expr, below: int) -> str:
     raise ValueError(f"{r} rounds up to {below} at every precision tried")
 
 
+@registers(quad_pattern_in_x)
 def template_quad_pattern_in_x(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 quadratic pattern with x in its
     terms: x, the general term, then a sum of first differences against a target
@@ -863,6 +926,7 @@ def _exact_or_dp2(q: sympy.Rational) -> tuple[str, str]:
     return rf"{sympy.latex(q)} \approx {value}", value
 
 
+@registers(slow_clock_series)
 def template_slow_clock_series(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 geometric series from words: the
     time a slowing clock shows, then whether it ever shows a later time (see
@@ -967,6 +1031,7 @@ def _arith_sigma_tex(p: dict) -> str:
     return rf"\sum_{{n={p['m']}}}^{{{p['n_term']}}}\left({general}\right)"
 
 
+@registers(arith_series_term_sum_sigma)
 def template_arith_series_term_sum_sigma(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -1028,3 +1093,44 @@ ARITH_SERIES_PARTS = (
     PartSpec("sum_formula", _as_sum, default_marks=2),
     PartSpec("sigma", _as_sigma, default_marks=2),
 )
+
+
+# ── type-unlabelled variants ──
+
+
+def _unlabeled_variant(problem, new_id: str):
+    """A solving problem re-registered under a new id with its type word withheld
+    from the prompt. Same generator, same verifier — only the instruction changes
+    (via a labeled=False template), so the student must classify before solving."""
+    return Problem(
+        id=new_id,
+        type_id=problem.type_id,
+        name=f"{problem.name} (type unlabelled)",
+        artifact_type=problem.artifact_type,
+        problem_spec=problem.problem_spec,
+        verifier_spec=problem.verifier_spec,
+    )
+
+
+arith_nth_unlabeled = _unlabeled_variant(
+    arith_nth_term_formula, "arith_seq_nth_term_unlabeled"
+)
+geo_nth_unlabeled = _unlabeled_variant(
+    geo_nth_term_formula, "geo_seq_nth_term_unlabeled"
+)
+arith_find_term_unlabeled = _unlabeled_variant(
+    arith_find_term, "arith_seq_find_term_unlabeled"
+)
+geo_find_term_unlabeled = _unlabeled_variant(
+    geo_find_term, "geo_seq_find_term_unlabeled"
+)
+quad_nth_unlabeled = _unlabeled_variant(
+    quad_nth_term_formula, "quad_seq_nth_term_unlabeled"
+)
+
+
+register(arith_nth_unlabeled, partial(template_arith_nth_term_formula, labeled=False))
+register(geo_nth_unlabeled, partial(template_geo_nth_term_formula, labeled=False))
+register(arith_find_term_unlabeled, partial(template_arith_find_term, labeled=False))
+register(geo_find_term_unlabeled, partial(template_geo_find_term, labeled=False))
+register(quad_nth_unlabeled, partial(template_quad_nth_term_formula, labeled=False))

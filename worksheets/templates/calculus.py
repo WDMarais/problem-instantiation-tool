@@ -9,13 +9,27 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.common_tangent_parabolas import common_tangent_parabolas
+from content.problems.concavity_inflection import concavity_inflection
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.problems.cubic_level_model import cubic_level_model, v_of
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
+from content.problems.cubic_stationary_points import cubic_stationary_points
+from content.problems.derivative_first_principles import derivative_first_principles
+from content.problems.derivative_polynomial import derivative_polynomial
+from content.problems.derivative_rules import (
+    derivative_rules,
+    derivative_rules_rational_power,
+)
+from content.problems.derivative_surd_product import derivative_surd_product
+from content.problems.motion_calculus import motion_calculus
+from content.problems.optimisation_solve import optimisation_solve
+from content.problems.tangent_line import tangent_line
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _ineq,
@@ -26,6 +40,7 @@ from worksheets.templates._format import (
 
 
 # ── calculus (ladder 8) ───────────────────────────────────────────────────────
+@registers(derivative_first_principles)
 def template_derivative_first_principles(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -47,6 +62,7 @@ def template_derivative_first_principles(
     )
 
 
+@registers(derivative_rules)
 def template_derivative_rules(params: dict, detail: str = "full") -> ProblemCard:
     a_plain, n_plain = params["a_plain"], params["n_plain"]
     a_surd = params["a_surd"]
@@ -71,6 +87,7 @@ def template_derivative_rules(params: dict, detail: str = "full") -> ProblemCard
     )
 
 
+@registers(derivative_rules_rational_power)
 def template_derivative_rules_rational_power(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -88,6 +105,7 @@ def template_derivative_rules_rational_power(
     )
 
 
+@registers(derivative_polynomial)
 def template_derivative_polynomial(params: dict, detail: str = "full") -> ProblemCard:
     der = params["derivative_latex"]
     full = [rf"f'(x) = {der}"]
@@ -98,6 +116,7 @@ def template_derivative_polynomial(params: dict, detail: str = "full") -> Proble
     )
 
 
+@registers(derivative_surd_product)
 def template_derivative_surd_product(params: dict, detail: str = "full") -> ProblemCard:
     full = [
         rf"g(x) = {params['expanded_latex']}",
@@ -113,6 +132,7 @@ def template_derivative_surd_product(params: dict, detail: str = "full") -> Prob
     )
 
 
+@registers(common_tangent_parabolas)
 def template_common_tangent_parabolas(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -139,6 +159,7 @@ def template_common_tangent_parabolas(
     )
 
 
+@registers(tangent_line)
 def template_tangent_line(params: dict, detail: str = "full") -> ProblemCard:
     a, b, c, d = params["a"], params["b"], params["c"], params["d"]
     x0, y0, grad = params["x0"], params["y0"], params["gradient"]
@@ -161,6 +182,7 @@ def template_tangent_line(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(cubic_stationary_points)
 def template_cubic_stationary_points(params: dict, detail: str = "full") -> ProblemCard:
     a, b, c, d = params["a"], params["b"], params["c"], params["d"]
     der = params["derivative_latex"]
@@ -193,6 +215,7 @@ def template_cubic_stationary_points(params: dict, detail: str = "full") -> Prob
     )
 
 
+@registers(optimisation_solve)
 def template_optimisation_solve(params: dict, detail: str = "full") -> ProblemCard:
     xo, vo = params["optimal_x"], params["optimal_value"]
     full = [
@@ -210,6 +233,7 @@ def template_optimisation_solve(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(motion_calculus)
 def template_motion_calculus(params: dict, detail: str = "full") -> ProblemCard:
     t_max, vmax = params["t_max"], params["max_velocity"]
     full = [
@@ -228,6 +252,7 @@ def template_motion_calculus(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(concavity_inflection)
 def template_concavity_inflection(params: dict, detail: str = "full") -> ProblemCard:
     xi, yi = params["inflection_x"], params["inflection_y"]
     fpp = params["second_derivative_latex"]
@@ -249,6 +274,7 @@ def template_concavity_inflection(params: dict, detail: str = "full") -> Problem
     )
 
 
+@registers(cubic_shared_analysis)
 def template_cubic_shared_analysis(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q9 cubic. The stem states the cubic
     in expanded and factored ``(x − p)(x − k)²`` form with ``k`` unknown; no diagram
@@ -477,6 +503,7 @@ def _cubic_graph_scene(v: _CubicGraphValues) -> CartesianScene:
     )
 
 
+@registers(cubic_graph_analysis)
 def template_cubic_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for a cubic read off its graph: the drawn f
     with its turning points, and parts on f′ and f″ (see
@@ -646,6 +673,7 @@ def _cubic_tex(a: int) -> str:
     return rf"h(x) = {lead}x^3 + px^2 + qx + r"
 
 
+@registers(cubic_double_root)
 def template_cubic_double_root(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 cubic drawn with a turning point on
     the x-axis (see ``content/problems/cubic_double_root.py``)."""
@@ -756,6 +784,7 @@ def _lead_tex(a: int) -> str:
     return {1: "", -1: "-"}.get(a, str(a))
 
 
+@registers(cubic_level_model)
 def template_cubic_level_model(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 calculus-in-context cubic: the value
     at the start, the turning point inside the interval, and where it changes

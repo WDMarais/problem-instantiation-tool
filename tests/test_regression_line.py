@@ -213,7 +213,8 @@ def test_a_wrong_sd_effect_loses_only_its_mark():
 
 
 def test_template_is_shared_stem_compound():
-    from worksheets.generate import PROBLEMS, template_regression_line
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.statistics import template_regression_line
 
     p = _params(1)
     for detail in ("full", "short"):
@@ -229,7 +230,7 @@ def test_template_is_shared_stem_compound():
 
 
 def test_sd_shift_part_names_the_change_and_ends_on_the_effect():
-    from worksheets.generate import template_regression_line
+    from worksheets.templates.statistics import template_regression_line
 
     for seed in range(40):
         p = _params(seed)
@@ -250,7 +251,7 @@ def _terminates(q: Fraction) -> bool:
 def test_mean_y_memo_is_exact_when_the_mean_terminates():
     # a terminating mean like 497/8 printed to 2 dp shows Python's half-to-even
     # 62.12, which reads as a rounding slip; exact, it can't be misread
-    from worksheets.generate import template_regression_line
+    from worksheets.templates.statistics import template_regression_line
 
     seen = set()
     for seed in range(200):
@@ -287,7 +288,7 @@ def test_the_prediction_memo_works_out_the_line_it_substitutes():
     # line's 76.38, which reads as an arithmetic slip; both are within the band
     import re
 
-    from worksheets.generate import template_regression_line
+    from worksheets.templates.statistics import template_regression_line
 
     for seed in range(200):
         p = _params(seed)

@@ -78,7 +78,8 @@ def test_wrong_af_loses_its_three_marks():
 
 
 def test_template_is_shared_stem_compound():
-    from worksheets.generate import PROBLEMS, template_trig_3d_tower
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.trigonometry import template_trig_3d_tower
 
     p = _params(1)
     for detail in ("full", "short"):

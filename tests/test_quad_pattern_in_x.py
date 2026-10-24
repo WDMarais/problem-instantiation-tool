@@ -139,7 +139,8 @@ def test_predicate_rejects_a_target_of_the_wrong_sign():
 
 
 def test_template_builds_three_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_quad_pattern_in_x
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.sequences import template_quad_pattern_in_x
 
     p = _eng().instantiate(quad_pattern_in_x.id, seed=2).params
     for detail in ("full", "short"):
