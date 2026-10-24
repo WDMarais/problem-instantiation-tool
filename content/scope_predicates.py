@@ -9,7 +9,7 @@ integer roots) is vacuous. See `problem_instantiation_tool/scope.py`.
 
 Predicates return a list of human-readable reasons the instance is OUT of scope; an
 empty list means in scope. As generators are wired into worksheets, add a predicate
-here (or co-locate it with the generator) and register it in ``PREDICATES``.
+here decorated ``@in_scope_of(problem)``, which registers it in ``PREDICATES``.
 """
 
 from __future__ import annotations
@@ -108,6 +108,32 @@ from content.problems.trig import trig_special_angles
 from content.problems.trig_graph_properties import trig_graph_solve
 from problem_instantiation_tool.schemas import ProblemInstance
 
+
+class DuplicatePredicateError(ValueError):
+    """Two predicates claim the same problem id."""
+
+
+# problem_id → its Problem object (drives the sweep registry), and → its predicate;
+# both filled by @in_scope_of, beside each predicate.
+PROBLEMS: dict = {}
+PREDICATES: dict = {}
+
+
+def in_scope_of(*problems):
+    """Register the decorated predicate for each problem (and the problem for the
+    sweep); returns the predicate unchanged."""
+
+    def deco(predicate):
+        for problem in problems:
+            if problem.id in PREDICATES:
+                raise DuplicatePredicateError(f"{problem.id} has two predicates")
+            PREDICATES[problem.id] = predicate
+            PROBLEMS[problem.id] = problem
+        return predicate
+
+    return deco
+
+
 # Bounds mirror each generator's declared draw ranges. Kept here (not imported from the
 # generator) on purpose: the predicate is an *independent* statement of intent, so a
 # generator regression that widens a range is caught rather than silently followed.
@@ -122,6 +148,7 @@ _QUAD_SEQ_C_RANGE = (-4, 6)  # ... c in [-4, 6]
 _QUAD_SEQ_N_RANGE = (4, 9)  # ... the answer term index n in [4, 9]
 
 
+@in_scope_of(monic_factorise)
 def monic_factorise_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented problem: x² + bx + c. Read b, c only — NOT root1/root2.
 
@@ -158,6 +185,7 @@ def monic_factorise_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(quadratic_factor)
 def quadratic_factor_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented problem: ax² + bx + c = 0, built from roots the student must
     recover by factorising. Check band and integrality of those roots and the
@@ -180,6 +208,7 @@ def quadratic_factor_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(nth_term_formula)
 def arith_nth_term_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented problem: the first three terms t1, t2, t3. Recompute the common
     difference from the presented terms and demand a genuine arithmetic sequence with
@@ -202,6 +231,7 @@ def arith_nth_term_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(quad_seq_find_n)
 def quad_seq_find_n_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented problem: three terms t1, t2, t3 of a quadratic sequence and a target
     value; the tutee is asked *which term* equals the target.
@@ -292,6 +322,7 @@ _ASERIES_D_RANGE = (1, 6)  # ... difference d in [1, 6]  (a>0, d>0 ⇒ unique po
 _ASERIES_N_RANGE = (5, 12)  # ... answer number-of-terms n in [5, 12]
 
 
+@in_scope_of(arith_seq_find_n)
 def arith_find_n_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: an arithmetic sequence (first term a, difference d) and a target;
     the tutee solves a + (n−1)d = target for the term index n. Read a, d, target — the
@@ -321,6 +352,7 @@ def arith_find_n_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(arith_seq_find_missing)
 def arith_find_missing_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: three consecutive arithmetic terms with the middle blank — t_before,
     ?, t_after. The missing term is the average (t_before + t_after)/2; it must be an
@@ -343,6 +375,7 @@ def arith_find_missing_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(arith_seq_from_two_terms)
 def arith_from_two_terms_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: two terms T_p and T_q of an arithmetic sequence (p < q). The tutee
     solves d = (T_q − T_p)/(q − p) then a = T_p − (p−1)d. In scope when d is a nonzero
@@ -370,6 +403,7 @@ def arith_from_two_terms_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(geo_seq_find_n)
 def geo_find_n_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a geometric sequence t1, t2, t3 and a target; the tutee solves
     a·r^(n−1) = target for the term index n. Recover r from the terms and divide the
@@ -412,6 +446,7 @@ def geo_find_n_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(geo_seq_find_missing)
 def geo_find_missing_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: three consecutive geometric terms with the middle blank — t_before,
     ?, t_after (positive by construction). The missing term is the geometric mean
@@ -449,6 +484,7 @@ def geo_find_missing_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(geo_seq_from_two_terms)
 def geo_from_two_terms_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: two terms T_p and T_q of a geometric sequence (p < q). The tutee
     solves r^(q−p) = T_q/T_p for r, then a. In scope when r is a unique integer in
@@ -493,6 +529,7 @@ def geo_from_two_terms_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(arith_series_find_n)
 def arith_series_find_n_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: an arithmetic series (first term a, difference d) and the sum S_n of
     its first n terms; the tutee solves the quadratic d·n² + (2a − d)·n − 2·S_n = 0 for
@@ -549,6 +586,7 @@ def arith_series_find_n_in_scope(instance: ProblemInstance) -> list[str]:
 # exceeding the total); the predicate re-derives the intersection and rejects it.
 
 
+@in_scope_of(prob_venn_intersection)
 def prob_venn_intersection_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: P(A), P(B), P(A∪B). The tutee solves P(A∩B) = P(A)+P(B)−P(A∪B).
     In scope when that intersection is a legal probability consistent with a Venn
@@ -571,6 +609,7 @@ def prob_venn_intersection_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(prob_count_intersection)
 def prob_count_intersection_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: n(A), n(B), n(neither), n(total). The tutee solves
     n(A∩B) = n(A) + n(B) + n(neither) − n(total). In scope when that count is a legal
@@ -592,6 +631,7 @@ def prob_count_intersection_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(three_event_venn)
 def three_event_venn_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: N, P(A and B and C), n(B and C), n(A and B, not C), n(B), A and C
     never without B, A and B independent, and only C = none. The tutee recovers
@@ -630,6 +670,7 @@ def three_event_venn_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(quad_pattern_in_x)
 def quad_pattern_in_x_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: four terms, some of the form px + q, and a target K. The tutee
     equates the two second differences to find x, reads off Tₙ, then solves the
@@ -674,6 +715,7 @@ def quad_pattern_in_x_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(slow_clock_series)
 def slow_clock_series_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the start and end times on clock A, the interval b, the fraction
     f clock B moves in the first interval and the ratio r after it, and a later
@@ -713,6 +755,7 @@ def slow_clock_series_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(arith_series_term_sum_sigma)
 def arith_series_term_sum_sigma_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the first three terms of a series, a value v, and a Σ from n = m
     to N of a linear term. The tutee checks the series is arithmetic, solves
@@ -742,6 +785,7 @@ def arith_series_term_sum_sigma_in_scope(instance: ProblemInstance) -> list[str]
     return reasons
 
 
+@in_scope_of(home_loan_term_total)
 def home_loan_term_total_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the price, the deposit, the rate (p.a. compounded monthly), the
     monthly instalment and a whole number of years Y. The tutee takes the loan as
@@ -771,6 +815,7 @@ def home_loan_term_total_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(grouped_ogive)
 def grouped_ogive_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: classes of width 10 and their frequencies. The tutee names the
     modal class, sums the cumulative column, draws the ogive and reads the median
@@ -791,6 +836,7 @@ def grouped_ogive_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(box_whisker_in_x)
 def box_whisker_in_x_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the minimum, quartiles and median as expressions in x, the
     maximum as a number, and the IQR. The tutee solves Q₃ − Q₁ = IQR for x and
@@ -815,6 +861,7 @@ def box_whisker_in_x_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(circle_diameter_tangent)
 def circle_diameter_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the circle (x − a)² + (y − b)² = r², the line y = mx + c that
     cuts it at T and V (which has the smaller x), the diameter TMR, the tangent
@@ -852,6 +899,7 @@ def circle_diameter_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(parallel_lines_circle)
 def parallel_lines_circle_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: C(0; c) and F(0; f) on the y-axis, B the midpoint of AC, the
     equation of AE, and S. The tutee doubles B − C for A, takes LF parallel to AS
@@ -892,6 +940,7 @@ def parallel_lines_circle_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(sinusoid_and_tan)
 def sinusoid_and_tan_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: f(x) = a·sin(x − p) or a·cos(x − p) drawn on [−180°; 180°], g(x)
     = k·tan x to sketch, x₀ and a sideways shift s. The tutee reads the amplitude
@@ -937,6 +986,7 @@ def sinusoid_and_tan_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(cubic_level_model)
 def cubic_level_model_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: V(t) = a·t²(t − q) + c on 0 ≤ t ≤ q, a volume, and which way it
     turns and changes fastest. The tutee expands, solves V′ = 0 rejecting the
@@ -967,6 +1017,7 @@ def cubic_level_model_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(cubic_double_root)
 def cubic_double_root_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: h's leading coefficient a, its x-intercepts A and C with a turning
     point at C, B its y-intercept, and a tangent's tan θ and side. The tutee writes
@@ -1023,6 +1074,7 @@ def cubic_double_root_in_scope(instance: ProblemInstance) -> list[str]:
 _GROUPED_MEAN_K_RANGE = (1, 40)  # grouped_mean_solve draws k as a whole frequency 1..40
 
 
+@in_scope_of(grouped_mean_solve)
 def grouped_mean_solve_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a grouped table (midpoints + frequencies, one class blank) and the
     stated estimated mean x̄. The tutee solves the single linear equation in the unknown
@@ -1088,6 +1140,7 @@ _PERP_FOOT_BOUND = 6  # perpendicular_foot places the foot on the lattice in [�
 _CIRCUMCENTRE_BOUND = 6  # circumcentre places the centre on the lattice in [−6, 6]
 
 
+@in_scope_of(line_equation)
 def line_equation_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: line L through two points, a point P, and 'parallel'/'perpendicular'.
     The required line is y = m·x + c. Re-derive m from the shown points and the
@@ -1124,6 +1177,7 @@ def line_equation_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(circle_equation)
 def circle_equation_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: x^2 + y^2 + Dx + Ey + F = 0. Completing the square gives centre
     (-D/2, -E/2) and r^2 = (D/2)^2 + (E/2)^2 - F. Re-derive both from the shown D, E, F
@@ -1154,6 +1208,7 @@ def circle_equation_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(circle_tangent)
 def circle_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: centre C(h, k) and point P(px, py) on the circle. The tangent at P is
     y = m·x + c with m = -(px-h)/(py-k). Re-derive the radius offset from the shown
@@ -1188,6 +1243,7 @@ def circle_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(perpendicular_foot)
 def perpendicular_foot_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a line L: A·x + B·y + C = 0 and a point P(px, py). The foot of the
     perpendicular is F = P − t·(A, B) with t = (A·px + B·py + C)/(A² + B²). Re-derive t
@@ -1224,6 +1280,7 @@ def perpendicular_foot_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(circumcentre)
 def circumcentre_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: three points A, B, C. The circumcentre P solves the two perpendicular
     bisectors from |PA|² = |PB|² and |PB|² = |PC|² — a 2×2 linear system whose x² and y²
@@ -1283,6 +1340,7 @@ def circumcentre_in_scope(instance: ProblemInstance) -> list[str]:
 # solved fresh — independently of the backward construction.
 
 
+@in_scope_of(cubic_stationary_points)
 def cubic_stationary_points_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: cubic f(x) = a·x³ + b·x² + c·x + d, asked for *the two* turning
     points and their max/min classification. f′(x) = 3a·x² + 2b·x + c must have two
@@ -1318,6 +1376,7 @@ def cubic_stationary_points_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(motion_calculus)
 def motion_calculus_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: displacement s(t) = α·t³ + β·t² + γ·t + δ, asked for the *maximum*
     velocity. v(t) = 3α·t² + 2β·t + γ; its stationary point (a(t) = 6α·t + 2β = 0) is a
@@ -1347,6 +1406,7 @@ def motion_calculus_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(optimisation_solve)
 def optimisation_solve_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: quantity Q(x) = a·x + b/x on x > 0, asked to *minimise*. Q′(x) = a −
     b/x² vanishes at x = √(b/a), and Q″ = 2b/x³ > 0 there, giving a genuine minimum,
@@ -1376,6 +1436,7 @@ def optimisation_solve_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(cubic_shared_analysis)
 def cubic_shared_analysis_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: f(x) = (x − p)(x − k)² with a single root p and a repeated root k,
     a concavity point q, and h = −2f′ on the interval between the turning points.
@@ -1473,6 +1534,7 @@ def _nice_surd(expr: sympy.Basic) -> bool:
     return True
 
 
+@in_scope_of(trig_special_angles)
 def trig_special_angles_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a two-term special-angle expression f₁(θ₁) OP f₂(θ₂), asked to
     evaluate in exact form. Gr10 scope keeps the answer in ℚ[√2, √3] — a √2-term times a
@@ -1508,6 +1570,7 @@ def trig_special_angles_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(rform_solve)
 def rform_solve_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: R·sin(x − φ) = k with R = √(a² + b²), asked for the two solutions in
     [0°, 360°]. Those exist only when |k| < R (arcsin(k/R) is defined and the line k
@@ -1525,6 +1588,7 @@ def rform_solve_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(trig_graph_solve)
 def trig_graph_solve_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a·sin(nx) − b·cos(nx) = k on [0°, 360°/n], asked for the two
     solutions. Written as R·sin(nx − φ) = k with R = √(a² + b²), solutions exist only
@@ -1561,6 +1625,7 @@ _SIMUL_XY_BOUND = 5  # simultaneous_2x2: integer x, y in [−5, 5]
 _SIMUL_COEFF_BOUND = 4  # ... coefficients a,b,d,e in [−4, 4] \ {0}
 
 
+@in_scope_of(linear_add_pos)
 def linear_add_pos_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: x + a = b. Read a, b only; the answer is x = b − a."""
     p = instance.params
@@ -1575,6 +1640,7 @@ def linear_add_pos_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(linear_expand)
 def linear_expand_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a − b(cx − d) = −(x − e). Solve independently:
     x·(1 − bc) = e − bd − a ⇒ x must be a nonzero integer in the band."""
@@ -1599,6 +1665,7 @@ def linear_expand_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(linear_literal)
 def linear_literal_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ax − bq = cx. Solve independently: x = bq/(a − c). In scope when
     a − c ≥ 2 (unique, non-trivial coefficient) and a, b in band."""
@@ -1619,6 +1686,7 @@ def linear_literal_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(linear_rational)
 def linear_rational_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: Ax/(x−p) + Bx/(x−q) = (kx² + m)/((x−p)(x−q)). For the equation to
     reduce to a *linear* one the presented x² coefficient k must equal A + B (else it
@@ -1650,6 +1718,7 @@ def linear_rational_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(linear_double_inequality)
 def linear_double_inequality_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: p < ax + b < q. Solve independently: the two boundary x-values are
     (p−b)/a and (q−b)/a. In scope when both are integers, distinct, and in band. (a<0
@@ -1673,6 +1742,7 @@ def linear_double_inequality_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(simultaneous_2x2)
 def simultaneous_2x2_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ax+by=c, dx+ey=f. Solve independently by Cramer's rule:
     det = ae − bd must be nonzero (unique), and x = (ce−bf)/det, y = (af−cd)/det must
@@ -1730,6 +1800,7 @@ def _integer_roots(a: int, b: int, c: int) -> tuple[list[int], str | None]:
     return [(-b + root) // (2 * a), (-b - root) // (2 * a)], None
 
 
+@in_scope_of(quadratic_inequality)
 def quadratic_inequality_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ax²+bx+c ⧠ 0. Re-derive the two critical values and the sign-analysis
     region from a, b, c and the direction, independent of construction."""
@@ -1758,6 +1829,7 @@ def quadratic_inequality_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(discriminant_nature)
 def discriminant_nature_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ax²+bx+c=0. Recompute Δ and reclassify the nature from a, b, c, then
     confirm the stored discriminant value and nature label match."""
@@ -1785,6 +1857,7 @@ def discriminant_nature_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(surd_identity_coefficients)
 def surd_identity_coefficients_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: (u + √k)(u − √k) ± √N on the left (u itself √m in the surd
     form), (αp + β) + (γa + δp)√b on the right, p and a integers. The tutee
@@ -1817,6 +1890,7 @@ def surd_identity_coefficients_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(surd_equation)
 def surd_equation_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: √(ax+b) = sx+c. Re-derive the squared quadratic x²+(2sc−a)x+(c²−b)=0,
     solve for the candidate roots, and independently reject where sx+c < 0. Cross-check
@@ -1847,6 +1921,7 @@ def surd_equation_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(nonlinear_simultaneous)
 def nonlinear_simultaneous_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: y=mx+k and y=x²+px+q. Equate to x²+(p−m)x+(q−k)=0, re-solve for the
     intersection x-values, back-substitute into the line for y, and cross-check the
@@ -1878,6 +1953,7 @@ _NLS_CONIC_MAX_DENOM = 4  # a half, a third or a quarter — what a paper prints
 _NLS_CONIC_MAX_COORD = 8
 
 
+@in_scope_of(nonlinear_simultaneous_conic)
 def nonlinear_simultaneous_conic_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ax+by=c and Ax²+Bxy+Cy²=D. Eliminate whichever variable has a unit
     coefficient in the line, solve the resulting quadratic by its discriminant in
@@ -1959,6 +2035,9 @@ def nonlinear_simultaneous_conic_in_scope(instance: ProblemInstance) -> list[str
 # sets from the presented base and coefficients.
 
 
+# the split variant stores base / b_coef / c_coef with the same meaning — the
+# equation *after* the exponent is split — so the same predicate re-derives it
+@in_scope_of(exponential_equation, exponential_equation_split)
 def exponential_equation_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: k^(2x) + b·k^x + c = 0. Substitute u = k^x → u² + b·u + c = 0.
     Re-solve for the candidate u-roots from the shown b, c; independently reject u ≤ 0
@@ -2004,6 +2083,7 @@ def exponential_equation_in_scope(instance: ProblemInstance) -> list[str]:
 _HFF_MAX_DENOM = 4
 
 
+@in_scope_of(hyperbola_from_features)
 def hyperbola_from_features_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: f(x) = a/(x + p) + q undefined at x = k, an axis of symmetry
     y = ±x + c, the y-intercept y₀, and the ask f ≤ 0 or f ≥ 0. Re-derive p, q and a
@@ -2046,6 +2126,7 @@ def hyperbola_from_features_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(hyperbola_properties)
 def hyperbola_properties_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the equation ``f(x) = a/(x - m) + q`` (m = -p). Every sub-part is
     well-posed only if, re-derived from ``a, p, q`` alone (not the stored answers):
@@ -2090,6 +2171,7 @@ def hyperbola_properties_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(exponential_inverse)
 def exponential_inverse_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: A(ax, ay), the f–g intersection, and B(0, by), the y-intercept of
     ``f(x) = p^x + q``. Re-deriving from those two points alone, the archetype is
@@ -2127,6 +2209,7 @@ def exponential_inverse_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(parabola_properties)
 def parabola_properties_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the turning point ``C(h, q)`` and a point ``B(bx, by)`` on a
     parabola ``f(x) = a(x + p)^2 + q`` (p = -h). Re-deriving the stretch from the
@@ -2163,6 +2246,7 @@ def parabola_properties_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(parabola_and_line)
 def parabola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ``f`` expanded, and the picture's B, the root the line g passes
     through. Re-deriving from f alone (its leading coefficient and roots, solved
@@ -2196,6 +2280,7 @@ def parabola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(cubic_graph_analysis)
 def cubic_graph_analysis_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: the drawn f (its expanded form is what is plotted) and the two
     turning points printed on it. Re-deriving from f alone (f′'s roots solved
@@ -2226,6 +2311,7 @@ def cubic_graph_analysis_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(hyperbola_and_line)
 def hyperbola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ``f`` and ``g``. Re-deriving from f alone (its intercepts solved
     afresh) and g's printed equation, the archetype is well-posed only when:
@@ -2267,6 +2353,7 @@ def hyperbola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(parabola_and_exponential)
 def parabola_and_exponential_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: ``g``, f's sign (−b^x + q or b^x + q), DT, and the printed f of
     the inverse part. Re-deriving D from g′ = 0 and b from b^{x_D} = DT, the
@@ -2301,134 +2388,3 @@ def parabola_and_exponential_in_scope(instance: ProblemInstance) -> list[str]:
     if max(abs(cy), abs(yd)) > _PE_LIMIT or max(dt.p, dt.q) > _PE_DT_LIMIT:
         reasons.append(f"g(0) = {cy}, D's y = {yd} or DT = {dt} is off the scale")
     return reasons
-
-
-# problem_id → its Problem object (drives the sweep registry)
-PROBLEMS = {
-    box_whisker_in_x.id: box_whisker_in_x,
-    grouped_ogive.id: grouped_ogive,
-    circle_diameter_tangent.id: circle_diameter_tangent,
-    parallel_lines_circle.id: parallel_lines_circle,
-    sinusoid_and_tan.id: sinusoid_and_tan,
-    monic_factorise.id: monic_factorise,
-    quadratic_factor.id: quadratic_factor,
-    nth_term_formula.id: nth_term_formula,
-    quad_seq_find_n.id: quad_seq_find_n,
-    arith_seq_find_n.id: arith_seq_find_n,
-    arith_seq_find_missing.id: arith_seq_find_missing,
-    arith_seq_from_two_terms.id: arith_seq_from_two_terms,
-    geo_seq_find_n.id: geo_seq_find_n,
-    geo_seq_find_missing.id: geo_seq_find_missing,
-    geo_seq_from_two_terms.id: geo_seq_from_two_terms,
-    arith_series_find_n.id: arith_series_find_n,
-    prob_venn_intersection.id: prob_venn_intersection,
-    prob_count_intersection.id: prob_count_intersection,
-    three_event_venn.id: three_event_venn,
-    quad_pattern_in_x.id: quad_pattern_in_x,
-    slow_clock_series.id: slow_clock_series,
-    cubic_double_root.id: cubic_double_root,
-    cubic_level_model.id: cubic_level_model,
-    home_loan_term_total.id: home_loan_term_total,
-    arith_series_term_sum_sigma.id: arith_series_term_sum_sigma,
-    grouped_mean_solve.id: grouped_mean_solve,
-    hyperbola_properties.id: hyperbola_properties,
-    hyperbola_and_line.id: hyperbola_and_line,
-    hyperbola_from_features.id: hyperbola_from_features,
-    parabola_properties.id: parabola_properties,
-    parabola_and_line.id: parabola_and_line,
-    parabola_and_exponential.id: parabola_and_exponential,
-    exponential_inverse.id: exponential_inverse,
-    line_equation.id: line_equation,
-    circle_equation.id: circle_equation,
-    circle_tangent.id: circle_tangent,
-    perpendicular_foot.id: perpendicular_foot,
-    circumcentre.id: circumcentre,
-    cubic_stationary_points.id: cubic_stationary_points,
-    cubic_shared_analysis.id: cubic_shared_analysis,
-    cubic_graph_analysis.id: cubic_graph_analysis,
-    motion_calculus.id: motion_calculus,
-    optimisation_solve.id: optimisation_solve,
-    trig_special_angles.id: trig_special_angles,
-    rform_solve.id: rform_solve,
-    trig_graph_solve.id: trig_graph_solve,
-    linear_add_pos.id: linear_add_pos,
-    linear_expand.id: linear_expand,
-    linear_literal.id: linear_literal,
-    linear_rational.id: linear_rational,
-    linear_double_inequality.id: linear_double_inequality,
-    simultaneous_2x2.id: simultaneous_2x2,
-    quadratic_inequality.id: quadratic_inequality,
-    discriminant_nature.id: discriminant_nature,
-    surd_equation.id: surd_equation,
-    surd_identity_coefficients.id: surd_identity_coefficients,
-    nonlinear_simultaneous.id: nonlinear_simultaneous,
-    nonlinear_simultaneous_conic.id: nonlinear_simultaneous_conic,
-    exponential_equation.id: exponential_equation,
-    exponential_equation_split.id: exponential_equation_split,
-}
-
-# problem_id → its in-scope predicate
-PREDICATES = {
-    box_whisker_in_x.id: box_whisker_in_x_in_scope,
-    grouped_ogive.id: grouped_ogive_in_scope,
-    circle_diameter_tangent.id: circle_diameter_tangent_in_scope,
-    parallel_lines_circle.id: parallel_lines_circle_in_scope,
-    sinusoid_and_tan.id: sinusoid_and_tan_in_scope,
-    monic_factorise.id: monic_factorise_in_scope,
-    quadratic_factor.id: quadratic_factor_in_scope,
-    nth_term_formula.id: arith_nth_term_in_scope,
-    quad_seq_find_n.id: quad_seq_find_n_in_scope,
-    arith_seq_find_n.id: arith_find_n_in_scope,
-    arith_seq_find_missing.id: arith_find_missing_in_scope,
-    arith_seq_from_two_terms.id: arith_from_two_terms_in_scope,
-    geo_seq_find_n.id: geo_find_n_in_scope,
-    geo_seq_find_missing.id: geo_find_missing_in_scope,
-    geo_seq_from_two_terms.id: geo_from_two_terms_in_scope,
-    arith_series_find_n.id: arith_series_find_n_in_scope,
-    prob_venn_intersection.id: prob_venn_intersection_in_scope,
-    prob_count_intersection.id: prob_count_intersection_in_scope,
-    three_event_venn.id: three_event_venn_in_scope,
-    quad_pattern_in_x.id: quad_pattern_in_x_in_scope,
-    slow_clock_series.id: slow_clock_series_in_scope,
-    cubic_double_root.id: cubic_double_root_in_scope,
-    cubic_level_model.id: cubic_level_model_in_scope,
-    home_loan_term_total.id: home_loan_term_total_in_scope,
-    arith_series_term_sum_sigma.id: arith_series_term_sum_sigma_in_scope,
-    grouped_mean_solve.id: grouped_mean_solve_in_scope,
-    line_equation.id: line_equation_in_scope,
-    circle_equation.id: circle_equation_in_scope,
-    circle_tangent.id: circle_tangent_in_scope,
-    perpendicular_foot.id: perpendicular_foot_in_scope,
-    circumcentre.id: circumcentre_in_scope,
-    cubic_stationary_points.id: cubic_stationary_points_in_scope,
-    cubic_shared_analysis.id: cubic_shared_analysis_in_scope,
-    cubic_graph_analysis.id: cubic_graph_analysis_in_scope,
-    motion_calculus.id: motion_calculus_in_scope,
-    optimisation_solve.id: optimisation_solve_in_scope,
-    trig_special_angles.id: trig_special_angles_in_scope,
-    rform_solve.id: rform_solve_in_scope,
-    trig_graph_solve.id: trig_graph_solve_in_scope,
-    linear_add_pos.id: linear_add_pos_in_scope,
-    linear_expand.id: linear_expand_in_scope,
-    linear_literal.id: linear_literal_in_scope,
-    linear_rational.id: linear_rational_in_scope,
-    linear_double_inequality.id: linear_double_inequality_in_scope,
-    simultaneous_2x2.id: simultaneous_2x2_in_scope,
-    quadratic_inequality.id: quadratic_inequality_in_scope,
-    discriminant_nature.id: discriminant_nature_in_scope,
-    surd_equation.id: surd_equation_in_scope,
-    surd_identity_coefficients.id: surd_identity_coefficients_in_scope,
-    nonlinear_simultaneous.id: nonlinear_simultaneous_in_scope,
-    nonlinear_simultaneous_conic.id: nonlinear_simultaneous_conic_in_scope,
-    exponential_equation.id: exponential_equation_in_scope,
-    # the split variant stores base / b_coef / c_coef with the same meaning — the
-    # equation *after* the exponent is split — so the same predicate re-derives it
-    exponential_equation_split.id: exponential_equation_in_scope,
-    hyperbola_properties.id: hyperbola_properties_in_scope,
-    hyperbola_and_line.id: hyperbola_and_line_in_scope,
-    hyperbola_from_features.id: hyperbola_from_features_in_scope,
-    parabola_properties.id: parabola_properties_in_scope,
-    parabola_and_line.id: parabola_and_line_in_scope,
-    parabola_and_exponential.id: parabola_and_exponential_in_scope,
-    exponential_inverse.id: exponential_inverse_in_scope,
-}
