@@ -90,7 +90,8 @@ def _problem_module(a, parts) -> str:
         },
 """
     return f'''"""
-TODO — ``{a.id}``: what is printed, what is asked ({a.source} {a.question}).
+TODO — ``{a.id}`` ({a.source} {a.question}):
+what is printed, what is asked.
 
 TODO: the method, then the draw — each range and why, and what is rejected.
 """
@@ -294,8 +295,11 @@ def scaffold(a) -> list[Path]:
     PREDICATES.write_text(psrc.rstrip("\n") + "\n" + _predicate(a))
     written = [module, topic, PREDICATES, test]
     files = [str(p.relative_to(ROOT)) for p in written]
-    subprocess.run(["uv", "run", "ruff", "check", "--fix", "-q", *files], cwd=ROOT)
-    subprocess.run(["uv", "run", "ruff", "format", "-q", *files], cwd=ROOT)
+    # fix (imports) and format first, so the check only reports what is left
+    ruff = ["uv", "run", "ruff"]
+    subprocess.run([*ruff, "check", "--fix-only", "-q", *files], cwd=ROOT)
+    subprocess.run([*ruff, "format", "-q", *files], cwd=ROOT)
+    subprocess.run([*ruff, "check", "-q", *files], cwd=ROOT)
     return written
 
 
