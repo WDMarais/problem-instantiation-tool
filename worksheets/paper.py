@@ -1973,6 +1973,7 @@ _NOV2024_P2 = PaperSpec(
             "tangent to a circle at a given point",
             problem_id="circle_tangent",
             auto_marks=3,
+            stand_in="given",
         ),
         # 4.3 — the source's show-that, asked as the calculation behind it: the
         # circle's equation from its centre and a point on it (the expanded form is
@@ -1983,6 +1984,7 @@ _NOV2024_P2 = PaperSpec(
             "equation of a circle from its centre and a point on it",
             problem_id="circle_from_graph",
             auto_marks=3,
+            stand_in="given",
         ),
         # 4.5 — the angle between two lines from their inclinations: 3 engine-graded
         # (both inclinations, the angle) + 2 hand-marked (the gradients).
@@ -1992,6 +1994,7 @@ _NOV2024_P2 = PaperSpec(
             "angle between two lines from their inclinations",
             problem_id="angle_between_lines",
             auto_marks=3,
+            stand_in="given",
         ),
         # Question 5.1.3 — a COMPOUND pick, and the same lever P1's Q4 used: the
         # 2025 M/J shared-stem card (cos θ + quadrant) fills another year's
@@ -2015,6 +2018,7 @@ _NOV2024_P2 = PaperSpec(
             "compound angle — cos(θ ± A) from a given ratio and quadrant",
             problem_id="trig_given_ratio",
             parts=(PartPick("compound", 4, "3"),),
+            stand_in="given",
         ),
         # Question 6.1 — compound angles, two hand-marked static pools (see above):
         # 6.1.1 derives one expansion from another, 6.1.2 proves an identity through
@@ -2040,6 +2044,7 @@ _NOV2024_P2 = PaperSpec(
             "period of a trig graph",
             problem_id="trig_graph_analysis",
             parts=("period",),
+            stand_in="given",
         ),
         # Question 9.1 — a COMPOUND pick from the cyclic-quad chase, one of its two
         # parts, both value_and_reason and both fully engine-graded.
@@ -2060,7 +2065,7 @@ _NOV2024_P2 = PaperSpec(
             2,
             "cyclic quad — the exterior angle, with its reason",
             problem_id="cyclic_quad_opposite_angles",
-            parts=(PartPick("exterior", 2, "1"),),
+            parts=(PartPick("exterior", 2, "1", stand_in="direction"),),
         ),
         # Question 10.1 — the proportionality-theorem proof (hand-marked, static).
         PaperSlot(
@@ -2191,6 +2196,7 @@ _NOV2024_P1 = PaperSpec(
             2,
             "geometric sequence — the kth term",
             problem_id="geo_seq_find_term",
+            stand_in="context",
         ),
         # The 4th mark is the source's area conversion, which this stand-in does
         # not ask; hand-marked here as the series-formula substitution line.
@@ -2200,6 +2206,7 @@ _NOV2024_P1 = PaperSpec(
             "geometric series — sum of the first n terms",
             problem_id="geo_series_finite",
             auto_marks=3,
+            stand_in="context",
         ),
         # Likewise: the source's 4th mark is the diameter→radius step.
         PaperSlot(
@@ -2208,6 +2215,7 @@ _NOV2024_P1 = PaperSpec(
             "geometric sequence — which term takes a given value",
             problem_id="geo_seq_find_n",
             auto_marks=3,
+            stand_in="context",
         ),
         # Question 4 — a COMPOUND reuse, and the most interesting slot in the
         # draft: exponential_inverse was wired for 2025 M/J and fills another
@@ -2258,9 +2266,9 @@ _NOV2024_P1 = PaperSpec(
             problem_id="parabola_and_line",
             parts=(
                 PartPick("turning_point", 3, "1"),
-                PartPick("g", 3, "2"),
+                PartPick("g", 3, "2", stand_in="given"),
                 PartPick("max_distance", 4, "3"),
-                PartPick("k_tangent", 5, "4"),
+                PartPick("k_tangent", 5, "4", stand_in="object"),
             ),
         ),
         #
@@ -2330,10 +2338,10 @@ _NOV2024_P1 = PaperSpec(
             "cubic read off its graph — f′'s sign and roots, concavity, k",
             problem_id="cubic_graph_analysis",
             parts=(
-                PartPick("f_prime_sign", 2, "1"),
+                PartPick("f_prime_sign", 2, "1", stand_in="given"),
                 PartPick("derivative_roots", 2, "2"),
-                PartPick("concavity", 2, "3"),
-                PartPick("k_three_roots", 2, "4"),
+                PartPick("concavity", 2, "3", stand_in="given"),
+                PartPick("k_three_roots", 2, "4", stand_in="given"),
             ),
         ),
         #
@@ -2346,6 +2354,7 @@ _NOV2024_P1 = PaperSpec(
             3,
             "motion — velocity and its maximum from displacement",
             problem_id="motion_calculus",
+            stand_in="given",
         ),
         # Question 11 — the source builds a three-set Venn (11.1 draw, 11.2 count)
         # and then tests independence on probabilities read off it. Only the
@@ -2359,6 +2368,7 @@ _NOV2024_P1 = PaperSpec(
             "independence — compare P(A)·P(B) with P(A ∩ B)",
             problem_id="independent_decide",
             auto_marks=2,
+            stand_in="given",
         ),
         # Question 12 (code counting, 8 marks) is a gap: counting_all arranges
         # distinct objects and has no positional-slot mode.
@@ -2420,6 +2430,7 @@ _NOV2023_P1 = PaperSpec(
             "nonlinear simultaneous equations",
             problem_id="nonlinear_simultaneous_conic",
             auto_marks=4,
+            stand_in="given",
         ),
         # 1.3 (two bases, exponents matched by prime factors) is a gap.
         #
@@ -2481,6 +2492,7 @@ _NOV2023_P1 = PaperSpec(
             3,
             "compound interest — the nominal rate from growth",
             problem_id="finance_compound_periodic_rate",
+            stand_in="given",
         ),
         # Flat: the source feeds 6.1.1's rate in; ours states its own.
         PaperSlot(
@@ -2544,6 +2556,7 @@ _NOV2023_P1 = PaperSpec(
             "cubic — the turning points",
             problem_id="cubic_shared_analysis",
             parts=(PartPick("turning_points", 4, "1"),),
+            stand_in="given",
         ),
         # STAND-IN (given): the source takes the gradient from 8.4's tangent;
         # inclination_angle gives two points instead.
@@ -2552,6 +2565,7 @@ _NOV2023_P1 = PaperSpec(
             2,
             "angle of inclination of a line",
             problem_id="inclination_angle",
+            stand_in="given",
         ),
         # Question 9 — STAND-IN (context): the source's page-with-margins model;
         # ours is a bare Q(x) = ax + b/x, which also asks the minimum value the
@@ -2561,6 +2575,7 @@ _NOV2023_P1 = PaperSpec(
             3,
             "optimisation — the x that minimises",
             problem_id="optimisation_solve",
+            stand_in="context",
         ),
         # Question 10 — probability. 10.1 is filled flat: the source's two parts
         # share P(A) and P(B).
@@ -2586,6 +2601,7 @@ _NOV2023_P1 = PaperSpec(
             "tree diagram — total probability of an outcome",
             problem_id="tree_total_probability",
             auto_marks=1,
+            stand_in="given",
         ),
         PaperSlot(
             "10.3.1",
@@ -2619,6 +2635,7 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("predict", 2, "2"),
                 PartPick("r", 1, "3"),
             ),
+            stand_in="given",
         ),
         # 1.5 as one card: the source's three parts are the mean, σ, and a count
         # against x̄ − σ. STAND-IN (direction): mean_stddev counts the values
@@ -2629,6 +2646,7 @@ _NOV2023_P2 = PaperSpec(
             "mean, standard deviation, and a count against one σ",
             problem_id="mean_stddev",
             auto_marks=3,
+            stand_in="direction",
         ),
         # 2.1–2.3 (a cumulative-frequency column and reads off it) are out:
         # stats_grouped asks other things of its table.
@@ -2643,6 +2661,7 @@ _NOV2023_P2 = PaperSpec(
             "grouped data — an unknown frequency from the estimated mean",
             problem_id="grouped_mean_solve",
             auto_marks=1,
+            stand_in="given",
         ),
         # Question 3 — flat STAND-INS, each on its own points, where the source asks
         # them all of one right-angled triangle (the 2024 P2 Q4 pattern). 3.1 (a
@@ -2654,6 +2673,7 @@ _NOV2023_P2 = PaperSpec(
             2,
             "gradient and angle of inclination of a line",
             problem_id="inclination_angle",
+            stand_in="given",
         ),
         # The source's two lines share a vertex of the triangle; ours are two
         # independent lines, folded to the acute angle as the source's is.
@@ -2662,12 +2682,14 @@ _NOV2023_P2 = PaperSpec(
             3,
             "angle between two lines from their inclinations",
             problem_id="angle_between_lines",
+            stand_in="given",
         ),
         PaperSlot(
             "3.5",
             3,
             "line through a point parallel to a given line",
             problem_id="line_equation",
+            stand_in="given",
         ),
         # The source's right angle makes P the hypotenuse's midpoint; circumcentre
         # takes a general triangle, so ours is found by perpendicular bisectors.
@@ -2677,6 +2699,7 @@ _NOV2023_P2 = PaperSpec(
             "the point equidistant from three vertices",
             problem_id="circumcentre",
             auto_marks=2,
+            stand_in="given",
         ),
         # Question 4 — flat STAND-INS as in 2024 P2 Q4: the source's two circles
         # share a tangent, and 4.1, 4.2 (an endpoint from a midpoint), 4.4 and 4.6
@@ -2687,6 +2710,7 @@ _NOV2023_P2 = PaperSpec(
             "tangent to a circle at a given point",
             problem_id="circle_tangent",
             auto_marks=3,
+            stand_in="given",
         ),
         PaperSlot(
             "4.5",
@@ -2694,6 +2718,7 @@ _NOV2023_P2 = PaperSpec(
             "equation of a circle from its centre and a point on it",
             problem_id="circle_from_graph",
             auto_marks=3,
+            stand_in="given",
         ),
         # Question 5.1 is out. trig_given_ratio's reduction part would stand in for
         # 5.1.3, but some of its draws (cos(−θ) with cos θ given) ask nothing the
@@ -2708,6 +2733,7 @@ _NOV2023_P2 = PaperSpec(
             4,
             "prove a trigonometric identity (hand-marked — outside the variable set)",
             static=_Q6_IDENTITY_PROOFS,
+            stand_in="given",
         ),
         # 5.2.2 (where the quotient is undefined) is out: trig_equation's RHS is a
         # positive special value on a fixed interval.
@@ -2719,6 +2745,7 @@ _NOV2023_P2 = PaperSpec(
             2,
             "range of a trigonometric function",
             problem_id="trig_graph_range",
+            stand_in="given",
         ),
         # 5.3.1 — derive one compound-angle expansion from another (hand-marked
         # static pool, as 2024 P2 6.1.1). 5.3.2 (a general solution) and 5.4 (a
@@ -2747,6 +2774,7 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("prod_negative", 2, "3.1"),
                 PartPick("shift", 2, "5"),
             ),
+            stand_in="given",
         ),
         # Question 7 is out: trig_3d_tower finds heights from angles, and the
         # source uses the area rule, a symbolic answer, and solves for an angle.
@@ -2817,6 +2845,7 @@ _MJ2026_P1 = PaperSpec(
             "nonlinear simultaneous equations",
             problem_id="nonlinear_simultaneous",
             auto_marks=4,
+            stand_in="given",
         ),
         # 1.3 — surd_identity_coefficients, built for it (2026-10-20): a conjugate
         # product and an unsimplified surd equal to linear parts in p and a. The
@@ -2840,7 +2869,7 @@ _MJ2026_P1 = PaperSpec(
             problem_id="arith_series_term_sum_sigma",
             parts=(
                 PartPick("term", suffix="1"),
-                PartPick("sum_formula", suffix="2"),
+                PartPick("sum_formula", suffix="2", stand_in="given"),
                 PartPick("sigma", suffix="3"),
             ),
         ),
@@ -2855,7 +2884,7 @@ _MJ2026_P1 = PaperSpec(
             problem_id="quad_pattern_in_x",
             parts=(
                 PartPick("x", suffix="1"),
-                PartPick("general", suffix="2"),
+                PartPick("general", suffix="2", stand_in="given"),
                 PartPick("n_sum", suffix="3"),
             ),
         ),
@@ -2970,6 +2999,7 @@ _MJ2026_P1 = PaperSpec(
                 PartPick("concavity", 2, "2"),
                 PartPick("shifted", 2, "3"),
             ),
+            stand_in="given",
         ),
         #
         # Question 8 — cubic_double_root, built for it (2026-10-19): the whole
@@ -2983,7 +3013,7 @@ _MJ2026_P1 = PaperSpec(
             "tangent",
             problem_id="cubic_double_root",
             parts=(
-                PartPick("coefficients", suffix="1"),
+                PartPick("coefficients", suffix="1", stand_in="given"),
                 PartPick("ob", suffix="2"),
                 PartPick("inflection", suffix="3"),
                 PartPick("tangent", suffix="4"),
@@ -3044,6 +3074,7 @@ _MJ2026_P2 = PaperSpec(
             "regression — the line, then a prediction",
             problem_id="regression_line",
             parts=(PartPick("line", 3, "1"), PartPick("predict", 2, "2")),
+            stand_in="given",
         ),
         # STAND-IN (given): the source counts the values more than one σ above the
         # mean, from the same data; ours counts those within one σ, from its own.
@@ -3053,6 +3084,7 @@ _MJ2026_P2 = PaperSpec(
             "mean, standard deviation, and a count against one σ",
             problem_id="mean_stddev",
             auto_marks=3,
+            stand_in="direction",
         ),
         # Question 2 whole — a COMPOUND from grouped_ogive (the ogive is drawn and
         # hand-marked; the memo shows it), then box_whisker_in_x.
@@ -3099,7 +3131,7 @@ _MJ2026_P2 = PaperSpec(
             problem_id="circle_diameter_tangent",
             parts=(
                 PartPick("centre", 2, "1"),
-                PartPick("T", 4, "2"),
+                PartPick("T", 4, "2", stand_in="given"),
                 PartPick("V", 2, "3"),
                 PartPick("grad_TR", 2, "4"),
                 PartPick("tangent", 5, "5"),
@@ -3122,6 +3154,7 @@ _MJ2026_P2 = PaperSpec(
             5,
             "prove a trigonometric identity (hand-marked — outside the variable set)",
             static=_Q6_IDENTITY_PROOFS,
+            stand_in="given",
         ),
         # Question 6. STAND-IN (given): 6.1.1's reductions are on special angles past
         # 360°; ours on x. 6.1.2 (sin 70° in terms of p) and 6.2 (an exponential
@@ -3132,6 +3165,7 @@ _MJ2026_P2 = PaperSpec(
             "simplify to a single trigonometric ratio",
             problem_id="trig_simplify_reduce",
             auto_marks=3,
+            stand_in="given",
         ),
         # Question 7 — sinusoid_and_tan, built for it (2026-10-23): the whole
         # question. f is sin or cos, shifted by a multiple of 15°, either sign; 7.2
@@ -3172,7 +3206,10 @@ _MJ2026_P2 = PaperSpec(
             4,
             "cyclic quad — the opposite angle, then the exterior angle",
             problem_id="cyclic_quad_opposite_angles",
-            parts=(PartPick("opposite", 2, "2.1"), PartPick("exterior", 2, "2.3")),
+            parts=(
+                PartPick("opposite", 2, "2.1"),
+                PartPick("exterior", 2, "2.3", stand_in="given"),
+            ),
         ),
         # Question 10 is out: its chases carry the angles as expressions in x, and
         # 10.3 is a cyclic-quad rider. Question 11 is out: similar-triangle riders
