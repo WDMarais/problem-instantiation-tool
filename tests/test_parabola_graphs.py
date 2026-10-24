@@ -21,7 +21,7 @@ from content.problems.parabola_from_turning_point import parabola_from_turning_p
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-from worksheets.generate import (
+from worksheets.templates.functions import (
     template_parabola_from_graph,
     template_parabola_from_turning_point,
 )

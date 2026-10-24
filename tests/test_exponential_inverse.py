@@ -204,7 +204,8 @@ def test_all_wrong_scores_zero():
 
 
 def test_template_builds_four_subparts_with_a_shared_diagram():
-    from worksheets.generate import PROBLEMS, template_exponential_inverse
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.functions import template_exponential_inverse
 
     p = _eng().instantiate(exponential_inverse.id, seed=7).params
     for detail in ("full", "short"):

@@ -18,7 +18,7 @@ from content.problems.circle_from_graph import circle_from_graph
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-from worksheets.generate import template_circle_from_graph
+from worksheets.templates.functions import template_circle_from_graph
 
 _x, _y = sympy.symbols("x y")
 _ENGINE = Engine(registry=InMemoryRegistry({circle_from_graph.id: circle_from_graph}))

@@ -18,7 +18,7 @@ from content.problems.line_from_graph import line_from_graph
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-from worksheets.generate import template_line_from_graph
+from worksheets.templates.functions import template_line_from_graph
 
 _x = sympy.Symbol("x")
 _ENGINE = Engine(registry=InMemoryRegistry({line_from_graph.id: line_from_graph}))

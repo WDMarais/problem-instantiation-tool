@@ -189,7 +189,8 @@ def test_predicate_rejects_non_integer_coefficients():
 
 
 def test_template_builds_seven_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_cubic_graph_analysis
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.calculus import template_cubic_graph_analysis
 
     p = _eng().instantiate(cubic_graph_analysis.id, seed=2).params
     for detail in ("full", "short"):
@@ -204,8 +205,8 @@ def test_template_builds_seven_parts_and_is_registered():
 
 
 def test_the_one_mark_part_is_on_papers_only():
-    from worksheets.generate import template_cubic_graph_analysis
     from worksheets.paper import DRAFT_PAPERS, build_paper
+    from worksheets.templates.calculus import template_cubic_graph_analysis
 
     p = _eng().instantiate(cubic_graph_analysis.id, seed=2).params
     card = template_cubic_graph_analysis(p)

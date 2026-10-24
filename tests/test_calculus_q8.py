@@ -173,7 +173,7 @@ def test_common_tangent_verifier_grades_both_answers():
 def test_common_tangent_stem_hides_the_answers():
     # the stem must present g with a, b as literal unknowns — printing the solved
     # coefficients would turn a 6-mark solve into a read-off
-    from worksheets.generate import template_common_tangent_parabolas
+    from worksheets.templates.calculus import template_common_tangent_parabolas
 
     eng = _eng()
     for seed in range(50):
@@ -186,8 +186,8 @@ def test_common_tangent_stem_hides_the_answers():
 
 
 def test_templates_build_and_are_registered():
-    from worksheets.generate import (
-        PROBLEMS,
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.calculus import (
         template_common_tangent_parabolas,
         template_derivative_polynomial,
         template_derivative_surd_product,

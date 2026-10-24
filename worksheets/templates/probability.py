@@ -10,11 +10,33 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.counting_arrangements import (
+    counting_all,
+    counting_not_together,
+    counting_together,
+)
 from content.problems.digit_count_exactly_one import digit_count_exactly_one
+from content.problems.game_expected_payout import game_expected_payout
+from content.problems.independent_events import (
+    independent_decide,
+    independent_intersection,
+    independent_union,
+)
 from content.problems.outfit_counting import CATEGORIES, outfit_counting
+from content.problems.prob_mutually_exclusive import prob_mutually_exclusive
+from content.problems.probability_venn import (
+    prob_count_intersection,
+    prob_venn_intersection,
+)
 from content.problems.three_event_venn import three_event_venn
+from content.problems.tree_probability import (
+    tree_draw_both,
+    tree_draw_one_each,
+    tree_total_probability,
+)
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
 from worksheets.cards import ProblemCard
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _half_up,
@@ -31,6 +53,7 @@ from worksheets.templates._format import (
 # forward-compute from a menu (no F1 surface).
 
 
+@registers(counting_all)
 def template_counting_all(params: dict, detail: str = "full") -> ProblemCard:
     n = params["n"]
     ans = params["answer"]
@@ -48,6 +71,7 @@ def template_counting_all(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(counting_together)
 def template_counting_together(params: dict, detail: str = "full") -> ProblemCard:
     n, k = params["n"], params["block_size"]
     des = params["designated"]
@@ -70,6 +94,7 @@ def template_counting_together(params: dict, detail: str = "full") -> ProblemCar
     )
 
 
+@registers(counting_not_together)
 def template_counting_not_together(params: dict, detail: str = "full") -> ProblemCard:
     n = params["n"]
     des = params["designated"]
@@ -91,6 +116,7 @@ def template_counting_not_together(params: dict, detail: str = "full") -> Proble
     )
 
 
+@registers(independent_intersection)
 def template_independent_intersection(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -106,6 +132,7 @@ def template_independent_intersection(
     )
 
 
+@registers(independent_union)
 def template_independent_union(params: dict, detail: str = "full") -> ProblemCard:
     pa, pb, ans = params["p_a"], params["p_b"], params["answer"]
     full = [
@@ -121,6 +148,7 @@ def template_independent_union(params: dict, detail: str = "full") -> ProblemCar
     )
 
 
+@registers(independent_decide)
 def template_independent_decide(params: dict, detail: str = "full") -> ProblemCard:
     pa, pb, pab = params["p_a"], params["p_b"], params["p_ab"]
     prod, verdict = params["product"], params["verdict"]
@@ -146,6 +174,7 @@ def template_independent_decide(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(prob_venn_intersection)
 def template_prob_venn_intersection(params: dict, detail: str = "full") -> ProblemCard:
     pa, pb, paub = params["p_a"], params["p_b"], params["p_aub"]
     ans = params["answer"]
@@ -164,6 +193,7 @@ def template_prob_venn_intersection(params: dict, detail: str = "full") -> Probl
     )
 
 
+@registers(prob_count_intersection)
 def template_prob_count_intersection(params: dict, detail: str = "full") -> ProblemCard:
     nt, na, nb, nn = (
         params["n_total"],
@@ -192,6 +222,7 @@ def template_prob_count_intersection(params: dict, detail: str = "full") -> Prob
     )
 
 
+@registers(tree_total_probability)
 def template_tree_total_probability(params: dict, detail: str = "full") -> ProblemCard:
     p, q1, q2 = (
         params["p_branch1"],
@@ -219,6 +250,7 @@ def template_tree_total_probability(params: dict, detail: str = "full") -> Probl
     )
 
 
+@registers(tree_draw_both)
 def template_tree_draw_both(params: dict, detail: str = "full") -> ProblemCard:
     ca, cb, item = params["colour_a"], params["colour_b"], params["item"]
     ra, rb, n = params["count_a"], params["count_b"], params["n_total"]
@@ -241,6 +273,7 @@ def template_tree_draw_both(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(tree_draw_one_each)
 def template_tree_draw_one_each(params: dict, detail: str = "full") -> ProblemCard:
     ca, cb, item = params["colour_a"], params["colour_b"], params["item"]
     ra, rb, n = params["count_a"], params["count_b"], params["n_total"]
@@ -262,6 +295,7 @@ def template_tree_draw_one_each(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(prob_mutually_exclusive)
 def template_prob_mutually_exclusive(params: dict, detail: str = "full") -> ProblemCard:
     p_a, p_aub, ans = params["p_a"], params["p_aub"], params["answer"]
     full = [
@@ -284,6 +318,7 @@ def template_prob_mutually_exclusive(params: dict, detail: str = "full") -> Prob
     )
 
 
+@registers(game_expected_payout)
 def template_game_expected_payout(params: dict, detail: str = "full") -> ProblemCard:
     players, price, profit = params["players"], params["price"], params["profit"]
     p_win, pool = params["p_win"], params["payout_pool"]
@@ -324,6 +359,7 @@ def template_game_expected_payout(params: dict, detail: str = "full") -> Problem
     )
 
 
+@registers(digit_count_exactly_one)
 def template_digit_count_exactly_one(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q11. One range of three-digit numbers
     carries both sub-parts: count those with exactly one digit ``t`` (11.1, casework),
@@ -431,6 +467,7 @@ DIGIT_COUNT_PARTS = (
 # ── a wardrobe of outfits (outfit_counting) ───────────────────────────────────
 
 
+@registers(outfit_counting)
 def template_outfit_counting(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 outfit question: one wardrobe table and
     three parts off it — every outfit, outfits that keep two colours apart, and the
@@ -569,6 +606,7 @@ OUTFIT_PARTS = (
 # ── a three-event Venn diagram from clues (three_event_venn) ──────────────────
 
 
+@registers(three_event_venn)
 def template_three_event_venn(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 three-event Venn question: one survey's
     clues, n(A) by independence, then the whole diagram (see

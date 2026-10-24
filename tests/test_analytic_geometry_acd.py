@@ -280,7 +280,8 @@ def test_keeping_the_rejected_point_loses_both_of_as_marks():
 
 
 def test_template_is_shared_stem_compound():
-    from worksheets.generate import PROBLEMS, template_analytic_geometry_acd
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.analytic_geometry import template_analytic_geometry_acd
 
     p = _params(1)
     for detail in ("full", "short"):
@@ -296,7 +297,7 @@ def test_template_is_shared_stem_compound():
 
 
 def test_the_stem_gives_away_neither_k_nor_a():
-    from worksheets.generate import template_analytic_geometry_acd
+    from worksheets.templates.analytic_geometry import template_analytic_geometry_acd
 
     for seed in range(40):
         p = _params(seed)
@@ -306,7 +307,7 @@ def test_the_stem_gives_away_neither_k_nor_a():
 
 
 def test_the_length_part_asks_for_surd_form_only_when_dc_is_one():
-    from worksheets.generate import template_analytic_geometry_acd
+    from worksheets.templates.analytic_geometry import template_analytic_geometry_acd
 
     seen = set()
     for seed in range(200):
@@ -321,7 +322,7 @@ def test_the_length_part_asks_for_surd_form_only_when_dc_is_one():
 
 
 def test_the_area_part_names_the_parallel_and_ends_on_the_ratio():
-    from worksheets.generate import template_analytic_geometry_acd
+    from worksheets.templates.analytic_geometry import template_analytic_geometry_acd
 
     for seed in range(40):
         p = _params(seed)

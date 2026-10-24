@@ -7,9 +7,20 @@ from __future__ import annotations
 
 import sympy
 
+from content.problems.exponent_laws import (
+    exponent_algebraic_simplify,
+    exponent_variable_simplify,
+)
+from content.problems.exponent_simplify_constant import exponent_simplify_constant
+from content.problems.exponential_common_base import exponential_common_base
+from content.problems.exponential_equation import (
+    exponential_equation,
+    exponential_equation_split,
+)
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.registration import registers
 from worksheets.templates._format import (
     _signed,
 )
@@ -27,6 +38,7 @@ def _pn_exp(p: int, off: int) -> str:
     return rf"{base}+{off}" if off > 0 else base
 
 
+@registers(exponent_variable_simplify)
 def template_exponent_variable_simplify(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -51,6 +63,7 @@ def template_exponent_variable_simplify(
     )
 
 
+@registers(exponent_algebraic_simplify)
 def template_exponent_algebraic_simplify(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -80,6 +93,8 @@ def template_exponent_algebraic_simplify(
     )
 
 
+@registers(exponential_equation)
+@registers(exponential_equation_split)
 def template_exponential_equation(params: dict, detail: str = "full") -> ProblemCard:
     k = params["base"]
     b, c = params["b_coef"], params["c_coef"]
@@ -120,6 +135,7 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
     )
 
 
+@registers(exponential_common_base)
 def template_exponential_common_base(params: dict, detail: str = "full") -> ProblemCard:
     a = params["base"]
     k, n = params["k"], params["n"]
@@ -140,6 +156,7 @@ def template_exponential_common_base(params: dict, detail: str = "full") -> Prob
     )
 
 
+@registers(exponent_simplify_constant)
 def template_exponent_simplify_constant(
     params: dict, detail: str = "full"
 ) -> ProblemCard:

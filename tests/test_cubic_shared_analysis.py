@@ -156,7 +156,8 @@ def test_reproduces_source_instance():
 
 
 def test_template_builds_five_subparts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_cubic_shared_analysis
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.calculus import template_cubic_shared_analysis
 
     p = _eng().instantiate(cubic_shared_analysis.id, seed=2).params
     for detail in ("full", "short"):

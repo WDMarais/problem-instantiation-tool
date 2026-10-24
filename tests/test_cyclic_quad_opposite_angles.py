@@ -159,7 +159,9 @@ def test_reason_outside_the_set_is_rejected_not_fuzzy_matched():
 
 
 def test_template_emits_a_circle_figure():
-    from worksheets.generate import template_cyclic_quad_opposite_angles
+    from worksheets.templates.euclidean_geometry import (
+        template_cyclic_quad_opposite_angles,
+    )
 
     card = template_cyclic_quad_opposite_angles(_generate(random.Random(3)))
     assert 'fill="none"' in card.graph_svg  # the circle outline (an unfilled ring)

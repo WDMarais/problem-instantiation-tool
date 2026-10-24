@@ -161,7 +161,8 @@ def test_predicate_rejects_an_a_that_is_not_an_integer():
 
 
 def test_template_shows_the_working_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_surd_identity_coefficients
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.algebra import template_surd_identity_coefficients
 
     p = _eng().instantiate(surd_identity_coefficients.id, seed=2).params
     card = template_surd_identity_coefficients(p)

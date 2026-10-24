@@ -11,10 +11,24 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.rform_skills import (
+    rform_find_phi,
+    rform_find_R,
+    rform_match_coefficients,
+    rform_solve,
+)
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
+from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
 from content.problems.trig_3d_tower import problem as trig_3d_tower
 from content.problems.trig_given_ratio import trig_given_ratio
 from content.problems.trig_graph_analysis import trig_graph_analysis
+from content.problems.trig_graph_properties import (
+    trig_graph_amplitude,
+    trig_graph_decreasing,
+    trig_graph_range,
+    trig_graph_solve,
+)
+from content.problems.trig_simplify import trig_simplify_product, trig_simplify_reduce
 from content.problems.trig_sum_to_product import trig_sum_to_product
 from render.geometry import (
     Angle,
@@ -29,6 +43,7 @@ from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import _dp2tex
 
 
+@registers(trig_graph_amplitude)
 def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
     a, b = params["a"], params["b"]
     svg = render_trig_graph(params["graph"])
@@ -40,6 +55,7 @@ def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(trig_graph_range)
 def template_trig_graph_range(params: dict, **_) -> ProblemCard:
     fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
     expr, inner = params["expr_latex"], params["inner_latex"]
@@ -74,6 +90,7 @@ def template_trig_graph_range(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(trig_graph_decreasing)
 def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
     fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
     expr = params["expr_latex"]
@@ -115,6 +132,7 @@ def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(trig_graph_solve)
 def template_trig_graph_solve(params: dict, **_) -> ProblemCard:
     a, b, n, k = params["a"], params["b"], params["n"], params["k"]
     x1, x2 = params["answer_x1"], params["answer_x2"]
@@ -171,6 +189,7 @@ def _ab_display(a: int, b: int) -> str:
     return rf"{a_str}\sin x - {b_str}\cos x"
 
 
+@registers(rform_match_coefficients)
 def template_rform_match_coefficients(params: dict, **_) -> ProblemCard:
     a, b = params["a"], params["b"]
     return ProblemCard(
@@ -188,6 +207,7 @@ def template_rform_match_coefficients(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(rform_find_R)
 def template_rform_find_R(params: dict, **_) -> ProblemCard:
     a, b = params["a"], params["b"]
     R_latex = sympy.latex(sympy.sqrt(a**2 + b**2))
@@ -202,6 +222,7 @@ def template_rform_find_R(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(rform_find_phi)
 def template_rform_find_phi(params: dict, **_) -> ProblemCard:
     a, b = params["a"], params["b"]
     phi = math.degrees(math.atan2(b, a))
@@ -218,6 +239,7 @@ def template_rform_find_phi(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(rform_solve)
 def template_rform_solve(params: dict, **_) -> ProblemCard:
     phi = params["phi_deg"]
     k = params["k"]
@@ -239,6 +261,7 @@ def template_rform_solve(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(trig_given_ratio)
 def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for P2 Q5.1. One given ratio (cos θ) plus the
     quadrant drives three sub-parts: sin²θ (5.1.1), a reduction-formula ratio (5.1.2)
@@ -332,6 +355,7 @@ GIVEN_RATIO_PARTS = (
 )
 
 
+@registers(trig_graph_analysis)
 def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for P2 Q7. Two curves f = a·cos x + q and
     g = sin(bx) on [−180°;180°] drive six read-off-the-equation sub-parts (range,
@@ -799,6 +823,7 @@ def _trig_3d_scene(params: dict) -> str:
     return _render_scene3d(scene)
 
 
+@registers(trig_3d_tower)
 def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for P2 Q8. One vertical tower FT over a
     horizontal triangle AFB drives three sub-parts: AF by the sine rule, the
@@ -913,6 +938,7 @@ def _special_val_latex(fn: str, deg: int) -> str:
     return sympy.latex(sympy.simplify(_FN_SYMPY[fn](rad)))
 
 
+@registers(trig_cast_ratios)
 def template_trig_cast_ratios(params: dict, detail: str = "full") -> ProblemCard:
     x, y, r = params["x"], params["y"], params["hyp"]
     sin_l = sympy.latex(params["answer_sin"])
@@ -934,6 +960,7 @@ def template_trig_cast_ratios(params: dict, detail: str = "full") -> ProblemCard
     )
 
 
+@registers(trig_equation)
 def template_trig_equation(params: dict, detail: str = "full") -> ProblemCard:
     fn, n, theta = params["trig"], params["n"], params["theta"]
     beta = int(params["answer"])
@@ -951,6 +978,7 @@ def template_trig_equation(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(trig_special_angles)
 def template_trig_special_angles(params: dict, detail: str = "full") -> ProblemCard:
     f1, a1 = params["func1"], params["angle1"]
     f2, a2 = params["func2"], params["angle2"]
@@ -972,6 +1000,7 @@ def template_trig_special_angles(params: dict, detail: str = "full") -> ProblemC
     )
 
 
+@registers(trig_simplify_reduce)
 def template_trig_simplify_reduce(params: dict, detail: str = "full") -> ProblemCard:
     from content.problems.trig_simplify import arg_latex, ratio_latex, reduced_latex
 
@@ -1009,6 +1038,7 @@ def template_trig_simplify_reduce(params: dict, detail: str = "full") -> Problem
     )
 
 
+@registers(trig_simplify_product)
 def template_trig_simplify_product(params: dict, detail: str = "full") -> ProblemCard:
     import sympy
 
@@ -1125,6 +1155,7 @@ SUM_TO_PRODUCT_PARTS = (
 )
 
 
+@registers(trig_sum_to_product)
 def template_trig_sum_to_product(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for P2 Q6.2. One sum-to-product identity drives
     three chained sub-parts: prove it (6.2.1, hand-marked), hence simplify a

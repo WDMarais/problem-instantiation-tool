@@ -114,8 +114,8 @@ def test_verifier_awards_full_part_marks():
 
 
 def test_templates_build_and_are_registered():
-    from worksheets.generate import (
-        PROBLEMS,
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.finance import (
         template_effective_rate,
         template_lump_plus_annuity,
     )

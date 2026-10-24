@@ -151,7 +151,8 @@ def test_predicate_rejects_a_year_past_the_term():
 
 
 def test_template_builds_two_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_home_loan_term_total
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.finance import template_home_loan_term_total
 
     p = _eng().instantiate(home_loan_term_total.id, seed=2).params
     for detail in ("full", "short"):

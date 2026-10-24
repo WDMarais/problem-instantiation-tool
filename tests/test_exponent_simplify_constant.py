@@ -77,7 +77,8 @@ def test_reproduces_source_value():
 
 
 def test_template_builds_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_exponent_simplify_constant
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.exponents import template_exponent_simplify_constant
 
     p = _eng().instantiate(exponent_simplify_constant.id, seed=1).params
     for detail in ("full", "short"):

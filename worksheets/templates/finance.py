@@ -8,10 +8,39 @@ from __future__ import annotations
 import math
 from fractions import Fraction
 
+from content.problems.compound_periodic import (
+    appreciation,
+    compound_amount,
+    compound_principal,
+    compound_rate,
+)
+from content.problems.depreciation import (
+    depreciation_amount,
+    depreciation_rate,
+    depreciation_rate_ratio,
+    depreciation_to_zero,
+)
+from content.problems.finance import effective_rate, lump_plus_annuity, simple_interest
+from content.problems.future_value_annuity import (
+    fv_annuity_amount,
+    fv_annuity_deposit,
+    fv_annuity_n,
+)
 from content.problems.home_loan_term_total import home_loan_term_total
+from content.problems.nominal_effective import (
+    effective_to_nominal,
+    nominal_to_effective,
+)
+from content.problems.present_value_annuity import (
+    pv_annuity_amount,
+    pv_annuity_n,
+    pv_annuity_payment,
+    pv_annuity_total_interest,
+)
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _dec,
@@ -38,6 +67,7 @@ def _timing_phrase(timing: str, m: int) -> str:
 # ── finance / annuities: compound-interest templates ────────────────────────────
 
 
+@registers(simple_interest)
 def template_simple_interest(params: dict, detail: str = "full") -> ProblemCard:
     p, r, t = params["principal"], params["rate"], params["years"]
     ans = params["answer"]
@@ -57,6 +87,7 @@ def template_simple_interest(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(compound_amount)
 def template_compound_amount(params: dict, detail: str = "full") -> ProblemCard:
     p, r, m = params["principal"], params["rate"], params["compounding"]
     n = params["years"]
@@ -80,6 +111,7 @@ def template_compound_amount(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(compound_principal)
 def template_compound_principal(params: dict, detail: str = "full") -> ProblemCard:
     a, r, m = params["target_amount"], params["rate"], params["compounding"]
     n, periods, i = params["years"], params["periods"], params["per_period_rate"]
@@ -101,6 +133,7 @@ def template_compound_principal(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(compound_rate)
 def template_compound_rate(params: dict, detail: str = "full") -> ProblemCard:
     p, a, m = params["principal"], params["amount"], params["compounding"]
     n, periods, ans = params["years"], params["periods"], params["answer"]
@@ -122,6 +155,7 @@ def template_compound_rate(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(appreciation)
 def template_appreciation(params: dict, detail: str = "full") -> ProblemCard:
     price, r, n, ans = (
         params["price"],
@@ -149,6 +183,7 @@ def _rate2(pct: float) -> str:
     return _numtex(f"{_half_up(pct):.2f}")
 
 
+@registers(nominal_to_effective)
 def template_nominal_to_effective(params: dict, detail: str = "full") -> ProblemCard:
     i_nom, m, ans = params["nominal_rate"], params["compounding"], params["answer"]
     full = [
@@ -169,6 +204,7 @@ def template_nominal_to_effective(params: dict, detail: str = "full") -> Problem
     )
 
 
+@registers(effective_to_nominal)
 def template_effective_to_nominal(params: dict, detail: str = "full") -> ProblemCard:
     i_eff, m, ans = params["effective_rate"], params["compounding"], params["answer"]
     full = [
@@ -189,6 +225,7 @@ def template_effective_to_nominal(params: dict, detail: str = "full") -> Problem
 # ── finance / annuities: future-value annuity templates ─────────────────────────
 
 
+@registers(fv_annuity_amount)
 def template_fv_annuity_amount(params: dict, detail: str = "full") -> ProblemCard:
     x, r, m = params["deposit"], params["rate"], params["compounding"]
     n, periods, timing = params["years"], params["periods"], params["timing"]
@@ -214,6 +251,7 @@ def template_fv_annuity_amount(params: dict, detail: str = "full") -> ProblemCar
     )
 
 
+@registers(fv_annuity_deposit)
 def template_fv_annuity_deposit(params: dict, detail: str = "full") -> ProblemCard:
     a, r, m = params["target_amount"], params["rate"], params["compounding"]
     n, periods, timing = params["years"], params["periods"], params["timing"]
@@ -240,6 +278,7 @@ def template_fv_annuity_deposit(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(fv_annuity_n)
 def template_fv_annuity_n(params: dict, detail: str = "full") -> ProblemCard:
     x, r, m = params["deposit"], params["rate"], params["compounding"]
     a, i, ans = params["target_amount"], params["per_period_rate"], params["answer"]
@@ -263,6 +302,7 @@ def template_fv_annuity_n(params: dict, detail: str = "full") -> ProblemCard:
 # ── finance / annuities: present-value annuity templates ────────────────────────
 
 
+@registers(pv_annuity_amount)
 def template_pv_annuity_amount(params: dict, detail: str = "full") -> ProblemCard:
     x, r, m = params["payment"], params["rate"], params["compounding"]
     n, periods, timing = params["years"], params["periods"], params["timing"]
@@ -289,6 +329,7 @@ def template_pv_annuity_amount(params: dict, detail: str = "full") -> ProblemCar
     )
 
 
+@registers(pv_annuity_payment)
 def template_pv_annuity_payment(params: dict, detail: str = "full") -> ProblemCard:
     p, r, m = params["loan_amount"], params["rate"], params["compounding"]
     n, periods, timing = params["years"], params["periods"], params["timing"]
@@ -315,6 +356,7 @@ def template_pv_annuity_payment(params: dict, detail: str = "full") -> ProblemCa
     )
 
 
+@registers(pv_annuity_n)
 def template_pv_annuity_n(params: dict, detail: str = "full") -> ProblemCard:
     x, r, m = params["payment"], params["rate"], params["compounding"]
     pv, i, mode = params["present_value"], params["per_period_rate"], params["mode"]
@@ -346,6 +388,7 @@ def template_pv_annuity_n(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(pv_annuity_total_interest)
 def template_pv_annuity_total_interest(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -368,6 +411,7 @@ def template_pv_annuity_total_interest(
     )
 
 
+@registers(home_loan_term_total)
 def template_home_loan_term_total(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for a house bought with a deposit and a loan:
     the term, then the total paid by a whole year (see
@@ -430,6 +474,7 @@ HOME_LOAN_PARTS = (
 )
 
 
+@registers(effective_rate)
 def template_effective_rate(params: dict, detail: str = "full") -> ProblemCard:
     r, m = params["nominal_rate"], params["compounding"]
     i, ans = params["per_period_rate"], params["answer"]
@@ -449,6 +494,7 @@ def template_effective_rate(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(lump_plus_annuity)
 def template_lump_plus_annuity(params: dict, detail: str = "full") -> ProblemCard:
     p, x, r = params["principal"], params["deposit"], params["rate"]
     i, n_lump, n_ann = params["per_period_rate"], params["n_lump"], params["n_ann"]
@@ -478,6 +524,7 @@ def template_lump_plus_annuity(params: dict, detail: str = "full") -> ProblemCar
 # ── finance / annuities: depreciation templates ─────────────────────────────────
 
 
+@registers(depreciation_amount)
 def template_depreciation_amount(params: dict, detail: str = "full") -> ProblemCard:
     p, r, n = params["book_price"], params["rate"], params["years"]
     model, ans = params["model"], params["answer"]
@@ -500,6 +547,7 @@ def template_depreciation_amount(params: dict, detail: str = "full") -> ProblemC
     )
 
 
+@registers(depreciation_rate)
 def template_depreciation_rate(params: dict, detail: str = "full") -> ProblemCard:
     p, a, n, ans = (
         params["book_price"],
@@ -526,6 +574,7 @@ def _frac_tex(q) -> str:
     return rf"\tfrac{{{q.numerator}}}{{{q.denominator}}}"
 
 
+@registers(depreciation_rate_ratio)
 def template_depreciation_rate_ratio(params: dict, detail: str = "full") -> ProblemCard:
     k, n, ans = params["remaining"], params["years"], params["answer"]
     lost = 1 - k
@@ -553,6 +602,7 @@ def template_depreciation_rate_ratio(params: dict, detail: str = "full") -> Prob
     )
 
 
+@registers(depreciation_to_zero)
 def template_depreciation_to_zero(params: dict, detail: str = "full") -> ProblemCard:
     p, r, ans = params["book_price"], params["rate"], params["answer"]
     full = [

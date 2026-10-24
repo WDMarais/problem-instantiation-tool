@@ -183,7 +183,8 @@ def test_predicate_rejects_a_target_on_the_limit():
 
 
 def test_template_builds_two_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_slow_clock_series
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.sequences import template_slow_clock_series
 
     p = _eng().instantiate(slow_clock_series.id, seed=2).params
     for detail in ("full", "short"):

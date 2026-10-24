@@ -172,7 +172,8 @@ def test_source_instance_is_one_of_the_draws():
 
 
 def test_template_is_shared_stem_compound():
-    from worksheets.generate import PROBLEMS, template_circle_tangent_chain
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.analytic_geometry import template_circle_tangent_chain
 
     p = _params(1)
     for detail in ("full", "short"):

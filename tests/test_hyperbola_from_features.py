@@ -155,7 +155,8 @@ def test_a_closed_asymptote_end_loses_the_set_marks():
 
 
 def test_the_card_has_four_parts_priced_as_the_paper():
-    from worksheets.generate import PROBLEMS, template_hyperbola_from_features
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.functions import template_hyperbola_from_features
 
     p = _draws([5])[0]
     for detail in ("full", "short"):

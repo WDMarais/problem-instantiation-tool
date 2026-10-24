@@ -147,7 +147,9 @@ def test_reason_outside_the_set_is_rejected_not_fuzzy_matched():
 
 
 def test_template_emits_a_circle_figure():
-    from worksheets.generate import template_circle_geometry_angle_chase
+    from worksheets.templates.euclidean_geometry import (
+        template_circle_geometry_angle_chase,
+    )
 
     card = template_circle_geometry_angle_chase(_generate(random.Random(3)))
     assert 'fill="none"' in card.graph_svg  # the circle outline (an unfilled ring)

@@ -18,7 +18,7 @@ from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-from worksheets.generate import template_hyperbola_from_graph
+from worksheets.templates.functions import template_hyperbola_from_graph
 
 _x = sympy.Symbol("x")
 _ENGINE = Engine(

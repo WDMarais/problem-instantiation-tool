@@ -7,12 +7,41 @@ from __future__ import annotations
 
 import sympy
 
+from content.problems.discriminant_nature import discriminant_nature
 from content.problems.factorise_skills import (
     factor_pairs_for_display,
+    factorise_constraints,
+    factorise_enumerate,
+    factorise_sign_case,
+)
+from content.problems.linear_equation import problem as linear_add_pos_problem
+from content.problems.linear_equations import (
+    linear_double_inequality,
+    linear_expand,
+    linear_literal,
+    linear_rational,
+    simultaneous_2x2,
+)
+from content.problems.monic_factorise import problem as monic_factorise_problem
+from content.problems.nonlinear_simultaneous import (
+    nonlinear_simultaneous,
+    nonlinear_simultaneous_conic,
+)
+from content.problems.quadratic_formula import quadratic_formula
+from content.problems.quadratic_inequality import quadratic_inequality
+from content.problems.quadratic_roots import problem as quadratic_factor_problem
+from content.problems.surd_equation import surd_equation
+from content.problems.surd_identity_coefficients import surd_identity_coefficients
+from content.problems.zero_product_rule import (
+    atomic_shuffled_n,
+    zero_product_atomic,
+    zero_product_extension,
+    zero_product_standard,
 )
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.registration import registers
 from worksheets.templates._format import _numtex
 
 
@@ -41,6 +70,7 @@ def _factor_eq(r: int) -> str:
     return f"x - {r} = 0" if r >= 0 else f"x + {abs(r)} = 0"
 
 
+@registers(monic_factorise_problem)
 def template_monic_factorise(params: dict, detail: str = "full") -> ProblemCard:
     b, c = params["b"], params["c"]
     r1, r2 = sorted([params["root1"], params["root2"]])
@@ -92,6 +122,7 @@ def template_monic_factorise(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(zero_product_atomic, sequence_fn=atomic_shuffled_n)
 def template_zero_product_atomic(params: dict, **_) -> ProblemCard:
     eq = params["equation_latex"]
     root = params["root_latex"]
@@ -102,6 +133,7 @@ def template_zero_product_atomic(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(zero_product_standard)
 def template_zero_product_standard(params: dict, **_) -> ProblemCard:
     m, n = params["m_latex"], params["n_latex"]
     zero_step = (
@@ -119,6 +151,7 @@ def template_zero_product_standard(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(zero_product_extension)
 def template_zero_product_extension(params: dict, **_) -> ProblemCard:
     p, q = params["p"], params["q"]
     p_sign = "+" if p > 0 else "-"
@@ -137,6 +170,7 @@ def template_zero_product_extension(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(factorise_constraints)
 def template_factorise_constraints(params: dict, **_) -> ProblemCard:
     b, c = params["b"], params["c"]
     mn = int(params["answer_mn"])
@@ -151,6 +185,7 @@ def template_factorise_constraints(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(factorise_sign_case)
 def template_factorise_sign_case(params: dict, **_) -> ProblemCard:
     mn, s = params["mn"], params["m_plus_n"]
     case = params["sign_case"]
@@ -176,6 +211,7 @@ def template_factorise_sign_case(params: dict, **_) -> ProblemCard:
     )
 
 
+@registers(factorise_enumerate)
 def template_factorise_enumerate(params: dict, **_) -> ProblemCard:
     mn, s = params["mn"], params["m_plus_n"]
     sign_label = params["sign_label"]
@@ -241,6 +277,7 @@ def _lead(a: int) -> str:
     return f"{a}"
 
 
+@registers(linear_add_pos_problem)
 def template_linear_add_pos(params: dict, detail: str = "full") -> ProblemCard:
     a, b, ans = params["a"], params["b"], params["answer"]
     steps = [rf"x = {b} - {a}", rf"x = {ans}"]
@@ -251,6 +288,7 @@ def template_linear_add_pos(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(linear_expand)
 def template_linear_expand(params: dict, detail: str = "full") -> ProblemCard:
     a, b, c, d, e = (params[k] for k in ("a", "b", "c", "d", "e"))
     ans = params["answer"]
@@ -273,6 +311,7 @@ def template_linear_expand(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(linear_literal)
 def template_linear_literal(params: dict, detail: str = "full") -> ProblemCard:
     a, b, c, ans = params["a"], params["b"], params["c"], params["answer"]
     full = [
@@ -288,6 +327,7 @@ def template_linear_literal(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(linear_rational)
 def template_linear_rational(params: dict, detail: str = "full") -> ProblemCard:
     A, B, p, q = params["A"], params["B"], params["p"], params["q"]
     num_coeff, num_const = params["rhs_quad_coeff"], params["rhs_const"]
@@ -315,6 +355,7 @@ def template_linear_rational(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
+@registers(linear_double_inequality)
 def template_linear_double_inequality(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -340,6 +381,7 @@ def template_linear_double_inequality(
     )
 
 
+@registers(simultaneous_2x2)
 def template_simultaneous_2x2(params: dict, detail: str = "full") -> ProblemCard:
     a, b, c = params["a"], params["b"], params["c"]
     d, e, f = params["d"], params["e"], params["f"]
@@ -377,6 +419,7 @@ def template_simultaneous_2x2(params: dict, detail: str = "full") -> ProblemCard
 # ── quadratics family templates (ladder 2) ──────────────────────────────────────
 
 
+@registers(quadratic_factor_problem)
 def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard:
     """Expanded quadratic → factorise → read the roots off the zero-product rule.
 
@@ -419,6 +462,7 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
     )
 
 
+@registers(quadratic_inequality)
 def template_quadratic_inequality(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
@@ -464,6 +508,7 @@ _NATURE_PHRASE = {
 }
 
 
+@registers(discriminant_nature)
 def template_discriminant_nature(params: dict, detail: str = "full") -> ProblemCard:
     a, b, c = params["a"], params["b"], params["c"]
     disc = params["discriminant"]
@@ -478,6 +523,7 @@ def template_discriminant_nature(params: dict, detail: str = "full") -> ProblemC
     )
 
 
+@registers(surd_equation)
 def template_surd_equation(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
@@ -516,6 +562,7 @@ def template_surd_equation(
     )
 
 
+@registers(nonlinear_simultaneous)
 def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> ProblemCard:
     m, k, p, q = params["m"], params["k"], params["p"], params["q"]
     (x1, y1), (x2, y2) = sorted(params["solution_pairs"])
@@ -537,6 +584,7 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
     )
 
 
+@registers(nonlinear_simultaneous_conic)
 def template_nonlinear_simultaneous_conic(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
@@ -563,6 +611,7 @@ def template_nonlinear_simultaneous_conic(
     )
 
 
+@registers(quadratic_formula)
 def template_quadratic_formula(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
@@ -631,6 +680,7 @@ def _chain(
     return r" \;\Rightarrow\; ".join(links)
 
 
+@registers(surd_identity_coefficients)
 def template_surd_identity_coefficients(
     params: dict, detail: str = "full"
 ) -> ProblemCard:

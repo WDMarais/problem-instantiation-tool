@@ -21,9 +21,8 @@ from content.problems.quadratic_sequence import (
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
-from worksheets.generate import (
-    BUNDLES,
-    PROBLEMS,
+from worksheets.generate import BUNDLES, PROBLEMS
+from worksheets.templates.sequences import (
     template_quad_consecutive_diff,
     template_quad_find_n,
     template_quad_find_term,
