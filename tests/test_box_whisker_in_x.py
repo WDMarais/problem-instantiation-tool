@@ -152,3 +152,21 @@ def test_template_draws_the_diagram_and_is_registered():
         assert card.worked_steps[-1].endswith(rf"= {p['answer']}\%")
         assert len(card.worked_steps) >= 3
     assert PROBLEMS[box_whisker_in_x.id].template is template_box_whisker_in_x
+
+
+def test_each_label_has_a_leader_and_a_fraction_bar_centres_on_its_line():
+    import re
+
+    labels = (
+        BoxLabel("x − 2", "2", "%"),
+        BoxLabel("x + 8", "2", "%"),
+        BoxLabel("(2x + 4)%"),
+        BoxLabel("(3x)%"),
+        BoxLabel("88%"),
+    )
+    svg = box_whisker((14, 17, 48, 60, 88), labels)
+    leaders = re.findall(r'<line x1="([\d.]+)"[^>]*stroke-dasharray', svg)
+    assert len(leaders) == 5
+    bars = re.findall(r'<line x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"[^>]*"1"/>', svg)
+    for (a, b), lead in zip(bars, leaders):
+        assert abs((float(a) + float(b)) / 2 - float(lead)) < 0.2
