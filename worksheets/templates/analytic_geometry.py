@@ -24,6 +24,7 @@ from render.cartesian import (
 )
 from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _dp2tex,
@@ -708,6 +709,7 @@ def _between(p, q, s) -> bool:
     return min(p[0], s[0]) <= q[0] <= max(p[0], s[0])
 
 
+@registers(circle_diameter_tangent)
 def template_circle_diameter_tangent(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for 2026 May P2 Q4: one circle, a line cutting
     it at T and V, the diameter TMR and the tangent at R drive the centre, T, V,
@@ -999,6 +1001,7 @@ def _parallel_scene(params: dict) -> str:
     return render_scene(scene, width=456, height=370)
 
 
+@registers(parallel_lines_circle)
 def template_parallel_lines_circle(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for 2026 May P2 Q3: AS through C with B the
     midpoint of AC, LF parallel to it through F, AE meeting LF at E, the circle

@@ -141,7 +141,8 @@ def test_the_diagram_refuses_values_out_of_order():
 
 
 def test_template_draws_the_diagram_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_box_whisker_in_x
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.statistics import template_box_whisker_in_x
 
     for seed in range(20):
         p = _eng().instantiate(box_whisker_in_x.id, seed=seed).params

@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import sympy
 
-from content.problems.box_whisker_in_x import POSITIONS, as_expr
+from content.problems.box_whisker_in_x import POSITIONS, as_expr, box_whisker_in_x
 from content.problems.box_whisker_in_x import x as box_x
 from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
 from content.problems.premium_increase_analysis import premium_increase_analysis
@@ -19,6 +19,7 @@ from content.problems.regression_line import regression_line
 from render.box_whisker import BoxLabel, box_whisker
 from render.cartesian import CartesianScene, Point, Polyline, render_scene
 from worksheets.cards import ProblemCard
+from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
     _dp2tex,
@@ -560,6 +561,7 @@ def _ogive_svg(points: list[tuple[int, int]], n: int, median: float) -> str:
     )
 
 
+@registers(grouped_ogive)
 def template_grouped_ogive(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P2 frequency-table question: the modal
     class, the cumulative frequency column (two marks, a half each), the ogive
@@ -679,6 +681,7 @@ _BW_ASK = {
 }
 
 
+@registers(box_whisker_in_x)
 def template_box_whisker_in_x(params: dict, detail: str = "full") -> ProblemCard:
     co, xv, iqr = params["coeffs"], params["x"], params["iqr"]
     vals, top, target = params["values"], params["maximum"], params["target"]

@@ -151,7 +151,8 @@ def test_predicate_rejects_classes_past_100():
 
 
 def test_template_builds_four_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_grouped_ogive
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.statistics import template_grouped_ogive
 
     p = _eng().instantiate(grouped_ogive.id, seed=2).params
     for detail in ("full", "short"):

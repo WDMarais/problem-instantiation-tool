@@ -171,7 +171,8 @@ def test_predicate_rejects_f_above_the_axis():
 
 
 def test_template_builds_five_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_parallel_lines_circle
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.analytic_geometry import template_parallel_lines_circle
 
     for seed in range(20):
         p = _eng().instantiate(parallel_lines_circle.id, seed=seed).params

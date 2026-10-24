@@ -250,7 +250,8 @@ def test_predicate_rejects_a_vertical_chord():
 
 
 def test_template_builds_seven_parts_and_is_registered():
-    from worksheets.generate import PROBLEMS, template_circle_diameter_tangent
+    from worksheets.generate import PROBLEMS
+    from worksheets.templates.analytic_geometry import template_circle_diameter_tangent
 
     p = _eng().instantiate(circle_diameter_tangent.id, seed=2).params
     for detail in ("full", "short"):
