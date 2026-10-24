@@ -698,12 +698,22 @@ def template_surd_identity_coefficients(
     rhs = rf"{rat_part} + ({sur})\sqrt{{{b}}}"
     surd_val = p["sign"] * s
     gamma_a = surd_val - p["delta"] * p["p"]
+    answer = rf"{p['combo']} = {p['answer']}"
+    # a well-posed coincidence: the √b coefficient is the asked combination itself,
+    # so the answer can be read off the √b parts; say so rather than leave the last
+    # line looking like a repeat
+    if sur.replace(" ", "") == p["combo"].replace(" ", ""):
+        answer += rf"\quad\text{{(read straight off the }}\sqrt{{{b}}}\text{{ parts)}}"
     steps = [
         rf"{product} = {square} - {k} = {p['rational']}",
         rf"\sqrt{{{radicand}}} = \sqrt{{{s * s} \times {b}}} = {s}\sqrt{{{b}}}",
         rf"{p['rational']} {sign} {s}\sqrt{{{b}}} = {rhs}",
-        _chain(rat, p["rational"], p["alpha"], "p", p["rational"] - p["beta"], p["p"]),
-        _chain(
+        r"\text{rational parts: }"
+        + _chain(
+            rat, p["rational"], p["alpha"], "p", p["rational"] - p["beta"], p["p"]
+        ),
+        rf"\sqrt{{{b}}}\text{{ parts: }}"
+        + _chain(
             rf"{_term(p['gamma'], 'a')} {_add_const(p['delta'] * p['p'])}",
             surd_val,
             p["gamma"],
@@ -712,7 +722,7 @@ def template_surd_identity_coefficients(
             p["a"],
             given=rf"{sur} = {surd_val}",
         ),
-        rf"{p['combo']} = {p['answer']}",
+        answer,
     ]
     if detail != "full":
         steps = [steps[0], steps[1], steps[3], steps[4], steps[5]]

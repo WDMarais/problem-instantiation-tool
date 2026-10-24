@@ -168,7 +168,9 @@ def test_template_shows_the_working_and_is_registered():
     card = template_surd_identity_coefficients(p)
     assert rf"\sqrt{{{p['s'] ** 2 * p['b']}}}" in card.display_math
     assert rf"{p['s']}\sqrt{{{p['b']}}}" in card.worked_steps[1]
-    assert card.worked_steps[-1].endswith(str(p["answer"]))
+    assert card.worked_steps[-1].startswith(f"{p['combo']} = {p['answer']}")
+    assert card.worked_steps[3].startswith(r"\text{rational parts: }")
+    assert card.worked_steps[4].startswith(rf"\sqrt{{{p['b']}}}\text{{ parts: }}")
     short = template_surd_identity_coefficients(p, detail="short")
     assert len(short.worked_steps) < len(card.worked_steps)
     assert (
@@ -184,3 +186,22 @@ def test_the_paper_slot():
     (row,) = [rs for rs in rendered if rs.slot.number == "1.3"]
     assert (row.slot.marks, row.slot.auto_marks) == (4, 3)
     assert not (row.warnings or row.mark_warning)
+
+
+def test_the_memo_names_an_answer_that_is_the_surd_coefficient_itself():
+    # the √b coefficient γa + δp is a + p when γ = δ = 1 and a − p when γ = 1,
+    # δ = −1: then the asked value is read straight off the √b parts
+    from worksheets.templates.algebra import template_surd_identity_coefficients
+
+    eng = _eng()
+    named = 0
+    for seed in range(300):
+        p = eng.instantiate(surd_identity_coefficients.id, seed=seed).params
+        is_it = p["gamma"] == 1 and (p["combo"], p["delta"]) in (
+            ("a + p", 1),
+            ("a - p", -1),
+        )
+        last = template_surd_identity_coefficients(p).worked_steps[-1]
+        assert ("read straight off" in last) is is_it, seed
+        named += is_it
+    assert named, "no seed in range draws the coincidence"
