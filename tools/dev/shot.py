@@ -29,7 +29,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-BASE = "http://localhost:8790"
+sys.path.insert(0, str(Path(__file__).parent))
+import devport  # noqa: E402
 
 
 class LabelNotFoundError(LookupError):
@@ -37,7 +38,7 @@ class LabelNotFoundError(LookupError):
 
 
 def _url(u: str) -> str:
-    return BASE + u if u.startswith("/") else u
+    return devport.base_url() + u if u.startswith("/") else u
 
 
 def _open_tab(page, tab: str) -> None:

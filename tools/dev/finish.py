@@ -113,10 +113,12 @@ def coverage(papers: list[str]) -> str:
 
 def review(paper: str, qs: list[str], seeds: list[int]) -> str:
     sys.path.insert(0, str(Path(__file__).parent))
+    import devport
     import shot
     from playwright.sync_api import sync_playwright
 
     _run(["tools/dev/server.sh"])
+    base = devport.base_url()
     for s in seeds:
         _run(["tools/dev/katex_check.sh", paper, str(s)])
     out = REVIEW / paper
@@ -133,7 +135,7 @@ def review(paper: str, qs: list[str], seeds: list[int]) -> str:
                     shot.question(page, url, f"q{q}", str(out / qpng))
                     shot.memo(page, url, q, str(out / mpng))
                     cells.append(
-                        f"<h2>Q{q} · seed {s} · <a href='http://localhost:8790{url}'>"
+                        f"<h2>Q{q} · seed {s} · <a href='{base}{url}'>"
                         f"page</a></h2><div class=row><img src='{qpng}'>"
                         f"<img src='{mpng}'></div>"
                     )
