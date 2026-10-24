@@ -9,8 +9,8 @@ per Playwright upgrade).
     uv run python tools/dev/shot.py memo /paper/2026_mj_p2?seed=4 7 out.png
     uv run python tools/dev/shot.py svg parallel_lines_circle out.png --seeds 0 1 2
 
-- **question**: the question tab ``QID`` of a paper page (clicked in its nav), the
-  tab's element only;
+- **question**: the question tab ``QID`` of a paper page (clicked in its nav), at
+  the sheet's full width;
 - **label**: the full page clipped from just above the first element whose whole
   text is ``LABEL`` (a part number such as 3.4), on the paper or a nav tab;
 - **memo**: the memo rows of question ``QNUM`` (7 → 7, 7.1, 7.2, …), clipped
@@ -51,7 +51,19 @@ def question(page, url: str, qid: str, out: str) -> None:
     page.goto(_url(url))
     page.wait_for_timeout(600)
     _open_tab(page, qid)
-    page.locator(f"#{qid}").screenshot(path=out)
+    # the tab's own box clips what hangs left of it (the nav, the part numbers),
+    # so clip the page to the sheet's width and the tab's height instead
+    page.add_style_tag(content=".pit-open { display: none !important; }")
+    clip = page.evaluate(_SPAN, qid)
+    page.screenshot(path=out, full_page=True, clip=clip)
+
+
+_SPAN = """(qid) => {
+  const doc = document.querySelector('.doc').getBoundingClientRect();
+  const q = document.getElementById(qid).getBoundingClientRect();
+  return {x: doc.left + window.scrollX, y: q.top + window.scrollY - 10,
+          width: doc.width, height: q.height + 20};
+}"""
 
 
 _FIND = """(lab) => {

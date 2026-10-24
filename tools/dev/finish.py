@@ -159,7 +159,8 @@ def review(paper: str, qs: list[str], seeds: list[int]) -> str:
     index.write_text(
         f"<!doctype html><meta charset=utf-8><title>Review {paper}</title>"
         "<style>body{font:15px sans-serif;margin:16px}.row{display:flex;gap:12px;"
-        "align-items:flex-start}.row img{max-width:50%;border:1px solid #ccc}</style>"
+        "align-items:flex-start}.row img{flex:1 1 0;min-width:0;max-width:100%;"
+        "border:1px solid #ccc}</style>"
         f"<h1>{paper}: Q{', Q'.join(qs)}</h1>" + "".join(cells)
     )
     return str(index)
