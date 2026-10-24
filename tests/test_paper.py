@@ -285,6 +285,23 @@ def test_a_pick_the_compound_cannot_honour_is_loud(parts, match):
         _expand_compound(slot, _keyed_card(), gen_marks=2)
 
 
+def test_a_stand_in_reaches_each_part_and_a_pick_can_name_its_own():
+    parts = (PartPick("a", stand_in="direction"), "c")
+    slot = PaperSlot("4", 3, "compound", problem_id="x", parts=parts)
+    out = _expand_compound(slot, _keyed_card(), gen_marks=2)
+    assert [rs.slot.stand_in for rs in out[1:]] == ["direction", None]
+    slot = PaperSlot("4", 3, "compound", problem_id="x", parts=parts, stand_in="figure")
+    out = _expand_compound(slot, _keyed_card(), gen_marks=2)
+    assert [rs.slot.stand_in for rs in out[1:]] == ["direction", "figure"]
+
+
+def test_a_stand_in_names_a_known_kind():
+    with pytest.raises(ValueError, match="stand_in 'vibes'"):
+        PaperSlot("1", 3, "t", problem_id="x", stand_in="vibes")
+    with pytest.raises(ValueError, match="part 'a': stand_in 'vibes'"):
+        PaperSlot("1", 3, "t", problem_id="x", parts=(PartPick("a", stand_in="vibes"),))
+
+
 def test_parts_are_meaningless_on_a_static_slot():
     with pytest.raises(ValueError, match="static"):
         PaperSlot("1", 3, "t", static=_STATIC, parts=("a",))
