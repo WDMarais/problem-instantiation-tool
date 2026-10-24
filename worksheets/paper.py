@@ -689,8 +689,15 @@ def _slot_html(rs: RenderedSlot) -> str:
     if rs.is_stem:
         # shared stem of a compound question: the narrative + f + diagram, shown once
         # above the sub-parts. No mark allocation and no answer space of its own.
+        # A sub-question's stem (5.1) prints its number, so its parts (5.1.1),
+        # indented one step, sit under it; a whole question's (4) is the heading.
+        num = (
+            f'<span class="slot-num">{rs.slot.number}</span>'
+            if "." in rs.slot.number
+            else ""
+        )
         return (
-            f'<div class="slot stem depth-{depth}">'
+            f'<div class="slot stem depth-{depth}">{num}'
             f'<div class="slot-content">'
             f'<div class="slot-instruction">{rs.instruction}</div>'
             f"{eq}{graph}"
