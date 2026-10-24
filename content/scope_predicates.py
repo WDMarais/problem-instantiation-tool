@@ -37,6 +37,7 @@ from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_equation import circle_equation
 from content.problems.circle_tangent import circle_tangent
 from content.problems.circumcentre import circumcentre
+from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import LIMIT as _CG_LIMIT
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
@@ -106,6 +107,7 @@ from content.problems.surd_identity_coefficients import surd_identity_coefficien
 from content.problems.three_event_venn import three_event_venn
 from content.problems.trig import trig_special_angles
 from content.problems.trig_graph_properties import trig_graph_solve
+from content.problems.trig_half_angle_show import trig_half_angle_show
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -2387,4 +2389,78 @@ def parabola_and_exponential_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"'{p['root_sign']} roots' but D is at x = {xd}")
     if max(abs(cy), abs(yd)) > _PE_LIMIT or max(dt.p, dt.q) > _PE_DT_LIMIT:
         reasons.append(f"g(0) = {cy}, D's y = {yd} or DT = {dt} is off the scale")
+    return reasons
+
+
+# The exact values a student reads off the special-angle table, by function.
+_CAC_SPECIAL = {
+    "sin": (0.0, 0.5, math.sqrt(2) / 2, math.sqrt(3) / 2, 1.0),
+    "cos": (0.0, 0.5, math.sqrt(2) / 2, math.sqrt(3) / 2, 1.0),
+    "tan": (0.0, math.sqrt(3) / 3, 1.0, math.sqrt(3)),
+}
+_CAC_FN = {"sin": math.sin, "cos": math.cos, "tan": math.tan}
+
+
+def _cac_rhs(p: dict, x: float) -> float:
+    a = math.radians(p["alpha"] + p["a_x_sign"] * x)
+    b = math.radians(p["beta"] + p["b_x_sign"] * x)
+    if p["outer"] == "sin":
+        first, second = math.sin(a) * math.cos(b), math.cos(a) * math.sin(b)
+        return first + p["form_sign"] * second
+    first, second = math.cos(a) * math.cos(b), math.sin(a) * math.sin(b)
+    return first - p["form_sign"] * second
+
+
+@in_scope_of(compound_angle_collapse)
+def compound_angle_collapse_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: k·g(x) equal to a compound-angle expansion over (α ± x) and
+    (β ± x), on [0°; 360°]. The tutee collapses the expansion to one ratio of a
+    constant angle, divides by k, and solves g(x) = a special value. In scope when
+    x really cancels (the right-hand side does not move with x), the value g must
+    take is one off the special-angle table, and the graded set is every whole
+    degree that solves it — checked numerically from the printed angles,
+    independently of the generator."""
+    p = instance.params
+    reasons = []
+    c = _cac_rhs(p, 0.0)
+    if any(not math.isclose(_cac_rhs(p, x), c, abs_tol=1e-9) for x in (23, 140, 301)):
+        return ["x does not cancel: the right-hand side moves with x"]
+    w = c / float(p["k"])
+    if not any(math.isclose(abs(w), s, abs_tol=1e-9) for s in _CAC_SPECIAL[p["g"]]):
+        reasons.append(f"{p['g']} x = {w:.4f} is not a special value")
+    fn = _CAC_FN[p["g"]]
+    found = {
+        x
+        for x in range(361)
+        if not (p["g"] == "tan" and x % 180 == 90)
+        and math.isclose(fn(math.radians(x)), w, abs_tol=1e-9)
+    }
+    graded = {int(s) for s in p["answer_solutions"]}
+    if not found or graded != found:
+        reasons.append(
+            f"graded solutions {sorted(graded)}, but {sorted(found)} solve it"
+        )
+    return reasons
+
+
+@in_scope_of(trig_half_angle_show)
+def trig_half_angle_show_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: F(φ) = ±√((cos 2θ ± 1)/2) to show without a calculator. The
+    tutee reduces φ to its reference angle, takes the co-ratio, and roots a
+    double-angle identity. In scope when the statement is true (checked
+    numerically from the printed numbers), φ is past 90° so the reduction is a
+    move, and θ is acute so the root is the positive one — independently of the
+    generator."""
+    p = instance.params
+    reasons = []
+    phi, theta = p["phi"], p["theta"]
+    if not 90 < phi < 360 or phi % 90 == 0:
+        reasons.append(f"φ = {phi}° needs no reduction or lies on an axis")
+    if not 0 < theta < 90:
+        reasons.append(f"θ = {theta}° is not acute")
+    lhs = _CAC_FN[p["fn"]](math.radians(phi))
+    c = math.cos(math.radians(2 * theta))
+    rhs = p["sign"] * math.sqrt((1 + c) / 2 if p["co"] == "cos" else (1 - c) / 2)
+    if not math.isclose(lhs, rhs, abs_tol=1e-12):
+        reasons.append(f"{p['fn']} {phi}° = {lhs:.6f}, but the right side is {rhs:.6f}")
     return reasons

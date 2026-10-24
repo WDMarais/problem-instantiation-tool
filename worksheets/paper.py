@@ -3139,14 +3139,15 @@ _MJ2026_P2 = PaperSpec(
                 PartPick("k_effect", 1, "7"),
             ),
         ),
-        # Question 5. 5.1.1 — derive one compound-angle expansion from another
-        # (hand-marked static pool). 5.1.2 (an equation that folds back into a
-        # compound angle) and 5.3 (a show-that via a double angle) are out.
+        # Question 5.1 — compound_angle_collapse, built for it (2026-10-24): derive
+        # one compound-angle expansion from another (hand-marked), then solve an
+        # equation whose right-hand side is that expansion with x cancelling.
         PaperSlot(
-            "5.1.1",
-            2,
-            "derive a compound-angle formula (hand-marked — outside the variable set)",
-            static=_COMPOUND_ANGLE_DERIVATIONS,
+            "5.1",
+            6,
+            "derive a compound-angle formula, hence solve",
+            problem_id="compound_angle_collapse",
+            parts=(PartPick("derive", 2, "1"), PartPick("solve", 4, "2")),
         ),
         # STAND-IN (given): the pool's identities, not the source's.
         PaperSlot(
@@ -3155,6 +3156,15 @@ _MJ2026_P2 = PaperSpec(
             "prove a trigonometric identity (hand-marked — outside the variable set)",
             static=_Q6_IDENTITY_PROOFS,
             stand_in="given",
+        ),
+        # 5.3 — trig_half_angle_show, built for it (2026-10-24): a show-that,
+        # hand-marked throughout.
+        PaperSlot(
+            "5.3",
+            4,
+            "show a ratio as a root of a double-angle cosine (hand-marked)",
+            problem_id="trig_half_angle_show",
+            auto_marks=0,
         ),
         # Question 6. STAND-IN (given): 6.1.1's reductions are on special angles past
         # 360°; ours on x. 6.1.2 (sin 70° in terms of p) and 6.2 (an exponential

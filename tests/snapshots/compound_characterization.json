@@ -39629,6 +39629,3201 @@
     ]
    }
   },
+  "compound_angle_collapse": {
+   "0": {
+    "canonicals": [
+     "frozenset({60, 300})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\cos x&=\\cos(35^\\circ-x)\\cos(5^\\circ-x)\\\\&\\quad+\\sin(35^\\circ-x)\\sin(5^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((35^\\circ-x)-(5^\\circ-x)\\big)=\\cos(30^\\circ)=\\frac{\\sqrt{3}}{2}",
+        "\\sqrt{3}\\cos x=\\frac{\\sqrt{3}}{2}",
+        "\\cos x=\\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\cos x&=\\cos(35^\\circ-x)\\cos(5^\\circ-x)\\\\&\\quad+\\sin(35^\\circ-x)\\sin(5^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 35,
+     "answer_solutions": "frozenset({60, 300})",
+     "b_x_sign": -1,
+     "beta": 5,
+     "collapse_latex": "\\cos\\big((35^\\circ-x)-(5^\\circ-x)\\big)=\\cos(30^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "sqrt(3)",
+     "k_latex": "\\sqrt{3}",
+     "lhs_latex": "\\sqrt{3}\\cos x",
+     "outer": "cos",
+     "reference": 60,
+     "rhs_latex": "\\cos(35^\\circ-x)\\cos(5^\\circ-x)+\\sin(35^\\circ-x)\\sin(5^\\circ-x)",
+     "solutions_sorted": [
+      60,
+      300
+     ],
+     "theta": 30,
+     "value": "sqrt(3)/2",
+     "value_latex": "\\frac{\\sqrt{3}}{2}",
+     "variant": "cac:cos_diff:30:cos:sqrt(3)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "frozenset({330, 30})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(65^\\circ-x)\\cos(5^\\circ-x)\\\\&\\quad-\\cos(65^\\circ-x)\\sin(5^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((65^\\circ-x)-(5^\\circ-x)\\big)=\\sin(60^\\circ)=\\frac{\\sqrt{3}}{2}",
+        "\\cos x=\\frac{\\sqrt{3}}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(65^\\circ-x)\\cos(5^\\circ-x)\\\\&\\quad-\\cos(65^\\circ-x)\\sin(5^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 65,
+     "answer_solutions": "frozenset({330, 30})",
+     "b_x_sign": -1,
+     "beta": 5,
+     "collapse_latex": "\\sin\\big((65^\\circ-x)-(5^\\circ-x)\\big)=\\sin(60^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "sin",
+     "reference": 30,
+     "rhs_latex": "\\sin(65^\\circ-x)\\cos(5^\\circ-x)-\\cos(65^\\circ-x)\\sin(5^\\circ-x)",
+     "solutions_sorted": [
+      30,
+      330
+     ],
+     "theta": 60,
+     "value": "sqrt(3)/2",
+     "value_latex": "\\frac{\\sqrt{3}}{2}",
+     "variant": "cac:sin_diff:60:cos:1",
+     "w": "sqrt(3)/2",
+     "w_latex": "\\frac{\\sqrt{3}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "frozenset({0, 360})"
+    ],
+    "card": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(85^\\circ+x)\\cos(5^\\circ-x)\\\\&\\quad+\\cos(85^\\circ+x)\\sin(5^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((85^\\circ+x)+(5^\\circ-x)\\big)=\\sin(90^\\circ)=1",
+        "\\cos x=1",
+        "\\text{reference angle }0^\\circ\\ \\Rightarrow\\ x=0^\\circ,\\quad x=360^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(85^\\circ+x)\\cos(5^\\circ-x)\\\\&\\quad+\\cos(85^\\circ+x)\\sin(5^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }0^\\circ\\ \\Rightarrow\\ x=0^\\circ,\\quad x=360^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 85,
+     "answer_solutions": "frozenset({0, 360})",
+     "b_x_sign": -1,
+     "beta": 5,
+     "collapse_latex": "\\sin\\big((85^\\circ+x)+(5^\\circ-x)\\big)=\\sin(90^\\circ)",
+     "derive_steps": [
+      "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+      "=\\sin A\\cos B+\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "form": "sin_sum",
+     "form_sign": 1,
+     "g": "cos",
+     "given_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "sin",
+     "reference": 0,
+     "rhs_latex": "\\sin(85^\\circ+x)\\cos(5^\\circ-x)+\\cos(85^\\circ+x)\\sin(5^\\circ-x)",
+     "solutions_sorted": [
+      0,
+      360
+     ],
+     "theta": 90,
+     "value": "1",
+     "value_latex": "1",
+     "variant": "cac:sin_sum:90:cos:1",
+     "w": "1",
+     "w_latex": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "frozenset({60, 300})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\cos(85^\\circ-x)\\cos(40^\\circ-x)\\\\&\\quad+\\sin(85^\\circ-x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((85^\\circ-x)-(40^\\circ-x)\\big)=\\cos(45^\\circ)=\\frac{\\sqrt{2}}{2}",
+        "\\sqrt{2}\\cos x=\\frac{\\sqrt{2}}{2}",
+        "\\cos x=\\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\cos(85^\\circ-x)\\cos(40^\\circ-x)\\\\&\\quad+\\sin(85^\\circ-x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 85,
+     "answer_solutions": "frozenset({60, 300})",
+     "b_x_sign": -1,
+     "beta": 40,
+     "collapse_latex": "\\cos\\big((85^\\circ-x)-(40^\\circ-x)\\big)=\\cos(45^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "sqrt(2)",
+     "k_latex": "\\sqrt{2}",
+     "lhs_latex": "\\sqrt{2}\\cos x",
+     "outer": "cos",
+     "reference": 60,
+     "rhs_latex": "\\cos(85^\\circ-x)\\cos(40^\\circ-x)+\\sin(85^\\circ-x)\\sin(40^\\circ-x)",
+     "solutions_sorted": [
+      60,
+      300
+     ],
+     "theta": 45,
+     "value": "sqrt(2)/2",
+     "value_latex": "\\frac{\\sqrt{2}}{2}",
+     "variant": "cac:cos_diff:45:cos:sqrt(2)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "frozenset({330, 30})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(55^\\circ-x)\\cos(85^\\circ-x)\\\\&\\quad+\\sin(55^\\circ-x)\\sin(85^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((55^\\circ-x)-(85^\\circ-x)\\big)=\\cos(-30^\\circ)=\\frac{\\sqrt{3}}{2}",
+        "\\cos x=\\frac{\\sqrt{3}}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(55^\\circ-x)\\cos(85^\\circ-x)\\\\&\\quad+\\sin(55^\\circ-x)\\sin(85^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 55,
+     "answer_solutions": "frozenset({330, 30})",
+     "b_x_sign": -1,
+     "beta": 85,
+     "collapse_latex": "\\cos\\big((55^\\circ-x)-(85^\\circ-x)\\big)=\\cos(-30^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "cos",
+     "reference": 30,
+     "rhs_latex": "\\cos(55^\\circ-x)\\cos(85^\\circ-x)+\\sin(55^\\circ-x)\\sin(85^\\circ-x)",
+     "solutions_sorted": [
+      30,
+      330
+     ],
+     "theta": -30,
+     "value": "sqrt(3)/2",
+     "value_latex": "\\frac{\\sqrt{3}}{2}",
+     "variant": "cac:cos_diff:-30:cos:1",
+     "w": "sqrt(3)/2",
+     "w_latex": "\\frac{\\sqrt{3}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "frozenset({0, 180, 360})"
+    ],
+    "card": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\tan x&=\\cos(30^\\circ+x)\\cos(60^\\circ-x)\\\\&\\quad-\\sin(30^\\circ+x)\\sin(60^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((30^\\circ+x)+(60^\\circ-x)\\big)=\\cos(90^\\circ)=0",
+        "\\tan x=0",
+        "\\text{reference angle }0^\\circ\\ \\Rightarrow\\ x=0^\\circ,\\quad x=180^\\circ,\\quad x=360^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\tan x&=\\cos(30^\\circ+x)\\cos(60^\\circ-x)\\\\&\\quad-\\sin(30^\\circ+x)\\sin(60^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }0^\\circ\\ \\Rightarrow\\ x=0^\\circ,\\quad x=180^\\circ,\\quad x=360^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 30,
+     "answer_solutions": "frozenset({0, 180, 360})",
+     "b_x_sign": -1,
+     "beta": 60,
+     "collapse_latex": "\\cos\\big((30^\\circ+x)+(60^\\circ-x)\\big)=\\cos(90^\\circ)",
+     "derive_steps": [
+      "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+      "=\\cos A\\cos B-\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "form": "cos_sum",
+     "form_sign": 1,
+     "g": "tan",
+     "given_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\tan x",
+     "outer": "cos",
+     "reference": 0,
+     "rhs_latex": "\\cos(30^\\circ+x)\\cos(60^\\circ-x)-\\sin(30^\\circ+x)\\sin(60^\\circ-x)",
+     "solutions_sorted": [
+      0,
+      180,
+      360
+     ],
+     "theta": 90,
+     "value": "0",
+     "value_latex": "0",
+     "variant": "cac:cos_sum:90:tan:1",
+     "w": "0",
+     "w_latex": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "frozenset({150, 30})"
+    ],
+    "card": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\sin x&=\\sin(80^\\circ+x)\\cos(40^\\circ-x)\\\\&\\quad+\\cos(80^\\circ+x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((80^\\circ+x)+(40^\\circ-x)\\big)=\\sin(120^\\circ)=\\frac{\\sqrt{3}}{2}",
+        "\\sqrt{3}\\sin x=\\frac{\\sqrt{3}}{2}",
+        "\\sin x=\\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\sin x&=\\sin(80^\\circ+x)\\cos(40^\\circ-x)\\\\&\\quad+\\cos(80^\\circ+x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 80,
+     "answer_solutions": "frozenset({150, 30})",
+     "b_x_sign": -1,
+     "beta": 40,
+     "collapse_latex": "\\sin\\big((80^\\circ+x)+(40^\\circ-x)\\big)=\\sin(120^\\circ)",
+     "derive_steps": [
+      "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+      "=\\sin A\\cos B+\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "form": "sin_sum",
+     "form_sign": 1,
+     "g": "sin",
+     "given_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "k": "sqrt(3)",
+     "k_latex": "\\sqrt{3}",
+     "lhs_latex": "\\sqrt{3}\\sin x",
+     "outer": "sin",
+     "reference": 30,
+     "rhs_latex": "\\sin(80^\\circ+x)\\cos(40^\\circ-x)+\\cos(80^\\circ+x)\\sin(40^\\circ-x)",
+     "solutions_sorted": [
+      30,
+      150
+     ],
+     "theta": 120,
+     "value": "sqrt(3)/2",
+     "value_latex": "\\frac{\\sqrt{3}}{2}",
+     "variant": "cac:sin_sum:120:sin:sqrt(3)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "frozenset({240, 300})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\sin(25^\\circ+x)\\cos(85^\\circ+x)\\\\&\\quad-\\cos(25^\\circ+x)\\sin(85^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((25^\\circ+x)-(85^\\circ+x)\\big)=\\sin(-60^\\circ)=- \\frac{\\sqrt{3}}{2}",
+        "\\sin x=- \\frac{\\sqrt{3}}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=240^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\sin(25^\\circ+x)\\cos(85^\\circ+x)\\\\&\\quad-\\cos(25^\\circ+x)\\sin(85^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=240^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 25,
+     "answer_solutions": "frozenset({240, 300})",
+     "b_x_sign": 1,
+     "beta": 85,
+     "collapse_latex": "\\sin\\big((25^\\circ+x)-(85^\\circ+x)\\big)=\\sin(-60^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "sin",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\sin x",
+     "outer": "sin",
+     "reference": 60,
+     "rhs_latex": "\\sin(25^\\circ+x)\\cos(85^\\circ+x)-\\cos(25^\\circ+x)\\sin(85^\\circ+x)",
+     "solutions_sorted": [
+      240,
+      300
+     ],
+     "theta": -60,
+     "value": "-sqrt(3)/2",
+     "value_latex": "- \\frac{\\sqrt{3}}{2}",
+     "variant": "cac:sin_diff:-60:sin:1",
+     "w": "-sqrt(3)/2",
+     "w_latex": "- \\frac{\\sqrt{3}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "frozenset({210, 150})"
+    ],
+    "card": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(85^\\circ-x)\\cos(65^\\circ+x)\\\\&\\quad-\\sin(85^\\circ-x)\\sin(65^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((85^\\circ-x)+(65^\\circ+x)\\big)=\\cos(150^\\circ)=- \\frac{\\sqrt{3}}{2}",
+        "\\cos x=- \\frac{\\sqrt{3}}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=150^\\circ,\\quad x=210^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(85^\\circ-x)\\cos(65^\\circ+x)\\\\&\\quad-\\sin(85^\\circ-x)\\sin(65^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=150^\\circ,\\quad x=210^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 85,
+     "answer_solutions": "frozenset({210, 150})",
+     "b_x_sign": 1,
+     "beta": 65,
+     "collapse_latex": "\\cos\\big((85^\\circ-x)+(65^\\circ+x)\\big)=\\cos(150^\\circ)",
+     "derive_steps": [
+      "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+      "=\\cos A\\cos B-\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "form": "cos_sum",
+     "form_sign": 1,
+     "g": "cos",
+     "given_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "cos",
+     "reference": 30,
+     "rhs_latex": "\\cos(85^\\circ-x)\\cos(65^\\circ+x)-\\sin(85^\\circ-x)\\sin(65^\\circ+x)",
+     "solutions_sorted": [
+      150,
+      210
+     ],
+     "theta": 150,
+     "value": "-sqrt(3)/2",
+     "value_latex": "- \\frac{\\sqrt{3}}{2}",
+     "variant": "cac:cos_sum:150:cos:1",
+     "w": "-sqrt(3)/2",
+     "w_latex": "- \\frac{\\sqrt{3}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "frozenset({60, 300})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\cos x&=\\cos(30^\\circ-x)\\cos(60^\\circ-x)\\\\&\\quad+\\sin(30^\\circ-x)\\sin(60^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((30^\\circ-x)-(60^\\circ-x)\\big)=\\cos(-30^\\circ)=\\frac{\\sqrt{3}}{2}",
+        "\\sqrt{3}\\cos x=\\frac{\\sqrt{3}}{2}",
+        "\\cos x=\\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\cos x&=\\cos(30^\\circ-x)\\cos(60^\\circ-x)\\\\&\\quad+\\sin(30^\\circ-x)\\sin(60^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 30,
+     "answer_solutions": "frozenset({60, 300})",
+     "b_x_sign": -1,
+     "beta": 60,
+     "collapse_latex": "\\cos\\big((30^\\circ-x)-(60^\\circ-x)\\big)=\\cos(-30^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "sqrt(3)",
+     "k_latex": "\\sqrt{3}",
+     "lhs_latex": "\\sqrt{3}\\cos x",
+     "outer": "cos",
+     "reference": 60,
+     "rhs_latex": "\\cos(30^\\circ-x)\\cos(60^\\circ-x)+\\sin(30^\\circ-x)\\sin(60^\\circ-x)",
+     "solutions_sorted": [
+      60,
+      300
+     ],
+     "theta": -30,
+     "value": "sqrt(3)/2",
+     "value_latex": "\\frac{\\sqrt{3}}{2}",
+     "variant": "cac:cos_diff:-30:cos:sqrt(3)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "frozenset({120, 240})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\cos x&=\\sin(20^\\circ-x)\\cos(80^\\circ-x)\\\\&\\quad-\\cos(20^\\circ-x)\\sin(80^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((20^\\circ-x)-(80^\\circ-x)\\big)=\\sin(-60^\\circ)=- \\frac{\\sqrt{3}}{2}",
+        "\\sqrt{3}\\cos x=- \\frac{\\sqrt{3}}{2}",
+        "\\cos x=- \\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=120^\\circ,\\quad x=240^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{3}\\cos x&=\\sin(20^\\circ-x)\\cos(80^\\circ-x)\\\\&\\quad-\\cos(20^\\circ-x)\\sin(80^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=120^\\circ,\\quad x=240^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 20,
+     "answer_solutions": "frozenset({120, 240})",
+     "b_x_sign": -1,
+     "beta": 80,
+     "collapse_latex": "\\sin\\big((20^\\circ-x)-(80^\\circ-x)\\big)=\\sin(-60^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "sqrt(3)",
+     "k_latex": "\\sqrt{3}",
+     "lhs_latex": "\\sqrt{3}\\cos x",
+     "outer": "sin",
+     "reference": 60,
+     "rhs_latex": "\\sin(20^\\circ-x)\\cos(80^\\circ-x)-\\cos(20^\\circ-x)\\sin(80^\\circ-x)",
+     "solutions_sorted": [
+      120,
+      240
+     ],
+     "theta": -60,
+     "value": "-sqrt(3)/2",
+     "value_latex": "- \\frac{\\sqrt{3}}{2}",
+     "variant": "cac:sin_diff:-60:cos:sqrt(3)",
+     "w": "-1/2",
+     "w_latex": "- \\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "frozenset({60, 300})"
+    ],
+    "card": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\sin(55^\\circ+x)\\cos(80^\\circ-x)\\\\&\\quad+\\cos(55^\\circ+x)\\sin(80^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((55^\\circ+x)+(80^\\circ-x)\\big)=\\sin(135^\\circ)=\\frac{\\sqrt{2}}{2}",
+        "\\sqrt{2}\\cos x=\\frac{\\sqrt{2}}{2}",
+        "\\cos x=\\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\sin(55^\\circ+x)\\cos(80^\\circ-x)\\\\&\\quad+\\cos(55^\\circ+x)\\sin(80^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 55,
+     "answer_solutions": "frozenset({60, 300})",
+     "b_x_sign": -1,
+     "beta": 80,
+     "collapse_latex": "\\sin\\big((55^\\circ+x)+(80^\\circ-x)\\big)=\\sin(135^\\circ)",
+     "derive_steps": [
+      "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+      "=\\sin A\\cos B+\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "form": "sin_sum",
+     "form_sign": 1,
+     "g": "cos",
+     "given_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "k": "sqrt(2)",
+     "k_latex": "\\sqrt{2}",
+     "lhs_latex": "\\sqrt{2}\\cos x",
+     "outer": "sin",
+     "reference": 60,
+     "rhs_latex": "\\sin(55^\\circ+x)\\cos(80^\\circ-x)+\\cos(55^\\circ+x)\\sin(80^\\circ-x)",
+     "solutions_sorted": [
+      60,
+      300
+     ],
+     "theta": 135,
+     "value": "sqrt(2)/2",
+     "value_latex": "\\frac{\\sqrt{2}}{2}",
+     "variant": "cac:sin_sum:135:cos:sqrt(2)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "frozenset({45, 135})"
+    ],
+    "card": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\sin(10^\\circ-x)\\cos(35^\\circ+x)\\\\&\\quad+\\cos(10^\\circ-x)\\sin(35^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((10^\\circ-x)+(35^\\circ+x)\\big)=\\sin(45^\\circ)=\\frac{\\sqrt{2}}{2}",
+        "\\sin x=\\frac{\\sqrt{2}}{2}",
+        "\\text{reference angle }45^\\circ\\ \\Rightarrow\\ x=45^\\circ,\\quad x=135^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\sin(10^\\circ-x)\\cos(35^\\circ+x)\\\\&\\quad+\\cos(10^\\circ-x)\\sin(35^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }45^\\circ\\ \\Rightarrow\\ x=45^\\circ,\\quad x=135^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 10,
+     "answer_solutions": "frozenset({45, 135})",
+     "b_x_sign": 1,
+     "beta": 35,
+     "collapse_latex": "\\sin\\big((10^\\circ-x)+(35^\\circ+x)\\big)=\\sin(45^\\circ)",
+     "derive_steps": [
+      "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+      "=\\sin A\\cos B+\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "form": "sin_sum",
+     "form_sign": 1,
+     "g": "sin",
+     "given_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\sin x",
+     "outer": "sin",
+     "reference": 45,
+     "rhs_latex": "\\sin(10^\\circ-x)\\cos(35^\\circ+x)+\\cos(10^\\circ-x)\\sin(35^\\circ+x)",
+     "solutions_sorted": [
+      45,
+      135
+     ],
+     "theta": 45,
+     "value": "sqrt(2)/2",
+     "value_latex": "\\frac{\\sqrt{2}}{2}",
+     "variant": "cac:sin_sum:45:sin:1",
+     "w": "sqrt(2)/2",
+     "w_latex": "\\frac{\\sqrt{2}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "frozenset({210, 330})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\sin(55^\\circ+x)\\cos(85^\\circ+x)\\\\&\\quad-\\cos(55^\\circ+x)\\sin(85^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((55^\\circ+x)-(85^\\circ+x)\\big)=\\sin(-30^\\circ)=- \\frac{1}{2}",
+        "\\sin x=- \\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=210^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\sin(55^\\circ+x)\\cos(85^\\circ+x)\\\\&\\quad-\\cos(55^\\circ+x)\\sin(85^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=210^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 55,
+     "answer_solutions": "frozenset({210, 330})",
+     "b_x_sign": 1,
+     "beta": 85,
+     "collapse_latex": "\\sin\\big((55^\\circ+x)-(85^\\circ+x)\\big)=\\sin(-30^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "sin",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\sin x",
+     "outer": "sin",
+     "reference": 30,
+     "rhs_latex": "\\sin(55^\\circ+x)\\cos(85^\\circ+x)-\\cos(55^\\circ+x)\\sin(85^\\circ+x)",
+     "solutions_sorted": [
+      210,
+      330
+     ],
+     "theta": -30,
+     "value": "-1/2",
+     "value_latex": "- \\frac{1}{2}",
+     "variant": "cac:sin_diff:-30:sin:1",
+     "w": "-1/2",
+     "w_latex": "- \\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "frozenset({150, 30})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\sin x&=\\sin(80^\\circ-x)\\cos(35^\\circ-x)\\\\&\\quad-\\cos(80^\\circ-x)\\sin(35^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((80^\\circ-x)-(35^\\circ-x)\\big)=\\sin(45^\\circ)=\\frac{\\sqrt{2}}{2}",
+        "\\sqrt{2}\\sin x=\\frac{\\sqrt{2}}{2}",
+        "\\sin x=\\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\sin x&=\\sin(80^\\circ-x)\\cos(35^\\circ-x)\\\\&\\quad-\\cos(80^\\circ-x)\\sin(35^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 80,
+     "answer_solutions": "frozenset({150, 30})",
+     "b_x_sign": -1,
+     "beta": 35,
+     "collapse_latex": "\\sin\\big((80^\\circ-x)-(35^\\circ-x)\\big)=\\sin(45^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "sin",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "sqrt(2)",
+     "k_latex": "\\sqrt{2}",
+     "lhs_latex": "\\sqrt{2}\\sin x",
+     "outer": "sin",
+     "reference": 30,
+     "rhs_latex": "\\sin(80^\\circ-x)\\cos(35^\\circ-x)-\\cos(80^\\circ-x)\\sin(35^\\circ-x)",
+     "solutions_sorted": [
+      30,
+      150
+     ],
+     "theta": 45,
+     "value": "sqrt(2)/2",
+     "value_latex": "\\frac{\\sqrt{2}}{2}",
+     "variant": "cac:sin_diff:45:sin:sqrt(2)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "frozenset({120, 240})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\sin(5^\\circ-x)\\cos(50^\\circ-x)\\\\&\\quad-\\cos(5^\\circ-x)\\sin(50^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((5^\\circ-x)-(50^\\circ-x)\\big)=\\sin(-45^\\circ)=- \\frac{\\sqrt{2}}{2}",
+        "\\sqrt{2}\\cos x=- \\frac{\\sqrt{2}}{2}",
+        "\\cos x=- \\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=120^\\circ,\\quad x=240^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\sin(5^\\circ-x)\\cos(50^\\circ-x)\\\\&\\quad-\\cos(5^\\circ-x)\\sin(50^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=120^\\circ,\\quad x=240^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 5,
+     "answer_solutions": "frozenset({120, 240})",
+     "b_x_sign": -1,
+     "beta": 50,
+     "collapse_latex": "\\sin\\big((5^\\circ-x)-(50^\\circ-x)\\big)=\\sin(-45^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "sqrt(2)",
+     "k_latex": "\\sqrt{2}",
+     "lhs_latex": "\\sqrt{2}\\cos x",
+     "outer": "sin",
+     "reference": 60,
+     "rhs_latex": "\\sin(5^\\circ-x)\\cos(50^\\circ-x)-\\cos(5^\\circ-x)\\sin(50^\\circ-x)",
+     "solutions_sorted": [
+      120,
+      240
+     ],
+     "theta": -45,
+     "value": "-sqrt(2)/2",
+     "value_latex": "- \\frac{\\sqrt{2}}{2}",
+     "variant": "cac:sin_diff:-45:cos:sqrt(2)",
+     "w": "-1/2",
+     "w_latex": "- \\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "frozenset({150, 30})"
+    ],
+    "card": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\sin x&=\\cos(5^\\circ-x)\\cos(40^\\circ+x)\\\\&\\quad-\\sin(5^\\circ-x)\\sin(40^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((5^\\circ-x)+(40^\\circ+x)\\big)=\\cos(45^\\circ)=\\frac{\\sqrt{2}}{2}",
+        "\\sqrt{2}\\sin x=\\frac{\\sqrt{2}}{2}",
+        "\\sin x=\\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\sin x&=\\cos(5^\\circ-x)\\cos(40^\\circ+x)\\\\&\\quad-\\sin(5^\\circ-x)\\sin(40^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 5,
+     "answer_solutions": "frozenset({150, 30})",
+     "b_x_sign": 1,
+     "beta": 40,
+     "collapse_latex": "\\cos\\big((5^\\circ-x)+(40^\\circ+x)\\big)=\\cos(45^\\circ)",
+     "derive_steps": [
+      "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+      "=\\cos A\\cos B-\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "form": "cos_sum",
+     "form_sign": 1,
+     "g": "sin",
+     "given_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "k": "sqrt(2)",
+     "k_latex": "\\sqrt{2}",
+     "lhs_latex": "\\sqrt{2}\\sin x",
+     "outer": "cos",
+     "reference": 30,
+     "rhs_latex": "\\cos(5^\\circ-x)\\cos(40^\\circ+x)-\\sin(5^\\circ-x)\\sin(40^\\circ+x)",
+     "solutions_sorted": [
+      30,
+      150
+     ],
+     "theta": 45,
+     "value": "sqrt(2)/2",
+     "value_latex": "\\frac{\\sqrt{2}}{2}",
+     "variant": "cac:cos_sum:45:sin:sqrt(2)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "frozenset({150, 30})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\cos(70^\\circ+x)\\cos(10^\\circ+x)\\\\&\\quad+\\sin(70^\\circ+x)\\sin(10^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((70^\\circ+x)-(10^\\circ+x)\\big)=\\cos(60^\\circ)=\\frac{1}{2}",
+        "\\sin x=\\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\cos(70^\\circ+x)\\cos(10^\\circ+x)\\\\&\\quad+\\sin(70^\\circ+x)\\sin(10^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 70,
+     "answer_solutions": "frozenset({150, 30})",
+     "b_x_sign": 1,
+     "beta": 10,
+     "collapse_latex": "\\cos\\big((70^\\circ+x)-(10^\\circ+x)\\big)=\\cos(60^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "sin",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\sin x",
+     "outer": "cos",
+     "reference": 30,
+     "rhs_latex": "\\cos(70^\\circ+x)\\cos(10^\\circ+x)+\\sin(70^\\circ+x)\\sin(10^\\circ+x)",
+     "solutions_sorted": [
+      30,
+      150
+     ],
+     "theta": 60,
+     "value": "1/2",
+     "value_latex": "\\frac{1}{2}",
+     "variant": "cac:cos_diff:60:sin:1",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "frozenset({150, 30})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\cos(10^\\circ-x)\\cos(70^\\circ-x)\\\\&\\quad+\\sin(10^\\circ-x)\\sin(70^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((10^\\circ-x)-(70^\\circ-x)\\big)=\\cos(-60^\\circ)=\\frac{1}{2}",
+        "\\sin x=\\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\cos(10^\\circ-x)\\cos(70^\\circ-x)\\\\&\\quad+\\sin(10^\\circ-x)\\sin(70^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 10,
+     "answer_solutions": "frozenset({150, 30})",
+     "b_x_sign": -1,
+     "beta": 70,
+     "collapse_latex": "\\cos\\big((10^\\circ-x)-(70^\\circ-x)\\big)=\\cos(-60^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "sin",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\sin x",
+     "outer": "cos",
+     "reference": 30,
+     "rhs_latex": "\\cos(10^\\circ-x)\\cos(70^\\circ-x)+\\sin(10^\\circ-x)\\sin(70^\\circ-x)",
+     "solutions_sorted": [
+      30,
+      150
+     ],
+     "theta": -60,
+     "value": "1/2",
+     "value_latex": "\\frac{1}{2}",
+     "variant": "cac:cos_diff:-60:sin:1",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "frozenset({225, 135})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(35^\\circ+x)\\cos(80^\\circ+x)\\\\&\\quad-\\cos(35^\\circ+x)\\sin(80^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((35^\\circ+x)-(80^\\circ+x)\\big)=\\sin(-45^\\circ)=- \\frac{\\sqrt{2}}{2}",
+        "\\cos x=- \\frac{\\sqrt{2}}{2}",
+        "\\text{reference angle }45^\\circ\\ \\Rightarrow\\ x=135^\\circ,\\quad x=225^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(35^\\circ+x)\\cos(80^\\circ+x)\\\\&\\quad-\\cos(35^\\circ+x)\\sin(80^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }45^\\circ\\ \\Rightarrow\\ x=135^\\circ,\\quad x=225^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 35,
+     "answer_solutions": "frozenset({225, 135})",
+     "b_x_sign": 1,
+     "beta": 80,
+     "collapse_latex": "\\sin\\big((35^\\circ+x)-(80^\\circ+x)\\big)=\\sin(-45^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "sin",
+     "reference": 45,
+     "rhs_latex": "\\sin(35^\\circ+x)\\cos(80^\\circ+x)-\\cos(35^\\circ+x)\\sin(80^\\circ+x)",
+     "solutions_sorted": [
+      135,
+      225
+     ],
+     "theta": -45,
+     "value": "-sqrt(2)/2",
+     "value_latex": "- \\frac{\\sqrt{2}}{2}",
+     "variant": "cac:sin_diff:-45:cos:1",
+     "w": "-sqrt(2)/2",
+     "w_latex": "- \\frac{\\sqrt{2}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "frozenset({330, 30})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(25^\\circ+x)\\cos(55^\\circ+x)\\\\&\\quad+\\sin(25^\\circ+x)\\sin(55^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((25^\\circ+x)-(55^\\circ+x)\\big)=\\cos(-30^\\circ)=\\frac{\\sqrt{3}}{2}",
+        "\\cos x=\\frac{\\sqrt{3}}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(25^\\circ+x)\\cos(55^\\circ+x)\\\\&\\quad+\\sin(25^\\circ+x)\\sin(55^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 25,
+     "answer_solutions": "frozenset({330, 30})",
+     "b_x_sign": 1,
+     "beta": 55,
+     "collapse_latex": "\\cos\\big((25^\\circ+x)-(55^\\circ+x)\\big)=\\cos(-30^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "cos",
+     "reference": 30,
+     "rhs_latex": "\\cos(25^\\circ+x)\\cos(55^\\circ+x)+\\sin(25^\\circ+x)\\sin(55^\\circ+x)",
+     "solutions_sorted": [
+      30,
+      330
+     ],
+     "theta": -30,
+     "value": "sqrt(3)/2",
+     "value_latex": "\\frac{\\sqrt{3}}{2}",
+     "variant": "cac:cos_diff:-30:cos:1",
+     "w": "sqrt(3)/2",
+     "w_latex": "\\frac{\\sqrt{3}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "frozenset({150, 30})"
+    ],
+    "card": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\sin x&=\\sin(60^\\circ+x)\\cos(75^\\circ-x)\\\\&\\quad+\\cos(60^\\circ+x)\\sin(75^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((60^\\circ+x)+(75^\\circ-x)\\big)=\\sin(135^\\circ)=\\frac{\\sqrt{2}}{2}",
+        "\\sqrt{2}\\sin x=\\frac{\\sqrt{2}}{2}",
+        "\\sin x=\\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\sin x&=\\sin(60^\\circ+x)\\cos(75^\\circ-x)\\\\&\\quad+\\cos(60^\\circ+x)\\sin(75^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 60,
+     "answer_solutions": "frozenset({150, 30})",
+     "b_x_sign": -1,
+     "beta": 75,
+     "collapse_latex": "\\sin\\big((60^\\circ+x)+(75^\\circ-x)\\big)=\\sin(135^\\circ)",
+     "derive_steps": [
+      "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+      "=\\sin A\\cos B+\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "form": "sin_sum",
+     "form_sign": 1,
+     "g": "sin",
+     "given_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "k": "sqrt(2)",
+     "k_latex": "\\sqrt{2}",
+     "lhs_latex": "\\sqrt{2}\\sin x",
+     "outer": "sin",
+     "reference": 30,
+     "rhs_latex": "\\sin(60^\\circ+x)\\cos(75^\\circ-x)+\\cos(60^\\circ+x)\\sin(75^\\circ-x)",
+     "solutions_sorted": [
+      30,
+      150
+     ],
+     "theta": 135,
+     "value": "sqrt(2)/2",
+     "value_latex": "\\frac{\\sqrt{2}}{2}",
+     "variant": "cac:sin_sum:135:sin:sqrt(2)",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "frozenset({150, 30})"
+    ],
+    "card": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}2\\sin x&=\\sin(55^\\circ+x)\\cos(35^\\circ-x)\\\\&\\quad+\\cos(55^\\circ+x)\\sin(35^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((55^\\circ+x)+(35^\\circ-x)\\big)=\\sin(90^\\circ)=1",
+        "2\\sin x=1",
+        "\\sin x=\\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}2\\sin x&=\\sin(55^\\circ+x)\\cos(35^\\circ-x)\\\\&\\quad+\\cos(55^\\circ+x)\\sin(35^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=150^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 55,
+     "answer_solutions": "frozenset({150, 30})",
+     "b_x_sign": -1,
+     "beta": 35,
+     "collapse_latex": "\\sin\\big((55^\\circ+x)+(35^\\circ-x)\\big)=\\sin(90^\\circ)",
+     "derive_steps": [
+      "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+      "=\\sin A\\cos B+\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "form": "sin_sum",
+     "form_sign": 1,
+     "g": "sin",
+     "given_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "k": "2",
+     "k_latex": "2",
+     "lhs_latex": "2\\sin x",
+     "outer": "sin",
+     "reference": 30,
+     "rhs_latex": "\\sin(55^\\circ+x)\\cos(35^\\circ-x)+\\cos(55^\\circ+x)\\sin(35^\\circ-x)",
+     "solutions_sorted": [
+      30,
+      150
+     ],
+     "theta": 90,
+     "value": "1",
+     "value_latex": "1",
+     "variant": "cac:sin_sum:90:sin:2",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "frozenset({330, 30})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(85^\\circ+x)\\cos(25^\\circ+x)\\\\&\\quad-\\cos(85^\\circ+x)\\sin(25^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((85^\\circ+x)-(25^\\circ+x)\\big)=\\sin(60^\\circ)=\\frac{\\sqrt{3}}{2}",
+        "\\cos x=\\frac{\\sqrt{3}}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(85^\\circ+x)\\cos(25^\\circ+x)\\\\&\\quad-\\cos(85^\\circ+x)\\sin(25^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=30^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 85,
+     "answer_solutions": "frozenset({330, 30})",
+     "b_x_sign": 1,
+     "beta": 25,
+     "collapse_latex": "\\sin\\big((85^\\circ+x)-(25^\\circ+x)\\big)=\\sin(60^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "sin",
+     "reference": 30,
+     "rhs_latex": "\\sin(85^\\circ+x)\\cos(25^\\circ+x)-\\cos(85^\\circ+x)\\sin(25^\\circ+x)",
+     "solutions_sorted": [
+      30,
+      330
+     ],
+     "theta": 60,
+     "value": "sqrt(3)/2",
+     "value_latex": "\\frac{\\sqrt{3}}{2}",
+     "variant": "cac:sin_diff:60:cos:1",
+     "w": "sqrt(3)/2",
+     "w_latex": "\\frac{\\sqrt{3}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "frozenset({120, 240})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(10^\\circ-x)\\cos(40^\\circ-x)\\\\&\\quad-\\cos(10^\\circ-x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((10^\\circ-x)-(40^\\circ-x)\\big)=\\sin(-30^\\circ)=- \\frac{1}{2}",
+        "\\cos x=- \\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=120^\\circ,\\quad x=240^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(10^\\circ-x)\\cos(40^\\circ-x)\\\\&\\quad-\\cos(10^\\circ-x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=120^\\circ,\\quad x=240^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 10,
+     "answer_solutions": "frozenset({120, 240})",
+     "b_x_sign": -1,
+     "beta": 40,
+     "collapse_latex": "\\sin\\big((10^\\circ-x)-(40^\\circ-x)\\big)=\\sin(-30^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "sin",
+     "reference": 60,
+     "rhs_latex": "\\sin(10^\\circ-x)\\cos(40^\\circ-x)-\\cos(10^\\circ-x)\\sin(40^\\circ-x)",
+     "solutions_sorted": [
+      120,
+      240
+     ],
+     "theta": -30,
+     "value": "-1/2",
+     "value_latex": "- \\frac{1}{2}",
+     "variant": "cac:sin_diff:-30:cos:1",
+     "w": "-1/2",
+     "w_latex": "- \\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "frozenset({210, 330})"
+    ],
+    "card": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\cos(80^\\circ+x)\\cos(40^\\circ-x)\\\\&\\quad-\\sin(80^\\circ+x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((80^\\circ+x)+(40^\\circ-x)\\big)=\\cos(120^\\circ)=- \\frac{1}{2}",
+        "\\sin x=- \\frac{1}{2}",
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=210^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sin x&=\\cos(80^\\circ+x)\\cos(40^\\circ-x)\\\\&\\quad-\\sin(80^\\circ+x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }30^\\circ\\ \\Rightarrow\\ x=210^\\circ,\\quad x=330^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 80,
+     "answer_solutions": "frozenset({210, 330})",
+     "b_x_sign": -1,
+     "beta": 40,
+     "collapse_latex": "\\cos\\big((80^\\circ+x)+(40^\\circ-x)\\big)=\\cos(120^\\circ)",
+     "derive_steps": [
+      "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+      "=\\cos A\\cos B-\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "form": "cos_sum",
+     "form_sign": 1,
+     "g": "sin",
+     "given_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\sin x",
+     "outer": "cos",
+     "reference": 30,
+     "rhs_latex": "\\cos(80^\\circ+x)\\cos(40^\\circ-x)-\\sin(80^\\circ+x)\\sin(40^\\circ-x)",
+     "solutions_sorted": [
+      210,
+      330
+     ],
+     "theta": 120,
+     "value": "-1/2",
+     "value_latex": "- \\frac{1}{2}",
+     "variant": "cac:cos_sum:120:sin:1",
+     "w": "-1/2",
+     "w_latex": "- \\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "frozenset({315, 45})"
+    ],
+    "card": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\sin(50^\\circ+x)\\cos(40^\\circ-x)\\\\&\\quad+\\cos(50^\\circ+x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((50^\\circ+x)+(40^\\circ-x)\\big)=\\sin(90^\\circ)=1",
+        "\\sqrt{2}\\cos x=1",
+        "\\cos x=\\frac{\\sqrt{2}}{2}",
+        "\\text{reference angle }45^\\circ\\ \\Rightarrow\\ x=45^\\circ,\\quad x=315^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B+\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\sqrt{2}\\cos x&=\\sin(50^\\circ+x)\\cos(40^\\circ-x)\\\\&\\quad+\\cos(50^\\circ+x)\\sin(40^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }45^\\circ\\ \\Rightarrow\\ x=45^\\circ,\\quad x=315^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 50,
+     "answer_solutions": "frozenset({315, 45})",
+     "b_x_sign": -1,
+     "beta": 40,
+     "collapse_latex": "\\sin\\big((50^\\circ+x)+(40^\\circ-x)\\big)=\\sin(90^\\circ)",
+     "derive_steps": [
+      "\\sin(A+B)=\\sin\\big(A-(-B)\\big)=\\sin A\\cos(-B)-\\cos A\\sin(-B)",
+      "=\\sin A\\cos B+\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "form": "sin_sum",
+     "form_sign": 1,
+     "g": "cos",
+     "given_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "k": "sqrt(2)",
+     "k_latex": "\\sqrt{2}",
+     "lhs_latex": "\\sqrt{2}\\cos x",
+     "outer": "sin",
+     "reference": 45,
+     "rhs_latex": "\\sin(50^\\circ+x)\\cos(40^\\circ-x)+\\cos(50^\\circ+x)\\sin(40^\\circ-x)",
+     "solutions_sorted": [
+      45,
+      315
+     ],
+     "theta": 90,
+     "value": "1",
+     "value_latex": "1",
+     "variant": "cac:sin_sum:90:cos:sqrt(2)",
+     "w": "sqrt(2)/2",
+     "w_latex": "\\frac{\\sqrt{2}}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "frozenset({60, 300})"
+    ],
+    "card": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(40^\\circ+x)\\cos(20^\\circ-x)\\\\&\\quad-\\sin(40^\\circ+x)\\sin(20^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((40^\\circ+x)+(20^\\circ-x)\\big)=\\cos(60^\\circ)=\\frac{1}{2}",
+        "\\cos x=\\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A+B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B-\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(40^\\circ+x)\\cos(20^\\circ-x)\\\\&\\quad-\\sin(40^\\circ+x)\\sin(20^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 40,
+     "answer_solutions": "frozenset({60, 300})",
+     "b_x_sign": -1,
+     "beta": 20,
+     "collapse_latex": "\\cos\\big((40^\\circ+x)+(20^\\circ-x)\\big)=\\cos(60^\\circ)",
+     "derive_steps": [
+      "\\cos(A+B)=\\cos\\big(A-(-B)\\big)=\\cos A\\cos(-B)+\\sin A\\sin(-B)",
+      "=\\cos A\\cos B-\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "form": "cos_sum",
+     "form_sign": 1,
+     "g": "cos",
+     "given_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "cos",
+     "reference": 60,
+     "rhs_latex": "\\cos(40^\\circ+x)\\cos(20^\\circ-x)-\\sin(40^\\circ+x)\\sin(20^\\circ-x)",
+     "solutions_sorted": [
+      60,
+      300
+     ],
+     "theta": 60,
+     "value": "1/2",
+     "value_latex": "\\frac{1}{2}",
+     "variant": "cac:cos_sum:60:cos:1",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "frozenset({60, 300})"
+    ],
+    "card": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(65^\\circ+x)\\cos(35^\\circ+x)\\\\&\\quad-\\cos(65^\\circ+x)\\sin(35^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\sin\\big((65^\\circ+x)-(35^\\circ+x)\\big)=\\sin(30^\\circ)=\\frac{1}{2}",
+        "\\cos x=\\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\sin(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\sin A\\cos B-\\cos A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\sin(65^\\circ+x)\\cos(35^\\circ+x)\\\\&\\quad-\\cos(65^\\circ+x)\\sin(35^\\circ+x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": 1,
+     "alpha": 65,
+     "answer_solutions": "frozenset({60, 300})",
+     "b_x_sign": 1,
+     "beta": 35,
+     "collapse_latex": "\\sin\\big((65^\\circ+x)-(35^\\circ+x)\\big)=\\sin(30^\\circ)",
+     "derive_steps": [
+      "\\sin(A-B)=\\sin\\big(A+(-B)\\big)=\\sin A\\cos(-B)+\\cos A\\sin(-B)",
+      "=\\sin A\\cos B-\\cos A\\sin B"
+     ],
+     "derived_latex": "\\sin(A-B)=\\sin A\\cos B-\\cos A\\sin B",
+     "form": "sin_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\sin(A+B)=\\sin A\\cos B+\\cos A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "sin",
+     "reference": 60,
+     "rhs_latex": "\\sin(65^\\circ+x)\\cos(35^\\circ+x)-\\cos(65^\\circ+x)\\sin(35^\\circ+x)",
+     "solutions_sorted": [
+      60,
+      300
+     ],
+     "theta": 30,
+     "value": "1/2",
+     "value_latex": "\\frac{1}{2}",
+     "variant": "cac:sin_diff:30:cos:1",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "frozenset({60, 300})"
+    ],
+    "card": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(75^\\circ-x)\\cos(15^\\circ-x)\\\\&\\quad+\\sin(75^\\circ-x)\\sin(15^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{RHS}=\\cos\\big((75^\\circ-x)-(15^\\circ-x)\\big)=\\cos(60^\\circ)=\\frac{1}{2}",
+        "\\cos x=\\frac{1}{2}",
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Use the formula given above to derive a formula for $\\cos(A-B)$.",
+       "marks": 2,
+       "memo_steps": [
+        "=\\cos A\\cos B+\\sin A\\sin B"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "\\begin{aligned}\\cos x&=\\cos(75^\\circ-x)\\cos(15^\\circ-x)\\\\&\\quad+\\sin(75^\\circ-x)\\sin(15^\\circ-x)\\end{aligned}",
+       "instruction": "Hence, without using a calculator, solve for $x \\in [0^\\circ;\\ 360^\\circ]$:",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{reference angle }60^\\circ\\ \\Rightarrow\\ x=60^\\circ,\\quad x=300^\\circ"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a_x_sign": -1,
+     "alpha": 75,
+     "answer_solutions": "frozenset({60, 300})",
+     "b_x_sign": -1,
+     "beta": 15,
+     "collapse_latex": "\\cos\\big((75^\\circ-x)-(15^\\circ-x)\\big)=\\cos(60^\\circ)",
+     "derive_steps": [
+      "\\cos(A-B)=\\cos\\big(A+(-B)\\big)=\\cos A\\cos(-B)-\\sin A\\sin(-B)",
+      "=\\cos A\\cos B+\\sin A\\sin B"
+     ],
+     "derived_latex": "\\cos(A-B)=\\cos A\\cos B+\\sin A\\sin B",
+     "form": "cos_diff",
+     "form_sign": -1,
+     "g": "cos",
+     "given_latex": "\\cos(A+B)=\\cos A\\cos B-\\sin A\\sin B",
+     "k": "1",
+     "k_latex": "",
+     "lhs_latex": "\\cos x",
+     "outer": "cos",
+     "reference": 60,
+     "rhs_latex": "\\cos(75^\\circ-x)\\cos(15^\\circ-x)+\\sin(75^\\circ-x)\\sin(15^\\circ-x)",
+     "solutions_sorted": [
+      60,
+      300
+     ],
+     "theta": 60,
+     "value": "1/2",
+     "value_latex": "\\frac{1}{2}",
+     "variant": "cac:cos_diff:60:cos:1",
+     "w": "1/2",
+     "w_latex": "\\frac{1}{2}"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_solutions"
+     }
+    ]
+   }
+  },
   "cubic_double_root": {
    "0": {
     "canonicals": [
