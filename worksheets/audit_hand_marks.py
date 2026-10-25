@@ -90,6 +90,13 @@ _REVIEWED: dict[str, Verdict] = {
         work="explain why an intercept at x = 0 is meaningless in the context; "
         "prose, with no value for a verifier to hold",
     ),
+    "2026_mj_p2 10.1": Verdict(
+        hollow=False,
+        work="complete a circle theorem's statement in words; the one memo line is "
+        "the completion, and the words are the mark",
+        lever="a closed alias set per theorem, as the reason sets are, would let "
+        "the engine grade it",
+    ),
     "2026_mj_p2 7.3": Verdict(
         hollow=False,
         work="draw k·tan x on f's axes: asymptotes at ±90°, intercepts at 0° and "

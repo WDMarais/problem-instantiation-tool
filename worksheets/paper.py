@@ -3256,9 +3256,27 @@ _MJ2026_P2 = PaperSpec(
                 PartPick("exterior", 3, "3"),
             ),
         ),
-        # Question 10 is out: its chases carry the angles as expressions in x, and
-        # 10.3 is a cyclic-quad rider. Question 11 is out: similar-triangle riders
-        # and a length from the similarity ratio.
+        # Question 10 — semicircle_perp_chord, built for it (2026-10-25): the whole
+        # question. The given is B̂₁ = x (the source's) or D̂ = x; the theorem to
+        # complete is one of six the figure uses. Each angle's value is
+        # engine-graded, with the theorem the chase turns on for 10.2.1 and 10.2.2;
+        # the statement, the chases' first lines and the 10.3 proof are by hand.
+        PaperSlot(
+            "10",
+            12,
+            "diameter perpendicular to a chord — a theorem, three angles in x, a "
+            "cyclic quad",
+            problem_id="semicircle_perp_chord",
+            parts=(
+                PartPick("theorem", 1, "1"),
+                PartPick("semicircle", 3, "2.1"),
+                PartPick("same_segment", 3, "2.2"),
+                PartPick("isosceles", 2, "2.3"),
+                PartPick("cyclic", 3, "3"),
+            ),
+        ),
+        # Question 11 is out: similar-triangle riders and a length from the
+        # similarity ratio.
     ),
 )
 
