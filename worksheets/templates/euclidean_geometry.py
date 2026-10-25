@@ -20,6 +20,7 @@ from content.problems.parallelogram_angles import (
     parallelogram_cointerior,
     parallelogram_opposite,
 )
+from content.problems.semicircle_perp_chord import semicircle_perp_chord
 from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
 )
@@ -930,4 +931,261 @@ CYCLIC_QUAD_EQUAL_CHORDS_PARTS = (
     PartSpec("opposite", _equal_chords_opposite, default_marks=2),
     PartSpec("equal_chords", _equal_chords_equal_chords, default_marks=2),
     PartSpec("exterior", _equal_chords_exterior, default_marks=3),
+)
+
+
+# Each numbered angle on the diameter-and-chord figure: (vertex role, number, its
+# two rays), as the source numbers them.
+_PERP_CHORD_NUMBERS = (
+    ("A", "1", "B", "S"),
+    ("A", "2", "S", "D"),
+    ("B", "1", "A", "D"),
+    ("B", "2", "D", "S"),
+    ("K", "1", "A", "D"),
+    ("K", "2", "A", "O"),
+    ("K", "3", "O", "S"),
+    ("O", "1", "B", "R"),
+    ("O", "2", "R", "S"),
+    ("O", "3", "K", "S"),
+    ("S", "1", "K", "O"),
+    ("S", "2", "O", "B"),
+    ("R", "1", "B", "O"),
+    ("R", "2", "O", "S"),
+)
+
+
+def _semicircle_perp_chord_scene(params: dict) -> str:
+    """The diameter-and-chord figure: B and D at the ends of a diameter through O,
+    A and S mirrored across it (the drawn B̂₁ is β, so each is 2β from D), K where
+    AS crosses BD, and R the midpoint of BS. The angles are numbered at each vertex
+    as the source numbers them, and the given carries its letter."""
+    lab, pos = params["labels"], params["pos"]
+    pts = {
+        role: circle_point(
+            role,
+            0.0,
+            0.0,
+            1.0,
+            pos[role],
+            label=lab[role],
+            label_dir=(
+                math.cos(math.radians(pos[role])),
+                math.sin(math.radians(pos[role])),
+            ),
+        )
+        for role in "ABDS"
+    }
+    a, b, s = pts["A"], pts["B"], pts["S"]
+    # O's label sits above the diameter, on A's side, where no angle is numbered;
+    # K's in the unnumbered DK̂S; R's across BS from O.
+    pts["O"] = Point("O", 0.0, 0.0, label=lab["O"], label_dir=(0.0, 1.0))
+    pts["K"] = Point("K", a.x, 0.0, label=lab["K"], label_dir=(0.7, -0.7))
+    rx, ry = (b.x + s.x) / 2, (b.y + s.y) / 2
+    pts["R"] = Point("R", rx, ry, label=lab["R"], label_dir=(rx, ry))
+    angles = []
+    for vertex, number, r1, r2 in _PERP_CHORD_NUMBERS:
+        rad = _number_radius(pts, vertex, r1, r2)
+        angles.append(Angle(vertex, r1, r2, label=number, arcs=0, radius=rad))
+        if params["mode"] == "b1" and (vertex, number) == ("B", "1"):
+            angles.append(
+                Angle(vertex, r1, r2, label=params["letter"], arcs=0, radius=rad + 16)
+            )
+    if params["mode"] == "d":
+        angles.append(Angle("D", "A", "B", label=params["letter"], radius=18))
+    fig = GeometryFigure(
+        points=list(pts.values()),
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("B", "D"),  # the diameter, through O and K
+            Segment("A", "S"),  # the chord
+            Segment("A", "B"),
+            Segment("A", "D"),
+            Segment("O", "S"),
+            Segment("B", "S"),
+            Segment("O", "R"),
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=380,
+        height=340,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+# The theorem statements 10.1 may ask to complete: (the statement up to the gap,
+# the completion).
+_PERP_CHORD_THEOREMS = {
+    "same_segment": (
+        "Angles subtended at the circumference by the same chord, on the same side "
+        "of it, are …",
+        r"\text{equal.}",
+    ),
+    "semicircle": (
+        "An angle at the circumference subtended by a diameter is …",
+        r"\text{a right angle } (90^\circ)\text{.}",
+    ),
+    "centre_double": (
+        "The angle a chord subtends at the centre of a circle is … the angle it "
+        "subtends at the circumference, on the same side of the chord.",
+        r"\text{twice (double)}",
+    ),
+    "midpoint_perpendicular": (
+        "The line from the centre of a circle to the midpoint of a chord is …",
+        r"\text{perpendicular to the chord.}",
+    ),
+    "perpendicular_bisects": (
+        "The line from the centre of a circle perpendicular to a chord …",
+        r"\text{bisects the chord.}",
+    ),
+    "cyclic_opposite": (
+        "The opposite angles of a cyclic quadrilateral are …",
+        r"\text{supplementary (they add up to } 180^\circ\text{).}",
+    ),
+}
+
+
+@dataclass(frozen=True)
+class _PerpChordValues:
+    """The letters, the mode and the angle letter the stem shares with its parts."""
+
+    a: str
+    b: str
+    d: str
+    k: str
+    o: str
+    r: str
+    s: str
+    x: str  # the given angle's letter
+    mode: str  # "b1": B̂₁ = x given; "d": D̂ = x given
+    theorem: str
+
+
+def _perp_chord_values(params: dict) -> _PerpChordValues:
+    lab = params["labels"]
+    return _PerpChordValues(
+        a=lab["A"],
+        b=lab["B"],
+        d=lab["D"],
+        k=lab["K"],
+        o=lab["O"],
+        r=lab["R"],
+        s=lab["S"],
+        x=params["letter"],
+        mode=params["mode"],
+        theorem=params["theorem"],
+    )
+
+
+def _hat(letter: str, number: str = "") -> str:
+    return rf"\hat{{{letter}}}_{number}" if number else rf"\hat{{{letter}}}"
+
+
+@registers(semicircle_perp_chord)
+def template_semicircle_perp_chord(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May/June P2 10: the diameter, the chord
+    perpendicular to it, one angle given as a letter; a theorem to complete, three
+    angles in terms of the letter, and a cyclic-quad proof."""
+    v = _perp_chord_values(params)
+    given = _hat(v.b, "1") if v.mode == "b1" else _hat(v.d)
+    return ProblemCard(
+        instruction=(
+            rf"${v.o}$ is the centre of the circle and ${v.b}{v.o}{v.d}$ is a "
+            rf"diameter. The chord ${v.a}{v.s}$ is perpendicular to ${v.b}{v.d}$ "
+            rf"and meets it at ${v.k}$. ${v.r}$ is a point on ${v.b}{v.s}$, and "
+            rf"${v.a}{v.b}$, ${v.a}{v.d}$, ${v.o}{v.s}$ and ${v.o}{v.r}$ are drawn. "
+            rf"${given} = {v.x}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            SEMICIRCLE_PERP_CHORD_PARTS, semicircle_perp_chord, v, detail
+        ),
+        graph_svg=_semicircle_perp_chord_scene(params),
+    )
+
+
+def _in_terms(v: _PerpChordValues, angle: str) -> str:
+    return rf"Determine, with reasons, the size of ${angle}$ in terms of ${v.x}$."
+
+
+def _semicircle_perp_chord_theorem(v: _PerpChordValues) -> PartText:
+    statement, completion = _PERP_CHORD_THEOREMS[v.theorem]
+    return PartText(
+        f"Complete the following theorem statement: {statement}", [completion]
+    )
+
+
+def _semicircle_perp_chord_semicircle(v: _PerpChordValues) -> PartText:
+    tri = f"{v.a}{v.b}{v.d}"
+    right = rf"{v.d}\hat{{{v.a}}}{v.b} = 90^\circ\quad(\angle\text{{ in semi-circle}})"
+    asked = _hat(v.d) if v.mode == "b1" else _hat(v.b, "1")
+    return PartText(
+        _in_terms(v, asked),
+        [
+            right,
+            rf"{asked} = 180^\circ - 90^\circ - {v.x} = 90^\circ - {v.x}"
+            rf"\quad(\angle\text{{s of }}\triangle {tri})",
+        ],
+    )
+
+
+def _semicircle_perp_chord_same_segment(v: _PerpChordValues) -> PartText:
+    s12 = rf"{_hat(v.s, '1')} + {_hat(v.s, '2')}"
+    tri = f"{v.b}{v.k}{v.s}"
+    if v.mode == "b1":
+        segment, last = rf"90^\circ - {v.x}", rf"(90^\circ - {v.x}) = {v.x}"
+    else:
+        segment, last = v.x, rf"{v.x} = 90^\circ - {v.x}"
+    return PartText(
+        _in_terms(v, _hat(v.b, "2")),
+        [
+            rf"{s12} = {_hat(v.d)} = {segment}"
+            r"\quad(\angle\text{s in the same segment})",
+            rf"{v.b}\hat{{{v.k}}}{v.s} = 90^\circ\quad({v.a}{v.s} \perp {v.b}{v.d})",
+            rf"{_hat(v.b, '2')} = 180^\circ - 90^\circ - {last}"
+            rf"\quad(\angle\text{{s of }}\triangle {tri})",
+        ],
+    )
+
+
+def _semicircle_perp_chord_isosceles(v: _PerpChordValues) -> PartText:
+    b2 = v.x if v.mode == "b1" else rf"90^\circ - {v.x}"
+    if v.mode == "b1":
+        last = rf"(90^\circ - {v.x}) - {v.x} = 90^\circ - 2{v.x}"
+    else:
+        last = rf"{v.x} - (90^\circ - {v.x}) = 2{v.x} - 90^\circ"
+    return PartText(
+        _in_terms(v, _hat(v.s, "1")),
+        [
+            rf"{_hat(v.s, '2')} = {_hat(v.b, '2')} = {b2}"
+            rf"\quad(\angle\text{{s opp equal sides; }}{v.o}{v.b} = {v.o}{v.s})",
+            rf"{_hat(v.s, '1')} = ({_hat(v.s, '1')} + {_hat(v.s, '2')}) - "
+            rf"{_hat(v.s, '2')} = {last}",
+        ],
+    )
+
+
+def _semicircle_perp_chord_cyclic(v: _PerpChordValues) -> PartText:
+    quad = f"{v.o}{v.k}{v.s}{v.r}"
+    return PartText(
+        rf"It is further given that ${v.b}{v.r} = {v.r}{v.s}$. Prove that ${quad}$ "
+        "is a cyclic quadrilateral.",
+        [
+            rf"{_hat(v.r, '2')} = 90^\circ\quad(\text{{line from centre to midpt of "
+            rf"chord; }}{v.b}{v.r} = {v.r}{v.s})",
+            rf"{_hat(v.k, '3')} = 90^\circ\quad({v.a}{v.s} \perp {v.b}{v.d})",
+            rf"{_hat(v.r, '2')} + {_hat(v.k, '3')} = 180^\circ",
+            rf"\therefore {quad}\text{{ is a cyclic quad}}\quad(\text{{converse opp }}"
+            r"\angle\text{s of cyclic quad})",
+        ],
+    )
+
+
+SEMICIRCLE_PERP_CHORD_PARTS = (
+    PartSpec("theorem", _semicircle_perp_chord_theorem, default_marks=1),
+    PartSpec("semicircle", _semicircle_perp_chord_semicircle, default_marks=3),
+    PartSpec("same_segment", _semicircle_perp_chord_same_segment, default_marks=3),
+    PartSpec("isosceles", _semicircle_perp_chord_isosceles, default_marks=2),
+    PartSpec("cyclic", _semicircle_perp_chord_cyclic, default_marks=3),
 )
