@@ -346,6 +346,39 @@ def test_stats_leave_out_redirects_and_scanner_probes():
     assert "probe " not in out.split("left out")[1]  # not a row in the table
 
 
+def test_stats_count_only_the_front_page_s_own_paths_as_the_front_page():
+    # Scanners ask for /home/.env and the like; only /home and the sample question
+    # under it are the site's.
+    lines = [
+        _log("2026-10-12T07:00:01+00:00", "1.1.1.1", "/home"),
+        _log("2026-10-12T07:00:02+00:00", "1.1.1.1", "/home/paper/2025_mj_p1?q=1"),
+        _log("2026-10-12T07:00:03+00:00", "9.9.9.1", "/home/.env", status=404),
+        _log("2026-10-12T07:00:04+00:00", "9.9.9.2", "/home/.aws/credentials"),
+        _log("2026-10-12T07:00:05+00:00", "9.9.9.3", "/home/ubuntu/.env"),
+        _log("2026-10-12T07:00:06+00:00", "9.9.9.4", "/home/paper/x/.git/config"),
+    ]
+    out = box.summarise(lines, since=_SINCE)
+    assert "1 visitors opened a question or a paper" in out
+    assert "left out: 4 probes" in out
+
+
+def test_stats_count_the_scanners_stale_iphone_as_a_bot():
+    # Scanners on the front page in October 2026 all sent one 2019 iPhone's name
+    # (iOS 13.2.3); a phone still on it would not run the site's pages anyway.
+    stale = (
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15"
+        " (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1"
+    )
+    current = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Mobile"
+    lines = [
+        _log("2026-10-12T07:00:01+00:00", "1.1.1.1", "/home", agent=stale),
+        _log("2026-10-12T07:00:02+00:00", "2.2.2.2", "/home", agent=current),
+    ]
+    out = box.summarise(lines, since=_SINCE)
+    assert "1 visitors opened a question or a paper" in out
+    assert "(plus 1 from bots" in out
+
+
 def test_stats_count_data_centres_beside_the_visitors_not_among_them():
     # Headless browsers in data centres load a paper like a reader does; they are
     # shown, by whose data centre, rather than either passed off or dropped.

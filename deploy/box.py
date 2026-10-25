@@ -21,6 +21,7 @@ import gzip
 import ipaddress
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -273,6 +274,7 @@ _BOTS = (
     "whatsapp",
     "preview",
     "pit-check",  # `box.py check`: the box asking itself, after every deploy
+    "iphone os 13_2_3 ",  # a 2019 iPhone's name, worn by scanners of the front page
 )
 # Meta's link checkers and the data centres, kept as data: see the file's own notes.
 NETWORKS = HERE / "networks.toml"
@@ -299,6 +301,7 @@ def load_networks(path: Path = NETWORKS) -> Networks:
 # fetches its sample question, the tool's loads the paper, and a handed-out link goes
 # straight to one; scanners only ever ask for /, /help, or paths the site never had.
 OPENED = {"paper", "sheet", "print", "class set", "front page"}
+_FRONT_PAGE = re.compile(r"/home/?|/home/paper/[\w-]+")  # demo/app.py's two routes
 
 
 class LogLine(NamedTuple):
@@ -336,6 +339,9 @@ def kind_of(line: LogLine, site: str) -> str | None:
         kind = "landing page" if line.host == site else "tool"
     else:
         kind = KINDS.get(path.strip("/").split("/", 1)[0], PROBE)
+    # the front page has two paths of its own; scanners try /home/.env and the like
+    if kind == "front page" and not _FRONT_PAGE.fullmatch(path):
+        kind = PROBE
     # A redirect (www., http://, a tool path asked of the landing host) is followed by
     # the request it points to, which is the one counted. A probe is one either way.
     if kind != PROBE and 300 <= line.status < 400 and line.status != 304:
