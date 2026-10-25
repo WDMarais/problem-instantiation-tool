@@ -149,12 +149,6 @@ _REVIEWED: dict[str, Verdict] = {
         work="replace B with −B in the given expansion, then use cos(−B) = cos B "
         "and sin(−B) = −sin B — two moves, a mark each, on two memo lines",
     ),
-    "2026_mj_p2 6.1.1": Verdict(
-        hollow=False,
-        work="reduce each factor to a ratio of x before cancelling. NB as 2025 P2 "
-        "5.2, the *graded* marks are the hollow ones (SymPy reduces on construction)",
-        lever="none for these marks; the auto half needs evaluate=False parsing",
-    ),
     "2025_mj_p1 9.5": Verdict(
         hollow=False,
         work="build h from f′, form the difference d = h − f, differentiate it and "

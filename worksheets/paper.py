@@ -3173,16 +3173,26 @@ _MJ2026_P2 = PaperSpec(
             problem_id="trig_half_angle_show",
             auto_marks=0,
         ),
-        # Question 6. STAND-IN (given): 6.1.1's reductions are on special angles past
-        # 360°; ours on x. 6.1.2 (sin 70° in terms of p) and 6.2 (an exponential
-        # equation whose exponents are a quadratic in sin x) are out.
+        # Question 6 — reduce_to_compound_ratio and exp_trig_quadratic, built for
+        # it (2026-10-25): the whole question. 6.1.2 asks sin 2θ (the source's) or
+        # cos 2θ; 6.2's condition is sin x < 0 or > 0, and its general solution is
+        # hand-marked (no verifier grades one yet).
         PaperSlot(
-            "6.1.1",
-            5,
-            "simplify to a single trigonometric ratio",
-            problem_id="trig_simplify_reduce",
-            auto_marks=3,
-            stand_in="given",
+            "6.1",
+            8,
+            "reduce to a compound-angle ratio, hence a double angle in terms of p",
+            problem_id="reduce_to_compound_ratio",
+            parts=(
+                PartPick("reduce", 5, "1"),
+                PartPick("hence", 3, "2"),
+            ),
+        ),
+        PaperSlot(
+            "6.2",
+            6,
+            "an exponential equation in sin x: the general solution",
+            problem_id="exp_trig_quadratic",
+            auto_marks=1,
         ),
         # Question 7 — sinusoid_and_tan, built for it (2026-10-23): the whole
         # question. f is sin or cos, shifted by a multiple of 15°, either sign; 7.2

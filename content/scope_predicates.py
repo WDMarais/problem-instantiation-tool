@@ -15,6 +15,7 @@ here decorated ``@in_scope_of(problem)``, which registers it in ``PREDICATES``.
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 
 import sympy
 
@@ -45,6 +46,7 @@ from content.problems.cubic_level_model import cubic_level_model
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.discriminant_nature import discriminant_nature
+from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.exponential_equation import (
     exponential_equation,
     exponential_equation_split,
@@ -98,6 +100,7 @@ from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.quadratic_inequality import quadratic_inequality
 from content.problems.quadratic_roots import problem as quadratic_factor
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
+from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
 from content.problems.rform_skills import rform_solve
 from content.problems.series import find_n_from_sum as arith_series_find_n
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
@@ -2463,4 +2466,65 @@ def trig_half_angle_show_in_scope(instance: ProblemInstance) -> list[str]:
     rhs = p["sign"] * math.sqrt((1 + c) / 2 if p["co"] == "cos" else (1 - c) / 2)
     if not math.isclose(lhs, rhs, abs_tol=1e-12):
         reasons.append(f"{p['fn']} {phi}° = {lhs:.6f}, but the right side is {rhs:.6f}")
+    return reasons
+
+
+@in_scope_of(reduce_to_compound_ratio)
+def reduce_to_compound_ratio_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a sum of two products of ratios to simplify without a calculator,
+    then a double angle in terms of p. The tutee reduces each factor and reads off
+    a compound-angle expansion. In scope when every printed angle is past 90° and
+    off the axes (each factor is a reduction), the printed sum equals f(θ) for an
+    acute θ that is not a multiple of 15° (else p is a known value), and the
+    double angle asked for is 2θ — checked numerically from the printed numbers,
+    independently of the generator."""
+    p = instance.params
+    reasons = []
+    for fn, phi in p["factors"]:
+        if phi <= 90 or phi % 90 == 0:
+            reasons.append(f"{fn} {phi}° needs no reduction or lies on an axis")
+    (f1, a1), (f2, a2), (f3, a3), (f4, a4) = p["factors"]
+
+    def val(fn, deg):
+        return _CAC_FN[fn](math.radians(deg))
+
+    total = val(f1, a1) * val(f2, a2) + p["printed_sign"] * val(f3, a3) * val(f4, a4)
+    theta = p["theta"]
+    if not 0 < theta < 90 or theta % 15 == 0:
+        reasons.append(f"θ = {theta}° is not acute, or is special")
+    if not math.isclose(total, val(p["f"], theta), abs_tol=1e-12):
+        reasons.append(f"the expression is {total:.6f}, not {p['f']} {theta}°")
+    if p["target_latex"] != rf"\{p['target']} {2 * theta}^\circ":
+        reasons.append(f"6.1.2 asks {p['target_latex']}, not a ratio of 2θ")
+    return reasons
+
+
+@in_scope_of(exp_trig_quadratic)
+def exp_trig_quadratic_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a^(A sin²x) over or with c·a^(B sin x) equal to 1, and a sign
+    condition on sin x; the general solution. The tutee equates exponents,
+    factorises a quadratic in sin x and keeps the root the condition allows. In
+    scope when c is a power of a, the quadratic has rational roots, exactly one of
+    them satisfies the condition and lies in [−1; 1], and every printed base angle
+    has that sine — checked from the printed numbers, independently of the
+    generator."""
+    p = instance.params
+    reasons = []
+    a, c = p["base"], p["c"]
+    m = round(math.log(c, a))
+    if a**m != c:
+        reasons.append(f"{c} is not a power of {a}")
+    A, B = p["a_coef"], p["b_coef"]
+    disc = B * B + 4 * A * m
+    if math.isqrt(disc) ** 2 != disc:
+        reasons.append(f"{A}s² − {B}s − {m} does not factorise over ℚ")
+        return reasons
+    roots = [Fraction(B + s * math.isqrt(disc), 2 * A) for s in (-1, 1)]
+    ok = [r for r in roots if (r > 0) == (p["sign"] > 0) and r != 0 and abs(r) <= 1]
+    if len(ok) != 1:
+        reasons.append(f"roots {roots}: {len(ok)} satisfy the condition")
+        return reasons
+    for x in p["base_angles"]:
+        if not math.isclose(math.sin(math.radians(float(x))), ok[0], abs_tol=1e-4):
+            reasons.append(f"sin {x}° is not {ok[0]}")
     return reasons
