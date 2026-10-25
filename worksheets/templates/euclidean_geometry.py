@@ -24,6 +24,13 @@ from content.problems.semicircle_perp_chord import semicircle_perp_chord
 from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
 )
+from content.problems.touching_circles_similar import (
+    NUMBERED as TOUCHING_CIRCLES_NUMBERED,
+)
+from content.problems.touching_circles_similar import (
+    layout as touching_circles_layout,
+)
+from content.problems.touching_circles_similar import touching_circles_similar
 from content.problems.triangle_angles import (
     triangle_angle_sum,
     triangle_exterior,
@@ -1188,4 +1195,226 @@ SEMICIRCLE_PERP_CHORD_PARTS = (
     PartSpec("same_segment", _semicircle_perp_chord_same_segment, default_marks=3),
     PartSpec("isosceles", _semicircle_perp_chord_isosceles, default_marks=2),
     PartSpec("cyclic", _semicircle_perp_chord_cyclic, default_marks=3),
+)
+
+
+def _touching_circles_scene(params: dict) -> str:
+    """The two touching circles: the larger the unit circle with A at its foot, the
+    smaller its image under the scaling about A by m/n (so they touch at A and D, E
+    sit m/n of the way along AB, AC); FG the common tangent at A, G and H computed
+    where the tangent at C and DE produced meet it and each other. The angles are
+    numbered at each vertex as the source numbers them."""
+    lab = params["labels"]
+    k = params["m"] / params["n"]
+    at = touching_circles_layout(params["tb"], params["tc"], k)
+    small = (0.0, -1.0 + k)
+
+    def _outward(role: str, centre: tuple[float, float]) -> tuple[float, float]:
+        x, y = at[role]
+        return (x - centre[0], y - centre[1])
+
+    (ex, ey), (hx, hy) = at["E"], at["H"]
+    dirs = {
+        "A": (0.0, -1.0),
+        "B": _outward("B", (0.0, 0.0)),
+        "C": _outward("C", (0.0, 0.0)),
+        "D": _outward("D", small),
+        "E": (-(hy - ey), hx - ex),  # off DH, on the side away from A
+        "F": (0.0, -1.0),
+        "G": (0.6, -0.8),
+        "H": (hx - ex, hy - ey),
+    }
+    pts = {
+        role: Point(role, x, y, label=lab[role], label_dir=dirs[role])
+        for role, (x, y) in at.items()
+    }
+    angles = [
+        Angle(v, r1, r2, label=num, arcs=0, radius=_number_radius(pts, v, r1, r2))
+        for v, num, r1, r2 in TOUCHING_CIRCLES_NUMBERED
+    ]
+    fig = GeometryFigure(
+        points=[
+            Point("O1", 0.0, 0.0, dot=False, label=""),
+            Point("O2", *small, dot=False, label=""),
+            *pts.values(),
+        ],
+        circles=[EuclidCircle("O1", 1.0), EuclidCircle("O2", k)],
+        segments=[
+            Segment("F", "G"),  # the common tangent, through A
+            Segment("A", "B"),
+            Segment("A", "C"),
+            Segment("B", "C"),
+            Segment("D", "H"),  # DE produced to H
+            Segment("C", "G"),  # the tangent at C, through H
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=420,
+        height=320,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _TouchingValues:
+    """The letters, the ratio and the lengths the stem shares with its parts."""
+
+    a: str
+    b: str
+    c: str
+    d: str
+    e: str
+    f: str
+    g: str
+    h: str
+    m: int
+    n: int
+    ae: int
+    ec: int
+    given: str  # "ae": AE printed, EC asked; "ec": the reverse
+    ratio_form: str  # "quotient" or "product"
+
+
+def _touching_values(params: dict) -> _TouchingValues:
+    lab = params["labels"]
+    return _TouchingValues(
+        **{role.lower(): lab[role] for role in "ABCDEFGH"},
+        m=params["m"],
+        n=params["n"],
+        ae=params["ae"],
+        ec=params["ec"],
+        given=params["given"],
+        ratio_form=params["ratio_form"],
+    )
+
+
+@registers(touching_circles_similar)
+def template_touching_circles_similar(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May/June P2 11: two circles touching at
+    A, their common tangent, the tangent at C; a similarity, a length from it, and
+    two riders."""
+    v = _touching_values(params)
+    return ProblemCard(
+        instruction=(
+            rf"Two circles touch internally at ${v.a}$, and ${v.f}{v.a}$ is a tangent "
+            rf"to both at ${v.a}$. The chords ${v.a}{v.b}$ and ${v.a}{v.c}$ of the "
+            rf"larger circle cut the smaller circle at ${v.d}$ and ${v.e}$, and "
+            rf"${v.b}{v.c}$ is drawn. The tangent to the larger circle at ${v.c}$ "
+            rf"meets ${v.f}{v.a}$ produced at ${v.g}$, and ${v.d}{v.e}$ produced "
+            rf"meets ${v.g}{v.c}$ at ${v.h}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            TOUCHING_CIRCLES_PARTS, touching_circles_similar, v, detail
+        ),
+        graph_svg=_touching_circles_scene(params),
+    )
+
+
+def _frac(top: str, bottom: str) -> str:
+    return rf"\frac{{{top}}}{{{bottom}}}"
+
+
+def _touching_similar(v: _TouchingValues) -> PartText:
+    a, b, c, d, e = v.a, v.b, v.c, v.d, v.e
+    return PartText(
+        rf"Prove that $\triangle {a}{d}{e}\ |||\ \triangle {a}{b}{c}$.",
+        [
+            rf"\text{{In }}\triangle {a}{d}{e}\text{{ and }}\triangle {a}{b}{c}:",
+            rf"\hat{{{a}}}_2 = \hat{{{a}}}_2\quad(\text{{common}})",
+            rf"\hat{{{a}}}_1 = \hat{{{e}}}_1\quad(\text{{tan-chord theorem}})",
+            rf"\hat{{{a}}}_1 = \hat{{{c}}}_1\quad(\text{{tan-chord theorem}})",
+            rf"\therefore \hat{{{e}}}_1 = \hat{{{c}}}_1",
+            rf"\hat{{{a}}}_3 = \hat{{{d}}}_1\text{{ and }}\hat{{{a}}}_3 = \hat{{{b}}}"
+            r"\quad(\text{tan-chord theorem})",
+            rf"\therefore \hat{{{d}}}_1 = \hat{{{b}}}",
+            rf"\therefore \triangle {a}{d}{e}\ |||\ \triangle {a}{b}{c}"
+            r"\quad(\angle\angle\angle)",
+        ],
+    )
+
+
+def _touching_length(v: _TouchingValues) -> PartText:
+    a, b, c, d, e = v.a, v.b, v.c, v.d, v.e
+    if v.given == "ae":
+        known, asked = rf"{a}{e} = {v.ae}\text{{ cm}}", f"{e}{c}"
+        sub = _frac(str(v.ae), f"{e}{c}")
+        last = rf"{e}{c} = {v.ae} \times {_frac(str(v.n - v.m), str(v.m))} = {v.ec}"
+    else:
+        known, asked = rf"{e}{c} = {v.ec}\text{{ cm}}", f"{a}{e}"
+        sub = _frac(f"{a}{e}", str(v.ec))
+        last = rf"{a}{e} = {v.ec} \times {_frac(str(v.m), str(v.n - v.m))} = {v.ae}"
+    return PartText(
+        rf"It is further given that ${a}{d} : {a}{b} = {v.m} : {v.n}$ and ${known}$. "
+        rf"Calculate the length of ${asked}$.",
+        [
+            rf"\hat{{{d}}}_1 = \hat{{{b}}}\quad(\text{{proved}})",
+            rf"\therefore {d}{e} \parallel {b}{c}\quad(\text{{corresp }}"
+            r"\angle\text{s equal})",
+            rf"{_frac(f'{a}{d}', f'{d}{b}')} = {_frac(f'{a}{e}', f'{e}{c}')}"
+            rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
+            rf"{_frac(str(v.m), str(v.n - v.m))} = {sub}",
+            rf"{last}\text{{ cm}}",
+        ],
+    )
+
+
+def _touching_ratio(v: _TouchingValues) -> PartText:
+    a, b, c, d, e, h = v.a, v.b, v.c, v.d, v.e, v.h
+    if v.ratio_form == "quotient":
+        claim = rf"{_frac(f'{e}{h}', f'{e}{c}')} = {_frac(f'{c}{a}', f'{c}{b}')}"
+    else:
+        claim = rf"{e}{h} \cdot {c}{b} = {e}{c} \cdot {c}{a}"
+    return PartText(
+        f"Prove that ${claim}$.",
+        [
+            rf"\text{{In }}\triangle {e}{c}{h}\text{{ and }}\triangle {c}{b}{a}:",
+            rf"\hat{{{e}}}_3 = \hat{{{c}}}_1\quad(\text{{alt }}\angle\text{{s; }}"
+            rf"{d}{e} \parallel {b}{c})",
+            rf"\hat{{{c}}}_2 = \hat{{{b}}}\quad(\text{{tan-chord theorem}})",
+            rf"\therefore \hat{{{h}}}_1 = \hat{{{a}}}_2"
+            r"\quad(\angle\text{s of }\triangle)",
+            rf"\therefore \triangle {e}{c}{h}\ |||\ \triangle {c}{b}{a}"
+            r"\quad(\angle\angle\angle)",
+            rf"\therefore {_frac(f'{e}{h}', f'{c}{a}')} = "
+            rf"{_frac(f'{e}{c}', f'{c}{b}')}",
+            rf"\therefore {claim}",
+        ],
+    )
+
+
+def _touching_product(v: _TouchingValues) -> PartText:
+    a, b, c, d, e, h = v.a, v.b, v.c, v.d, v.e, v.h
+    eh_cb, ac_db = rf"{e}{h} \cdot {c}{b}", rf"{a}{c} \cdot {d}{b}"
+    top = rf"{eh_cb} \cdot {d}{b}"
+    m_top = top if v.m == 1 else rf"{v.m}\,{top}"
+    n_ad = rf"{v.n}\,{a}{d}"
+    claim = rf"{e}{c}^2 = {_frac(m_top, n_ad)}"
+    ab = n_ad if v.m == 1 else rf"{_frac(str(v.n), str(v.m))}\,{a}{d}"
+    return PartText(
+        f"Prove that ${claim}$.",
+        [
+            rf"{e}{c} = {_frac(eh_cb, f'{c}{a}')}"
+            r"\quad(\text{from the previous part})",
+            rf"{_frac(f'{e}{c}', f'{a}{c}')} = {_frac(f'{d}{b}', f'{a}{b}')}"
+            rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
+            rf"\therefore {e}{c} = {_frac(ac_db, f'{a}{b}')}",
+            rf"{e}{c}^2 = {_frac(eh_cb, f'{c}{a}')} \times "
+            rf"{_frac(ac_db, f'{a}{b}')} = "
+            rf"{_frac(top, f'{a}{b}')}",
+            rf"{a}{b} = {ab}\quad({a}{d} : {a}{b} = {v.m} : {v.n})",
+            rf"\therefore {claim}",
+        ],
+    )
+
+
+TOUCHING_CIRCLES_PARTS = (
+    PartSpec("similar", _touching_similar, default_marks=4),
+    PartSpec("length", _touching_length, default_marks=4),
+    PartSpec("ratio", _touching_ratio, default_marks=4),
+    PartSpec("product", _touching_product, default_marks=5),
 )

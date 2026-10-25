@@ -3275,8 +3275,23 @@ _MJ2026_P2 = PaperSpec(
                 PartPick("cyclic", 3, "3"),
             ),
         ),
-        # Question 11 is out: similar-triangle riders and a length from the
-        # similarity ratio.
+        # Question 11 — touching_circles_similar, built for it (2026-10-25): the
+        # whole question. AD : AB is one of six ratios (the source's 1 : 3 among
+        # them), the length printed is AE (the source's) or EC, and 11.3 is asked
+        # as a quotient (the source's) or a product. The length's answer is
+        # engine-graded; the three proofs and the steps to the length by hand.
+        PaperSlot(
+            "11",
+            17,
+            "two circles touching — two similarities, a length, a product rider",
+            problem_id="touching_circles_similar",
+            parts=(
+                PartPick("similar", 4, "1"),
+                PartPick("length", 4, "2"),
+                PartPick("ratio", 4, "3"),
+                PartPick("product", 5, "4"),
+            ),
+        ),
     ),
 )
 
