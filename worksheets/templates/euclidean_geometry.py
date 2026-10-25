@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from content.problems.circle_geometry_angle_chase import (
     problem as circle_geometry_angle_chase,
 )
+from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
 from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
@@ -729,4 +730,204 @@ def _cyclic_quad_exterior(v: _CyclicQuadValues) -> PartText:
 CYCLIC_QUAD_PARTS = (
     PartSpec("opposite", _cyclic_quad_opposite, default_marks=2),
     PartSpec("exterior", _cyclic_quad_exterior, default_marks=2),
+)
+
+
+# Each numbered angle on the five-point figure: (vertex role, number, its two rays).
+_EQUAL_CHORDS_NUMBERS = (
+    ("A", "1", "B", "E"),
+    ("A", "2", "E", "F"),
+    ("B", "1", "A", "E"),
+    ("B", "2", "E", "D"),
+    ("B", "3", "D", "C"),
+    ("D", "1", "B", "E"),
+    ("D", "2", "B", "C"),
+    ("E", "1", "A", "B"),
+    ("E", "2", "B", "D"),
+)
+
+
+def _number_radius(pts: dict, vertex: str, r1: str, r2: str) -> float:
+    """An arc-less numeral's radius: far enough out along the bisector that a thin
+    wedge still has room for the digit between its rays."""
+    v, p, q = pts[vertex], pts[r1], pts[r2]
+    t1 = math.atan2(p.y - v.y, p.x - v.x)
+    t2 = math.atan2(q.y - v.y, q.x - v.x)
+    half = abs(math.atan2(math.sin(t2 - t1), math.cos(t2 - t1))) / 2
+    return min(30.0, max(8.0, 6.5 / math.sin(half) - 8.0))
+
+
+def _cyclic_quad_equal_chords_scene(params: dict) -> str:
+    """The five-point figure: A, B, C, D, E at their drawn positions on the circle
+    (the arcs make every numbered angle the printed one), F on BA produced, and the
+    chords AE, ED, DC, CB, BE, BD. The angles are numbered at each vertex as the
+    source numbers them; the two givens carry their values."""
+    lab, pos = params["labels"], params["pos"]
+    r = 1.0
+    pts = {
+        role: circle_point(
+            role,
+            0.0,
+            0.0,
+            r,
+            pos[role],
+            label=lab[role],
+            label_dir=(
+                math.cos(math.radians(pos[role])),
+                math.sin(math.radians(pos[role])),
+            ),
+        )
+        for role in "ABCDE"
+    }
+    a_pt, b_pt = pts["A"], pts["B"]
+    ux, uy = a_pt.x - b_pt.x, a_pt.y - b_pt.y
+    norm = math.hypot(ux, uy)
+    pts["F"] = Point(
+        "F",
+        a_pt.x + ux / norm * 0.5,
+        a_pt.y + uy / norm * 0.5,
+        label=lab["F"],
+        label_dir=(ux / norm, uy / norm),
+    )
+    angles = []
+    for vertex, number, r1, r2 in _EQUAL_CHORDS_NUMBERS:
+        rad = _number_radius(pts, vertex, r1, r2)
+        angles.append(Angle(vertex, r1, r2, label=number, arcs=0, radius=rad))
+        if (vertex, number) == ("B", "2"):  # the given sits beyond its numeral
+            angles.append(
+                Angle(vertex, r1, r2, label=f"{params['b']}°", arcs=0, radius=rad + 24)
+            )
+    angles.append(Angle("C", "B", "D", label=f"{params['c']}°", radius=20))
+    fig = GeometryFigure(
+        points=[Point("O", 0.0, 0.0, dot=False, label=""), *pts.values()],
+        circles=[EuclidCircle("O", r)],
+        segments=[
+            Segment("B", "A"),
+            Segment("A", "F"),  # BA produced to F
+            Segment("A", "E"),
+            Segment("E", "D"),
+            Segment("D", "C"),
+            Segment("C", "B"),
+            Segment("B", "E"),
+            Segment("B", "D"),
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=380,
+        height=340,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _EqualChordsValues:
+    """The letters and angles the five-point stem shares with its parts."""
+
+    aa: str
+    bb: str
+    cc: str
+    dd: str
+    ee: str
+    ff: str  # on BA produced
+    b: int  # B̂₂, given
+    c: int  # Ĉ, given
+    e2: int  # 180 − c
+    d1: int  # c − b, and Â₂
+
+
+def _equal_chords_values(params: dict) -> _EqualChordsValues:
+    lab = params["labels"]
+    return _EqualChordsValues(
+        aa=lab["A"],
+        bb=lab["B"],
+        cc=lab["C"],
+        dd=lab["D"],
+        ee=lab["E"],
+        ff=lab["F"],
+        b=params["b"],
+        c=params["c"],
+        e2=params["e2"],
+        d1=params["d1"],
+    )
+
+
+@registers(cyclic_quad_equal_chords)
+def template_cyclic_quad_equal_chords(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May/June P2 9.2: the five points, BA
+    produced, the two givens; three parts off the one figure."""
+    v = _equal_chords_values(params)
+    aa, bb, cc, dd, ee, ff = v.aa, v.bb, v.cc, v.dd, v.ee, v.ff
+    return ProblemCard(
+        instruction=(
+            rf"${aa}$, ${bb}$, ${cc}$, ${dd}$ and ${ee}$ are points on the circle, "
+            rf"and ${bb}{aa}$ is produced to ${ff}$. The chords ${aa}{ee}$, "
+            rf"${ee}{dd}$, ${dd}{cc}$, ${bb}{cc}$, ${bb}{ee}$ and ${bb}{dd}$ are "
+            rf"drawn, with $\hat{{{bb}}}_2 = {v.b}^\circ$ and "
+            rf"$\hat{{{cc}}} = {v.c}^\circ$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CYCLIC_QUAD_EQUAL_CHORDS_PARTS, cyclic_quad_equal_chords, v, detail
+        ),
+        graph_svg=_cyclic_quad_equal_chords_scene(params),
+    )
+
+
+def _equal_chords_opposite(v: _EqualChordsValues) -> PartText:
+    quad = f"{v.bb}{v.cc}{v.dd}{v.ee}"
+    return PartText(
+        rf"Calculate, giving a reason, the size of $\hat{{{v.ee}}}_2$.",
+        [
+            rf"\hat{{{v.ee}}}_2 = 180^\circ - \hat{{{v.cc}}} = 180^\circ - {v.c}^\circ"
+            rf" = {v.e2}^\circ\quad(\text{{opp }}\angle\text{{s of cyclic quad }}"
+            rf"{quad})",
+        ],
+    )
+
+
+def _equal_chords_equal_chords(v: _EqualChordsValues) -> PartText:
+    return PartText(
+        rf"Given that ${v.ee}{v.dd} = {v.dd}{v.cc}$, write down, with a reason, the "
+        rf"size of $\hat{{{v.bb}}}_3$.",
+        [
+            rf"\hat{{{v.bb}}}_3 = \hat{{{v.bb}}}_2 = {v.b}^\circ"
+            r"\quad(\text{equal chords; equal }\angle\text{s})",
+        ],
+    )
+
+
+def _equal_chords_exterior(v: _EqualChordsValues) -> PartText:
+    tri = f"{v.bb}{v.dd}{v.ee}"
+    quad = f"{v.aa}{v.bb}{v.dd}{v.ee}"
+    steps = [
+        rf"\hat{{{v.dd}}}_1 = 180^\circ - (\hat{{{v.ee}}}_2 + \hat{{{v.bb}}}_2)"
+        rf" = 180^\circ - ({v.e2}^\circ + {v.b}^\circ) = {v.d1}^\circ"
+        rf"\quad(\angle\text{{s of }}\triangle {tri})",
+        rf"\hat{{{v.aa}}}_2 = \hat{{{v.dd}}}_1 = {v.d1}^\circ"
+        rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad }}{quad})",
+    ]
+    # a well-posed coincidence the student may doubt: c = 2b or 2c = 180 + b
+    same = [
+        rf"\hat{{{name}}}_2"
+        for name, value in ((v.bb, v.b), (v.ee, v.e2))
+        if value == v.d1
+    ]
+    if same:
+        steps.append(
+            rf"\text{{(here }}\hat{{{v.aa}}}_2\text{{ happens to equal }}"
+            rf"{same[0]}\text{{)}}"
+        )
+    return PartText(
+        rf"Calculate, giving reasons, the size of $\hat{{{v.aa}}}_2$.", steps
+    )
+
+
+CYCLIC_QUAD_EQUAL_CHORDS_PARTS = (
+    PartSpec("opposite", _equal_chords_opposite, default_marks=2),
+    PartSpec("equal_chords", _equal_chords_equal_chords, default_marks=2),
+    PartSpec("exterior", _equal_chords_exterior, default_marks=3),
 )

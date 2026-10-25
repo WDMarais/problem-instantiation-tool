@@ -3242,19 +3242,18 @@ _MJ2026_P2 = PaperSpec(
             "prove a circle theorem (hand-marked — outside the variable set)",
             static=_Q9_CIRCLE_PROOFS,
         ),
-        # 9.2 — a COMPOUND pick from cyclic_quad_opposite_angles. STAND-IN (given):
-        # the source's 9.2.3 finds a triangle's angle before the exterior angle, and
-        # its 3rd mark pays for that; ours gives the angle, so the part is priced at
-        # the card's 2 — a hand mark there would pay for nothing on our page.
-        # 9.2.2 (equal chords, equal angles) is out.
+        # 9.2 — cyclic_quad_equal_chords, built for it (2026-10-25): the source's
+        # five-point figure with numbered angles. Each part's final angle and reason
+        # are engine-graded; 9.2.3's triangle step (D̂₁) is its hand-marked 3rd mark.
         PaperSlot(
-            "9",
-            4,
-            "cyclic quad — the opposite angle, then the exterior angle",
-            problem_id="cyclic_quad_opposite_angles",
+            "9.2",
+            7,
+            "five points on a circle — opposite angle, equal chords, exterior angle",
+            problem_id="cyclic_quad_equal_chords",
             parts=(
-                PartPick("opposite", 2, "2.1"),
-                PartPick("exterior", 2, "2.3", stand_in="given"),
+                PartPick("opposite", 2, "1"),
+                PartPick("equal_chords", 2, "2"),
+                PartPick("exterior", 3, "3"),
             ),
         ),
         # Question 10 is out: its chases carry the angles as expressions in x, and
