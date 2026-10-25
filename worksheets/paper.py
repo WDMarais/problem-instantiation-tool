@@ -3212,8 +3212,27 @@ _MJ2026_P2 = PaperSpec(
                 PartPick("asymptotes", suffix="6"),
             ),
         ),
-        # Question 8 is out: 8.1 is the sine-rule proof, which no pool holds, and
-        # 8.2 two show-thats in a 3-D figure with a symbolic answer.
+        # Question 8 — sine_rule_proof and flagpole_sine_rule_show, built for it
+        # (2026-10-25): the whole question, hand-marked throughout (a proof and two
+        # show-thats in letters). 8.1's letters and form vary; 8.2's h varies, and θ
+        # sits at the top of the pole (the source's) or as the elevation from C.
+        PaperSlot(
+            "8.1",
+            4,
+            "prove the sine rule on a triangle on the axes (hand-marked)",
+            problem_id="sine_rule_proof",
+            auto_marks=0,
+        ),
+        PaperSlot(
+            "8.2",
+            6,
+            "a flagpole over a horizontal triangle: two show-thats (hand-marked)",
+            problem_id="flagpole_sine_rule_show",
+            parts=(
+                PartPick("bc", 1, "1"),
+                PartPick("dc", 5, "2"),
+            ),
+        ),
         #
         # 9.1 — the cyclic-quad proof is in this hand-marked pool, which draws one
         # of its circle-theorem proofs.

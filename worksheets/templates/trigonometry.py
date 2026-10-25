@@ -13,6 +13,7 @@ import sympy
 
 from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
+from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
 from content.problems.rform_skills import (
     rform_find_phi,
@@ -20,6 +21,7 @@ from content.problems.rform_skills import (
     rform_match_coefficients,
     rform_solve,
 )
+from content.problems.sine_rule_proof import sine_rule_proof
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
 from content.problems.trig_3d_tower import problem as trig_3d_tower
@@ -36,7 +38,10 @@ from content.problems.trig_simplify import trig_simplify_product, trig_simplify_
 from content.problems.trig_sum_to_product import trig_sum_to_product
 from render.geometry import (
     Angle,
+    GeometryFigure,
+    Point,
     Segment,
+    render_figure,
 )
 from render.graph import render_trig_graph
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
@@ -1301,3 +1306,154 @@ def template_exp_trig_quadratic(params: dict, detail: str = "full") -> ProblemCa
         display_math=params["equation_latex"],
         worked_steps=list(params["steps"]),
     )
+
+
+def _sine_rule_figure(p: dict) -> str:
+    """The triangle on the axes for P2 8.1: one vertex at the origin, one on the
+    positive x-axis, the apex above, and the two sides from the apex labelled.
+    Not to scale; the apex's place is a layout, nothing is read off it."""
+    o, a, r = p["origin"], p["axis"], p["apex"]
+    base = p["base"]
+    ax, ay = p["apex_xy"]
+    labels = p["side_labels"]
+
+    def _side(name: str, x0: float, y0: float, nx: float, ny: float) -> Point:
+        # a bare label at the side's midpoint, pushed out along its normal
+        return Point(
+            name, (x0 + ax) / 2, (y0 + ay) / 2, dot=False,
+            label=labels[r + name[-1]], label_dir=(nx, ny),
+        )  # fmt: skip
+
+    fig = GeometryFigure(
+        points=[
+            Point(o, 0.0, 0.0, label_dir=(-0.8, -0.9)),
+            Point(a, base, 0.0, label_dir=(0.3, -1.0)),
+            Point(r, ax, ay, label_dir=(0.0, 1.0)),
+            Point("x-", -0.8, 0.0, dot=False, label=""),
+            Point("x+", base + 1.4, 0.0, dot=False, label="x", label_dir=(1, 0)),
+            Point("y-", 0.0, -0.7, dot=False, label=""),
+            Point("y+", 0.0, ay + 1.0, dot=False, label="y", label_dir=(0, 1)),
+            _side("s" + o, 0.0, 0.0, -ay, ax),
+            _side("s" + a, base, 0.0, ay, base - ax),
+        ],
+        segments=[
+            Segment("x-", "x+"),
+            Segment("y-", "y+"),
+            Segment(o, r),
+            Segment(a, r),
+            Segment(o, a),
+        ],
+        width=300,
+        height=220,
+    )
+    return render_figure(fig)
+
+
+@registers(sine_rule_proof)
+def template_sine_rule_proof(params: dict, detail: str = "full") -> ProblemCard:
+    """The card for 2026 May/June P2 8.1: a triangle on the axes with two sides
+    labelled; prove the sine rule for its two base angles. Hand-marked; the memo
+    is the height route."""
+    o, a, r = params["origin"], params["axis"], params["apex"]
+    sides = ",\\ ".join(
+        f"{edge} = {label}" for edge, label in params["side_labels"].items()
+    )
+    return ProblemCard(
+        instruction=(
+            rf"In the diagram, $\triangle {r}{o}{a}$ has ${o}$ at the origin and "
+            rf"${a}$ on the positive $x$-axis, with ${sides}$. Use the diagram to "
+            "prove that:"
+        ),
+        display_math=params["statement_latex"],
+        worked_steps=list(params["steps"]),
+        graph_svg=_sine_rule_figure(params),
+    )
+
+
+def _flagpole_scene(p: dict) -> str:
+    """The flagpole AB over the horizontal triangle BCD for P2 8.2. Not to scale;
+    only the letters, h and the angles in letters are shown."""
+    B, C, D = (0.0, 2.5, 0.0), (4.4, 0.4, 0.0), (-1.6, -1.6, 0.0)
+    A = (0.0, 2.5, 4.6)
+    if p["at"] == "top":
+        theta = [Angle(vertex="A", a="B", b="C", label="θ", radius=30)]
+    else:
+        theta = [Angle(vertex="C", a="A", b="B", label="θ", radius=40)]
+    scene = Scene3D(
+        points=[
+            Point3D("A", *A, label_dir=(0.0, 1.0)),
+            Point3D("B", *B, label_dir=(-1.0, 0.3)),
+            Point3D("C", *C, label_dir=(1.0, -0.2)),
+            Point3D("D", *D, label_dir=(-0.6, -1.0)),
+            Point3D(
+                "h",
+                0.0,
+                2.5,
+                2.3,
+                dot=False,
+                label=str(p["h"]),
+                label_dir=(-1.0, 0.0),
+            ),  # fmt: skip
+        ],
+        faces=[
+            Face(("B", "C", "D"), fill="#d97706", opacity=0.13),  # the ground
+            Face(("A", "B", "C"), fill="#3b82f6", opacity=0.10),  # upright ABC
+        ],
+        segments=[
+            Segment("A", "B"),
+            Segment("A", "C"),
+            Segment("B", "C"),
+            Segment("B", "D"),
+            Segment("C", "D"),
+        ],
+        angles=[
+            Angle(vertex="B", a="A", b="C", right=True),
+            *theta,
+            Angle(vertex="C", a="B", b="D", label="θ", radius=24),
+            Angle(vertex="D", a="B", b="C", label="α", radius=26),
+        ],
+        view=View(azimuth_deg=35.0, elevation_deg=32.0),
+        width=360,
+        height=280,
+        pad=40,
+    )
+    return _render_scene3d(scene)
+
+
+@registers(flagpole_sine_rule_show)
+def template_flagpole_sine_rule_show(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May/June P2 8.2. The stem is the
+    flagpole AB over the horizontal triangle BCD, the angles in letters; 8.2.1
+    shows BC from the right triangle and 8.2.2 shows DC by the sine rule. Wholly
+    hand-marked."""
+    h = params["h"]
+    return ProblemCard(
+        instruction=(
+            rf"$AB$ is a vertical flagpole with $AB = {h}$. The points $B$, $C$ and "
+            r"$D$ lie in the same horizontal plane. "
+            rf"${params['theta_at_latex']} = B\hat{{C}}D = \theta$ and "
+            r"$B\hat{D}C = \alpha$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            FLAGPOLE_SINE_RULE_SHOW_PARTS, flagpole_sine_rule_show, params, detail
+        ),
+        graph_svg=_flagpole_scene(params),
+    )
+
+
+def _flagpole_sine_rule_show_bc(p: dict) -> PartText:
+    return PartText(rf"Show that $BC = {p['bc_latex']}$.", list(p["bc_steps"]))
+
+
+def _flagpole_sine_rule_show_dc(p: dict) -> PartText:
+    return PartText(
+        "Show that:", list(p["dc_steps"]), display_math=rf"DC={p['dc_latex']}"
+    )
+
+
+FLAGPOLE_SINE_RULE_SHOW_PARTS = (
+    PartSpec("bc", _flagpole_sine_rule_show_bc, default_marks=1),
+    PartSpec("dc", _flagpole_sine_rule_show_dc, default_marks=5),
+)

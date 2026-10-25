@@ -15,6 +15,7 @@ here decorated ``@in_scope_of(problem)``, which registers it in ``PREDICATES``.
 from __future__ import annotations
 
 import math
+import re
 from fractions import Fraction
 
 import sympy
@@ -52,6 +53,7 @@ from content.problems.exponential_equation import (
     exponential_equation_split,
 )
 from content.problems.exponential_inverse import exponential_inverse
+from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.geometric_sequence import (
     find_missing as geo_seq_find_missing,
 )
@@ -103,6 +105,7 @@ from content.problems.quadratic_sequence import find_n as quad_seq_find_n
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
 from content.problems.rform_skills import rform_solve
 from content.problems.series import find_n_from_sum as arith_series_find_n
+from content.problems.sine_rule_proof import sine_rule_proof
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.slow_clock_series import slow_clock_series
 from content.problems.surd_equation import surd_equation
@@ -2527,4 +2530,105 @@ def exp_trig_quadratic_in_scope(instance: ProblemInstance) -> list[str]:
     for x in p["base_angles"]:
         if not math.isclose(math.sin(math.radians(float(x))), ok[0], abs_tol=1e-4):
             reasons.append(f"sin {x}° is not {ok[0]}")
+    return reasons
+
+
+_SINE_FORM = re.compile(r"\\frac\{\\sin ([A-Z])\}\{([a-z])\}")
+_SIDE_FORM = re.compile(r"\\frac\{([a-z])\}\{\\sin ([A-Z])\}")
+
+
+@in_scope_of(sine_rule_proof)
+def sine_rule_proof_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a triangle on the axes, one vertex at the origin, one on the
+    positive x-axis and the apex above, with the two sides from the apex labelled;
+    prove the sine rule for the two base angles. The tutee drops the height and
+    equates its two expressions. In scope when the letters are three, distinct and
+    clear of the axes' and the height's, each labelled side is named by the vertex
+    it is opposite, the statement pairs each base angle with its own opposite side
+    (in either form), and the apex is over the base so the height's foot lies on it
+    — independently of the generator."""
+    p = instance.params
+    o, a, r = p["origin"], p["axis"], p["apex"]
+    reasons = []
+    if len({o, a, r}) != 3:
+        reasons.append(f"the vertices {o}, {a}, {r} are not distinct")
+    if {o, a, r} & set("HIOXY"):
+        reasons.append("a vertex takes the axes' or the height's letter")
+    if p["foot"] in (o, a, r):
+        reasons.append(f"the foot {p['foot']} is a vertex")
+    want = {r + o: a.lower(), r + a: o.lower()}
+    if p["side_labels"] != want:
+        reasons.append(f"the sides are labelled {p['side_labels']}, not {want}")
+    lhs, _, rhs = p["statement_latex"].partition("=")
+    pairs = []
+    for half in (lhs, rhs):
+        if m := _SINE_FORM.fullmatch(half):
+            pairs.append(("sin", m[1], m[2]))
+        elif m := _SIDE_FORM.fullmatch(half):
+            pairs.append(("side", m[2], m[1]))
+        else:
+            reasons.append(f"cannot read {half}")
+    if len(pairs) == 2:
+        if pairs[0][0] != pairs[1][0]:
+            reasons.append("the two sides of the statement mix forms")
+        if {v for _, v, _ in pairs} != {o, a}:
+            reasons.append("the statement is not about the two base angles")
+        if any(v.lower() != side for _, v, side in pairs):
+            reasons.append("an angle is paired with a side not opposite it")
+    x, y = p["apex_xy"]
+    if not (0 < x < p["base"] and y > 0):
+        reasons.append(f"the apex ({x}; {y}) is not over the base")
+    return reasons
+
+
+_LETTER_FN = re.compile(r"\\(sin|cos|tan) \\(theta|alpha)")
+_INNER_FRAC = re.compile(r"\\frac\{([^{}]*)\}\{([^{}]*)\}")
+
+
+def _letters_value(latex: str, theta: float, alpha: float) -> float:
+    """A printed expression in θ and α, evaluated: the LaTeX read into SymPy."""
+    from sympy.parsing.sympy_parser import (
+        implicit_multiplication_application,
+        parse_expr,
+        standard_transformations,
+    )
+
+    s = latex.replace(r"\left(", "(").replace(r"\right)", ")")
+    while _INNER_FRAC.search(s):
+        s = _INNER_FRAC.sub(r"((\1)/(\2))", s)
+    s = _LETTER_FN.sub(lambda m: f" {m[1]}({m[2]}) ", s)
+    expr = parse_expr(
+        s,
+        transformations=standard_transformations
+        + (implicit_multiplication_application,),
+    )
+    t, a = sympy.symbols("theta alpha")
+    return float(expr.subs({t: math.radians(theta), a: math.radians(alpha)}))
+
+
+@in_scope_of(flagpole_sine_rule_show)
+def flagpole_sine_rule_show_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a vertical flagpole AB = h over a horizontal triangle BCD, with
+    θ at A (∠BAC) or at C (the elevation ∠ACB), ∠BCD = θ and ∠BDC = α; show BC
+    and then DC in letters. The tutee uses the right triangle ABC, then the sine
+    rule in BCD. In scope when h is a whole number from 2 and both printed
+    statements hold for a spread of θ and α (the triangle BCD's angles from where θ
+    sits, the printed LaTeX evaluated) — independently of the generator."""
+    p = instance.params
+    h = p["h"]
+    reasons = []
+    if not (isinstance(h, int) and h >= 2):
+        reasons.append(f"h = {h} is not a whole number from 2")
+    where = {r"B\hat{A}C": "top", r"A\hat{C}B": "elevation"}.get(p["theta_at_latex"])
+    if where is None:
+        return reasons + [f"θ is at {p['theta_at_latex']}"]
+    for theta, alpha in ((20, 35), (35, 80), (50, 60), (70, 25)):
+        t = math.radians(theta)
+        bc = h * math.tan(t) if where == "top" else h / math.tan(t)
+        b = math.radians(180 - theta - alpha)
+        dc = bc * math.sin(b) / math.sin(math.radians(alpha))
+        for name, want in (("bc", bc), ("dc", dc)):
+            got = _letters_value(p[f"{name}_latex"], theta, alpha)
+            if not math.isclose(got, want, rel_tol=1e-9):
+                reasons.append(f"{name.upper()} at θ={theta}, α={alpha} is {got}")
     return reasons
