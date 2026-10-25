@@ -12,6 +12,8 @@ from dataclasses import dataclass
 import sympy
 
 from content.problems.compound_angle_collapse import compound_angle_collapse
+from content.problems.exp_trig_quadratic import exp_trig_quadratic
+from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
 from content.problems.rform_skills import (
     rform_find_phi,
     rform_find_R,
@@ -1241,5 +1243,61 @@ def template_trig_half_angle_show(params: dict, detail: str = "full") -> Problem
     return ProblemCard(
         instruction="Without using a calculator, show that:",
         display_math=rf"{params['lhs_latex']}={params['rhs_latex']}",
+        worked_steps=list(params["steps"]),
+    )
+
+
+@registers(reduce_to_compound_ratio)
+def template_reduce_to_compound_ratio(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2026 May/June P2 6.1. The stem gives a sum of
+    two products of ratios past 90°; 6.1.1 reduces it to f(θ), and 6.1.2 writes a
+    double angle of θ in terms of p = f(θ). Engine-graded: the single ratio and the
+    expression in p, 3 of the 8 headline marks."""
+    return ProblemCard(
+        instruction="Given:",
+        display_math=params["expr_latex"],
+        worked_steps=[],
+        subparts=compose_parts(
+            REDUCE_TO_COMPOUND_RATIO_PARTS, reduce_to_compound_ratio, params, detail
+        ),
+    )
+
+
+def _reduce_to_compound_ratio_reduce(p: dict) -> PartText:
+    return PartText(
+        "Without using a calculator, simplify the expression above to a single "
+        "trigonometric ratio.",
+        list(p["reduce_steps"]),
+    )
+
+
+def _reduce_to_compound_ratio_hence(p: dict) -> PartText:
+    return PartText(
+        rf"Hence, determine ${p['target_latex']}$ in terms of $p$ if:",
+        list(p["hence_steps"]),
+        display_math=f"{p['expr_latex']}=p",
+    )
+
+
+REDUCE_TO_COMPOUND_RATIO_PARTS = (
+    PartSpec("reduce", _reduce_to_compound_ratio_reduce, default_marks=5),
+    PartSpec("hence", _reduce_to_compound_ratio_hence, default_marks=3),
+)
+
+
+@registers(exp_trig_quadratic)
+def template_exp_trig_quadratic(params: dict, detail: str = "full") -> ProblemCard:
+    """The card for 2026 May/June P2 6.2: an exponential equation whose exponents
+    are a quadratic in sin x, and a sign condition on sin x; the general solution.
+    Engine-graded: the value of sin x kept (1 of 6); the memo is the exponential
+    law, the equation from the exponents, the factorising and the solution."""
+    return ProblemCard(
+        instruction=(
+            "It is given that the equation below holds. Determine the general "
+            rf"solution for $x$ if ${params['condition_latex']}$."
+        ),
+        display_math=params["equation_latex"],
         worked_steps=list(params["steps"]),
     )
