@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from fractions import Fraction
 
 from content.problems.circle_geometry_angle_chase import (
     problem as circle_geometry_angle_chase,
@@ -1338,16 +1339,40 @@ def _touching_similar(v: _TouchingValues) -> PartText:
     )
 
 
+def _lowest(top: int, bottom: int) -> str:
+    """top/bottom in lowest terms, as a whole number when it is one."""
+    q = Fraction(top, bottom)
+    if q.denominator == 1:
+        return str(q.numerator)
+    return _frac(str(q.numerator), str(q.denominator))
+
+
 def _touching_length(v: _TouchingValues) -> PartText:
     a, b, c, d, e = v.a, v.b, v.c, v.d, v.e
     if v.given == "ae":
-        known, asked = rf"{a}{e} = {v.ae}\text{{ cm}}", f"{e}{c}"
+        known, asked, have, want = (
+            rf"{a}{e} = {v.ae}\text{{ cm}}",
+            f"{e}{c}",
+            v.ae,
+            v.ec,
+        )
         sub = _frac(str(v.ae), f"{e}{c}")
-        last = rf"{e}{c} = {v.ae} \times {_frac(str(v.n - v.m), str(v.m))} = {v.ec}"
+        scale = Fraction(v.n - v.m, v.m)
     else:
-        known, asked = rf"{e}{c} = {v.ec}\text{{ cm}}", f"{a}{e}"
+        known, asked, have, want = (
+            rf"{e}{c} = {v.ec}\text{{ cm}}",
+            f"{a}{e}",
+            v.ec,
+            v.ae,
+        )
         sub = _frac(f"{a}{e}", str(v.ec))
-        last = rf"{a}{e} = {v.ec} \times {_frac(str(v.m), str(v.n - v.m))} = {v.ae}"
+        scale = Fraction(v.m, v.n - v.m)
+    # with 1 : 2, AE = EC: the length is the given one, and "× 1" would say nothing
+    if scale == 1:
+        last = rf"{asked} = {want}"
+    else:
+        last = rf"{asked} = {have} \times {_lowest(scale.numerator, scale.denominator)}"
+        last += f" = {want}"
     return PartText(
         rf"It is further given that ${a}{d} : {a}{b} = {v.m} : {v.n}$ and ${known}$. "
         rf"Calculate the length of ${asked}$.",
@@ -1357,7 +1382,7 @@ def _touching_length(v: _TouchingValues) -> PartText:
             r"\angle\text{s equal})",
             rf"{_frac(f'{a}{d}', f'{d}{b}')} = {_frac(f'{a}{e}', f'{e}{c}')}"
             rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
-            rf"{_frac(str(v.m), str(v.n - v.m))} = {sub}",
+            rf"{_lowest(v.m, v.n - v.m)} = {sub}",
             rf"{last}\text{{ cm}}",
         ],
     )

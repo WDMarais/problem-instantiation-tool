@@ -92,6 +92,23 @@ def test_the_length_is_the_printed_ratio_s():
         assert _printed_length(card) == p["answer_length"], seed
 
 
+def test_the_length_memo_s_ratios_are_in_lowest_terms():
+    # with 1 : 2 the memo once read "1/1 = MR/2"; with 2 : 3, "2/1"
+    from worksheets.templates.euclidean_geometry import (
+        template_touching_circles_similar,
+    )
+
+    eng = _eng()
+    seen = set()
+    for seed in _SEEDS:
+        p = eng.instantiate(touching_circles_similar.id, seed=seed).params
+        memo = " ".join(template_touching_circles_similar(p).subparts[1].memo_steps)
+        for top, bottom in re.findall(r"\\frac\{(\d+)\}\{(\d+)\}", memo):
+            assert bottom != "1" and math.gcd(int(top), int(bottom)) == 1, (seed, memo)
+        seen.add((p["m"], p["n"]))
+    assert {(1, 2), (2, 3)} <= seen
+
+
 def test_the_length_is_the_drawn_one():
     eng = _eng()
     for seed in _SEEDS:
@@ -198,12 +215,12 @@ def test_every_draw_is_in_scope():
 
 
 def _source(**changes):
-    # the source's ratio and length, the figure drawn at B 120°, C 25° (numbers only)
+    # the source's ratio and length (numbers only), drawn at B 120°, C 40°
     p = {
         "m": 1,
         "n": 3,
         "tb": 120,
-        "tc": 25,
+        "tc": 40,
         "given": "ae",
         "ae": 4,
         "ec": 8,
@@ -221,12 +238,20 @@ def test_the_predicate_accepts_the_source():
     "change, match",
     [
         ({"tc": -30}, "between C and G"),
+        ({"tb": 110, "tc": 37}, "labels collide"),
         ({"tb": 100, "tc": 72}, "narrow"),
         ({"answer_length": sympy.Integer(6)}, "answer_length"),
         ({"given": "ec"}, "answer_length"),
         ({"m": 3, "n": 2}, "ratio"),
     ],
-    ids=["h-past-g", "crowded", "wrong-length", "given-mismatch", "ratio-above-1"],
+    ids=[
+        "h-past-g",
+        "h-on-g",
+        "crowded",
+        "wrong-length",
+        "given-mismatch",
+        "ratio-above-1",
+    ],
 )
 def test_the_predicate_rejects_an_ill_posed_draw(change, match):
     reasons = touching_circles_similar_in_scope(_source(**change))

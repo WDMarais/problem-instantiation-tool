@@ -27,9 +27,10 @@ asks EC (the source's) or the reverse; AE = m·t and EC = (n − m)·t for a who
 from 2 to 6, so the answer is whole (with 1:2, AE = EC: E is AC's midpoint, the
 figure, not a coincidence). B and C are drawn at whole-degree positions on the
 larger circle, rejected until H falls on GC strictly between C and G and beyond E,
-G within 2.2 radii of the centre's vertical, and every numbered angle at least 15°
-wide. The proof forms vary: the third part as a quotient or as a product, the
-fourth with the ratio's own constant. The eight letters vary.
+at least 0.2 radii from each (or their labels collide), G within 2.2 radii of the
+centre's vertical, and every numbered angle at least 15° wide. The proof forms vary:
+the third part as a quotient or as a product, the fourth with the ratio's own
+constant. The eight letters vary.
 
 Engine-graded: the length (one mark, the answer). The similarity, the parallel
 lines and the proportion that reach it, and the three proofs, are marked by hand.
@@ -79,6 +80,7 @@ NUMBERED: tuple[tuple[str, str, str, str], ...] = (
 )
 _MIN_ANGLE = 15  # degrees: the room a numeral needs between its rays
 _MAX_G = 2.2  # radii: how far right of the centre G may fall
+_MIN_H = 0.2  # radii: how near H may come to C or G before their labels collide
 
 
 class LayoutError(RuntimeError):
@@ -127,6 +129,7 @@ def _well_posed(pt: dict) -> bool:
         0 < w < 1
         and beyond_e
         and 0 < gx <= _MAX_G
+        and min(math.dist(pt["H"], pt["C"]), math.dist(pt["H"], pt["G"])) >= _MIN_H
         and min(_angle(pt, v, a, b) for v, _, a, b in NUMBERED) >= _MIN_ANGLE
     )
 

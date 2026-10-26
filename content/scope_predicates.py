@@ -2756,7 +2756,7 @@ def touching_circles_similar_in_scope(instance: ProblemInstance) -> list[str]:
     DE produced meeting GC at H, AD : AB = m : n and one of AE, EC. The tutee proves
     two similarities and finds the other length. In scope when the figure is the
     geometry the text states and the length is the drawn one: H falls on GC
-    strictly between C and G and beyond E,
+    strictly between C and G (with room for its label beside each) and beyond E,
     every numbered angle has room for its numeral, and the printed length times the
     drawn ratio AE : EC is the answer — checked from B's and C's positions alone,
     rebuilding D, E, G and H by intersection, independently of the generator."""
@@ -2804,6 +2804,8 @@ def touching_circles_similar_in_scope(instance: ProblemInstance) -> list[str]:
     ) ** 2
     if not 0 < along_cg < 1:
         reasons.append("H is not between C and G")
+    elif (near := min(math.dist(h, pt["C"]), math.dist(h, g))) < 0.2:
+        reasons.append(f"H is {near:.2f} radii from C or G: their labels collide")
     if (h[0] - ex) * (ex - dx) + (h[1] - ey) * (ey - dy) <= 0:
         reasons.append("H is not on DE produced beyond E")
 
