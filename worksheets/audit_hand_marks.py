@@ -147,10 +147,6 @@ _REVIEWED: dict[str, Verdict] = {
         work="state the reason (one y for every x); the memo line is the answer, "
         "there is no working behind it to show",
     ),
-    "2026_mj_p2 1.2": Verdict(
-        hollow=False,
-        work="substitute the given x into the line found in 1.1 (as 2025 P2 2.4)",
-    ),
     "2026_mj_p2 5.1.1": Verdict(
         hollow=False,
         work="replace B with −B in the given expansion, then use cos(−B) = cos B "

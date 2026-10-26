@@ -18,6 +18,11 @@ from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
 from content.problems.mean_stddev import mean_stddev
 from content.problems.premium_increase_analysis import premium_increase_analysis
 from content.problems.regression_line import regression_line
+from content.problems.regression_outlier import (
+    fit,
+    loo_residuals,
+    regression_outlier,
+)
 from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import problem as stats_grouped
 from content.problems.statistics_one_var import problem as stats_one_var
@@ -735,3 +740,189 @@ def template_box_whisker_in_x(params: dict, detail: str = "full") -> ProblemCard
         worked_steps=full if detail == "full" else full[-2:],
         graph_svg=box_whisker(five, labels),
     )
+
+
+# ── one dataset: the line, a prediction, a count against one σ, an outlier ──────
+
+_SHOWN_WITH = {
+    "plot": "in the table and the scatter plot below",
+    "grid": "in the table below; a grid is provided if you wish to draw a scatter plot",
+    "table": "in the table below",
+}
+
+
+@registers(regression_outlier)
+def template_regression_outlier(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P2 Q1 regression block with an outlier
+    question: the packing dataset as a table, with its scatter plot, an empty grid
+    or nothing beside it (``show``); the line, a prediction, a count against one σ
+    and "is there an outlier?". Engine-graded 2 + 1 + 3 + 0 = 6."""
+    show = params["show"]
+    svg = None
+    if show != "table":
+        svg = _scatter_svg(params["xs"], params["ys"], points=show == "plot")
+    return ProblemCard(
+        instruction=(
+            rf"A supermarket recorded, for each of {params['n']} online orders, the "
+            r"number of items $x$ in the order and the time $y$ (in minutes) a packer "
+            rf"took to prepare it. The data are shown {_SHOWN_WITH[show]}."
+        ),
+        display_math=params["table_latex"],
+        worked_steps=[],
+        graph_svg=svg,
+        subparts=compose_parts(
+            REGRESSION_OUTLIER_PARTS, regression_outlier, params, detail
+        ),
+    )
+
+
+def _scatter_svg(
+    xs: list[int],
+    ys: list[int],
+    *,
+    points: bool = True,
+    odd: tuple[int, int] | None = None,
+    line: tuple[float, float] | None = None,
+) -> str:
+    """The data's scatter plot (or, without ``points``, its empty grid); the memo's
+    adds the outlier in red and the others' trend line, dashed."""
+    y_step = 20 if max(ys) > 100 else 10
+    y_max = (max(ys) // y_step + 1) * y_step
+    items: list = []
+    if line is not None:
+        a, b = line
+        items.append(
+            Polyline(((0, a), (22, a + 22 * b)), color="#6B7280", width=1, dashed=True)
+        )
+    if points:
+        items += [
+            Point(x, y, color="#DC2626" if (x, y) == odd else "#2563EB")
+            for x, y in zip(xs, ys)
+        ]
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=22,
+            y_min=0,
+            y_max=y_max,
+            items=tuple(items),
+            x_ticks=tuple(range(0, 23, 2)),
+            y_ticks=tuple(range(0, y_max + 1, y_step)),
+            x_label="items in the order",
+            y_label="time (minutes)",
+        ),
+        width=380,
+        height=260,
+    )
+
+
+def _ro_line(p: dict) -> tuple[float, float]:
+    """The 2-dp line the memo writes, (A, B)."""
+    return _half_up(p["intercept"]), _half_up(p["gradient"])
+
+
+def _regression_outlier_line(p: dict) -> PartText:
+    a, b = _ro_line(p)
+    return PartText(
+        r"Determine the equation of the least-squares regression line.",
+        [
+            r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
+            rf"A = {_dp2tex(a)},\quad B = {_dp2tex(b)}",
+            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x",
+        ],
+    )
+
+
+def _regression_outlier_predict(p: dict) -> PartText:
+    a, b = _ro_line(p)
+    x = p["x_pred"]
+    pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
+    return PartText(
+        rf"Use the regression line to estimate how long the packer would take to "
+        rf"prepare an order of {x} items.",
+        [
+            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x})",
+            rf"\hat{{y}} = {_dp2tex(pred)}\text{{ minutes}}",
+        ],
+    )
+
+
+_COUNT_ASKED = {
+    "above": "took more than one standard deviation above the mean time",
+    "below": "took more than one standard deviation below the mean time",
+    "within": "took a time within one standard deviation of the mean",
+}
+
+
+def _regression_outlier_spread(p: dict) -> PartText:
+    ys, n, sd = p["ys"], p["n"], p["sd_y"]
+    mean = float(p["mean_y"])
+    hi, lo = _half_up(mean + sd), _half_up(mean - sd)
+    if p["direction"] == "above":
+        edge = rf"\bar{{y}} + \sigma = {_dp2tex(hi)}"
+        hits, test = [y for y in ys if y > mean + sd], rf"y > {_dp2tex(hi)}"
+    elif p["direction"] == "below":
+        edge = rf"\bar{{y}} - \sigma = {_dp2tex(lo)}"
+        hits, test = [y for y in ys if y < mean - sd], rf"y < {_dp2tex(lo)}"
+    else:
+        edge = (
+            rf"\bar{{y}} - \sigma = {_dp2tex(lo)},\quad "
+            rf"\bar{{y}} + \sigma = {_dp2tex(hi)}"
+        )
+        hits = [y for y in ys if mean - sd <= y <= mean + sd]
+        test = rf"{_dp2tex(lo)} \le y \le {_dp2tex(hi)}"
+    listed = r";\ ".join(map(str, sorted(hits))) if hits else r"\text{none}"
+    return PartText(
+        f"Calculate how many orders {_COUNT_ASKED[p['direction']]}.",
+        [
+            rf"\bar{{y}} = \frac{{{sum(ys)}}}{{{n}}} "
+            + _numtex(_mean_tex(p["mean_y"])),
+            rf"\sigma_y = {_dp2tex(sd)}",
+            edge,
+            rf"{test}:\ {listed}",
+            rf"\text{{number of orders}} = {int(p['count'])}",
+        ],
+    )
+
+
+def _regression_outlier_outlier(p: dict) -> PartText:
+    xs, ys = p["xs"], p["ys"]
+    question = (
+        "Is there an outlier in the data? If so, write it down and explain why it "
+        "does not fit the trend of the data; if not, explain why not."
+    )
+    if p["outlier"] is None:
+        res = loo_residuals(xs, ys)
+        i = max(range(len(xs)), key=lambda j: abs(res[j]))
+        steps = [
+            r"\text{No: every point lies close to the trend of the others}",
+            rf"\text{{(the furthest, }}({xs[i]};\ {ys[i]})\text{{, is about }}"
+            rf"{math.floor(abs(res[i]) + 0.5)}\text{{ minutes off it)}}",
+        ]
+        line = tuple(map(float, fit(xs, ys)))
+        return PartText(question, steps, memo_svg=_scatter_svg(xs, ys, line=line))
+    x, y = p["outlier"]
+    rest = [(u, v) for u, v in zip(xs, ys) if (u, v) != (x, y)]
+    a, b = fit([u for u, _ in rest], [v for _, v in rest])
+    expected = float(a + b * x)
+    more = "more" if y > expected else "less"
+    steps = [
+        rf"\text{{Yes: }}({x};\ {y})",
+        rf"\text{{the other orders' trend gives about }}"
+        rf"{math.floor(expected + 0.5)}\text{{ minutes for }}{x}\text{{ items;}}",
+        rf"\text{{this order took about }}{math.floor(abs(y - expected) + 0.5)}"
+        rf"\text{{ minutes {more} than orders of a similar size}}",
+    ]
+    return PartText(
+        question,
+        steps,
+        memo_svg=_scatter_svg(xs, ys, odd=(x, y), line=(float(a), float(b))),
+    )
+
+
+REGRESSION_OUTLIER_PARTS = (
+    PartSpec("line", _regression_outlier_line, default_marks=3),
+    PartSpec("predict", _regression_outlier_predict, default_marks=2),
+    PartSpec("spread", _regression_outlier_spread, default_marks=4),
+    PartSpec("outlier", _regression_outlier_outlier, default_marks=1),
+)

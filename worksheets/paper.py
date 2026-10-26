@@ -3072,26 +3072,22 @@ _MJ2026_P2 = PaperSpec(
     title="Mathematics P2 — Practice (draft)",
     source="2026 May/June P2 (partial)",
     slots=(
-        # Question 1 — a COMPOUND pick from regression_line. STAND-IN (given): the
-        # source's data has an outlier and its scatter plot printed; ours has
-        # neither. 1.4 (why the outlier misses the trend) is out.
+        # Question 1 whole — a COMPOUND from regression_outlier, all four parts on
+        # one dataset. STAND-IN (given): the source prints the scatter plot and names
+        # its outlier; ours prints the plot, an empty grid or the table alone, and
+        # asks whether there is an outlier (about one draw in three has none).
         PaperSlot(
             "1",
-            5,
-            "regression — the line, then a prediction",
-            problem_id="regression_line",
-            parts=(PartPick("line", 3, "1"), PartPick("predict", 2, "2")),
+            10,
+            "regression — the line, a prediction, a count against one σ, an outlier",
+            problem_id="regression_outlier",
+            parts=(
+                PartPick("line", 3, "1"),
+                PartPick("predict", 2, "2"),
+                PartPick("spread", 4, "3"),
+                PartPick("outlier", 1, "4"),
+            ),
             stand_in="given",
-        ),
-        # STAND-IN (given): the source counts the values more than one σ above the
-        # mean, from the same data; ours counts those within one σ, from its own.
-        PaperSlot(
-            "1.3",
-            4,
-            "mean, standard deviation, and a count against one σ",
-            problem_id="mean_stddev",
-            auto_marks=3,
-            stand_in="direction",
         ),
         # Question 2 whole — a COMPOUND from grouped_ogive (the ogive is drawn and
         # hand-marked; the memo shows it), then box_whisker_in_x.
