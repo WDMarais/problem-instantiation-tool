@@ -55,6 +55,24 @@ def _fit(xs: list[int], ys: list[int]) -> dict:
     return {"a": a, "b": b, "r": r, "sxx": sxx, "syy": syy, "sxy": sxy}
 
 
+def xy_table_latex(xs: list[int], ys: list[int], most: int = 6) -> str:
+    """The x/y table in rows of at most ``most`` pairs, balanced (9 → 5+4,
+    12 → 6+6), each row continuing the last one flush left. The cap is the A5
+    print column: 8 pairs with three-digit values overran it by up to 16 mm."""
+    n = len(xs)
+    size = math.ceil(n / math.ceil(n / most))
+    tables = []
+    for i in range(0, n, size):
+        cx, cy = xs[i : i + size], ys[i : i + size]
+        tables.append(
+            r"\begin{array}{c|" + "c" * len(cx) + "}"
+            rf"x & {' & '.join(map(str, cx))} \\ \hline "
+            rf"y & {' & '.join(map(str, cy))}"
+            r"\end{array}"
+        )
+    return r"\begin{array}{l}" + r" \\[3ex] ".join(tables) + r"\end{array}"
+
+
 def _gen(rng: random.Random) -> dict:
     while True:
         n = rng.choice([7, 8, 9, 10])
@@ -98,20 +116,7 @@ def _gen(rng: random.Random) -> dict:
         "divide": "decrease",
     }[y_shift_kind]
 
-    # the x/y table as stacked blocks of at most 5 pairs (balanced: 10 → 5+5,
-    # 7 → 4+3), since one 10-column row overran an A5 print column
-    blocks = math.ceil(n / 5)
-    size = math.ceil(n / blocks)
-    tables = []
-    for i in range(0, n, size):
-        cx, cy = xs[i : i + size], ys[i : i + size]
-        tables.append(
-            r"\begin{array}{c|" + "c" * len(cx) + "}"
-            rf"x & {' & '.join(map(str, cx))} \\ \hline "
-            rf"y & {' & '.join(map(str, cy))}"
-            r"\end{array}"
-        )
-    table_latex = r"\begin{gathered}" + r" \\[1.5ex] ".join(tables) + r"\end{gathered}"
+    table_latex = xy_table_latex(xs, ys)
 
     return {
         "xs": xs,

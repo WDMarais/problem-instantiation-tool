@@ -167026,7 +167026,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167108,7 +167108,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167194,7 +167194,7 @@
      "n": 10,
      "prediction": "137091/2281",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 5 & 6 & 7 & 8 \\\\ \\hline y & 28 & 39 & 40 & 53 & 45\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 9 & 13 & 14 & 16 & 17 \\\\ \\hline y & 56 & 71 & 66 & 76 & 82\\end{array}\\end{array}",
      "x_pred": 11,
      "xs": [
       2,
@@ -167274,7 +167274,7 @@
      "increase"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167356,7 +167356,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167442,7 +167442,7 @@
      "n": 8,
      "prediction": "1723/14",
      "sd_effect": "increase",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 8 & 9 \\\\ \\hline y & 47 & 50 & 76 & 74\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 105 & 118 & 136\\end{array}\\end{array}",
      "x_pred": 17,
      "xs": [
       3,
@@ -167518,7 +167518,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167600,7 +167600,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167686,7 +167686,7 @@
      "n": 7,
      "prediction": "22761/296",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 7 & 8 & 14 \\\\ \\hline y & 40 & 54 & 56 & 88\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 15 & 16 & 20 \\\\ \\hline y & 91 & 93 & 105\\end{array}\\end{array}",
      "x_pred": 12,
      "xs": [
       1,
@@ -167760,7 +167760,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167842,7 +167842,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -167928,7 +167928,7 @@
      "n": 10,
      "prediction": "1208/45",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 7 & 8 & 9 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 48\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 58 & 63 & 68 & 61 & 73\\end{array}\\end{array}",
      "x_pred": 5,
      "xs": [
       3,
@@ -168008,7 +168008,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168090,7 +168090,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168176,7 +168176,7 @@
      "n": 10,
      "prediction": "181900/2709",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 8 & 9 \\\\ \\hline y & 40 & 54 & 64 & 66 & 81\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 11 & 12 & 13 & 17 & 19 \\\\ \\hline y & 90 & 88 & 98 & 116 & 123\\end{array}\\end{array}",
      "x_pred": 7,
      "xs": [
       1,
@@ -168256,7 +168256,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168338,7 +168338,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168424,7 +168424,7 @@
      "n": 9,
      "prediction": "61809/1532",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 8 & 10 \\\\ \\hline y & 30 & 42 & 37 & 37 & 47\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 13 & 18 \\\\ \\hline y & 45 & 55 & 56 & 57\\end{array}\\end{array}",
      "x_pred": 7,
      "xs": [
       3,
@@ -168502,7 +168502,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168584,7 +168584,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168670,7 +168670,7 @@
      "n": 7,
      "prediction": "42321/724",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 8 & 9 & 12 \\\\ \\hline y & 42 & 45 & 50 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 17 & 19 & 20 \\\\ \\hline y & 65 & 69 & 77\\end{array}\\end{array}",
      "x_pred": 13,
      "xs": [
       5,
@@ -168744,7 +168744,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168826,7 +168826,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -168912,7 +168912,7 @@
      "n": 8,
      "prediction": "8890/139",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 6 & 8 \\\\ \\hline y & 45 & 42 & 52 & 56\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 75 & 83 & 93 & 96\\end{array}\\end{array}",
      "x_pred": 9,
      "xs": [
       1,
@@ -168988,7 +168988,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169070,7 +169070,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169156,7 +169156,7 @@
      "n": 9,
      "prediction": "140743/2696",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 7 & 8 & 10 & 11 \\\\ \\hline y & 25 & 42 & 43 & 55 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 72 & 85 & 89 & 102\\end{array}\\end{array}",
      "x_pred": 9,
      "xs": [
       1,
@@ -169234,7 +169234,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169316,7 +169316,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169402,7 +169402,7 @@
      "n": 10,
      "prediction": "56891/955",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 43 & 51 & 52 & 65 & 69\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 9 & 10 & 12 & 19 & 20 \\\\ \\hline y & 78 & 77 & 81 & 115 & 111\\end{array}\\end{array}",
      "x_pred": 5,
      "xs": [
       1,
@@ -169482,7 +169482,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169564,7 +169564,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169650,7 +169650,7 @@
      "n": 8,
      "prediction": "10102/199",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 47 & 47 & 55\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 68 & 81 & 74 & 81\\end{array}\\end{array}",
      "x_pred": 9,
      "xs": [
       4,
@@ -169726,7 +169726,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169808,7 +169808,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -169894,7 +169894,7 @@
      "n": 7,
      "prediction": "14009/188",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 9 \\\\ \\hline y & 40 & 55 & 54 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 13 & 17 & 20 \\\\ \\hline y & 78 & 96 & 107\\end{array}\\end{array}",
      "x_pred": 12,
      "xs": [
       4,
@@ -169968,7 +169968,7 @@
      "increase"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170050,7 +170050,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170136,7 +170136,7 @@
      "n": 7,
      "prediction": "140463/1606",
      "sd_effect": "increase",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 10 \\\\ \\hline y & 32 & 47 & 51 & 55\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 12 & 16 & 20 \\\\ \\hline y & 65 & 81 & 89\\end{array}\\end{array}",
      "x_pred": 19,
      "xs": [
       3,
@@ -170210,7 +170210,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170292,7 +170292,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170378,7 +170378,7 @@
      "n": 8,
      "prediction": "6766/177",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 6 \\\\ \\hline y & 15 & 19 & 25 & 27\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 7 & 9 & 11 & 15 \\\\ \\hline y & 28 & 29 & 33 & 43\\end{array}\\end{array}",
      "x_pred": 13,
      "xs": [
       1,
@@ -170454,7 +170454,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170536,7 +170536,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170622,7 +170622,7 @@
      "n": 8,
      "prediction": "56128/1063",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 7 & 8 & 10 & 13 \\\\ \\hline y & 49 & 47 & 62 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 62 & 70 & 77 & 86\\end{array}\\end{array}",
      "x_pred": 9,
      "xs": [
       7,
@@ -170698,7 +170698,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170780,7 +170780,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -170866,7 +170866,7 @@
      "n": 8,
      "prediction": "40223/846",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 4 & 6 & 8 \\\\ \\hline y & 17 & 19 & 28 & 36\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 35 & 43 & 51 & 56\\end{array}\\end{array}",
      "x_pred": 14,
      "xs": [
       1,
@@ -170942,7 +170942,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171024,7 +171024,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171110,7 +171110,7 @@
      "n": 9,
      "prediction": "4047/62",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 3 & 6 & 9 & 10 \\\\ \\hline y & 22 & 21 & 33 & 48 & 49\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 13 & 14 & 20 \\\\ \\hline y & 48 & 52 & 55 & 83\\end{array}\\end{array}",
      "x_pred": 16,
      "xs": [
       1,
@@ -171188,7 +171188,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171270,7 +171270,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171356,7 +171356,7 @@
      "n": 10,
      "prediction": "2292/23",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 6 & 7 & 11 \\\\ \\hline y & 47 & 39 & 58 & 62 & 82\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 93 & 88 & 99 & 111 & 109\\end{array}\\end{array}",
      "x_pred": 17,
      "xs": [
       2,
@@ -171436,7 +171436,7 @@
      "increase"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171518,7 +171518,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171604,7 +171604,7 @@
      "n": 10,
      "prediction": "161983/3641",
      "sd_effect": "increase",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 10 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 14 & 15 & 16 & 20 \\\\ \\hline y & 75 & 85 & 94 & 96 & 112\\end{array}\\end{array}",
      "x_pred": 6,
      "xs": [
       1,
@@ -171684,7 +171684,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171766,7 +171766,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -171852,7 +171852,7 @@
      "n": 8,
      "prediction": "45201/862",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 7 & 8 \\\\ \\hline y & 41 & 46 & 49 & 45\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 63 & 61 & 60 & 74\\end{array}\\end{array}",
      "x_pred": 9,
      "xs": [
       2,
@@ -171928,7 +171928,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172010,7 +172010,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172096,7 +172096,7 @@
      "n": 10,
      "prediction": "147261/1432",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 5 & 6 & 7 & 9 \\\\ \\hline y & 48 & 52 & 57 & 61 & 73\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 10 & 14 & 15 & 17 & 20 \\\\ \\hline y & 71 & 97 & 100 & 107 & 120\\end{array}\\end{array}",
      "x_pred": 16,
      "xs": [
       3,
@@ -172176,7 +172176,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172258,7 +172258,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172344,7 +172344,7 @@
      "n": 7,
      "prediction": "29315/397",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 67\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 17 & 18 & 20 \\\\ \\hline y & 97 & 109 & 113\\end{array}\\end{array}",
      "x_pred": 12,
      "xs": [
       5,
@@ -172418,7 +172418,7 @@
      "increase"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172500,7 +172500,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172586,7 +172586,7 @@
      "n": 7,
      "prediction": "34009/728",
      "sd_effect": "increase",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 7 & 10 & 12 \\\\ \\hline y & 12 & 26 & 35 & 32\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 47 & 44 & 46\\end{array}\\end{array}",
      "x_pred": 18,
      "xs": [
       3,
@@ -172660,7 +172660,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172742,7 +172742,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172828,7 +172828,7 @@
      "n": 8,
      "prediction": "150922/2031",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 10 & 11 \\\\ \\hline y & 44 & 47 & 61 & 58\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 16 & 18 & 19 \\\\ \\hline y & 60 & 76 & 76 & 79\\end{array}\\end{array}",
      "x_pred": 17,
      "xs": [
       2,
@@ -172904,7 +172904,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -172986,7 +172986,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173072,7 +173072,7 @@
      "n": 8,
      "prediction": "36439/503",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 4 & 5 \\\\ \\hline y & 30 & 43 & 53 & 46\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 94 & 104 & 106\\end{array}\\end{array}",
      "x_pred": 9,
      "xs": [
       1,
@@ -173148,7 +173148,7 @@
      "increase"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173230,7 +173230,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173316,7 +173316,7 @@
      "n": 9,
      "prediction": "244369/3060",
      "sd_effect": "increase",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 8 & 11 \\\\ \\hline y & 26 & 33 & 39 & 52 & 72\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 15 & 17 & 18 \\\\ \\hline y & 70 & 79 & 98 & 94\\end{array}\\end{array}",
      "x_pred": 14,
      "xs": [
       1,
@@ -173394,7 +173394,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173476,7 +173476,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173562,7 +173562,7 @@
      "n": 7,
      "prediction": "611/8",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 9 \\\\ \\hline y & 51 & 55 & 64 & 84\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 10 & 11 & 16 \\\\ \\hline y & 96 & 89 & 118\\end{array}\\end{array}",
      "x_pred": 7,
      "xs": [
       1,
@@ -173636,7 +173636,7 @@
      "stay the same"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173718,7 +173718,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173804,7 +173804,7 @@
      "n": 9,
      "prediction": "6023/145",
      "sd_effect": "stay the same",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 9 & 17 & 20 & 18 & 23\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 6 & 9 & 10 & 13 \\\\ \\hline y & 24 & 40 & 41 & 44\\end{array}\\end{array}",
      "x_pred": 11,
      "xs": [
       1,
@@ -173882,7 +173882,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -173964,7 +173964,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -174050,7 +174050,7 @@
      "n": 8,
      "prediction": "26310/383",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 3 & 4 & 5 \\\\ \\hline y & 32 & 25 & 35 & 38\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 7 & 12 & 13 & 16 \\\\ \\hline y & 44 & 58 & 62 & 73\\end{array}\\end{array}",
      "x_pred": 15,
      "xs": [
       2,
@@ -174126,7 +174126,7 @@
      "decrease"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -174208,7 +174208,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
      "marks": null,
@@ -174294,7 +174294,7 @@
      "n": 10,
      "prediction": "186109/1648",
      "sd_effect": "decrease",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 5 & 6 & 9 & 11 \\\\ \\hline y & 46 & 58 & 67 & 85 & 96\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 103 & 102 & 123 & 128 & 134\\end{array}\\end{array}",
      "x_pred": 15,
      "xs": [
       1,
@@ -174376,7 +174376,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 10 \\\\ \\hline y & 54 & 59 & 62 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 16 & 18 \\\\ \\hline y & 71 & 70 & 94 & 96\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 10 \\\\ \\hline y & 54 & 59 & 62 & 72\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 16 & 18 \\\\ \\hline y & 71 & 70 & 94 & 96\\end{array}\\end{array}",
      "graph_svg": "8c6dcf06004bd9a4",
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -174434,7 +174434,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 10 \\\\ \\hline y & 54 & 59 & 62 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 16 & 18 \\\\ \\hline y & 71 & 70 & 94 & 96\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 10 \\\\ \\hline y & 54 & 59 & 62 & 72\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 16 & 18 \\\\ \\hline y & 71 & 70 & 94 & 96\\end{array}\\end{array}",
      "graph_svg": "8c6dcf06004bd9a4",
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -174494,7 +174494,7 @@
      "prediction": "14135/164",
      "sd_y": 14.394,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 10 \\\\ \\hline y & 54 & 59 & 62 & 72\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 16 & 18 \\\\ \\hline y & 71 & 70 & 94 & 96\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 6 & 7 & 10 \\\\ \\hline y & 54 & 59 & 62 & 72\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 16 & 18 \\\\ \\hline y & 71 & 70 & 94 & 96\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 15,
      "xs": [
@@ -174566,7 +174566,7 @@
      "5"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 4 & 8 & 9 & 11 \\\\ \\hline y & 47 & 50 & 76 & 74 & 90\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 108 & 153 & 136\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 4 & 8 & 9 & 11 \\\\ \\hline y & 47 & 50 & 76 & 74 & 90\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 108 & 153 & 136\\end{array}\\end{array}",
      "graph_svg": "d65c1f476e908f38",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -174625,7 +174625,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 4 & 8 & 9 & 11 \\\\ \\hline y & 47 & 50 & 76 & 74 & 90\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 108 & 153 & 136\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 4 & 8 & 9 & 11 \\\\ \\hline y & 47 & 50 & 76 & 74 & 90\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 108 & 153 & 136\\end{array}\\end{array}",
      "graph_svg": "d65c1f476e908f38",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -174688,7 +174688,7 @@
      "prediction": "126987/2048",
      "sd_y": 33.9051,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 4 & 8 & 9 & 11 \\\\ \\hline y & 47 & 50 & 76 & 74 & 90\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 108 & 153 & 136\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 4 & 8 & 9 & 11 \\\\ \\hline y & 47 & 50 & 76 & 74 & 90\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 16 & 19 \\\\ \\hline y & 100 & 108 & 153 & 136\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 6,
      "xs": [
@@ -174762,7 +174762,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 5 \\\\ \\hline y & 20 & 27 & 40 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 8 & 11 & 14 \\\\ \\hline y & 49 & 60 & 71 & 93\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 16 & 17 & 19 \\\\ \\hline y & 94 & 100 & 105 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 5 & 7 & 8 \\\\ \\hline y & 20 & 27 & 40 & 44 & 49 & 60\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 11 & 14 & 15 & 16 & 17 & 19 \\\\ \\hline y & 71 & 93 & 94 & 100 & 105 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -174820,7 +174820,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 5 \\\\ \\hline y & 20 & 27 & 40 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 8 & 11 & 14 \\\\ \\hline y & 49 & 60 & 71 & 93\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 16 & 17 & 19 \\\\ \\hline y & 94 & 100 & 105 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 5 & 7 & 8 \\\\ \\hline y & 20 & 27 & 40 & 44 & 49 & 60\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 11 & 14 & 15 & 16 & 17 & 19 \\\\ \\hline y & 71 & 93 & 94 & 100 & 105 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -174880,7 +174880,7 @@
      "prediction": "63955/1319",
      "sd_y": 30.9543,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 5 \\\\ \\hline y & 20 & 27 & 40 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 8 & 11 & 14 \\\\ \\hline y & 49 & 60 & 71 & 93\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 16 & 17 & 19 \\\\ \\hline y & 94 & 100 & 105 & 113\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 5 & 7 & 8 \\\\ \\hline y & 20 & 27 & 40 & 44 & 49 & 60\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 11 & 14 & 15 & 16 & 17 & 19 \\\\ \\hline y & 71 & 93 & 94 & 100 & 105 & 113\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 6,
      "xs": [
@@ -174960,7 +174960,7 @@
      "6"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 8 & 9 \\\\ \\hline y & 23 & 32 & 33 & 35\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 11 & 13 & 15 \\\\ \\hline y & 45 & 52 & 57 & 62\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 19 \\\\ \\hline y & 58 & 70 & 70\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 3 & 7 & 8 & 9 & 10 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 45 & 52\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 57 & 62 & 58 & 70 & 70\\end{array}\\end{array}",
      "graph_svg": "397c2b59729873a3",
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -175018,7 +175018,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 8 & 9 \\\\ \\hline y & 23 & 32 & 33 & 35\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 11 & 13 & 15 \\\\ \\hline y & 45 & 52 & 57 & 62\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 19 \\\\ \\hline y & 58 & 70 & 70\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 3 & 7 & 8 & 9 & 10 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 45 & 52\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 57 & 62 & 58 & 70 & 70\\end{array}\\end{array}",
      "graph_svg": "397c2b59729873a3",
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -175078,7 +175078,7 @@
      "prediction": "77679/2812",
      "sd_y": 15.485,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 7 & 8 & 9 \\\\ \\hline y & 23 & 32 & 33 & 35\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 11 & 13 & 15 \\\\ \\hline y & 45 & 52 & 57 & 62\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 17 & 18 & 19 \\\\ \\hline y & 58 & 70 & 70\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 3 & 7 & 8 & 9 & 10 & 11 \\\\ \\hline y & 23 & 32 & 33 & 35 & 45 & 52\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 13 & 15 & 17 & 18 & 19 \\\\ \\hline y & 57 & 62 & 58 & 70 & 70\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 5,
      "xs": [
@@ -175156,7 +175156,7 @@
      "1"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 5 & 6 & 8 \\\\ \\hline y & 24 & 46 & 48 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 12 & 13 \\\\ \\hline y & 55 & 59 & 59 & 65\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 17 & 19 \\\\ \\hline y & 72 & 72 & 87\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 5 & 6 & 8 & 9 & 11 \\\\ \\hline y & 24 & 46 & 48 & 47 & 55 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 13 & 16 & 17 & 19 \\\\ \\hline y & 59 & 65 & 72 & 72 & 87\\end{array}\\end{array}",
      "graph_svg": "d43bb87b5e1583e9",
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -175214,7 +175214,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 5 & 6 & 8 \\\\ \\hline y & 24 & 46 & 48 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 12 & 13 \\\\ \\hline y & 55 & 59 & 59 & 65\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 17 & 19 \\\\ \\hline y & 72 & 72 & 87\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 5 & 6 & 8 & 9 & 11 \\\\ \\hline y & 24 & 46 & 48 & 47 & 55 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 13 & 16 & 17 & 19 \\\\ \\hline y & 59 & 65 & 72 & 72 & 87\\end{array}\\end{array}",
      "graph_svg": "d43bb87b5e1583e9",
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -175274,7 +175274,7 @@
      "prediction": "1117/32",
      "sd_y": 15.9902,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 5 & 6 & 8 \\\\ \\hline y & 24 & 46 & 48 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 12 & 13 \\\\ \\hline y & 55 & 59 & 59 & 65\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 17 & 19 \\\\ \\hline y & 72 & 72 & 87\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 5 & 6 & 8 & 9 & 11 \\\\ \\hline y & 24 & 46 & 48 & 47 & 55 & 59\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 13 & 16 & 17 & 19 \\\\ \\hline y & 59 & 65 & 72 & 72 & 87\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 3,
      "xs": [
@@ -175352,7 +175352,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 5 & 6 & 8 \\\\ \\hline y & 37 & 36 & 48 & 47 & 61\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 11 & 12 & 13 & 18 \\\\ \\hline y & 66 & 60 & 67 & 68 & 82\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 5 & 6 & 8 \\\\ \\hline y & 37 & 36 & 48 & 47 & 61\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 10 & 11 & 12 & 13 & 18 \\\\ \\hline y & 66 & 60 & 67 & 68 & 82\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -175410,7 +175410,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 5 & 6 & 8 \\\\ \\hline y & 37 & 36 & 48 & 47 & 61\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 11 & 12 & 13 & 18 \\\\ \\hline y & 66 & 60 & 67 & 68 & 82\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 5 & 6 & 8 \\\\ \\hline y & 37 & 36 & 48 & 47 & 61\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 10 & 11 & 12 & 13 & 18 \\\\ \\hline y & 66 & 60 & 67 & 68 & 82\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -175470,7 +175470,7 @@
      "prediction": "21626/277",
      "sd_y": 14.0485,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 5 & 6 & 8 \\\\ \\hline y & 37 & 36 & 48 & 47 & 61\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 10 & 11 & 12 & 13 & 18 \\\\ \\hline y & 66 & 60 & 67 & 68 & 82\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 5 & 6 & 8 \\\\ \\hline y & 37 & 36 & 48 & 47 & 61\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 10 & 11 & 12 & 13 & 18 \\\\ \\hline y & 66 & 60 & 67 & 68 & 82\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 16,
      "xs": [
@@ -175546,7 +175546,7 @@
      "1"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 8 & 9 \\\\ \\hline y & 30 & 48 & 59 & 64\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 17 & 19 & 20 \\\\ \\hline y & 85 & 99 & 112 & 116\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 8 & 9 \\\\ \\hline y & 30 & 48 & 59 & 64\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 17 & 19 & 20 \\\\ \\hline y & 85 & 99 & 112 & 116\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -175604,7 +175604,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 8 & 9 \\\\ \\hline y & 30 & 48 & 59 & 64\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 17 & 19 & 20 \\\\ \\hline y & 85 & 99 & 112 & 116\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 8 & 9 \\\\ \\hline y & 30 & 48 & 59 & 64\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 17 & 19 & 20 \\\\ \\hline y & 85 & 99 & 112 & 116\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -175664,7 +175664,7 @@
      "prediction": "12964/155",
      "sd_y": 29.2316,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 8 & 9 \\\\ \\hline y & 30 & 48 & 59 & 64\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 12 & 17 & 19 & 20 \\\\ \\hline y & 85 & 99 & 112 & 116\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 2 & 5 & 8 & 9 \\\\ \\hline y & 30 & 48 & 59 & 64\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 12 & 17 & 19 & 20 \\\\ \\hline y & 85 & 99 & 112 & 116\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 13,
      "xs": [
@@ -175736,7 +175736,7 @@
      "1"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 6 & 8 & 11 \\\\ \\hline y & 45 & 42 & 52 & 56 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 46 & 87 & 87 & 95\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 6 & 8 & 11 \\\\ \\hline y & 45 & 42 & 52 & 56 & 69\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 46 & 87 & 87 & 95\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -175795,7 +175795,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 6 & 8 & 11 \\\\ \\hline y & 45 & 42 & 52 & 56 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 46 & 87 & 87 & 95\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 6 & 8 & 11 \\\\ \\hline y & 45 & 42 & 52 & 56 & 69\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 46 & 87 & 87 & 95\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -175858,7 +175858,7 @@
      "prediction": "66217/1044",
      "sd_y": 19.4936,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 6 & 8 & 11 \\\\ \\hline y & 45 & 42 & 52 & 56 & 69\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 46 & 87 & 87 & 95\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 6 & 8 & 11 \\\\ \\hline y & 45 & 42 & 52 & 56 & 69\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 20 \\\\ \\hline y & 46 & 87 & 87 & 95\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 10,
      "xs": [
@@ -175932,7 +175932,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 4 & 5 & 6 & 10 \\\\ \\hline y & 60 & 34 & 42 & 48 & 63\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 18 & 20 \\\\ \\hline y & 77 & 87 & 91 & 106\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 4 & 5 & 6 & 10 \\\\ \\hline y & 60 & 34 & 42 & 48 & 63\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 18 & 20 \\\\ \\hline y & 77 & 87 & 91 & 106\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -175991,7 +175991,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 4 & 5 & 6 & 10 \\\\ \\hline y & 60 & 34 & 42 & 48 & 63\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 18 & 20 \\\\ \\hline y & 77 & 87 & 91 & 106\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 4 & 5 & 6 & 10 \\\\ \\hline y & 60 & 34 & 42 & 48 & 63\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 18 & 20 \\\\ \\hline y & 77 & 87 & 91 & 106\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -176054,7 +176054,7 @@
      "prediction": "71931/800",
      "sd_y": 22.9352,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 4 & 5 & 6 & 10 \\\\ \\hline y & 60 & 34 & 42 & 48 & 63\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 18 & 20 \\\\ \\hline y & 77 & 87 & 91 & 106\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 4 & 5 & 6 & 10 \\\\ \\hline y & 60 & 34 & 42 & 48 & 63\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 15 & 18 & 20 \\\\ \\hline y & 77 & 87 & 91 & 106\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 17,
      "xs": [
@@ -176128,7 +176128,7 @@
      "3"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 6 & 9 \\\\ \\hline y & 21 & 32 & 29 & 33\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 11 & 12 & 13 \\\\ \\hline y & 39 & 45 & 40 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 18 & 19 & 20 \\\\ \\hline y & 49 & 58 & 55 & 53\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 2 & 5 & 6 & 9 & 10 & 11 \\\\ \\hline y & 21 & 32 & 29 & 33 & 39 & 45\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 12 & 13 & 14 & 18 & 19 & 20 \\\\ \\hline y & 40 & 47 & 49 & 58 & 55 & 53\\end{array}\\end{array}",
      "graph_svg": "e019d1d6ee7c1df2",
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -176186,7 +176186,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 6 & 9 \\\\ \\hline y & 21 & 32 & 29 & 33\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 11 & 12 & 13 \\\\ \\hline y & 39 & 45 & 40 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 18 & 19 & 20 \\\\ \\hline y & 49 & 58 & 55 & 53\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 2 & 5 & 6 & 9 & 10 & 11 \\\\ \\hline y & 21 & 32 & 29 & 33 & 39 & 45\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 12 & 13 & 14 & 18 & 19 & 20 \\\\ \\hline y & 40 & 47 & 49 & 58 & 55 & 53\\end{array}\\end{array}",
      "graph_svg": "e019d1d6ee7c1df2",
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -176246,7 +176246,7 @@
      "prediction": "146537/4211",
      "sd_y": 10.9249,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 5 & 6 & 9 \\\\ \\hline y & 21 & 32 & 29 & 33\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 11 & 12 & 13 \\\\ \\hline y & 39 & 45 & 40 & 47\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 18 & 19 & 20 \\\\ \\hline y & 49 & 58 & 55 & 53\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 2 & 5 & 6 & 9 & 10 & 11 \\\\ \\hline y & 21 & 32 & 29 & 33 & 39 & 45\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 12 & 13 & 14 & 18 & 19 & 20 \\\\ \\hline y & 40 & 47 & 49 & 58 & 55 & 53\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 8,
      "xs": [
@@ -176326,7 +176326,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 37 & 51 & 57 & 79\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 89 & 103 & 111 & 118\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 37 & 51 & 57 & 79\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 89 & 103 & 111 & 118\\end{array}\\end{array}",
      "graph_svg": "5ed225cfa5bb7e51",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -176384,7 +176384,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 37 & 51 & 57 & 79\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 89 & 103 & 111 & 118\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 37 & 51 & 57 & 79\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 89 & 103 & 111 & 118\\end{array}\\end{array}",
      "graph_svg": "5ed225cfa5bb7e51",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -176444,7 +176444,7 @@
      "prediction": "31118/453",
      "sd_y": 29.9671,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 3 & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 37 & 51 & 57 & 79\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 89 & 103 & 111 & 118\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 3 & 4 & 7 & 8 & 11 \\\\ \\hline y & 35 & 37 & 51 & 57 & 79\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 15 & 17 & 18 & 19 \\\\ \\hline y & 89 & 103 & 111 & 118\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 10,
      "xs": [
@@ -176518,7 +176518,7 @@
      "6"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 5 & 6 & 7 \\\\ \\hline y & 39 & 39 & 45 & 50\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 13 & 17 & 20 \\\\ \\hline y & 12 & 66 & 75 & 95\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 5 & 6 & 7 \\\\ \\hline y & 39 & 39 & 45 & 50\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 13 & 17 & 20 \\\\ \\hline y & 12 & 66 & 75 & 95\\end{array}\\end{array}",
      "graph_svg": "333380ad7921e4da",
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -176577,7 +176577,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 5 & 6 & 7 \\\\ \\hline y & 39 & 39 & 45 & 50\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 13 & 17 & 20 \\\\ \\hline y & 12 & 66 & 75 & 95\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 5 & 6 & 7 \\\\ \\hline y & 39 & 39 & 45 & 50\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 13 & 17 & 20 \\\\ \\hline y & 12 & 66 & 75 & 95\\end{array}\\end{array}",
      "graph_svg": "333380ad7921e4da",
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -176640,7 +176640,7 @@
      "prediction": "34081/653",
      "sd_y": 23.8796,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 5 & 6 & 7 \\\\ \\hline y & 39 & 39 & 45 & 50\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 13 & 17 & 20 \\\\ \\hline y & 12 & 66 & 75 & 95\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 5 & 6 & 7 \\\\ \\hline y & 39 & 39 & 45 & 50\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 13 & 17 & 20 \\\\ \\hline y & 12 & 66 & 75 & 95\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 10,
      "xs": [
@@ -176712,7 +176712,7 @@
      "5"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 5 & 6 \\\\ \\hline y & 38 & 32 & 38 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 12 & 16 & 20 \\\\ \\hline y & 48 & 58 & 65 & 70\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 5 & 6 \\\\ \\hline y & 38 & 32 & 38 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 12 & 16 & 20 \\\\ \\hline y & 48 & 58 & 65 & 70\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -176770,7 +176770,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 5 & 6 \\\\ \\hline y & 38 & 32 & 38 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 12 & 16 & 20 \\\\ \\hline y & 48 & 58 & 65 & 70\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 5 & 6 \\\\ \\hline y & 38 & 32 & 38 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 12 & 16 & 20 \\\\ \\hline y & 48 & 58 & 65 & 70\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -176830,7 +176830,7 @@
      "prediction": "23077/352",
      "sd_y": 12.9174,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 5 & 6 \\\\ \\hline y & 38 & 32 & 38 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 12 & 16 & 20 \\\\ \\hline y & 48 & 58 & 65 & 70\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 5 & 6 \\\\ \\hline y & 38 & 32 & 38 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 12 & 16 & 20 \\\\ \\hline y & 48 & 58 & 65 & 70\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 17,
      "xs": [
@@ -176902,7 +176902,7 @@
      "6"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 24 & 29 & 33 & 38 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 13 & 15 \\\\ \\hline y & 44 & 7 & 63 & 69\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 24 & 29 & 33 & 38 & 38\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 11 & 13 & 15 \\\\ \\hline y & 44 & 7 & 63 & 69\\end{array}\\end{array}",
      "graph_svg": "092b81a21d018cd4",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -176961,7 +176961,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 24 & 29 & 33 & 38 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 13 & 15 \\\\ \\hline y & 44 & 7 & 63 & 69\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 24 & 29 & 33 & 38 & 38\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 11 & 13 & 15 \\\\ \\hline y & 44 & 7 & 63 & 69\\end{array}\\end{array}",
      "graph_svg": "092b81a21d018cd4",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -177024,7 +177024,7 @@
      "prediction": "44890/847",
      "sd_y": 17.901,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 24 & 29 & 33 & 38 & 38\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 13 & 15 \\\\ \\hline y & 44 & 7 & 63 & 69\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 7 \\\\ \\hline y & 24 & 29 & 33 & 38 & 38\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 11 & 13 & 15 \\\\ \\hline y & 44 & 7 & 63 & 69\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 14,
      "xs": [
@@ -177098,7 +177098,7 @@
      "1"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 7 & 8 & 9 & 10 & 13 \\\\ \\hline y & 49 & 47 & 59 & 24 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 67 & 74 & 74 & 81\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 7 & 8 & 9 & 10 & 13 \\\\ \\hline y & 49 & 47 & 59 & 24 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 67 & 74 & 74 & 81\\end{array}\\end{array}",
      "graph_svg": "540835b38f25cb23",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -177157,7 +177157,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 7 & 8 & 9 & 10 & 13 \\\\ \\hline y & 49 & 47 & 59 & 24 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 67 & 74 & 74 & 81\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 7 & 8 & 9 & 10 & 13 \\\\ \\hline y & 49 & 47 & 59 & 24 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 67 & 74 & 74 & 81\\end{array}\\end{array}",
      "graph_svg": "540835b38f25cb23",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -177220,7 +177220,7 @@
      "prediction": "50633/658",
      "sd_y": 16.5529,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 7 & 8 & 9 & 10 & 13 \\\\ \\hline y & 49 & 47 & 59 & 24 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 67 & 74 & 74 & 81\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 7 & 8 & 9 & 10 & 13 \\\\ \\hline y & 49 & 47 & 59 & 24 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 15 & 16 & 20 \\\\ \\hline y & 67 & 74 & 74 & 81\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 18,
      "xs": [
@@ -177294,7 +177294,7 @@
      "5"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 8 \\\\ \\hline y & 15 & 23 & 33 & 32 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 55 & 59 & 63 & 74\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 8 \\\\ \\hline y & 15 & 23 & 33 & 32 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 55 & 59 & 63 & 74\\end{array}\\end{array}",
      "graph_svg": "4948ccd9d1909804",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -177352,7 +177352,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 8 \\\\ \\hline y & 15 & 23 & 33 & 32 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 55 & 59 & 63 & 74\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 8 \\\\ \\hline y & 15 & 23 & 33 & 32 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 55 & 59 & 63 & 74\\end{array}\\end{array}",
      "graph_svg": "4948ccd9d1909804",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -177412,7 +177412,7 @@
      "prediction": "15319/332",
      "sd_y": 18.7188,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 8 \\\\ \\hline y & 15 & 23 & 33 & 32 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 55 & 59 & 63 & 74\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 6 & 8 \\\\ \\hline y & 15 & 23 & 33 & 32 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 11 & 12 & 15 & 17 \\\\ \\hline y & 55 & 59 & 63 & 74\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 9,
      "xs": [
@@ -177486,7 +177486,7 @@
      "5"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 6 & 7 & 10 & 12 \\\\ \\hline y & 38 & 58 & 24 & 72 & 75\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 17 & 18 & 19 \\\\ \\hline y & 92 & 100 & 106 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 6 & 7 & 10 & 12 \\\\ \\hline y & 38 & 58 & 24 & 72 & 75\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 17 & 18 & 19 \\\\ \\hline y & 92 & 100 & 106 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -177545,7 +177545,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 6 & 7 & 10 & 12 \\\\ \\hline y & 38 & 58 & 24 & 72 & 75\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 17 & 18 & 19 \\\\ \\hline y & 92 & 100 & 106 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 6 & 7 & 10 & 12 \\\\ \\hline y & 38 & 58 & 24 & 72 & 75\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 17 & 18 & 19 \\\\ \\hline y & 92 & 100 & 106 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -177608,7 +177608,7 @@
      "prediction": "16011/278",
      "sd_y": 29.0325,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 6 & 7 & 10 & 12 \\\\ \\hline y & 38 & 58 & 24 & 72 & 75\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 17 & 18 & 19 \\\\ \\hline y & 92 & 100 & 106 & 113\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 6 & 7 & 10 & 12 \\\\ \\hline y & 38 & 58 & 24 & 72 & 75\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 17 & 18 & 19 \\\\ \\hline y & 92 & 100 & 106 & 113\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 8,
      "xs": [
@@ -177682,7 +177682,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 5 & 6 \\\\ \\hline y & 29 & 79 & 38 & 31\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 11 & 14 & 15 \\\\ \\hline y & 32 & 48 & 48 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 18 & 19 & 20 \\\\ \\hline y & 65 & 63 & 68\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 2 & 3 & 5 & 6 & 7 & 11 \\\\ \\hline y & 29 & 79 & 38 & 31 & 32 & 48\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 48 & 55 & 65 & 63 & 68\\end{array}\\end{array}",
      "graph_svg": "4948ccd9d1909804",
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -177741,7 +177741,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 5 & 6 \\\\ \\hline y & 29 & 79 & 38 & 31\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 11 & 14 & 15 \\\\ \\hline y & 32 & 48 & 48 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 18 & 19 & 20 \\\\ \\hline y & 65 & 63 & 68\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 2 & 3 & 5 & 6 & 7 & 11 \\\\ \\hline y & 29 & 79 & 38 & 31 & 32 & 48\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 48 & 55 & 65 & 63 & 68\\end{array}\\end{array}",
      "graph_svg": "4948ccd9d1909804",
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -177804,7 +177804,7 @@
      "prediction": "126062/2425",
      "sd_y": 16.1209,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 2 & 3 & 5 & 6 \\\\ \\hline y & 29 & 79 & 38 & 31\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 11 & 14 & 15 \\\\ \\hline y & 32 & 48 & 48 & 55\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 18 & 19 & 20 \\\\ \\hline y & 65 & 63 & 68\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 2 & 3 & 5 & 6 & 7 & 11 \\\\ \\hline y & 29 & 79 & 38 & 31 & 32 & 48\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 18 & 19 & 20 \\\\ \\hline y & 48 & 55 & 65 & 63 & 68\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 12,
      "xs": [
@@ -177882,7 +177882,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 7 \\\\ \\hline y & 21 & 18 & 41 & 52\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 14 & 15 \\\\ \\hline y & 68 & 75 & 85 & 94\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 18 & 20 \\\\ \\hline y & 137 & 102 & 109\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 5 & 7 & 10 & 13 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68 & 75\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 16 & 18 & 20 \\\\ \\hline y & 85 & 94 & 137 & 102 & 109\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -177941,7 +177941,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 7 \\\\ \\hline y & 21 & 18 & 41 & 52\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 14 & 15 \\\\ \\hline y & 68 & 75 & 85 & 94\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 18 & 20 \\\\ \\hline y & 137 & 102 & 109\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 5 & 7 & 10 & 13 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68 & 75\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 16 & 18 & 20 \\\\ \\hline y & 85 & 94 & 137 & 102 & 109\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -178004,7 +178004,7 @@
      "prediction": "14607/418",
      "sd_y": 35.7274,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 5 & 7 \\\\ \\hline y & 21 & 18 & 41 & 52\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 14 & 15 \\\\ \\hline y & 68 & 75 & 85 & 94\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 18 & 20 \\\\ \\hline y & 137 & 102 & 109\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 5 & 7 & 10 & 13 \\\\ \\hline y & 21 & 18 & 41 & 52 & 68 & 75\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 14 & 15 & 16 & 18 & 20 \\\\ \\hline y & 85 & 94 & 137 & 102 & 109\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 4,
      "xs": [
@@ -178082,7 +178082,7 @@
      "3"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 8 \\\\ \\hline y & 33 & 33 & 50 & 22 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 66 & 78 & 80 & 78\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 8 \\\\ \\hline y & 33 & 33 & 50 & 22 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 66 & 78 & 80 & 78\\end{array}\\end{array}",
      "graph_svg": "540835b38f25cb23",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -178141,7 +178141,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 8 \\\\ \\hline y & 33 & 33 & 50 & 22 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 66 & 78 & 80 & 78\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 8 \\\\ \\hline y & 33 & 33 & 50 & 22 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 66 & 78 & 80 & 78\\end{array}\\end{array}",
      "graph_svg": "540835b38f25cb23",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -178204,7 +178204,7 @@
      "prediction": "25255/328",
      "sd_y": 20.8173,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 8 \\\\ \\hline y & 33 & 33 & 50 & 22 & 59\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 66 & 78 & 80 & 78\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 5 & 7 & 8 \\\\ \\hline y & 33 & 33 & 50 & 22 & 59\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 14 & 15 & 18 \\\\ \\hline y & 66 & 78 & 80 & 78\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 16,
      "xs": [
@@ -178278,7 +178278,7 @@
      "7"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 7 \\\\ \\hline y & 27 & 37 & 46 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 10 & 12 & 14 \\\\ \\hline y & 65 & 69 & 78 & 89\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 85 & 103 & 115\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 3 & 5 & 6 & 7 & 9 & 10 \\\\ \\hline y & 27 & 37 & 46 & 45 & 65 & 69\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 15 & 17 & 20 \\\\ \\hline y & 78 & 89 & 85 & 103 & 115\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -178336,7 +178336,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 7 \\\\ \\hline y & 27 & 37 & 46 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 10 & 12 & 14 \\\\ \\hline y & 65 & 69 & 78 & 89\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 85 & 103 & 115\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 3 & 5 & 6 & 7 & 9 & 10 \\\\ \\hline y & 27 & 37 & 46 & 45 & 65 & 69\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 15 & 17 & 20 \\\\ \\hline y & 78 & 89 & 85 & 103 & 115\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -178396,7 +178396,7 @@
      "prediction": "53939/1585",
      "sd_y": 26.8294,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 5 & 6 & 7 \\\\ \\hline y & 27 & 37 & 46 & 45\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 10 & 12 & 14 \\\\ \\hline y & 65 & 69 & 78 & 89\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 15 & 17 & 20 \\\\ \\hline y & 85 & 103 & 115\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 3 & 5 & 6 & 7 & 9 & 10 \\\\ \\hline y & 27 & 37 & 46 & 45 & 65 & 69\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 15 & 17 & 20 \\\\ \\hline y & 78 & 89 & 85 & 103 & 115\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 4,
      "xs": [
@@ -178474,7 +178474,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 39\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 17 & 18 & 20 \\\\ \\hline y & 77 & 104 & 103 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 39\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 17 & 18 & 20 \\\\ \\hline y & 77 & 104 & 103 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -178533,7 +178533,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 39\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 17 & 18 & 20 \\\\ \\hline y & 77 & 104 & 103 & 113\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 39\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 17 & 18 & 20 \\\\ \\hline y & 77 & 104 & 103 & 113\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -178596,7 +178596,7 @@
      "prediction": "7821/91",
      "sd_y": 29.77,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 39\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 17 & 18 & 20 \\\\ \\hline y & 77 & 104 & 103 & 113\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccc}x & 5 & 6 & 8 & 11 \\\\ \\hline y & 38 & 42 & 56 & 39\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 13 & 17 & 18 & 20 \\\\ \\hline y & 77 & 104 & 103 & 113\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 15,
      "xs": [
@@ -178668,7 +178668,7 @@
      "9"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 4 \\\\ \\hline y & 17 & 19 & 27 & 30\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 8 & 10 & 12 \\\\ \\hline y & 40 & 49 & 49 & 61\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 19 & 20 \\\\ \\hline y & 60 & 69 & 46 & 98\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 4 & 7 & 8 \\\\ \\hline y & 17 & 19 & 27 & 30 & 40 & 49\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 10 & 12 & 13 & 15 & 19 & 20 \\\\ \\hline y & 49 & 61 & 60 & 69 & 46 & 98\\end{array}\\end{array}",
      "graph_svg": "8c6dcf06004bd9a4",
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -178727,7 +178727,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 4 \\\\ \\hline y & 17 & 19 & 27 & 30\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 8 & 10 & 12 \\\\ \\hline y & 40 & 49 & 49 & 61\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 19 & 20 \\\\ \\hline y & 60 & 69 & 46 & 98\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 4 & 7 & 8 \\\\ \\hline y & 17 & 19 & 27 & 30 & 40 & 49\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 10 & 12 & 13 & 15 & 19 & 20 \\\\ \\hline y & 49 & 61 & 60 & 69 & 46 & 98\\end{array}\\end{array}",
      "graph_svg": "8c6dcf06004bd9a4",
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -178790,7 +178790,7 @@
      "prediction": "1039/17",
      "sd_y": 22.1377,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 4 \\\\ \\hline y & 17 & 19 & 27 & 30\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 7 & 8 & 10 & 12 \\\\ \\hline y & 40 & 49 & 49 & 61\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 19 & 20 \\\\ \\hline y & 60 & 69 & 46 & 98\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 4 & 7 & 8 \\\\ \\hline y & 17 & 19 & 27 & 30 & 40 & 49\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 10 & 12 & 13 & 15 & 19 & 20 \\\\ \\hline y & 49 & 61 & 60 & 69 & 46 & 98\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 14,
      "xs": [
@@ -178870,7 +178870,7 @@
      "1"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 10 & 11 & 12 \\\\ \\hline y & 44 & 47 & 16 & 58 & 60\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 18 & 19 \\\\ \\hline y & 72 & 72 & 77 & 79\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 5 & 10 & 11 & 12 \\\\ \\hline y & 44 & 47 & 16 & 58 & 60\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 16 & 18 & 19 \\\\ \\hline y & 72 & 72 & 77 & 79\\end{array}\\end{array}",
      "graph_svg": "ac686f8104337bc4",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -178929,7 +178929,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 10 & 11 & 12 \\\\ \\hline y & 44 & 47 & 16 & 58 & 60\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 18 & 19 \\\\ \\hline y & 72 & 72 & 77 & 79\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 5 & 10 & 11 & 12 \\\\ \\hline y & 44 & 47 & 16 & 58 & 60\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 16 & 18 & 19 \\\\ \\hline y & 72 & 72 & 77 & 79\\end{array}\\end{array}",
      "graph_svg": "ac686f8104337bc4",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -178992,7 +178992,7 @@
      "prediction": "90027/2330",
      "sd_y": 19.0846,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 5 & 10 & 11 & 12 \\\\ \\hline y & 44 & 47 & 16 & 58 & 60\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 18 & 19 \\\\ \\hline y & 72 & 72 & 77 & 79\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 5 & 10 & 11 & 12 \\\\ \\hline y & 44 & 47 & 16 & 58 & 60\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 14 & 16 & 18 & 19 \\\\ \\hline y & 72 & 72 & 77 & 79\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 4,
      "xs": [
@@ -179066,7 +179066,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 5 & 7 \\\\ \\hline y & 45 & 37 & 48 & 57 & 65\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 85 & 101 & 95\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 5 & 7 \\\\ \\hline y & 45 & 37 & 48 & 57 & 65\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 85 & 101 & 95\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -179124,7 +179124,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 5 & 7 \\\\ \\hline y & 45 & 37 & 48 & 57 & 65\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 85 & 101 & 95\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 5 & 7 \\\\ \\hline y & 45 & 37 & 48 & 57 & 65\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 85 & 101 & 95\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -179184,7 +179184,7 @@
      "prediction": "40391/569",
      "sd_y": 21.4999,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 5 & 7 \\\\ \\hline y & 45 & 37 & 48 & 57 & 65\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 85 & 101 & 95\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 5 & 7 \\\\ \\hline y & 45 & 37 & 48 & 57 & 65\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 10 & 13 & 15 & 16 \\\\ \\hline y & 74 & 85 & 101 & 95\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 9,
      "xs": [
@@ -179258,7 +179258,7 @@
      "3"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 4 \\\\ \\hline y & 39 & 47 & 54 & 52\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 11 & 12 \\\\ \\hline y & 70 & 79 & 86 & 102\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 18 \\\\ \\hline y & 99 & 112 & 120 & 123\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 4 & 6 & 9 \\\\ \\hline y & 39 & 47 & 54 & 52 & 70 & 79\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 11 & 12 & 13 & 15 & 17 & 18 \\\\ \\hline y & 86 & 102 & 99 & 112 & 120 & 123\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -179316,7 +179316,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 4 \\\\ \\hline y & 39 & 47 & 54 & 52\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 11 & 12 \\\\ \\hline y & 70 & 79 & 86 & 102\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 18 \\\\ \\hline y & 99 & 112 & 120 & 123\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 4 & 6 & 9 \\\\ \\hline y & 39 & 47 & 54 & 52 & 70 & 79\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 11 & 12 & 13 & 15 & 17 & 18 \\\\ \\hline y & 86 & 102 & 99 & 112 & 120 & 123\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -179376,7 +179376,7 @@
      "prediction": "31893/523",
      "sd_y": 28.3445,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 4 \\\\ \\hline y & 39 & 47 & 54 & 52\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 6 & 9 & 11 & 12 \\\\ \\hline y & 70 & 79 & 86 & 102\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 13 & 15 & 17 & 18 \\\\ \\hline y & 99 & 112 & 120 & 123\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 4 & 6 & 9 \\\\ \\hline y & 39 & 47 & 54 & 52 & 70 & 79\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 11 & 12 & 13 & 15 & 17 & 18 \\\\ \\hline y & 86 & 102 & 99 & 112 & 120 & 123\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 5,
      "xs": [
@@ -179456,7 +179456,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 6 \\\\ \\hline y & 35 & 30 & 42 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 8 & 9 & 10 & 11 \\\\ \\hline y & 59 & 63 & 69 & 64\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 78 & 92 & 103 & 110\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 6 & 8 & 9 \\\\ \\hline y & 35 & 30 & 42 & 49 & 59 & 63\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 10 & 11 & 14 & 16 & 19 & 20 \\\\ \\hline y & 69 & 64 & 78 & 92 & 103 & 110\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -179514,7 +179514,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 6 \\\\ \\hline y & 35 & 30 & 42 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 8 & 9 & 10 & 11 \\\\ \\hline y & 59 & 63 & 69 & 64\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 78 & 92 & 103 & 110\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 6 & 8 & 9 \\\\ \\hline y & 35 & 30 & 42 & 49 & 59 & 63\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 10 & 11 & 14 & 16 & 19 & 20 \\\\ \\hline y & 69 & 64 & 78 & 92 & 103 & 110\\end{array}\\end{array}",
      "graph_svg": "8879b99ca20358be",
      "instruction": "A supermarket recorded, for each of 12 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below; a grid is provided if you wish to draw a scatter plot.",
      "marks": null,
@@ -179574,7 +179574,7 @@
      "prediction": "401319/5387",
      "sd_y": 24.6942,
      "show": "grid",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 2 & 3 & 6 \\\\ \\hline y & 35 & 30 & 42 & 49\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 8 & 9 & 10 & 11 \\\\ \\hline y & 59 & 63 & 69 & 64\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 14 & 16 & 19 & 20 \\\\ \\hline y & 78 & 92 & 103 & 110\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 2 & 3 & 6 & 8 & 9 \\\\ \\hline y & 35 & 30 & 42 & 49 & 59 & 63\\end{array} \\\\[3ex] \\begin{array}{c|cccccc}x & 10 & 11 & 14 & 16 & 19 & 20 \\\\ \\hline y & 69 & 64 & 78 & 92 & 103 & 110\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 12,
      "xs": [
@@ -179654,7 +179654,7 @@
      "6"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 14 & 16 & 13 & 17 & 17\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 6 & 9 & 10 & 13 & 16 \\\\ \\hline y & 26 & 30 & 26 & 41 & 39\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 14 & 16 & 13 & 17 & 17\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 6 & 9 & 10 & 13 & 16 \\\\ \\hline y & 26 & 30 & 26 & 41 & 39\\end{array}\\end{array}",
      "graph_svg": "05ae86856b6eac1e",
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -179712,7 +179712,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 14 & 16 & 13 & 17 & 17\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 6 & 9 & 10 & 13 & 16 \\\\ \\hline y & 26 & 30 & 26 & 41 & 39\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 14 & 16 & 13 & 17 & 17\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 6 & 9 & 10 & 13 & 16 \\\\ \\hline y & 26 & 30 & 26 & 41 & 39\\end{array}\\end{array}",
      "graph_svg": "05ae86856b6eac1e",
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -179772,7 +179772,7 @@
      "prediction": "57546/2209",
      "sd_y": 9.7,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 14 & 16 & 13 & 17 & 17\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 6 & 9 & 10 & 13 & 16 \\\\ \\hline y & 26 & 30 & 26 & 41 & 39\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 3 & 4 & 5 \\\\ \\hline y & 14 & 16 & 13 & 17 & 17\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 6 & 9 & 10 & 13 & 16 \\\\ \\hline y & 26 & 30 & 26 & 41 & 39\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 8,
      "xs": [
@@ -179848,7 +179848,7 @@
      "1"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 4 & 5 & 7 \\\\ \\hline y & 32 & 25 & 35 & 38 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 12 & 13 & 16 \\\\ \\hline y & 49 & 59 & 64 & 67\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 4 & 5 & 7 \\\\ \\hline y & 32 & 25 & 35 & 38 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 12 & 13 & 16 \\\\ \\hline y & 49 & 59 & 64 & 67\\end{array}\\end{array}",
      "graph_svg": "c39b2fa66a7ff4a2",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -179906,7 +179906,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 4 & 5 & 7 \\\\ \\hline y & 32 & 25 & 35 & 38 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 12 & 13 & 16 \\\\ \\hline y & 49 & 59 & 64 & 67\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 4 & 5 & 7 \\\\ \\hline y & 32 & 25 & 35 & 38 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 12 & 13 & 16 \\\\ \\hline y & 49 & 59 & 64 & 67\\end{array}\\end{array}",
      "graph_svg": "c39b2fa66a7ff4a2",
      "instruction": "A supermarket recorded, for each of 9 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table and the scatter plot below.",
      "marks": null,
@@ -179966,7 +179966,7 @@
      "prediction": "111117/1736",
      "sd_y": 14.0194,
      "show": "plot",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|ccccc}x & 2 & 3 & 4 & 5 & 7 \\\\ \\hline y & 32 & 25 & 35 & 38 & 44\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 12 & 13 & 16 \\\\ \\hline y & 49 & 59 & 64 & 67\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 2 & 3 & 4 & 5 & 7 \\\\ \\hline y & 32 & 25 & 35 & 38 & 44\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 9 & 12 & 13 & 16 \\\\ \\hline y & 49 & 59 & 64 & 67\\end{array}\\end{array}",
      "variant": "ro-none",
      "x_pred": 14,
      "xs": [
@@ -180040,7 +180040,7 @@
      "2"
     ],
     "card": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 5 & 6 & 8 \\\\ \\hline y & 24 & 33 & 37 & 2\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 12 & 14 \\\\ \\hline y & 43 & 42 & 40 & 53\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 18 & 20 \\\\ \\hline y & 53 & 61 & 60\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 5 & 6 & 8 & 9 & 11 \\\\ \\hline y & 24 & 33 & 37 & 2 & 43 & 42\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 40 & 53 & 53 & 61 & 60\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -180099,7 +180099,7 @@
      "worked_steps": []
     },
     "card_short": {
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 5 & 6 & 8 \\\\ \\hline y & 24 & 33 & 37 & 2\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 12 & 14 \\\\ \\hline y & 43 & 42 & 40 & 53\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 18 & 20 \\\\ \\hline y & 53 & 61 & 60\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 5 & 6 & 8 & 9 & 11 \\\\ \\hline y & 24 & 33 & 37 & 2 & 43 & 42\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 40 & 53 & 53 & 61 & 60\\end{array}\\end{array}",
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 11 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it. The data are shown in the table below.",
      "marks": null,
@@ -180162,7 +180162,7 @@
      "prediction": "50633/932",
      "sd_y": 16.3601,
      "show": "table",
-     "table_latex": "\\begin{gathered}\\begin{array}{c|cccc}x & 1 & 5 & 6 & 8 \\\\ \\hline y & 24 & 33 & 37 & 2\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 9 & 11 & 12 & 14 \\\\ \\hline y & 43 & 42 & 40 & 53\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 16 & 18 & 20 \\\\ \\hline y & 53 & 61 & 60\\end{array}\\end{gathered}",
+     "table_latex": "\\begin{array}{l}\\begin{array}{c|cccccc}x & 1 & 5 & 6 & 8 & 9 & 11 \\\\ \\hline y & 24 & 33 & 37 & 2 & 43 & 42\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 12 & 14 & 16 & 18 & 20 \\\\ \\hline y & 40 & 53 & 53 & 61 & 60\\end{array}\\end{array}",
      "variant": "ro-one",
      "x_pred": 17,
      "xs": [
@@ -234490,7 +234490,7 @@
     },
     {
      "auto_marks": null,
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 4 & 8 & 14 & 16 \\\\ \\hline y & 56 & 73 & 91 & 105\\end{array} \\\\[1.5ex] \\begin{array}{c|cccc}x & 17 & 18 & 19 & 20 \\\\ \\hline y & 110 & 106 & 116 & 114\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 8 & 14 & 16 \\\\ \\hline y & 56 & 73 & 91 & 105\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 17 & 18 & 19 & 20 \\\\ \\hline y & 110 & 106 & 116 & 114\\end{array}\\end{array}",
      "generated": true,
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
@@ -235475,7 +235475,7 @@
     },
     {
      "auto_marks": null,
-     "display_math": "\\begin{gathered}\\begin{array}{c|cccc}x & 3 & 4 & 6 & 7 \\\\ \\hline y & 23 & 30 & 26 & 32\\end{array} \\\\[1.5ex] \\begin{array}{c|ccc}x & 8 & 11 & 14 \\\\ \\hline y & 43 & 42 & 51\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 6 & 7 \\\\ \\hline y & 23 & 30 & 26 & 32\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 8 & 11 & 14 \\\\ \\hline y & 43 & 42 & 51\\end{array}\\end{array}",
      "generated": true,
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
@@ -236460,7 +236460,7 @@
     },
     {
      "auto_marks": null,
-     "display_math": "\\begin{gathered}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 7 & 11 \\\\ \\hline y & 34 & 49 & 55 & 75 & 94\\end{array} \\\\[1.5ex] \\begin{array}{c|ccccc}x & 15 & 16 & 18 & 19 & 20 \\\\ \\hline y & 107 & 114 & 129 & 128 & 129\\end{array}\\end{gathered}",
+     "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 7 & 11 \\\\ \\hline y & 34 & 49 & 55 & 75 & 94\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 15 & 16 & 18 & 19 & 20 \\\\ \\hline y & 107 & 114 & 129 & 128 & 129\\end{array}\\end{array}",
      "generated": true,
      "graph_svg": null,
      "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
