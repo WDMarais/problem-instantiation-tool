@@ -38,11 +38,11 @@ Anchor: 2026 May/June P2 Q1 (10).
 
 from __future__ import annotations
 
-import math
 import random
 
 import sympy
 
+from content.problems.regression_line import xy_table_latex
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 CLEAN = 12  # minutes: every point of clean data lies this near its leave-one-out line
@@ -67,22 +67,6 @@ def loo_residuals(xs: list[int], ys: list[int]) -> list[float]:
         a, b = fit(xs[:i] + xs[i + 1 :], ys[:i] + ys[i + 1 :])
         out.append(float(ys[i] - (a + b * xs[i])))
     return out
-
-
-def _table_latex(xs: list[int], ys: list[int]) -> str:
-    # stacked blocks of at most 5 pairs, as regression_line's (A5 column width)
-    n = len(xs)
-    size = math.ceil(n / math.ceil(n / 5))
-    tables = []
-    for i in range(0, n, size):
-        cx, cy = xs[i : i + size], ys[i : i + size]
-        tables.append(
-            r"\begin{array}{c|" + "c" * len(cx) + "}"
-            rf"x & {' & '.join(map(str, cx))} \\ \hline "
-            rf"y & {' & '.join(map(str, cy))}"
-            r"\end{array}"
-        )
-    return r"\begin{gathered}" + r" \\[1.5ex] ".join(tables) + r"\end{gathered}"
 
 
 def _draw(rng: random.Random) -> tuple[list[int], list[int], int | None]:
@@ -146,7 +130,7 @@ def _gen(rng: random.Random) -> dict:
         "x_pred": x_pred,
         "direction": direction,
         "show": rng.choice(SHOWS),
-        "table_latex": _table_latex(xs, ys),
+        "table_latex": xy_table_latex(xs, ys),
         "gradient": b,  # exact rational
         "intercept": a,  # exact rational
         "prediction": a + b * x_pred,  # exact rational
