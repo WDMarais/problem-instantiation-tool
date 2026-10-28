@@ -205,7 +205,7 @@ def test_template_builds_seven_parts_and_is_registered():
 
 
 def test_the_one_mark_part_is_on_papers_only():
-    from worksheets.paper import DRAFT_PAPERS, build_paper
+    from worksheets.paper import DRAFT_PAPERS, PAPERS, build_paper
     from worksheets.templates.calculus import template_cubic_graph_analysis
 
     p = _eng().instantiate(cubic_graph_analysis.id, seed=2).params
@@ -214,7 +214,7 @@ def test_the_one_mark_part_is_on_papers_only():
     (alias,) = card.paper_parts
     assert (alias.part, alias.marks, alias.auto_marks) == ("stationary_x", 1, 1)
     # 2026 May/June 7.3.1 picks it; 2024 Nov 9.2 keeps the two-mark part
-    rows = build_paper(DRAFT_PAPERS["2026_mj_p1"], seed=4)
+    rows = build_paper(PAPERS["2026_mj_p1"], seed=4)
     q73 = [rs for rs in rows if rs.slot.number.startswith("7.3")]
     assert [(rs.slot.number, rs.slot.marks) for rs in q73] == [
         ("7.3", 0),
