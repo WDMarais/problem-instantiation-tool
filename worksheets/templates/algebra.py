@@ -731,6 +731,7 @@ def template_surd_identity_coefficients(
             rf"If $p$ and $a$ are integers and the following is true, determine the "
             rf"value of ${p['combo']}$."
         ),
-        display_math=rf"{lhs} = {rhs}",
+        # two lines, "= rhs" under the left side: one overran an A5 print column
+        display_math=rf"\begin{{aligned}}&{lhs}\\ &\quad= {rhs}\end{{aligned}}",
         worked_steps=steps,
     )

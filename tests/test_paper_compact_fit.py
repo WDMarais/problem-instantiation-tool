@@ -25,6 +25,7 @@ from worksheets.paper import (
     _COMPACT_MARGINS_MM,
     _COMPACT_PAGE_WIDTH_MM,
     _PAPER_CSS,
+    DRAFT_PAPERS,
     PAPERS,
     _compact_print_css,
     _html_document,
@@ -119,11 +120,14 @@ def _overflows(tmp_path, body: str, compact_css: str) -> list[str]:
 
 
 @_needs_tools
-@pytest.mark.parametrize("paper", ["2025_mj_p1", "2025_mj_p2"])
-# P2 seeds 4, 5 and 58 draw three-factor 5.2 quotients, the widest seen
-@pytest.mark.parametrize("seed", [1, 4, 5, 58])
+@pytest.mark.parametrize(
+    "paper", ["2025_mj_p1", "2025_mj_p2", "2026_mj_p1", "2026_mj_p2"]
+)
+# 2025 P2 seeds 4, 5 and 58 draw three-factor 5.2 quotients, the widest seen; on
+# 2026 P1 seeds 4, 5 and 141 drew the widest stems, 12 and 141 on 2026 P2
+@pytest.mark.parametrize("seed", [1, 4, 5, 12, 58, 141])
 def test_compact_student_copy_fits_the_a5_column(tmp_path, paper, seed):
-    spec = PAPERS[paper]
+    spec = {**PAPERS, **DRAFT_PAPERS}[paper]
     body = _paper_body(spec, build_paper(spec, seed=seed), seed=seed)
     hits = _overflows(tmp_path, body, _compact_print_css(seed))
     assert hits == [], f"wider than the {_COLUMN_MM}mm column: {hits}"

@@ -614,27 +614,26 @@ def template_three_event_venn(params: dict, detail: str = "full") -> ProblemCard
     stem for the student to fill in."""
     p = params
     n = p["n_total"]
+    # the clues are a prose list, which wraps: as one display block of \text lines
+    # they overran an A5 print column by 37 mm
     clues = [
-        r"\text{At least one person takes part in none of the three.}",
-        rf"P(A \text{{ and }} B \text{{ and }} C) = {_dfrac(p['p_abc'])}",
-        rf"\text{{{_people(p['n_bc'])} part in B and C.}}",
-        rf"\text{{{_people(p['ab_only'])} part in A and B but not C.}}",
-        rf"\text{{{_people(p['n_b'])} part in B.}}",
-        r"\text{Nobody takes part in A and C but not B.}",
-        r"\text{Taking part in A is independent of taking part in B.}",
-        r"P(\text{not } (A \text{ or } B)) = "
-        r"2\,P(\text{not } (A \text{ or } B \text{ or } C))",
+        "At least one person takes part in none of the three.",
+        rf"$P(A \text{{ and }} B \text{{ and }} C) = {sympy.latex(p['p_abc'])}$",
+        f"{_people(p['n_bc'])} part in B and C.",
+        f"{_people(p['ab_only'])} part in A and B but not C.",
+        f"{_people(p['n_b'])} part in B.",
+        "Nobody takes part in A and C but not B.",
+        "Taking part in A is independent of taking part in B.",
+        r"$P(\text{not } (A \text{ or } B)) = "
+        r"2\,P(\text{not } (A \text{ or } B \text{ or } C))$",
     ]
     return ProblemCard(
         instruction=(
             f"A survey asked {n} people which of three activities, A, B and C, they "
             "take part in. It found:"
+            '<ul class="clues">' + "".join(f"<li>{c}</li>" for c in clues) + "</ul>"
         ),
-        display_math=(
-            r"\begin{array}{l}"
-            + r" \\ ".join(rf"\bullet\ \ {c}" for c in clues)
-            + r"\end{array}"
-        ),
+        display_math="",
         worked_steps=[],
         graph_svg=blank_venn3(),
         subparts=compose_parts(VENN3_PARTS, three_event_venn, p, detail),

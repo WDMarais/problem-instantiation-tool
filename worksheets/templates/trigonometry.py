@@ -1210,8 +1210,9 @@ def _compound_angle_collapse_derive(p: dict) -> PartText:
 
 
 def _compound_angle_collapse_solve(p: dict) -> PartText:
-    # The right-hand side runs to four factors, so it breaks after its first term
-    # (the A5 column is 98mm; see _s2p_prove).
+    # The right-hand side runs to four factors, so it breaks after its first term,
+    # and the left side stands on its own line (the A5 column is 98mm; see
+    # _s2p_prove): "lhs = first term" on one line overran it.
     rhs = p["rhs_latex"]
     cut = max(rhs.rfind("+\\"), rhs.rfind("-\\"))
     sols = r",\quad ".join(rf"x={s}^\circ" for s in p["solutions_sorted"])
@@ -1228,8 +1229,8 @@ def _compound_angle_collapse_solve(p: dict) -> PartText:
             rf"\text{{reference angle }}{p['reference']}^\circ\ \Rightarrow\ {sols}",
         ],
         display_math=(
-            rf"\begin{{aligned}}{p['lhs_latex']}&={rhs[:cut]}\\"
-            rf"&\quad{rhs[cut:]}\end{{aligned}}"
+            rf"\begin{{aligned}}&{p['lhs_latex']}\\&\quad={rhs[:cut]}\\"
+            rf"&\qquad{rhs[cut:]}\end{{aligned}}"
         ),
     )
 
@@ -1280,9 +1281,11 @@ def _reduce_to_compound_ratio_reduce(p: dict) -> PartText:
 
 def _reduce_to_compound_ratio_hence(p: dict) -> PartText:
     return PartText(
-        rf"Hence, determine ${p['target_latex']}$ in terms of $p$ if:",
+        # names the stem's expression rather than repeating it: one level deeper
+        # than the stem, the expression alone overran an A5 print column
+        rf"Hence, if the expression above equals $p$, determine "
+        rf"${p['target_latex']}$ in terms of $p$.",
         list(p["hence_steps"]),
-        display_math=f"{p['expr_latex']}=p",
     )
 
 

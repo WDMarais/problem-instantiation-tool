@@ -1413,7 +1413,10 @@ def template_parabola_and_exponential(
             rf"of $g$; D lies on the asymptote of $f$. T is the point on $f$ "
             rf"directly {side} D, so DT is parallel to the $y$-axis."
         ),
-        display_math=rf"f(x) = {f_form} \qquad g(x) = {_desc(v.g)}",
+        # f over g, aligned on "=": side by side overran an A5 print column
+        display_math=(
+            rf"\begin{{aligned}}f(x) &= {f_form} \\ g(x) &= {_desc(v.g)}\end{{aligned}}"
+        ),
         worked_steps=[],
         graph_svg=render_scene(_parabola_exp_scene(v)),
         subparts=compose_parts(PARABOLA_EXP_PARTS, parabola_and_exponential, v, detail),
