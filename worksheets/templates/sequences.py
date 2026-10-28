@@ -840,7 +840,8 @@ def template_quad_pattern_in_x(params: dict, detail: str = "full") -> ProblemCar
     shown = [_lin(pi, qi) for pi, qi in zip(p["ps"], p["qs"], strict=True)]
     return ProblemCard(
         instruction="The first four terms of a quadratic pattern are:",
-        display_math=r";\ ".join(shown) + r";\ \dots",
+        # thin spaces after the semicolons: word spaces overran an A5 print column
+        display_math=r";\, ".join(shown) + r";\, \dots",
         worked_steps=[],
         subparts=compose_parts(QUAD_X_PARTS, quad_pattern_in_x, p, detail),
     )

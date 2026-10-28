@@ -541,6 +541,7 @@ body.tabbed .qsection.active { display: block; }
 .slot-marks { position: absolute; right: 0; top: 3mm; font-size: 10pt;
               white-space: nowrap; }
 .slot-instruction { font-size: 10.5pt; line-height: 1.35; }
+.slot-instruction ul { margin: 1mm 0 2mm; padding-left: 1.4em; }
 .slot-eq { margin: 1.5mm 0; }
 /* centre figures in the column: inline SVGs (geometry) via text-align, block SVGs
    (the Cartesian plots carry an inline display:block) via auto side-margins. */

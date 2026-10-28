@@ -796,7 +796,11 @@ def template_cubic_level_model(params: dict, detail: str = "full") -> ProblemCar
             "The volume of water, in kilolitres, in a dam $t$ days after "
             "measuring starts is given by:"
         ),
-        display_math=rf"V(t) = {_lead_tex(a)}t^2(t - {q}) + {c}, \quad 0 \le t \le {q}",
+        # the domain on its own line: one line overran an A5 print column
+        display_math=(
+            rf"\begin{{gathered}}V(t) = {_lead_tex(a)}t^2(t - {q}) + {c},\\ "
+            rf"0 \le t \le {q}\end{{gathered}}"
+        ),
         worked_steps=[],
         subparts=compose_parts(LEVEL_PARTS, cubic_level_model, p, detail),
     )

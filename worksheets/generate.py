@@ -264,6 +264,11 @@ body {
     flex-shrink: 0;
 }
 
+.problem-instruction ul {
+    margin: 1mm 0 0;
+    padding-left: 1.4em;
+}
+
 .problem-equation {
     font-size: 1.2em;
     padding: 0 3mm 3.5mm;
