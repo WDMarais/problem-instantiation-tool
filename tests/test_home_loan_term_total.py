@@ -167,9 +167,9 @@ def test_template_builds_two_parts_and_is_registered():
 
 
 def test_the_paper_slot_takes_a_and_b():
-    from worksheets.paper import DRAFT_PAPERS, build_paper
+    from worksheets.paper import PAPERS, build_paper
 
-    rendered = build_paper(DRAFT_PAPERS["2026_mj_p1"], seed=4)
+    rendered = build_paper(PAPERS["2026_mj_p1"], seed=4)
     rows = [rs for rs in rendered if rs.slot.number.startswith("6.2.2")]
     assert [rs.slot.number for rs in rows] == ["6.2.2", "6.2.2(a)", "6.2.2(b)"]
     assert [rs.slot.marks for rs in rows[1:]] == [5, 3]
@@ -177,10 +177,10 @@ def test_the_paper_slot_takes_a_and_b():
 
 
 def test_a_lettered_part_can_be_picked_with_its_stem():
-    from worksheets.paper import DRAFT_PAPERS, build_paper, part_number, select_parts
+    from worksheets.paper import PAPERS, build_paper, part_number, select_parts
 
     assert part_number("6.2.2", "(a)") == "6.2.2(a)"
     assert part_number("4", "1") == "4.1"
-    rendered = build_paper(DRAFT_PAPERS["2026_mj_p1"], seed=4)
+    rendered = build_paper(PAPERS["2026_mj_p1"], seed=4)
     kept = select_parts(rendered, ["6.2.2(b)"])
     assert [rs.slot.number for rs in kept] == ["6.2.2", "6.2.2(b)"]

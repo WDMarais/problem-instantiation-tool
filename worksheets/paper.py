@@ -931,6 +931,8 @@ def _memo_body(
 PRINTED_PAGES: dict[str, dict[str, int]] = {
     "2025_mj_p1": {"paper": 21, "memo": 5},
     "2025_mj_p2": {"paper": 24, "memo": 4},
+    "2026_mj_p1": {"paper": 23, "memo": 7},
+    "2026_mj_p2": {"paper": 25, "memo": 7},
 }
 
 
@@ -2807,8 +2809,8 @@ _NOV2023_P2 = PaperSpec(
 # (docs/corpus-tags/2026_may_p1.yaml), which carry each part's object, what it asks
 # and the memo's per-op marks; there is no separate coverage triage for it.
 _MJ2026_P1 = PaperSpec(
-    title="Mathematics P1 — Practice (draft)",
-    source="2026 May/June P1 (partial)",
+    title="Mathematics P1 — Practice",
+    source="2026 May/June P1",
     slots=(
         # Question 1. The source's 1.1.1 is a difference of squares; ours factorises
         # a monic trinomial, grading the factors, with the roots the hand mark.
@@ -3070,8 +3072,8 @@ _MJ2026_P1 = PaperSpec(
 # 2026 May/June P2 — built cold (2026-10-15) from the corpus tags
 # (docs/corpus-tags/2026_may_p2.yaml), as its P1 above.
 _MJ2026_P2 = PaperSpec(
-    title="Mathematics P2 — Practice (draft)",
-    source="2026 May/June P2 (partial)",
+    title="Mathematics P2 — Practice",
+    source="2026 May/June P2",
     slots=(
         # Question 1 whole — a COMPOUND from regression_outlier, all four parts on
         # one dataset. STAND-IN (given): the source prints the scatter plot and names
@@ -3295,6 +3297,8 @@ _MJ2026_P2 = PaperSpec(
 PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
+    "2026_mj_p1": _MJ2026_P1,
+    "2026_mj_p2": _MJ2026_P2,
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
@@ -3303,8 +3307,6 @@ DRAFT_PAPERS: dict[str, PaperSpec] = {
     "2024_nov_p2": _NOV2024_P2,
     "2023_nov_p1": _NOV2023_P1,
     "2023_nov_p2": _NOV2023_P2,
-    "2026_mj_p1": _MJ2026_P1,
-    "2026_mj_p2": _MJ2026_P2,
 }
 
 

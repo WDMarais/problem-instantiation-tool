@@ -188,6 +188,10 @@ def test_a_paper_with_its_memo_can_be_self_marked(memo):
         assert client.get(f"/static/{asset}").status_code == 200
 
 
+# a part's number: 4.3, or 6.2.2(b) where a part is lettered
+NUM = r"[\d.]+(?:\([a-z]\))?"
+
+
 @needs_deno
 @pytest.mark.parametrize("pid", sorted(PAPERS))
 def test_the_memo_carries_what_self_marking_reads(pid):
@@ -197,7 +201,7 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     memo = page.partition('<section class="qsection" id="memo">')[2]
     assert '<div class="memo"><h2>' in memo and '<nav class="qnav">' in page
     rows = re.findall(
-        r'<div class="memo-row"><span class="memo-num">([\d.]+)</span>.*?'
+        rf'<div class="memo-row"><span class="memo-num">({NUM})</span>.*?'
         r'<span class="memo-marks">\[(\d+)\]</span>',
         memo,
         re.S,
@@ -206,8 +210,8 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     assert sum(int(m) for _, m in rows) == PAPERS[pid].total_marks
 
 
-MEMO_NUMS = re.compile(r'<span class="memo-num">([\d.]+)</span>')
-SLOT_NUMS = re.compile(r'<span class="slot-num">([\d.]+)</span>')
+MEMO_NUMS = re.compile(rf'<span class="memo-num">({NUM})</span>')
+SLOT_NUMS = re.compile(rf'<span class="slot-num">({NUM})</span>')
 
 
 @needs_deno
@@ -224,6 +228,14 @@ def test_a_redo_set_is_those_parts_of_that_students_paper():
     assert len(rows) == 3 and set(rows) <= set(MEMO_ROW.findall(whole))
     assert "Redo: 3 parts of" in redo.text and "Paper #0007" in redo.text
     assert 'data-doc="paper/2025_mj_p1" data-seed="7"' in redo.text
+
+
+@needs_deno
+def test_a_redo_set_can_name_a_lettered_part():
+    # 2026 P1 6.2.2 has parts (a) and (b); dropping marks on (b) redoes (b) alone
+    redo = client.get("/paper/2026_mj_p1", params={"seed": 7, "parts": "6.2.2(b)"})
+    assert redo.status_code == 200
+    assert MEMO_NUMS.findall(redo.text) == ["6.2.2(b)"]
 
 
 MEMO_ROW = re.compile(
@@ -865,8 +877,8 @@ def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch):
     monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
     _menu_html.cache_clear()
     try:
-        assert "Draft — 2026 May/June P1" in _menu_html()
-        assert client.get("/paper/2026_mj_p1?seed=1").status_code == 200
+        assert "Draft — 2024 November P1 (partial)" in _menu_html()
+        assert client.get("/paper/2024_nov_p1?seed=1").status_code == 200
         assert set(DRAFT_PAPERS) <= set(app_module.SITE_PAPERS)
     finally:
         _menu_html.cache_clear()

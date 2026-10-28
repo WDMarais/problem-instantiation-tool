@@ -221,9 +221,9 @@ def test_the_memo_diagram_puts_each_count_in_its_region():
 
 
 def test_the_paper_memo_shows_the_filled_diagram():
-    from worksheets.paper import DRAFT_PAPERS, build_paper, render_paper_html
+    from worksheets.paper import PAPERS, build_paper, render_paper_html
 
-    spec = DRAFT_PAPERS["2026_mj_p1"]
+    spec = PAPERS["2026_mj_p1"]
     rendered = build_paper(spec, seed=4)
     (row,) = [rs for rs in rendered if rs.slot.number == "10.2.2"]
     assert row.memo_svg and row.memo_svg.count("<circle") == 3

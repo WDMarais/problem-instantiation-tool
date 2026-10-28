@@ -189,9 +189,9 @@ def test_template_builds_five_parts_and_is_registered():
 
 
 def test_the_paper_slot_takes_the_whole_question():
-    from worksheets.paper import DRAFT_PAPERS, build_paper
+    from worksheets.paper import PAPERS, build_paper
 
-    rendered = build_paper(DRAFT_PAPERS["2026_mj_p2"], seed=4)
+    rendered = build_paper(PAPERS["2026_mj_p2"], seed=4)
     rows = [rs for rs in rendered if rs.slot.number.split(".")[0] == "3"]
     assert [rs.slot.number for rs in rows] == ["3", "3.1", "3.2", "3.3", "3.4", "3.5"]
     assert sum(rs.slot.marks for rs in rows) == 18

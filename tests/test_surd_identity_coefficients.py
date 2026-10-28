@@ -180,9 +180,9 @@ def test_template_shows_the_working_and_is_registered():
 
 
 def test_the_paper_slot():
-    from worksheets.paper import DRAFT_PAPERS, build_paper
+    from worksheets.paper import PAPERS, build_paper
 
-    rendered = build_paper(DRAFT_PAPERS["2026_mj_p1"], seed=4)
+    rendered = build_paper(PAPERS["2026_mj_p1"], seed=4)
     (row,) = [rs for rs in rendered if rs.slot.number == "1.3"]
     assert (row.slot.marks, row.slot.auto_marks) == (4, 3)
     assert not (row.warnings or row.mark_warning)
