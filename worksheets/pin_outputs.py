@@ -1,0 +1,308 @@
+"""
+What every served link shows, pinned: a short hash per document, seed and question.
+
+A seed is a link someone holds. A change that moves what a link shows should be
+made on purpose, so every served paper and sheet keeps, at every seed the site
+serves, a hash of its generated content, committed under ``tests/pins/``. ``check``
+regenerates every link and names what moved: which document, which question, how
+many seeds, a few to look at. ``--accept`` rewrites the pins once the change is
+the one meant, like re-pinning the compound snapshot.
+
+What is hashed is the content a visitor reads, not the page around it: each
+question's instruction, display maths, memo steps, figures and marks (a paper), or
+the whole sheet's data (a sheet). A CSS or page-template change moves no pin; a
+reworded or re-laid-out question does. Generation is deterministic across processes
+and hash seeds (checked 2026-10-28), so an unchanged generator always pins the same.
+
+    uv run python -m worksheets.pin_outputs check
+    uv run python -m worksheets.pin_outputs check --only 2025_mj_p2 --last 200
+    uv run python -m worksheets.pin_outputs check --accept
+
+About 10–15 minutes for everything at 4 workers; not part of the test suite (which
+checks a few seeds against the pins). The exit status of ``check`` is 1 if anything
+moved and was not accepted.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import sys
+import time
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from multiprocessing import Pool
+from pathlib import Path
+
+PIN_DIR = Path(__file__).resolve().parent.parent / "tests" / "pins"
+KINDS = ("paper", "sheet")
+WIDTH = 7  # hex digits per hash: a changed item slips through 1 time in 268 million
+
+
+class PinFileError(ValueError):
+    """A pin file is not in the format this module writes."""
+
+
+@dataclass(frozen=True)
+class Doc:
+    kind: str  # paper | sheet
+    name: str
+
+    @property
+    def path(self) -> Path:
+        return PIN_DIR / f"{self.kind}-{self.name}.txt"
+
+
+def _h(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:WIDTH]
+
+
+# ── what one link shows ───────────────────────────────────────────────────────
+
+
+def paper_hashes(name: str, seed: int) -> dict[str, str]:
+    """{question: hash} for a served paper at *seed*; a question is a top-level
+    number ("4" holds 4's stem and 4.1–4.9)."""
+    from worksheets.paper import PAPERS, build_paper
+
+    parts: dict[str, list[str]] = {}
+    for rs in build_paper(PAPERS[name], seed=seed):
+        q = rs.slot.number.split(".")[0]
+        parts.setdefault(q, []).append(
+            repr(
+                (
+                    rs.slot.number,
+                    rs.slot.marks,
+                    rs.auto_marks,
+                    rs.is_stem,
+                    rs.instruction,
+                    rs.display_math,
+                    rs.memo_steps,
+                    rs.graph_svg,
+                    rs.memo_svg,
+                )
+            )
+        )
+    return {q: _h("\n".join(v)) for q, v in parts.items()}
+
+
+def sheet_hashes(name: str, seed: int) -> dict[str, str]:
+    """{"sheet": hash} for an acquisition sheet at *seed*: its whole data, whose
+    dataclass repr names every field."""
+    from demo.app import _make_sheet
+
+    return {"sheet": _h(repr(_make_sheet(name)(seed=seed)))}
+
+
+HASHERS = {"paper": paper_hashes, "sheet": sheet_hashes}
+
+
+def _job(item: tuple[Doc, int]) -> tuple[Doc, int, dict[str, str]]:
+    doc, seed = item
+    return doc, seed, HASHERS[doc.kind](doc.name, seed)
+
+
+# ── the pin files ─────────────────────────────────────────────────────────────
+
+# One line per seed: the seed, then a hash per question in the header's order.
+#
+#   # paper 2025_mj_p2: a hash per seed and question (pin_outputs)
+#   seed 1 2 3 4 5 6 7 8 9 10 11
+#   1 3f0c2a1 9b1e…
+
+
+@dataclass
+class Pins:
+    questions: tuple[str, ...]
+    seeds: dict[int, tuple[str, ...]]
+
+
+def read_pins(doc: Doc) -> Pins | None:
+    """The committed pins of *doc*, or None when it has never been pinned."""
+    if not doc.path.exists():
+        return None
+    lines = doc.path.read_text().splitlines()
+    if (
+        len(lines) < 2
+        or not lines[0].startswith("#")
+        or not lines[1].startswith("seed")
+    ):
+        raise PinFileError(f"{doc.path}: no header")
+    questions = tuple(lines[1].split()[1:])
+    seeds = {}
+    for n, line in enumerate(lines[2:], 3):
+        seed, *hashes = line.split()
+        if len(hashes) != len(questions):
+            raise PinFileError(
+                f"{doc.path}:{n}: {len(hashes)} hashes, not {len(questions)}"
+            )
+        seeds[int(seed)] = tuple(hashes)
+    return Pins(questions, seeds)
+
+
+def write_pins(doc: Doc, pins: Pins) -> None:
+    PIN_DIR.mkdir(parents=True, exist_ok=True)
+    lines = [
+        f"# {doc.kind} {doc.name}: a hash per seed and question (pin_outputs)",
+        "seed " + " ".join(pins.questions),
+        *(f"{s} " + " ".join(pins.seeds[s]) for s in sorted(pins.seeds)),
+    ]
+    doc.path.write_text("\n".join(lines) + "\n")
+
+
+# ── comparing ─────────────────────────────────────────────────────────────────
+
+
+@dataclass
+class Moved:
+    """What moved in one document over the seeds that were checked."""
+
+    doc: Doc
+    new_doc: bool = False  # never pinned
+    questions_now: tuple[str, ...] | None = None  # set when the question list changed
+    by_question: dict[str, list[int]] = field(default_factory=dict)  # q -> seeds moved
+    unpinned_seeds: int = 0  # seeds checked that the pins don't have
+
+    @property
+    def any(self) -> bool:
+        return bool(
+            self.new_doc
+            or self.questions_now is not None
+            or self.unpinned_seeds
+            or any(self.by_question.values())
+        )
+
+
+def compare(doc: Doc, old: Pins | None, now: Pins) -> Moved:
+    if old is None:
+        return Moved(doc, new_doc=True, by_question={})
+    if old.questions != now.questions:
+        return Moved(doc, questions_now=now.questions, by_question={})
+    moved: dict[str, list[int]] = {q: [] for q in now.questions}
+    unpinned = 0
+    for seed, hashes in now.seeds.items():
+        before = old.seeds.get(seed)
+        if before is None:
+            unpinned += 1
+            continue
+        for q, a, b in zip(now.questions, before, hashes):
+            if a != b:
+                moved[q].append(seed)
+    return Moved(doc, by_question=moved, unpinned_seeds=unpinned)
+
+
+def report(m: Moved, checked: int) -> list[str]:
+    head = f"{m.doc.kind} {m.doc.name}"
+    if m.new_doc:
+        return [f"{head}: not pinned yet"]
+    if m.questions_now is not None:
+        return [f"{head}: the questions are now {' '.join(m.questions_now)}"]
+    lines = []
+    for q, seeds in m.by_question.items():
+        if seeds:
+            label = "" if q == "sheet" else f" Q{q}"
+            some = ", ".join(map(str, sorted(seeds)[:5]))
+            lines.append(
+                f"{head}{label}: {len(seeds)} of {checked} seeds moved (e.g. {some})"
+            )
+    if m.unpinned_seeds:
+        lines.append(f"{head}: {m.unpinned_seeds} seeds checked have no pin")
+    return lines
+
+
+# ── the run ───────────────────────────────────────────────────────────────────
+
+
+def docs(kinds: Iterable[str], only: Iterable[str] = ()) -> list[Doc]:
+    from content.generators import SHEETS
+    from worksheets.paper import PAPERS
+
+    served = {"paper": tuple(PAPERS), "sheet": tuple(SHEETS)}
+    only = set(only)
+    if unknown := only - {n for k in kinds for n in served[k]}:
+        raise ValueError(f"--only names no served document: {sorted(unknown)}")
+    return [Doc(k, n) for k in kinds for n in served[k] if not only or n in only]
+
+
+def generate(todo: list[Doc], seeds: range, workers: int) -> dict[Doc, Pins]:
+    """Every (document, seed)'s hashes, gathered into one Pins per document."""
+    items = [(d, s) for d in todo for s in seeds]
+    found: dict[Doc, dict[int, dict[str, str]]] = {d: {} for d in todo}
+    if workers <= 1:
+        results = map(_job, items)
+    else:
+        pool = Pool(workers)
+        results = pool.imap_unordered(_job, items, chunksize=8)
+    for i, (doc, seed, hashes) in enumerate(results, 1):
+        found[doc][seed] = hashes
+        if i % 2000 == 0:
+            print(f"{i}/{len(items)} …", file=sys.stderr, flush=True)
+    if workers > 1:
+        pool.close()
+        pool.join()
+    out = {}
+    for doc, by_seed in found.items():
+        questions = tuple(next(iter(by_seed.values())))
+        for seed, h in by_seed.items():
+            if tuple(h) != questions:
+                # a paper's questions don't depend on the seed; if they do, the
+                # one-column-per-question format can't hold it
+                raise PinFileError(f"{doc.name} seed {seed}: questions {tuple(h)}")
+        out[doc] = Pins(questions, {s: tuple(h.values()) for s, h in by_seed.items()})
+    return out
+
+
+def merge(old: Pins | None, now: Pins) -> Pins:
+    """*now*'s seeds over *old*'s; *now* alone when the question list changed."""
+    if old is None or old.questions != now.questions:
+        return now
+    return Pins(now.questions, {**old.seeds, **now.seeds})
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    from demo.app import GUARD, MAX_SEED
+    from demo.guard import ENV
+
+    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    parser.add_argument("command", choices=["check"])
+    parser.add_argument("--kind", nargs="*", choices=KINDS, default=list(KINDS))
+    parser.add_argument("--first", type=int, default=1)
+    parser.add_argument("--last", type=int, default=MAX_SEED)
+    parser.add_argument("--only", nargs="*", default=(), help="these documents only")
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument(
+        "--accept", action="store_true", help="rewrite the pins with what was found"
+    )
+    args = parser.parse_args(argv)
+    if GUARD.timeout is not None:
+        parser.error(f"unset {ENV}: pages must generate in-process")
+    if not 1 <= args.first <= args.last <= MAX_SEED:
+        parser.error(f"seeds run 1..{MAX_SEED}: got {args.first}..{args.last}")
+    try:
+        todo = docs(args.kind, args.only)
+    except ValueError as e:
+        parser.error(str(e))
+    seeds = range(args.first, args.last + 1)
+
+    t = time.perf_counter()
+    found = generate(todo, seeds, args.workers)
+    lines, moved = [], False
+    for doc in todo:
+        old = read_pins(doc)
+        m = compare(doc, old, found[doc])
+        lines += report(m, len(seeds))
+        moved |= m.any
+        if args.accept and m.any:
+            write_pins(doc, merge(old, found[doc]))
+    secs = time.perf_counter() - t
+    print(
+        f"{len(todo)} documents × {len(seeds)} seeds in {secs:.0f}s: "
+        + ("nothing moved" if not moved else "accepted" if args.accept else "MOVED")
+    )
+    print("\n".join(f"  {line}" for line in lines))
+    return 1 if moved and not args.accept else 0
+
+
+if __name__ == "__main__":  # pragma: no cover — the module's own CLI
+    sys.exit(main())

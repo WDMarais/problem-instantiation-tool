@@ -73,3 +73,7 @@ in the code.
   own.
 - Draft papers (`DRAFT_PAPERS`) are not served, so they can change freely; a served
   paper's seeds are links people hold, so changing what a seed draws is a decision.
+  `tests/pins/` holds a hash of every served link (document, seed, question);
+  `uv run python -m worksheets.pin_outputs check` (about 8 minutes) names what a
+  change moved, and `--accept` rewrites the pins once that is the change meant.
+  The suite checks seeds 1–3 against them.
