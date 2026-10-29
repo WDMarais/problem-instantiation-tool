@@ -40,6 +40,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -123,6 +124,104 @@ def _gen(rng: random.Random) -> dict:
         # 4.6 AA′
         "aa_prime": aa_prime,
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: f and the four named points as
+    givens, and for each part the method as moves. Representations (the paper card
+    first) read this rather than the params."""
+    a, q, r = params["a"], params["q"], params["sqrt_a"]
+    mx, my = params["m_x"], params["m_y"]
+    ax, ay = params["a_x"], params["a_y"]
+    f = {"a": a, "m": mx, "q": q}  # f(x) = a/(x − m) + q
+    return ProblemModel(
+        problem_id="hyperbola_properties",
+        givens={
+            "f": f,
+            "domain": sympy.S.Reals - sympy.FiniteSet(mx),
+            # named on the figure by letter; their coordinates are asked
+            "points": {
+                "M": "asymptotes_meet",
+                "C": "x_intercept",
+                "D": "y_intercept",
+                "A": "closest_to_M",
+            },
+        },
+        asks=(
+            Ask(
+                "M",
+                (
+                    Move(
+                        "read_asymptotes",
+                        {"f": "f"},
+                        {"x_asymptote": mx, "y_asymptote": my},
+                    ),
+                    Move(
+                        "intersect",
+                        {"x": "x_asymptote", "y": "y_asymptote"},
+                        {"m_x": mx, "m_y": my},
+                    ),
+                ),
+                answers=("m_x", "m_y"),
+            ),
+            Ask(
+                "D",
+                (Move("substitute", {"f": "f", "x": 0}, {"d_y": params["d_y"]}),),
+                answers=("d_y",),
+            ),
+            Ask(
+                "t",
+                (
+                    Move(
+                        "line_through",
+                        {"point": ("m_x", "m_y"), "gradient": 1},
+                        {"t": params["t"]},
+                    ),
+                ),
+                answers=("t",),
+            ),
+            Ask(
+                "f_le_0",
+                (
+                    Move("solve_zero", {"f": "f"}, {"c_x": params["c_x"]}),
+                    Move(
+                        "sign_region",
+                        {"intercept": "c_x", "asymptote": "m_x", "relation": "rel"},
+                        {"solution_set": params["solution_set"]},
+                    ),
+                ),
+                answers=("solution_set",),
+                # f ≤ 0 when q > 0; the mirror image f ≥ 0 when q < 0
+                givens={"rel": "le" if q > 0 else "ge"},
+            ),
+            Ask(
+                "A",
+                (
+                    Move("minimise_distance", {"f": "f", "to": "M"}, {"u": r}),
+                    Move("point_on_branch", {"u": "u"}, {"a_x": ax, "a_y": ay}),
+                ),
+                answers=("a_x", "a_y"),
+            ),
+            Ask(
+                "AA'",
+                (
+                    Move(
+                        "identify_transformation",
+                        {"f": "f", "h": "h"},
+                        {"transformation": "reflect_in_y_axis"},
+                    ),
+                    Move("image", {"point": "A"}, {"a_prime": (-ax, ay)}),
+                    Move(
+                        "distance",
+                        {"from": "A", "to": "a_prime"},
+                        {"aa_prime": params["aa_prime"]},
+                    ),
+                ),
+                answers=("aa_prime",),
+                givens={"h": {"a": -a, "m": -mx, "q": q}},  # h(x) = f(−x)
+            ),
+        ),
+    )
 
 
 hyperbola_properties = Problem(

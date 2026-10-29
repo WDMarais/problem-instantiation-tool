@@ -115,12 +115,16 @@ def test_A_is_a_lattice_point_off_the_y_axis():
 def test_diagram_window_holds_every_named_point():
     # M, C, D and A are marked on the stem diagram; one outside the window is
     # clipped away, so the question refers to a point the student cannot see
-    from worksheets.templates.functions import _hyperbola_props_scene
+    from content.problems.hyperbola_properties import model
+    from worksheets.templates.functions import (
+        _hyperbola_props_scene,
+        _hyperbola_values,
+    )
 
     eng = _eng()
     for seed in range(120):
         p = eng.instantiate(hyperbola_properties.id, seed=seed).params
-        s = _hyperbola_props_scene(p)
+        s = _hyperbola_props_scene(_hyperbola_values(model(p)))
         named = {
             "M": (p["m_x"], p["m_y"]),
             "C": (p["c_x"], 0),
@@ -264,3 +268,74 @@ def test_printed_h_is_f_of_minus_x():
         num, k, q = int(m[1]), int(m[3]), int(m[5]) * (1 if m[4] == "+" else -1)
         h = -sympy.Integer(num) / (_x + (k if m[2] == "+" else -k)) + q
         assert sympy.simplify(h - _f_of(p).subs(_x, -_x)) == 0, (seed, text)
+
+
+# --- the problem model ------------------------------------------------------
+
+
+def test_model_answers_match_an_independent_solve():
+    from content.problems.hyperbola_properties import model
+
+    eng = _eng()
+    for seed in range(120):
+        p = eng.instantiate(hyperbola_properties.id, seed=seed).params
+        answers = model(p).answers()
+        assert set(answers) == set(_KEYS)
+        indep = _independent(p)
+        for key in _KEYS:
+            assert sympy.sympify(answers[key]) == sympy.sympify(indep[key]), (seed, key)
+
+
+def test_each_ask_answers_exactly_its_tagged_verifier_steps():
+    from content.problems.hyperbola_properties import model
+
+    p = _eng().instantiate(hyperbola_properties.id, seed=1).params
+    tagged = {}
+    for step in hyperbola_properties.verifier_spec:
+        tagged.setdefault(step["part"], []).append(step["param_key"])
+    asks = model(p).asks
+    assert {a.key: list(a.answers) for a in asks} == tagged
+
+
+def test_every_named_move_input_resolves():
+    # a string input names a given, a named point or an earlier result; nothing a
+    # representation would have to guess at
+    from content.problems.hyperbola_properties import model
+
+    eng = _eng()
+    for seed in range(40):
+        m = model(eng.instantiate(hyperbola_properties.id, seed=seed).params)
+        known = set(m.givens) | set(m.givens["points"])
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_model_h_is_f_of_minus_x():
+    from content.problems.hyperbola_properties import model
+
+    eng = _eng()
+    for seed in range(60):
+        p = eng.instantiate(hyperbola_properties.id, seed=seed).params
+        h = model(p).ask("AA'").givens["h"]
+        h_expr = sympy.Integer(h["a"]) / (_x - h["m"]) + h["q"]
+        assert sympy.simplify(h_expr - _f_of(p).subs(_x, -_x)) == 0, seed
+
+
+def test_model_lookups_fail_loudly():
+    import pytest
+
+    from content.problems.hyperbola_properties import model
+    from problem_instantiation_tool.model import ModelLookupError
+
+    m = model(_eng().instantiate(hyperbola_properties.id, seed=1).params)
+    with pytest.raises(ModelLookupError):
+        m.ask("Z")
+    with pytest.raises(ModelLookupError):
+        m.ask("A").result("d_y")  # D's result, not A's
