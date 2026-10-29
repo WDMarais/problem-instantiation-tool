@@ -339,3 +339,29 @@ def test_model_lookups_fail_loudly():
         m.ask("Z")
     with pytest.raises(ModelLookupError):
         m.ask("A").result("d_y")  # D's result, not A's
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    # the ops and the generator are two accounts of the same maths; follow-through
+    # marking re-runs the ops, so they must agree on every result of every draw
+    from content.problems import hyperbola_properties as hp
+    from problem_instantiation_tool.model import replay, same
+
+    for draw in hp._DRAWS:
+        params = hp._gen(types.SimpleNamespace(choice=lambda seq, d=draw: d))
+        m = hp.model(params)
+        got = replay(m, hp.OPS)
+        stored = m.results()
+        assert set(got) == set(stored)
+        for name, value in stored.items():
+            assert same(got[name], value), (draw, name, got[name], value)
+
+
+def test_identify_rejects_an_h_that_is_not_f_of_minus_x():
+    import pytest
+
+    from content.problems.hyperbola_properties import OPS, UnknownTransformationError
+
+    f = {"a": 4, "m": 3, "q": 1}
+    with pytest.raises(UnknownTransformationError):
+        OPS["identify_transformation"](f=f, h={"a": -4, "m": 3, "q": 1})

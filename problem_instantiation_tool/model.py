@@ -19,7 +19,9 @@ Pilot: ``hyperbola_properties`` (docs: the problem-representation split).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Callable
+
+import sympy
 
 from problem_instantiation_tool.exceptions import ProblemEngineError
 
@@ -83,3 +85,75 @@ class ProblemModel:
     def answers(self) -> dict[str, Any]:
         """Every graded value, by name, across the asks."""
         return {n: a.result(n) for a in self.asks for n in a.answers}
+
+    def results(self) -> dict[str, Any]:
+        """Every move's results, by name, across the asks."""
+        return {n: v for a in self.asks for m in a.moves for n, v in m.results.items()}
+
+
+# An op computes a move's results from its resolved inputs: called with the move's
+# inputs as keyword arguments, it returns one value per result, in the order the
+# move names them.
+Op = Callable[..., tuple]
+
+
+class OpError(ProblemEngineError):
+    """A move names an op its problem's catalogue lacks, or an op returned a
+    different number of values than the move has results."""
+
+
+def _resolve(value: Any, env: dict[str, Any]) -> Any:
+    if isinstance(value, str):
+        if value not in env:
+            raise ModelLookupError(f"no value named {value!r} yet")
+        return env[value]
+    if isinstance(value, tuple) and all(isinstance(v, str) for v in value):
+        return tuple(_resolve(v, env) for v in value)
+    return value
+
+
+def _run(move: Move, ops: dict[str, Op], env: dict[str, Any]) -> dict[str, Any]:
+    if move.op not in ops:
+        raise OpError(f"no op {move.op!r} in the catalogue")
+    out = ops[move.op](**{k: _resolve(v, env) for k, v in move.inputs.items()})
+    if len(out) != len(move.results):
+        raise OpError(
+            f"op {move.op!r} gave {len(out)} values for results {list(move.results)}"
+        )
+    return dict(zip(move.results, out))
+
+
+def _givens(model: ProblemModel) -> dict[str, Any]:
+    env = dict(model.givens)
+    for a in model.asks:
+        env.update(a.givens)
+    return env
+
+
+def replay(model: ProblemModel, ops: dict[str, Op]) -> dict[str, Any]:
+    """Every move's results as its op computes them from the givens, in order. A
+    problem whose replay disagrees with its stored results has an op and a
+    generator that disagree about the maths."""
+    env = _givens(model)
+    out: dict[str, Any] = {}
+    for a in model.asks:
+        for m in a.moves:
+            got = _run(m, ops, env)
+            env.update(got)
+            out.update(got)
+    return out
+
+
+def same(a: Any, b: Any) -> bool:
+    """Whether two model values are equal: tuples element-wise, sets and names
+    as they are, numbers and expressions symbolically."""
+    if isinstance(a, tuple) or isinstance(b, tuple):
+        return (
+            isinstance(a, tuple)
+            and isinstance(b, tuple)
+            and len(a) == len(b)
+            and all(same(x, y) for x, y in zip(a, b))
+        )
+    if isinstance(a, (str, sympy.Set)) or isinstance(b, (str, sympy.Set)):
+        return a == b
+    return sympy.simplify(sympy.sympify(a) - sympy.sympify(b)) == 0
