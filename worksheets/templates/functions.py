@@ -17,12 +17,14 @@ from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import parabola_and_line
 from content.problems.parabola_from_graph import parabola_from_graph
 from content.problems.parabola_from_turning_point import parabola_from_turning_point
 from content.problems.parabola_properties import parabola_properties
+from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
     CartesianScene,
     ConstantLine,
@@ -155,15 +157,15 @@ def template_hyperbola_from_graph(params: dict, detail: str = "full") -> Problem
     )
 
 
-def _hyperbola_props_scene(params: dict) -> CartesianScene:
+def _hyperbola_props_scene(v: _HyperbolaValues) -> CartesianScene:
     """The P1 Q4 stem diagram: the curve and its asymptotes, then the four named
     points M, C, D, A (by letter, no coordinates), in a window that holds all
     four — C and D can sit well off the curve's bend."""
-    mx, my = params["m_x"], params["m_y"]
-    cx, dy = params["c_x"], params["d_y"]
-    ax, ay = params["a_x"], params["a_y"]
+    mx, my = v.mx, v.my
+    cx, dy = v.cx, v.dy
+    ax, ay = v.ax, v.ay
     named = ((float(cx), 0.0), (0.0, float(dy)), (float(ax), float(ay)))
-    scene = hyperbola_scene(params["a"], params["p"], params["q"], hold=named)
+    scene = hyperbola_scene(v.a, v.p, v.q, hold=named)
     marks_pts = [
         ScenePoint(float(mx), float(my), label="M", color="#2563EB"),
         ScenePoint(float(cx), 0.0, label="C", color="#059669"),
@@ -181,8 +183,9 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
     with M, C, D, A marked (positions given, coordinates asked); the six sub-parts
     read/compute the coupled properties off it. Marks split per sub-part into an
     engine-graded portion (auto) + hand-marked method lines; the auto totals sum to
-    the generator's canonical 9 (paper layer enforces it)."""
-    v = _hyperbola_values(params)
+    the generator's canonical 9 (paper layer enforces it). It reads the problem
+    model, not the params."""
+    v = _hyperbola_values(hyperbola_model(params))
     return ProblemCard(
         instruction=(
             "The graph of $f$ is drawn below. M is the intersection of the "
@@ -191,7 +194,7 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
         ),
         display_math=rf"f(x) = \dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)}",
         worked_steps=[],
-        graph_svg=render_scene(_hyperbola_props_scene(params)),
+        graph_svg=render_scene(_hyperbola_props_scene(v)),
         subparts=compose_parts(HYPERBOLA_PARTS, hyperbola_properties, v, detail),
     )
 
@@ -216,23 +219,25 @@ class _HyperbolaValues:
     ineq: str  # 4.4's sign: "\\le" (q > 0, f ≤ 0) or "\\ge" (q < 0, f ≥ 0)
 
 
-def _hyperbola_values(params: dict) -> _HyperbolaValues:
-    mx = params["m_x"]
+def _hyperbola_values(model: ProblemModel) -> _HyperbolaValues:
+    f = model.givens["f"]
+    mx = f["m"]
+    region = model.ask("f_le_0")
     return _HyperbolaValues(
-        a=params["a"],
-        p=params["p"],
-        q=params["q"],
+        a=f["a"],
+        p=-mx,
+        q=f["q"],
         mx=mx,
-        my=params["m_y"],
-        cx=params["c_x"],
-        dy=params["d_y"],
-        t=params["t"],
-        ax=params["a_x"],
-        ay=params["a_y"],
-        sqrt_a=params["sqrt_a"],
-        aap=params["aa_prime"],
+        my=model.ask("M").result("m_y"),
+        cx=region.result("c_x"),
+        dy=model.ask("D").result("d_y"),
+        t=model.ask("t").result("t"),
+        ax=model.ask("A").result("a_x"),
+        ay=model.ask("A").result("a_y"),
+        sqrt_a=model.ask("A").result("u"),
+        aap=model.ask("AA'").result("aa_prime"),
         denom=f"x - {mx}" if mx >= 0 else f"x + {-mx}",
-        ineq=params["ineq"],
+        ineq={"le": r"\le", "ge": r"\ge"}[region.givens["rel"]],
     )
 
 
