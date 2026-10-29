@@ -365,3 +365,67 @@ def test_identify_rejects_an_h_that_is_not_f_of_minus_x():
     f = {"a": 4, "m": 3, "q": 1}
     with pytest.raises(UnknownTransformationError):
         OPS["identify_transformation"](f=f, h={"a": -4, "m": 3, "q": 1})
+
+
+# --- checking with follow-through -------------------------------------------
+
+
+def _check(seed, **changes):
+    from content.problems.hyperbola_properties import OPS, model
+    from problem_instantiation_tool.model import check
+
+    m = model(_eng().instantiate(hyperbola_properties.id, seed=seed).params)
+    submitted = {**m.results(), **changes}
+    return m, {v.name: v.status for v in check(m, OPS, submitted)}
+
+
+def test_every_right_value_is_correct():
+    for seed in range(20):
+        _, status = _check(seed)
+        assert set(status.values()) == {"correct"}, seed
+
+
+def test_a_wrong_M_is_followed_through_to_t_A_and_AA():
+    # numbers only: the vertical asymptote misread one unit right, and every later
+    # value worked honestly from it; only the misreading is wrong
+    p = _eng().instantiate(hyperbola_properties.id, seed=3).params
+    mx, my = p["m_x"] + 1, p["m_y"]
+    r = p["sqrt_a"]
+    ax, ay = mx + r, my + r
+    _, status = _check(
+        3,
+        x_asymptote=mx,
+        m_x=mx,
+        t=my - mx,
+        a_x=ax,
+        a_y=ay,
+        a_prime=(-ax, ay),
+        aa_prime=2 * abs(ax),
+    )
+    assert status["x_asymptote"] == "wrong"
+    for name in ("m_x", "t", "a_x", "a_prime", "aa_prime"):
+        assert status[name] == "follow_through", name
+    assert status["a_y"] == "correct"  # M's y was right, so A's y is too
+    assert status["d_y"] == "correct"  # D never read M
+
+
+def test_a_wrong_value_that_follows_nothing_is_wrong():
+    _, status = _check(3, t=999)
+    assert status["t"] == "wrong"
+
+
+def test_unsubmitted_results_are_missing_and_later_moves_read_the_model():
+    from content.problems.hyperbola_properties import OPS, model
+    from problem_instantiation_tool.model import check
+
+    m = model(_eng().instantiate(hyperbola_properties.id, seed=3).params)
+    verdicts = check(m, OPS, {"t": m.ask("t").result("t")})
+    status = {v.name: v.status for v in verdicts}
+    assert status.pop("t") == "correct"
+    assert set(status.values()) == {"missing"}
+
+
+def test_an_unknown_transformation_cannot_be_followed_through():
+    _, status = _check(3, transformation="translate_left")
+    assert status["transformation"] == "wrong"
+    assert status["a_prime"] == "correct"  # still checked against the model

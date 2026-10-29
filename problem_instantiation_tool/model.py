@@ -144,6 +144,56 @@ def replay(model: ProblemModel, ops: dict[str, Op]) -> dict[str, Any]:
     return out
 
 
+@dataclass(frozen=True)
+class Verdict:
+    """How one submitted result fared. ``status`` is ``"correct"`` (equal to the
+    model's value), ``"follow_through"`` (wrong, but what the move gives from the
+    student's own earlier values: the NSC memos' "CA" mark), ``"wrong"``, or
+    ``"missing"`` (not submitted)."""
+
+    ask: str
+    op: str
+    name: str
+    status: str
+    expected: Any  # the model's value
+    followed: Any  # the move's value from the student's values; None if it can't run
+
+
+# what an op may raise when a student's earlier value makes it meaningless (a
+# transformation it doesn't know, a comparison SymPy can't decide): no follow-through
+_CANNOT_FOLLOW = (ValueError, TypeError, ZeroDivisionError)
+
+
+def check(
+    model: ProblemModel, ops: dict[str, Op], submitted: dict[str, Any]
+) -> list[Verdict]:
+    """A verdict for every move result, in order. Each move is re-run on the
+    student's own earlier values, so a later value that is right given an earlier
+    mistake earns follow-through, not a second penalty. A result the student did
+    not submit counts as missing, and later moves read the model's value for it."""
+    env = _givens(model)
+    out = []
+    for a in model.asks:
+        for m in a.moves:
+            try:
+                followed = _run(m, ops, env)
+            except _CANNOT_FOLLOW:
+                followed = dict.fromkeys(m.results)
+            for name, expected in m.results.items():
+                if name not in submitted:
+                    status, env[name] = "missing", expected
+                else:
+                    value = env[name] = submitted[name]
+                    if same(value, expected):
+                        status = "correct"
+                    elif followed[name] is not None and same(value, followed[name]):
+                        status = "follow_through"
+                    else:
+                        status = "wrong"
+                out.append(Verdict(a.key, m.op, name, status, expected, followed[name]))
+    return out
+
+
 def same(a: Any, b: Any) -> bool:
     """Whether two model values are equal: tuples element-wise, sets and names
     as they are, numbers and expressions symbolically."""
