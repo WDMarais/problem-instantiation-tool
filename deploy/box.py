@@ -57,6 +57,9 @@ CHECKS = (
     ("/", 200, 'data-doc="paper/2025_mj_p1"'),  # the menu was built
     ("/robots.txt", 200, "Disallow: /"),
     ("/paper/2025_mj_p1?seed=7", 200, "katex"),
+    ("/paper/2026_mj_p2?seed=7", 200, "katex"),
+    # a redo set naming a lettered part (2026 P1 has 6.2.2(a) and (b))
+    ("/paper/2026_mj_p1?seed=7&parts=6.2.2(b)", 200, 'memo-num">6.2.2(b)<'),
     ("/sheet/linear_balance?seed=7", 200, "pit-report"),  # the report form is on
     ("/classset/sheet/linear_balance?seed=7", 200, "Student #0007"),
     ("/print/paper/2025_mj_p1?seed=7&count=2&copy=memo", 200, "Paper #0008"),
