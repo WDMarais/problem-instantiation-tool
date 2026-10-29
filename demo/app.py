@@ -28,6 +28,7 @@ from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
+from urllib.parse import parse_qs
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import (
@@ -38,6 +39,7 @@ from fastapi.responses import (
 )
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
 from content.generators import SHEETS
 from content.renderers import katex_static
@@ -47,6 +49,8 @@ from content.sheet import CollapsedEx
 from demo.api import router as api_router
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
+from worksheets.entry import FORMS as ENTRY_FORMS
+from worksheets.entry import render_entry_html
 from worksheets.paper import (
     DRAFT_PAPERS,
     PAPERS,
@@ -91,6 +95,8 @@ def _site_papers(flag: str) -> dict[str, PaperSpec]:
 
 
 SITE_PAPERS = _site_papers(os.environ.get("PIT_DRAFTS", "").strip())
+# unfinished surfaces (step-by-step entry) are served with the drafts, and only then
+DRAFTS = os.environ.get("PIT_DRAFTS", "").strip() == "1"
 # every visitor's page is generated through this: under a time limit on the box
 GUARD = Guard(timeout_from(os.environ.get(GUARD_ENV, "").strip()))
 
@@ -378,6 +384,29 @@ def paper(
     if memo != "0":
         page = _with_self_marking(page, f"paper/{pid}", seed)
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
+
+
+_ENTRY_BODY_LIMIT = 4096  # a dozen short answers; anything bigger is not a student
+
+
+@app.api_route("/entry/{problem_id}", methods=["GET", "POST"])
+async def entry(problem_id: str, request: Request, seed: Seed = None) -> Response:
+    """Step-by-step answer entry for one problem (a draft: the hyperbola pilot).
+    GET shows the empty boxes; POST checks what was typed, move by move."""
+    if not DRAFTS or problem_id not in ENTRY_FORMS:
+        raise HTTPException(404, f"no step-by-step entry for {problem_id!r}")
+    if seed is None:
+        return _pin(f"/entry/{problem_id}")
+    typed = None
+    if request.method == "POST":
+        raw = await request.body()
+        if len(raw) > _ENTRY_BODY_LIMIT:
+            raise HTTPException(413, "too much typed for one page")
+        typed = {k: v[0] for k, v in parse_qs(raw.decode("utf-8")).items()}
+    page = await run_in_threadpool(
+        GUARD.run, render_entry_html, problem_id, seed, typed
+    )
+    return HTMLResponse(_linked_fonts(page))
 
 
 def _with_self_marking(page: str, doc: str, seed: int) -> str:
