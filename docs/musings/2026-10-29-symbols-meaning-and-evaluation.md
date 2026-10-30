@@ -333,3 +333,170 @@ and fewer unusable outputs than their current workflow. Independently measure
 learning and coverage; pleasing authoring and engagement are not sufficient proof.
 The important disagreement concerns where the next unit of effort belongs: broader
 expression of intentions, or reliable execution of a smaller set of intentions.
+
+## Mixed practice, cross-subject dependencies, and a meaningful daily minimum
+
+Further clarification of the intended learning loop, rather than a settled policy.
+The figures below are illustrative, not measured curriculum counts or prescribed
+study loads.
+
+### Operation practice and integration are separate layers
+
+Imagine roughly 800 underlying NSC operations, with about five new cards and fifty
+reviews per day. SRS produces mixed encounters across the operation inventory;
+practice need not remain blocked by chapter. Actual ordering policy still matters:
+SRS does not automatically guarantee useful interleaving or remove prompt cues.
+
+Curated integrations and application scenarios add a separate test: given mastery
+of these underlying operations at these levels, we suspect the learner can solve
+this problem without being shown how. This is a prediction to check, not a guarantee
+that primitive mastery implies successful composition or method recognition.
+
+Failure on an integration can reveal a missing operation, a method-selection issue,
+or a difficulty composing otherwise fluent operations. Those possibilities should
+not automatically collapse into a penalty on every prerequisite.
+
+### Pin: distinctions as a scheduling unit
+
+Alongside individual competencies, consider tracking confusion between alternatives.
+A learner may execute two methods when named but fail to choose between them.
+Contrast practice could target the distinguishing cue rather than repeat both
+methods independently. Connect this to lang-pages' confusable relationships, while
+keeping intentional contrast distinct from answer leakage between nearby cards.
+
+### Pin: exams as anchors, with cross-subject dependencies
+
+NSC provides a bounded initial target, not a permanent Grade 12 mathematics limit.
+A learner taking Physics, Economics, and Mathematics could have shared primitives
+across the generating families. Dependencies could reveal operations important for
+Economics plus Mathematics, Physics plus Mathematics, or all three.
+
+This suggests shared competency identities with subject-specific applications,
+rather than duplicate progress records merely because a skill occurs in two
+subjects. Transfer should still be tested: algebraic fluency in an abstract prompt
+does not automatically establish recognising that algebra inside a physics model.
+Prioritisation should consider actual dependency and need, not count subject tags
+as interchangeable evidence of importance.
+
+### A daily minimum with an explicit destination
+
+A possible minimum recommendation aims to finish curriculum acquisition after
+roughly 75 percent of the school year, leaving time for revision. The recommendation
+would need to account for remaining curriculum, current mastery, time remaining,
+and review obligations, rather than offer an arbitrary daily streak target.
+
+The schedule is a planning estimate, not a promise that completing a card quota
+establishes mastery. If the remaining workload no longer fits, the product should
+make the discrepancy understandable rather than quietly redefine sufficient work.
+
+Extra time could offer harder variants of today's material, targeted reviews of
+struggles, and some material the learner handles successfully as encouragement.
+The aim is to make extra effort rewarding without exhausting future review capacity
+or presenting easier successes as evidence that a harder gap is repaired.
+The minimum should remain a credible stopping point, not an endlessly moving goal.
+
+### Tutor interaction as a use of the evidence
+
+Operation practice and integration attempts could help make student-tutor time more
+meaningful: investigate a choice between methods, compare representations, discuss
+why a fluent primitive was not recognised in context, or explore a creative use.
+Evidence can suggest where a conversation is worthwhile without claiming a complete
+automated diagnosis. The tool's role includes freeing attention for these exchanges.
+
+## Cross-module credit without assuming interchangeable mastery
+
+A further possibility, especially at university: work in one module could reveal
+that a competency also appears in several others. A fixed enumeration of the
+operations within modules could expose shared prerequisites and make existing
+progress visible elsewhere. At school, Physics and Mathematics are obvious starting
+candidates, with possible links to Economics, Accounting, or IT; the extent and
+practical value of other links remain questions to investigate.
+
+Distinguish at least three relationships:
+
+| Relationship | Candidate treatment |
+|---|---|
+| Same operation, different notation | Carry substantial credit, perhaps with a short notation check |
+| Same structure, different application | Carry prerequisite credit; check recognition and interpretation |
+| Related concepts classified differently | Offer comparison without assuming interchangeable mastery |
+
+Rearranging equations could be shared between mathematics and physics. Choosing
+the physical relationship, interpreting quantities, and handling units can remain
+additional targets. A useful message would be: you already have the algebra this
+section requires; try these application problems to check what transfers.
+
+Unlock an opportunity to demonstrate transfer, rather than automatically declaring
+the destination module mastered. Evidence about the source operation and evidence
+about its recognition or application in a new context should remain distinguishable.
+
+### Shared concepts, local conventions
+
+Language classification charts illustrate a limit. Different courses may divide
+similar territory differently, using distinct labels, groupings, definitions, or
+exceptions. A generic chart could provide understanding while the learner still
+needs to memorise and reproduce the particular chart expected by a course.
+
+A possible representation separates reusable concepts and distinctions from
+course-specific mappings and assessment requirements. Learning how a course
+partitions familiar territory is then a smaller, explicit task rather than a claim
+that the course requires no further learning. Comparison exercises could ask which
+categories correspond, split, merge, or genuinely disagree in definition.
+
+Shared concepts must not force shared assessment criteria. Understanding a
+distinction and answering it in the form required by Module B can be separate
+targets. A connection may be equivalence, a prerequisite, an analogy, or a partial
+overlap; treating every connection as identity would produce false credit.
+
+### Start with explicit links, not a universal ontology
+
+A few checked mappings between actual modules could test the value without first
+solving a universal concept classification. The useful progress statement is:
+these three prerequisites are covered by your work in Module A; this notation is
+new, and this application still needs practice. A broad percentage unlocked in
+another subject would require much stronger coverage and weighting assumptions.
+
+The product benefit is avoiding redundant work while making the limits of that
+saving understandable. Competency identities and local requirements would need
+stable definitions for such credit to remain interpretable over time.
+
+## Mathematical scenes as reusable exploration surfaces
+
+The relevant connection to the sibling Godot project astral-drifter is primarily
+its shader-like studies and scene controls, rather than its gameplay. These are
+exploratory ideas alongside ongoing maths development, not a new implementation
+commitment or an expansion of the current development task.
+
+Existing studies offer patterns for making mathematical relationships inspectable:
+
+- Independent controls for effects that are easily conflated: camera orientation
+  versus system tilt, animation speed versus brightness.
+- Several views of the same object: surface, lighting, wireframe, motion guides.
+- Pause, reset, and repeat, allowing one relationship to change while others stay
+  fixed.
+- Composable coordinates, rotations, waves, geometry, and lighting that produce a
+  visually substantial result from a relatively compact construction.
+
+The opportunity is a small library of mathematical scenes with consistent
+inspection controls. A learner can manipulate a relationship before or alongside
+its notation: rotate a coordinate frame, change phase, or alter sampling frequency
+and see the consequences. Each scene could make explicit what varies, what remains
+fixed, which expression describes the behaviour, and how to inspect intermediate
+steps. This need not become a general-purpose simulator or a learning game.
+
+A useful abundance of examples can come from a little carefully authored machinery.
+One relationship supports many configurations, comparisons, and compositions.
+The authoring effort goes into making the variation legible and interesting rather
+than separately producing hundreds of illustrations. Abundant generated states
+are not automatically valuable encounters; controls and tasks must make the intended
+relationship accessible rather than hide it in spectacle.
+
+PIT could eventually supply parameter sets and challenges for such scenes: match a
+target, predict a transformation, construct an equivalent effect, or explain why
+two controls sometimes produce the same appearance. The scene remains a consumer
+of mathematical data; rendering and interaction need not enter the pure engine.
+Free exploration can coexist with optional challenges and tutor-led comparison.
+
+Pointers in astral-drifter: docs/study-guide.md, scripts/studies/, and
+shaders/celestial/. The project is currently under
+C:/Users/User/godot-projects/astral-drifter. The discussion drew on source and
+documentation inspection, not a fresh run or visual verification of those scenes.
