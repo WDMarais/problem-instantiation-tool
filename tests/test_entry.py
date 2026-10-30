@@ -7,6 +7,8 @@ result gets a box with words; typed text reaches the follow-through checker; and
 the page is served only with the drafts. Numbers only.
 """
 
+import re
+
 import pytest
 import sympy
 from fastapi.testclient import TestClient
@@ -22,7 +24,9 @@ from worksheets.entry import (
     boxes,
     parse_entry,
     read_parts,
+    set_text,
     shape,
+    tidy_note,
 )
 from worksheets.variants import variant
 
@@ -242,6 +246,47 @@ def test_added_but_empty_pieces_count_as_not_answered():
     assert box.verdict.status == "missing" and not box.problem
 
 
+def test_a_set_is_said_back_in_the_order_it_was_typed():
+    parts = {"0.kind": "value", "0.v": "6"} | {"1.kind": "interval", "1.lo": "1"}
+    assert set_text(parts) == "{6} ∪ ?1; …?"
+    parts |= {"1.left": "(", "1.hi": "5", "1.right": "]"}
+    assert set_text(parts) == "{6} ∪ (1; 5]"
+    assert set_text({}) == "nothing yet"
+    assert set_text({"none": "1"}) == "no values"
+
+
+def _pieces(*sets) -> dict[str, str]:
+    out = {}
+    for i, s in enumerate(sets):
+        if isinstance(s, sympy.FiniteSet):
+            out |= {f"{i}.kind": "value", f"{i}.v": str(s.args[0])}
+        else:
+            out |= _interval(f"{i}.", s)
+    return out
+
+
+def test_order_and_joins_get_a_note_not_a_mark():
+    a, six, b = sympy.Interval.Lopen(1, 5), sympy.FiniteSet(6), sympy.Interval(7, 8)
+    assert tidy_note(_pieces(a, six, b)) == ""
+    assert tidy_note(_pieces(six, a, b)) == (
+        "The same set, written in order: (1; 5] ∪ {6} ∪ [7; 8]"
+    )
+    joined = _pieces(sympy.Interval(1, 3), sympy.Interval.Lopen(3, 5))
+    assert tidy_note(joined) == "The same set, written more simply: [1; 5]"
+    assert read_parts(_pieces(six, a, b), _SET) == read_parts(_pieces(a, six, b), _SET)
+
+
+def test_a_checked_set_box_carries_its_note():
+    m = _model(3)
+    want = m.ask("f_le_0").result("solution_set")
+    split = sympy.Interval(want.start, (want.start + want.end) / 2)
+    rest = sympy.Interval(split.end, want.end, right_open=want.right_open)
+    typed = {f"solution_set.{k}": v for k, v in _pieces(rest, split).items()}
+    (box,) = boxes(_FORM, m, typed)["f_le_0"][-1:]
+    assert box.verdict.status == "correct"
+    assert box.note.startswith("The same set, written more simply")
+
+
 # --- the page, behind PIT_DRAFTS --------------------------------------------
 
 client = TestClient(app_module.app)
@@ -265,7 +310,9 @@ def test_with_the_drafts_the_page_asks_and_checks(monkeypatch):
     # a set box starts with no pieces, only its "no values" tick box
     want = sum(1 if k == "set" else len(PARTS[k]) for k in kinds)
     want += len(_FORM.layers)  # a tick box per diagram layer
-    assert page.text.count("<input ") + page.text.count("<select ") == want
+    # the blank pieces the script copies from sit in <template>s
+    shown = re.sub(r"<template.*?</template>", "", page.text, flags=re.S)
+    assert shown.count("<input ") + shown.count("<select ") == want
     assert page.text.count('class="box"') == len(m.results())
     t = m.ask("t").result("t")
     checked = client.post(
