@@ -62,6 +62,7 @@ class Polyline:
     color: str = _CURVE_COLOR
     width: float = 2.0
     dashed: bool = False
+    group: str | None = None  # see `_in_group`
 
 
 @dataclass(frozen=True)
@@ -72,6 +73,7 @@ class ConstantLine:
     value: float
     color: str = _ACCENT_COLOR
     label: str | None = None
+    group: str | None = None  # see `_in_group`
 
 
 @dataclass(frozen=True)
@@ -83,6 +85,7 @@ class Point:
     label: str | None = None
     droplines: bool = False
     color: str = _POINT_COLOR
+    group: str | None = None  # see `_in_group`
 
 
 @dataclass(frozen=True)
@@ -111,6 +114,7 @@ class Label:
     color: str = _CURVE_COLOR
     anchor: str = "middle"  # SVG text-anchor: start | middle | end
     italic: bool = False
+    group: str | None = None  # see `_in_group`
 
 
 @dataclass(frozen=True)
@@ -148,6 +152,7 @@ class CartesianScene:
     y_tick_suffix: str = ""
     edge_ticks: bool = False  # labels at the plot edges + axis tick marks, and
     # keep the 0 label (for graphs whose axis sits mid-plot, e.g. a sinusoid)
+    tick_group: str | None = None  # the group the axis numbers go in (`_in_group`)
 
 
 # ── emitter ─────────────────────────────────────────────────────────────────
@@ -181,6 +186,15 @@ def _text(
         f' paint-order="stroke" stroke="{_HALO}" stroke-width="3"'
         f' stroke-linejoin="round">{s}</text>'
     )
+
+
+def _in_group(group: str | None, parts: list[str]) -> list[str]:
+    """``parts`` wrapped in ``<g data-group="…">``, so a page can show or hide a
+    feature of the graph (the asymptotes, a named point) as one. Ungrouped parts
+    come back as they are, so a scene without groups draws the same bytes."""
+    if group is None or not parts:
+        return parts
+    return [f'<g data-group="{group}">', *parts, "</g>"]
 
 
 def _text_box(
@@ -309,21 +323,23 @@ def render_scene(
         f"</clipPath></defs>",
     ]
 
-    # grid
+    # grid (in the tick group: a gridline marks its number's value as well)
+    grid: list[str] = []
     for xt in scene.x_ticks:
         if x_min <= xt <= x_max:
             xi = sx(xt)
-            out.append(
+            grid.append(
                 f'<line x1="{xi:.1f}" y1="{mt}" x2="{xi:.1f}" y2="{mt + ph}"'
                 f' stroke="{_GRID_COLOR}" stroke-width="1"/>'
             )
     for yt in scene.y_ticks:
         if y_min <= yt <= y_max:
             yi = sy(yt)
-            out.append(
+            grid.append(
                 f'<line x1="{ml}" y1="{yi:.1f}" x2="{ml + pw}" y2="{yi:.1f}"'
                 f' stroke="{_GRID_COLOR}" stroke-width="1"/>'
             )
+    out.extend(_in_group(scene.tick_group, grid))
 
     # axes
     out.append(
@@ -343,9 +359,9 @@ def render_scene(
     # dashes) stay under, drawn inline below.
     axis_text: list[str] = []
 
-    def _axis_label(x, y, s, **kw) -> None:
+    def _axis_label(x, y, s, group=None, **kw) -> None:
         placer.block(_text_box(x, y, s, kw.get("size", 9), kw.get("anchor", "middle")))
-        axis_text.append(_text(x, y, s, **kw))
+        axis_text.extend(_in_group(group, [_text(x, y, s, **kw)]))
 
     if scene.x_label:
         _axis_label(
@@ -372,33 +388,46 @@ def render_scene(
     # plot edges (bottom / left) with a short tick mark on the axis, 0 kept — for
     # graphs whose axis runs mid-plot (a sinusoid), where on-axis labels collide.
     edge = scene.edge_ticks
+    tg = scene.tick_group
     for xt in scene.x_ticks:
         if not (x_min <= xt <= x_max) or (abs(xt) <= 1e-9 and not edge):
             continue
         xi = sx(xt)
         text = f"{_fmt(xt)}{scene.x_tick_suffix}"
         if edge:
-            out.append(
-                f'<line x1="{xi:.1f}" y1="{ax_y - 3:.1f}" x2="{xi:.1f}"'
-                f' y2="{ax_y + 3:.1f}" stroke="{_AXIS_COLOR}" stroke-width="1"/>'
+            out.extend(
+                _in_group(
+                    tg,
+                    [
+                        f'<line x1="{xi:.1f}" y1="{ax_y - 3:.1f}" x2="{xi:.1f}"'
+                        f' y2="{ax_y + 3:.1f}" stroke="{_AXIS_COLOR}"'
+                        ' stroke-width="1"/>'
+                    ],
+                )
             )
-            _axis_label(xi, mt + ph + 15, text, size=13, fill=_TICK_COLOR)
+            _axis_label(xi, mt + ph + 15, text, tg, size=13, fill=_TICK_COLOR)
         else:
-            _axis_label(xi, ax_y + 13, text, size=13, fill=_TICK_COLOR)
+            _axis_label(xi, ax_y + 13, text, tg, size=13, fill=_TICK_COLOR)
     for yt in scene.y_ticks:
         if not (y_min <= yt <= y_max) or (abs(yt) <= 1e-9 and not edge):
             continue
         yi = sy(yt)
         text = f"{_fmt(yt)}{scene.y_tick_suffix}"
         if edge:
-            out.append(
-                f'<line x1="{ax_x - 3:.1f}" y1="{yi:.1f}" x2="{ax_x + 3:.1f}"'
-                f' y2="{yi:.1f}" stroke="{_AXIS_COLOR}" stroke-width="1"/>'
+            out.extend(
+                _in_group(
+                    tg,
+                    [
+                        f'<line x1="{ax_x - 3:.1f}" y1="{yi:.1f}" x2="{ax_x + 3:.1f}"'
+                        f' y2="{yi:.1f}" stroke="{_AXIS_COLOR}" stroke-width="1"/>'
+                    ],
+                )
             )
         _axis_label(
             ax_x - (6 if edge else 5),
             yi + 3,
             text,
+            tg,
             size=13,
             fill=_TICK_COLOR,
             anchor="end",
@@ -428,9 +457,10 @@ def render_scene(
     # the point callouts (nudged to dodge every dot and every label already placed).
     out.extend(axis_text)
     for pt, dot_svg in deferred_points:
-        out.append(dot_svg)
+        parts = [dot_svg]
         if pt.label is not None:
-            out.append(placer.place(sx(pt.x), sy(pt.y), pt.label, 13, pt.color))
+            parts.append(placer.place(sx(pt.x), sy(pt.y), pt.label, 13, pt.color))
+        out.extend(_in_group(pt.group, parts))
 
     out.append("</svg>")
     # the clip path is named after the graph it clips, so the same graph is always
@@ -446,9 +476,9 @@ def _emit_item(
     item, sx, sy, clip_id, ml, mt, pw, ph, ax_x, ax_y, placer, deferred_points
 ) -> list[str]:
     if isinstance(item, Polyline):
-        return _emit_polyline(item, sx, sy, clip_id)
+        return _in_group(item.group, _emit_polyline(item, sx, sy, clip_id))
     if isinstance(item, ConstantLine):
-        return _emit_constline(item, sx, sy, ml, mt, pw, ph)
+        return _in_group(item.group, _emit_constline(item, sx, sy, ml, mt, pw, ph))
     if isinstance(item, Circle):
         return _emit_circle(item, sx, sy, clip_id)
     if isinstance(item, Band):
@@ -460,21 +490,20 @@ def _emit_item(
         dot_svg, defer = _emit_point(item, sx, sy, ax_x, ax_y, placer)
         if defer is not None:
             deferred_points.append(defer)
-        return dot_svg
+        return _in_group(item.group, dot_svg)
     if isinstance(item, Label):
         px, py = sx(item.x), sy(item.y)
         placer.block(_text_box(px, py, item.text, 12.5, item.anchor))
-        return [
-            _text(
-                px,
-                py,
-                item.text,
-                size=12.5,
-                fill=item.color,
-                anchor=item.anchor,
-                italic=item.italic,
-            )
-        ]
+        text = _text(
+            px,
+            py,
+            item.text,
+            size=12.5,
+            fill=item.color,
+            anchor=item.anchor,
+            italic=item.italic,
+        )
+        return _in_group(item.group, [text])
     raise TypeError(f"CartesianScene cannot emit primitive of type {type(item)!r}")
 
 
