@@ -128,6 +128,19 @@ def _number_box(text: str) -> sympy.Rational:
     return _number(text)
 
 
+_INFINITY = re.compile(r"([+-]?)(?:∞|inf|infinity)")
+
+
+def _end_box(text: str) -> sympy.Expr:
+    """An interval's end: a number, or ∞ / −∞ (also typed ``inf``, ``-inf``)."""
+    m = _INFINITY.fullmatch(re.sub(r"\s+", "", text).replace("−", "-").lower())
+    if m:
+        return -sympy.oo if m[1] == "-" else sympy.oo
+    if not _NUMBER.fullmatch(text):
+        raise EntryParseError(f"{text!r} is not a number like -7, 5/3 or 2.5, or ∞")
+    return _number(text)
+
+
 def shape(like: Any, choices: dict[str, str] | None = None) -> str:
     """What a box asks for, from the model's value for it: "choice", "set",
     "point" or "number"."""
@@ -209,9 +222,10 @@ def _read_piece(kind: str, parts: dict[str, str]) -> sympy.Set:
         raise EntryParseError("choose both brackets")
     if not (parts["lo"] and parts["hi"]):
         raise EntryParseError("fill in both ends")
+    # sympy keeps an infinite end open whichever bracket was chosen; tidy_note says so
     return sympy.Interval(
-        _number_box(parts["lo"]),
-        _number_box(parts["hi"]),
+        _end_box(parts["lo"]),
+        _end_box(parts["hi"]),
         left_open=parts["left"] == "(",
         right_open=parts["right"] == ")",
     )
@@ -271,25 +285,45 @@ def _components(s: sympy.Set) -> list[sympy.Set]:
     return out
 
 
+def _end_words(v: sympy.Expr) -> str:
+    return {sympy.oo: "∞", -sympy.oo: "-∞"}.get(v, str(v))
+
+
 def _piece_words(s: sympy.Set) -> str:
     if isinstance(s, sympy.FiniteSet):
         return f"{{{s.args[0]}}}"
     left, right = "(" if s.left_open else "[", ")" if s.right_open else "]"
-    return f"{left}{s.start}; {s.end}{right}"
+    return f"{left}{_end_words(s.start)}; {_end_words(s.end)}{right}"
+
+
+def _closed_at_infinity(parts: dict[str, str]) -> bool:
+    """Whether a typed interval puts a square bracket at ∞ or −∞."""
+    for kind, p in pieces(parts):
+        if kind != "interval":
+            continue
+        ends = ((p["left"], p["lo"]), (p["right"], p["hi"]))
+        if any(b in "[]" and _end_box(e).is_infinite for b, e in ends):
+            return True
+    return False
 
 
 def tidy_note(parts: dict[str, str]) -> str:
     """A note when a set box reads as a set written differently from how it was
-    typed: pieces out of order, or pieces that join up. Empty when it was already
-    written that way. Not a mark: the set is what is checked."""
+    typed: pieces out of order, pieces that join up, or a square bracket at ∞.
+    Empty when it was already written that way. Not a mark: the set is what is
+    checked."""
     typed = _read_pieces(parts)
     tidy = _components(sympy.Union(*typed))
-    if typed == tidy:
-        return ""
-    words = " ∪ ".join(_piece_words(p) for p in tidy) or "no values"
-    if len(typed) == len(tidy) and set(typed) == set(tidy):
-        return f"The same set, written in order: {words}"
-    return f"The same set, written more simply: {words}"
+    notes = []
+    if _closed_at_infinity(parts):
+        notes.append("∞ is never reached, so it always takes a round bracket.")
+    if typed != tidy:
+        words = " ∪ ".join(_piece_words(p) for p in tidy) or "no values"
+        if len(typed) == len(tidy) and set(typed) == set(tidy):
+            notes.append(f"The same set, written in order: {words}")
+        else:
+            notes.append(f"The same set, written more simply: {words}")
+    return " ".join(notes)
 
 
 def read_parts(
@@ -447,7 +481,7 @@ _ENTRY_CSS = """
 .entry input, .entry select { font: inherit; padding: 1mm 2mm; }
 .entry .field input { flex: 1; min-width: 0; }
 .entry .field > select:only-child { flex: 1; }
-.entry .v { font-size: 0.9em; }
+.entry .v { font-size: 0.9em; white-space: nowrap; }
 .entry .correct { color: #047857; }
 .entry .follow_through { color: #1d4ed8; }
 .entry .wrong { color: #b91c1c; }
@@ -469,6 +503,9 @@ _ENTRY_CSS = """
 .entry .pieces:empty { display: none; }
 .entry .said { font-size: 0.9em; color: #374151; }
 .entry .note { grid-column: 2 / 4; color: #4b5563; font-size: 0.85em; }
+.entry .box.is-set { grid-template-columns: 70mm 82mm auto; }
+.entry .set button.inf { display: none; padding: 0.5mm 1mm; }
+.js .entry .set button.inf { display: inline; }
 """
 
 # Adds and removes set pieces in place, renumbering the rest the way
@@ -515,8 +552,17 @@ _SET_JS = """
     set.querySelectorAll('.adds button').forEach(function (b) { b.disabled = full; });
     set.querySelector('.said span').textContent = said(set);
   }
+  document.body.classList.add('js');
   document.querySelectorAll('.entry .set').forEach(function (set) {
     set.addEventListener('click', function (e) {
+      var inf = e.target.closest('button.inf');
+      if (inf) {
+        var box = inf.previousElementSibling;
+        box.value = inf.getAttribute('data-inf');
+        redo(set);
+        box.focus();
+        return;
+      }
       var b = e.target.closest('button[name="action"]');
       if (!b) return;
       e.preventDefault();
@@ -592,7 +638,17 @@ def _interval_html(f: dict[str, str], t: dict[str, str]) -> str:
     left = _select(f["left"], t["left"], {"": "?", "[": "[", "(": "("}, "left")
     right = _select(f["right"], t["right"], {"": "?", "]": "]", ")": ")"}, "right")
     lo, hi = _input(f["lo"], t["lo"], "from"), _input(f["hi"], t["hi"], "to")
-    return f"{left}{lo};{hi}{right}"
+    neg, pos = _inf_button("-∞", "minus infinity"), _inf_button("∞", "infinity")
+    return f"{left}{lo}{neg};{hi}{pos}{right}"
+
+
+def _inf_button(value: str, aria: str) -> str:
+    """Fills the box just before it with ``value``. Shown only with scripts on;
+    typing ``inf`` works either way."""
+    return (
+        f'<button type="button" class="inf" data-inf="{value}"'
+        f' aria-label="{aria}">{value.replace("-", "−")}</button>'
+    )
 
 
 def _piece_html(name: str, i: int | str, kind: str, t: dict[str, str]) -> str:
@@ -674,7 +730,7 @@ def _box_html(box: Box, choices: dict[str, str] | None) -> str:
     if box.note:
         why += f'<span class="note">{html.escape(box.note)}</span>'
     return (
-        f'<div class="box"><label{target}>{box.label}</label>'
+        f'<div class="box is-{box.shape}"><label{target}>{box.label}</label>'
         f'<span class="field">{_field_html(box, choices)}</span>'
         f"<span>{status}</span>{why}</div>"
     )

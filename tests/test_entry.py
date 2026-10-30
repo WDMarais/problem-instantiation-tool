@@ -276,6 +276,34 @@ def test_order_and_joins_get_a_note_not_a_mark():
     assert read_parts(_pieces(six, a, b), _SET) == read_parts(_pieces(a, six, b), _SET)
 
 
+@pytest.mark.parametrize("lo", ["-∞", "−∞", "-inf", " - Infinity "])
+@pytest.mark.parametrize("hi", ["∞", "inf", "+inf"])
+def test_an_interval_may_run_to_infinity(lo, hi):
+    parts = {"0.kind": "interval", "0.left": "(", "0.lo": lo, "0.hi": "3"}
+    parts |= {"0.right": "]"}
+    assert read_parts(parts, _SET) == sympy.Interval(-sympy.oo, 3)
+    parts |= {"0.lo": "3", "0.hi": hi, "0.right": ")"}
+    assert read_parts(parts, _SET) == sympy.Interval.Lopen(3, sympy.oo)
+
+
+def test_a_square_bracket_at_infinity_is_read_but_noted():
+    parts = {"0.kind": "interval", "0.left": "[", "0.lo": "-∞", "0.hi": "3"}
+    parts |= {"0.right": ")"}
+    assert read_parts(parts, _SET) == sympy.Interval.open(-sympy.oo, 3)
+    assert tidy_note(parts).startswith("∞ is never reached")
+    parts |= {"0.left": "("}
+    assert tidy_note(parts) == ""
+    two = parts | {"1.kind": "interval", "1.left": "(", "1.lo": "5"}
+    two |= {"1.hi": "inf", "1.right": ")"}
+    flipped = {
+        k.replace("0.", "2.").replace("1.", "0.").replace("2.", "1."): v
+        for k, v in two.items()
+    }
+    assert tidy_note(flipped) == ("The same set, written in order: (-∞; 3) ∪ (5; ∞)")
+    with pytest.raises(EntryParseError, match="or ∞"):
+        read_parts(parts | {"0.lo": "infinite"}, _SET)
+
+
 def test_a_checked_set_box_carries_its_note():
     m = _model(3)
     want = m.ask("f_le_0").result("solution_set")
@@ -313,7 +341,7 @@ def test_with_the_drafts_the_page_asks_and_checks(monkeypatch):
     # the blank pieces the script copies from sit in <template>s
     shown = re.sub(r"<template.*?</template>", "", page.text, flags=re.S)
     assert shown.count("<input ") + shown.count("<select ") == want
-    assert page.text.count('class="box"') == len(m.results())
+    assert page.text.count('class="box ') == len(m.results())
     t = m.ask("t").result("t")
     checked = client.post(
         "/entry/hyperbola_properties?seed=3",
