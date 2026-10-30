@@ -50,7 +50,7 @@ from demo.api import router as api_router
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from worksheets.entry import FORMS as ENTRY_FORMS
-from worksheets.entry import render_entry_html
+from worksheets.entry import EntryActionError, render_entry_html
 from worksheets.paper import (
     DRAFT_PAPERS,
     PAPERS,
@@ -403,9 +403,12 @@ async def entry(problem_id: str, request: Request, seed: Seed = None) -> Respons
         if len(raw) > _ENTRY_BODY_LIMIT:
             raise HTTPException(413, "too much typed for one page")
         typed = {k: v[0] for k, v in parse_qs(raw.decode("utf-8")).items()}
-    page = await run_in_threadpool(
-        GUARD.run, render_entry_html, problem_id, seed, typed
-    )
+    try:
+        page = await run_in_threadpool(
+            GUARD.run, render_entry_html, problem_id, seed, typed
+        )
+    except EntryActionError as e:
+        raise HTTPException(400, str(e)) from e
     return HTMLResponse(_linked_fonts(page))
 
 
