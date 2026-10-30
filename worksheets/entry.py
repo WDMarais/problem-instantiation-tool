@@ -217,12 +217,13 @@ def _read_piece(kind: str, parts: dict[str, str]) -> sympy.Set:
     )
 
 
-def _read_set(parts: dict[str, str]) -> sympy.Set:
+def _read_pieces(parts: dict[str, str]) -> list[sympy.Set]:
+    """A set box's pieces read one by one, in the order they were typed."""
     built = pieces(parts)
     if parts.get("none") == "1":
         if built:
             raise EntryParseError("no values is ticked, but there are pieces too")
-        return sympy.S.EmptySet
+        return []
     sets = []
     for i, (kind, p) in enumerate(built, 1):
         p = {k: v.strip() for k, v in p.items()}
@@ -232,7 +233,63 @@ def _read_set(parts: dict[str, str]) -> sympy.Set:
             sets.append(_read_piece(kind, p))
         except EntryParseError as e:
             raise EntryParseError(f"piece {i}: {e}") from e
-    return sympy.Union(*sets)
+    return sets
+
+
+def _read_set(parts: dict[str, str]) -> sympy.Set:
+    return sympy.Union(*_read_pieces(parts))
+
+
+def set_text(parts: dict[str, str]) -> str:
+    """A set box as typed so far, in the student's order: ``(1; 5] ∪ {6}``, with
+    "…" for an empty end and "?" for an unchosen bracket. The page's script
+    (``_SET_JS``) writes the same line as the student types."""
+    if parts.get("none") == "1":
+        return "no values"
+    said = []
+    for kind, p in pieces(parts):
+        p = {k: v.strip() or "…" for k, v in p.items()}
+        if kind == "value":
+            said.append(f"{{{p['v']}}}")
+        else:
+            left, right = (b if b != "…" else "?" for b in (p["left"], p["right"]))
+            said.append(f"{left}{p['lo']}; {p['hi']}{right}")
+    return " ∪ ".join(said) or "nothing yet"
+
+
+def _components(s: sympy.Set) -> list[sympy.Set]:
+    """``s`` as builder pieces in increasing order: intervals and single values."""
+    if s is sympy.S.EmptySet:
+        return []
+    parts = s.args if isinstance(s, sympy.Union) else (s,)
+    out: list[sympy.Set] = []
+    for p in sorted(parts, key=lambda p: p.inf):
+        if isinstance(p, sympy.FiniteSet):
+            out.extend(sympy.FiniteSet(v) for v in sorted(p))
+        else:
+            out.append(p)
+    return out
+
+
+def _piece_words(s: sympy.Set) -> str:
+    if isinstance(s, sympy.FiniteSet):
+        return f"{{{s.args[0]}}}"
+    left, right = "(" if s.left_open else "[", ")" if s.right_open else "]"
+    return f"{left}{s.start}; {s.end}{right}"
+
+
+def tidy_note(parts: dict[str, str]) -> str:
+    """A note when a set box reads as a set written differently from how it was
+    typed: pieces out of order, or pieces that join up. Empty when it was already
+    written that way. Not a mark: the set is what is checked."""
+    typed = _read_pieces(parts)
+    tidy = _components(sympy.Union(*typed))
+    if typed == tidy:
+        return ""
+    words = " ∪ ".join(_piece_words(p) for p in tidy) or "no values"
+    if len(typed) == len(tidy) and set(typed) == set(tidy):
+        return f"The same set, written in order: {words}"
+    return f"The same set, written more simply: {words}"
 
 
 def read_parts(
@@ -329,6 +386,7 @@ class Box:
     typed: dict[str, str]  # part → text, as in ``PARTS``
     verdict: Verdict | None  # None until something is checked
     problem: str = ""  # why what was typed could not be read
+    note: str = ""  # a set typed one way, written the usual way (not a mark)
 
 
 def boxes(
@@ -347,12 +405,15 @@ def boxes(
     parts = {n: box_parts(n, s, typed) for n, s in shapes.items()}
     submitted: dict[str, Any] = {}
     problems: dict[str, str] = {}
+    notes: dict[str, str] = {}
     checking = checking and typed is not None
     for name, texts in parts.items() if checking else ():
         try:
             if is_blank(shapes[name], texts):
                 continue
             submitted[name] = read_parts(texts, expected[name], form.choices.get(name))
+            if shapes[name] == "set":
+                notes[name] = tidy_note(texts)
         except EntryParseError as e:
             problems[name] = str(e)
     verdicts = (
@@ -368,6 +429,7 @@ def boxes(
                 parts[name],
                 verdicts.get(name),
                 problems.get(name, ""),
+                notes.get(name, ""),
             )
             for move in ask.moves
             for name in move.results
@@ -403,6 +465,80 @@ _ENTRY_CSS = """
 .entry .adds { display: flex; flex-wrap: wrap; gap: 1mm 2mm; align-items: center; }
 .entry .adds label { font-size: 0.9em; white-space: nowrap; }
 .entry .default { position: absolute; left: -9999px; }
+.entry .pieces { display: flex; flex-direction: column; gap: 1mm; }
+.entry .pieces:empty { display: none; }
+.entry .said { font-size: 0.9em; color: #374151; }
+.entry .note { grid-column: 2 / 4; color: #4b5563; font-size: 0.85em; }
+"""
+
+# Adds and removes set pieces in place, renumbering the rest the way
+# ``apply_action`` does, and keeps the "Your answer" line in step with what is
+# typed (the same words as ``set_text``). Without it, the buttons post the form.
+_SET_JS = """
+<script>
+(function () {
+  function said(set) {
+    if (set.querySelector('input[name$=".none"]').checked) return 'no values';
+    var out = [];
+    set.querySelectorAll('.pieces > .piece').forEach(function (p) {
+      function v(part) {
+        var el = p.querySelector('[name$=".' + part + '"]');
+        return el.value.trim();
+      }
+      if (v('kind') === 'value') { out.push('{' + (v('v') || '…') + '}'); return; }
+      out.push((v('left') || '?') + (v('lo') || '…') + '; ' + (v('hi') || '…') +
+               (v('right') || '?'));
+    });
+    return out.join(' ∪ ') || 'nothing yet';
+  }
+  function redo(set) {
+    var name = set.getAttribute('data-set'), list = set.querySelector('.pieces');
+    list.querySelectorAll('.union').forEach(function (u) { u.remove(); });
+    var ps = list.querySelectorAll(':scope > .piece');
+    ps.forEach(function (p, i) {
+      if (i) {
+        var u = document.createElement('span');
+        u.className = 'union'; u.textContent = '∪';
+        list.insertBefore(u, p);
+      }
+      p.querySelectorAll('[name]').forEach(function (el) {
+        if (el.name === 'action') {
+          el.value = 'remove:' + name + ':' + i;
+          el.setAttribute('aria-label', 'remove piece ' + (i + 1));
+          return;
+        }
+        el.name = name + '.' + i + '.' + el.name.split('.').pop();
+        if (el.type !== 'hidden') el.id = el.name;
+      });
+    });
+    var full = ps.length >= +set.getAttribute('data-max');
+    set.querySelectorAll('.adds button').forEach(function (b) { b.disabled = full; });
+    set.querySelector('.said span').textContent = said(set);
+  }
+  document.querySelectorAll('.entry .set').forEach(function (set) {
+    set.addEventListener('click', function (e) {
+      var b = e.target.closest('button[name="action"]');
+      if (!b) return;
+      e.preventDefault();
+      var verb = b.value.split(':')[0], list = set.querySelector('.pieces');
+      if (verb === 'add') {
+        var kind = b.value.split(':').pop();
+        var t = set.querySelector('template[data-kind="' + kind + '"]');
+        var p = t.content.firstElementChild.cloneNode(true);
+        list.appendChild(p);
+        redo(set);
+        p.querySelector('select, input:not([type="hidden"])').focus();
+      } else {
+        b.closest('.piece').remove();
+        redo(set);
+        set.querySelector('.adds button').focus();
+      }
+    });
+    set.addEventListener('input', function () { redo(set); });
+    set.addEventListener('change', function () { redo(set); });
+  });
+})();
+</script>
 """
 
 
@@ -459,26 +595,35 @@ def _interval_html(f: dict[str, str], t: dict[str, str]) -> str:
     return f"{left}{lo};{hi}{right}"
 
 
+def _piece_html(name: str, i: int | str, kind: str, t: dict[str, str]) -> str:
+    """One piece of set box ``name`` (escaped) at position ``i``, with its remove
+    button."""
+    f = {p: f"{name}.{i}.{p}" for p in PIECES[kind]}
+    body = (
+        _interval_html(f, t)
+        if kind == "interval"
+        else f"{{{_input(f['v'], t['v'], 'value')}}}"
+    )
+    n = i + 1 if isinstance(i, int) else i
+    return (
+        f'<span class="piece">'
+        f'<input type="hidden" name="{name}.{i}.kind" value="{kind}">{body}'
+        f'<button type="submit" name="action" value="remove:{name}:{i}"'
+        f' aria-label="remove piece {n}">×</button></span>'
+    )
+
+
 def _set_html(box: Box) -> str:
-    """A set box: its pieces so far (each with a remove button), joined by ∪, then
-    a button per kind of piece and a "no values" tick box."""
+    """A set box: its pieces so far (each with a remove button), joined by ∪, the
+    answer as one line, then a button per kind of piece and a "no values" tick box.
+    The buttons post the form; with scripts on, ``_SET_JS`` does the same in place
+    from the blank pieces in the ``<template>``s."""
     name = html.escape(box.name)
     rows = []
     for i, (kind, t) in enumerate(pieces(box.typed)):
-        f = {p: html.escape(f"{box.name}.{i}.{p}") for p in PIECES[kind]}
-        body = (
-            _interval_html(f, t)
-            if kind == "interval"
-            else f"{{{_input(f['v'], t['v'], 'value')}}}"
-        )
         if rows:
             rows.append('<span class="union">∪</span>')
-        rows.append(
-            f'<span class="piece">'
-            f'<input type="hidden" name="{name}.{i}.kind" value="{kind}">{body}'
-            f'<button type="submit" name="action" value="remove:{name}:{i}"'
-            f' aria-label="remove piece {i + 1}">×</button></span>'
-        )
+        rows.append(_piece_html(name, i, kind, t))
     adds = "".join(
         f'<button type="submit" name="action" value="add:{name}:{k}">{w}</button>'
         for k, w in _PIECE_WORDS.items()
@@ -488,7 +633,18 @@ def _set_html(box: Box) -> str:
         f'<label><input type="checkbox" name="{name}.none" value="1"{none}>'
         " no values</label>"
     )
-    return f'<span class="set">{"".join(rows)}<span class="adds">{adds}</span></span>'
+    blanks = "".join(
+        f'<template data-kind="{k}">'
+        f"{_piece_html(name, 'N', k, dict.fromkeys(PIECES[k], ''))}</template>"
+        for k in PIECES
+    )
+    said = html.escape(set_text(box.typed))
+    return (
+        f'<span class="set" data-set="{name}" data-max="{_MAX_PIECES}">'
+        f'<span class="pieces">{"".join(rows)}</span>'
+        f'<output class="said">Your answer: <span>{said}</span></output>'
+        f'<span class="adds">{adds}</span>{blanks}</span>'
+    )
 
 
 def _field_html(box: Box, choices: dict[str, str] | None) -> str:
@@ -515,6 +671,8 @@ def _box_html(box: Box, choices: dict[str, str] | None) -> str:
         s = box.verdict.status
         status = f'<span class="v {s}">{_VERDICT_WORDS[s]}</span>'
     why = f'<span class="why">{html.escape(box.problem)}</span>' if box.problem else ""
+    if box.note:
+        why += f'<span class="note">{html.escape(box.note)}</span>'
     return (
         f'<div class="box"><label{target}>{box.label}</label>'
         f'<span class="field">{_field_html(box, choices)}</span>'
@@ -563,4 +721,4 @@ def render_entry_html(problem_id: str, seed: int, typed: dict[str, str] | None) 
         f'<button type="submit">Check</button>{tally}</form></div>'
     )
     css = _ENTRY_CSS + _layer_css(form.layers)
-    return _html_document("Step by step", body, extra_css=css)
+    return _html_document("Step by step", body, script=_SET_JS, extra_css=css)
