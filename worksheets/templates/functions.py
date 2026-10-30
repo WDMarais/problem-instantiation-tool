@@ -6,6 +6,7 @@ compounds.
 
 from __future__ import annotations
 
+import dataclasses
 from dataclasses import dataclass
 
 import sympy
@@ -157,10 +158,25 @@ def template_hyperbola_from_graph(params: dict, detail: str = "full") -> Problem
     )
 
 
-def _hyperbola_props_scene(v: _HyperbolaValues) -> CartesianScene:
+# The stem diagram's layers (group → words), for a page that lets a student hide
+# some of them: picture the asymptotes yourself, find D without its dot.
+HYPERBOLA_LAYERS = {
+    "asymptotes": "asymptotes",
+    "M": "M",
+    "C": "C",
+    "D": "D",
+    "A": "A",
+    "numbers": "axis numbers and grid",
+}
+
+
+def _hyperbola_props_scene(
+    v: _HyperbolaValues, layered: bool = False
+) -> CartesianScene:
     """The P1 Q4 stem diagram: the curve and its asymptotes, then the four named
     points M, C, D, A (by letter, no coordinates), in a window that holds all
-    four — C and D can sit well off the curve's bend."""
+    four — C and D can sit well off the curve's bend. ``layered`` puts each
+    feature in its group (``HYPERBOLA_LAYERS``); the paper draws it without."""
     mx, my = v.mx, v.my
     cx, dy = v.cx, v.dy
     ax, ay = v.ax, v.ay
@@ -172,9 +188,25 @@ def _hyperbola_props_scene(v: _HyperbolaValues) -> CartesianScene:
         ScenePoint(0.0, float(dy), label="D", color="#059669"),
         ScenePoint(float(ax), float(ay), label="A", droplines=True, color="#DC2626"),
     ]
-    return scene.__class__(
-        **{**scene.__dict__, "items": scene.items + tuple(marks_pts)}
+    items = scene.items + tuple(marks_pts)
+    if not layered:
+        return dataclasses.replace(scene, items=items)
+    # the only constant lines in this scene are the two asymptotes
+    items = tuple(
+        dataclasses.replace(it, group="asymptotes")
+        if isinstance(it, ConstantLine)
+        else dataclasses.replace(it, group=it.label)
+        if isinstance(it, ScenePoint)
+        else it
+        for it in items
     )
+    return dataclasses.replace(scene, items=items, tick_group="numbers")
+
+
+def hyperbola_properties_diagram(model: ProblemModel, layered: bool = False) -> str:
+    """The stem diagram as SVG, read from the problem model (see
+    ``_hyperbola_props_scene``)."""
+    return render_scene(_hyperbola_props_scene(_hyperbola_values(model), layered))
 
 
 @registers(hyperbola_properties)

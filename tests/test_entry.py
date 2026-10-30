@@ -222,6 +222,7 @@ def test_with_the_drafts_the_page_asks_and_checks(monkeypatch):
     want = sum(
         len(PARTS[shape(v, _FORM.choices.get(n))]) for n, v in m.results().items()
     )
+    want += len(_FORM.layers)  # a tick box per diagram layer
     assert page.text.count("<input ") + page.text.count("<select ") == want
     assert page.text.count('class="box"') == len(m.results())
     t = m.ask("t").result("t")
@@ -233,6 +234,17 @@ def test_with_the_drafts_the_page_asks_and_checks(monkeypatch):
     assert checked.status_code == 200
     assert "✓ correct" in checked.text and "✗ not yet" in checked.text
     assert "1 of " in checked.text
+    # every layer starts shown; one left unticked stays hidden after Check
+    assert page.text.count(" checked>") == len(_FORM.layers)
+    ticked = "&".join(f"show.{g}=1" for g in _FORM.layers if g != "asymptotes")
+    kept = client.post(
+        "/entry/hyperbola_properties?seed=3",
+        content=f"t={t}&{ticked}",
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert kept.text.count(" checked>") == len(_FORM.layers) - 1
+    assert 'id="show-asymptotes" name="show.asymptotes" value="1">' in kept.text
+    assert '#show-asymptotes:not(:checked)) [data-group="asymptotes"]' in kept.text
 
 
 def test_an_oversized_post_is_refused(monkeypatch):

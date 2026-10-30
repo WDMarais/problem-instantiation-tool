@@ -32,6 +32,10 @@ from problem_instantiation_tool.model import Op, ProblemModel, Verdict, check
 from worksheets.cards import ProblemCard
 from worksheets.generate import PROBLEMS
 from worksheets.paper import _html_document
+from worksheets.templates.functions import (
+    HYPERBOLA_LAYERS,
+    hyperbola_properties_diagram,
+)
 from worksheets.variants import variant
 
 
@@ -53,6 +57,8 @@ class EntryForm:
     ops: dict[str, Op]
     labels: dict[tuple[str, str], str]  # (op, result) → label; inline math in $…$
     choices: dict[str, dict[str, str]]  # result name → {value: words}, for a pick
+    diagram: Callable[[ProblemModel, bool], str]  # (model, layered) → SVG
+    layers: dict[str, str]  # the diagram's groups a student may hide → words
 
 
 # The words a box shows, per (op, result). Inline maths in $…$.
@@ -86,6 +92,8 @@ FORMS: dict[str, EntryForm] = {
         ops=hp.OPS,
         labels=_HYPERBOLA_LABELS,
         choices={"transformation": _TRANSFORMATIONS},
+        diagram=hyperbola_properties_diagram,
+        layers=HYPERBOLA_LAYERS,
     ),
 }
 
@@ -267,7 +275,30 @@ _ENTRY_CSS = """
 .entry .why { grid-column: 2 / 4; color: #b91c1c; font-size: 0.85em; }
 .entry button { font: inherit; padding: 1.5mm 5mm; margin-top: 4mm; }
 .entry .tally { margin-top: 4mm; }
+.entry .layers { font-size: 0.9em; margin: 2mm 0; }
+.entry .layers label { margin-right: 4mm; white-space: nowrap; }
 """
+
+
+def _layer_css(layers: dict[str, str]) -> str:
+    """Hide a diagram layer while its box is unticked (CSS only, no script)."""
+    return "".join(
+        f'.entry:has(#show-{g}:not(:checked)) [data-group="{g}"] {{ display: none; }}\n'
+        for g in layers
+    )
+
+
+def _layers_html(layers: dict[str, str], typed: dict[str, str] | None) -> str:
+    """A tick box per layer, all ticked at first. They post with the answers, so
+    what was hidden stays hidden after Check."""
+    boxes = [
+        f'<label><input type="checkbox" id="show-{g}" name="show.{g}" value="1"'
+        f"{'' if typed is not None and f'show.{g}' not in typed else ' checked'}>"
+        f" {html.escape(w)}</label>"
+        for g, w in layers.items()
+    ]
+    return f'<p class="layers">Show: {"".join(boxes)}</p>'
+
 
 _VERDICT_WORDS = {
     "correct": "✓ correct",
@@ -353,8 +384,10 @@ def render_entry_html(problem_id: str, seed: int, typed: dict[str, str] | None) 
     body = (
         '<div class="doc entry">'
         f"<h1>Step by step</h1><p>Seed {seed}. {card.instruction}</p>"
-        f"<p>$${card.display_math}$$</p>{card.graph_svg or ''}"
-        f'<form method="post">{"".join(sections)}'
+        f"<p>$${card.display_math}$$</p>"
+        f'<form method="post">{_layers_html(form.layers, typed)}'
+        f"{form.diagram(model, True)}{''.join(sections)}"
         f'<button type="submit">Check</button>{tally}</form></div>'
     )
-    return _html_document("Step by step", body, extra_css=_ENTRY_CSS)
+    css = _ENTRY_CSS + _layer_css(form.layers)
+    return _html_document("Step by step", body, extra_css=css)
