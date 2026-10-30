@@ -8,9 +8,12 @@ from the student's own earlier mistake earns the memos' "CA" mark rather than a
 second penalty (``problem_instantiation_tool.model.check``).
 
 The words are a catalogue keyed by (op, result), separate from the model, so a
-translation is another catalogue. Typed answers go through a strict parser (whole
-numbers, fractions, terminating decimals, points, intervals). Nothing typed is ever
-evaluated as code.
+translation is another catalogue. A point is typed into two boxes and an interval
+into two ends between two bracket toggles, with the notation printed around them, so
+the concept is checked apart from the punctuation (``parse_entry`` reads the whole
+notation as typed, for a notation mode later). Numbers go through a strict parser
+(whole numbers, fractions, terminating decimals). Nothing typed is ever evaluated as
+code.
 
 Pilot: ``hyperbola_properties`` only (docs: the problem-representation split).
 """
@@ -61,12 +64,12 @@ _HYPERBOLA_LABELS = {
     ("substitute", "d_y"): "$f(0) =$",
     ("line_through", "t"): r"Substitute M into $y = x + t$: $\;t =$",
     ("solve_zero", "c_x"): "Solve $f(x) = 0$: $x =$",
-    ("sign_region", "solution_set"): "The interval, e.g. $[-2; 3)$:",
+    ("sign_region", "solution_set"): "The interval",
     ("minimise_distance", "u"): r"A is $u$ units right of and above M: $\;u =$",
     ("point_on_branch", "a_x"): "A: $x$-coordinate",
     ("point_on_branch", "a_y"): "A: $y$-coordinate",
     ("identify_transformation", "transformation"): "$f$ to $h$ is a",
-    ("image", "a_prime"): "$A'$ as $(x; y)$",
+    ("image", "a_prime"): "$A'$",
     ("distance", "aa_prime"): "$AA' =$",
 }
 
@@ -106,6 +109,68 @@ def _number(text: str) -> sympy.Rational:
     return value
 
 
+def _number_box(text: str) -> sympy.Rational:
+    if not _NUMBER.fullmatch(text):
+        raise EntryParseError(f"{text!r} is not a number like -7, 5/3 or 2.5")
+    return _number(text)
+
+
+def shape(like: Any, choices: dict[str, str] | None = None) -> str:
+    """What a box asks for, from the model's value for it: "choice", "interval",
+    "point" or "number"."""
+    if choices is not None:
+        return "choice"
+    if isinstance(like, sympy.Interval):
+        return "interval"
+    if isinstance(like, tuple):
+        return "point"
+    return "number"
+
+
+# The inputs each shape is typed into. The page prints the notation around them
+# ("(", ";", ")"), so the concept is checked apart from the punctuation.
+PARTS = {
+    "number": ("",),
+    "choice": ("",),
+    "point": ("x", "y"),
+    "interval": ("left", "lo", "hi", "right"),
+}
+_LEFT, _RIGHT = ("[", "("), ("]", ")")
+
+
+def field(name: str, part: str) -> str:
+    """The form field for one part of a box: ``t``, ``a_prime.x``, …"""
+    return f"{name}.{part}" if part else name
+
+
+def read_parts(
+    parts: dict[str, str], like: Any, choices: dict[str, str] | None = None
+) -> Any:
+    """One box's typed parts (part → text, as in ``PARTS``) read as a value shaped
+    like ``like``. A point comes from its two coordinates, an interval from its two
+    brackets and two ends; each must be filled in."""
+    parts = {k: v.strip() for k, v in parts.items()}
+    kind = shape(like, choices)
+    if kind == "choice":
+        return parse_entry(parts[""], like, choices)
+    if kind == "number":
+        return _number_box(parts[""])
+    if kind == "point":
+        if not (parts["x"] and parts["y"]):
+            raise EntryParseError("fill in both coordinates")
+        return (_number_box(parts["x"]), _number_box(parts["y"]))
+    if parts["left"] not in _LEFT or parts["right"] not in _RIGHT:
+        raise EntryParseError("choose both brackets")
+    if not (parts["lo"] and parts["hi"]):
+        raise EntryParseError("fill in both ends")
+    return sympy.Interval(
+        _number_box(parts["lo"]),
+        _number_box(parts["hi"]),
+        left_open=parts["left"] == "(",
+        right_open=parts["right"] == ")",
+    )
+
+
 def parse_entry(text: str, like: Any, choices: dict[str, str] | None = None) -> Any:
     """``text`` read as a value of the same shape as ``like`` (the model's value
     for that box): a number, a point, an interval, or a choice's key."""
@@ -139,7 +204,8 @@ class Box:
 
     name: str
     label: str
-    typed: str
+    shape: str  # see ``shape``
+    typed: dict[str, str]  # part → text, as in ``PARTS``
     verdict: Verdict | None  # None until something is checked
     problem: str = ""  # why what was typed could not be read
 
@@ -147,19 +213,22 @@ class Box:
 def boxes(
     form: EntryForm, model: ProblemModel, typed: dict[str, str] | None
 ) -> dict[str, list[Box]]:
-    """The page's inputs, grouped by ask. With ``typed`` (name → text), each box
-    is read and checked; a box left empty is missing, one that can't be read is
-    reported and counted as missing."""
+    """The page's inputs, grouped by ask. With ``typed`` (form field → text, see
+    ``field``), each box is read and checked; a box left empty is missing, one that
+    can't be read is reported and counted as missing."""
     expected = model.results()
+    shapes = {n: shape(v, form.choices.get(n)) for n, v in expected.items()}
+    parts = {
+        n: {p: (typed or {}).get(field(n, p), "") for p in PARTS[s]}
+        for n, s in shapes.items()
+    }
     submitted: dict[str, Any] = {}
     problems: dict[str, str] = {}
-    for name, text in (typed or {}).items():
-        if name not in expected or not text.strip():
+    for name, texts in parts.items():
+        if not any(t.strip() for t in texts.values()):
             continue
         try:
-            submitted[name] = parse_entry(
-                text.strip(), expected[name], form.choices.get(name)
-            )
+            submitted[name] = read_parts(texts, expected[name], form.choices.get(name))
         except EntryParseError as e:
             problems[name] = str(e)
     verdicts = {v.name: v for v in check(model, form.ops, submitted)} if typed else {}
@@ -169,7 +238,8 @@ def boxes(
             Box(
                 name,
                 form.labels[(move.op, name)],
-                (typed or {}).get(name, ""),
+                shapes[name],
+                parts[name],
                 verdicts.get(name),
                 problems.get(name, ""),
             )
@@ -181,16 +251,20 @@ def boxes(
 
 _ENTRY_CSS = """
 .entry .part { margin: 6mm 0; }
-.entry .box { display: flex; gap: 3mm; align-items: center; margin: 2mm 0 2mm 6mm; }
-.entry .box label { min-width: 70mm; }
+.entry .box {
+  display: grid; grid-template-columns: 70mm 60mm auto;
+  gap: 1mm 3mm; align-items: center; margin: 2mm 0 2mm 6mm;
+}
+.entry .field { display: flex; align-items: center; gap: 1mm; }
 .entry input, .entry select { font: inherit; padding: 1mm 2mm; }
-.entry input, .entry select { width: 60mm; flex: none; }
+.entry .field input { flex: 1; min-width: 0; }
+.entry .field > select:only-child { flex: 1; }
 .entry .v { font-size: 0.9em; }
 .entry .correct { color: #047857; }
 .entry .follow_through { color: #1d4ed8; }
 .entry .wrong { color: #b91c1c; }
 .entry .missing { color: #6b7280; }
-.entry .why { color: #b91c1c; font-size: 0.85em; }
+.entry .why { grid-column: 2 / 4; color: #b91c1c; font-size: 0.85em; }
 .entry button { font: inherit; padding: 1.5mm 5mm; margin-top: 4mm; }
 .entry .tally { margin-top: 4mm; }
 """
@@ -203,28 +277,52 @@ _VERDICT_WORDS = {
 }
 
 
+def _select(name: str, typed: str, options: dict[str, str], aria: str = "") -> str:
+    opts = [
+        f'<option value="{html.escape(k)}"'
+        f"{' selected' if k == typed else ''}>{html.escape(w)}</option>"
+        for k, w in options.items()
+    ]
+    label = f' aria-label="{aria}"' if aria else ""
+    return f'<select id="{name}" name="{name}"{label}>{"".join(opts)}</select>'
+
+
+def _input(name: str, typed: str, aria: str = "") -> str:
+    label = f' aria-label="{aria}"' if aria else ""
+    return (
+        f'<input id="{name}" name="{name}" value="{html.escape(typed)}"{label} '
+        'autocomplete="off">'
+    )
+
+
+def _field_html(box: Box, choices: dict[str, str] | None) -> str:
+    """A box's inputs, with the notation printed around them."""
+    f = {p: html.escape(field(box.name, p)) for p in PARTS[box.shape]}
+    t = box.typed
+    if box.shape == "choice":
+        return _select(f[""], t[""], {"": "choose…", **(choices or {})})
+    if box.shape == "point":
+        x, y = _input(f["x"], t["x"], "x"), _input(f["y"], t["y"], "y")
+        return f"({x};{y})"
+    if box.shape == "interval":
+        left = _select(f["left"], t["left"], {"": "?", "[": "[", "(": "("}, "left")
+        right = _select(f["right"], t["right"], {"": "?", "]": "]", ")": ")"}, "right")
+        lo, hi = _input(f["lo"], t["lo"], "from"), _input(f["hi"], t["hi"], "to")
+        return f"{left}{lo};{hi}{right}"
+    return _input(f[""], t[""])
+
+
 def _box_html(box: Box, choices: dict[str, str] | None) -> str:
-    name = html.escape(box.name)
-    if choices is not None:
-        opts = ['<option value="">choose…</option>'] + [
-            f'<option value="{html.escape(k)}"'
-            f"{' selected' if k == box.typed else ''}>{html.escape(w)}</option>"
-            for k, w in choices.items()
-        ]
-        field = f'<select id="{name}" name="{name}">{"".join(opts)}</select>'
-    else:
-        field = (
-            f'<input id="{name}" name="{name}" value="{html.escape(box.typed)}" '
-            'autocomplete="off">'
-        )
+    first = html.escape(field(box.name, PARTS[box.shape][0]))
     status = ""
     if box.verdict is not None:
         s = box.verdict.status
         status = f'<span class="v {s}">{_VERDICT_WORDS[s]}</span>'
     why = f'<span class="why">{html.escape(box.problem)}</span>' if box.problem else ""
     return (
-        f'<div class="box"><label for="{name}">{box.label}</label>'
-        f"{field}{status}{why}</div>"
+        f'<div class="box"><label for="{first}">{box.label}</label>'
+        f'<span class="field">{_field_html(box, choices)}</span>'
+        f"<span>{status}</span>{why}</div>"
     )
 
 
