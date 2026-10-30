@@ -16,7 +16,9 @@ from content.renderers.katex_static import _deno_bin
 from worksheets.entry import (
     FORMS,
     PARTS,
+    EntryActionError,
     EntryParseError,
+    apply_action,
     boxes,
     parse_entry,
     read_parts,
@@ -35,6 +37,7 @@ def _have_deno() -> bool:
 
 needs_deno = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")
 _FORM = FORMS["hyperbola_properties"]
+_SET = sympy.Interval(0, 1)  # a set answer, as the model holds one
 
 
 def _model(seed):
@@ -52,15 +55,21 @@ def _text(value) -> str:
     return str(value)
 
 
+def _interval(prefix, value) -> dict[str, str]:
+    return {
+        f"{prefix}kind": "interval",
+        f"{prefix}left": "(" if value.left_open else "[",
+        f"{prefix}lo": str(value.left),
+        f"{prefix}hi": str(value.right),
+        f"{prefix}right": ")" if value.right_open else "]",
+    }
+
+
 def _fields(name, value) -> dict[str, str]:
-    """A value as a student would fill in its box's parts (form field → text)."""
+    """A value as a student would fill in its box's parts (form field → text); an
+    interval is one piece of a set box."""
     if isinstance(value, sympy.Interval):
-        return {
-            f"{name}.left": "(" if value.left_open else "[",
-            f"{name}.lo": str(value.left),
-            f"{name}.hi": str(value.right),
-            f"{name}.right": ")" if value.right_open else "]",
-        }
+        return _interval(f"{name}.0.", value)
     if isinstance(value, tuple):
         return {f"{name}.x": str(value[0]), f"{name}.y": str(value[1])}
     return {name: str(value)}
@@ -154,7 +163,7 @@ def test_points_and_intervals_are_typed_in_parts():
     shaped = {
         n: v for n, v in m.results().items() if isinstance(v, (tuple, sympy.Interval))
     }
-    assert {shape(v) for v in shaped.values()} == {"point", "interval"}
+    assert {shape(v) for v in shaped.values()} == {"point", "set"}
     for name, value in shaped.items():
         (box,) = [
             b
@@ -172,21 +181,17 @@ def test_points_and_intervals_are_typed_in_parts():
     [
         ({"x": "3", "y": ""}, (0, 0), "both coordinates"),
         ({"x": "3", "y": "two"}, (0, 0), "not a number"),
+        ({"0.kind": "interval", "0.lo": "1", "0.right": ")"}, _SET, "brackets"),
+        ({"0.kind": "interval", "0.left": "<", "0.lo": "1"}, _SET, "piece 1: choose"),
         (
-            {"left": "", "lo": "1", "hi": "2", "right": ")"},
-            sympy.Interval(0, 1),
-            "brackets",
-        ),
-        (
-            {"left": "<", "lo": "1", "hi": "2", "right": ")"},
-            sympy.Interval(0, 1),
-            "brackets",
-        ),
-        (
-            {"left": "[", "lo": "", "hi": "2", "right": ")"},
-            sympy.Interval(0, 1),
+            {"0.kind": "interval", "0.left": "[", "0.hi": "2", "0.right": ")"},
+            _SET,
             "both ends",
         ),
+        ({"0.kind": "value", "0.v": "1", "1.kind": "value"}, _SET, "piece 2 is empty"),
+        ({"0.kind": "value", "0.v": "x"}, _SET, "not a number"),
+        ({"0.kind": "ray", "0.v": "1"}, _SET, "not an interval or a value"),
+        ({"none": "1", "0.kind": "value", "0.v": "1"}, _SET, "no values is ticked"),
     ],
 )
 def test_a_part_left_out_or_unreadable_says_which(parts, like, why):
@@ -195,9 +200,46 @@ def test_a_part_left_out_or_unreadable_says_which(parts, like, why):
 
 
 def test_interval_toggles_set_open_and_closed_ends():
-    parts = {"left": "(", "lo": "-5/2", "hi": "3", "right": "]"}
+    parts = {"0.kind": "interval", "0.left": "(", "0.lo": "-5/2"}
+    parts |= {"0.hi": "3", "0.right": "]"}
     want = sympy.Interval.Lopen(sympy.Rational(-5, 2), 3)
-    assert read_parts(parts, sympy.Interval(0, 1)) == want
+    assert read_parts(parts, _SET) == want
+
+
+def test_a_set_is_the_union_of_its_pieces_or_empty():
+    parts = _interval("0.", sympy.Interval.Ropen(-2, 1)) | {"1.kind": "value"}
+    parts |= {"1.v": "4"}
+    want = sympy.Union(sympy.Interval.Ropen(-2, 1), sympy.FiniteSet(4))
+    assert read_parts(parts, _SET) == want
+    assert read_parts({"none": "1"}, _SET) == sympy.S.EmptySet
+
+
+# --- building a set: pieces added and removed -------------------------------
+
+
+def test_pieces_are_added_at_the_end_and_renumbered_on_removal():
+    typed = {"t": "5"}
+    typed = apply_action("add:s:value", typed, {"s"})
+    typed = apply_action("add:s:interval", typed, {"s"})
+    typed |= {"s.0.v": "4", "s.1.lo": "1"}
+    assert typed["s.1.kind"] == "interval"
+    typed = apply_action("remove:s:0", typed, {"s"})
+    assert typed == {"t": "5", "s.0.kind": "interval", "s.0.lo": "1"}
+
+
+@pytest.mark.parametrize(
+    "action", ["add:t:value", "add:s:ray", "remove:s:3", "remove:s:x", "jump"]
+)
+def test_an_action_on_nothing_is_refused(action):
+    with pytest.raises(EntryActionError):
+        apply_action(action, {"s.0.kind": "value"}, {"s"})
+
+
+def test_added_but_empty_pieces_count_as_not_answered():
+    m = _model(3)
+    typed = {"solution_set.0.kind": "interval", "solution_set.1.kind": "value"}
+    (box,) = boxes(_FORM, m, typed)["f_le_0"][-1:]
+    assert box.verdict.status == "missing" and not box.problem
 
 
 # --- the page, behind PIT_DRAFTS --------------------------------------------
@@ -219,9 +261,9 @@ def test_with_the_drafts_the_page_asks_and_checks(monkeypatch):
     page = client.get("/entry/hyperbola_properties?seed=3")
     assert page.status_code == 200
     m = _model(3)
-    want = sum(
-        len(PARTS[shape(v, _FORM.choices.get(n))]) for n, v in m.results().items()
-    )
+    kinds = [shape(v, _FORM.choices.get(n)) for n, v in m.results().items()]
+    # a set box starts with no pieces, only its "no values" tick box
+    want = sum(1 if k == "set" else len(PARTS[k]) for k in kinds)
     want += len(_FORM.layers)  # a tick box per diagram layer
     assert page.text.count("<input ") + page.text.count("<select ") == want
     assert page.text.count('class="box"') == len(m.results())
@@ -245,6 +287,29 @@ def test_with_the_drafts_the_page_asks_and_checks(monkeypatch):
     assert kept.text.count(" checked>") == len(_FORM.layers) - 1
     assert 'id="show-asymptotes" name="show.asymptotes" value="1">' in kept.text
     assert '#show-asymptotes:not(:checked)) [data-group="asymptotes"]' in kept.text
+
+
+@needs_deno
+def test_adding_a_piece_redraws_without_checking(monkeypatch):
+    monkeypatch.setattr(app_module, "DRAFTS", True)
+    r = client.post(
+        "/entry/hyperbola_properties?seed=3",
+        content="t=5&action=add:solution_set:interval",
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert r.status_code == 200
+    assert 'name="solution_set.0.kind" value="interval"' in r.text
+    assert 'name="solution_set.0.lo"' in r.text and 'value="5"' in r.text
+    assert "steps right" not in r.text and "✓" not in r.text
+    # Enter in a box presses the form's first submit button: Check, not an add
+    first = r.text.index('<button type="submit"')
+    assert r.text[first:].startswith('<button type="submit" class="default"')
+    bad = client.post(
+        "/entry/hyperbola_properties?seed=3",
+        content="action=add:t:interval",
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert bad.status_code == 400
 
 
 def test_an_oversized_post_is_refused(monkeypatch):

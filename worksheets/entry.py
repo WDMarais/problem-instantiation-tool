@@ -44,6 +44,11 @@ class EntryParseError(ValueError):
     "(x; y)", an interval "[a; b)", or one of a box's choices)."""
 
 
+class EntryActionError(ValueError):
+    """A posted page action (add or remove a piece of a set) names no set box on
+    the page, no piece in it, or is not an action at all."""
+
+
 class NoEntryForm(LookupError):
     """A problem has no step-by-step entry form (only the pilot has one)."""
 
@@ -70,7 +75,7 @@ _HYPERBOLA_LABELS = {
     ("substitute", "d_y"): "$f(0) =$",
     ("line_through", "t"): r"Substitute M into $y = x + t$: $\;t =$",
     ("solve_zero", "c_x"): "Solve $f(x) = 0$: $x =$",
-    ("sign_region", "solution_set"): "The interval",
+    ("sign_region", "solution_set"): "The values of $x$",
     ("minimise_distance", "u"): r"A is $u$ units right of and above M: $\;u =$",
     ("point_on_branch", "a_x"): "A: $x$-coordinate",
     ("point_on_branch", "a_y"): "A: $y$-coordinate",
@@ -124,25 +129,33 @@ def _number_box(text: str) -> sympy.Rational:
 
 
 def shape(like: Any, choices: dict[str, str] | None = None) -> str:
-    """What a box asks for, from the model's value for it: "choice", "interval",
+    """What a box asks for, from the model's value for it: "choice", "set",
     "point" or "number"."""
     if choices is not None:
         return "choice"
-    if isinstance(like, sympy.Interval):
-        return "interval"
+    if isinstance(like, sympy.Set):
+        return "set"
     if isinstance(like, tuple):
         return "point"
     return "number"
 
 
 # The inputs each shape is typed into. The page prints the notation around them
-# ("(", ";", ")"), so the concept is checked apart from the punctuation.
+# ("(", ";", ")"), so the concept is checked apart from the punctuation. A set has
+# no fixed parts: it is built from pieces (``PIECES``) the student adds, so the
+# page never says how many pieces the answer has, or of what kind.
 PARTS = {
     "number": ("",),
     "choice": ("",),
     "point": ("x", "y"),
-    "interval": ("left", "lo", "hi", "right"),
 }
+PIECES = {
+    "interval": ("left", "lo", "hi", "right"),
+    "value": ("v",),
+}
+_PIECE_WORDS = {"interval": "+ interval", "value": "+ single value"}
+_MAX_PIECES = 8
+_PIECE_KEY = re.compile(r"(\d+)\.(\w+)")
 _LEFT, _RIGHT = ("[", "("), ("]", ")")
 
 
@@ -151,22 +164,47 @@ def field(name: str, part: str) -> str:
     return f"{name}.{part}" if part else name
 
 
-def read_parts(
-    parts: dict[str, str], like: Any, choices: dict[str, str] | None = None
-) -> Any:
-    """One box's typed parts (part → text, as in ``PARTS``) read as a value shaped
-    like ``like``. A point comes from its two coordinates, an interval from its two
-    brackets and two ends; each must be filled in."""
-    parts = {k: v.strip() for k, v in parts.items()}
-    kind = shape(like, choices)
-    if kind == "choice":
-        return parse_entry(parts[""], like, choices)
-    if kind == "number":
-        return _number_box(parts[""])
-    if kind == "point":
-        if not (parts["x"] and parts["y"]):
-            raise EntryParseError("fill in both coordinates")
-        return (_number_box(parts["x"]), _number_box(parts["y"]))
+def box_parts(name: str, kind: str, typed: dict[str, str] | None) -> dict[str, str]:
+    """The typed parts of one box (part → text): its ``PARTS``, or for a set every
+    field under ``name.`` (``0.kind``, ``0.lo``, …, ``none``)."""
+    typed = typed or {}
+    if kind == "set":
+        prefix = f"{name}."
+        return {k[len(prefix) :]: v for k, v in typed.items() if k.startswith(prefix)}
+    return {p: typed.get(field(name, p), "") for p in PARTS[kind]}
+
+
+def pieces(parts: dict[str, str]) -> list[tuple[str, dict[str, str]]]:
+    """A set box's pieces in order: (kind, piece part → text)."""
+    found: dict[int, dict[str, str]] = {}
+    for key, text in parts.items():
+        m = _PIECE_KEY.fullmatch(key)
+        if m:
+            found.setdefault(int(m[1]), {})[m[2]] = text
+    out = []
+    for i in sorted(found):
+        kind = found[i].get("kind", "")
+        if kind not in PIECES:
+            raise EntryParseError(f"piece {i + 1} is not an interval or a value")
+        out.append((kind, {p: found[i].get(p, "") for p in PIECES[kind]}))
+    return out
+
+
+def is_blank(kind: str, parts: dict[str, str]) -> bool:
+    """Whether nothing was typed in a box (a set's added but empty pieces count as
+    nothing)."""
+    if kind == "set":
+        return parts.get("none") != "1" and not any(
+            t.strip() for _, p in pieces(parts) for t in p.values()
+        )
+    return not any(t.strip() for t in parts.values())
+
+
+def _read_piece(kind: str, parts: dict[str, str]) -> sympy.Set:
+    if kind == "value":
+        if not parts["v"]:
+            raise EntryParseError("fill in the value")
+        return sympy.FiniteSet(_number_box(parts["v"]))
     if parts["left"] not in _LEFT or parts["right"] not in _RIGHT:
         raise EntryParseError("choose both brackets")
     if not (parts["lo"] and parts["hi"]):
@@ -177,6 +215,81 @@ def read_parts(
         left_open=parts["left"] == "(",
         right_open=parts["right"] == ")",
     )
+
+
+def _read_set(parts: dict[str, str]) -> sympy.Set:
+    built = pieces(parts)
+    if parts.get("none") == "1":
+        if built:
+            raise EntryParseError("no values is ticked, but there are pieces too")
+        return sympy.S.EmptySet
+    sets = []
+    for i, (kind, p) in enumerate(built, 1):
+        p = {k: v.strip() for k, v in p.items()}
+        if not any(p.values()):
+            raise EntryParseError(f"piece {i} is empty: fill it in or remove it")
+        try:
+            sets.append(_read_piece(kind, p))
+        except EntryParseError as e:
+            raise EntryParseError(f"piece {i}: {e}") from e
+    return sympy.Union(*sets)
+
+
+def read_parts(
+    parts: dict[str, str], like: Any, choices: dict[str, str] | None = None
+) -> Any:
+    """One box's typed parts (see ``box_parts``) read as a value shaped like
+    ``like``. A point comes from its two coordinates; a set is the union of its
+    pieces (an interval from two brackets and two ends, or a single value), or
+    empty when "no values" is ticked. Each part must be filled in."""
+    kind = shape(like, choices)
+    if kind == "set":
+        return _read_set(parts)
+    parts = {k: v.strip() for k, v in parts.items()}
+    if kind == "choice":
+        return parse_entry(parts[""], like, choices)
+    if kind == "number":
+        return _number_box(parts[""])
+    if kind == "point":
+        if not (parts["x"] and parts["y"]):
+            raise EntryParseError("fill in both coordinates")
+        return (_number_box(parts["x"]), _number_box(parts["y"]))
+    raise EntryParseError(f"no reader for a {kind} box")
+
+
+def apply_action(
+    action: str, typed: dict[str, str], set_boxes: set[str]
+) -> dict[str, str]:
+    """``typed`` after a page action: ``add:NAME:KIND`` puts an empty piece at the
+    end of set box NAME, ``remove:NAME:I`` takes piece I out (the rest renumbered
+    from 0)."""
+    verb, _, rest = action.partition(":")
+    name, _, arg = rest.partition(":")
+    if name not in set_boxes:
+        raise EntryActionError(f"{action!r} names no set box on this page")
+    prefix = f"{name}."
+    mine = {k: v for k, v in typed.items() if k.startswith(prefix) and k != prefix}
+    others = {k: v for k, v in typed.items() if k not in mine}
+    found: dict[int, dict[str, str]] = {}
+    keep = {}
+    for key, text in mine.items():
+        m = _PIECE_KEY.fullmatch(key[len(prefix) :])
+        if m:
+            found.setdefault(int(m[1]), {})[m[2]] = text
+        else:
+            keep[key] = text  # "none"
+    order = sorted(found)
+    if verb == "add" and arg in PIECES:
+        if len(order) >= _MAX_PIECES:
+            raise EntryActionError(f"at most {_MAX_PIECES} pieces")
+        new = [found[i] for i in order] + [{"kind": arg}]
+    elif verb == "remove" and arg.isdigit() and int(arg) in found:
+        new = [found[i] for i in order if i != int(arg)]
+    else:
+        raise EntryActionError(f"{action!r} is not an action on {name!r}")
+    for i, piece in enumerate(new):
+        keep.update({f"{prefix}{i}.{k}": v for k, v in piece.items()})
+    return {**others, **keep}
 
 
 def parse_entry(text: str, like: Any, choices: dict[str, str] | None = None) -> Any:
@@ -219,27 +332,32 @@ class Box:
 
 
 def boxes(
-    form: EntryForm, model: ProblemModel, typed: dict[str, str] | None
+    form: EntryForm,
+    model: ProblemModel,
+    typed: dict[str, str] | None,
+    checking: bool = True,
 ) -> dict[str, list[Box]]:
     """The page's inputs, grouped by ask. With ``typed`` (form field → text, see
-    ``field``), each box is read and checked; a box left empty is missing, one that
-    can't be read is reported and counted as missing."""
+    ``field``) and ``checking``, each box is read and checked; a box left empty is
+    missing, one that can't be read is reported and counted as missing. Without
+    ``checking`` (a piece was just added or removed), boxes keep what was typed
+    but carry no verdicts."""
     expected = model.results()
     shapes = {n: shape(v, form.choices.get(n)) for n, v in expected.items()}
-    parts = {
-        n: {p: (typed or {}).get(field(n, p), "") for p in PARTS[s]}
-        for n, s in shapes.items()
-    }
+    parts = {n: box_parts(n, s, typed) for n, s in shapes.items()}
     submitted: dict[str, Any] = {}
     problems: dict[str, str] = {}
-    for name, texts in parts.items():
-        if not any(t.strip() for t in texts.values()):
-            continue
+    checking = checking and typed is not None
+    for name, texts in parts.items() if checking else ():
         try:
+            if is_blank(shapes[name], texts):
+                continue
             submitted[name] = read_parts(texts, expected[name], form.choices.get(name))
         except EntryParseError as e:
             problems[name] = str(e)
-    verdicts = {v.name: v for v in check(model, form.ops, submitted)} if typed else {}
+    verdicts = (
+        {v.name: v for v in check(model, form.ops, submitted)} if checking else {}
+    )
     out: dict[str, list[Box]] = {}
     for ask in model.asks:
         out[ask.key] = [
@@ -277,6 +395,14 @@ _ENTRY_CSS = """
 .entry .tally { margin-top: 4mm; }
 .entry .layers { font-size: 0.9em; margin: 2mm 0; }
 .entry .layers label { margin-right: 4mm; white-space: nowrap; }
+.entry .set { display: flex; flex-direction: column; gap: 1mm; flex: 1; min-width: 0; }
+.entry .piece { display: flex; align-items: center; gap: 1mm; }
+.entry .piece input { flex: 1; min-width: 0; width: 0; }
+.entry .union { text-align: center; color: #6b7280; }
+.entry .set button { margin: 0; padding: 0.5mm 2mm; font-size: 0.9em; }
+.entry .adds { display: flex; flex-wrap: wrap; gap: 1mm 2mm; align-items: center; }
+.entry .adds label { font-size: 0.9em; white-space: nowrap; }
+.entry .default { position: absolute; left: -9999px; }
 """
 
 
@@ -326,8 +452,49 @@ def _input(name: str, typed: str, aria: str = "") -> str:
     )
 
 
+def _interval_html(f: dict[str, str], t: dict[str, str]) -> str:
+    left = _select(f["left"], t["left"], {"": "?", "[": "[", "(": "("}, "left")
+    right = _select(f["right"], t["right"], {"": "?", "]": "]", ")": ")"}, "right")
+    lo, hi = _input(f["lo"], t["lo"], "from"), _input(f["hi"], t["hi"], "to")
+    return f"{left}{lo};{hi}{right}"
+
+
+def _set_html(box: Box) -> str:
+    """A set box: its pieces so far (each with a remove button), joined by ∪, then
+    a button per kind of piece and a "no values" tick box."""
+    name = html.escape(box.name)
+    rows = []
+    for i, (kind, t) in enumerate(pieces(box.typed)):
+        f = {p: html.escape(f"{box.name}.{i}.{p}") for p in PIECES[kind]}
+        body = (
+            _interval_html(f, t)
+            if kind == "interval"
+            else f"{{{_input(f['v'], t['v'], 'value')}}}"
+        )
+        if rows:
+            rows.append('<span class="union">∪</span>')
+        rows.append(
+            f'<span class="piece">'
+            f'<input type="hidden" name="{name}.{i}.kind" value="{kind}">{body}'
+            f'<button type="submit" name="action" value="remove:{name}:{i}"'
+            f' aria-label="remove piece {i + 1}">×</button></span>'
+        )
+    adds = "".join(
+        f'<button type="submit" name="action" value="add:{name}:{k}">{w}</button>'
+        for k, w in _PIECE_WORDS.items()
+    )
+    none = " checked" if box.typed.get("none") == "1" else ""
+    adds += (
+        f'<label><input type="checkbox" name="{name}.none" value="1"{none}>'
+        " no values</label>"
+    )
+    return f'<span class="set">{"".join(rows)}<span class="adds">{adds}</span></span>'
+
+
 def _field_html(box: Box, choices: dict[str, str] | None) -> str:
     """A box's inputs, with the notation printed around them."""
+    if box.shape == "set":
+        return _set_html(box)
     f = {p: html.escape(field(box.name, p)) for p in PARTS[box.shape]}
     t = box.typed
     if box.shape == "choice":
@@ -335,23 +502,21 @@ def _field_html(box: Box, choices: dict[str, str] | None) -> str:
     if box.shape == "point":
         x, y = _input(f["x"], t["x"], "x"), _input(f["y"], t["y"], "y")
         return f"({x};{y})"
-    if box.shape == "interval":
-        left = _select(f["left"], t["left"], {"": "?", "[": "[", "(": "("}, "left")
-        right = _select(f["right"], t["right"], {"": "?", "]": "]", ")": ")"}, "right")
-        lo, hi = _input(f["lo"], t["lo"], "from"), _input(f["hi"], t["hi"], "to")
-        return f"{left}{lo};{hi}{right}"
     return _input(f[""], t[""])
 
 
 def _box_html(box: Box, choices: dict[str, str] | None) -> str:
-    first = html.escape(field(box.name, PARTS[box.shape][0]))
+    first = (
+        "" if box.shape == "set" else html.escape(field(box.name, PARTS[box.shape][0]))
+    )
+    target = f' for="{first}"' if first else ""
     status = ""
     if box.verdict is not None:
         s = box.verdict.status
         status = f'<span class="v {s}">{_VERDICT_WORDS[s]}</span>'
     why = f'<span class="why">{html.escape(box.problem)}</span>' if box.problem else ""
     return (
-        f'<div class="box"><label for="{first}">{box.label}</label>'
+        f'<div class="box"><label{target}>{box.label}</label>'
         f'<span class="field">{_field_html(box, choices)}</span>'
         f"<span>{status}</span>{why}</div>"
     )
@@ -367,7 +532,11 @@ def render_entry_html(problem_id: str, seed: int, typed: dict[str, str] | None) 
     params = variant(problem_id, seed).params
     card: ProblemCard = PROBLEMS[problem_id].template(params, detail="full")
     model = form.model(params)
-    by_ask = boxes(form, model, typed)
+    action = (typed or {}).get("action")
+    if action is not None:  # a piece added or removed: redraw, don't check
+        sets = {n for n, v in model.results().items() if shape(v) == "set"}
+        typed = apply_action(action, typed, sets)
+    by_ask = boxes(form, model, typed, checking=action is None)
     parts = {sp.part: sp for sp in card.subparts or []}
     sections = []
     for ask in model.asks:
@@ -377,7 +546,7 @@ def render_entry_html(problem_id: str, seed: int, typed: dict[str, str] | None) 
             f'<div class="part"><p><b>{sp.suffix}</b> {sp.instruction}</p>{rows}</div>'
         )
     tally = ""
-    if typed:
+    if typed and action is None:
         verdicts = [b.verdict for bs in by_ask.values() for b in bs if b.verdict]
         good = sum(v.status in ("correct", "follow_through") for v in verdicts)
         tally = f'<p class="tally">{good} of {len(verdicts)} steps right.</p>'
@@ -385,7 +554,11 @@ def render_entry_html(problem_id: str, seed: int, typed: dict[str, str] | None) 
         '<div class="doc entry">'
         f"<h1>Step by step</h1><p>Seed {seed}. {card.instruction}</p>"
         f"<p>$${card.display_math}$$</p>"
-        f'<form method="post">{_layers_html(form.layers, typed)}'
+        # Enter in a box presses a form's first submit button: make that Check,
+        # not an add or remove button further down
+        '<form method="post"><button type="submit" class="default" tabindex="-1"'
+        ' aria-hidden="true">Check</button>'
+        f"{_layers_html(form.layers, typed)}"
         f"{form.diagram(model, True)}{''.join(sections)}"
         f'<button type="submit">Check</button>{tally}</form></div>'
     )
