@@ -13,7 +13,15 @@ from fastapi.testclient import TestClient
 
 import demo.app as app_module
 from content.renderers.katex_static import _deno_bin
-from worksheets.entry import FORMS, EntryParseError, boxes, parse_entry
+from worksheets.entry import (
+    FORMS,
+    PARTS,
+    EntryParseError,
+    boxes,
+    parse_entry,
+    read_parts,
+    shape,
+)
 from worksheets.variants import variant
 
 
@@ -34,7 +42,7 @@ def _model(seed):
 
 
 def _text(value) -> str:
-    """A value as a student would type it."""
+    """A value as a student would type it in one line."""
     if isinstance(value, sympy.Interval):
         left = "(" if value.left_open else "["
         right = ")" if value.right_open else "]"
@@ -42,6 +50,20 @@ def _text(value) -> str:
     if isinstance(value, tuple):
         return f"({value[0]}; {value[1]})"
     return str(value)
+
+
+def _fields(name, value) -> dict[str, str]:
+    """A value as a student would fill in its box's parts (form field → text)."""
+    if isinstance(value, sympy.Interval):
+        return {
+            f"{name}.left": "(" if value.left_open else "[",
+            f"{name}.lo": str(value.left),
+            f"{name}.hi": str(value.right),
+            f"{name}.right": ")" if value.right_open else "]",
+        }
+    if isinstance(value, tuple):
+        return {f"{name}.x": str(value[0]), f"{name}.y": str(value[1])}
+    return {name: str(value)}
 
 
 # --- reading what was typed -------------------------------------------------
@@ -103,7 +125,7 @@ def test_every_move_result_has_a_box_with_words():
 def test_typed_right_answers_are_all_correct():
     for seed in (1, 3, 8):
         m = _model(seed)
-        typed = {n: _text(v) for n, v in m.results().items()}
+        typed = {k: t for n, v in m.results().items() for k, t in _fields(n, v).items()}
         verdicts = [b.verdict for bs in boxes(_FORM, m, typed).values() for b in bs]
         assert {v.status for v in verdicts} == {"correct"}, seed
 
@@ -127,6 +149,57 @@ def test_an_unreadable_box_says_why_and_counts_as_missing():
     assert box.problem and box.verdict.status == "missing"
 
 
+def test_points_and_intervals_are_typed_in_parts():
+    m = _model(3)
+    shaped = {
+        n: v for n, v in m.results().items() if isinstance(v, (tuple, sympy.Interval))
+    }
+    assert {shape(v) for v in shaped.values()} == {"point", "interval"}
+    for name, value in shaped.items():
+        (box,) = [
+            b
+            for bs in boxes(_FORM, m, _fields(name, value)).values()
+            for b in bs
+            if b.name == name
+        ]
+        assert box.verdict.status == "correct", name
+        # the one-line notation reads the same value, for a notation mode later
+        assert parse_entry(_text(value), value) == value
+
+
+@pytest.mark.parametrize(
+    "parts, like, why",
+    [
+        ({"x": "3", "y": ""}, (0, 0), "both coordinates"),
+        ({"x": "3", "y": "two"}, (0, 0), "not a number"),
+        (
+            {"left": "", "lo": "1", "hi": "2", "right": ")"},
+            sympy.Interval(0, 1),
+            "brackets",
+        ),
+        (
+            {"left": "<", "lo": "1", "hi": "2", "right": ")"},
+            sympy.Interval(0, 1),
+            "brackets",
+        ),
+        (
+            {"left": "[", "lo": "", "hi": "2", "right": ")"},
+            sympy.Interval(0, 1),
+            "both ends",
+        ),
+    ],
+)
+def test_a_part_left_out_or_unreadable_says_which(parts, like, why):
+    with pytest.raises(EntryParseError, match=why):
+        read_parts(parts, like)
+
+
+def test_interval_toggles_set_open_and_closed_ends():
+    parts = {"left": "(", "lo": "-5/2", "hi": "3", "right": "]"}
+    want = sympy.Interval.Lopen(sympy.Rational(-5, 2), 3)
+    assert read_parts(parts, sympy.Interval(0, 1)) == want
+
+
 # --- the page, behind PIT_DRAFTS --------------------------------------------
 
 client = TestClient(app_module.app)
@@ -146,7 +219,11 @@ def test_with_the_drafts_the_page_asks_and_checks(monkeypatch):
     page = client.get("/entry/hyperbola_properties?seed=3")
     assert page.status_code == 200
     m = _model(3)
-    assert page.text.count("<input ") + page.text.count("<select ") == len(m.results())
+    want = sum(
+        len(PARTS[shape(v, _FORM.choices.get(n))]) for n, v in m.results().items()
+    )
+    assert page.text.count("<input ") + page.text.count("<select ") == want
+    assert page.text.count('class="box"') == len(m.results())
     t = m.ask("t").result("t")
     checked = client.post(
         "/entry/hyperbola_properties?seed=3",
