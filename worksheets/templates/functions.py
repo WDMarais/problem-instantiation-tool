@@ -15,6 +15,7 @@ from content.problems.circle_from_graph import circle_from_graph
 from content.problems.exponential_from_graph import exponential_from_graph
 from content.problems.exponential_inverse import exponential_inverse
 from content.problems.hyperbola_and_line import hyperbola_and_line
+from content.problems.hyperbola_and_line import model as and_line_model
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_features import model as features_model
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
@@ -1150,23 +1151,25 @@ class _HyperbolaLineValues:
     k_set: frozenset
 
 
-def _hyperbola_line_values(params: dict) -> _HyperbolaLineValues:
-    p = params["p"]
+def _hyperbola_line_values(model: ProblemModel) -> _HyperbolaLineValues:
+    f = model.givens["f"]
+    p = -f["m"]
+    g_h, k_area = model.ask("g_h"), model.ask("k_area")
     return _HyperbolaLineValues(
-        a=params["a"],
+        a=f["a"],
         p=p,
-        q=params["q"],
+        q=f["q"],
         denom=_factor_tex(-p)[1:-1],
-        m=params["g_slope"],
-        xa=params["a_x"],
-        yb=params["b_y"],
-        t=params["t"],
-        gh_x=params["gh_x"],
-        gh_y=params["gh_y"],
-        f_plus_g_set=params["f_plus_g_set"],
-        d=params["d"],
-        area=params["area"],
-        k_set=params["k_set"],
+        m=k_area.result("g_slope"),
+        xa=model.ask("A").result("a_x"),
+        yb=model.ask("B").result("b_y"),
+        t=model.ask("h").result("t"),
+        gh_x=g_h.result("gh_x"),
+        gh_y=g_h.result("gh_y"),
+        f_plus_g_set=model.ask("f_plus_g").result("f_plus_g_set"),
+        d=k_area.result("d"),
+        area=k_area.givens["area"],
+        k_set=k_area.result("k_set"),
     )
 
 
@@ -1218,8 +1221,9 @@ def _hyperbola_line_scene(v: _HyperbolaLineValues) -> CartesianScene:
 def template_hyperbola_and_line(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 hyperbola-and-line question: one
     drawing of f and g with A and B named, and seven parts off it (see
-    ``content/problems/hyperbola_and_line.py``). Papers pick the parts they ask."""
-    v = _hyperbola_line_values(params)
+    ``content/problems/hyperbola_and_line.py``). Papers pick the parts they ask.
+    It reads the problem model, not the params."""
+    v = _hyperbola_line_values(and_line_model(params))
     f_tex, g_tex = _hl_f_tex(v), _line_tex(v.m, -v.yb)
     return ProblemCard(
         instruction=(

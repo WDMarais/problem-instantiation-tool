@@ -232,3 +232,88 @@ def test_template_builds_seven_parts_and_is_registered():
     assert sum(sp.auto_marks for sp in full.subparts) == 9
     assert sum(sp.marks for sp in full.subparts) == 16
     assert hyperbola_and_line.id in PROBLEMS
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _model(seed):
+    from content.problems.hyperbola_and_line import model
+
+    return model(_eng().instantiate(hyperbola_and_line.id, seed=seed).params)
+
+
+def test_model_answers_match_an_independent_solve():
+    for seed in range(60):
+        p = _eng().instantiate(hyperbola_and_line.id, seed=seed).params
+        answers = _model(seed).answers()
+        assert set(answers) == set(_KEYS)
+        indep = _independent(p["f_expr"], p["g_expr"], p["area"])
+        for key in _KEYS:
+            got, want = answers[key], indep[key]
+            if isinstance(want, (sympy.Set, frozenset)):
+                assert got == want, (seed, key, got, want)
+            else:
+                assert sympy.simplify(sympy.sympify(got) - want) == 0, (seed, key)
+
+
+def test_each_ask_answers_exactly_its_tagged_verifier_steps():
+    tagged = {}
+    for step in hyperbola_and_line.verifier_spec:
+        tagged.setdefault(step["part"], []).append(step["param_key"])
+    assert {a.key: list(a.answers) for a in _model(1).asks} == tagged
+
+
+def test_every_named_move_input_resolves():
+    for seed in range(40):
+        m = _model(seed)
+        known = set(m.givens)
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_replaying_the_shared_ops_gives_every_stored_result():
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in range(300):
+        m = _model(seed)
+        got = replay(m, OPS)
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
+
+def test_a_wrong_A_is_followed_through_to_the_two_k():
+    # numbers only: A one unit right, then k = x_A ± d worked from it honestly
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import check
+
+    p = _eng().instantiate(hyperbola_and_line.id, seed=3).params
+    xa, d = p["a_x"] + 1, p["d"]
+    typed = {"a_x": xa, "g_slope": p["g_slope"], "d": d}
+    typed["k_set"] = frozenset((xa - d, xa + d))
+    status = {v.name: v.status for v in check(_model(3), OPS, typed)}
+    assert status["a_x"] == "wrong"
+    assert status["g_slope"] == status["d"] == "correct"
+    assert status["k_set"] == "follow_through"
+
+
+def test_a_wrong_h_is_followed_through_to_where_g_meets_it():
+    # numbers only: h's constant one too big, then g = h solved honestly
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import check
+
+    p = _eng().instantiate(hyperbola_and_line.id, seed=5).params
+    h = _x + p["t"] + 1
+    (gx,) = sympy.solve(p["g_expr"] - h, _x)
+    typed = {"h_expr": h, "gh_x": gx, "gh_y": h.subs(_x, gx)}
+    status = {v.name: v.status for v in check(_model(5), OPS, typed)}
+    assert status["h_expr"] == "wrong"
+    assert status["gh_x"] == status["gh_y"] == "follow_through"
