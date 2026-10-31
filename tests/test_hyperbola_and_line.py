@@ -317,3 +317,21 @@ def test_a_wrong_h_is_followed_through_to_where_g_meets_it():
     status = {v.name: v.status for v in check(_model(5), OPS, typed)}
     assert status["h_expr"] == "wrong"
     assert status["gh_x"] == status["gh_y"] == "follow_through"
+
+
+def test_a_wrong_A_is_followed_through_to_the_region():
+    # numbers only: A half a unit right, which keeps it between the same
+    # neighbours (0 and the asymptote are whole), so reading the graph from it
+    # gives the true region with that one end moved
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import check
+
+    for seed in range(20):
+        p = _eng().instantiate(hyperbola_and_line.id, seed=seed).params
+        xa = sympy.Integer(p["a_x"])
+        typed_xa = xa + sympy.Rational(1, 2)
+        region = p["f_plus_g_set"].xreplace({xa: typed_xa})
+        typed = {"a_x": typed_xa, "f_plus_g_set": region}
+        status = {v.name: v.status for v in check(_model(seed), OPS, typed)}
+        assert status["a_x"] == "wrong", seed
+        assert status["f_plus_g_set"] == "follow_through", (seed, region)
