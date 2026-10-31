@@ -30,6 +30,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _P = (-4, -3, -2, -1, 1, 2, 3, 4)
@@ -73,6 +74,67 @@ def _gen(rng: random.Random) -> dict:
         "solution_set": solution_set,
         "variant": f"hff:{a}:{p}:{q}:{line}",
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model. Unlike ``hyperbola_properties``, f is
+    not given: the givens are its features, and f is a move's result (``write_f``)
+    that the sign region's moves then read. Ops: ``content.steps.hyperbola``."""
+    a, p, q, mx = params["a"], params["p"], params["q"], params["excluded_x"]
+    gradient = 1 if params["line"] == "rising" else -1
+    return ProblemModel(
+        problem_id="hyperbola_from_features",
+        givens={
+            "excluded_x": mx,
+            "axis": (gradient, params["line_const"]),  # y = ±x + c
+            "y_intercept": (0, params["y_intercept"]),
+        },
+        asks=(
+            Ask(
+                "p",
+                (Move("p_from_excluded_x", {"excluded": "excluded_x"}, {"p": p}),),
+                answers=("p",),
+            ),
+            Ask(
+                "q",
+                (Move("centre_on_axis", {"p": "p", "axis": "axis"}, {"q": q}),),
+                answers=("q",),
+            ),
+            Ask(
+                "a",
+                (
+                    Move(
+                        "a_from_point",
+                        {"p": "p", "q": "q", "point": "y_intercept"},
+                        {"a": a},
+                    ),
+                ),
+                answers=("a",),
+            ),
+            Ask(
+                "sign",
+                (
+                    Move(
+                        "write_f",
+                        {"a": "a", "p": "p", "q": "q"},
+                        {"f": {"a": a, "m": mx, "q": q}},
+                    ),
+                    Move("solve_zero", {"f": "f"}, {"c_x": params["c_x"]}),
+                    Move(
+                        "sign_region",
+                        {
+                            "intercept": "c_x",
+                            "asymptote": "excluded_x",
+                            "relation": "rel",
+                        },
+                        {"solution_set": params["solution_set"]},
+                    ),
+                ),
+                answers=("solution_set",),
+                givens={"rel": params["ask"]},  # le: f(x) ≤ 0 · ge: f(x) ≥ 0
+            ),
+        ),
+    )
 
 
 hyperbola_from_features = Problem(

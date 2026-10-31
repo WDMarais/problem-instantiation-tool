@@ -16,6 +16,7 @@ from content.problems.exponential_from_graph import exponential_from_graph
 from content.problems.exponential_inverse import exponential_inverse
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
+from content.problems.hyperbola_from_features import model as features_model
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.hyperbola_properties import model as hyperbola_model
@@ -366,8 +367,9 @@ def template_hyperbola_from_features(params: dict, detail: str = "full") -> Prob
     """Compound card for a hyperbola whose equation is unknown: the stem gives the
     excluded x, an axis of symmetry and the y-intercept; the parts find p, q and a
     in turn, then the region where f has the sign opposite to q. No diagram — the
-    student is working towards the equation a sketch would need."""
-    v = _features_values(params)
+    student is working towards the equation a sketch would need. It reads the
+    problem model, not the params."""
+    v = _features_values(features_model(params))
     return ProblemCard(
         instruction=(
             r"The function $f(x) = \dfrac{a}{x + p} + q$ is defined for all real "
@@ -398,21 +400,23 @@ class _FeaturesValues:
     denom: str  # "x + p" as printed
 
 
-def _features_values(params: dict) -> _FeaturesValues:
-    p, c = params["p"], params["line_const"]
-    rising = params["line"] == "rising"
+def _features_values(model: ProblemModel) -> _FeaturesValues:
+    gradient, c = model.givens["axis"]
+    rising = gradient == 1
+    p = model.ask("p").result("p")
+    sign = model.ask("sign")
     lhs = "y = x" if rising else "y = -x"
     return _FeaturesValues(
-        a=params["a"],
+        a=model.ask("a").result("a"),
         p=p,
-        q=params["q"],
-        mx=params["excluded_x"],
-        y0=params["y_intercept"],
+        q=model.ask("q").result("q"),
+        mx=model.givens["excluded_x"],
+        y0=model.givens["y_intercept"][1],
         rising=rising,
         c=c,
         line_tex=lhs if c == 0 else f"{lhs} {_signed(c)}",
-        cx=params["c_x"],
-        le=params["ask"] == "le",
+        cx=sign.result("c_x"),
+        le=sign.givens["rel"] == "le",
         denom=f"x + {p}" if p > 0 else f"x - {-p}",
     )
 

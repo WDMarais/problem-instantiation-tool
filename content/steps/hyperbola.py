@@ -70,4 +70,9 @@ OPS: dict[str, Op] = {
     "identify_transformation": lambda f, h: (_identify(f, h),),
     "image": lambda point, by: (_image(point, by),),
     "distance": _distance,
+    # working back to f from its features (an axis is (gradient, constant): y = ±x + c)
+    "p_from_excluded_x": lambda excluded: (-excluded,),
+    "centre_on_axis": lambda p, axis: (axis[0] * -p + axis[1],),
+    "a_from_point": lambda p, q, point: ((point[1] - q) * (point[0] + p),),
+    "write_f": lambda a, p, q: ({"a": a, "m": -p, "q": q},),
 }
