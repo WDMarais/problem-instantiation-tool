@@ -195,8 +195,16 @@ def check(
 
 
 def same(a: Any, b: Any) -> bool:
-    """Whether two model values are equal: tuples element-wise, sets and names
-    as they are, numbers and expressions symbolically."""
+    """Whether two model values are equal: tuples element-wise, dicts (a function
+    by its coefficients) key by key, sets and names as they are, numbers and
+    expressions symbolically."""
+    if isinstance(a, dict) or isinstance(b, dict):
+        return (
+            isinstance(a, dict)
+            and isinstance(b, dict)
+            and a.keys() == b.keys()
+            and all(same(a[k], b[k]) for k in a)
+        )
     if isinstance(a, tuple) or isinstance(b, tuple):
         return (
             isinstance(a, tuple)

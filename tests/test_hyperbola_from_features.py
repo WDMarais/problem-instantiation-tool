@@ -167,3 +167,70 @@ def test_the_card_has_four_parts_priced_as_the_paper():
         assert [sp.auto_marks for sp in card.subparts] == [1, 1, 1, 2]
         assert all(sp.memo_steps for sp in card.subparts)
     assert _ID in PROBLEMS
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _independent(p):
+    """p, q, a and the region solved from the stem's facts alone, by SymPy."""
+    a, q = sympy.symbols("a q")
+    pp = -p["excluded_x"]  # x + p = 0 at the excluded x
+    slope = 1 if p["line"] == "rising" else -1
+    (qq,) = sympy.solve(q - (slope * -pp + p["line_const"]), q)  # M on the axis
+    (aa,) = sympy.solve(a / pp + qq - p["y_intercept"], a)  # f(0) = y-intercept
+    f = aa / (_x + pp) + qq
+    rel = f <= 0 if qq > 0 else f >= 0
+    region = sympy.solve_univariate_inequality(rel, _x, relational=False)
+    return {"p": pp, "q": qq, "a": aa, "solution_set": region}
+
+
+def test_model_answers_match_an_independent_solve():
+    from content.problems.hyperbola_from_features import model
+
+    for seed, p in enumerate(_draws(range(150))):
+        answers = model(p).answers()
+        assert set(answers) == set(_KEYS)
+        indep = _independent(p)
+        for key in _KEYS:
+            assert answers[key] == indep[key], (seed, key, answers[key], indep[key])
+
+
+def test_each_ask_answers_exactly_its_tagged_verifier_steps():
+    from content.problems.hyperbola_from_features import model
+
+    tagged = {}
+    for step in hyperbola_from_features.verifier_spec:
+        tagged.setdefault(step["part"], []).append(step["param_key"])
+    asks = model(_draws([1])[0]).asks
+    assert {a.key: list(a.answers) for a in asks} == tagged
+
+
+def test_every_named_move_input_resolves():
+    from content.problems.hyperbola_from_features import model
+
+    for seed, p in enumerate(_draws(range(40))):
+        m = model(p)
+        known = set(m.givens)
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_replaying_the_shared_ops_gives_every_stored_result():
+    from content.problems.hyperbola_from_features import model
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import replay, same
+
+    for seed, p in enumerate(_draws(range(400))):
+        m = model(p)
+        got = replay(m, OPS)
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
