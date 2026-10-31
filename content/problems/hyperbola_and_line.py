@@ -39,6 +39,7 @@ from collections import defaultdict
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -141,6 +142,109 @@ def _gen(rng: random.Random) -> dict:
     d = rng.choice([d for d in _D_RANGE if k_values(m, xa, d)[0].is_integer])
     area, ks = k_values(m, xa, d)
     return {"a": a, "p": p, "q": q, "d": d, "area": int(area), "k_set": ks, **res}
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: f and g as givens (f is
+    ``hyperbola_properties``'s {a, m, q} with m = −p; g an expression in x), and
+    each part's method as moves. Ops: ``content.steps.hyperbola``."""
+    a, p, q = params["a"], params["p"], params["q"]
+    f = {"a": a, "m": -p, "q": q}
+    return ProblemModel(
+        problem_id="hyperbola_and_line",
+        givens={"f": f, "g": params["g_expr"]},
+        asks=(
+            Ask(
+                "domain",
+                (Move("domain_of", {"f": "f"}, {"domain_set": params["domain_set"]}),),
+                answers=("domain_set",),
+            ),
+            Ask(
+                "B",
+                (Move("substitute", {"f": "f", "x": 0}, {"b_y": params["b_y"]}),),
+                answers=("b_y",),
+            ),
+            Ask(
+                "A",
+                (Move("solve_zero", {"f": "f"}, {"a_x": params["a_x"]}),),
+                answers=("a_x",),
+            ),
+            Ask(
+                "h",
+                (
+                    Move(
+                        "read_asymptotes",
+                        {"f": "f"},
+                        {"x_asymptote": -p, "y_asymptote": q},
+                    ),
+                    Move(
+                        "intersect",
+                        {"x": "x_asymptote", "y": "y_asymptote"},
+                        {"m_x": -p, "m_y": q},
+                    ),
+                    Move(
+                        "line_through",
+                        {"point": ("m_x", "m_y"), "gradient": 1},
+                        {"t": params["t"]},
+                    ),
+                    Move(
+                        "write_line",
+                        {"gradient": 1, "const": "t"},
+                        {"h_expr": params["h_expr"]},
+                    ),
+                ),
+                answers=("h_expr",),
+            ),
+            Ask(
+                "g_h",
+                (
+                    Move(
+                        "solve_equal",
+                        {"left": "g", "right": "h_expr"},
+                        {"gh_x": params["gh_x"]},
+                    ),
+                    Move(
+                        "evaluate",
+                        {"expr": "h_expr", "x": "gh_x"},
+                        {"gh_y": params["gh_y"]},
+                    ),
+                ),
+                answers=("gh_x", "gh_y"),
+            ),
+            Ask(
+                "f_plus_g",
+                (
+                    # f + g ≥ 0 is f ≥ −g, and −g is the line through A and B
+                    Move("negate", {"line": "g"}, {"neg_g": -params["g_expr"]}),
+                    Move(
+                        "region_above",
+                        {"f": "f", "line": "neg_g", "relation": "rel"},
+                        {"f_plus_g_set": params["f_plus_g_set"]},
+                    ),
+                ),
+                answers=("f_plus_g_set",),
+                givens={"rel": "ge"},
+            ),
+            Ask(
+                "k_area",
+                (
+                    Move("gradient_of", {"line": "g"}, {"g_slope": params["g_slope"]}),
+                    Move(
+                        "triangle_base",
+                        {"gradient": "g_slope", "area": "area"},
+                        {"d": params["d"]},
+                    ),
+                    Move(
+                        "either_side",
+                        {"x": "a_x", "d": "d"},
+                        {"k_set": params["k_set"]},
+                    ),
+                ),
+                answers=("k_set",),
+                givens={"area": params["area"]},
+            ),
+        ),
+    )
 
 
 def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:

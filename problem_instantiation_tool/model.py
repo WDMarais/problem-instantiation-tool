@@ -200,8 +200,16 @@ def check(
 
 def same(a: Any, b: Any) -> bool:
     """Whether two model values are equal: tuples element-wise, dicts (a function
-    by its coefficients) key by key, sets and names as they are, numbers and
-    expressions symbolically."""
+    by its coefficients) key by key, frozensets (a set of values, k = 2 or k = 6)
+    as matched values, sympy sets and names as they are, numbers and expressions
+    symbolically."""
+    if isinstance(a, frozenset) or isinstance(b, frozenset):
+        return (
+            isinstance(a, frozenset)
+            and isinstance(b, frozenset)
+            and len(a) == len(b)
+            and all(any(same(x, y) for y in b) for x in a)
+        )
     if isinstance(a, dict) or isinstance(b, dict):
         return (
             isinstance(a, dict)
