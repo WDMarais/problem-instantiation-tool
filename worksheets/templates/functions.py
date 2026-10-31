@@ -25,7 +25,9 @@ from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_from_graph import model as roots_model
 from content.problems.parabola_from_graph import parabola_from_graph
+from content.problems.parabola_from_turning_point import model as vertex_model
 from content.problems.parabola_from_turning_point import parabola_from_turning_point
 from content.problems.parabola_properties import parabola_properties
 from problem_instantiation_tool.model import ProblemModel
@@ -60,14 +62,17 @@ def _factor_tex(r: int) -> str:
 
 @registers(parabola_from_graph)
 def template_parabola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
-    a, r1, r2 = params["a"], params["root1"], params["root2"]
-    c = params["y_intercept"]  # = a·r1·r2
+    m = roots_model(params)
+    equation = m.ask("equation")
+    a = equation.result("a")
+    r1, r2 = m.givens["roots"]
+    c = m.givens["point"][1]  # the y-intercept, = a·r1·r2
     prod = r1 * r2  # r1·r2 = c / a
     factors = _factor_tex(r1) + _factor_tex(r2)
     a_tex = "" if a == 1 else "-" if a == -1 else str(a)
     # coefficient of `a` in f(0) = (r1·r2)·a — render ±1 as (−)a, not "±1a"
     prod_a = "a" if prod == 1 else "-a" if prod == -1 else f"{prod}a"
-    expanded = sympy.latex(params["answer"])
+    expanded = sympy.latex(equation.result("answer"))
 
     svg = render_scene(parabola_scene(a, r1, r2, show_intercepts=True))
 
@@ -97,14 +102,17 @@ def template_parabola_from_graph(params: dict, detail: str = "full") -> ProblemC
 def template_parabola_from_turning_point(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
-    a, p, q = params["a"], params["vertex_x"], params["vertex_y"]
-    c = params["y_intercept"]  # = a·p² + q
+    m = vertex_model(params)
+    equation = m.ask("equation")
+    a = equation.result("a")
+    p, q = m.givens["turning_point"]
+    c = m.givens["point"][1]  # the y-intercept, = a·p² + q
     p2 = p * p  # coefficient of a in f(0)
     vtx = _factor_tex(p) + "^2"  # (x - p)^2, sign normalised
     a_tex = "" if a == 1 else "-" if a == -1 else str(a)
     # coefficient of `a` in f(0) = p²·a + q — render 1·a as "a", never "1a"
     p2_a = "a" if p2 == 1 else f"{p2}a"
-    expanded = sympy.latex(params["answer"])
+    expanded = sympy.latex(equation.result("answer"))
 
     svg = render_scene(parabola_vertex_scene(a, p, q, show_vertex=True))
 

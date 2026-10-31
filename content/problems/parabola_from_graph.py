@@ -25,6 +25,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -57,6 +58,36 @@ def _gen(rng: random.Random) -> dict:
         "y_intercept": y_intercept,
         "answer": answer,  # expanded ax² + bx + c, graded by symbolic_equality
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: the sketch's labels are the givens
+    (the two x-intercepts and the y-intercept), and the one ask writes the
+    factored form, pins a with the y-intercept and expands. Ops:
+    ``content.steps.parabola``."""
+    a, roots = params["a"], (params["root1"], params["root2"])
+    factored = a * (_x - roots[0]) * (_x - roots[1])
+    return ProblemModel(
+        problem_id="parabola_from_graph",
+        givens={"roots": roots, "point": (0, params["y_intercept"])},
+        asks=(
+            Ask(
+                "equation",
+                (
+                    Move(
+                        "a_from_roots_and_point",
+                        {"roots": "roots", "point": "point"},
+                        {"a": a},
+                    ),
+                    Move(
+                        "write_factored", {"a": "a", "roots": "roots"}, {"f": factored}
+                    ),
+                    Move("expand", {"f": "f"}, {"answer": params["answer"]}),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
 
 
 parabola_from_graph = Problem(
