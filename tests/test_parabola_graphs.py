@@ -130,3 +130,100 @@ def test_templates_emit_inline_graph_and_full_memo():
         assert len(short.worked_steps) == 1, pid  # answer only
         # the coefficient-pinning step is always present (the a = 1 lesson)
         assert any(r"\Rightarrow\; a =" in s for s in full.worked_steps), pid
+
+
+# ── the problem models ──────────────────────────────────────────────────────────
+
+_FAMILIES = ("parabola_from_graph", "parabola_from_turning_point")
+
+
+def _model(pid, seed):
+    from content.problems.parabola_from_graph import model as roots_model
+    from content.problems.parabola_from_turning_point import model as vertex_model
+
+    model = {"parabola_from_graph": roots_model}.get(pid, vertex_model)
+    return model(_ENGINE.instantiate(pid, seed=seed).params)
+
+
+def _fresh_curve(pid, p):
+    # numbers only: the curve through the labelled features with a solved afresh
+    # from the y-intercept
+    a = sympy.Symbol("a")
+    if pid == "parabola_from_graph":
+        curve = a * (_x - p["root1"]) * (_x - p["root2"])
+    else:
+        curve = a * (_x - p["vertex_x"]) ** 2 + p["vertex_y"]
+    (a_val,) = sympy.solve(curve.subs(_x, 0) - p["y_intercept"], a)
+    return curve.subs(a, a_val)
+
+
+def test_model_answer_matches_the_labelled_features():
+    for pid in _FAMILIES:
+        for seed in range(60):
+            p = _ENGINE.instantiate(pid, seed=seed).params
+            got = _model(pid, seed).answers()
+            assert set(got) == {"answer"}
+            assert sympy.expand(got["answer"] - _fresh_curve(pid, p)) == 0, (pid, seed)
+
+
+def test_the_one_ask_answers_the_graded_key():
+    for pid, problem in zip(
+        _FAMILIES, (parabola_from_graph, parabola_from_turning_point)
+    ):
+        assert [(a.key, a.answers) for a in _model(pid, 1).asks] == [
+            ("equation", ("answer",))
+        ]
+        assert problem.verifier_spec["param_key"] == "answer"
+
+
+def test_every_named_move_input_resolves():
+    for pid in _FAMILIES:
+        for seed in range(40):
+            m = _model(pid, seed)
+            known = set(m.givens)
+            for ask in m.asks:
+                known |= set(ask.givens)
+                for move in ask.moves:
+                    for value in move.inputs.values():
+                        names = value if isinstance(value, tuple) else (value,)
+                        for name in names:
+                            if isinstance(name, str):
+                                assert name in known, (pid, seed, move.op, name)
+                    known |= set(move.results)
+
+
+def test_replaying_the_shared_ops_gives_every_stored_result():
+    # the draw spaces are small (168 and 288 draws), so 600 seeds cover nearly all
+    from content.steps.parabola import OPS
+    from problem_instantiation_tool.model import replay, same
+
+    for pid in _FAMILIES:
+        for seed in range(600):
+            m = _model(pid, seed)
+            got = replay(m, OPS)
+            for name, value in m.results().items():
+                assert same(got[name], value), (pid, seed, name, got[name], value)
+
+
+def test_a_left_as_1_is_followed_through_to_the_equation():
+    # numbers only: the student skips pinning a and takes a = 1, then writes and
+    # expands that curve honestly
+    from content.steps.parabola import OPS
+    from problem_instantiation_tool.model import check
+
+    for pid in _FAMILIES:
+        for seed in range(40):
+            p = _ENGINE.instantiate(pid, seed=seed).params
+            if p["a"] == 1:
+                continue
+            if pid == "parabola_from_graph":
+                f = (_x - p["root1"]) * (_x - p["root2"])
+            else:
+                f = (_x - p["vertex_x"]) ** 2 + p["vertex_y"]
+            typed = {"a": 1, "f": f, "answer": sympy.expand(f)}
+            status = {v.name: v.status for v in check(_model(pid, seed), OPS, typed)}
+            assert status == {
+                "a": "wrong",
+                "f": "follow_through",
+                "answer": "follow_through",
+            }, (pid, seed)
