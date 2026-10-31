@@ -170,7 +170,10 @@ def check(
     """A verdict for every move result, in order. Each move is re-run on the
     student's own earlier values, so a later value that is right given an earlier
     mistake earns follow-through, not a second penalty. A result the student did
-    not submit counts as missing, and later moves read the model's value for it."""
+    not submit counts as missing, and later moves read what its move gives from
+    the student's own earlier values (the model's value when those were right, or
+    when the move can't run on them): a step left unwritten, such as f written out
+    from a, p and q, carries an earlier mistake forward rather than mending it."""
     env = _givens(model)
     out = []
     for a in model.asks:
@@ -181,7 +184,8 @@ def check(
                 followed = dict.fromkeys(m.results)
             for name, expected in m.results.items():
                 if name not in submitted:
-                    status, env[name] = "missing", expected
+                    status = "missing"
+                    env[name] = expected if followed[name] is None else followed[name]
                 else:
                     value = env[name] = submitted[name]
                     if same(value, expected):

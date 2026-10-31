@@ -428,6 +428,25 @@ def test_unsubmitted_results_are_missing_and_later_moves_read_the_model():
     assert set(status.values()) == {"missing"}
 
 
+def test_a_step_left_blank_carries_an_earlier_mistake_forward():
+    # numbers only: the asymptote misread one unit right, M not written down, and
+    # A worked from the misread asymptote; the blank M takes the student's value,
+    # so A still follows through
+    from content.problems.hyperbola_properties import model
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import check
+
+    p = _eng().instantiate(hyperbola_properties.id, seed=3).params
+    m = model(p)
+    mx, my, r = p["m_x"] + 1, p["m_y"], p["sqrt_a"]
+    typed = {"x_asymptote": mx, "y_asymptote": my, "u": r}
+    typed |= {"a_x": mx + r, "a_y": my + r}
+    status = {v.name: v.status for v in check(m, OPS, typed)}
+    assert status["x_asymptote"] == "wrong"
+    assert status["m_x"] == status["m_y"] == "missing"
+    assert status["a_x"] == "follow_through" and status["a_y"] == "correct"
+
+
 def test_an_unknown_transformation_cannot_be_followed_through():
     _, status = _check(3, transformation="translate_left")
     assert status["transformation"] == "wrong"

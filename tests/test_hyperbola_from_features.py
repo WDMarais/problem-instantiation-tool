@@ -234,3 +234,26 @@ def test_replaying_the_shared_ops_gives_every_stored_result():
         for name, value in m.results().items():
             assert same(got[name], value), (seed, name, got[name], value)
 
+
+def test_a_wrong_q_is_followed_through_to_a_and_the_region():
+    # numbers only: q doubled (same sign, never 0), then a, the x-intercept and the
+    # region worked honestly from it; only q is wrong
+    from content.problems.hyperbola_from_features import model
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import check
+
+    for p in _draws(range(100)):
+        q2 = 2 * p["q"]
+        a2 = p["p"] * (p["y_intercept"] - q2)  # f(0) = a/p + q
+        if a2 != 0:
+            break
+    k = p["excluded_x"]
+    cx2 = k - sympy.Rational(a2, q2)
+    region = sympy.Interval.Ropen(cx2, k) if cx2 < k else sympy.Interval.Lopen(k, cx2)
+    m = model(p)
+    typed = {"p": p["p"], "q": q2, "a": a2, "c_x": cx2, "solution_set": region}
+    status = {v.name: v.status for v in check(m, OPS, typed)}
+    assert status["p"] == "correct" and status["q"] == "wrong"
+    for name in ("a", "c_x", "solution_set"):
+        assert status[name] == "follow_through", name
+    assert status["f"] == "missing"  # written in the memo, not asked for
