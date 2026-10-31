@@ -120,9 +120,11 @@ OPS: dict[str, Op] = {
     "distance": _distance,
     # working back to f from its features (an axis is (gradient, constant): y = ±x + c)
     "p_from_excluded_x": lambda excluded: (-excluded,),
+    "q_from_asymptote": lambda asymptote: (asymptote,),
     "centre_on_axis": lambda p, axis: (axis[0] * -p + axis[1],),
     "a_from_point": lambda p, q, point: ((point[1] - q) * (point[0] + p),),
     "write_f": lambda a, p, q: ({"a": a, "m": -p, "q": q},),
+    "write_equation": lambda f: (_f_at(f, _x),),  # f as y = a/(x + p) + q
     # f with a line (a line is an expression in x: g(x) = mx + c)
     "domain_of": lambda f: (sympy.S.Reals - sympy.FiniteSet(f["m"]),),
     "write_line": lambda gradient, const: (gradient * _x + const,),
