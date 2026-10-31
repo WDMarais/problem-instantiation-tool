@@ -27,6 +27,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -56,6 +57,43 @@ def _gen(rng: random.Random) -> dict:
         "point_y": y0,
         "answer": answer,  # graded by symbolic_equality
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: the sketch's labels are the givens
+    (the two asymptotes and the point), and the one ask works f out from them and
+    states it. The same ops as ``hyperbola_from_features``, from different
+    features. Ops: ``content.steps.hyperbola``."""
+    a, p, q = params["a"], params["p"], params["q"]
+    return ProblemModel(
+        problem_id="hyperbola_from_graph",
+        givens={
+            "x_asymptote": -p,
+            "y_asymptote": q,
+            "point": (params["point_x"], params["point_y"]),
+        },
+        asks=(
+            Ask(
+                "equation",
+                (
+                    Move("p_from_excluded_x", {"excluded": "x_asymptote"}, {"p": p}),
+                    Move("q_from_asymptote", {"asymptote": "y_asymptote"}, {"q": q}),
+                    Move(
+                        "a_from_point",
+                        {"p": "p", "q": "q", "point": "point"},
+                        {"a": a},
+                    ),
+                    Move(
+                        "write_f",
+                        {"a": "a", "p": "p", "q": "q"},
+                        {"f": {"a": a, "m": -p, "q": q}},
+                    ),
+                    Move("write_equation", {"f": "f"}, {"answer": params["answer"]}),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
 
 
 hyperbola_from_graph = Problem(

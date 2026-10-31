@@ -19,6 +19,7 @@ from content.problems.hyperbola_and_line import model as and_line_model
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_features import model as features_model
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
+from content.problems.hyperbola_from_graph import model as from_graph_model
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
@@ -131,9 +132,11 @@ def template_parabola_from_turning_point(
 
 @registers(hyperbola_from_graph)
 def template_hyperbola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
-    a, p, q = params["a"], params["p"], params["q"]
-    x0, y0 = params["point_x"], params["point_y"]
-    xa = -p  # vertical asymptote x = -p
+    m = from_graph_model(params)
+    equation = m.ask("equation")
+    a, p, q = equation.result("a"), equation.result("p"), equation.result("q")
+    x0, y0 = m.givens["point"]
+    xa = m.givens["x_asymptote"]
     # bare denominator "x + p" (sign normalised); no parens — the fraction bar groups
     denom = f"x + {p}" if p > 0 else f"x - {abs(p)}"
 
