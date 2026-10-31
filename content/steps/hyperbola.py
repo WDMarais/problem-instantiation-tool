@@ -62,11 +62,37 @@ def _solve_equal(left, right) -> sympy.Expr:
     return roots[0]
 
 
-def _region_above(f: dict, line, relation: str) -> sympy.Set:
-    # where f is on or above (ge) or on or below (le) the line
-    gap = _f_at(f, _x) - line
-    rel = gap >= 0 if relation == "ge" else gap <= 0
-    return sympy.solve_univariate_inequality(rel, _x, relational=False)
+def _sign_table(f: dict, line, meets: tuple, relation: str) -> sympy.Set:
+    # where f is on or above (ge) or on or below (le) the line, read from a sign
+    # table: f − line can only change sign where f meets the line (closed ends) or
+    # at the asymptote (open), so one test point per piece decides it
+    cuts = sorted({sympy.Rational(c) for c in meets} | {sympy.Rational(f["m"])})
+    edges = [-sympy.oo, *cuts, sympy.oo]
+    pieces = []
+    for lo, hi in zip(edges, edges[1:]):
+        if lo == -sympy.oo:
+            mid = hi - 1
+        elif hi == sympy.oo:
+            mid = lo + 1
+        else:
+            mid = (lo + hi) / 2
+        gap = _f_at(f, mid) - sympy.sympify(line).subs(_x, mid)
+        if (gap > 0) if relation == "ge" else (gap < 0):
+            pieces.append(
+                sympy.Interval(
+                    lo,
+                    hi,
+                    left_open=lo in (f["m"], -sympy.oo),
+                    right_open=hi in (f["m"], sympy.oo),
+                )
+            )
+    # a meet where f only touches the line belongs to no piece, but f = line there
+    touches = [
+        c
+        for c in cuts
+        if c != f["m"] and _f_at(f, c) == sympy.sympify(line).subs(_x, c)
+    ]
+    return sympy.Union(*pieces, sympy.FiniteSet(*touches))
 
 
 def _distance(**ends) -> tuple:
@@ -103,7 +129,9 @@ OPS: dict[str, Op] = {
     "solve_equal": lambda left, right: (_solve_equal(left, right),),
     "evaluate": lambda expr, x: (sympy.sympify(expr).subs(_x, x),),
     "negate": lambda line: (-line,),
-    "region_above": lambda f, line, relation: (_region_above(f, line, relation),),
+    "sign_table": lambda f, line, meets, relation: (
+        _sign_table(f, line, meets, relation),
+    ),
     "gradient_of": lambda line: (sympy.diff(line, _x),),
     # a right triangle with one leg on the x-axis and the other up to a line of
     # gradient m has legs d and |m|·d, so area S gives |m|·d²/2 = S

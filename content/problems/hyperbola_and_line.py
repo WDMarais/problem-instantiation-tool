@@ -216,14 +216,21 @@ def model(params: dict) -> ProblemModel:
                 (
                     # f + g ≥ 0 is f ≥ −g, and −g is the line through A and B
                     Move("negate", {"line": "g"}, {"neg_g": -params["g_expr"]}),
+                    # so f meets −g at A and B, and the sign table is cut there and
+                    # at the asymptote: a wrong A carries through to the region
                     Move(
-                        "region_above",
-                        {"f": "f", "line": "neg_g", "relation": "rel"},
+                        "sign_table",
+                        {
+                            "f": "f",
+                            "line": "neg_g",
+                            "meets": ("a_x", "b_x"),
+                            "relation": "rel",
+                        },
                         {"f_plus_g_set": params["f_plus_g_set"]},
                     ),
                 ),
                 answers=("f_plus_g_set",),
-                givens={"rel": "ge"},
+                givens={"rel": "ge", "b_x": 0},  # B is on the y-axis
             ),
             Ask(
                 "k_area",
