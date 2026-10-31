@@ -13,6 +13,7 @@ individually rejected.
 
 import types
 
+import pytest
 import sympy
 
 from content.problems.hyperbola_and_line import hyperbola_and_line
@@ -335,3 +336,71 @@ def test_a_wrong_A_is_followed_through_to_the_region():
         status = {v.name: v.status for v in check(_model(seed), OPS, typed)}
         assert status["a_x"] == "wrong", seed
         assert status["f_plus_g_set"] == "follow_through", (seed, region)
+
+
+# --- the route's steps decide well-posedness ------------------------------------
+#
+# analyse() is a hand-written well-posedness check. The same verdict should come
+# from the steps alone: replay the model on a raw (a, p, q) and reject it if a move
+# raises or gives a non-finite value (the maths), or if the replayed answers are not
+# whole or do not fit the graph (the route's own choices). A band of a runs in the
+# suite; PIT_FULL_SWEEP=1 runs the whole range.
+
+_BAND = range(-12, 13)
+
+
+class _Unset(dict):
+    """Params with only the givens filled: a move's stored results are never read
+    by replay, so any placeholder stands in for them."""
+
+    def __missing__(self, key):
+        return sympy.Integer(0)
+
+
+def _non_finite(v) -> bool:
+    return isinstance(v, sympy.Basic) and v.has(sympy.zoo, sympy.nan, sympy.oo)
+
+
+def _replay_accepts(a: int, p: int, q: int) -> bool:
+    from content.problems.hyperbola_and_line import LIMIT, model
+    from content.steps.hyperbola import OPS
+    from problem_instantiation_tool.model import replay
+
+    f = {"a": a, "m": -p, "q": q}
+    try:
+        # the construction: A and B by the moves, then g with −g through them
+        (xa,) = OPS["solve_zero"](f=f)
+        (yb,) = OPS["substitute"](f=f, x=0)
+        if _non_finite(xa) or _non_finite(yb):
+            return False
+        m = sympy.Rational(yb) / xa
+        if _non_finite(m):
+            return False
+        params = _Unset(a=a, p=p, q=q, g_expr=m * _x - yb, area=1)
+        got = replay(model(params), OPS)
+    except (ZeroDivisionError, ValueError):
+        return False
+    if any(_non_finite(v) for v in got.values() if not isinstance(v, sympy.Set)):
+        return False
+    ends = [got["a_x"], got["b_y"], got["gh_x"], got["gh_y"]]
+    return all(v.is_integer for v in ends) and max(map(abs, ends)) <= LIMIT
+
+
+def _a_values():
+    import os
+
+    from content.problems.hyperbola_and_line import _A_RANGE
+
+    if os.environ.get("PIT_FULL_SWEEP") == "1":
+        return [a for a in _A_RANGE if a != 0]  # a ≠ 0 is the scene's own
+    return [a for a in _BAND if a != 0]
+
+
+@pytest.mark.parametrize("a", _a_values())
+def test_replaying_the_steps_accepts_exactly_what_analyse_accepts(a):
+    from content.problems.hyperbola_and_line import _PQ_RANGE, analyse
+
+    for p in _PQ_RANGE:
+        for q in _PQ_RANGE:
+            want = analyse(a, p, q) is not None
+            assert _replay_accepts(a, p, q) == want, (a, p, q, want)
