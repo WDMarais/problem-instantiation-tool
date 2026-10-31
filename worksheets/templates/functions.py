@@ -29,6 +29,7 @@ from content.problems.parabola_from_graph import model as roots_model
 from content.problems.parabola_from_graph import parabola_from_graph
 from content.problems.parabola_from_turning_point import model as vertex_model
 from content.problems.parabola_from_turning_point import parabola_from_turning_point
+from content.problems.parabola_properties import model as parabola_model
 from content.problems.parabola_properties import parabola_properties
 from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
@@ -495,8 +496,9 @@ def template_parabola_properties(params: dict, detail: str = "full") -> ProblemC
     the three sub-parts read/compute off it (find the equation, the no-real-roots
     ``k`` region, and the reflected cubic's sketch). 5.1/5.2 are engine-graded (auto
     1 + 1 = the canonical 2 — 5.1 is a "show that", so only the intermediate a is
-    graded, not the given f); 5.3's sketch is hand-marked in full."""
-    v = _parabola_values(params)
+    graded, not the given f); 5.3's sketch is hand-marked in full. It reads the
+    problem model, not the params."""
+    v = _parabola_values(parabola_model(params))
     a, h, q, bx, by = v.a, v.h, v.q, v.bx, v.by
 
     # stem diagram: the downward parabola, with C (turning point) and B marked.
@@ -555,16 +557,19 @@ class _ParabolaValues:
     g_prime: sympy.Expr  # g′, f reflected in y = q
 
 
-def _parabola_values(params: dict) -> _ParabolaValues:
+def _parabola_values(model: ProblemModel) -> _ParabolaValues:
+    h, q = model.givens["turning_point"]
+    bx, by = model.givens["point"]
+    formula = model.ask("f_formula")
     return _ParabolaValues(
-        a=params["a"],
-        h=params["h"],
-        q=params["q"],
-        p=params["p"],
-        bx=params["bx"],
-        by=params["by"],
-        f=params["f_expanded"],
-        g_prime=params["g_prime"],
+        a=formula.result("a_coeff"),
+        h=h,
+        q=q,
+        p=-h,
+        bx=bx,
+        by=by,
+        f=formula.result("f_expanded"),
+        g_prime=model.ask("sketch_g").result("g_prime"),
     )
 
 
