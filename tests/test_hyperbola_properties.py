@@ -345,12 +345,13 @@ def test_replaying_the_ops_gives_every_stored_result():
     # the ops and the generator are two accounts of the same maths; follow-through
     # marking re-runs the ops, so they must agree on every result of every draw
     from content.problems import hyperbola_properties as hp
+    from content.steps.hyperbola import OPS
     from problem_instantiation_tool.model import replay, same
 
     for draw in hp._DRAWS:
         params = hp._gen(types.SimpleNamespace(choice=lambda seq, d=draw: d))
         m = hp.model(params)
-        got = replay(m, hp.OPS)
+        got = replay(m, OPS)
         stored = m.results()
         assert set(got) == set(stored)
         for name, value in stored.items():
@@ -360,7 +361,7 @@ def test_replaying_the_ops_gives_every_stored_result():
 def test_identify_rejects_an_h_that_is_not_f_of_minus_x():
     import pytest
 
-    from content.problems.hyperbola_properties import OPS, UnknownTransformationError
+    from content.steps.hyperbola import OPS, UnknownTransformationError
 
     f = {"a": 4, "m": 3, "q": 1}
     with pytest.raises(UnknownTransformationError):
@@ -371,7 +372,8 @@ def test_identify_rejects_an_h_that_is_not_f_of_minus_x():
 
 
 def _check(seed, **changes):
-    from content.problems.hyperbola_properties import OPS, model
+    from content.problems.hyperbola_properties import model
+    from content.steps.hyperbola import OPS
     from problem_instantiation_tool.model import check
 
     m = model(_eng().instantiate(hyperbola_properties.id, seed=seed).params)
@@ -415,7 +417,8 @@ def test_a_wrong_value_that_follows_nothing_is_wrong():
 
 
 def test_unsubmitted_results_are_missing_and_later_moves_read_the_model():
-    from content.problems.hyperbola_properties import OPS, model
+    from content.problems.hyperbola_properties import model
+    from content.steps.hyperbola import OPS
     from problem_instantiation_tool.model import check
 
     m = model(_eng().instantiate(hyperbola_properties.id, seed=3).params)

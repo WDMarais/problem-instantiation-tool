@@ -28,6 +28,7 @@ from typing import Any, Callable
 import sympy
 
 from content.problems import hyperbola_properties as hp
+from content.steps.hyperbola import OPS as HYPERBOLA_OPS
 from problem_instantiation_tool.model import Op, ProblemModel, Verdict, check
 from worksheets.cards import ProblemCard
 from worksheets.generate import PROBLEMS
@@ -94,7 +95,7 @@ _TRANSFORMATIONS = {
 FORMS: dict[str, EntryForm] = {
     "hyperbola_properties": EntryForm(
         model=hp.model,
-        ops=hp.OPS,
+        ops=HYPERBOLA_OPS,
         labels=_HYPERBOLA_LABELS,
         choices={"transformation": _TRANSFORMATIONS},
         diagram=hyperbola_properties_diagram,
