@@ -193,3 +193,89 @@ def test_template_builds_three_subparts_with_a_shared_diagram():
         assert sum(sp.auto_marks for sp in card.subparts) == 2  # canonical total
     # registered as a worksheet entry so the paper layer can resolve it
     assert parabola_properties.id in PROBLEMS
+
+
+# --- the problem model --------------------------------------------------------
+
+
+def _model(seed):
+    from content.problems.parabola_properties import model
+
+    return model(_eng().instantiate(parabola_properties.id, seed=seed).params)
+
+
+def test_model_answers_match_an_independent_solve():
+    eng = _eng()
+    for seed in range(60):
+        want = _independent(eng.instantiate(parabola_properties.id, seed=seed).params)
+        got = _model(seed).answers()
+        assert set(got) == set(_KEYS)
+        assert got["a_coeff"] == want["a_coeff"], seed
+        assert got["k_set"] == want["k_set"], seed
+
+
+def test_asks_follow_the_parts_and_answer_the_graded_keys():
+    asks = [(a.key, a.answers) for a in _model(1).asks]
+    assert asks == [
+        ("f_formula", ("a_coeff",)),
+        ("k_no_roots", ("k_set",)),
+        ("sketch_g", ()),  # the sketch is hand-marked
+    ]
+    graded = [(s["part"], s["param_key"]) for s in parabola_properties.verifier_spec]
+    assert graded == [(k, a[0]) for k, a in asks if a]
+
+
+def test_every_named_move_input_resolves():
+    for seed in range(40):
+        m = _model(seed)
+        known = set(m.givens)
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_replaying_the_shared_ops_gives_every_stored_result():
+    # the draw space is small (3·4·4·4 = 192), so 600 seeds cover nearly all of it
+    from content.steps.parabola import OPS
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in range(600):
+        m = _model(seed)
+        got = replay(m, OPS)
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
+
+def test_a_slip_in_5_1_is_followed_there_but_not_into_5_2():
+    # numbers only: a taken with the wrong sign, so f opens upward, then f written
+    # and expanded honestly from it. 5.1 follows that through; 5.2 works from the
+    # printed f, so the k region the slipped f would give (k > −q) is wrong there
+    from content.steps.parabola import OPS
+    from problem_instantiation_tool.model import check
+
+    eng = _eng()
+    for seed in range(40):
+        p = eng.instantiate(parabola_properties.id, seed=seed).params
+        h, q = p["h"], p["q"]
+        f = -p["a"] * (_x - h) ** 2 + q
+        typed = {
+            "a_coeff": -p["a"],
+            "f": f,
+            "f_expanded": sympy.expand(f),
+            "k_set": sympy.Interval.open(-q, sympy.oo),
+        }
+        status = {v.name: v.status for v in check(_model(seed), OPS, typed)}
+        assert status["a_coeff"] == "wrong", seed
+        assert status["f"] == "follow_through", seed
+        assert status["f_expanded"] == "follow_through", seed
+        assert status["k_set"] == "wrong", seed
+        # the printed f still gives the right region
+        typed["k_set"] = p["k_set"]
+        status = {v.name: v.status for v in check(_model(seed), OPS, typed)}
+        assert status["k_set"] == "correct", seed

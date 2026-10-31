@@ -30,6 +30,20 @@ def _vertex_form(a, vertex) -> sympy.Expr:
     return a * (_x - p) ** 2 + q
 
 
+def _turning_x(f) -> sympy.Expr:
+    (x0,) = sympy.solve(sympy.diff(f, _x), _x)
+    return x0
+
+
+def _no_real_roots(f, extreme) -> sympy.Set:
+    # f + k has no real roots when the shift keeps the whole curve off the x-axis:
+    # below it for a parabola opening down (its maximum + k < 0), above it for one
+    # opening up (its minimum + k > 0)
+    if sympy.Poly(f, _x).LC() < 0:
+        return sympy.Interval.open(sympy.S.NegativeInfinity, -extreme)
+    return sympy.Interval.open(-extreme, sympy.S.Infinity)
+
+
 # What each move's op computes, so a move can be re-run on a student's own earlier
 # values (follow-through) and the stored results checked against the maths.
 OPS: dict[str, Op] = {
@@ -44,4 +58,10 @@ OPS: dict[str, Op] = {
     "write_factored": lambda a, roots: (_factored(a, roots),),
     "write_vertex_form": lambda a, vertex: (_vertex_form(a, vertex),),
     "expand": lambda f: (sympy.expand(f),),
+    # the turning point read off f in any form, and what it decides
+    "turning_x": lambda f: (_turning_x(f),),
+    "extreme_value": lambda f: (f.subs(_x, _turning_x(f)),),
+    "shift_no_real_roots": lambda f, extreme: (_no_real_roots(f, extreme),),
+    # reflecting in the line y = c sends y to 2c − y
+    "reflect_in_horizontal": lambda f, c: (sympy.expand(2 * c - f),),
 }

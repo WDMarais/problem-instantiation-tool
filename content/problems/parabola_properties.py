@@ -32,6 +32,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -69,6 +70,73 @@ def _gen(rng: random.Random) -> dict:
         "g_prime": g_prime,
         "inflection_x": h,
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: the two marked points C (the turning
+    point) and B are the givens. 5.1 pins a from B and expands; 5.2 reads f's
+    maximum and asks which shifts keep f + k below the x-axis; 5.3 reflects f in
+    y = q to get g′, whose turning point is g's inflection (the sketch itself is
+    hand-marked, so 5.3 grades nothing). 5.1 is a "show that", so the question
+    prints f, and 5.2 and 5.3 work from that printed f: a slip in 5.1 does not
+    carry into them. Ops: ``content.steps.parabola``."""
+    a, h, q = params["a"], params["h"], params["q"]
+    vertex_form = a * (_x - h) ** 2 + q
+    return ProblemModel(
+        problem_id="parabola_properties",
+        givens={
+            "turning_point": (h, q),
+            "point": (params["bx"], params["by"]),
+            "f_shown": params["f_expanded"],  # printed in 5.1's "show that"
+        },
+        asks=(
+            Ask(
+                "f_formula",
+                (
+                    Move(
+                        "a_from_vertex_and_point",
+                        {"vertex": "turning_point", "point": "point"},
+                        {"a_coeff": params["a_coeff"]},
+                    ),
+                    Move(
+                        "write_vertex_form",
+                        {"a": "a_coeff", "vertex": "turning_point"},
+                        {"f": vertex_form},
+                    ),
+                    Move("expand", {"f": "f"}, {"f_expanded": params["f_expanded"]}),
+                ),
+                answers=("a_coeff",),
+            ),
+            Ask(
+                "k_no_roots",
+                (
+                    Move("extreme_value", {"f": "f_shown"}, {"maximum": q}),
+                    Move(
+                        "shift_no_real_roots",
+                        {"f": "f_shown", "extreme": "maximum"},
+                        {"k_set": params["k_set"]},
+                    ),
+                ),
+                answers=("k_set",),
+            ),
+            Ask(
+                "sketch_g",
+                (
+                    Move(
+                        "reflect_in_horizontal",
+                        {"f": "f_shown", "c": q},
+                        {"g_prime": params["g_prime"]},
+                    ),
+                    Move(
+                        "turning_x",
+                        {"f": "g_prime"},
+                        {"inflection_x": params["inflection_x"]},
+                    ),
+                ),
+                answers=(),
+            ),
+        ),
+    )
 
 
 parabola_properties = Problem(
