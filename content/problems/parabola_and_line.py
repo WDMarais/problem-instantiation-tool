@@ -40,6 +40,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -100,6 +101,134 @@ def _gen(rng: random.Random) -> dict:
         if res is not None:
             break
     return {"a": a, "r": r, "s": s, **res}
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: f as printed, and where the figure
+    puts B (the x-intercept g passes through) relative to A. One ask per part, in
+    the order above; a paper picks the parts it asks. ``rel`` is the side f is on
+    in f_vs_g: above g when f opens down, below when it opens up. Ops:
+    ``content.steps.parabola``."""
+    p = params
+    f = p["f_expanded"]
+    rel = "ge" if p["a"] < 0 else "le"
+    gap = sympy.expand(f - p["g_expr"] if rel == "ge" else p["g_expr"] - f)
+    tangent_point = ("t_x", "t_y")
+    return ProblemModel(
+        problem_id="parabola_and_line",
+        givens={"f": f, "b_side": "left" if p["r"] < p["s"] else "right", "rel": rel},
+        asks=(
+            Ask(
+                "intercepts",
+                (Move("solve_zero", {"f": "f"}, {"x_roots": p["x_roots"]}),),
+                answers=("x_roots",),
+            ),
+            Ask(
+                "turning_point",
+                (
+                    Move("turning_x", {"f": "f"}, {"d_x": p["d_x"]}),
+                    Move("evaluate", {"expr": "f", "x": "d_x"}, {"d_y": p["d_y"]}),
+                ),
+                answers=("d_x", "d_y"),
+            ),
+            Ask(
+                "range",
+                (
+                    Move(
+                        "range_from_extreme",
+                        {"f": "f", "extreme": "d_y"},
+                        {"range_set": p["range_set"]},
+                    ),
+                ),
+                answers=("range_set",),
+            ),
+            Ask(
+                "g",
+                (
+                    Move("evaluate", {"expr": "f", "x": 0}, {"c_y": p["c_y"]}),
+                    Move(
+                        "pick_root",
+                        {"roots": "x_roots", "side": "b_side"},
+                        {"b_x": p["r"]},
+                    ),
+                    Move(
+                        "gradient_between",
+                        {"x1": "b_x", "y1": 0, "x2": 0, "y2": "c_y"},
+                        {"g_slope": p["g_slope"]},
+                    ),
+                    Move(
+                        "write_line",
+                        {"gradient": "g_slope", "const": "c_y"},
+                        {"g_expr": p["g_expr"]},
+                    ),
+                ),
+                answers=("g_slope", "g_expr"),
+            ),
+            Ask(
+                "f_vs_g",
+                (
+                    Move(
+                        "where",
+                        {"left": "f", "right": "g_expr", "relation": "rel"},
+                        {"f_vs_g_set": p["f_vs_g_set"]},
+                    ),
+                ),
+                answers=("f_vs_g_set",),
+            ),
+            Ask(
+                "max_distance",
+                (
+                    Move(
+                        "gap",
+                        {"f": "f", "g": "g_expr", "relation": "rel"},
+                        {"gap": gap},
+                    ),
+                    Move("turning_x", {"f": "gap"}, {"gap_x": p["t_x"]}),
+                    Move(
+                        "evaluate",
+                        {"expr": "gap", "x": "gap_x"},
+                        {"max_distance": p["max_distance"]},
+                    ),
+                ),
+                answers=("max_distance",),
+            ),
+            Ask(
+                "tangent_point",
+                (
+                    Move("derivative", {"f": "f"}, {"f_prime": sympy.diff(f, _x)}),
+                    Move(
+                        "solve_equal",
+                        {"left": "f_prime", "right": "g_slope"},
+                        {"t_x": p["t_x"]},
+                    ),
+                    Move("evaluate", {"expr": "f", "x": "t_x"}, {"t_y": p["t_y"]}),
+                ),
+                answers=("t_x", "t_y"),
+            ),
+            Ask(
+                "k_tangent",
+                (
+                    Move(
+                        "intercept_through",
+                        {"point": tangent_point, "gradient": "g_slope"},
+                        {"k_tangent": p["k_tangent"]},
+                    ),
+                ),
+                answers=("k_tangent",),
+            ),
+            Ask(
+                "k_two_meets",
+                (
+                    Move(
+                        "k_meets_twice",
+                        {"f": "f", "gradient": "g_slope"},
+                        {"k_two_set": p["k_two_set"]},
+                    ),
+                ),
+                answers=("k_two_set",),
+            ),
+        ),
+    )
 
 
 def _step(kind: str, key: str, part: str) -> dict:

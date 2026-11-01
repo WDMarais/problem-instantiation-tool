@@ -23,7 +23,9 @@ from content.problems.hyperbola_from_graph import model as from_graph_model
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
+from content.problems.parabola_and_exponential import model as parabola_exp_model
 from content.problems.parabola_and_exponential import parabola_and_exponential
+from content.problems.parabola_and_line import model as parabola_line_model
 from content.problems.parabola_and_line import parabola_and_line
 from content.problems.parabola_from_graph import model as roots_model
 from content.problems.parabola_from_graph import parabola_from_graph
@@ -937,8 +939,9 @@ def _parabola_line_scene(v: _ParabolaLineValues) -> CartesianScene:
 def template_parabola_and_line(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for the P1 parabola-and-line question: one
     drawing of f and g with A, B, C, D named, and nine parts off it (see
-    ``content/problems/parabola_and_line.py``). Papers pick the parts they ask."""
-    v = _parabola_line_values(params)
+    ``content/problems/parabola_and_line.py``). Papers pick the parts they ask.
+    It reads the problem model, not the params."""
+    v = _parabola_line_values(parabola_line_model(params))
     return ProblemCard(
         instruction=(
             rf"The graphs of $f(x) = {_desc(v.f)}$ and the straight line $g$ "
@@ -973,22 +976,29 @@ class _ParabolaLineValues:
     k_tangent: int
 
 
-def _parabola_line_values(params: dict) -> _ParabolaLineValues:
+def _parabola_line_values(model: ProblemModel) -> _ParabolaLineValues:
+    f = model.givens["f"]
+    g = model.ask("g")
+    turning = model.ask("turning_point")
+    tangent = model.ask("tangent_point")
+    r = g.result("b_x")
+    (s,) = model.ask("intercepts").result("x_roots") - {r}
+    a, b, _ = sympy.Poly(f, sympy.Symbol("x")).all_coeffs()
     return _ParabolaLineValues(
-        a=params["a"],
-        r=params["r"],
-        s=params["s"],
-        b=params["b_coeff"],
-        f=params["f_expanded"],
-        cy=params["c_y"],
-        dx=params["d_x"],
-        dy=params["d_y"],
-        m=params["g_slope"],
-        g=params["g_expr"],
-        max_distance=params["max_distance"],
-        tx=params["t_x"],
-        ty=params["t_y"],
-        k_tangent=params["k_tangent"],
+        a=int(a),
+        r=r,
+        s=s,
+        b=int(b),
+        f=f,
+        cy=g.result("c_y"),
+        dx=turning.result("d_x"),
+        dy=turning.result("d_y"),
+        m=g.result("g_slope"),
+        g=g.result("g_expr"),
+        max_distance=model.ask("max_distance").result("max_distance"),
+        tx=tangent.result("t_x"),
+        ty=tangent.result("t_y"),
+        k_tangent=model.ask("k_tangent").result("k_tangent"),
     )
 
 
@@ -1382,26 +1392,32 @@ class _ParabolaExpValues:
     ty: sympy.Rational  # T = (x_D; ty) on f
 
 
-def _parabola_exp_values(params: dict) -> _ParabolaExpValues:
+def _parabola_exp_values(model: ProblemModel) -> _ParabolaExpValues:
+    giv = model.givens
+    g = giv["g"]
+    turning = model.ask("turning_point")
+    base_q = model.ask("base_q")
+    r, s = sorted(model.ask("roots").result("x_roots"))
+    a, b, _ = sympy.Poly(g, sympy.Symbol("x")).all_coeffs()
     return _ParabolaExpValues(
-        a=params["a"],
-        r=params["r"],
-        s=params["s"],
-        g=params["g_expr"],
-        b=params["b_coeff"],
-        cy=params["c_y"],
-        xd=params["d_x"],
-        yd=params["d_y"],
-        monotone=params["monotone"],
-        monotone_set=params["monotone_set"],
-        k_set=params["k_set"],
-        root_sign=params["root_sign"],
-        sign=params["f_sign"],
-        q=params["q"],
-        range_set=params["range_set"],
-        base=params["base"],
-        dt=params["dt"],
-        ty=params["t_y"],
+        a=int(a),
+        r=r,
+        s=s,
+        g=g,
+        b=int(b),
+        cy=model.ask("k_roots").result("c_y"),
+        xd=turning.result("d_x"),
+        yd=turning.result("d_y"),
+        monotone=giv["monotone"],
+        monotone_set=model.ask("monotone").result("monotone_set"),
+        k_set=model.ask("k_roots").result("k_set"),
+        root_sign=giv["root_sign"],
+        sign=giv["f_sign"],
+        q=base_q.result("q"),
+        range_set=model.ask("range").result("range_set"),
+        base=base_q.result("base"),
+        dt=giv["dt"],
+        ty=base_q.result("t_y"),
     )
 
 
@@ -1463,8 +1479,8 @@ def template_parabola_and_exponential(
     """Compound (shared-stem) card for the P1 parabola-and-exponential question: one
     drawing of g and f, D on f's asymptote, and nine parts off it (see
     ``content/problems/parabola_and_exponential.py``). Papers pick the parts they
-    ask."""
-    v = _parabola_exp_values(params)
+    ask. It reads the problem model, not the params."""
+    v = _parabola_exp_values(parabola_exp_model(params))
     f_form = rf"{'-' if v.sign < 0 else ''}a^{{x}} + q"
     side = "below" if v.ty < v.yd else "above"
     return ProblemCard(

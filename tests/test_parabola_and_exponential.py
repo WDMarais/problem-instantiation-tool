@@ -267,3 +267,147 @@ def test_template_builds_nine_parts_and_is_registered():
     assert sum(sp.auto_marks for sp in full.subparts) == 10
     assert sum(sp.marks for sp in full.subparts) == 21
     assert parabola_and_exponential.id in PROBLEMS
+
+
+# --- the problem model --------------------------------------------------------
+
+
+def _ops():
+    from content.steps import exponential, parabola
+
+    return {**parabola.OPS, **exponential.OPS}
+
+
+def _model(seed):
+    from content.problems.parabola_and_exponential import model
+
+    return model(_eng().instantiate(parabola_and_exponential.id, seed=seed).params)
+
+
+class _Scripted:
+    """An rng whose choices are given in order, to walk the whole draw space."""
+
+    def __init__(self, picks):
+        self._picks = list(picks)
+
+    def choice(self, options):
+        pick = self._picks.pop(0)
+        assert pick in options, (pick, options)
+        return pick
+
+
+def _every_draw():
+    from content.problems.parabola_and_exponential import _gen, bases_for
+
+    for a, r, s in _STEMS:
+        for base in bases_for(analyse(a, r, s)["d_x"]):
+            for word in ("increasing", "decreasing"):
+                yield _gen(_Scripted([a, (r, s), base, word]))
+
+
+def test_the_two_catalogues_do_not_share_an_op_name():
+    from content.steps import exponential, parabola
+
+    assert not set(parabola.OPS) & set(exponential.OPS)
+
+
+def test_model_answers_are_the_graded_values():
+    # the graded values are checked against an independent solve above
+    eng = _eng()
+    for seed in range(60):
+        p = eng.instantiate(parabola_and_exponential.id, seed=seed).params
+        got = _model(seed).answers()
+        assert list(got) == _KEYS
+        for key in _KEYS:
+            assert got[key] == p[key], (seed, key)
+
+
+def test_asks_follow_the_parts_and_answer_the_graded_keys():
+    m = _model(1)
+    graded = [
+        (s["part"], s["param_key"]) for s in parabola_and_exponential.verifier_spec
+    ]
+    assert [(a.key, n) for a in m.asks for n in a.answers] == graded
+    assert [a.key for a in m.asks if not a.answers] == ["is_function", "sketch"]
+
+
+def test_every_named_move_input_resolves():
+    for seed in range(40):
+        m = _model(seed)
+        known = set(m.givens)
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_replaying_the_shared_ops_gives_every_stored_result():
+    # every draw once: each stem, each base its D allows, both words for 4.2
+    from content.problems.parabola_and_exponential import model
+    from problem_instantiation_tool.model import replay, same
+
+    ops, draws = _ops(), 0
+    for p in _every_draw():
+        draws += 1
+        m = model(p)
+        got = replay(m, ops)
+        for name, value in m.results().items():
+            assert same(got[name], value), (p["g_expr"], name, got[name], value)
+    assert draws > 400
+
+
+def test_the_axis_with_the_wrong_sign_is_followed_through_the_parts_that_use_d():
+    # numbers only: x = b/2a instead of −b/2a, then g there, and the monotone
+    # set, the k interval and f's range worked honestly from that D
+    from problem_instantiation_tool.model import check
+
+    eng = _eng()
+    for seed in range(40):
+        p = eng.instantiate(parabola_and_exponential.id, seed=seed).params
+        g, a, sign = p["g_expr"], p["a"], p["f_sign"]
+        dx = -p["d_x"]
+        dy = g.subs(sympy.Symbol("x"), dx)
+        left = sympy.Interval.open(-sympy.oo, dx)
+        right = sympy.Interval.open(dx, sympy.oo)
+        rises_left = a < 0
+        mono = left if (p["monotone"] == "increasing") == rises_left else right
+        typed = {
+            "d_x": dx,
+            "d_y": dy,
+            "monotone_set": mono,
+            "k_set": sympy.Interval.open(*sorted((p["c_y"], dy))),
+            "range_set": (
+                sympy.Interval.open(-sympy.oo, dy)
+                if sign < 0
+                else sympy.Interval.open(dy, sympy.oo)
+            ),
+        }
+        status = {v.name: v.status for v in check(_model(seed), _ops(), typed)}
+        assert status["d_x"] == "wrong", seed  # D is off the y-axis
+        for name in ("d_y", "monotone_set", "k_set", "range_set"):
+            assert status[name] == "follow_through", (seed, name)
+
+
+def test_a_wrong_base_in_4_6_does_not_carry_into_h_inverse():
+    # numbers only: 4.8 prints f with its numbers in, so h⁻¹ is marked against
+    # that f whatever base the student found in 4.6
+    from problem_instantiation_tool.model import check
+
+    eng = _eng()
+    for seed in range(40):
+        p = eng.instantiate(parabola_and_exponential.id, seed=seed).params
+        wrong = p["base"] + 1
+        x = sympy.Symbol("x")
+        for h_inv, want in (
+            (p["h_inverse"], "correct"),
+            (sympy.log(x, wrong), "wrong"),
+        ):
+            typed = {"base": wrong, "h_inverse": h_inv}
+            status = {v.name: v.status for v in check(_model(seed), _ops(), typed)}
+            assert status["base"] == "wrong", seed
+            assert status["h_inverse"] == want, seed
