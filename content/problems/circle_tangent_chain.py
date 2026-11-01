@@ -37,6 +37,7 @@ from fractions import Fraction
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -164,6 +165,129 @@ def _generate(rng: random.Random) -> dict:
         if inst is not None:
             return inst
     raise RuntimeError("circle_tangent_chain: no clean instance found")
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model. The givens are what the paper
+    prints: the circle (its centre M on the x-axis and r²), E, C's x, and p, which
+    4.4 asks the student to show and so prints; 4.5 on read that printed p, so a
+    slip in the tangent does not carry into S. 4.6 adds the radius's growth. One
+    ask per part, in the paper's order. Ops: ``content.steps.lines`` and
+    ``content.steps.circle``."""
+    p = params
+    centre, e = (p["a"], 0), (p["ex"], p["ey"])
+    m, c = p["tangent_gradient"], p["tangent_c"]
+    return ProblemModel(
+        problem_id="circle_tangent_chain",
+        givens={
+            "centre": centre,
+            "radius_sq": p["radius_sq"],
+            "E": e,
+            "cx": p["cx"],
+            "p_shown": p["answer_p"],
+        },
+        asks=(
+            Ask(
+                "CEM",
+                (Move("tangent_radius_angle", {}, {"answer_angle_cem": 90}),),
+                answers=("answer_angle_cem",),
+            ),
+            Ask(
+                "tangent",
+                (
+                    Move(
+                        "gradient",
+                        {"p": "centre", "q": "E"},
+                        {"m_ME": sympy.Rational(p["dy"], p["dx"])},
+                    ),
+                    Move("perpendicular", {"m": "m_ME"}, {"tangent_gradient": m}),
+                    Move(
+                        "intercept",
+                        {"m": "tangent_gradient", "point": "E"},
+                        {"tangent_c": c},
+                    ),
+                    Move(
+                        "line",
+                        {"m": "tangent_gradient", "c": "tangent_c"},
+                        {"tangent_rhs": p["tangent_rhs"]},
+                    ),
+                ),
+                answers=("tangent_gradient", "tangent_c"),
+            ),
+            Ask(
+                "DM",
+                (
+                    Move(
+                        "x_intercept",
+                        {"m": "tangent_gradient", "c": "tangent_c"},
+                        {"D": (p["d_x"], 0)},
+                    ),
+                    Move(
+                        "length",
+                        {"p": "D", "q": "centre"},
+                        {"answer_DM": p["answer_DM"]},
+                    ),
+                ),
+                answers=("answer_DM",),
+            ),
+            Ask(
+                "p",
+                (
+                    Move(
+                        "y_at",
+                        {"m": "tangent_gradient", "c": "tangent_c", "x": "cx"},
+                        {"p": p["answer_p"]},
+                    ),
+                ),
+                answers=(),  # a show-that: the value is printed, so hand-marked
+            ),
+            Ask(
+                "S",
+                (
+                    Move(
+                        "opposite_vertex",
+                        {"corner": "centre", "p": "E", "q": ("cx", "p_shown")},
+                        {"answer_Sx": p["answer_Sx"], "answer_Sy": p["answer_Sy"]},
+                    ),
+                ),
+                answers=("answer_Sx", "answer_Sy"),
+            ),
+            Ask(
+                "S_inside",
+                (
+                    Move("radius", {"radius_sq": "radius_sq"}, {"r": p["radius"]}),
+                    Move(
+                        "grow_radius",
+                        {"radius": "r", "by": "delta"},
+                        {"r_new": p["r_new"]},
+                    ),
+                    Move(
+                        "length",
+                        {"p": "centre", "q": ("answer_Sx", "answer_Sy")},
+                        {"answer_MS": p["answer_MS"]},
+                    ),
+                    Move(
+                        "inside_or_outside",
+                        {"distance": "answer_MS", "radius": "r_new"},
+                        {"answer_region": p["answer_region"]},
+                    ),
+                ),
+                answers=("answer_MS", "answer_region"),
+                givens={"delta": p["delta"]},
+            ),
+            Ask(
+                "ETM",
+                (
+                    Move(
+                        "isosceles_base_angle",
+                        {"apex": "centre", "p": "E", "q": ("cx", "p_shown")},
+                        {"answer_angle_etm": p["answer_angle_etm"]},
+                    ),
+                ),
+                answers=("answer_angle_etm",),
+            ),
+        ),
+    )
 
 
 problem = Problem(

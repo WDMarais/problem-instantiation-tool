@@ -17,8 +17,12 @@ from content.problems.analytic_geometry_triangle import (
 )
 from content.problems.angle_between_lines import angle_between_lines
 from content.problems.circle_diameter_tangent import circle_diameter_tangent
+from content.problems.circle_diameter_tangent import model as diameter_tangent_model
 from content.problems.circle_equation import circle_equation
+from content.problems.circle_equation import model as circle_equation_model
 from content.problems.circle_tangent import circle_tangent
+from content.problems.circle_tangent import model as circle_tangent_model
+from content.problems.circle_tangent_chain import model as circle_chain_model
 from content.problems.circle_tangent_chain import problem as circle_tangent_chain
 from content.problems.circumcentre import circumcentre
 from content.problems.inclination_angle import inclination_angle
@@ -550,27 +554,32 @@ def _x_shift_sq(a: int) -> str:
 
 
 def _circle_chain_values(params: dict) -> _CircleChainValues:
+    model = circle_chain_model(params)
+    g = model.givens
+    (a, _), (ex, ey) = g["centre"], g["E"]
+    tangent, s, inside = model.ask("tangent"), model.ask("S"), model.ask("S_inside")
+    ms = inside.result("answer_MS")
     return _CircleChainValues(
-        a=params["a"],
-        r=params["radius"],
-        dx=params["dx"],
-        dy=params["dy"],
-        ex=params["ex"],
-        ey=params["ey"],
-        cx=params["cx"],
-        p=int(params["answer_p"]),
-        m=params["tangent_gradient"],
-        c=params["tangent_c"],
-        d_x=params["d_x"],
-        dm=params["answer_DM"],
-        sx=int(params["answer_Sx"]),
-        sy=int(params["answer_Sy"]),
-        delta=params["delta"],
-        r_new=params["r_new"],
-        ms2=params["ms2"],
-        ms=params["answer_MS"],
-        region=params["answer_region"],
-        angle_etm=params["answer_angle_etm"],
+        a=a,
+        r=inside.result("r"),
+        dx=ex - a,
+        dy=ey,
+        ex=ex,
+        ey=ey,
+        cx=g["cx"],
+        p=int(g["p_shown"]),
+        m=tangent.result("tangent_gradient"),
+        c=tangent.result("tangent_c"),
+        d_x=model.ask("DM").result("D")[0],
+        dm=model.ask("DM").result("answer_DM"),
+        sx=int(s.result("answer_Sx")),
+        sy=int(s.result("answer_Sy")),
+        delta=inside.givens["delta"],
+        r_new=inside.result("r_new"),
+        ms2=int(ms**2),
+        ms=ms,
+        region=inside.result("answer_region"),
+        angle_etm=model.ask("ETM").result("answer_angle_etm"),
     )
 
 
@@ -776,24 +785,28 @@ def _shift_sq(var: str, a: int) -> str:
 
 
 def _diameter_tangent_values(params: dict) -> _DiameterTangentValues:
+    model = diameter_tangent_model(params)
+    g = model.givens
+    centre, t, v = model.ask("centre"), model.ask("T"), model.ask("V")
+    tangent, chord = model.ask("tangent"), model.ask("chord")
     return _DiameterTangentValues(
-        a=params["a"],
-        b=params["b"],
-        r=params["r"],
-        line_m=params["line_m"],
-        line_c=params["line_c"],
-        t_left=params["t_left"],
-        t=(params["T_x"], params["T_y"]),
-        v=(params["V_x"], params["V_y"]),
-        grad_tr=params["grad_TR"],
-        rr=(params["R_x"], params["R_y"]),
-        tangent_m=params["tangent_m"],
-        tangent_c=params["tangent_c"],
-        A=tuple(params["A"]),
-        C=tuple(params["C"]),
-        chord_m=params["chord_m"],
-        chord_c=params["chord_c"],
-        k_sign=params["k_sign"],
+        a=centre.result("M_x"),
+        b=centre.result("M_y"),
+        r=int(sympy.sqrt(centre.result("radius_sq"))),
+        line_m=g["line_m"],
+        line_c=g["line_c"],
+        t_left=g["t_side"] == "left",
+        t=(t.result("T_x"), t.result("T_y")),
+        v=(v.result("V_x"), v.result("V_y")),
+        grad_tr=model.ask("grad_TR").result("grad_TR"),
+        rr=(tangent.result("R_x"), tangent.result("R_y")),
+        tangent_m=tangent.result("tangent_m"),
+        tangent_c=tangent.result("tangent_c"),
+        A=g["A"],
+        C=g["C"],
+        chord_m=chord.result("chord_m"),
+        chord_c=chord.result("chord_c"),
+        k_sign=g["k_sign"],
     )
 
 
@@ -1225,10 +1238,15 @@ def template_line_equation(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(circle_equation)
 def template_circle_equation(params: dict, detail: str = "full") -> ProblemCard:
-    D, E, F = params["D"], params["E"], params["F"]
-    h, k = params["centre_x"], params["centre_y"]
-    r = sympy.latex(params["radius"])
-    rsq = params["radius_sq"]
+    m = circle_equation_model(params)
+    equation = m.givens["equation"]
+    x, y = sympy.symbols("x y")
+    poly = sympy.Poly(equation, x, y)
+    D, E, F = (poly.coeff_monomial(t) for t in (x, y, 1))
+    ask = m.ask("centre_radius")
+    h, k = ask.result("centre_x"), ask.result("centre_y")
+    r = sympy.latex(ask.result("radius"))
+    rsq = ask.result("radius_sq")
     hh = sympy.Rational(D, 2)
     ee = sympy.Rational(E, 2)
     full = [
@@ -1244,31 +1262,34 @@ def template_circle_equation(params: dict, detail: str = "full") -> ProblemCard:
             r"Find the coordinates of the centre and the length of the radius of "
             r"the circle by completing the square."
         ),
-        display_math=params["equation_latex"],
+        display_math=rf"{sympy.latex(equation)} = 0",
         worked_steps=full if detail == "full" else full[2:],
     )
 
 
 @registers(circle_tangent)
 def template_circle_tangent(params: dict, detail: str = "full") -> ProblemCard:
-    h, k = params["h"], params["k"]
-    px, py = params["px"], params["py"]
-    rg = sympy.latex(params["radius_gradient"])
-    tg = sympy.latex(params["tangent_gradient"])
-    c = sympy.latex(params["c"])
+    m = circle_tangent_model(params)
+    (h, k), (px, py) = m.givens["centre"], m.givens["point"]
+    ask = m.ask("tangent")
+    m_tan = ask.result("tangent_gradient")
+    rg = sympy.latex(ask.result("radius_gradient"))
+    tg = sympy.latex(m_tan)
+    c = sympy.latex(ask.result("c"))
+    centre_tex, point_tex = rf"C({h};\ {k})", rf"P({px};\ {py})"
     full = [
         rf"m_{{CP}} = \frac{{{py} - {_par(k)}}}{{{px} - {_par(h)}}} = {rg}",
         rf"m_{{\text{{tan}}}} = -\frac{{1}}{{m_{{CP}}}} = {tg}",
-        rf"c = {py} - {_par_tex(params['tangent_gradient'])}({px}) = {c}",
-        params["tangent_latex"],
+        rf"c = {py} - {_par_tex(m_tan)}({px}) = {c}",
+        rf"y = {sympy.latex(ask.result('tangent_rhs'))}",
     ]
     return ProblemCard(
         instruction=(
-            rf"${params['point_latex']}$ lies on the circle with centre "
-            rf"${params['centre_latex']}$. Find the equation of the tangent to the "
+            rf"${point_tex}$ lies on the circle with centre "
+            rf"${centre_tex}$. Find the equation of the tangent to the "
             rf"circle at $P$."
         ),
-        display_math=(rf"{params['centre_latex']},\quad {params['point_latex']}"),
+        display_math=(rf"{centre_tex},\quad {point_tex}"),
         worked_steps=full if detail == "full" else full[1:],
     )
 

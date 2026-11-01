@@ -75,3 +75,71 @@ def test_template_emits_circle_and_full_memo():
     assert len(short.worked_steps) == 1  # equation only
     assert any(r"r^2 =" in s for s in full.worked_steps)  # distance-formula step
     assert any(r"\text{centre }" in s for s in full.worked_steps)
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _ops():
+    from content.steps import circle, lines
+
+    return {**lines.OPS, **circle.OPS}
+
+
+def _model(seed):
+    from content.problems.circle_from_graph import model
+
+    return model(_ENGINE.instantiate("circle_from_graph", seed=seed).params)
+
+
+def test_the_line_and_circle_catalogues_do_not_overlap():
+    from content.steps import circle, lines
+
+    assert not set(lines.OPS) & set(circle.OPS)
+
+
+def test_model_answer_is_the_circle_through_the_labelled_point():
+    # numbers only: the answer vanishes at the labelled point and is a circle
+    # centred on the labelled centre (its x and y terms are −2a x and −2b y)
+    for seed in range(80):
+        m = _model(seed)
+        (a, b), (x0, y0) = m.givens["centre"], m.givens["point"]
+        ans = m.answers()["answer"]
+        assert ans.subs({_x: x0, _y: y0}) == 0, seed
+        poly = sympy.Poly(sympy.expand(ans), _x, _y)
+        assert poly.coeff_monomial(_x) == -2 * a and poly.coeff_monomial(_y) == -2 * b
+
+
+def test_the_one_ask_answers_the_graded_key():
+    assert [(a.key, a.answers) for a in _model(1).asks] == [("equation", ("answer",))]
+    assert circle_from_graph.verifier_spec["param_key"] == "answer"
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    # 576 draws (a, b ∈ 4 values, dx, dy ∈ 6); 1500 seeds reach nearly all
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in range(1500):
+        m = _model(seed)
+        got = replay(m, _ops())
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
+
+def test_a_wrong_radius_squared_is_followed_through_to_the_equation():
+    # numbers only: r² taken as dx² − dy² (a sign slip), then the circle written
+    # honestly with it
+    from problem_instantiation_tool.model import check
+
+    for seed in range(40):
+        m = _model(seed)
+        (a, b), (x0, y0) = m.givens["centre"], m.givens["point"]
+        wrong = (x0 - a) ** 2 - (y0 - b) ** 2
+        if wrong == m.ask("equation").result("radius_sq"):
+            continue
+        typed = {
+            "radius_sq": wrong,
+            "answer": (_x - a) ** 2 + (_y - b) ** 2 - wrong,
+        }
+        status = {v.name: v.status for v in check(m, _ops(), typed)}
+        assert status == {"radius_sq": "wrong", "answer": "follow_through"}, seed

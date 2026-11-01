@@ -124,3 +124,75 @@ def test_all_wrong_scores_zero():
     p = inst.params
     r = _rate(inst, p["tangent_gradient"] + 2, p["tangent_rhs"] + 9)
     assert r.marks_awarded == 0
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _model(seed):
+    from content.problems.circle_tangent import model
+
+    return model(_eng().instantiate(circle_tangent.id, seed=seed).params)
+
+
+def test_model_answers_touch_the_circle_at_p():
+    # numbers only: the line the model answers meets the circle through P with
+    # centre C in a double root at P's x, and its gradient is the line's
+    for seed in range(80):
+        m = _model(seed)
+        (h, k), (px, py) = m.givens["centre"], m.givens["point"]
+        got = m.answers()
+        rhs = got["tangent_rhs"]
+        r2 = (px - h) ** 2 + (py - k) ** 2
+        meet = sympy.Poly(sympy.expand((_x - h) ** 2 + (rhs - k) ** 2 - r2), _x)
+        assert sympy.discriminant(meet) == 0, seed
+        assert sympy.solve(meet, _x) == [px], seed
+        assert sympy.diff(rhs, _x) == got["tangent_gradient"], seed
+
+
+def test_the_one_ask_answers_the_graded_keys():
+    assert [(a.key, a.answers) for a in _model(1).asks] == [
+        ("tangent", ("tangent_gradient", "tangent_rhs"))
+    ]
+    keys = tuple(s["param_key"] for s in circle_tangent.verifier_spec)
+    assert keys == _model(1).ask("tangent").answers
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    from content.steps import lines
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in range(400):
+        m = _model(seed)
+        got = replay(m, lines.OPS)
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
+
+def test_the_radius_gradient_used_as_the_tangent_is_followed_through():
+    # numbers only: the perpendicular step skipped, so the "tangent" has the
+    # radius's gradient; c and the line are then worked from it honestly
+    from content.steps import lines
+    from problem_instantiation_tool.model import check
+
+    for seed in range(40):
+        m = _model(seed)
+        (h, k), (px, py) = m.givens["centre"], m.givens["point"]
+        m_cp = sympy.Rational(py - k, px - h)
+        if m_cp == m.ask("tangent").result("tangent_gradient"):
+            continue  # m = −1/m, impossible over the rationals, but say so
+        c = py - m_cp * px
+        typed = {
+            "radius_gradient": m_cp,
+            "tangent_gradient": m_cp,
+            "c": c,
+            "tangent_rhs": m_cp * _x + c,
+        }
+        status = {v.name: v.status for v in check(m, lines.OPS, typed)}
+        assert status == {
+            "radius_gradient": "correct",
+            "tangent_gradient": "wrong",
+            # P on the y-axis: c is P's y whatever the gradient, so it's right
+            "c": "correct" if px == 0 else "follow_through",
+            "tangent_rhs": "follow_through",
+        }, seed

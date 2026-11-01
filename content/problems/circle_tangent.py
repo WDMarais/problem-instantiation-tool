@@ -24,6 +24,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -56,6 +57,45 @@ def _gen(rng: random.Random) -> dict:
         "point_latex": rf"P({px};\ {py})",
         "tangent_latex": rf"y = {sympy.latex(tangent_rhs)}",
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: the centre C and the point P on the
+    circle are the givens, and the one ask takes the radius CP's gradient, the
+    perpendicular to it, c through P, then the line. Ops: ``content.steps.lines``."""
+    p = params
+    return ProblemModel(
+        problem_id="circle_tangent",
+        givens={"centre": (p["h"], p["k"]), "point": (p["px"], p["py"])},
+        asks=(
+            Ask(
+                "tangent",
+                (
+                    Move(
+                        "gradient",
+                        {"p": "centre", "q": "point"},
+                        {"radius_gradient": p["radius_gradient"]},
+                    ),
+                    Move(
+                        "perpendicular",
+                        {"m": "radius_gradient"},
+                        {"tangent_gradient": p["tangent_gradient"]},
+                    ),
+                    Move(
+                        "intercept",
+                        {"m": "tangent_gradient", "point": "point"},
+                        {"c": p["c"]},
+                    ),
+                    Move(
+                        "line",
+                        {"m": "tangent_gradient", "c": "c"},
+                        {"tangent_rhs": p["tangent_rhs"]},
+                    ),
+                ),
+                answers=("tangent_gradient", "tangent_rhs"),
+            ),
+        ),
+    )
 
 
 circle_tangent = Problem(
