@@ -206,3 +206,108 @@ def test_template_builds_nine_parts_and_is_registered():
     assert sum(sp.auto_marks for sp in full.subparts) == 12
     assert sum(sp.marks for sp in full.subparts) == 25
     assert parabola_and_line.id in PROBLEMS
+
+
+# --- the problem model --------------------------------------------------------
+
+
+def _model(seed):
+    from content.problems.parabola_and_line import model
+
+    return model(_eng().instantiate(parabola_and_line.id, seed=seed).params)
+
+
+def test_model_answers_match_an_independent_solve():
+    eng = _eng()
+    for seed in range(60):
+        p = eng.instantiate(parabola_and_line.id, seed=seed).params
+        want = _independent(p["f_expanded"], p["r"])
+        got = _model(seed).answers()
+        assert list(got) == _KEYS
+        for key in _KEYS:
+            if isinstance(want[key], sympy.Set):
+                assert got[key] == want[key].subs(_k, _x) or got[key] == want[key]
+            elif isinstance(want[key], frozenset):
+                assert got[key] == want[key], (seed, key)
+            else:
+                assert sympy.simplify(got[key] - want[key]) == 0, (seed, key)
+
+
+def test_asks_follow_the_parts_and_answer_the_graded_keys():
+    m = _model(1)
+    graded = [(s["part"], s["param_key"]) for s in parabola_and_line.verifier_spec]
+    assert [(a.key, n) for a in m.asks for n in a.answers] == graded
+
+
+def test_every_named_move_input_resolves():
+    for seed in range(40):
+        m = _model(seed)
+        known = set(m.givens)
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_replaying_the_shared_ops_gives_every_stored_result():
+    # every in-scope draw once: a from 4 values, r and s from 8 each
+    from content.problems.parabola_and_line import _A_CHOICES, _ROOTS, analyse, model
+    from content.steps.parabola import OPS
+    from problem_instantiation_tool.model import replay, same
+
+    draws = 0
+    for a in sorted(set(_A_CHOICES)):
+        for r in _ROOTS:
+            for s in _ROOTS:
+                res = analyse(a, r, s)
+                if res is None:
+                    continue
+                draws += 1
+                m = model({"a": a, "r": r, "s": s, **res})
+                got = replay(m, OPS)
+                for name, value in m.results().items():
+                    assert same(got[name], value), (a, r, s, name, got[name], value)
+    assert draws > 50
+
+
+def test_the_axis_with_the_wrong_sign_is_followed_through_to_d_and_the_range():
+    # numbers only: x = b/2a instead of −b/2a, then f there and the range from it
+    from content.steps.parabola import OPS
+    from problem_instantiation_tool.model import check
+
+    eng = _eng()
+    for seed in range(40):
+        p = eng.instantiate(parabola_and_line.id, seed=seed).params
+        f, a = p["f_expanded"], p["a"]
+        dx = -p["d_x"]
+        dy = f.subs(_x, dx)
+        rng = sympy.Interval(-sympy.oo, dy) if a < 0 else sympy.Interval(dy, sympy.oo)
+        typed = {"d_x": dx, "d_y": dy, "range_set": rng}
+        status = {v.name: v.status for v in check(_model(seed), OPS, typed)}
+        assert status["d_x"] == "wrong", seed  # r + s ≠ 0, so the slip moves D
+        assert status["d_y"] == "follow_through", seed
+        assert status["range_set"] == "follow_through", seed
+
+
+def test_b_taken_as_the_other_root_is_followed_through_to_g():
+    # numbers only: the line drawn through A instead of B, from the right roots
+    from content.steps.parabola import OPS
+    from problem_instantiation_tool.model import check
+
+    eng = _eng()
+    for seed in range(40):
+        p = eng.instantiate(parabola_and_line.id, seed=seed).params
+        cy, wrong_b = p["c_y"], p["s"]
+        m = sympy.Rational(cy, -wrong_b)
+        typed = {"x_roots": p["x_roots"], "b_x": wrong_b, "g_slope": m}
+        typed["g_expr"] = m * _x + cy
+        status = {v.name: v.status for v in check(_model(seed), OPS, typed)}
+        assert status["x_roots"] == "correct", seed
+        assert status["b_x"] == "wrong", seed
+        assert status["g_slope"] == "follow_through", seed
+        assert status["g_expr"] == "follow_through", seed

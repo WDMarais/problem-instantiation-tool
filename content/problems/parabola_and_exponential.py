@@ -42,6 +42,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -144,6 +145,119 @@ def _gen(rng: random.Random) -> dict:
         "h_inverse": sympy.log(_x) / sympy.log(base),
         "t2": (dt, xd),  # T″, the image of T′(x_D; DT) on h⁻¹
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model. The givens are what the paper prints:
+    g, f's sign (−a^x + q or a^x + q), which way 4.2 asks g to go, the roots' sign
+    in 4.4, DT, and, for 4.8 on, f with its numbers in and h's definition from f.
+    4.8 works from that printed f, so a slip in b or q does not carry into h⁻¹.
+    One ask per part, in the order above; 4.7's reason grades nothing. Ops:
+    ``content.steps.parabola`` and ``content.steps.exponential``."""
+    p = params
+    sign, q = p["f_sign"], p["q"]
+    return ProblemModel(
+        problem_id="parabola_and_exponential",
+        givens={
+            "g": p["g_expr"],
+            "f_sign": sign,
+            "monotone": p["monotone"],
+            "root_sign": p["root_sign"],
+            "dt": p["dt"],
+            "f_shown": p["f_expr"],  # printed in 4.8
+            # h(x) = −f(x) + q or f(x) − q, printed in 4.8: h = scale·f + shift
+            "h_scale": sign,
+            "h_shift": -sign * q,
+        },
+        asks=(
+            Ask(
+                "turning_point",
+                (
+                    Move("turning_x", {"f": "g"}, {"d_x": p["d_x"]}),
+                    Move("evaluate", {"expr": "g", "x": "d_x"}, {"d_y": p["d_y"]}),
+                ),
+                answers=("d_x", "d_y"),
+            ),
+            Ask(
+                "monotone",
+                (
+                    Move(
+                        "monotone_set",
+                        {"f": "g", "axis": "d_x", "which": "monotone"},
+                        {"monotone_set": p["monotone_set"]},
+                    ),
+                ),
+                answers=("monotone_set",),
+            ),
+            Ask(
+                "roots",
+                (Move("solve_zero", {"f": "g"}, {"x_roots": p["x_roots"]}),),
+                answers=("x_roots",),
+            ),
+            Ask(
+                "k_roots",
+                (
+                    Move("evaluate", {"expr": "g", "x": 0}, {"c_y": p["c_y"]}),
+                    Move(
+                        "open_between",
+                        {"ends": ("c_y", "d_y")},
+                        {"k_set": p["k_set"]},
+                    ),
+                ),
+                answers=("k_set",),
+            ),
+            Ask(
+                "range",
+                (
+                    Move(
+                        "exp_range",
+                        {"sign": "f_sign", "asymptote": "d_y"},
+                        {"range_set": p["range_set"]},
+                    ),
+                ),
+                answers=("range_set",),
+            ),
+            Ask(
+                "base_q",
+                (
+                    Move("asymptote_through", {"point": ("d_x", "d_y")}, {"q": q}),
+                    Move(
+                        "off_asymptote",
+                        {"q": "q", "sign": "f_sign", "distance": "dt"},
+                        {"t_y": p["t_y"]},
+                    ),
+                    Move(
+                        "base_from_point",
+                        {"sign": "f_sign", "q": "q", "point": ("d_x", "t_y")},
+                        {"base": p["base"]},
+                    ),
+                ),
+                answers=("base", "q"),
+            ),
+            Ask("is_function", (), answers=()),  # a reason, hand-marked
+            Ask(
+                "h_inverse",
+                (
+                    Move(
+                        "combine",
+                        {"f": "f_shown", "scale": "h_scale", "shift": "h_shift"},
+                        {"h_expr": p["h_expr"]},
+                    ),
+                    Move("inverse", {"f": "h_expr"}, {"h_inverse": p["h_inverse"]}),
+                ),
+                answers=("h_inverse",),
+            ),
+            Ask(
+                "sketch",
+                (
+                    # T′ sits on h at D's x, DT up from the x-axis
+                    Move("evaluate", {"expr": "h_expr", "x": "d_x"}, {"t1_y": p["dt"]}),
+                    Move("swap", {"point": ("d_x", "t1_y")}, {"t2": p["t2"]}),
+                ),
+                answers=(),  # a sketch, hand-marked
+            ),
+        ),
+    )
 
 
 def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:
