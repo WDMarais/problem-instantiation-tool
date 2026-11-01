@@ -114,4 +114,10 @@ OPS: dict[str, Op] = {
         p[0] + q[0] - corner[0],
         p[1] + q[1] - corner[1],
     ),
+    # a line's inclination, to 2 dp as a memo prints it, and the acute angle
+    # between two lines from those printed inclinations
+    "inclination": lambda m: (round(inclination(m), 2),),
+    "angle_between_inclinations": lambda theta1, theta2: (
+        round(acute_between(theta1, theta2), 2),
+    ),
 }

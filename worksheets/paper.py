@@ -1923,7 +1923,7 @@ _MJ2025_P2 = PaperSpec(
     ),
 )
 
-# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 63
+# Paper 2 of 2024 November, a DRAFT: only the slots the library fills today, so 70
 # of the source's 150 marks. The rest of the paper is triaged in
 # docs/past-paper-coverage/2024_nov_p2.md ("After part picks").
 #
@@ -1972,39 +1972,27 @@ _NOV2024_P2 = PaperSpec(
             problem_id="analytic_geometry_acd",
             parts=("grad_DC", "line_DC", "k", "DC", "DB_DC", "area_ratio", "A"),
         ),
-        # Questions 4.2, 4.3 and 4.5 are STAND-INS: flat cards, each on its own
-        # circle or lines, where the source asks them all about one drawn circle. A
-        # circle compound with a general centre would link them.
-        # 4.2 — the tangent at a given point: 3 engine-graded (gradient, equation)
-        # + 1 hand-marked (the radius gradient).
+        # Question 4 — the circle. A COMPOUND slot: a circle with a general centre M,
+        # P on it with the tangent ST, the diameter PL, and R a quarter turn round
+        # from P drive six parts in the source's order (L, the tangent, the equation
+        # shown, d shown, L̂ by inclinations, PT ⊥ RT). Both show-thats print the
+        # value. The 20 headline marks split 13 engine-graded (L, the tangent's
+        # gradients and c, r², both gradients and inclinations and L̂, the gradients
+        # of RM and RT) + 7 hand-marked (the expansion, d's quadratic, the
+        # substitution, the product −1).
         PaperSlot(
-            "4.2",
-            4,
-            "tangent to a circle at a given point",
-            problem_id="circle_tangent",
-            auto_marks=3,
-            stand_in="given",
-        ),
-        # 4.3 — the source's show-that, asked as the calculation behind it: the
-        # circle's equation from its centre and a point on it (the expanded form is
-        # accepted). 3 engine-graded + 1 hand-marked (the expansion).
-        PaperSlot(
-            "4.3",
-            4,
-            "equation of a circle from its centre and a point on it",
-            problem_id="circle_from_graph",
-            auto_marks=3,
-            stand_in="given",
-        ),
-        # 4.5 — the angle between two lines from their inclinations: 3 engine-graded
-        # (both inclinations, the angle) + 2 hand-marked (the gradients).
-        PaperSlot(
-            "4.5",
-            5,
-            "angle between two lines from their inclinations",
-            problem_id="angle_between_lines",
-            auto_marks=3,
-            stand_in="given",
+            "4",
+            20,
+            "circle — diameter end, tangent, equation, d, angle at L, ⊥ tangents",
+            problem_id="circle_perpendicular_tangents",
+            parts=(
+                PartPick("diameter_end", 2, "1"),
+                PartPick("tangent", 4, "2"),
+                PartPick("equation", 4, "3"),
+                PartPick("d", 2, "4"),
+                PartPick("angle_l", 5, "5"),
+                PartPick("perp", 3, "6"),
+            ),
         ),
         # Question 5.1.3 — a COMPOUND pick, and the same lever P1's Q4 used: the
         # 2025 M/J shared-stem card (cos θ + quadrant) fills another year's
