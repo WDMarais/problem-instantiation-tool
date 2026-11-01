@@ -20,6 +20,12 @@ from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_diameter_tangent import model as diameter_tangent_model
 from content.problems.circle_equation import circle_equation
 from content.problems.circle_equation import model as circle_equation_model
+from content.problems.circle_perpendicular_tangents import (
+    circle_perpendicular_tangents,
+)
+from content.problems.circle_perpendicular_tangents import (
+    model as perp_tangents_model,
+)
 from content.problems.circle_tangent import circle_tangent
 from content.problems.circle_tangent import model as circle_tangent_model
 from content.problems.circle_tangent_chain import model as circle_chain_model
@@ -30,6 +36,7 @@ from content.problems.line_equation import line_equation
 from content.problems.parallel_lines_circle import parallel_lines_circle
 from content.problems.perpendicular_foot import perpendicular_foot
 from content.steps import lines
+from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
     CartesianScene,
     Circle,
@@ -48,6 +55,7 @@ from worksheets.templates._format import (
 )
 from worksheets.templates._line_steps import (
     _coef,
+    acute_between_memo,
     gradient_memo,
     inclination_memo,
     intercept_memo,
@@ -1385,3 +1393,224 @@ def template_circumcentre(params: dict, detail: str = "full") -> ProblemCard:
         display_math=params["points_latex"],
         worked_steps=full if detail == "full" else full[1:],
     )
+
+
+def _general_form_tex(expr) -> str:
+    """x² + y² + Dx + Ey + F as the paper writes it: 'x^2 + y^2 - 2x - 6y - 30'."""
+    x, y = sympy.symbols("x y")
+    poly = sympy.Poly(expr, x, y)
+    out = "x^2 + y^2"
+    for coeff, var in ((poly.coeff_monomial(x), "x"), (poly.coeff_monomial(y), "y")):
+        if coeff:
+            out += f" {'-' if coeff < 0 else '+'} {_coef(abs(coeff))}{var}"
+    f0 = poly.coeff_monomial(1)
+    return out + (f" {_signed(f0)}" if f0 else "")
+
+
+@dataclass(frozen=True)
+class _PerpTangentsValues:
+    """The values the circle-with-perpendicular-tangents stem shares with its
+    parts, read from the model."""
+
+    m: tuple  # the centre M
+    p: tuple  # P, the point of tangency of ST
+    end: tuple  # L, the far end of the diameter through P
+    r: tuple  # R(d; y_R), printed
+    t: tuple  # T, where the tangents at P and R meet
+    circle: sympy.Expr  # the printed general form's "= 0" side
+    radius_sq: int
+    d_positive: bool
+    model: ProblemModel
+
+
+def _perp_tangents_values(params: dict) -> _PerpTangentsValues:
+    model = perp_tangents_model(params)
+    g = model.givens
+    m, p = g["centre"], g["P"]
+    end = model.ask("diameter_end")
+    r = (g["d_shown"], g["R_y"])
+    return _PerpTangentsValues(
+        m=m,
+        p=p,
+        end=(end.result("L_x"), end.result("L_y")),
+        r=r,
+        t=(p[0] + r[0] - m[0], p[1] + r[1] - m[1]),  # MPTR is a square
+        circle=g["circle_shown"],
+        radius_sq=model.ask("equation").result("radius_sq"),
+        d_positive=g["d_shown"] > 0,
+        model=model,
+    )
+
+
+def _perp_tangents_scene(v: _PerpTangentsValues) -> str:
+    """Schematic diagram: the circle about M, the diameter PL and the chord LR
+    each drawn down to the x-axis (at Q and V), the tangent ST at P and the
+    tangent TR. Points by letter only."""
+    el = v.end
+    s = (2 * v.p[0] - v.t[0], 2 * v.p[1] - v.t[1])  # past P, away from T
+
+    def axis(q):
+        grad = lines.gradient(q, el)
+        return (lines.x_intercept(grad, lines.intercept(grad, el)), 0)
+
+    pts = {"M": v.m, "P": v.p, "L": el, "R": v.r, "T": v.t, "S": s}
+    pts |= {"Q": axis(v.p), "V": axis(v.r)}
+    pts = {k: (float(x), float(y)) for k, (x, y) in pts.items()}
+    r = float(sympy.sqrt(v.radius_sq))
+    mx, my = pts["M"]
+    xs = [mx - r, mx + r, 0.0] + [x for x, _ in pts.values()]
+    ys = [my - r, my + r, 0.0] + [y for _, y in pts.values()]
+    padx = max((max(xs) - min(xs)) * 0.1, 1.0)
+    pady = max((max(ys) - min(ys)) * 0.1, 1.0)
+
+    def along(*names):  # collinear points, in order along their line
+        return tuple(sorted((pts[n] for n in names), key=lambda q: q[0]))
+
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Circle(mx, my, r, color=_AG_TRI_COLOR),
+            Polyline(points=along("P", "L", "Q")),  # the diameter, to the axis
+            Polyline(points=along("R", "L", "V")),
+            Polyline(points=along("S", "P", "T"), color=_AG_PERP_COLOR),
+            Polyline(points=(pts["T"], pts["R"]), color=_AG_PERP_COLOR),
+            *(ScenePoint(x, y, label=k) for k, (x, y) in pts.items()),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=456, height=370)
+
+
+@registers(circle_perpendicular_tangents)
+def template_circle_perpendicular_tangents(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2024 November P2 Q4: a circle with a general
+    centre, P on it and the tangent ST there, the diameter PL, and R a quarter turn
+    from P, where the tangent TR meets ST. Six parts: L, the tangent, the
+    equation (shown), d (shown), L̂ by inclinations, and PT ⊥ RT. Auto
+    2+3+1+0+5+2 = 13 of 20; the derivations and both show-thats are hand-marked."""
+    v = _perp_tangents_values(params)
+    (a, b), (px, py), (_, ry) = v.m, v.p, v.r
+    sign = ">" if v.d_positive else "<"
+    return ProblemCard(
+        instruction=(
+            rf"$M({a};{b})$ is the centre of a circle through $P({px};{py})$. "
+            r"$ST$ is the tangent to the circle at $P$. $L$ and "
+            rf"$R(d;{ry})$, with $d {sign} 0$, also lie on the circle, and $PL$ is a "
+            r"diameter. $PL$ and $RL$ cut the $x$-axis at $Q$ and $V$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            PERP_TANGENTS_PARTS, circle_perpendicular_tangents, v, detail
+        ),
+        graph_svg=_perp_tangents_scene(v),
+    )
+
+
+def _perp_tangents_diameter_end(v: _PerpTangentsValues) -> PartText:
+    (a, b), (px, py), (lx, ly) = v.m, v.p, v.end
+    return PartText(
+        r"Write down the coordinates of $L$.",
+        [
+            rf"M \text{{ is the midpoint of }} PL:\ L = "
+            rf"(2({a}) - {_par(px)};\ 2({b}) - {_par(py)}) = ({lx};{ly})",
+        ],
+    )
+
+
+def _perp_tangents_tangent(v: _PerpTangentsValues) -> PartText:
+    ask = v.model.ask("tangent")
+    m_mp, m, c = (ask.result(k) for k in ("m_MP", "tangent_m", "tangent_c"))
+    return PartText(
+        r"Determine the equation of the tangent $ST$ in the form $y = mx + c$.",
+        [
+            gradient_memo("MP", v.p, v.m),
+            perpendicular_memo("ST", "MP", m_mp)
+            + r"\quad (\text{tangent} \perp \text{radius})",
+            intercept_memo(m, v.p),
+            line_memo("ST", m, c),
+        ],
+    )
+
+
+def _perp_tangents_equation(v: _PerpTangentsValues) -> PartText:
+    (a, b), (px, py) = v.m, v.p
+
+    def opened(var: str, h: int) -> str:  # (var − h)² multiplied out, term by term
+        return rf"{var}^2 {_signed(-2 * h)}{var} + {h * h}" if h else rf"{var}^2"
+
+    shown = _general_form_tex(v.circle)
+    return PartText(
+        rf"Show that the equation of the circle is ${shown} = 0$.",
+        [
+            rf"r^2 = MP^2 = ({px} - {_par(a)})^2 + ({py} - {_par(b)})^2 "
+            rf"= {v.radius_sq}",
+            rf"{_shift_sq('x', a)} + {_shift_sq('y', b)} = {v.radius_sq}",
+            rf"{opened('x', a)} + {opened('y', b)} = {v.radius_sq}",
+            rf"{shown} = 0",
+        ],
+    )
+
+
+def _perp_tangents_d(v: _PerpTangentsValues) -> PartText:
+    x, y = sympy.symbols("x y")
+    d, ry = v.r
+    quad = sympy.expand(v.circle.subs(y, ry))
+    other = next(iter(v.model.ask("d").result("xs_R") - {d}))
+    sign = ">" if v.d_positive else "<"
+    return PartText(
+        rf"Show that $d = {d}$.",
+        [
+            rf"y = {ry}:\ {sympy.latex(quad, order='lex').replace('x', 'd')} = 0",
+            rf"(d {_signed(-d)})(d {_signed(-other)}) = 0",
+            rf"d = {d} \text{{ or }} d = {other};\ d {sign} 0 \Rightarrow d = {d}",
+        ],
+    )
+
+
+def _perp_tangents_angle_l(v: _PerpTangentsValues) -> PartText:
+    ask = v.model.ask("angle_l")
+    m_pl, m_rl = ask.result("m_PL"), ask.result("m_RL")
+    t_pl, t_rl = ask.result("incl_PL"), ask.result("incl_RL")
+    return PartText(
+        r"Calculate the size of $\hat{L}$.",
+        [
+            gradient_memo("PL", v.p, v.end),
+            *inclination_memo(m_pl, "m_{PL}", r"\alpha"),
+            gradient_memo("RL", v.r, v.end),
+            *inclination_memo(m_rl, "m_{RL}", r"\beta"),
+            acute_between_memo(r"\hat{L}", (r"\alpha", t_pl), (r"\beta", t_rl))
+            + r"\quad (\text{ext } \angle \text{ of } \triangle)",
+        ],
+    )
+
+
+def _perp_tangents_perp(v: _PerpTangentsValues) -> PartText:
+    ask = v.model.ask("perp")
+    m_rm, m_rt = ask.result("m_RM"), ask.result("m_RT")
+    m_pt = v.model.ask("tangent").result("tangent_m")
+    return PartText(
+        r"$TR$ is the tangent to the circle at $R$. Prove that $PT \perp RT$.",
+        [
+            gradient_memo("RM", v.r, v.m),
+            perpendicular_memo("RT", "RM", m_rm)
+            + r"\quad (\text{tangent} \perp \text{radius})",
+            rf"m_{{PT}} \times m_{{RT}} = ({sympy.latex(m_pt)})({sympy.latex(m_rt)}) "
+            r"= -1 \Rightarrow PT \perp RT",
+        ],
+    )
+
+
+PERP_TANGENTS_PARTS = (
+    PartSpec("diameter_end", _perp_tangents_diameter_end, default_marks=2),
+    PartSpec("tangent", _perp_tangents_tangent, default_marks=4),
+    PartSpec("equation", _perp_tangents_equation, default_marks=4),
+    PartSpec("d", _perp_tangents_d, default_marks=2),
+    PartSpec("angle_l", _perp_tangents_angle_l, default_marks=5),
+    PartSpec("perp", _perp_tangents_perp, default_marks=3),
+)

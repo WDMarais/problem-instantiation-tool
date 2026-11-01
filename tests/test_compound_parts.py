@@ -85,7 +85,11 @@ _SHOW_THAT = re.compile(r"\bshow that\b", re.IGNORECASE)
 # A "show that" prints its result in the question, so grading that result only
 # checks the student copied it. Such a part may grade a genuine intermediate the
 # question does not give — listed here by (compound, part) → the allowed keys.
-_SHOW_THAT_INTERMEDIATES = {("parabola_properties", "f_formula"): {"a_coeff"}}
+_SHOW_THAT_INTERMEDIATES = {
+    ("parabola_properties", "f_formula"): {"a_coeff"},
+    # the circle prints in general form; r² = MP² is the step towards it
+    ("circle_perpendicular_tangents", "equation"): {"radius_sq"},
+}
 
 
 @pytest.mark.parametrize("pid", PINNED)
