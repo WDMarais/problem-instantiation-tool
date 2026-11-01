@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import sympy
 
 from content.problems.circle_from_graph import circle_from_graph
+from content.problems.circle_from_graph import model as circle_from_graph_model
 from content.problems.exponential_from_graph import exponential_from_graph
 from content.problems.exponential_inverse import exponential_inverse
 from content.problems.hyperbola_and_line import hyperbola_and_line
@@ -857,8 +858,9 @@ def template_line_from_graph(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(circle_from_graph)
 def template_circle_from_graph(params: dict, detail: str = "full") -> ProblemCard:
-    a, b, r2 = params["a"], params["b"], params["radius_sq"]
-    x0, y0 = params["point_x"], params["point_y"]
+    m = circle_from_graph_model(params)
+    (a, b), (x0, y0) = m.givens["centre"], m.givens["point"]
+    r2 = m.ask("equation").result("radius_sq")
     dx, dy = x0 - a, y0 - b  # offset of the labelled point from the centre
     # centred form (x - a)^2 + (y - b)^2: _signed(-a) renders "x - a" / "x + |a|"
     xt, yt = rf"(x {_signed(-a)})", rf"(y {_signed(-b)})"

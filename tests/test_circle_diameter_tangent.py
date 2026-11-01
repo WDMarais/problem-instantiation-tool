@@ -283,3 +283,124 @@ def test_the_paper_slot_takes_the_whole_question():
     ]
     assert sum(rs.slot.marks for rs in rows) == 22
     assert not any(rs.warnings or rs.mark_warning for rs in rows)
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _ops():
+    from content.steps import circle, lines
+
+    return {**lines.OPS, **circle.OPS}
+
+
+def _model(seed):
+    from content.problems.circle_diameter_tangent import model
+
+    return model(_eng().instantiate(circle_diameter_tangent.id, seed=seed).params)
+
+
+def test_model_answers_match_the_brute_force_solve():
+    # numbers only: every graded answer the model holds, against _solve from the
+    # printed givens
+    for seed in range(60):
+        p = _eng().instantiate(circle_diameter_tangent.id, seed=seed).params
+        got, want = _model(seed).answers(), _solve_params(p)
+        assert set(got) == set(_KEYS)
+        for key in _KEYS:
+            if key in ("chord_m", "chord_c"):  # _solve takes the chord in floats
+                close = math.isclose(float(got[key]), want[key], abs_tol=1e-6)
+                assert close, (seed, key)
+            else:
+                assert got[key] == want[key], (seed, key)
+
+
+def test_each_ask_answers_its_parts_graded_keys():
+    by_part: dict[str, list[str]] = {}
+    for s in circle_diameter_tangent.verifier_spec:
+        by_part.setdefault(s["part"], []).append(s["param_key"])
+    m = _model(1)
+    assert [a.key for a in m.asks] == list(by_part)
+    for a in m.asks:
+        assert list(a.answers) == by_part[a.key], a.key
+
+
+def test_every_named_move_input_resolves():
+    for seed in range(40):
+        m = _model(seed)
+        known = set(m.givens)
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in _SEEDS:
+        m = _model(seed)
+        got = replay(m, _ops())
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
+
+def test_t_and_v_swapped_is_followed_through_to_the_tangent():
+    # numbers only: T taken as the other crossing (the side misread). V is then
+    # the root left over, and TR, R and the tangent are worked honestly from the
+    # wrong T, so they earn follow-through, not a second penalty
+    import sympy
+
+    from problem_instantiation_tool.model import check
+
+    for seed in range(30):
+        p = _eng().instantiate(circle_diameter_tangent.id, seed=seed).params
+        a, b = p["a"], p["b"]
+        t, v = (p["V_x"], p["V_y"]), (p["T_x"], p["T_y"])  # swapped
+        if t[0] == a:
+            continue  # the wrong T sits straight above M: TR is vertical
+        grad = sympy.Rational(t[1] - b, t[0] - a)
+        if grad == 0:
+            continue  # TR horizontal: the tangent is vertical, no y = mx + c
+        r = (2 * a - t[0], 2 * b - t[1])
+        m_sr = -1 / grad
+        typed = {
+            "T_x": t[0],
+            "T_y": t[1],
+            "V_x": v[0],
+            "V_y": v[1],
+            "grad_TR": grad,
+            "R_x": r[0],
+            "R_y": r[1],
+            "tangent_m": m_sr,
+            "tangent_c": r[1] - m_sr * r[0],
+        }
+        status = {v.name: v.status for v in check(_model(seed), _ops(), typed)}
+        assert status["T_x"] == "wrong", seed
+        assert status["T_y"] == "follow_through", seed  # y from the wrong x, honestly
+        assert status["V_x"] == status["V_y"] == "follow_through", seed
+        for key in ("grad_TR", "R_x", "R_y", "tangent_m", "tangent_c"):
+            if status[key] != "correct":  # a coordinate can coincide
+                assert status[key] == "follow_through", (seed, key)
+
+
+def test_a_line_or_circle_that_does_not_cross_twice_raises():
+    import pytest
+
+    from content.steps.circle import NotTwoPointsError
+
+    x, y = sympy.symbols("x y")
+    circle = x**2 + y**2 - 25
+    ops = _ops()
+    with pytest.raises(NotTwoPointsError):
+        ops["meets_line"](circle=circle, m=0, c=5)  # touches at (0; 5)
+    with pytest.raises(NotTwoPointsError):
+        ops["meets_line"](circle=circle, m=1, c=20)  # misses
+    with pytest.raises(NotTwoPointsError):
+        # AC symmetric about the x-axis, centre on it: the chord is vertical
+        ops["common_chord"](circle=circle, a=(3, -4), c=(3, 4))

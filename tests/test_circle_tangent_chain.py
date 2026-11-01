@@ -187,3 +187,100 @@ def test_template_is_shared_stem_compound():
     # the stem shows C(cx; p) with the literal p, and does not draw/reveal S
     assert f";{int(p['answer_p'])})" not in card.instruction
     assert "S" not in card.instruction.replace("EC", "").replace("SEMC", "")
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _ops():
+    from content.steps import circle, lines
+
+    return {**lines.OPS, **circle.OPS}
+
+
+def _model(seed):
+    from content.problems.circle_tangent_chain import model
+
+    return model(_params(seed))
+
+
+def test_model_answers_are_the_graded_params():
+    for seed in range(60):
+        p, got = _params(seed), _model(seed).answers()
+        graded = {s["param_key"] for s in problem.verifier_spec}
+        assert set(got) == graded
+        for key in graded:
+            assert got[key] == p[key], (seed, key)
+
+
+def test_each_ask_answers_its_parts_graded_keys():
+    by_part: dict[str, list[str]] = {}
+    for s in problem.verifier_spec:
+        by_part.setdefault(s["part"], []).append(s["param_key"])
+    m = _model(1)
+    keys = ["CEM", "tangent", "DM", "p", "S", "S_inside", "ETM"]
+    assert [a.key for a in m.asks] == keys
+    for a in m.asks:
+        assert list(a.answers) == by_part.get(a.key, []), a.key
+
+
+def test_every_named_move_input_resolves():
+    for seed in range(40):
+        m = _model(seed)
+        known = set(m.givens)
+        for ask in m.asks:
+            known |= set(ask.givens)
+            for move in ask.moves:
+                for value in move.inputs.values():
+                    names = value if isinstance(value, tuple) else (value,)
+                    for name in names:
+                        if isinstance(name, str):
+                            assert name in known, (seed, ask.key, move.op, name)
+                known |= set(move.results)
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in range(500):
+        m = _model(seed)
+        got = replay(m, _ops())
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
+
+def test_a_slip_in_the_tangent_carries_to_dm_but_not_past_the_printed_p():
+    # numbers only: the radius's own gradient taken as the tangent's. c and D
+    # follow from it, so DM earns follow-through; S works from the printed p, so
+    # the right S is marked correct, not followed through
+    from problem_instantiation_tool.model import check
+
+    for seed in range(40):
+        p, m = _params(seed), _model(seed)
+        m_me = sympy.Rational(p["dy"], p["dx"])
+        c = p["ey"] - m_me * p["ex"]
+        d = (-c / m_me, 0)
+        typed = {
+            "m_ME": m_me,
+            "tangent_gradient": m_me,
+            "tangent_c": c,
+            "D": d,
+            "answer_DM": abs(p["a"] - d[0]),
+            "answer_Sx": p["answer_Sx"],
+            "answer_Sy": p["answer_Sy"],
+        }
+        status = {v.name: v.status for v in check(m, _ops(), typed)}
+        assert status["tangent_gradient"] == "wrong", seed
+        # E on the y-axis: c is E's y whatever the gradient, so it's right
+        assert status["tangent_c"] == ("correct" if p["ex"] == 0 else "follow_through")
+        assert status["answer_DM"] == "follow_through", seed
+        assert status["answer_Sx"] == status["answer_Sy"] == "correct", seed
+
+
+def test_inside_or_outside_refuses_a_point_on_the_circle():
+    import pytest
+
+    from content.steps.circle import OPS, OnTheCircleError
+
+    with pytest.raises(OnTheCircleError):
+        OPS["inside_or_outside"](distance=sympy.sqrt(25), radius=5)

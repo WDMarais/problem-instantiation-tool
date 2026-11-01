@@ -27,6 +27,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x, _y = sympy.symbols("x y")
@@ -55,6 +56,35 @@ def _gen(rng: random.Random) -> dict:
         "equation_poly": equation_poly,
         "equation_latex": rf"{sympy.latex(equation_poly)} = 0",
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: the general-form equation is the
+    given, and the one ask completes the square for the centre and r², then
+    takes the root. Ops: ``content.steps.circle``."""
+    p = params
+    return ProblemModel(
+        problem_id="circle_equation",
+        givens={"equation": p["equation_poly"]},
+        asks=(
+            Ask(
+                "centre_radius",
+                (
+                    Move(
+                        "complete_square",
+                        {"equation": "equation"},
+                        {
+                            "centre_x": p["centre_x"],
+                            "centre_y": p["centre_y"],
+                            "radius_sq": p["radius_sq"],
+                        },
+                    ),
+                    Move("radius", {"radius_sq": "radius_sq"}, {"radius": p["radius"]}),
+                ),
+                answers=("centre_x", "centre_y", "radius"),
+            ),
+        ),
+    )
 
 
 circle_equation = Problem(

@@ -23,6 +23,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x, _y = sympy.symbols("x y")
@@ -50,6 +51,37 @@ def _gen(rng: random.Random) -> dict:
         "point_y": y0,
         "answer": answer,  # graded by symbolic_equality
     }
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model: the sketch's labels (the centre and
+    the point on the circle) are the givens, and the one ask squares the distance
+    between them for r² and writes the circle. Ops: ``content.steps.lines`` and
+    ``content.steps.circle``."""
+    p = params
+    centre = (p["a"], p["b"])
+    return ProblemModel(
+        problem_id="circle_from_graph",
+        givens={"centre": centre, "point": (p["point_x"], p["point_y"])},
+        asks=(
+            Ask(
+                "equation",
+                (
+                    Move(
+                        "distance_sq",
+                        {"p": "centre", "q": "point"},
+                        {"radius_sq": p["radius_sq"]},
+                    ),
+                    Move(
+                        "write_circle",
+                        {"centre": "centre", "radius_sq": "radius_sq"},
+                        {"answer": p["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
 
 
 circle_from_graph = Problem(

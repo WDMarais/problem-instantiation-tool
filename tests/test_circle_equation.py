@@ -129,3 +129,82 @@ def test_all_wrong_scores_zero():
     p = inst.params
     r = _rate(inst, p["centre_x"] + 3, p["centre_y"] + 3, p["radius"] + 1)
     assert r.marks_awarded == 0
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _model(seed):
+    from content.problems.circle_equation import model
+
+    return model(_eng().instantiate(circle_equation.id, seed=seed).params)
+
+
+def test_model_answers_rebuild_the_given_equation():
+    # numbers only: the centre and radius the model answers, written back out as
+    # a circle, expand to the equation it was given
+    for seed in range(80):
+        m = _model(seed)
+        got = m.answers()
+        assert set(got) == {"centre_x", "centre_y", "radius"}
+        back = (_x - got["centre_x"]) ** 2 + (_y - got["centre_y"]) ** 2
+        back -= got["radius"] ** 2
+        assert sympy.expand(back - m.givens["equation"]) == 0, seed
+
+
+def test_the_one_ask_answers_the_graded_keys():
+    assert [(a.key, a.answers) for a in _model(1).asks] == [
+        ("centre_radius", ("centre_x", "centre_y", "radius"))
+    ]
+    keys = tuple(s["param_key"] for s in circle_equation.verifier_spec)
+    assert keys == _model(1).ask("centre_radius").answers
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    from content.steps import circle
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in range(400):
+        m = _model(seed)
+        got = replay(m, circle.OPS)
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name, got[name], value)
+
+
+def test_a_centre_sign_slip_leaves_the_radius_correct():
+    # numbers only: the centre read as (D/2; E/2) instead of (−D/2; −E/2); r² and
+    # r don't depend on that sign, so they stay right
+    from content.steps import circle
+    from problem_instantiation_tool.model import check
+
+    for seed in range(40):
+        p = _eng().instantiate(circle_equation.id, seed=seed).params
+        if p["centre_x"] == 0 or p["centre_y"] == 0:
+            continue  # the slip changes nothing on that axis
+        typed = {
+            "centre_x": -p["centre_x"],
+            "centre_y": -p["centre_y"],
+            "radius_sq": p["radius_sq"],
+            "radius": p["radius"],
+        }
+        status = {v.name: v.status for v in check(_model(seed), circle.OPS, typed)}
+        assert status == {
+            "centre_x": "wrong",
+            "centre_y": "wrong",
+            "radius_sq": "correct",
+            "radius": "correct",
+        }, seed
+
+
+def test_complete_square_refuses_what_is_not_a_circle():
+    import pytest
+
+    from content.steps.circle import OPS, NotACircleError
+
+    for bad in (
+        2 * _x**2 + _y**2 - 4,  # x² and y² coefficients differ
+        _x**2 + _y**2 + _x * _y - 4,  # an xy term
+        _x**2 + _y**2 + 4,  # radius² negative
+    ):
+        with pytest.raises(NotACircleError):
+            OPS["complete_square"](equation=bad)

@@ -35,6 +35,7 @@ import random
 
 import sympy
 
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -140,6 +141,124 @@ def _gen(rng: random.Random) -> dict:
             "k_effect": "smaller" if sign > 0 else "larger",
         }
     raise RuntimeError("circle_diameter_tangent: no clean instance found")
+
+
+def model(params: dict) -> ProblemModel:
+    """The drawn instance as a problem model. The givens are what the stem
+    prints: the circle (as its "= 0" side), the line ST, which of T and V is
+    further left, the second circle's diameter AC and the sign of k. One ask per
+    part, in the paper's order. Ops: ``content.steps.lines`` and
+    ``content.steps.circle``."""
+    p = params
+    _y = sympy.Symbol("y")
+    a, b, r = p["a"], p["b"], p["r"]
+    t, v, rr = (p["T_x"], p["T_y"]), (p["V_x"], p["V_y"]), (p["R_x"], p["R_y"])
+    return ProblemModel(
+        problem_id="circle_diameter_tangent",
+        givens={
+            "circle": (_x - a) ** 2 + (_y - b) ** 2 - r**2,
+            "line_m": p["line_m"],
+            "line_c": p["line_c"],
+            "t_side": "left" if p["t_left"] else "right",
+            "A": tuple(p["A"]),
+            "C": tuple(p["C"]),
+            "k_sign": p["k_sign"],
+        },
+        asks=(
+            Ask(
+                "centre",
+                (
+                    Move(
+                        "complete_square",
+                        {"equation": "circle"},
+                        {"M_x": a, "M_y": b, "radius_sq": r**2},
+                    ),
+                ),
+                answers=("M_x", "M_y"),
+            ),
+            Ask(
+                "T",
+                (
+                    Move(
+                        "meets_line",
+                        {"circle": "circle", "m": "line_m", "c": "line_c"},
+                        {"xs": frozenset((t[0], v[0]))},
+                    ),
+                    Move("pick_x", {"xs": "xs", "side": "t_side"}, {"T_x": t[0]}),
+                    Move(
+                        "y_at",
+                        {"m": "line_m", "c": "line_c", "x": "T_x"},
+                        {"T_y": t[1]},
+                    ),
+                ),
+                answers=("T_x", "T_y"),
+            ),
+            Ask(
+                "V",
+                (
+                    Move("other_x", {"xs": "xs", "x": "T_x"}, {"V_x": v[0]}),
+                    Move(
+                        "y_at",
+                        {"m": "line_m", "c": "line_c", "x": "V_x"},
+                        {"V_y": v[1]},
+                    ),
+                ),
+                answers=("V_x", "V_y"),
+            ),
+            Ask(
+                "grad_TR",
+                (
+                    Move(
+                        "gradient",
+                        {"p": ("T_x", "T_y"), "q": ("M_x", "M_y")},
+                        {"grad_TR": p["grad_TR"]},
+                    ),
+                ),
+                answers=("grad_TR",),
+            ),
+            Ask(
+                "tangent",
+                (
+                    Move(
+                        "diameter_end",
+                        {"centre": ("M_x", "M_y"), "point": ("T_x", "T_y")},
+                        {"R_x": rr[0], "R_y": rr[1]},
+                    ),
+                    Move(
+                        "perpendicular", {"m": "grad_TR"}, {"tangent_m": p["tangent_m"]}
+                    ),
+                    Move(
+                        "intercept",
+                        {"m": "tangent_m", "point": ("R_x", "R_y")},
+                        {"tangent_c": p["tangent_c"]},
+                    ),
+                ),
+                answers=("R_x", "R_y", "tangent_m", "tangent_c"),
+            ),
+            Ask(
+                "chord",
+                (
+                    Move(
+                        "common_chord",
+                        {"circle": "circle", "a": "A", "c": "C"},
+                        {"chord_m": p["chord_m"], "chord_c": p["chord_c"]},
+                    ),
+                ),
+                answers=("chord_m", "chord_c"),
+            ),
+            Ask(
+                "k_effect",
+                (
+                    Move(
+                        "constant_effect",
+                        {"sign": "k_sign"},
+                        {"k_effect": p["k_effect"]},
+                    ),
+                ),
+                answers=("k_effect",),
+            ),
+        ),
+    )
 
 
 def _step(kind: str, key: str, part: str, **extra) -> dict:

@@ -16,6 +16,8 @@ import math
 
 import sympy
 
+from problem_instantiation_tool.model import Op
+
 
 class DegenerateLineError(ValueError):
     """The step needs a line the given points or gradients do not make: two equal
@@ -53,6 +55,13 @@ def intercept(m, p) -> sympy.Rational:
     return y - m * x
 
 
+def x_intercept(m, c) -> sympy.Rational:
+    """Where y = mx + c cuts the x-axis."""
+    if m == 0:
+        raise DegenerateLineError(f"y = {c} is horizontal: it never cuts the x-axis")
+    return -sympy.Rational(c) / m
+
+
 def perpendicular(m) -> sympy.Rational:
     """The gradient perpendicular to ``m``."""
     if m == 0:
@@ -81,3 +90,28 @@ def acute_between(theta1: float, theta2: float) -> float:
     subtraction true to its own figures."""
     raw = abs(theta1 - theta2)
     return raw if raw <= 90 else 180 - raw
+
+
+_x = sympy.Symbol("x")
+
+# The same steps as an op catalogue (``OPS``) the problem models' moves name
+# (``problem_instantiation_tool.model``): a move's resolved inputs come in as
+# keyword arguments, one value per result goes out. A line in a model is the
+# expression mx + c in x, as in ``content.steps.parabola``.
+OPS: dict[str, Op] = {
+    "gradient": lambda p, q: (gradient(p, q),),
+    "perpendicular": lambda m: (perpendicular(m),),
+    "intercept": lambda m, point: (intercept(m, point),),
+    "line": lambda m, c: (m * _x + c,),
+    "distance_sq": lambda p, q: (distance_sq(p, q),),
+    "midpoint": lambda p, q: (midpoint(p, q),),
+    "length": lambda p, q: (length(p, q),),
+    # where y = mx + c cuts the x-axis, as a point
+    "x_intercept": lambda m, c: ((x_intercept(m, c), 0),),
+    "y_at": lambda m, c, x: (m * x + c,),
+    # the fourth vertex of a parallelogram, opposite ``corner``: p + q − corner
+    "opposite_vertex": lambda corner, p, q: (
+        p[0] + q[0] - corner[0],
+        p[1] + q[1] - corner[1],
+    ),
+}
