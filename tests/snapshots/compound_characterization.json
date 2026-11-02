@@ -17453,6 +17453,4868 @@
     ]
    }
   },
+  "arithmetic_series": {
+   "0": {
+    "canonicals": [
+     "4",
+     "60",
+     "480",
+     "4*n",
+     "77",
+     "15900"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $4 + 8 + 12 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{15}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 8 - 4 = 4",
+        "T_{15} = 4 + (15 - 1)(4)",
+        "T_{15} = 60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{15}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{15} = \\frac{15}{2}\\left[2(4) + (15 - 1)(4)\\right]",
+        "S_{15} = 480"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 308$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 4 + (n - 1)(4) = 308",
+        "4 n = 308",
+        "n = 77"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $90$ terms, and the sum of all $90$ terms is $16380$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 4 + (n - 1)(4) = 4 n",
+        "S_{15} = \\frac{15}{2}\\left[2(4) + (15 - 1)(4)\\right] = 480",
+        "S_{90} - S_{15} = 16380 - 480 = 15900",
+        "\\sum_{n=16}^{90}\\left(4 n\\right) = 15900"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $4 + 8 + 12 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{15}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{15} = 60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{15}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{15} = 480"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 308$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 77"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $90$ terms, and the sum of all $90$ terms is $16380$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=16}^{90}\\left(4 n\\right) = 15900"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 90,
+     "S_N": 16380,
+     "S_k": 480,
+     "T_k": 60,
+     "a": 4,
+     "added": 15900,
+     "d": 4,
+     "d_drawn": 4,
+     "general_term": "4*n",
+     "k": 15,
+     "n_value": 77,
+     "value": 308
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "9",
+     "141",
+     "1161",
+     "9*n - 21",
+     "76",
+     "6450"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-12 - 3 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{18}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-3) - (-12) = 9",
+        "T_{18} = -12 + (18 - 1)(9)",
+        "T_{18} = 141"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{18}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{18} = \\frac{18}{2}\\left[2(-12) + (18 - 1)(9)\\right]",
+        "S_{18} = 1161"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 663$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -12 + (n - 1)(9) = 663",
+        "9 n - 21 = 663",
+        "n = 76"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $43$ terms, and the sum of all $43$ terms is $7611$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -12 + (n - 1)(9) = 9 n - 21",
+        "S_{18} = \\frac{18}{2}\\left[2(-12) + (18 - 1)(9)\\right] = 1161",
+        "S_{43} - S_{18} = 7611 - 1161 = 6450",
+        "\\sum_{n=19}^{43}\\left(9 n - 21\\right) = 6450"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-12 - 3 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{18}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{18} = 141"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{18}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{18} = 1161"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 663$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 76"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $43$ terms, and the sum of all $43$ terms is $7611$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=19}^{43}\\left(9 n - 21\\right) = 6450"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 43,
+     "S_N": 7611,
+     "S_k": 1161,
+     "T_k": 141,
+     "a": -12,
+     "added": 6450,
+     "d": 9,
+     "d_drawn": 9,
+     "general_term": "9*n - 21",
+     "k": 18,
+     "n_value": 76,
+     "value": 663
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "-9",
+     "-551",
+     "-17120",
+     "25 - 9*n",
+     "134",
+     "-6655"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $16 + 7 - 2 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{64}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 7 - 16 = -9",
+        "T_{64} = 16 + (64 - 1)(-9)",
+        "T_{64} = -551"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{64}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{64} = \\frac{64}{2}\\left[2(16) + (64 - 1)(-9)\\right]",
+        "S_{64} = -17120"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -1181$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 16 + (n - 1)(-9) = -1181",
+        "- 9 n + 25 = -1181",
+        "n = 134"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $75$ terms, and the sum of all $75$ terms is $-23775$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 16 + (n - 1)(-9) = - 9 n + 25",
+        "S_{64} = \\frac{64}{2}\\left[2(16) + (64 - 1)(-9)\\right] = -17120",
+        "S_{75} - S_{64} = -23775 - (-17120) = -6655",
+        "\\sum_{n=65}^{75}\\left(- 9 n + 25\\right) = -6655"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $16 + 7 - 2 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{64}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{64} = -551"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{64}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{64} = -17120"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -1181$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 134"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $75$ terms, and the sum of all $75$ terms is $-23775$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=65}^{75}\\left(- 9 n + 25\\right) = -6655"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 75,
+     "S_N": -23775,
+     "S_k": -17120,
+     "T_k": -551,
+     "a": 16,
+     "added": -6655,
+     "d": -9,
+     "d_drawn": -9,
+     "general_term": "25 - 9*n",
+     "k": 64,
+     "n_value": 134,
+     "value": -1181
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "8",
+     "552",
+     "19320",
+     "8*n",
+     "126",
+     "64200"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $8 + 16 + 24 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{69}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 16 - 8 = 8",
+        "T_{69} = 8 + (69 - 1)(8)",
+        "T_{69} = 552"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{69}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{69} = \\frac{69}{2}\\left[2(8) + (69 - 1)(8)\\right]",
+        "S_{69} = 19320"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 1008$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 8 + (n - 1)(8) = 1008",
+        "8 n = 1008",
+        "n = 126"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $144$ terms, and the sum of all $144$ terms is $83520$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 8 + (n - 1)(8) = 8 n",
+        "S_{69} = \\frac{69}{2}\\left[2(8) + (69 - 1)(8)\\right] = 19320",
+        "S_{144} - S_{69} = 83520 - 19320 = 64200",
+        "\\sum_{n=70}^{144}\\left(8 n\\right) = 64200"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $8 + 16 + 24 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{69}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{69} = 552"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{69}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{69} = 19320"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 1008$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 126"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $144$ terms, and the sum of all $144$ terms is $83520$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=70}^{144}\\left(8 n\\right) = 64200"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 144,
+     "S_N": 83520,
+     "S_k": 19320,
+     "T_k": 552,
+     "a": 8,
+     "added": 64200,
+     "d": 8,
+     "d_drawn": 8,
+     "general_term": "8*n",
+     "k": 69,
+     "n_value": 126,
+     "value": 1008
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "-2",
+     "-176",
+     "-7802",
+     "12 - 2*n",
+     "146",
+     "-12474"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $10 + 8 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{94}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 8 - 10 = -2",
+        "T_{94} = 10 + (94 - 1)(-2)",
+        "T_{94} = -176"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{94}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{94} = \\frac{94}{2}\\left[2(10) + (94 - 1)(-2)\\right]",
+        "S_{94} = -7802"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -280$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 10 + (n - 1)(-2) = -280",
+        "- 2 n + 12 = -280",
+        "n = 146"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $148$ terms, and the sum of all $148$ terms is $-20276$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 10 + (n - 1)(-2) = - 2 n + 12",
+        "S_{94} = \\frac{94}{2}\\left[2(10) + (94 - 1)(-2)\\right] = -7802",
+        "S_{148} - S_{94} = -20276 - (-7802) = -12474",
+        "\\sum_{n=95}^{148}\\left(- 2 n + 12\\right) = -12474"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $10 + 8 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{94}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{94} = -176"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{94}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{94} = -7802"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -280$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 146"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $148$ terms, and the sum of all $148$ terms is $-20276$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=95}^{148}\\left(- 2 n + 12\\right) = -12474"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 148,
+     "S_N": -20276,
+     "S_k": -7802,
+     "T_k": -176,
+     "a": 10,
+     "added": -12474,
+     "d": -2,
+     "d_drawn": -2,
+     "general_term": "12 - 2*n",
+     "k": 94,
+     "n_value": 146,
+     "value": -280
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "-1",
+     "-100",
+     "-5044",
+     "-n - 3",
+     "57",
+     "-4680"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-4 - 5 - 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{97}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-5) - (-4) = -1",
+        "T_{97} = -4 + (97 - 1)(-1)",
+        "T_{97} = -100"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{97}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{97} = \\frac{97}{2}\\left[2(-4) + (97 - 1)(-1)\\right]",
+        "S_{97} = -5044"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -60$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -4 + (n - 1)(-1) = -60",
+        "- n - 3 = -60",
+        "n = 57"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $136$ terms, and the sum of all $136$ terms is $-9724$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -4 + (n - 1)(-1) = - n - 3",
+        "S_{97} = \\frac{97}{2}\\left[2(-4) + (97 - 1)(-1)\\right] = -5044",
+        "S_{136} - S_{97} = -9724 - (-5044) = -4680",
+        "\\sum_{n=98}^{136}\\left(- n - 3\\right) = -4680"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-4 - 5 - 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{97}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{97} = -100"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{97}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{97} = -5044"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -60$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 57"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $136$ terms, and the sum of all $136$ terms is $-9724$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=98}^{136}\\left(- n - 3\\right) = -4680"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 136,
+     "S_N": -9724,
+     "S_k": -5044,
+     "T_k": -100,
+     "a": -4,
+     "added": -4680,
+     "d": -1,
+     "d_drawn": -1,
+     "general_term": "-n - 3",
+     "k": 97,
+     "n_value": 57,
+     "value": -60
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "10",
+     "966",
+     "47124",
+     "10*n - 24",
+     "145",
+     "48216"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-14 - 4 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{99}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-4) - (-14) = 10",
+        "T_{99} = -14 + (99 - 1)(10)",
+        "T_{99} = 966"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{99}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{99} = \\frac{99}{2}\\left[2(-14) + (99 - 1)(10)\\right]",
+        "S_{99} = 47124"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 1426$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -14 + (n - 1)(10) = 1426",
+        "10 n - 24 = 1426",
+        "n = 145"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $140$ terms, and the sum of all $140$ terms is $95340$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -14 + (n - 1)(10) = 10 n - 24",
+        "S_{99} = \\frac{99}{2}\\left[2(-14) + (99 - 1)(10)\\right] = 47124",
+        "S_{140} - S_{99} = 95340 - 47124 = 48216",
+        "\\sum_{n=100}^{140}\\left(10 n - 24\\right) = 48216"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-14 - 4 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{99}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{99} = 966"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{99}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{99} = 47124"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 1426$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 145"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $140$ terms, and the sum of all $140$ terms is $95340$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=100}^{140}\\left(10 n - 24\\right) = 48216"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 140,
+     "S_N": 95340,
+     "S_k": 47124,
+     "T_k": 966,
+     "a": -14,
+     "added": 48216,
+     "d": 10,
+     "d_drawn": 10,
+     "general_term": "10*n - 24",
+     "k": 99,
+     "n_value": 145,
+     "value": 1426
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "-10",
+     "-757",
+     "-29032",
+     "3 - 10*n",
+     "19",
+     "-27360"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-7 - 17 - 27 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{76}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-17) - (-7) = -10",
+        "T_{76} = -7 + (76 - 1)(-10)",
+        "T_{76} = -757"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{76}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{76} = \\frac{76}{2}\\left[2(-7) + (76 - 1)(-10)\\right]",
+        "S_{76} = -29032"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -187$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -7 + (n - 1)(-10) = -187",
+        "- 10 n + 3 = -187",
+        "n = 19"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $106$ terms, and the sum of all $106$ terms is $-56392$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -7 + (n - 1)(-10) = - 10 n + 3",
+        "S_{76} = \\frac{76}{2}\\left[2(-7) + (76 - 1)(-10)\\right] = -29032",
+        "S_{106} - S_{76} = -56392 - (-29032) = -27360",
+        "\\sum_{n=77}^{106}\\left(- 10 n + 3\\right) = -27360"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-7 - 17 - 27 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{76}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{76} = -757"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{76}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{76} = -29032"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -187$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 19"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $106$ terms, and the sum of all $106$ terms is $-56392$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=77}^{106}\\left(- 10 n + 3\\right) = -27360"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 106,
+     "S_N": -56392,
+     "S_k": -29032,
+     "T_k": -757,
+     "a": -7,
+     "added": -27360,
+     "d": -10,
+     "d_drawn": -10,
+     "general_term": "3 - 10*n",
+     "k": 76,
+     "n_value": 19,
+     "value": -187
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "6",
+     "423",
+     "15123",
+     "6*n - 3",
+     "83",
+     "38745"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $3 + 9 + 15 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{71}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 9 - 3 = 6",
+        "T_{71} = 3 + (71 - 1)(6)",
+        "T_{71} = 423"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{71}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{71} = \\frac{71}{2}\\left[2(3) + (71 - 1)(6)\\right]",
+        "S_{71} = 15123"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 495$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 3 + (n - 1)(6) = 495",
+        "6 n - 3 = 495",
+        "n = 83"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $134$ terms, and the sum of all $134$ terms is $53868$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 3 + (n - 1)(6) = 6 n - 3",
+        "S_{71} = \\frac{71}{2}\\left[2(3) + (71 - 1)(6)\\right] = 15123",
+        "S_{134} - S_{71} = 53868 - 15123 = 38745",
+        "\\sum_{n=72}^{134}\\left(6 n - 3\\right) = 38745"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $3 + 9 + 15 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{71}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{71} = 423"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{71}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{71} = 15123"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 495$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 83"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $134$ terms, and the sum of all $134$ terms is $53868$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=72}^{134}\\left(6 n - 3\\right) = 38745"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 134,
+     "S_N": 53868,
+     "S_k": 15123,
+     "T_k": 423,
+     "a": 3,
+     "added": 38745,
+     "d": 6,
+     "d_drawn": 6,
+     "general_term": "6*n - 3",
+     "k": 71,
+     "n_value": 83,
+     "value": 495
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "4",
+     "201",
+     "5136",
+     "4*n + 9",
+     "104",
+     "13959"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $13 + 17 + 21 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{48}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 17 - 13 = 4",
+        "T_{48} = 13 + (48 - 1)(4)",
+        "T_{48} = 201"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{48}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{48} = \\frac{48}{2}\\left[2(13) + (48 - 1)(4)\\right]",
+        "S_{48} = 5136"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 425$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 13 + (n - 1)(4) = 425",
+        "4 n + 9 = 425",
+        "n = 104"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $95$ terms, and the sum of all $95$ terms is $19095$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 13 + (n - 1)(4) = 4 n + 9",
+        "S_{48} = \\frac{48}{2}\\left[2(13) + (48 - 1)(4)\\right] = 5136",
+        "S_{95} - S_{48} = 19095 - 5136 = 13959",
+        "\\sum_{n=49}^{95}\\left(4 n + 9\\right) = 13959"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $13 + 17 + 21 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{48}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{48} = 201"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{48}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{48} = 5136"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 425$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 104"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $95$ terms, and the sum of all $95$ terms is $19095$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=49}^{95}\\left(4 n + 9\\right) = 13959"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 95,
+     "S_N": 19095,
+     "S_k": 5136,
+     "T_k": 201,
+     "a": 13,
+     "added": 13959,
+     "d": 4,
+     "d_drawn": 4,
+     "general_term": "4*n + 9",
+     "k": 48,
+     "n_value": 104,
+     "value": 425
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "-7",
+     "-660",
+     "-31443",
+     "-7*n - 2",
+     "125",
+     "-43966"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-9 - 16 - 23 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{94}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-16) - (-9) = -7",
+        "T_{94} = -9 + (94 - 1)(-7)",
+        "T_{94} = -660"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{94}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{94} = \\frac{94}{2}\\left[2(-9) + (94 - 1)(-7)\\right]",
+        "S_{94} = -31443"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -877$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -9 + (n - 1)(-7) = -877",
+        "- 7 n - 2 = -877",
+        "n = 125"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $146$ terms, and the sum of all $146$ terms is $-75409$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -9 + (n - 1)(-7) = - 7 n - 2",
+        "S_{94} = \\frac{94}{2}\\left[2(-9) + (94 - 1)(-7)\\right] = -31443",
+        "S_{146} - S_{94} = -75409 - (-31443) = -43966",
+        "\\sum_{n=95}^{146}\\left(- 7 n - 2\\right) = -43966"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-9 - 16 - 23 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{94}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{94} = -660"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{94}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{94} = -31443"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -877$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 125"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $146$ terms, and the sum of all $146$ terms is $-75409$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=95}^{146}\\left(- 7 n - 2\\right) = -43966"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 146,
+     "S_N": -75409,
+     "S_k": -31443,
+     "T_k": -660,
+     "a": -9,
+     "added": -43966,
+     "d": -7,
+     "d_drawn": -7,
+     "general_term": "-7*n - 2",
+     "k": 94,
+     "n_value": 125,
+     "value": -877
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "7",
+     "150",
+     "1650",
+     "7*n - 25",
+     "141",
+     "9660"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-18 - 11 - 4 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{25}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-11) - (-18) = 7",
+        "T_{25} = -18 + (25 - 1)(7)",
+        "T_{25} = 150"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{25}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{25} = \\frac{25}{2}\\left[2(-18) + (25 - 1)(7)\\right]",
+        "S_{25} = 1650"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 962$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -18 + (n - 1)(7) = 962",
+        "7 n - 25 = 962",
+        "n = 141"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $60$ terms, and the sum of all $60$ terms is $11310$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -18 + (n - 1)(7) = 7 n - 25",
+        "S_{25} = \\frac{25}{2}\\left[2(-18) + (25 - 1)(7)\\right] = 1650",
+        "S_{60} - S_{25} = 11310 - 1650 = 9660",
+        "\\sum_{n=26}^{60}\\left(7 n - 25\\right) = 9660"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-18 - 11 - 4 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{25}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{25} = 150"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{25}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{25} = 1650"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 962$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 141"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $60$ terms, and the sum of all $60$ terms is $11310$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=26}^{60}\\left(7 n - 25\\right) = 9660"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 60,
+     "S_N": 11310,
+     "S_k": 1650,
+     "T_k": 150,
+     "a": -18,
+     "added": 9660,
+     "d": 7,
+     "d_drawn": 7,
+     "general_term": "7*n - 25",
+     "k": 25,
+     "n_value": 141,
+     "value": 962
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "-8",
+     "-169",
+     "-1860",
+     "-8*n - 9",
+     "103",
+     "-9207"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-17 - 25 - 33 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{20}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-25) - (-17) = -8",
+        "T_{20} = -17 + (20 - 1)(-8)",
+        "T_{20} = -169"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{20}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{20} = \\frac{20}{2}\\left[2(-17) + (20 - 1)(-8)\\right]",
+        "S_{20} = -1860"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -833$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -17 + (n - 1)(-8) = -833",
+        "- 8 n - 9 = -833",
+        "n = 103"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $51$ terms, and the sum of all $51$ terms is $-11067$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -17 + (n - 1)(-8) = - 8 n - 9",
+        "S_{20} = \\frac{20}{2}\\left[2(-17) + (20 - 1)(-8)\\right] = -1860",
+        "S_{51} - S_{20} = -11067 - (-1860) = -9207",
+        "\\sum_{n=21}^{51}\\left(- 8 n - 9\\right) = -9207"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-17 - 25 - 33 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{20}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{20} = -169"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{20}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{20} = -1860"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -833$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 103"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $51$ terms, and the sum of all $51$ terms is $-11067$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=21}^{51}\\left(- 8 n - 9\\right) = -9207"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 51,
+     "S_N": -11067,
+     "S_k": -1860,
+     "T_k": -169,
+     "a": -17,
+     "added": -9207,
+     "d": -8,
+     "d_drawn": -8,
+     "general_term": "-8*n - 9",
+     "k": 20,
+     "n_value": 103,
+     "value": -833
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "-2",
+     "-201",
+     "-10176",
+     "-2*n - 9",
+     "35",
+     "-12903"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-11 - 13 - 15 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{96}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-13) - (-11) = -2",
+        "T_{96} = -11 + (96 - 1)(-2)",
+        "T_{96} = -201"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{96}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{96} = \\frac{96}{2}\\left[2(-11) + (96 - 1)(-2)\\right]",
+        "S_{96} = -10176"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -79$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -11 + (n - 1)(-2) = -79",
+        "- 2 n - 9 = -79",
+        "n = 35"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $147$ terms, and the sum of all $147$ terms is $-23079$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -11 + (n - 1)(-2) = - 2 n - 9",
+        "S_{96} = \\frac{96}{2}\\left[2(-11) + (96 - 1)(-2)\\right] = -10176",
+        "S_{147} - S_{96} = -23079 - (-10176) = -12903",
+        "\\sum_{n=97}^{147}\\left(- 2 n - 9\\right) = -12903"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-11 - 13 - 15 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{96}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{96} = -201"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{96}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{96} = -10176"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -79$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 35"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $147$ terms, and the sum of all $147$ terms is $-23079$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=97}^{147}\\left(- 2 n - 9\\right) = -12903"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 147,
+     "S_N": -23079,
+     "S_k": -10176,
+     "T_k": -201,
+     "a": -11,
+     "added": -12903,
+     "d": -2,
+     "d_drawn": -2,
+     "general_term": "-2*n - 9",
+     "k": 96,
+     "n_value": 35,
+     "value": -79
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "4",
+     "378",
+     "18032",
+     "4*n - 14",
+     "118",
+     "21712"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-10 - 6 - 2 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{98}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-6) - (-10) = 4",
+        "T_{98} = -10 + (98 - 1)(4)",
+        "T_{98} = 378"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{98}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{98} = \\frac{98}{2}\\left[2(-10) + (98 - 1)(4)\\right]",
+        "S_{98} = 18032"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 458$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -10 + (n - 1)(4) = 458",
+        "4 n - 14 = 458",
+        "n = 118"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $144$ terms, and the sum of all $144$ terms is $39744$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -10 + (n - 1)(4) = 4 n - 14",
+        "S_{98} = \\frac{98}{2}\\left[2(-10) + (98 - 1)(4)\\right] = 18032",
+        "S_{144} - S_{98} = 39744 - 18032 = 21712",
+        "\\sum_{n=99}^{144}\\left(4 n - 14\\right) = 21712"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-10 - 6 - 2 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{98}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{98} = 378"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{98}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{98} = 18032"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 458$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 118"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $144$ terms, and the sum of all $144$ terms is $39744$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=99}^{144}\\left(4 n - 14\\right) = 21712"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 144,
+     "S_N": 39744,
+     "S_k": 18032,
+     "T_k": 378,
+     "a": -10,
+     "added": 21712,
+     "d": 4,
+     "d_drawn": 4,
+     "general_term": "4*n - 14",
+     "k": 98,
+     "n_value": 118,
+     "value": 458
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "-3",
+     "-48",
+     "-390",
+     "-3*n - 9",
+     "125",
+     "-3267"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-12 - 15 - 18 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{13}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-15) - (-12) = -3",
+        "T_{13} = -12 + (13 - 1)(-3)",
+        "T_{13} = -48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{13} = \\frac{13}{2}\\left[2(-12) + (13 - 1)(-3)\\right]",
+        "S_{13} = -390"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -384$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -12 + (n - 1)(-3) = -384",
+        "- 3 n - 9 = -384",
+        "n = 125"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $46$ terms, and the sum of all $46$ terms is $-3657$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -12 + (n - 1)(-3) = - 3 n - 9",
+        "S_{13} = \\frac{13}{2}\\left[2(-12) + (13 - 1)(-3)\\right] = -390",
+        "S_{46} - S_{13} = -3657 - (-390) = -3267",
+        "\\sum_{n=14}^{46}\\left(- 3 n - 9\\right) = -3267"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-12 - 15 - 18 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{13}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{13} = -48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{13} = -390"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -384$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 125"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $46$ terms, and the sum of all $46$ terms is $-3657$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=14}^{46}\\left(- 3 n - 9\\right) = -3267"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 46,
+     "S_N": -3657,
+     "S_k": -390,
+     "T_k": -48,
+     "a": -12,
+     "added": -3267,
+     "d": -3,
+     "d_drawn": -3,
+     "general_term": "-3*n - 9",
+     "k": 13,
+     "n_value": 125,
+     "value": -384
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "-8",
+     "-90",
+     "-552",
+     "6 - 8*n",
+     "89",
+     "-22400"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-2 - 10 - 18 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{12}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-10) - (-2) = -8",
+        "T_{12} = -2 + (12 - 1)(-8)",
+        "T_{12} = -90"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{12}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{12} = \\frac{12}{2}\\left[2(-2) + (12 - 1)(-8)\\right]",
+        "S_{12} = -552"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -706$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -2 + (n - 1)(-8) = -706",
+        "- 8 n + 6 = -706",
+        "n = 89"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $76$ terms, and the sum of all $76$ terms is $-22952$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -2 + (n - 1)(-8) = - 8 n + 6",
+        "S_{12} = \\frac{12}{2}\\left[2(-2) + (12 - 1)(-8)\\right] = -552",
+        "S_{76} - S_{12} = -22952 - (-552) = -22400",
+        "\\sum_{n=13}^{76}\\left(- 8 n + 6\\right) = -22400"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-2 - 10 - 18 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{12}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{12} = -90"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{12}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{12} = -552"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -706$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 89"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $76$ terms, and the sum of all $76$ terms is $-22952$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=13}^{76}\\left(- 8 n + 6\\right) = -22400"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 76,
+     "S_N": -22952,
+     "S_k": -552,
+     "T_k": -90,
+     "a": -2,
+     "added": -22400,
+     "d": -8,
+     "d_drawn": -8,
+     "general_term": "6 - 8*n",
+     "k": 12,
+     "n_value": 89,
+     "value": -706
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "9",
+     "292",
+     "4884",
+     "9*n - 5",
+     "66",
+     "13516"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $4 + 13 + 22 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{33}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 13 - 4 = 9",
+        "T_{33} = 4 + (33 - 1)(9)",
+        "T_{33} = 292"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{33}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{33} = \\frac{33}{2}\\left[2(4) + (33 - 1)(9)\\right]",
+        "S_{33} = 4884"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 589$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 4 + (n - 1)(9) = 589",
+        "9 n - 5 = 589",
+        "n = 66"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $64$ terms, and the sum of all $64$ terms is $18400$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 4 + (n - 1)(9) = 9 n - 5",
+        "S_{33} = \\frac{33}{2}\\left[2(4) + (33 - 1)(9)\\right] = 4884",
+        "S_{64} - S_{33} = 18400 - 4884 = 13516",
+        "\\sum_{n=34}^{64}\\left(9 n - 5\\right) = 13516"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $4 + 13 + 22 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{33}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{33} = 292"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{33}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{33} = 4884"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 589$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 66"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $64$ terms, and the sum of all $64$ terms is $18400$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=34}^{64}\\left(9 n - 5\\right) = 13516"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 64,
+     "S_N": 18400,
+     "S_k": 4884,
+     "T_k": 292,
+     "a": 4,
+     "added": 13516,
+     "d": 9,
+     "d_drawn": 9,
+     "general_term": "9*n - 5",
+     "k": 33,
+     "n_value": 66,
+     "value": 589
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "-10",
+     "-356",
+     "-6512",
+     "14 - 10*n",
+     "89",
+     "-49770"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $4 - 6 - 16 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{37}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-6) - 4 = -10",
+        "T_{37} = 4 + (37 - 1)(-10)",
+        "T_{37} = -356"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{37}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{37} = \\frac{37}{2}\\left[2(4) + (37 - 1)(-10)\\right]",
+        "S_{37} = -6512"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -876$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 4 + (n - 1)(-10) = -876",
+        "- 10 n + 14 = -876",
+        "n = 89"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $107$ terms, and the sum of all $107$ terms is $-56282$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 4 + (n - 1)(-10) = - 10 n + 14",
+        "S_{37} = \\frac{37}{2}\\left[2(4) + (37 - 1)(-10)\\right] = -6512",
+        "S_{107} - S_{37} = -56282 - (-6512) = -49770",
+        "\\sum_{n=38}^{107}\\left(- 10 n + 14\\right) = -49770"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $4 - 6 - 16 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{37}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{37} = -356"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{37}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{37} = -6512"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -876$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 89"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $107$ terms, and the sum of all $107$ terms is $-56282$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=38}^{107}\\left(- 10 n + 14\\right) = -49770"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 107,
+     "S_N": -56282,
+     "S_k": -6512,
+     "T_k": -356,
+     "a": 4,
+     "added": -49770,
+     "d": -10,
+     "d_drawn": -10,
+     "general_term": "14 - 10*n",
+     "k": 37,
+     "n_value": 89,
+     "value": -876
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "-4",
+     "-264",
+     "-8840",
+     "-4*n - 4",
+     "150",
+     "-5100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-8 - 12 - 16 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{65}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-12) - (-8) = -4",
+        "T_{65} = -8 + (65 - 1)(-4)",
+        "T_{65} = -264"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{65}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{65} = \\frac{65}{2}\\left[2(-8) + (65 - 1)(-4)\\right]",
+        "S_{65} = -8840"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -604$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -8 + (n - 1)(-4) = -604",
+        "- 4 n - 4 = -604",
+        "n = 150"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $82$ terms, and the sum of all $82$ terms is $-13940$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -8 + (n - 1)(-4) = - 4 n - 4",
+        "S_{65} = \\frac{65}{2}\\left[2(-8) + (65 - 1)(-4)\\right] = -8840",
+        "S_{82} - S_{65} = -13940 - (-8840) = -5100",
+        "\\sum_{n=66}^{82}\\left(- 4 n - 4\\right) = -5100"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-8 - 12 - 16 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{65}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{65} = -264"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{65}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{65} = -8840"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -604$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 150"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $82$ terms, and the sum of all $82$ terms is $-13940$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=66}^{82}\\left(- 4 n - 4\\right) = -5100"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 82,
+     "S_N": -13940,
+     "S_k": -8840,
+     "T_k": -264,
+     "a": -8,
+     "added": -5100,
+     "d": -4,
+     "d_drawn": -4,
+     "general_term": "-4*n - 4",
+     "k": 65,
+     "n_value": 150,
+     "value": -604
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "-2",
+     "-80",
+     "-1610",
+     "12 - 2*n",
+     "61",
+     "-1900"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $10 + 8 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{46}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 8 - 10 = -2",
+        "T_{46} = 10 + (46 - 1)(-2)",
+        "T_{46} = -80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{46}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{46} = \\frac{46}{2}\\left[2(10) + (46 - 1)(-2)\\right]",
+        "S_{46} = -1610"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -110$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 10 + (n - 1)(-2) = -110",
+        "- 2 n + 12 = -110",
+        "n = 61"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $65$ terms, and the sum of all $65$ terms is $-3510$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 10 + (n - 1)(-2) = - 2 n + 12",
+        "S_{46} = \\frac{46}{2}\\left[2(10) + (46 - 1)(-2)\\right] = -1610",
+        "S_{65} - S_{46} = -3510 - (-1610) = -1900",
+        "\\sum_{n=47}^{65}\\left(- 2 n + 12\\right) = -1900"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $10 + 8 + 6 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{46}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{46} = -80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{46}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{46} = -1610"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -110$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 61"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $65$ terms, and the sum of all $65$ terms is $-3510$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=47}^{65}\\left(- 2 n + 12\\right) = -1900"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 65,
+     "S_N": -3510,
+     "S_k": -1610,
+     "T_k": -80,
+     "a": 10,
+     "added": -1900,
+     "d": -2,
+     "d_drawn": -2,
+     "general_term": "12 - 2*n",
+     "k": 46,
+     "n_value": 61,
+     "value": -110
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "-6",
+     "-481",
+     "-19513",
+     "-6*n - 7",
+     "55",
+     "-22724"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-13 - 19 - 25 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{79}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-19) - (-13) = -6",
+        "T_{79} = -13 + (79 - 1)(-6)",
+        "T_{79} = -481"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{79}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{79} = \\frac{79}{2}\\left[2(-13) + (79 - 1)(-6)\\right]",
+        "S_{79} = -19513"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -337$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -13 + (n - 1)(-6) = -337",
+        "- 6 n - 7 = -337",
+        "n = 55"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $117$ terms, and the sum of all $117$ terms is $-42237$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -13 + (n - 1)(-6) = - 6 n - 7",
+        "S_{79} = \\frac{79}{2}\\left[2(-13) + (79 - 1)(-6)\\right] = -19513",
+        "S_{117} - S_{79} = -42237 - (-19513) = -22724",
+        "\\sum_{n=80}^{117}\\left(- 6 n - 7\\right) = -22724"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-13 - 19 - 25 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{79}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{79} = -481"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{79}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{79} = -19513"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -337$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 55"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $117$ terms, and the sum of all $117$ terms is $-42237$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=80}^{117}\\left(- 6 n - 7\\right) = -22724"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 117,
+     "S_N": -42237,
+     "S_k": -19513,
+     "T_k": -481,
+     "a": -13,
+     "added": -22724,
+     "d": -6,
+     "d_drawn": -6,
+     "general_term": "-6*n - 7",
+     "k": 79,
+     "n_value": 55,
+     "value": -337
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "-8",
+     "-409",
+     "-10638",
+     "23 - 8*n",
+     "84",
+     "-10437"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $15 + 7 - 1 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{54}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 7 - 15 = -8",
+        "T_{54} = 15 + (54 - 1)(-8)",
+        "T_{54} = -409"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{54}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{54} = \\frac{54}{2}\\left[2(15) + (54 - 1)(-8)\\right]",
+        "S_{54} = -10638"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -649$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 15 + (n - 1)(-8) = -649",
+        "- 8 n + 23 = -649",
+        "n = 84"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $75$ terms, and the sum of all $75$ terms is $-21075$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 15 + (n - 1)(-8) = - 8 n + 23",
+        "S_{54} = \\frac{54}{2}\\left[2(15) + (54 - 1)(-8)\\right] = -10638",
+        "S_{75} - S_{54} = -21075 - (-10638) = -10437",
+        "\\sum_{n=55}^{75}\\left(- 8 n + 23\\right) = -10437"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $15 + 7 - 1 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{54}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{54} = -409"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{54}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{54} = -10638"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -649$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 84"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $75$ terms, and the sum of all $75$ terms is $-21075$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=55}^{75}\\left(- 8 n + 23\\right) = -10437"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 75,
+     "S_N": -21075,
+     "S_k": -10638,
+     "T_k": -409,
+     "a": 15,
+     "added": -10437,
+     "d": -8,
+     "d_drawn": -8,
+     "general_term": "23 - 8*n",
+     "k": 54,
+     "n_value": 84,
+     "value": -649
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "9",
+     "697",
+     "27334",
+     "9*n - 14",
+     "43",
+     "54606"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-5 + 4 + 13 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{79}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 4 - (-5) = 9",
+        "T_{79} = -5 + (79 - 1)(9)",
+        "T_{79} = 697"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{79}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{79} = \\frac{79}{2}\\left[2(-5) + (79 - 1)(9)\\right]",
+        "S_{79} = 27334"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 373$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -5 + (n - 1)(9) = 373",
+        "9 n - 14 = 373",
+        "n = 43"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $136$ terms, and the sum of all $136$ terms is $81940$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -5 + (n - 1)(9) = 9 n - 14",
+        "S_{79} = \\frac{79}{2}\\left[2(-5) + (79 - 1)(9)\\right] = 27334",
+        "S_{136} - S_{79} = 81940 - 27334 = 54606",
+        "\\sum_{n=80}^{136}\\left(9 n - 14\\right) = 54606"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-5 + 4 + 13 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{79}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{79} = 697"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{79}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{79} = 27334"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 373$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 43"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $136$ terms, and the sum of all $136$ terms is $81940$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=80}^{136}\\left(9 n - 14\\right) = 54606"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 136,
+     "S_N": 81940,
+     "S_k": 27334,
+     "T_k": 697,
+     "a": -5,
+     "added": 54606,
+     "d": 9,
+     "d_drawn": 9,
+     "general_term": "9*n - 14",
+     "k": 79,
+     "n_value": 43,
+     "value": 373
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "-1",
+     "-27",
+     "-368",
+     "-n - 4",
+     "112",
+     "-4473"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-5 - 6 - 7 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{23}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-6) - (-5) = -1",
+        "T_{23} = -5 + (23 - 1)(-1)",
+        "T_{23} = -27"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{23}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{23} = \\frac{23}{2}\\left[2(-5) + (23 - 1)(-1)\\right]",
+        "S_{23} = -368"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -116$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -5 + (n - 1)(-1) = -116",
+        "- n - 4 = -116",
+        "n = 112"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $94$ terms, and the sum of all $94$ terms is $-4841$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -5 + (n - 1)(-1) = - n - 4",
+        "S_{23} = \\frac{23}{2}\\left[2(-5) + (23 - 1)(-1)\\right] = -368",
+        "S_{94} - S_{23} = -4841 - (-368) = -4473",
+        "\\sum_{n=24}^{94}\\left(- n - 4\\right) = -4473"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-5 - 6 - 7 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{23}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{23} = -27"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{23}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{23} = -368"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -116$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 112"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $94$ terms, and the sum of all $94$ terms is $-4841$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=24}^{94}\\left(- n - 4\\right) = -4473"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 94,
+     "S_N": -4841,
+     "S_k": -368,
+     "T_k": -27,
+     "a": -5,
+     "added": -4473,
+     "d": -1,
+     "d_drawn": -1,
+     "general_term": "-n - 4",
+     "k": 23,
+     "n_value": 112,
+     "value": -116
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "-2",
+     "-89",
+     "-1925",
+     "21 - 2*n",
+     "146",
+     "-1339"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $19 + 17 + 15 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{55}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 17 - 19 = -2",
+        "T_{55} = 19 + (55 - 1)(-2)",
+        "T_{55} = -89"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{55}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{55} = \\frac{55}{2}\\left[2(19) + (55 - 1)(-2)\\right]",
+        "S_{55} = -1925"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -271$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 19 + (n - 1)(-2) = -271",
+        "- 2 n + 21 = -271",
+        "n = 146"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $68$ terms, and the sum of all $68$ terms is $-3264$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 19 + (n - 1)(-2) = - 2 n + 21",
+        "S_{55} = \\frac{55}{2}\\left[2(19) + (55 - 1)(-2)\\right] = -1925",
+        "S_{68} - S_{55} = -3264 - (-1925) = -1339",
+        "\\sum_{n=56}^{68}\\left(- 2 n + 21\\right) = -1339"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $19 + 17 + 15 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{55}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{55} = -89"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{55}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{55} = -1925"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -271$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 146"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $68$ terms, and the sum of all $68$ terms is $-3264$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=56}^{68}\\left(- 2 n + 21\\right) = -1339"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 68,
+     "S_N": -3264,
+     "S_k": -1925,
+     "T_k": -89,
+     "a": 19,
+     "added": -1339,
+     "d": -2,
+     "d_drawn": -2,
+     "general_term": "21 - 2*n",
+     "k": 55,
+     "n_value": 146,
+     "value": -271
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "-8",
+     "-552",
+     "-19296",
+     "24 - 8*n",
+     "77",
+     "-8568"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $16 + 8 + 0 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{72}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 8 - 16 = -8",
+        "T_{72} = 16 + (72 - 1)(-8)",
+        "T_{72} = -552"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{72}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{72} = \\frac{72}{2}\\left[2(16) + (72 - 1)(-8)\\right]",
+        "S_{72} = -19296"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -592$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 16 + (n - 1)(-8) = -592",
+        "- 8 n + 24 = -592",
+        "n = 77"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $86$ terms, and the sum of all $86$ terms is $-27864$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 16 + (n - 1)(-8) = - 8 n + 24",
+        "S_{72} = \\frac{72}{2}\\left[2(16) + (72 - 1)(-8)\\right] = -19296",
+        "S_{86} - S_{72} = -27864 - (-19296) = -8568",
+        "\\sum_{n=73}^{86}\\left(- 8 n + 24\\right) = -8568"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $16 + 8 + 0 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{72}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{72} = -552"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{72}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{72} = -19296"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -592$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 77"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $86$ terms, and the sum of all $86$ terms is $-27864$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=73}^{86}\\left(- 8 n + 24\\right) = -8568"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 86,
+     "S_N": -27864,
+     "S_k": -19296,
+     "T_k": -552,
+     "a": 16,
+     "added": -8568,
+     "d": -8,
+     "d_drawn": -8,
+     "general_term": "24 - 8*n",
+     "k": 72,
+     "n_value": 77,
+     "value": -592
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "-6",
+     "-354",
+     "-10620",
+     "6 - 6*n",
+     "22",
+     "-7866"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $0 - 6 - 12 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{60}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-6) - 0 = -6",
+        "T_{60} = 0 + (60 - 1)(-6)",
+        "T_{60} = -354"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{60}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{60} = \\frac{60}{2}\\left[2(0) + (60 - 1)(-6)\\right]",
+        "S_{60} = -10620"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -126$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 0 + (n - 1)(-6) = -126",
+        "- 6 n + 6 = -126",
+        "n = 22"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $79$ terms, and the sum of all $79$ terms is $-18486$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 0 + (n - 1)(-6) = - 6 n + 6",
+        "S_{60} = \\frac{60}{2}\\left[2(0) + (60 - 1)(-6)\\right] = -10620",
+        "S_{79} - S_{60} = -18486 - (-10620) = -7866",
+        "\\sum_{n=61}^{79}\\left(- 6 n + 6\\right) = -7866"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $0 - 6 - 12 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{60}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{60} = -354"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{60}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{60} = -10620"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = -126$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 22"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $79$ terms, and the sum of all $79$ terms is $-18486$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=61}^{79}\\left(- 6 n + 6\\right) = -7866"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 79,
+     "S_N": -18486,
+     "S_k": -10620,
+     "T_k": -354,
+     "a": 0,
+     "added": -7866,
+     "d": -6,
+     "d_drawn": -6,
+     "general_term": "6 - 6*n",
+     "k": 60,
+     "n_value": 22,
+     "value": -126
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "2",
+     "108",
+     "2958",
+     "2*n - 8",
+     "42",
+     "4862"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-6 - 4 - 2 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{58}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = (-4) - (-6) = 2",
+        "T_{58} = -6 + (58 - 1)(2)",
+        "T_{58} = 108"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{58}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{58} = \\frac{58}{2}\\left[2(-6) + (58 - 1)(2)\\right]",
+        "S_{58} = 2958"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 76$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = -6 + (n - 1)(2) = 76",
+        "2 n - 8 = 76",
+        "n = 42"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $92$ terms, and the sum of all $92$ terms is $7820$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = -6 + (n - 1)(2) = 2 n - 8",
+        "S_{58} = \\frac{58}{2}\\left[2(-6) + (58 - 1)(2)\\right] = 2958",
+        "S_{92} - S_{58} = 7820 - 2958 = 4862",
+        "\\sum_{n=59}^{92}\\left(2 n - 8\\right) = 4862"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $-6 - 4 - 2 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{58}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{58} = 108"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{58}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{58} = 2958"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 76$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 42"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $92$ terms, and the sum of all $92$ terms is $7820$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=59}^{92}\\left(2 n - 8\\right) = 4862"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 92,
+     "S_N": 7820,
+     "S_k": 2958,
+     "T_k": 108,
+     "a": -6,
+     "added": 4862,
+     "d": 2,
+     "d_drawn": 2,
+     "general_term": "2*n - 8",
+     "k": 58,
+     "n_value": 42,
+     "value": 76
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "10",
+     "569",
+     "16473",
+     "10*n - 1",
+     "79",
+     "19143"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $9 + 19 + 29 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{57}$.",
+       "marks": 3,
+       "memo_steps": [
+        "d = 19 - 9 = 10",
+        "T_{57} = 9 + (57 - 1)(10)",
+        "T_{57} = 569"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{57}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{57} = \\frac{57}{2}\\left[2(9) + (57 - 1)(10)\\right]",
+        "S_{57} = 16473"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 789$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_n = 9 + (n - 1)(10) = 789",
+        "10 n - 1 = 789",
+        "n = 79"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $84$ terms, and the sum of all $84$ terms is $35616$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "T_n = 9 + (n - 1)(10) = 10 n - 1",
+        "S_{57} = \\frac{57}{2}\\left[2(9) + (57 - 1)(10)\\right] = 16473",
+        "S_{84} - S_{57} = 35616 - 16473 = 19143",
+        "\\sum_{n=58}^{84}\\left(10 n - 1\\right) = 19143"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given the arithmetic series $9 + 19 + 29 + \\dots$",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine $T_{57}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{57} = 569"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $S_{57}$.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{57} = 16473"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $n$ for which $T_n = 789$.",
+       "marks": 3,
+       "memo_steps": [
+        "n = 79"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "The series is extended to $84$ terms, and the sum of all $84$ terms is $35616$. Write down, in sigma notation, an equation for the sum of the terms that were added.",
+       "marks": 4,
+       "memo_steps": [
+        "\\sum_{n=58}^{84}\\left(10 n - 1\\right) = 19143"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "N": 84,
+     "S_N": 35616,
+     "S_k": 16473,
+     "T_k": 569,
+     "a": 9,
+     "added": 19143,
+     "d": 10,
+     "d_drawn": 10,
+     "general_term": "10*n - 1",
+     "k": 57,
+     "n_value": 79,
+     "value": 789
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "T_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "S_k"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "general_term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "added"
+     }
+    ]
+   }
+  },
   "circle_common_tangent": {
    "0": {
     "canonicals": [
