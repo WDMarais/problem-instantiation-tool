@@ -2178,8 +2178,20 @@ _NOV2024_P1 = PaperSpec(
             parts=(PartPick("sum", suffix="1"), PartPick("added_sigma", suffix="2")),
             display="stated",
         ),
-        # 2.2 is out: it gives the first-difference sequence, which no
-        # quadratic-sequence generator accepts as its given.
+        # Question 2.2 — a quadratic pattern printed only through its first
+        # differences: the term before a far term, then its general term once one
+        # more term is given. The 2a = s and 3a + b lines graded, the
+        # substitutions by hand.
+        PaperSlot(
+            "2.2",
+            8,
+            "quadratic pattern from its first differences — a term, the general term",
+            problem_id="quad_pattern_from_differences",
+            parts=(
+                PartPick("previous", suffix="1"),
+                PartPick("general_term", suffix="2"),
+            ),
+        ),
         #
         # Question 3 — the source is one context (circles whose radii halve) asked
         # three ways. The shrinking ratio is now in the library (agreed 2026-09-25),
