@@ -235,6 +235,11 @@ _REVIEWED: dict[str, Verdict] = {
         hollow=False,
         work="expansion, both special values, sin θ from the quadrant, simplify",
     ),
+    "2023_nov_p2 4.1": Verdict(
+        hollow=False,
+        work="substitute y_D into the circle for p = ±…, then reject one root by "
+        "D's quadrant",
+    ),
 }
 
 

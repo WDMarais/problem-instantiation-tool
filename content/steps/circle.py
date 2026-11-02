@@ -88,6 +88,18 @@ def _common_chord(circle, a, c) -> tuple:
     return -px / py, -diff.coeff_monomial(1) / py
 
 
+class NotInsideError(ValueError):
+    """``touch_internally`` was given a circle that is not smaller than the one it
+    should touch from inside."""
+
+
+def _touch_internally(centre_x, big, small) -> tuple:
+    gap = sympy.simplify(big - small)
+    if not gap > 0:
+        raise NotInsideError(f"radius {small} does not fit inside radius {big}")
+    return centre_x - gap, centre_x + gap
+
+
 OPS: dict[str, Op] = {
     # where a line y = mx + c cuts the circle: the x of each point, then which is
     # which by the side the figure says
@@ -116,6 +128,12 @@ OPS: dict[str, Op] = {
     # in x and in y
     "complete_square": _complete_square,
     "radius": lambda radius_sq: (sympy.sqrt(radius_sq),),
+    # slide a circle along the x-axis until it touches a larger one, centred on
+    # the axis at x = centre_x, from inside: the centres are big − small apart,
+    # so it ends centred at x = centre_x ∓ (big − small)
+    "touch_internally": lambda centre_x, big, small: _touch_internally(
+        centre_x, big, small
+    ),
     # the circle with this centre and radius squared, as its "= 0" side
     "write_circle": lambda centre, radius_sq: (
         (_x - centre[0]) ** 2 + (_y - centre[1]) ** 2 - radius_sq,
