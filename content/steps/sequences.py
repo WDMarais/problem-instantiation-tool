@@ -3,7 +3,9 @@ Steps on sequences and series, as an op catalogue (``OPS``) the problem models'
 moves name (``problem_instantiation_tool.model``).
 
 Terms and sums of whole-number series stay ints, so a generator that stores an
-int keeps doing so. A general term is a SymPy expression in n.
+int keeps doing so. A general term is a SymPy expression in n. A quadratic's a
+and b are halves when its second difference is odd (an exact Rational, never a
+float); its terms stay whole.
 
 Each step raises a named error on a sequence it cannot answer (terms that are not
 arithmetic, a value that is not a term), not something quietly wrong. Making sure
@@ -26,6 +28,10 @@ class NotArithmeticError(ValueError):
 class NotATermError(ValueError):
     """``which_term`` was given a value that no term of the sequence takes: n
     comes out a fraction, or not positive."""
+
+
+class NotLinearError(ValueError):
+    """``boundary_n`` was given a derivative that is not linear in n."""
 
 
 def common_difference(terms) -> int:
@@ -88,6 +94,32 @@ def quad_c(a, b, m, t_m):
     return _whole(t_m - a * m**2 - b * m)
 
 
+def quad_c_from_first(a, b, t1):
+    """c from T₁ = a + b + c."""
+    return _whole(t1 - a - b)
+
+
+def term_by_differences(t1, f1, s, k):
+    """Tₖ as T₁ plus the first k − 1 first differences, added one at a time."""
+    total = t1
+    for j in range(1, k):
+        total += f1 + (j - 1) * s
+    return total
+
+
+def derivative_n(general_term) -> sympy.Expr:
+    """Tₙ′, treating n as continuous."""
+    return sympy.diff(general_term, n)
+
+
+def boundary_n(derivative):
+    """The n where a linear Tₙ′ is zero: its sign is fixed on either side."""
+    roots = sympy.solve(derivative, n)
+    if len(roots) != 1 or sympy.degree(derivative, n) != 1:
+        raise NotLinearError(f"{derivative} is not linear in n")
+    return _whole(roots[0])
+
+
 def quad_general_term(a, b, c) -> sympy.Expr:
     """Tₙ = an² + bn + c."""
     return a * n**2 + b * n + c
@@ -109,4 +141,9 @@ OPS: dict[str, Op] = {
     "quad_b": lambda a, f1: (quad_b(a, f1),),
     "quad_c": lambda a, b, m, t_m: (quad_c(a, b, m, t_m),),
     "quad_general_term": lambda a, b, c: (quad_general_term(a, b, c),),
+    "quad_c_from_first": lambda a, b, t1: (quad_c_from_first(a, b, t1),),
+    "term_by_differences": lambda t1, f1, s, k: (term_by_differences(t1, f1, s, k),),
+    "derivative_n": lambda general_term: (derivative_n(general_term),),
+    # where Tₙ′ changes sign: past it the pattern only rises (or only falls)
+    "boundary_n": lambda derivative: (boundary_n(derivative),),
 }

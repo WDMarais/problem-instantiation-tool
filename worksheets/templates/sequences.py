@@ -33,6 +33,8 @@ from content.problems.quad_pattern_from_differences import (
     quad_pattern_from_differences,
 )
 from content.problems.quad_pattern_in_x import quad_pattern_in_x
+from content.problems.quad_pattern_show import model as quad_pattern_show_model
+from content.problems.quad_pattern_show import quad_pattern_show
 from content.problems.quadratic_sequence import (
     consecutive_diff as quad_consecutive_diff,
 )
@@ -1313,4 +1315,79 @@ QUAD_PATTERN_FROM_DIFFERENCES_PARTS = (
     PartSpec(
         "general_term", _quad_pattern_from_differences_general_term, default_marks=5
     ),
+)
+
+
+@registers(quad_pattern_show)
+def template_quad_pattern_show(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for three show-thats on one quadratic pattern
+    (``content/problems/quad_pattern_show.py``)."""
+    m = quad_pattern_show_model(params)
+    g = m.givens
+    values = {**g, **m.results()}
+    f1, f2 = g["firsts"]
+    return ProblemCard(
+        instruction=(
+            rf"A quadratic pattern has $T_1 = {g['t1']}$, $T_2 - T_1 = {f1}$ and "
+            rf"$T_3 - T_2 = {f2}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            QUAD_PATTERN_SHOW_PARTS, quad_pattern_show, values, detail
+        ),
+    )
+
+
+def _quad_pattern_show_show_term(v: dict) -> PartText:
+    f1, s, p = v["f1"], v["s"], v["p"]
+    f2 = v["firsts"][1]
+    diffs = [f1 + j * s for j in range(p - 1)]
+    added = " + ".join(_paren(x) for x in [v["t1"], *diffs])
+    return PartText(
+        f"Show that $T_{{{p}}} = {v['claimed_T_p']}$.",
+        [
+            rf"\text{{second difference}} = {_paren(f2)} - {_paren(f1)} = {s}",
+            r"\text{first differences: } " + r";\ ".join(f"{{{x}}}" for x in diffs),
+            rf"T_{{{p}}} = {added} = {v['T_p']}",
+        ],
+    )
+
+
+def _quad_pattern_show_show_general(v: dict) -> PartText:
+    a, b, c = v["a"], v["b"], v["c"]
+    lx = sympy.latex
+    return PartText(
+        f"Show that $T_n = {lx(v['claimed_general'])}$.",
+        [
+            rf"2a = {v['s']} \Rightarrow a = {lx(a)}",
+            rf"3a + b = {v['f1']} \Rightarrow 3\left({lx(a)}\right) + b = {v['f1']}"
+            rf" \Rightarrow b = {lx(b)}",
+            rf"a + b + c = {v['t1']} \Rightarrow {lx(a)} + {_lx(b)} + c = {v['t1']}"
+            rf" \Rightarrow c = {lx(c)}",
+            rf"T_n = {lx(v['general_term'])}",
+        ],
+    )
+
+
+def _quad_pattern_show_show_monotone(v: dict) -> PartText:
+    rising = v["a"] > 0
+    word = "increasing" if rising else "decreasing"
+    sign = ">" if rising else "<"
+    bound = sympy.latex(v["n_bound"])
+    return PartText(
+        rf"Show that the pattern is {word} for all $n \in \mathbb{{N}}$.",
+        [
+            rf"T_n' = {sympy.latex(v['dT'])} {sign} 0",
+            rf"n > {bound}",
+            rf"\therefore T_n \text{{ is {word} for all }} n \in \mathbb{{N}}"
+            rf"\text{{, since every }} n \geq 1 > {bound}",
+        ],
+    )
+
+
+QUAD_PATTERN_SHOW_PARTS = (
+    PartSpec("show_term", _quad_pattern_show_show_term, default_marks=2),
+    PartSpec("show_general", _quad_pattern_show_show_general, default_marks=3),
+    PartSpec("show_monotone", _quad_pattern_show_show_monotone, default_marks=3),
 )

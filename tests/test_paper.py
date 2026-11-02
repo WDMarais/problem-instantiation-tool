@@ -488,6 +488,10 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("2.1.1", 3, 2),
         ("2.1.2", 2, 1),
         ("2.1.3", 3, 2),
+        # show-thats: the printed results are never graded
+        ("2.2.1", 2, 1),
+        ("2.2.2", 3, 0),
+        ("2.2.3", 3, 2),
         ("3.1.1", 1, 1),
         ("6.1.1", 3, 3),
         ("6.1.2", 2, 2),
@@ -515,9 +519,9 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     rendered = build_paper(DRAFT_PAPERS["2023_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
     # Q2.1 on one stem (arithmetic_series, 2026-11-02): 2.1.2's substitution is
-    # now hand-marked, 59 → 58
-    assert sum(rs.slot.marks for rs in asked) == 72
-    assert sum(rs.auto_marks or 0 for rs in asked) == 58
+    # now hand-marked, 59 → 58. Q2.2 (quad_pattern_show, 2026-11-02): 72/58 → 80/61
+    assert sum(rs.slot.marks for rs in asked) == 80
+    assert sum(rs.auto_marks or 0 for rs in asked) == 61
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
