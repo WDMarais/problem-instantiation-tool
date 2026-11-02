@@ -2455,9 +2455,20 @@ _NOV2023_P1 = PaperSpec(
                 PartPick("which_term", suffix="3"),
             ),
         ),
-        # 2.2 is out, as in 2024: the source gives T₁ and the first differences,
-        # which no quadratic-sequence generator takes as its given, and its three
-        # parts are show-thats.
+        # Question 2.2 — three show-thats on one quadratic pattern, given T₁ and
+        # its first two first differences. The printed results are never graded:
+        # only the last first difference added, and Tₙ′ with its boundary.
+        PaperSlot(
+            "2.2",
+            8,
+            "quadratic pattern — show a term, the general term, that it is monotone",
+            problem_id="quad_pattern_show",
+            parts=(
+                PartPick("show_term", suffix="1"),
+                PartPick("show_general", suffix="2"),
+                PartPick("show_monotone", suffix="3"),
+            ),
+        ),
         #
         # Question 3. 3.1.1 is a single answer priced at 1 (the card grades 2).
         # 3.1.2 (a geometric Σ solved for its upper limit) and 3.2 (an arithmetic

@@ -89,6 +89,10 @@ _SHOW_THAT_INTERMEDIATES = {
     ("parabola_properties", "f_formula"): {"a_coeff"},
     # the circle prints in general form; r² = MP² is the step towards it
     ("circle_perpendicular_tangents", "equation"): {"radius_sq"},
+    # Tₚ is printed; the last first difference added towards it is not
+    ("quad_pattern_show", "show_term"): {"f_last"},
+    # "monotone" is printed; Tₙ′ and the n past which it keeps its sign are not
+    ("quad_pattern_show", "show_monotone"): {"dT", "n_bound"},
 }
 
 
