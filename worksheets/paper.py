@@ -2167,19 +2167,18 @@ _NOV2024_P1 = PaperSpec(
             auto_marks=4,
         ),
         # 1.3 (telescoping product, 3) is a gap — no archetype.
-        # 2.1.1 — the source states a and d in words and prices the sum at 2.
-        # arith_series_sum grades its one answer for 3, so this slot sets the
-        # answer's price (a single answer has no part to cut).
+        # Question 2.1 — one arithmetic series, a and d stated in words: its sum,
+        # then the terms added when it is extended, as a Σ equation (the value
+        # graded, the Σ hand-marked: it has more than one right form).
         PaperSlot(
-            "2.1.1",
-            2,
-            "arithmetic — series sum from a stated first term and difference",
-            problem_id="arith_series_sum",
-            auto_marks=2,
+            "2.1",
+            6,
+            "arithmetic series — its sum, then the added terms in sigma notation",
+            problem_id="arithmetic_series",
+            parts=(PartPick("sum", suffix="1"), PartPick("added_sigma", suffix="2")),
             display="stated",
         ),
-        # The rest of Question 2 is out: 2.1.2 needs sigma-expression
-        # equivalence; 2.2 gives the first-difference sequence, which no
+        # 2.2 is out: it gives the first-difference sequence, which no
         # quadratic-sequence generator accepts as its given.
         #
         # Question 3 — the source is one context (circles whose radii halve) asked
@@ -2432,30 +2431,17 @@ _NOV2023_P1 = PaperSpec(
         ),
         # 1.3 (two bases, exponents matched by prime factors) is a gap.
         #
-        # Question 2.1 — one arithmetic series asked three ways, filled flat as the
-        # 2025 M/J skeleton filled its shared-stem sequence parts: each card has its
-        # own numbers. 2.1.2 is priced at 2 because the source's memo reuses the
-        # term 2.1.1 found; ours computes the sum from a, d and n.
+        # Question 2.1 — one arithmetic series asked three ways, on one stem.
         PaperSlot(
-            "2.1.1",
-            3,
-            "arithmetic sequence — a far term",
-            problem_id="arith_seq_find_term",
-            auto_marks=2,
-        ),
-        PaperSlot(
-            "2.1.2",
-            2,
-            "arithmetic series — the sum of the first n terms",
-            problem_id="arith_series_sum",
-            auto_marks=2,
-        ),
-        PaperSlot(
-            "2.1.3",
-            3,
-            "arithmetic sequence — which term takes a given value",
-            problem_id="arith_seq_find_n",
-            auto_marks=2,
+            "2.1",
+            8,
+            "arithmetic series — a far term, its sum, which term takes a value",
+            problem_id="arithmetic_series",
+            parts=(
+                PartPick("term", suffix="1"),
+                PartPick("sum", suffix="2"),
+                PartPick("which_term", suffix="3"),
+            ),
         ),
         # 2.2 is out, as in 2024: the source gives T₁ and the first differences,
         # which no quadratic-sequence generator takes as its given, and its three

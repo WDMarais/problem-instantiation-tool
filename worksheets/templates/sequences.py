@@ -18,6 +18,8 @@ from content.problems.arithmetic_sequence import next_terms as arith_next_terms
 from content.problems.arithmetic_sequence import (
     nth_term_formula as arith_nth_term_formula,
 )
+from content.problems.arithmetic_series import arithmetic_series
+from content.problems.arithmetic_series import model as arithmetic_series_model
 from content.problems.geometric_sequence import find_missing as geo_find_missing
 from content.problems.geometric_sequence import find_n as geo_find_n
 from content.problems.geometric_sequence import find_term as geo_find_term
@@ -1135,3 +1137,107 @@ register(geo_nth_unlabeled, partial(template_geo_nth_term_formula, labeled=False
 register(arith_find_term_unlabeled, partial(template_arith_find_term, labeled=False))
 register(geo_find_term_unlabeled, partial(template_geo_find_term, labeled=False))
 register(quad_nth_unlabeled, partial(template_quad_nth_term_formula, labeled=False))
+
+
+@registers(arithmetic_series)
+def template_arithmetic_series(
+    params: dict, detail: str = "full", display: str = "terms"
+) -> ProblemCard:
+    """Compound (shared-stem) card for one arithmetic series (see
+    ``content/problems/arithmetic_series.py``). ``display="terms"`` prints its
+    first three terms; ``"stated"`` names a, d and the number of terms in words, so
+    reading them off the terms is no longer part of the item."""
+    if display not in ("terms", "stated"):
+        raise ValueError(f"arithmetic_series has no display {display!r}")
+    m = arithmetic_series_model(params)
+    g = m.givens
+    values = {**g, **m.results(), "display": display}
+    if display == "stated":
+        stem = (
+            rf"An arithmetic series has first term ${g['a']}$, common difference "
+            rf"${values['d']}$ and ${g['k']}$ terms."
+        )
+    else:
+        stem = rf"Given the arithmetic series ${_series_display(list(g['terms']))}$"
+    return ProblemCard(
+        instruction=stem,
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            ARITHMETIC_SERIES_PARTS, arithmetic_series, values, detail
+        ),
+    )
+
+
+def _as_d_line(v: dict) -> str:
+    """Where d comes from: the gap between the printed terms, or the stem."""
+    if v["display"] == "stated":
+        return rf"a = {v['a']},\quad d = {v['d']}"
+    t1, t2 = v["terms"][:2]
+    return rf"d = {_paren(t2)} - {_paren(t1)} = {v['d']}"
+
+
+def _paren(x: int) -> str:
+    return f"({x})" if x < 0 else str(x)
+
+
+def _sum_line(a: int, d: int, k: int) -> str:
+    return rf"S_{{{k}}} = \frac{{{k}}}{{2}}\left[2({a}) + ({k} - 1)({d})\right]"
+
+
+def _arithmetic_series_term(v: dict) -> PartText:
+    a, d, k = v["a"], v["d"], v["k"]
+    return PartText(
+        f"Determine $T_{{{k}}}$.",
+        [
+            _as_d_line(v),
+            rf"T_{{{k}}} = {a} + ({k} - 1)({d})",
+            rf"T_{{{k}}} = {v['T_k']}",
+        ],
+    )
+
+
+def _arithmetic_series_sum(v: dict) -> PartText:
+    a, d, k = v["a"], v["d"], v["k"]
+    ask = (
+        "Calculate the sum of the series."
+        if v["display"] == "stated"
+        else f"Calculate $S_{{{k}}}$."
+    )
+    return PartText(ask, [_sum_line(a, d, k), rf"S_{{{k}}} = {v['S_k']}"])
+
+
+def _arithmetic_series_which_term(v: dict) -> PartText:
+    a, d, value = v["a"], v["d"], v["value"]
+    return PartText(
+        f"Determine the value of $n$ for which $T_n = {value}$.",
+        [
+            rf"T_n = {a} + (n - 1)({d}) = {value}",
+            rf"{_lin_n(d, a - d)} = {value}",
+            rf"n = {v['n_value']}",
+        ],
+    )
+
+
+def _arithmetic_series_added_sigma(v: dict) -> PartText:
+    a, d, k, big_n, s_n = v["a"], v["d"], v["k"], v["N"], v["S_N"]
+    general = _lin_n(d, a - d)
+    return PartText(
+        f"The series is extended to ${big_n}$ terms, and the sum of all ${big_n}$ "
+        f"terms is ${s_n}$. Write down, in sigma notation, an equation for the sum "
+        "of the terms that were added.",
+        [
+            rf"T_n = {a} + (n - 1)({d}) = {general}",
+            rf"{_sum_line(a, d, k)} = {v['S_k']}",
+            rf"S_{{{big_n}}} - S_{{{k}}} = {s_n} - {_paren(v['S_k'])} = {v['added']}",
+            rf"\sum_{{n={k + 1}}}^{{{big_n}}}\left({general}\right) = {v['added']}",
+        ],
+    )
+
+
+ARITHMETIC_SERIES_PARTS = (
+    PartSpec("term", _arithmetic_series_term, default_marks=3),
+    PartSpec("sum", _arithmetic_series_sum, default_marks=2),
+    PartSpec("which_term", _arithmetic_series_which_term, default_marks=3),
+    PartSpec("added_sigma", _arithmetic_series_added_sigma, default_marks=4),
+)
