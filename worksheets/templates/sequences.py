@@ -26,6 +26,12 @@ from content.problems.geometric_sequence import find_term as geo_find_term
 from content.problems.geometric_sequence import from_two_terms as geo_from_two_terms
 from content.problems.geometric_sequence import next_terms as geo_next_terms
 from content.problems.geometric_sequence import nth_term_formula as geo_nth_term_formula
+from content.problems.quad_pattern_from_differences import (
+    model as quad_pattern_from_differences_model,
+)
+from content.problems.quad_pattern_from_differences import (
+    quad_pattern_from_differences,
+)
 from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.quadratic_sequence import (
     consecutive_diff as quad_consecutive_diff,
@@ -1240,4 +1246,71 @@ ARITHMETIC_SERIES_PARTS = (
     PartSpec("sum", _arithmetic_series_sum, default_marks=2),
     PartSpec("which_term", _arithmetic_series_which_term, default_marks=3),
     PartSpec("added_sigma", _arithmetic_series_added_sigma, default_marks=4),
+)
+
+
+@registers(quad_pattern_from_differences)
+def template_quad_pattern_from_differences(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a quadratic pattern printed only through
+    its first differences (``content/problems/quad_pattern_from_differences.py``)."""
+    m = quad_pattern_from_differences_model(params)
+    g = m.givens
+    values = {**g, **m.results()}
+    shown = r";\ ".join(str(f) for f in g["firsts"])
+    return ProblemCard(
+        instruction=rf"A quadratic pattern has first differences ${shown};\ \dots$",
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            QUAD_PATTERN_FROM_DIFFERENCES_PARTS,
+            quad_pattern_from_differences,
+            values,
+            detail,
+        ),
+    )
+
+
+def _lx(x) -> str:
+    """An exact value in LaTeX, bracketed when negative (for substitution)."""
+    s = sympy.latex(sympy.sympify(x))
+    return f"\\left({s}\\right)" if x < 0 else s
+
+
+def _quad_pattern_from_differences_previous(v: dict) -> PartText:
+    f1, s, k = v["f1"], v["s"], v["K"]
+    t1, t2 = v["firsts"][:2]
+    return PartText(
+        f"Given that $T_{{{k}}} = {v['T_K']}$, calculate $T_{{{k - 1}}}$.",
+        [
+            rf"\text{{second difference}} = {_paren(t2)} - {_paren(t1)} = {s}",
+            rf"T_{{{k}}} - T_{{{k - 1}}} = {f1} + ({k - 1} - 1)({s})"
+            rf" = {v['f_into']}",
+            rf"T_{{{k - 1}}} = {v['T_K']} - {_lx(v['f_into'])} = {v['T_prev']}",
+        ],
+    )
+
+
+def _quad_pattern_from_differences_general_term(v: dict) -> PartText:
+    a, b, c, mm = v["a"], v["b"], v["c"], v["m"]
+    lx = sympy.latex
+    return PartText(
+        f"Given that $T_{{{mm}}} = {v['T_m']}$, determine the general term $T_n$.",
+        [
+            rf"2a = {v['s']} \Rightarrow a = {lx(a)}",
+            rf"3a + b = {v['f1']} \Rightarrow 3\left({lx(a)}\right) + b = {v['f1']}"
+            rf" \Rightarrow b = {lx(b)}",
+            rf"T_{{{mm}}} = {_lx(a)}({mm})^2 + {_lx(b)}({mm}) + c = {v['T_m']}"
+            rf" \Rightarrow c = {lx(c)}",
+            rf"T_n = {lx(v['general_term'])}",
+        ],
+    )
+
+
+QUAD_PATTERN_FROM_DIFFERENCES_PARTS = (
+    PartSpec("previous", _quad_pattern_from_differences_previous, default_marks=3),
+    PartSpec(
+        "general_term", _quad_pattern_from_differences_general_term, default_marks=5
+    ),
 )

@@ -61,6 +61,38 @@ def which_term(general_term, value) -> int:
     return int(roots[0])
 
 
+def _whole(x):
+    """An exact value as an int when it is one, else as a SymPy Rational."""
+    x = sympy.Rational(x)
+    return int(x) if x.q == 1 else x
+
+
+def difference_into(f1, s, k):
+    """Tₖ − Tₖ₋₁ for a quadratic pattern whose first differences start at f1 and
+    grow by s: the (k − 1)th first difference, f1 + (k − 2)s."""
+    return f1 + (k - 2) * s
+
+
+def quad_a(s):
+    """2a = s: the second difference is twice the coefficient of n²."""
+    return _whole(sympy.Rational(s, 2))
+
+
+def quad_b(a, f1):
+    """3a + b = T₂ − T₁, the first first difference."""
+    return _whole(f1 - 3 * a)
+
+
+def quad_c(a, b, m, t_m):
+    """c from one known term: a·m² + b·m + c = Tₘ."""
+    return _whole(t_m - a * m**2 - b * m)
+
+
+def quad_general_term(a, b, c) -> sympy.Expr:
+    """Tₙ = an² + bn + c."""
+    return a * n**2 + b * n + c
+
+
 OPS: dict[str, Op] = {
     "common_difference": lambda terms: (common_difference(terms),),
     "arith_term": lambda a, d, k: (arith_term(a, d, k),),
@@ -70,4 +102,11 @@ OPS: dict[str, Op] = {
     "which_term": lambda general_term, value: (which_term(general_term, value),),
     # what is left of one sum when another is taken from it
     "subtract": lambda whole, part: (whole - part,),
+    # the first difference that leads into Tₖ, read off the arithmetic sequence
+    # of first differences
+    "difference_into": lambda f1, s, k: (difference_into(f1, s, k),),
+    "quad_a": lambda s: (quad_a(s),),
+    "quad_b": lambda a, f1: (quad_b(a, f1),),
+    "quad_c": lambda a, b, m, t_m: (quad_c(a, b, m, t_m),),
+    "quad_general_term": lambda a, b, c: (quad_general_term(a, b, c),),
 }

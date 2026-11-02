@@ -371,6 +371,8 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("2.1.1", 2, 1),
         # the Σ equation: its value graded, the Σ itself by hand
         ("2.1.2", 4, 1),
+        ("2.2.1", 3, 2),
+        ("2.2.2", 5, 3),
         ("3.1", 2, 2),
         ("3.2", 4, 3),
         ("3.3", 4, 3),
@@ -410,9 +412,10 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
     # Q2.1 whole (arithmetic_series, 2026-11-02): 96/70 → 100/70; 2.1.2 adds a
-    # graded value, and 2.1.1's substitution is now marked by hand
-    assert sum(rs.slot.marks for rs in asked) == 100
-    assert sum(rs.auto_marks or 0 for rs in asked) == 70
+    # graded value, and 2.1.1's substitution is now marked by hand. Q2.2
+    # (quad_pattern_from_differences, 2026-11-02): 100/70 → 108/75
+    assert sum(rs.slot.marks for rs in asked) == 108
+    assert sum(rs.auto_marks or 0 for rs in asked) == 75
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
