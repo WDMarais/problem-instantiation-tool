@@ -2699,24 +2699,22 @@ _NOV2023_P2 = PaperSpec(
             auto_marks=2,
             stand_in="given",
         ),
-        # Question 4 — flat STAND-INS as in 2024 P2 Q4: the source's two circles
-        # share a tangent, and 4.1, 4.2 (an endpoint from a midpoint), 4.4 and 4.6
-        # (a translation to internal tangency) are out.
+        # Question 4 whole — a COMPOUND built for it (2026-11-02): the small circle
+        # about O, the large one about G(t; 0), the common tangent DF and E its
+        # midpoint, in the source's six parts.
         PaperSlot(
-            "4.3",
-            4,
-            "tangent to a circle at a given point",
-            problem_id="circle_tangent",
-            auto_marks=3,
-            stand_in="given",
-        ),
-        PaperSlot(
-            "4.5",
-            4,
-            "equation of a circle from its centre and a point on it",
-            problem_id="circle_from_graph",
-            auto_marks=3,
-            stand_in="given",
+            "4",
+            20,
+            "two circles — p, F, the common tangent, t, the large circle, k",
+            problem_id="circle_common_tangent",
+            parts=(
+                PartPick("p", 2, "1"),
+                PartPick("f", 3, "2"),
+                PartPick("tangent", 4, "3"),
+                PartPick("t", 3, "4"),
+                PartPick("large_circle", 4, "5"),
+                PartPick("translate", 4, "6"),
+            ),
         ),
         # Question 5.1 is out. trig_given_ratio's reduction part would stand in for
         # 5.1.3, but some of its draws (cos(−θ) with cos θ given) ask nothing the

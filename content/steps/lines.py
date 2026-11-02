@@ -109,6 +109,14 @@ OPS: dict[str, Op] = {
     # where y = mx + c cuts the x-axis, as a point
     "x_intercept": lambda m, c: ((x_intercept(m, c), 0),),
     "y_at": lambda m, c, x: (m * x + c,),
+    # where the line with gradient m through a point meets the x-axis: its x, and
+    # the point (x; 0)
+    "meets_x_axis": lambda m, point: (
+        (x0 := x_intercept(m, intercept(m, point))),
+        (x0, 0),
+    ),
+    # the other end of a segment from its midpoint and one end: 2·mid − end
+    "other_end": lambda mid, end: (2 * mid[0] - end[0], 2 * mid[1] - end[1]),
     # the fourth vertex of a parallelogram, opposite ``corner``: p + q − corner
     "opposite_vertex": lambda corner, p, q: (
         p[0] + q[0] - corner[0],

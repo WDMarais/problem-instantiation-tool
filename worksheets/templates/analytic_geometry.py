@@ -16,6 +16,8 @@ from content.problems.analytic_geometry_triangle import (
     problem as analytic_geometry_triangle,
 )
 from content.problems.angle_between_lines import angle_between_lines
+from content.problems.circle_common_tangent import circle_common_tangent
+from content.problems.circle_common_tangent import model as common_tangent_model
 from content.problems.circle_diameter_tangent import circle_diameter_tangent
 from content.problems.circle_diameter_tangent import model as diameter_tangent_model
 from content.problems.circle_equation import circle_equation
@@ -1613,4 +1615,202 @@ PERP_TANGENTS_PARTS = (
     PartSpec("d", _perp_tangents_d, default_marks=2),
     PartSpec("angle_l", _perp_tangents_angle_l, default_marks=5),
     PartSpec("perp", _perp_tangents_perp, default_marks=3),
+)
+
+
+_ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth"}
+
+
+@dataclass(frozen=True)
+class _CommonTangentValues:
+    """The values the two-circles stem shares with its parts, read from the
+    model."""
+
+    small_r_sq: int
+    d: tuple  # D(p; y_D), where the tangent touches the small circle
+    e: tuple  # E, the midpoint of DF
+    f: tuple  # F, where it touches the large circle
+    g: tuple  # G(t; 0), the large circle's centre
+    large_r_sq: int
+    quadrant: int
+    model: ProblemModel
+
+
+def _common_tangent_values(params: dict) -> _CommonTangentValues:
+    model = common_tangent_model(params)
+    g = model.givens
+    f = model.ask("f")
+    big = model.ask("large_circle").result("large_r_sq")
+    return _CommonTangentValues(
+        small_r_sq=g["small_r_sq"],
+        d=g["D"],
+        e=g["E"],
+        f=(f.result("F_x"), f.result("F_y")),
+        g=model.ask("t").result("G"),
+        large_r_sq=big,
+        quadrant=g["quadrant"],
+        model=model,
+    )
+
+
+def _common_tangent_scene(v: _CommonTangentValues) -> str:
+    """Schematic diagram: the small circle about O, the large one about G, and
+    the common tangent through D, E and F, drawn a little past both points of
+    contact. Points by letter only."""
+    pts = {"O": (0, 0), "D": v.d, "E": v.e, "F": v.f, "G": v.g}
+    pts = {k: (float(x), float(y)) for k, (x, y) in pts.items()}
+    (dx, dy), (fx, fy) = pts["D"], pts["F"]
+    ux, uy = (fx - dx) * 0.3, (fy - dy) * 0.3
+    ends = ((dx - ux, dy - uy), (fx + ux, fy + uy))
+    r, big = (float(sympy.sqrt(n)) for n in (v.small_r_sq, v.large_r_sq))
+    gx = pts["G"][0]
+    xs = [-r, r, gx - big, gx + big, ends[0][0], ends[1][0]]
+    ys = [-r, r, -big, big, ends[0][1], ends[1][1]]
+    padx = (max(xs) - min(xs)) * 0.05
+    pady = (max(ys) - min(ys)) * 0.05
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Circle(0.0, 0.0, r, color=_AG_TRI_COLOR),
+            Circle(gx, 0.0, big, color=_AG_TRI_COLOR),
+            Polyline(points=ends, color=_AG_PERP_COLOR),
+            *(ScenePoint(x, y, label=k) for k, (x, y) in pts.items()),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=456, height=370)
+
+
+@registers(circle_common_tangent)
+def template_circle_common_tangent(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 November P2 Q4: a small circle about
+    the origin, a larger one about G(t; 0) on the x-axis, and a tangent common to
+    both, touching them at D and F. Six parts: p (shown), F from the midpoint E,
+    the tangent, t, the large circle, and the translation to internal tangency.
+    Auto 0+2+2+2+2+2 = 10 of 20; the show-that and the working are
+    hand-marked."""
+    v = _common_tangent_values(params)
+    (ex, ey), dy = v.e, v.d[1]
+    return ProblemCard(
+        instruction=(
+            rf"$O$ is the centre of the circle $x^2 + y^2 = {v.small_r_sq}$, and "
+            r"$G(t;0)$ is the centre of a larger circle. The line $DF$ touches the "
+            rf"smaller circle at $D(p;{dy})$, in the {_ORDINALS[v.quadrant]} "
+            r"quadrant, and the larger circle at $F$. "
+            rf"$E({ex};{ey})$ is the midpoint of $DF$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CIRCLE_COMMON_TANGENT_PARTS, circle_common_tangent, v, detail
+        ),
+        graph_svg=_common_tangent_scene(v),
+    )
+
+
+def _circle_common_tangent_p(v: _CommonTangentValues) -> PartText:
+    p, dy = v.d
+    return PartText(
+        rf"$D$ lies on the smaller circle. Show that $p = {p}$.",
+        [
+            rf"p^2 + {_par(dy)}^2 = {v.small_r_sq} \Rightarrow "
+            rf"p^2 = {v.small_r_sq - dy * dy} \Rightarrow p = \pm {abs(p)}",
+            rf"D \text{{ in the {_ORDINALS[v.quadrant]} quadrant}} "
+            rf"\Rightarrow p = {p}",
+        ],
+    )
+
+
+def _circle_common_tangent_f(v: _CommonTangentValues) -> PartText:
+    (dx, dy), (ex, ey), (fx, fy) = v.d, v.e, v.f
+    return PartText(
+        r"Find the coordinates of $F$.",
+        [
+            rf"\frac{{{dx} + x_F}}{{2}} = {ex} \Rightarrow x_F = {fx};\quad "
+            rf"\frac{{{dy} + y_F}}{{2}} = {ey} \Rightarrow y_F = {fy}",
+            rf"F({fx};{fy})",
+        ],
+    )
+
+
+def _circle_common_tangent_tangent(v: _CommonTangentValues) -> PartText:
+    ask = v.model.ask("tangent")
+    m, c = ask.result("tangent_m"), ask.result("tangent_c")
+    return PartText(
+        r"Determine the equation of $DF$ in the form $y = mx + c$.",
+        [
+            gradient_memo("DE", v.d, v.e) + r"\quad (E \text{ lies on } DF)",
+            intercept_memo(m, v.d),
+            line_memo("DF", m, c),
+        ],
+    )
+
+
+def _circle_common_tangent_t(v: _CommonTangentValues) -> PartText:
+    ask = v.model.ask("t")
+    m_gf, t = ask.result("m_GF"), ask.result("t")
+    fx, fy = v.f
+    return PartText(
+        r"Calculate $t$.",
+        [
+            perpendicular_memo("GF", "DF", v.model.ask("tangent").result("tangent_m"))
+            + r"\quad (\text{tangent} \perp \text{radius})",
+            rf"\frac{{0 - {_par(fy)}}}{{t - {_par(fx)}}} = {sympy.latex(m_gf)} "
+            rf"\Rightarrow t = {t}",
+        ],
+    )
+
+
+def _circle_common_tangent_large_circle(v: _CommonTangentValues) -> PartText:
+    (fx, fy), t = v.f, v.g[0]
+    circle = sympy.expand(v.model.ask("large_circle").result("large_circle"))
+    return PartText(
+        r"Determine the equation of the larger circle in general form.",
+        [
+            rf"R^2 = GF^2 = ({fx} - {_par(t)})^2 + ({fy} - 0)^2 = {v.large_r_sq}",
+            rf"{_shift_sq('x', t)} + y^2 = {v.large_r_sq}",
+            rf"{_general_form_tex(circle)} = 0",
+        ],
+    )
+
+
+def _circle_common_tangent_translate(v: _CommonTangentValues) -> PartText:
+    ask = v.model.ask("translate")
+    r, big = ask.result("r_small"), ask.result("r_large")
+    lo, hi = ask.result("k_left"), ask.result("k_right")
+    t = v.g[0]
+    gap = sympy.simplify(big - r)
+
+    def root(n, value) -> str:  # √n, then its simplest form when that differs
+        shown, simplest = rf"\sqrt{{{n}}}", sympy.latex(value)
+        return shown if simplest == shown else rf"{shown} = {simplest}"
+
+    if gap.is_integer:
+        ks = rf"k = {t} - {gap} = {lo} \text{{ or }} k = {t} + {gap} = {hi}"
+    else:
+        g = sympy.latex(gap)
+        ks = rf"k = {t} - {g} \text{{ or }} k = {t} + {g}"
+    return PartText(
+        r"The smaller circle is moved $k$ units along the $x$-axis until it "
+        r"touches the larger circle from the inside. Find the possible values of "
+        r"$k$.",
+        [
+            rf"r = {root(v.small_r_sq, r)};\quad R = {root(v.large_r_sq, big)}",
+            r"\text{the centre moves to } (k;0)\text{; touching inside: } "
+            rf"|k {_signed(-t)}| = R - r = {sympy.latex(gap)}",
+            ks,
+        ],
+    )
+
+
+CIRCLE_COMMON_TANGENT_PARTS = (
+    PartSpec("p", _circle_common_tangent_p, default_marks=2),
+    PartSpec("f", _circle_common_tangent_f, default_marks=3),
+    PartSpec("tangent", _circle_common_tangent_tangent, default_marks=4),
+    PartSpec("t", _circle_common_tangent_t, default_marks=3),
+    PartSpec("large_circle", _circle_common_tangent_large_circle, default_marks=4),
+    PartSpec("translate", _circle_common_tangent_translate, default_marks=4),
 )
