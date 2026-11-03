@@ -2192,39 +2192,20 @@ _NOV2024_P1 = PaperSpec(
                 PartPick("general_term", suffix="2"),
             ),
         ),
-        #
-        # Question 3 — the source is one context (circles whose radii halve) asked
-        # three ways. The shrinking ratio is now in the library (agreed 2026-09-25),
-        # so these draw r = 1/2, 1/3 or 1/4 half the time and their answers are
-        # rational, as the source's are. They remain STAND-INS for the *context*:
-        # bare sequences rather than one shared stem of circles, so the
-        # radius↔area↔diameter conversions — where the source's extra marks live —
-        # are still not asked.
+        # Question 3 — circles each through the last one's centre, touching it
+        # internally: a radius, the total area, which circle has a given diameter.
+        # The areas' a and r, the sum, the radius D/2, the power and n graded; the
+        # sum's substitution and the equation R(1/2)^(n-1) = D/2 by hand.
         PaperSlot(
-            "3.1",
-            2,
-            "geometric sequence — the kth term",
-            problem_id="geo_seq_find_term",
-            stand_in="context",
-        ),
-        # The 4th mark is the source's area conversion, which this stand-in does
-        # not ask; hand-marked here as the series-formula substitution line.
-        PaperSlot(
-            "3.2",
-            4,
-            "geometric series — sum of the first n terms",
-            problem_id="geo_series_finite",
-            auto_marks=3,
-            stand_in="context",
-        ),
-        # Likewise: the source's 4th mark is the diameter→radius step.
-        PaperSlot(
-            "3.3",
-            4,
-            "geometric sequence — which term takes a given value",
-            problem_id="geo_seq_find_n",
-            auto_marks=3,
-            stand_in="context",
+            "3",
+            10,
+            "circles that halve — a radius, the sum of the areas, which circle",
+            problem_id="shrinking_circles",
+            parts=(
+                PartPick("radius", suffix="1"),
+                PartPick("area_sum", suffix="2"),
+                PartPick("which_circle", suffix="3"),
+            ),
         ),
         # Question 4 — a COMPOUND reuse, and the most interesting slot in the
         # draft: exponential_inverse was wired for 2025 M/J and fills another
