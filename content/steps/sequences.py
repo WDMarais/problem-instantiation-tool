@@ -74,6 +74,21 @@ def arith_sum(a, d, k):
     return total // 2 if isinstance(total, int) else total / 2
 
 
+def terms_for_sum(a, d, total) -> int:
+    """The n with Sₙ = n/2 [2a + (n − 1)d] = total: the quadratic in n has one
+    positive whole root."""
+    roots = sympy.solve(sympy.Eq(n * (2 * a + (n - 1) * d) / 2, total), n)
+    found = [x for x in roots if x.is_integer and x > 0]
+    if len(found) != 1:
+        raise NotATermError(f"S_n = {total} with a = {a}, d = {d} gives n in {roots}")
+    return int(found[0])
+
+
+def linear_sigma(p, q, k) -> int:
+    """Σ from i = 1 to k of (p·i + q), split: p·k(k + 1)/2 + q·k."""
+    return p * k * (k + 1) // 2 + q * k
+
+
 def which_term(general_term, value) -> int:
     """The n with Tₙ = value, for a general term linear in n."""
     roots = sympy.solve(sympy.Eq(general_term, value), n)
@@ -198,6 +213,14 @@ def geo_sum(a, r, k):
     """Sₖ = a(rᵏ − 1)/(r − 1)."""
     r = sympy.Rational(r)
     return _exact(a * (r**k - 1) / (r - 1))
+
+
+def geo_inf(a, r):
+    """S∞ = a/(1 − r), for |r| < 1."""
+    r = sympy.Rational(r)
+    if abs(r) >= 1:
+        raise NotConvergentError(f"r = {r}: no sum to infinity")
+    return _exact(sympy.Rational(a) / (1 - r))
 
 
 def geo_power(a, value):
@@ -333,6 +356,11 @@ OPS: dict[str, Op] = {
     "circle_area": lambda radius: (circle_area(radius),),
     "geo_term": lambda a, r, k: (geo_term(a, r, k),),
     "geo_sum": lambda a, r, k: (geo_sum(a, r, k),),
+    "geo_inf": lambda a, r: (geo_inf(a, r),),
+    # set Sₙ equal to the total and solve the quadratic for the positive n
+    "terms_for_sum": lambda a, d, total: (terms_for_sum(a, d, total),),
+    # split the sum: p times the sum of 1..k, plus q added k times
+    "linear_sigma": lambda p, q, k: (linear_sigma(p, q, k),),
     # equate the general term to the value and divide by a
     "geo_power": lambda a, value: (geo_power(a, value),),
     # read the exponent off as a power of r
