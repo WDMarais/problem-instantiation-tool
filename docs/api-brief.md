@@ -178,7 +178,13 @@ than forty rows of the same thing.
 
 - **Rate:** one request every two seconds, with a burst. At 200 seeds a request that
   is 6000 variants a minute, which is more than enough; if you get a `429`, back off
-  and carry on. Note the `429` body is nginx's own HTML, not JSON.
+  and carry on. Note the `429` body is nginx's own HTML, not JSON. The limit is
+  counted per IP address, not per token, so two people behind one address share it.
+- **Two at a time:** at most two API requests run at once, across everyone who has
+  a token, so run your requests one after another rather than in parallel. A large
+  request may take up to two minutes. A third request while two are running, or any
+  request while the whole box is busy, gets `503` with a short "the box is full"
+  page; wait a little and retry.
 - **The box is small.** The site serves real readers off the same machine. If you want
   to run something heavier than the limit allows, ask — we would rather raise it
   deliberately than have you work around it.
