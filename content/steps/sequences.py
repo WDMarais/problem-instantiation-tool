@@ -225,6 +225,38 @@ def geo_which_term(r, power) -> int:
     return exponent_of(r, power) + 1
 
 
+def geo_mean(before, after):
+    """The positive term between two others: x² = (before)(after)."""
+    square = sympy.Rational(before) * sympy.Rational(after)
+    root = sympy.sqrt(square)
+    if square <= 0 or not root.is_Rational:
+        raise NotAPowerError(f"x² = {square}: no positive rational x")
+    return _whole(root)
+
+
+def times_ratio(term, r):
+    """The next term: multiply by r."""
+    return _exact(sympy.sympify(term) * r)
+
+
+def ratio_from_power(power, p, q):
+    """r from r^(q − p) = power: the real root, positive when the gap is even (the
+    two roots ±r are then both candidates; the drawn sequence's is positive)."""
+    gap = q - p
+    power = sympy.Rational(power)
+    if power == 0 or (power < 0 and gap % 2 == 0):
+        raise NotAPowerError(f"r^{gap} = {power}: no real r")
+    root = sympy.real_root(abs(power), gap) * (-1 if power < 0 else 1)
+    if not root.is_Rational:
+        raise NotAPowerError(f"r^{gap} = {power}: r is not rational")
+    return _whole(root)
+
+
+def first_from_geo_term(k, t_k, r):
+    """a from Tₖ = a·r^(k − 1)."""
+    return _exact(sympy.Rational(t_k) / sympy.Rational(r) ** (k - 1))
+
+
 def geo_general_term(a, r) -> sympy.Expr:
     """Tₙ = a·r^(n − 1)."""
     return sympy.Rational(a) * sympy.Rational(r) ** (n - 1)
@@ -306,6 +338,12 @@ OPS: dict[str, Op] = {
     # read the exponent off as a power of r
     "geo_which_term": lambda r, power: (geo_which_term(r, power),),
     "geo_general_term": lambda a, r: (geo_general_term(a, r),),
+    "geo_mean": lambda before, after: (geo_mean(before, after),),
+    "times_ratio": lambda term, r: (times_ratio(term, r),),
+    # Tq/Tp = r^(q − p): take the root
+    "ratio_from_power": lambda power, p, q: (ratio_from_power(power, p, q),),
+    # divide r^(k − 1) back out of Tₖ
+    "first_from_geo_term": lambda k, t_k, r: (first_from_geo_term(k, t_k, r),),
     # put p = 1, 2, … into the summand to see the series it adds
     "sigma_term": lambda coefficient, base, p: (sigma_term(coefficient, base, p),),
     # equate Sₖ to the total and make rᵏ the subject
