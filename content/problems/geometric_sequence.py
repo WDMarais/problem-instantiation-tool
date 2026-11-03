@@ -19,6 +19,8 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 _n = sympy.Symbol("n")
@@ -245,6 +247,177 @@ from_two_terms = Problem(
         {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "a"},
     ],
 )
+
+
+# ---------------------------------------------------------------------------
+# The problem models: givens as the card prints them, one ask each, moves naming
+# ops in content.steps.sequences. The generators above are unchanged; each model
+# reads its results from the stored params, and the tests replay them.
+# ---------------------------------------------------------------------------
+
+OPS = sequences.OPS
+
+
+def _r_from(p: dict) -> Move:
+    return Move("ratio_of", {"first": "t1", "second": "t2"}, {"r": p["r"]})
+
+
+def _first_three(p: dict) -> dict:
+    a, r = p["a"], p["r"]
+    return {"terms": (a, a * r, a * r * r), "t1": a, "t2": a * r, "a": a}
+
+
+def nth_term_model(p: dict) -> ProblemModel:
+    """Tₙ from the first three terms."""
+    return ProblemModel(
+        problem_id=nth_term_formula.id,
+        givens=_first_three(p),
+        asks=(
+            Ask(
+                "general_term",
+                (
+                    _r_from(p),
+                    Move(
+                        "geo_general_term", {"a": "a", "r": "r"}, {"T_n": p["answer"]}
+                    ),
+                ),
+                answers=("T_n",),
+            ),
+        ),
+    )
+
+
+def find_term_model(p: dict) -> ProblemModel:
+    """Tₖ for the printed k, from the first three terms."""
+    return ProblemModel(
+        problem_id=find_term.id,
+        givens={**_first_three(p), "k": p["n_target"]},
+        asks=(
+            Ask(
+                "term",
+                (
+                    _r_from(p),
+                    Move(
+                        "geo_term", {"a": "a", "r": "r", "k": "k"}, {"T_k": p["answer"]}
+                    ),
+                ),
+                answers=("T_k",),
+            ),
+        ),
+    )
+
+
+def find_missing_model(p: dict) -> ProblemModel:
+    """The positive middle of three consecutive terms: their geometric mean."""
+    return ProblemModel(
+        problem_id=find_missing.id,
+        givens={"before": p["t_before"], "after": p["t_after"]},
+        asks=(
+            Ask(
+                "missing",
+                (
+                    Move(
+                        "geo_mean",
+                        {"before": "before", "after": "after"},
+                        {"x": p["answer"]},
+                    ),
+                ),
+                answers=("x",),
+            ),
+        ),
+    )
+
+
+def find_n_model(p: dict) -> ProblemModel:
+    """Which term takes the printed value: divide by a, read the exponent off."""
+    a = p["a"]
+    return ProblemModel(
+        problem_id=find_n.id,
+        givens={**_first_three(p), "value": p["target"]},
+        asks=(
+            Ask(
+                "which_term",
+                (
+                    _r_from(p),
+                    Move(
+                        "geo_power",
+                        {"a": "a", "value": "value"},
+                        {"power": sequences.geo_power(a, p["target"])},
+                    ),
+                    Move(
+                        "geo_which_term",
+                        {"r": "r", "power": "power"},
+                        {"n_value": p["answer"]},
+                    ),
+                ),
+                answers=("n_value",),
+            ),
+        ),
+    )
+
+
+def next_terms_model(p: dict) -> ProblemModel:
+    """The two terms after the shown ones: r, then multiply by it twice."""
+    shown = p["terms_shown"]
+    return ProblemModel(
+        problem_id=next_terms.id,
+        givens={
+            "terms": tuple(shown),
+            "t1": shown[0],
+            "t2": shown[1],
+            "last": shown[-1],
+        },
+        asks=(
+            Ask(
+                "next_two",
+                (
+                    _r_from(p),
+                    Move(
+                        "times_ratio",
+                        {"term": "last", "r": "r"},
+                        {"next_1": p["next_1"]},
+                    ),
+                    Move(
+                        "times_ratio",
+                        {"term": "next_1", "r": "r"},
+                        {"next_2": p["next_2"]},
+                    ),
+                ),
+                answers=("next_1", "next_2"),
+            ),
+        ),
+    )
+
+
+def from_two_terms_model(p: dict) -> ProblemModel:
+    """a and r from Tₚ and T_q: T_q/Tₚ = r^(q − p), take the root, divide back."""
+    return ProblemModel(
+        problem_id=from_two_terms.id,
+        givens={"p": p["p"], "t_p": p["tp"], "q": p["q"], "t_q": p["tq"]},
+        asks=(
+            Ask(
+                "a_and_r",
+                (
+                    Move(
+                        "ratio_of",
+                        {"first": "t_p", "second": "t_q"},
+                        {"power": sequences.ratio_of(p["tp"], p["tq"])},
+                    ),
+                    Move(
+                        "ratio_from_power",
+                        {"power": "power", "p": "p", "q": "q"},
+                        {"r": p["r"]},
+                    ),
+                    Move(
+                        "first_from_geo_term",
+                        {"k": "p", "t_k": "t_p", "r": "r"},
+                        {"a": p["a"]},
+                    ),
+                ),
+                answers=("r", "a"),
+            ),
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------

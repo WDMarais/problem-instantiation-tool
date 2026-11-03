@@ -10,6 +10,7 @@ from functools import partial
 import sympy
 
 from content.problems import arithmetic_sequence as arith_seq
+from content.problems import geometric_sequence as geo_seq
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.arithmetic_sequence import find_missing as arith_find_missing
 from content.problems.arithmetic_sequence import find_n as arith_find_n
@@ -228,8 +229,9 @@ def template_arith_next_terms(params: dict, detail: str = "full") -> ProblemCard
 def template_geo_nth_term_formula(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
-    a, r = params["a"], params["r"]
-    ans = sympy.latex(params["answer"])
+    m = geo_seq.nth_term_model(params)
+    a, r = m.givens["a"], m.ask("general_term").result("r")
+    ans = sympy.latex(m.ask("general_term").result("T_n"))
     if detail == "full":
         steps = [
             rf"a = {a}, \quad r = {r}",
@@ -243,7 +245,7 @@ def template_geo_nth_term_formula(
         instruction=(
             f"Determine the general term $T_n$ of {_seq_noun('geometric', labeled)}:"
         ),
-        display_math=_seq_display([params["t1"], params["t2"], params["t3"]]),
+        display_math=_seq_display(list(m.givens["terms"])),
         worked_steps=steps,
     )
 
@@ -252,8 +254,9 @@ def template_geo_nth_term_formula(
 def template_geo_find_term(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
-    a, r, nt, ans = params["a"], params["r"], params["n_target"], params["answer"]
-    t1, t2, t3 = a, a * r, a * r * r
+    m = geo_seq.find_term_model(params)
+    a, nt, (t1, t2, t3) = m.givens["a"], m.givens["k"], m.givens["terms"]
+    r, ans = m.ask("term").result("r"), m.ask("term").result("T_k")
     # r and the term are rational on a shrinking sequence, so both go through
     # sympy.latex — "1/2" would print as a slash where the page wants a fraction
     r_l, ans_l = sympy.latex(sympy.sympify(r)), sympy.latex(sympy.sympify(ans))
@@ -699,10 +702,11 @@ def template_arith_from_two_terms(params: dict, detail: str = "full") -> Problem
 
 @registers(geo_from_two_terms)
 def template_geo_from_two_terms(params: dict, detail: str = "full") -> ProblemCard:
-    a, r, p, q = params["a"], params["r"], params["p"], params["q"]
-    tp, tq = params["tp"], params["tq"]
+    m = geo_seq.from_two_terms_model(params)
+    p, q, tp, tq = (m.givens[k] for k in ("p", "q", "t_p", "t_q"))
+    ask = m.ask("a_and_r")
+    a, r, ratio = ask.result("a"), ask.result("r"), ask.result("power")
     gap = q - p
-    ratio = sympy.Rational(tq, tp)
     if detail == "full":
         steps = [
             rf"\frac{{T_{{{q}}}}}{{T_{{{p}}}}} = r^{{{q}-{p}}} "
@@ -724,7 +728,8 @@ def template_geo_from_two_terms(params: dict, detail: str = "full") -> ProblemCa
 
 @registers(geo_find_missing)
 def template_geo_find_missing(params: dict, detail: str = "full") -> ProblemCard:
-    tb, ta, ans = params["t_before"], params["t_after"], params["answer"]
+    m = geo_seq.find_missing_model(params)
+    tb, ta, ans = m.givens["before"], m.givens["after"], m.ask("missing").result("x")
     if detail == "full":
         steps = [
             r"x^2 = T_{k-1} \cdot T_{k+1} \quad (\text{geometric mean})",
@@ -745,12 +750,14 @@ def template_geo_find_missing(params: dict, detail: str = "full") -> ProblemCard
 
 @registers(geo_find_n)
 def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
-    a, r, target, ans = params["a"], params["r"], params["target"], params["answer"]
-    t1, t2, t3 = a, a * r, a * r * r
+    m = geo_seq.find_n_model(params)
+    a, target, (t1, t2, t3) = m.givens["a"], m.givens["value"], m.givens["terms"]
+    ask = m.ask("which_term")
+    r, ans = ask.result("r"), ask.result("n_value")
     # r and the target are rational on a shrinking sequence, so the ratio
     # target/a is a Rational division — floor division silently gave 0 there
     r_l, target_l = sympy.latex(sympy.sympify(r)), sympy.latex(sympy.sympify(target))
-    quotient = sympy.latex(sympy.Rational(target, a))
+    quotient = sympy.latex(ask.result("power"))
     if detail == "full":
         steps = [
             rf"a = {a}, \quad r = {r_l}",
@@ -774,9 +781,9 @@ def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(geo_next_terms)
 def template_geo_next_terms(params: dict, detail: str = "full") -> ProblemCard:
-    r, shown = params["r"], params["terms_shown"]
-    n1, n2 = params["next_1"], params["next_2"]
-    last = shown[-1]
+    m = geo_seq.next_terms_model(params)
+    shown, last, ask = list(m.givens["terms"]), m.givens["last"], m.ask("next_two")
+    r, n1, n2 = ask.result("r"), ask.result("next_1"), ask.result("next_2")
     if detail == "full":
         steps = [
             rf"r = \frac{{{shown[1]}}}{{{shown[0]}}} = {r}",
