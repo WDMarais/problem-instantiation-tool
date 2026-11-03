@@ -39,6 +39,16 @@ class NotAPowerError(ValueError):
     no term of the sequence takes it."""
 
 
+class NotConvergentError(ValueError):
+    """``geo_inf_of_first`` was given a ratio with |r| ≥ 1: the series has no sum
+    to infinity."""
+
+
+class NoUniqueFirstTermError(ValueError):
+    """``solve_first_term`` was given an equation that does not fix the first term
+    to one value."""
+
+
 def common_difference(terms) -> int:
     """d from consecutive terms; every gap must be the same."""
     gaps = {b - a for a, b in zip(terms, terms[1:])}
@@ -209,6 +219,30 @@ def geo_sum_power(a, r, total):
     return _exact(sympy.Rational(total) * (r - 1) / a + 1)
 
 
+first = sympy.Symbol("a")
+
+
+def arith_sum_of_first(d, k) -> sympy.Expr:
+    """Sₖ = k/2 [2a + (k − 1)d] with the first term a unknown, expanded."""
+    return sympy.expand(sympy.Rational(k, 2) * (2 * first + (k - 1) * d))
+
+
+def geo_inf_of_first(r) -> sympy.Expr:
+    """S∞ = a/(1 − r) with the first term a unknown."""
+    r = sympy.Rational(r)
+    if abs(r) >= 1:
+        raise NotConvergentError(f"r = {r}: no sum to infinity")
+    return first / (1 - r)
+
+
+def solve_first_term(left, right, gap):
+    """The a with left = right + gap, both sides linear in a."""
+    found = sympy.solve(sympy.Eq(left, right + gap), first)
+    if len(found) != 1:
+        raise NoUniqueFirstTermError(f"{left} = {right} + {gap}: a is {found}")
+    return _exact(found[0])
+
+
 OPS: dict[str, Op] = {
     "common_difference": lambda terms: (common_difference(terms),),
     "arith_term": lambda a, d, k: (arith_term(a, d, k),),
@@ -248,4 +282,9 @@ OPS: dict[str, Op] = {
     "geo_sum_power": lambda a, r, total: (geo_sum_power(a, r, total),),
     # read the exponent off as a power of r
     "exponent_of": lambda r, power: (exponent_of(r, power),),
+    # a sum written in terms of the unknown first term
+    "arith_sum_of_first": lambda d, k: (arith_sum_of_first(d, k),),
+    "geo_inf_of_first": lambda r: (geo_inf_of_first(r),),
+    # set one sum equal to the other plus the gap and solve for a
+    "solve_first_term": lambda left, right, gap: (solve_first_term(left, right, gap),),
 }

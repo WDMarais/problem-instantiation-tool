@@ -84,6 +84,7 @@ from content.problems.linear_equations import (
     linear_rational,
     simultaneous_2x2,
 )
+from content.problems.linked_series_first_term import linked_series_first_term
 from content.problems.monic_factorise import problem as monic_factorise
 from content.problems.motion_calculus import motion_calculus
 from content.problems.nonlinear_simultaneous import (
@@ -3188,4 +3189,36 @@ def geo_sigma_upper_limit_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"no whole k makes the sum {total}")
     elif k < 6:
         reasons.append(f"k = {k} terms can be added by hand")
+    return reasons
+
+
+@in_scope_of(linked_series_first_term)
+def linked_series_first_term_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a geometric ratio r, an arithmetic difference d, a number of
+    terms N and a gap, with S_N = S∞ + gap for a shared first term a. The tutee
+    writes both sums in a and solves. In scope when the geometric series has a sum
+    to infinity, the arithmetic sequence moves, N is too many terms to add by
+    hand, and one whole a ≠ 0 fits — checked independently of the generator, by
+    adding the arithmetic terms one at a time."""
+    p = instance.params
+    reasons: list[str] = []
+    r, d, big_n, gap = sympy.Rational(p["r"]), p["d"], p["N"], p["gap"]
+    if not 0 < abs(r) < 1:
+        reasons.append(f"r = {r} has no sum to infinity")
+    if d == 0:
+        reasons.append("d = 0: the arithmetic sequence is constant")
+    if big_n < 10:
+        reasons.append(f"N = {big_n} terms can be added by hand")
+    if reasons:
+        return reasons
+    # S_N = N·a + (sum of (i − 1)d), S∞ = a/(1 − r)
+    rest = sum((i - 1) * d for i in range(1, big_n + 1))
+    coefficient = big_n - 1 / (1 - r)
+    if coefficient == 0:
+        return ["the a terms cancel: a is not fixed"]
+    a = (gap - rest) / coefficient
+    if not a.is_integer:
+        reasons.append(f"a = {a} is not a whole number")
+    elif a == 0:
+        reasons.append("a = 0: the geometric sequence is all zeros")
     return reasons

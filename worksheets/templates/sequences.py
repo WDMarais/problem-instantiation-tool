@@ -30,6 +30,10 @@ from content.problems.geometric_sequence import find_term as geo_find_term
 from content.problems.geometric_sequence import from_two_terms as geo_from_two_terms
 from content.problems.geometric_sequence import next_terms as geo_next_terms
 from content.problems.geometric_sequence import nth_term_formula as geo_nth_term_formula
+from content.problems.linked_series_first_term import linked_series_first_term
+from content.problems.linked_series_first_term import (
+    model as linked_series_first_term_model,
+)
 from content.problems.quad_pattern_from_differences import (
     model as quad_pattern_from_differences_model,
 )
@@ -66,6 +70,7 @@ from content.problems.series import sigma_evaluate as arith_series_sigma
 from content.problems.shrinking_circles import model as shrinking_circles_model
 from content.problems.shrinking_circles import shrinking_circles
 from content.problems.slow_clock_series import FRACTIONS, slow_clock_series
+from content.steps.sequences import first as sequences_first
 from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import (
     ProblemCard,
@@ -1545,3 +1550,51 @@ GEO_SIGMA_UPPER_LIMIT_PARTS = (
     PartSpec("general_term", _geo_sigma_upper_limit_general_term, default_marks=1),
     PartSpec("sigma_limit", _geo_sigma_upper_limit_sigma_limit, default_marks=4),
 )
+
+
+@registers(linked_series_first_term)
+def template_linked_series_first_term(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Card for an arithmetic and a geometric sequence with one unknown first term
+    (``content/problems/linked_series_first_term.py``)."""
+    m = linked_series_first_term_model(params)
+    v = {**m.givens, **m.results()}
+    lx = sympy.latex
+    r, d, big_n, gap = v["r"], v["d"], v["N"], v["gap"]
+    if gap > 0:
+        relation = f"${gap}$ more than"
+    elif gap < 0:
+        relation = f"${-gap}$ less than"
+    else:
+        relation = "equal to"
+    s_n, s_inf = v["S_N"], v["S_inf"]
+    k = s_inf.coeff(sequences_first)
+    c = s_n.subs(sequences_first, 0)
+    clear = sympy.denom(k)
+    lhs = sympy.expand(clear * s_n)
+    rhs = sympy.expand(clear * (s_inf + gap))
+    steps = [
+        rf"S_{{{big_n}}} = \frac{{{big_n}}}{{2}}\left[2a + {big_n - 1}({d})\right]"
+        rf" = {lx(s_n)}",
+        rf"S_\infty = \frac{{a}}{{1 - \left({lx(r)}\right)}} = {lx(s_inf)}",
+        rf"{lx(s_n)} = {lx(s_inf)} {'+' if gap >= 0 else '-'} {abs(gap)}",
+    ]
+    if clear != 1:
+        steps.append(rf"{lx(lhs)} = {lx(rhs)}")
+    steps += [
+        rf"{lx(sympy.expand(clear * (big_n - k)) * sequences_first)}"
+        rf" = {lx(clear * (gap - c))}",
+        rf"a = {v['a']}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "Two sequences start with the same number, $a$. One is geometric, "
+            f"with common ratio ${lx(r)}$; the other is arithmetic, with common "
+            f"difference ${d}$. The first {big_n} terms of the arithmetic sequence "
+            f"add up to {relation} the sum to infinity of the geometric sequence. "
+            "Find $a$."
+        ),
+        display_math="",
+        worked_steps=steps,
+    )
