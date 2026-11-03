@@ -26,6 +26,8 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 _n = sympy.Symbol("n")
@@ -213,6 +215,169 @@ from_two_terms = Problem(
         {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "a"},
     ],
 )
+
+
+# ---------------------------------------------------------------------------
+# The problem models: givens as the card prints them, one ask each, moves naming
+# ops in content.steps.sequences. The generators above are unchanged; each model
+# reads its results from the stored params, and the tests replay them.
+# ---------------------------------------------------------------------------
+
+OPS = sequences.OPS
+
+
+def _d_from(p: dict) -> Move:
+    return Move("common_difference", {"terms": "terms"}, {"d": p["d"]})
+
+
+def _three(p: dict) -> tuple:
+    a, d = p["a"], p["d"]
+    return (a, a + d, a + 2 * d)
+
+
+def nth_term_model(p: dict) -> ProblemModel:
+    """Tₙ from the first three terms."""
+    return ProblemModel(
+        problem_id=nth_term_formula.id,
+        givens={"terms": _three(p), "a": p["a"]},
+        asks=(
+            Ask(
+                "general_term",
+                (
+                    _d_from(p),
+                    Move(
+                        "arith_general_term", {"a": "a", "d": "d"}, {"T_n": p["answer"]}
+                    ),
+                ),
+                answers=("T_n",),
+            ),
+        ),
+    )
+
+
+def find_term_model(p: dict) -> ProblemModel:
+    """Tₖ for the printed k, from the first three terms."""
+    return ProblemModel(
+        problem_id=find_term.id,
+        givens={"terms": _three(p), "a": p["a"], "k": p["n_target"]},
+        asks=(
+            Ask(
+                "term",
+                (
+                    _d_from(p),
+                    Move(
+                        "arith_term",
+                        {"a": "a", "d": "d", "k": "k"},
+                        {"T_k": p["answer"]},
+                    ),
+                ),
+                answers=("T_k",),
+            ),
+        ),
+    )
+
+
+def find_n_model(p: dict) -> ProblemModel:
+    """Which term takes the printed value: Tₙ written out, set equal, solved."""
+    a, d = p["a"], p["d"]
+    return ProblemModel(
+        problem_id=find_n.id,
+        givens={"terms": _three(p), "a": a, "value": p["target"]},
+        asks=(
+            Ask(
+                "which_term",
+                (
+                    _d_from(p),
+                    Move(
+                        "arith_general_term",
+                        {"a": "a", "d": "d"},
+                        {"general_term": sequences.arith_general_term(a, d)},
+                    ),
+                    Move(
+                        "which_term",
+                        {"general_term": "general_term", "value": "value"},
+                        {"n_value": p["answer"]},
+                    ),
+                ),
+                answers=("n_value",),
+            ),
+        ),
+    )
+
+
+def find_missing_model(p: dict) -> ProblemModel:
+    """The middle of three consecutive terms, as the mean of its neighbours."""
+    return ProblemModel(
+        problem_id=find_missing.id,
+        givens={"before": p["t_before"], "after": p["t_after"]},
+        asks=(
+            Ask(
+                "missing",
+                (
+                    Move(
+                        "arith_mean",
+                        {"before": "before", "after": "after"},
+                        {"x": p["answer"]},
+                    ),
+                ),
+                answers=("x",),
+            ),
+        ),
+    )
+
+
+def next_terms_model(p: dict) -> ProblemModel:
+    """The two terms after the shown ones: d, then add it twice."""
+    shown = p["terms_shown"]
+    return ProblemModel(
+        problem_id=next_terms.id,
+        givens={"terms": tuple(shown), "last": shown[-1]},
+        asks=(
+            Ask(
+                "next_two",
+                (
+                    _d_from(p),
+                    Move(
+                        "add_difference",
+                        {"term": "last", "d": "d"},
+                        {"next_1": p["next_1"]},
+                    ),
+                    Move(
+                        "add_difference",
+                        {"term": "next_1", "d": "d"},
+                        {"next_2": p["next_2"]},
+                    ),
+                ),
+                answers=("next_1", "next_2"),
+            ),
+        ),
+    )
+
+
+def from_two_terms_model(p: dict) -> ProblemModel:
+    """a and d from Tₚ and T_q: subtract the two equations for d, then put d back."""
+    return ProblemModel(
+        problem_id=from_two_terms.id,
+        givens={"p": p["p"], "t_p": p["tp"], "q": p["q"], "t_q": p["tq"]},
+        asks=(
+            Ask(
+                "a_and_d",
+                (
+                    Move(
+                        "difference_from_two_terms",
+                        {"p": "p", "t_p": "t_p", "q": "q", "t_q": "t_q"},
+                        {"d": p["d"]},
+                    ),
+                    Move(
+                        "first_from_term",
+                        {"k": "p", "t_k": "t_p", "d": "d"},
+                        {"a": p["a"]},
+                    ),
+                ),
+                answers=("d", "a"),
+            ),
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------
