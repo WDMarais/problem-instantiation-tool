@@ -11,6 +11,7 @@ import sympy
 
 from content.problems import arithmetic_sequence as arith_seq
 from content.problems import geometric_sequence as geo_seq
+from content.problems import series as series_fam
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.arithmetic_sequence import find_missing as arith_find_missing
 from content.problems.arithmetic_sequence import find_n as arith_find_n
@@ -588,8 +589,9 @@ def template_arith_series_sum(
     a and d off the terms is then no longer part of the item."""
     if display not in ("terms", "stated"):
         raise ValueError(f"arith_series_sum has no display {display!r}")
-    a, d, n, ans = params["a"], params["d"], params["n"], params["answer"]
-    t1, t2, t3 = a, a + d, a + 2 * d
+    m = series_fam.arith_sum_model(params)
+    a, n, (t1, t2, t3) = m.givens["a"], m.givens["k"], m.givens["terms"]
+    d, ans = m.ask("sum").result("d"), m.ask("sum").result("S_k")
     if detail == "full":
         steps = [
             rf"a = {a}, \quad d = {d}, \quad n = {n}",
@@ -622,8 +624,9 @@ def template_arith_series_sum(
 
 @registers(geometric_series_finite)
 def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCard:
-    a, r, n, ans = params["a"], params["r"], params["n"], params["answer"]
-    t1, t2, t3 = a, a * r, a * r * r
+    m = series_fam.geo_finite_model(params)
+    a, n, (t1, t2, t3) = m.givens["a"], m.givens["k"], m.givens["terms"]
+    r, ans = m.ask("sum").result("r"), m.ask("sum").result("S_k")
     # both are rational on a shrinking series (see _gen_geo_series_finite)
     r_l, ans_l = sympy.latex(sympy.sympify(r)), sympy.latex(sympy.sympify(ans))
     if detail == "full":
@@ -650,9 +653,10 @@ def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCar
 
 @registers(geometric_series_infinite)
 def template_geo_series_infinite(params: dict, detail: str = "full") -> ProblemCard:
-    a, r, ans = params["a"], params["r"], params["answer"]
+    m = series_fam.geo_infinite_model(params)
+    a, (t1, t2, t3), ask = m.givens["a"], m.givens["terms"], m.ask("sum_to_infinity")
+    r, ans = ask.result("r"), ask.result("S_inf")
     r_l, ans_l, abs_r_l = sympy.latex(r), sympy.latex(ans), sympy.latex(abs(r))
-    t1, t2, t3 = a, a * r, a * r * r
     if detail == "full":
         steps = [
             rf"a = {a}, \quad r = {r_l}",
@@ -801,7 +805,9 @@ def template_geo_next_terms(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(arith_series_find_n)
 def template_arith_series_find_n(params: dict, detail: str = "full") -> ProblemCard:
-    a, d, sn, ans = params["a"], params["d"], params["sn"], params["answer"]
+    m = series_fam.find_n_model(params)
+    a, sn = m.givens["a"], m.givens["total"]
+    d, ans = m.ask("terms").result("d"), m.ask("terms").result("n_value")
     if detail == "full":
         steps = [
             rf"a = {a}, \quad d = {d}",
@@ -823,7 +829,9 @@ def template_arith_series_find_n(params: dict, detail: str = "full") -> ProblemC
 
 @registers(arith_series_sigma)
 def template_arith_series_sigma(params: dict, detail: str = "full") -> ProblemCard:
-    p, q, n, ans = params["p"], params["q"], params["n"], params["answer"]
+    m = series_fam.sigma_model(params)
+    p, q, n = m.givens["p"], m.givens["q"], m.givens["k"]
+    ans = m.ask("sigma").result("value")
     term = rf"{p}k {'+' if q >= 0 else '-'} {abs(q)}" if q else rf"{p}k"
     sigma = rf"\sum_{{k=1}}^{{{n}}}\left({term}\right)"
     if detail == "full":

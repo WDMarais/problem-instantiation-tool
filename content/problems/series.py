@@ -22,6 +22,8 @@ import random
 import sympy
 
 from content.problems.geometric_sequence import _shrinking_term
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 _A_RANGE = [a for a in range(-6, 7) if a != 0]
@@ -197,6 +199,100 @@ sigma_evaluate = Problem(
 # ---------------------------------------------------------------------------
 # Demo
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# The problem models: givens as the card prints them, one ask each, moves naming
+# ops in content.steps.sequences. The generators above are unchanged; each model
+# reads its results from the stored params, and the tests replay them.
+# ---------------------------------------------------------------------------
+
+OPS = sequences.OPS
+
+
+def _one(problem: Problem, givens: dict, key: str, moves: tuple, answer: str):
+    return ProblemModel(
+        problem_id=problem.id,
+        givens=givens,
+        asks=(Ask(key, moves, answers=(answer,)),),
+    )
+
+
+def arith_sum_model(p: dict) -> ProblemModel:
+    """Sₙ from the first three terms (or a and d in words: the same numbers)."""
+    a, d = p["a"], p["d"]
+    return _one(
+        arithmetic_series_sum,
+        {"terms": (a, a + d, a + 2 * d), "a": a, "k": p["n"]},
+        "sum",
+        (
+            Move("common_difference", {"terms": "terms"}, {"d": d}),
+            Move("arith_sum", {"a": "a", "d": "d", "k": "k"}, {"S_k": p["answer"]}),
+        ),
+        "S_k",
+    )
+
+
+def _geo_givens(p: dict) -> dict:
+    a, r = p["a"], p["r"]
+    return {"terms": (a, a * r, a * r * r), "t1": a, "t2": a * r, "a": a}
+
+
+def geo_finite_model(p: dict) -> ProblemModel:
+    """Sₙ of a geometric series from its first three terms."""
+    return _one(
+        geometric_series_finite,
+        {**_geo_givens(p), "k": p["n"]},
+        "sum",
+        (
+            Move("ratio_of", {"first": "t1", "second": "t2"}, {"r": p["r"]}),
+            Move("geo_sum", {"a": "a", "r": "r", "k": "k"}, {"S_k": p["answer"]}),
+        ),
+        "S_k",
+    )
+
+
+def geo_infinite_model(p: dict) -> ProblemModel:
+    """S∞ from the first three terms: r, then a/(1 − r)."""
+    return _one(
+        geometric_series_infinite,
+        _geo_givens(p),
+        "sum_to_infinity",
+        (
+            Move("ratio_of", {"first": "t1", "second": "t2"}, {"r": p["r"]}),
+            Move("geo_inf", {"a": "a", "r": "r"}, {"S_inf": p["answer"]}),
+        ),
+        "S_inf",
+    )
+
+
+def find_n_model(p: dict) -> ProblemModel:
+    """n from Sₙ: d from the terms, then the quadratic in n."""
+    return _one(
+        find_n_from_sum,
+        {"terms": (p["t1"], p["t2"], p["t3"]), "a": p["a"], "total": p["sn"]},
+        "terms",
+        (
+            Move("common_difference", {"terms": "terms"}, {"d": p["d"]}),
+            Move(
+                "terms_for_sum",
+                {"a": "a", "d": "d", "total": "total"},
+                {"n_value": p["answer"]},
+            ),
+        ),
+        "n_value",
+    )
+
+
+def sigma_model(p: dict) -> ProblemModel:
+    """Σ (p·k + q) from 1 to n, split into p·Σk + Σq."""
+    return _one(
+        sigma_evaluate,
+        {"p": p["p"], "q": p["q"], "k": p["n"]},
+        "sigma",
+        (Move("linear_sigma", {"p": "p", "q": "q", "k": "k"}, {"value": p["answer"]}),),
+        "value",
+    )
+
 
 if __name__ == "__main__":
     from problem_instantiation_tool.engine import Engine
