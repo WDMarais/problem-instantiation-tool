@@ -59,6 +59,8 @@ from content.problems.series import (
 )
 from content.problems.series import find_n_from_sum as arith_series_find_n
 from content.problems.series import sigma_evaluate as arith_series_sigma
+from content.problems.shrinking_circles import model as shrinking_circles_model
+from content.problems.shrinking_circles import shrinking_circles
 from content.problems.slow_clock_series import FRACTIONS, slow_clock_series
 from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import (
@@ -1390,4 +1392,87 @@ QUAD_PATTERN_SHOW_PARTS = (
     PartSpec("show_term", _quad_pattern_show_show_term, default_marks=2),
     PartSpec("show_general", _quad_pattern_show_show_general, default_marks=3),
     PartSpec("show_monotone", _quad_pattern_show_show_monotone, default_marks=3),
+)
+
+
+@registers(shrinking_circles)
+def template_shrinking_circles(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for circles that halve
+    (``content/problems/shrinking_circles.py``)."""
+    m = shrinking_circles_model(params)
+    values = {**m.givens, **m.results()}
+    return ProblemCard(
+        instruction=(
+            f"Circle 1 has a radius of {m.givens['R']} cm. Circle 2 is drawn inside "
+            "it, passing through its centre and touching it internally. Circle 3 is "
+            "drawn the same way inside circle 2, and so on."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            SHRINKING_CIRCLES_PARTS, shrinking_circles, values, detail
+        ),
+    )
+
+
+_HALF = r"\left(\frac{1}{2}\right)"
+
+
+def _halved(whole, half) -> str:
+    """``\frac{6}{2} = 3``, or just ``\frac{9}{2}`` when halving leaves it as is."""
+    frac = rf"\frac{{{whole}}}{{2}}"
+    return frac if half != int(half) else f"{frac} = {half}"
+
+
+def _shrinking_circles_radius(v: dict) -> PartText:
+    big_r, k = v["R"], v["k"]
+    lx = sympy.latex
+    return PartText(
+        f"What is the radius of circle {k}?",
+        [
+            rf"r_2 = {_halved(big_r, v['r_2'])}"
+            r" \text{ (its diameter is circle 1's radius)}",
+            rf"r = {lx(v['ratio'])}",
+            rf"r_{{{k}}} = {big_r}{_HALF}^{{{k - 1}}} = {lx(v['r_k'])}\text{{ cm}}",
+        ],
+    )
+
+
+def _shrinking_circles_area_sum(v: dict) -> PartText:
+    n_circles = v["N"]
+    lx = sympy.latex
+    third = sympy.pi * (sympy.Rational(v["r_2"]) / 2) ** 2
+    a1, q = v["area_1"], v["area_ratio"]
+    return PartText(
+        f"Find the total area of the first {n_circles} circles.",
+        [
+            rf"\text{{areas: }} {lx(a1)};\ {lx(v['area_2'])};\ {lx(third)};\ \ldots",
+            rf"a = {lx(a1)},\ r = {_HALF}^2 = {lx(q)}"
+            r" \text{ (each radius is half the last)}",
+            rf"S_{{{n_circles}}} = \frac{{{lx(a1)}\left(\left({lx(q)}\right)"
+            rf"^{{{n_circles}}} - 1\right)}}{{{lx(q)} - 1}}",
+            rf"= {lx(v['S_N'])} \approx "
+            rf"{_dp2tex(_half_up(float(v['S_N'].evalf(30)), 2))}\text{{ cm}}^2",
+        ],
+    )
+
+
+def _shrinking_circles_which_circle(v: dict) -> PartText:
+    lx = sympy.latex
+    power, n_c = v["power"], v["circle_n"]
+    return PartText(
+        f"Which circle's diameter is ${lx(v['D'])}$ cm?",
+        [
+            rf"r = \frac{{1}}{{2}} \times {lx(v['D'])} = {lx(v['r_target'])}",
+            rf"{v['R']}{_HALF}^{{n - 1}} = {lx(v['r_target'])}",
+            rf"{_HALF}^{{n - 1}} = {lx(power)} = {_HALF}^{{{n_c - 1}}}",
+            rf"n - 1 = {n_c - 1} \Rightarrow n = {n_c}\text{{: circle {n_c}}}",
+        ],
+    )
+
+
+SHRINKING_CIRCLES_PARTS = (
+    PartSpec("radius", _shrinking_circles_radius, default_marks=2),
+    PartSpec("area_sum", _shrinking_circles_area_sum, default_marks=4),
+    PartSpec("which_circle", _shrinking_circles_which_circle, default_marks=4),
 )

@@ -34,6 +34,11 @@ class NotLinearError(ValueError):
     """``boundary_n`` was given a derivative that is not linear in n."""
 
 
+class NotAPowerError(ValueError):
+    """``geo_which_term`` was given a value that is no whole power of the ratio:
+    no term of the sequence takes it."""
+
+
 def common_difference(terms) -> int:
     """d from consecutive terms; every gap must be the same."""
     gaps = {b - a for a, b in zip(terms, terms[1:])}
@@ -125,6 +130,64 @@ def quad_general_term(a, b, c) -> sympy.Expr:
     return a * n**2 + b * n + c
 
 
+def inner_radius(radius):
+    """The radius of a circle drawn through another's centre and touching it
+    internally: its diameter is the other's radius."""
+    return _whole(sympy.Rational(radius) / 2)
+
+
+def radius_from_diameter(diameter):
+    """r = d/2."""
+    return _whole(sympy.Rational(diameter) / 2)
+
+
+def ratio_of(first, second):
+    """r = T₂/T₁."""
+    return _exact(sympy.sympify(second) / first)
+
+
+def circle_area(radius) -> sympy.Expr:
+    """A = πr²."""
+    return sympy.pi * sympy.Rational(radius) ** 2
+
+
+def _exact(x):
+    """An exact value as an int or Rational when it is one, else simplified."""
+    x = sympy.simplify(x)
+    return _whole(x) if x.is_Rational else x
+
+
+def geo_term(a, r, k):
+    """Tₖ = a·r^(k − 1)."""
+    return _exact(a * sympy.Rational(r) ** (k - 1))
+
+
+def geo_sum(a, r, k):
+    """Sₖ = a(rᵏ − 1)/(r − 1)."""
+    r = sympy.Rational(r)
+    return _exact(a * (r**k - 1) / (r - 1))
+
+
+def geo_power(a, value):
+    """r^(n − 1) = Tₙ/a: the value divided by the first term."""
+    return _exact(sympy.sympify(value) / a)
+
+
+def geo_which_term(r, power) -> int:
+    """The n with r^(n − 1) = power."""
+    r, power = sympy.Rational(r), sympy.Rational(power)
+    if power == 0 or abs(r) in (0, 1):
+        raise NotAPowerError(f"({r})^(n - 1) = {power}: no single whole n")
+    k = 0
+    value = sympy.Integer(1)
+    while abs(value) > abs(power) if abs(r) < 1 else abs(value) < abs(power):
+        value *= r
+        k += 1
+    if value != power:
+        raise NotAPowerError(f"({r})^(n - 1) = {power} has no whole n")
+    return k + 1
+
+
 OPS: dict[str, Op] = {
     "common_difference": lambda terms: (common_difference(terms),),
     "arith_term": lambda a, d, k: (arith_term(a, d, k),),
@@ -146,4 +209,15 @@ OPS: dict[str, Op] = {
     "derivative_n": lambda general_term: (derivative_n(general_term),),
     # where Tₙ′ changes sign: past it the pattern only rises (or only falls)
     "boundary_n": lambda derivative: (boundary_n(derivative),),
+    # each circle passes through the last one's centre and touches it inside
+    "inner_radius": lambda radius: (inner_radius(radius),),
+    "radius_from_diameter": lambda diameter: (radius_from_diameter(diameter),),
+    "ratio_of": lambda first, second: (ratio_of(first, second),),
+    "circle_area": lambda radius: (circle_area(radius),),
+    "geo_term": lambda a, r, k: (geo_term(a, r, k),),
+    "geo_sum": lambda a, r, k: (geo_sum(a, r, k),),
+    # equate the general term to the value and divide by a
+    "geo_power": lambda a, value: (geo_power(a, value),),
+    # read the exponent off as a power of r
+    "geo_which_term": lambda r, power: (geo_which_term(r, power),),
 }
