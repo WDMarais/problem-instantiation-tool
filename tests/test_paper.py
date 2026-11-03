@@ -495,6 +495,7 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("3.1.1", 1, 1),
         # a geometric Σ solved for k; its Sₖ substitution is hand-marked
         ("3.1.2", 4, 3),
+        ("3.2", 5, 3),
         ("6.1.1", 3, 3),
         ("6.1.2", 2, 2),
         ("6.2.1", 2, 2),
@@ -522,9 +523,10 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     asked = [rs for rs in rendered if not rs.is_stem]
     # Q2.1 on one stem (arithmetic_series, 2026-11-02): 2.1.2's substitution is
     # now hand-marked, 59 → 58. Q2.2 (quad_pattern_show, 2026-11-02): 72/58 → 80/61.
-    # Q3.1 (geo_sigma_upper_limit, 2026-11-03): 80/61 → 84/64
-    assert sum(rs.slot.marks for rs in asked) == 84
-    assert sum(rs.auto_marks or 0 for rs in asked) == 64
+    # Q3.1 (geo_sigma_upper_limit, 2026-11-03): 80/61 → 84/64.
+    # Q3.2 (linked_series_first_term, 2026-11-03): 84/64 → 89/67
+    assert sum(rs.slot.marks for rs in asked) == 89
+    assert sum(rs.auto_marks or 0 for rs in asked) == 67
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

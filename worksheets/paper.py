@@ -2451,8 +2451,7 @@ _NOV2023_P1 = PaperSpec(
             ),
         ),
         #
-        # Question 3. 3.2 (an arithmetic and a geometric series sharing an
-        # unknown first term) is a gap.
+        # Question 3, whole.
         PaperSlot(
             "3.1",
             5,
@@ -2462,6 +2461,14 @@ _NOV2023_P1 = PaperSpec(
                 PartPick("general_term", 1, "1"),
                 PartPick("sigma_limit", 4, "2"),
             ),
+        ),
+        # S_N, S∞ and a graded; the equation and its cleared form by hand
+        PaperSlot(
+            "3.2",
+            5,
+            "arithmetic and geometric sequences with one first term — find it",
+            problem_id="linked_series_first_term",
+            auto_marks=3,
         ),
         # Question 4 is wholly out: f = b^x − c is given on a restricted domain and
         # asked for its asymptote, x-intercept, a line through its intercepts, a
