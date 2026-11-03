@@ -173,19 +173,40 @@ def geo_power(a, value):
     return _exact(sympy.sympify(value) / a)
 
 
-def geo_which_term(r, power) -> int:
-    """The n with r^(n − 1) = power."""
+def exponent_of(r, power) -> int:
+    """The whole k ≥ 0 with rᵏ = power, read off by walking the powers of r."""
     r, power = sympy.Rational(r), sympy.Rational(power)
     if power == 0 or abs(r) in (0, 1):
-        raise NotAPowerError(f"({r})^(n - 1) = {power}: no single whole n")
+        raise NotAPowerError(f"({r})^k = {power}: no single whole k")
     k = 0
     value = sympy.Integer(1)
     while abs(value) > abs(power) if abs(r) < 1 else abs(value) < abs(power):
         value *= r
         k += 1
     if value != power:
-        raise NotAPowerError(f"({r})^(n - 1) = {power} has no whole n")
-    return k + 1
+        raise NotAPowerError(f"({r})^k = {power} has no whole k")
+    return k
+
+
+def geo_which_term(r, power) -> int:
+    """The n with r^(n − 1) = power."""
+    return exponent_of(r, power) + 1
+
+
+def geo_general_term(a, r) -> sympy.Expr:
+    """Tₙ = a·r^(n − 1)."""
+    return sympy.Rational(a) * sympy.Rational(r) ** (n - 1)
+
+
+def sigma_term(coefficient, base, p):
+    """The term of Σ c·baseᵖ at one value of p."""
+    return _exact(sympy.Rational(coefficient) * sympy.Rational(base) ** p)
+
+
+def geo_sum_power(a, r, total):
+    """rᵏ from Sₖ = a(rᵏ − 1)/(r − 1) = total: rᵏ = total(r − 1)/a + 1."""
+    r = sympy.Rational(r)
+    return _exact(sympy.Rational(total) * (r - 1) / a + 1)
 
 
 OPS: dict[str, Op] = {
@@ -220,4 +241,11 @@ OPS: dict[str, Op] = {
     "geo_power": lambda a, value: (geo_power(a, value),),
     # read the exponent off as a power of r
     "geo_which_term": lambda r, power: (geo_which_term(r, power),),
+    "geo_general_term": lambda a, r: (geo_general_term(a, r),),
+    # put p = 1, 2, … into the summand to see the series it adds
+    "sigma_term": lambda coefficient, base, p: (sigma_term(coefficient, base, p),),
+    # equate Sₖ to the total and make rᵏ the subject
+    "geo_sum_power": lambda a, r, total: (geo_sum_power(a, r, total),),
+    # read the exponent off as a power of r
+    "exponent_of": lambda r, power: (exponent_of(r, power),),
 }

@@ -2451,15 +2451,17 @@ _NOV2023_P1 = PaperSpec(
             ),
         ),
         #
-        # Question 3. 3.1.1 is a single answer priced at 1 (the card grades 2).
-        # 3.1.2 (a geometric Σ solved for its upper limit) and 3.2 (an arithmetic
-        # and a geometric series sharing an unknown first term) are gaps.
+        # Question 3. 3.2 (an arithmetic and a geometric series sharing an
+        # unknown first term) is a gap.
         PaperSlot(
-            "3.1.1",
-            1,
-            "geometric sequence — the general term",
-            problem_id="geo_seq_nth_term_formula",
-            auto_marks=1,
+            "3.1",
+            5,
+            "geometric series — the general term, a Σ of it solved for k",
+            problem_id="geo_sigma_upper_limit",
+            parts=(
+                PartPick("general_term", 1, "1"),
+                PartPick("sigma_limit", 4, "2"),
+            ),
         ),
         # Question 4 is wholly out: f = b^x − c is given on a restricted domain and
         # asked for its asymptote, x-intercept, a line through its intercepts, a
