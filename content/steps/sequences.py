@@ -82,6 +82,28 @@ def which_term(general_term, value) -> int:
     return int(roots[0])
 
 
+def arith_mean(before, after):
+    """The term between two others: their mean. Two terms d apart on either side
+    of it add to twice it, so whole terms give a whole mean."""
+    return _whole(sympy.Rational(before + after, 2))
+
+
+def add_difference(term, d):
+    """The next term: add d."""
+    return term + d
+
+
+def difference_from_two_terms(p, t_p, q, t_q):
+    """d from Tₚ = a + (p − 1)d and T_q = a + (q − 1)d: subtract, (q − p)d =
+    T_q − Tₚ."""
+    return _whole(sympy.Rational(t_q - t_p, q - p))
+
+
+def first_from_term(k, t_k, d):
+    """a from Tₖ = a + (k − 1)d."""
+    return t_k - (k - 1) * d
+
+
 def _whole(x):
     """An exact value as an int when it is one, else as a SymPy Rational."""
     x = sympy.Rational(x)
@@ -250,6 +272,14 @@ OPS: dict[str, Op] = {
     "arith_sum": lambda a, d, k: (arith_sum(a, d, k),),
     # set Tₙ equal to the value and solve the linear equation for n
     "which_term": lambda general_term, value: (which_term(general_term, value),),
+    "arith_mean": lambda before, after: (arith_mean(before, after),),
+    "add_difference": lambda term, d: (add_difference(term, d),),
+    # subtract one term's equation from the other's to leave d
+    "difference_from_two_terms": lambda p, t_p, q, t_q: (
+        difference_from_two_terms(p, t_p, q, t_q),
+    ),
+    # put d back into one term's equation
+    "first_from_term": lambda k, t_k, d: (first_from_term(k, t_k, d),),
     # what is left of one sum when another is taken from it
     "subtract": lambda whole, part: (whole - part,),
     # the first difference that leads into Tₖ, read off the arithmetic sequence

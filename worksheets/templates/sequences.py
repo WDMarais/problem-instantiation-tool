@@ -9,6 +9,7 @@ from functools import partial
 
 import sympy
 
+from content.problems import arithmetic_sequence as arith_seq
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.arithmetic_sequence import find_missing as arith_find_missing
 from content.problems.arithmetic_sequence import find_n as arith_find_n
@@ -113,8 +114,10 @@ def _series_display(terms: list) -> str:
 def template_arith_nth_term_formula(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
-    a, d = params["a"], params["d"]
-    ans = sympy.latex(params["answer"])
+    m = arith_seq.nth_term_model(params)
+    a = m.givens["a"]
+    d = m.ask("general_term").result("d")
+    ans = sympy.latex(m.ask("general_term").result("T_n"))
     if detail == "full":
         steps = [
             rf"a = {a}, \quad d = {d}",
@@ -128,7 +131,7 @@ def template_arith_nth_term_formula(
         instruction=(
             f"Determine the general term $T_n$ of {_seq_noun('arithmetic', labeled)}:"
         ),
-        display_math=_seq_display([params["t1"], params["t2"], params["t3"]]),
+        display_math=_seq_display(list(m.givens["terms"])),
         worked_steps=steps,
     )
 
@@ -137,8 +140,9 @@ def template_arith_nth_term_formula(
 def template_arith_find_term(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
-    a, d, nt, ans = params["a"], params["d"], params["n_target"], params["answer"]
-    t1, t2, t3 = a, a + d, a + 2 * d
+    m = arith_seq.find_term_model(params)
+    a, nt, (t1, t2, t3) = m.givens["a"], m.givens["k"], m.givens["terms"]
+    d, ans = m.ask("term").result("d"), m.ask("term").result("T_k")
     if detail == "full":
         steps = [
             rf"a = {a}, \quad d = {d}",
@@ -160,8 +164,9 @@ def template_arith_find_term(
 
 @registers(arith_find_n)
 def template_arith_find_n(params: dict, detail: str = "full") -> ProblemCard:
-    a, d, target, ans = params["a"], params["d"], params["target"], params["answer"]
-    t1, t2, t3 = a, a + d, a + 2 * d
+    m = arith_seq.find_n_model(params)
+    a, target, (t1, t2, t3) = m.givens["a"], m.givens["value"], m.givens["terms"]
+    d, ans = m.ask("which_term").result("d"), m.ask("which_term").result("n_value")
     if detail == "full":
         steps = [
             rf"a = {a}, \quad d = {d}",
@@ -179,7 +184,8 @@ def template_arith_find_n(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(arith_find_missing)
 def template_arith_find_missing(params: dict, detail: str = "full") -> ProblemCard:
-    tb, ta, ans = params["t_before"], params["t_after"], params["answer"]
+    m = arith_seq.find_missing_model(params)
+    tb, ta, ans = m.givens["before"], m.givens["after"], m.ask("missing").result("x")
     if detail == "full":
         steps = [
             r"x = \frac{T_{k-1} + T_{k+1}}{2} \quad (\text{arithmetic mean})",
@@ -197,9 +203,9 @@ def template_arith_find_missing(params: dict, detail: str = "full") -> ProblemCa
 
 @registers(arith_next_terms)
 def template_arith_next_terms(params: dict, detail: str = "full") -> ProblemCard:
-    d, shown = params["d"], params["terms_shown"]
-    n1, n2 = params["next_1"], params["next_2"]
-    last = shown[-1]
+    m = arith_seq.next_terms_model(params)
+    shown, last, ask = list(m.givens["terms"]), m.givens["last"], m.ask("next_two")
+    d, n1, n2 = ask.result("d"), ask.result("next_1"), ask.result("next_2")
     if detail == "full":
         steps = [
             rf"d = {shown[1]} - ({shown[0]}) = {d}",
@@ -669,8 +675,9 @@ def template_geo_series_infinite(params: dict, detail: str = "full") -> ProblemC
 
 @registers(arith_from_two_terms)
 def template_arith_from_two_terms(params: dict, detail: str = "full") -> ProblemCard:
-    a, d, p, q = params["a"], params["d"], params["p"], params["q"]
-    tp, tq = params["tp"], params["tq"]
+    m = arith_seq.from_two_terms_model(params)
+    p, q, tp, tq = (m.givens[k] for k in ("p", "q", "t_p", "t_q"))
+    d, a = m.ask("a_and_d").result("d"), m.ask("a_and_d").result("a")
     if detail == "full":
         steps = [
             rf"T_{{{p}}} = a + {p - 1}d = {tp}",
