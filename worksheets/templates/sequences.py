@@ -20,6 +20,10 @@ from content.problems.arithmetic_sequence import (
 )
 from content.problems.arithmetic_series import arithmetic_series
 from content.problems.arithmetic_series import model as arithmetic_series_model
+from content.problems.geo_sigma_upper_limit import geo_sigma_upper_limit
+from content.problems.geo_sigma_upper_limit import (
+    model as geo_sigma_upper_limit_model,
+)
 from content.problems.geometric_sequence import find_missing as geo_find_missing
 from content.problems.geometric_sequence import find_n as geo_find_n
 from content.problems.geometric_sequence import find_term as geo_find_term
@@ -1475,4 +1479,69 @@ SHRINKING_CIRCLES_PARTS = (
     PartSpec("radius", _shrinking_circles_radius, default_marks=2),
     PartSpec("area_sum", _shrinking_circles_area_sum, default_marks=4),
     PartSpec("which_circle", _shrinking_circles_which_circle, default_marks=4),
+)
+
+
+@registers(geo_sigma_upper_limit)
+def template_geo_sigma_upper_limit(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for a geometric series, its general term and a
+    Σ of it solved for its upper limit
+    (``content/problems/geo_sigma_upper_limit.py``)."""
+    m = geo_sigma_upper_limit_model(params)
+    values = {**m.givens, **m.results()}
+    terms = [m.givens[k] for k in ("t1", "t2", "t3")]
+    return ProblemCard(
+        instruction="Consider the geometric series",
+        display_math=" + ".join(str(t) for t in terms) + r" + \ldots",
+        worked_steps=[],
+        subparts=compose_parts(
+            GEO_SIGMA_UPPER_LIMIT_PARTS, geo_sigma_upper_limit, values, detail
+        ),
+    )
+
+
+def _grouped(x: int) -> str:
+    """A whole number in groups of three, as a paper prints it: ``98\\,301``."""
+    return f"{x:,}".replace(",", r"\,")
+
+
+def _geo_summand(c, base) -> str:
+    """``c(base)^p``, with a coefficient of 1 left out."""
+    if c == 1:
+        return rf"{base}^{{p}}"
+    return rf"{sympy.latex(sympy.Rational(c))}({base})^{{p}}"
+
+
+def _geo_sigma_upper_limit_general_term(v: dict) -> PartText:
+    t1, t2, r = v["t1"], v["t2"], v["ratio"]
+    return PartText(
+        r"Write $T_n$, the general term of the series.",
+        [
+            rf"r = \frac{{{t2}}}{{{t1}}} = {r}",
+            rf"T_n = {t1}({r})^{{n - 1}}",
+        ],
+    )
+
+
+def _geo_sigma_upper_limit_sigma_limit(v: dict) -> PartText:
+    c, base, total = v["c"], v["base"], v["S"]
+    a, r, power, k = v["s_first"], v["s_ratio"], v["power"], v["k"]
+    summand = _geo_summand(c, base)
+    g = _grouped
+    sigma = rf"\displaystyle\sum_{{p=1}}^{{k}} {summand} = {g(total)}"
+    return PartText(
+        rf"Find $k$ if ${sigma}$.",
+        [
+            rf"{a} + {v['s_second']} + \ldots\ (p = 1, 2, \ldots):\ "
+            rf"a = {a},\ r = {r}",
+            rf"S_k = \frac{{{a}\left({r}^{{k}} - 1\right)}}{{{r} - 1}} = {g(total)}",
+            rf"{r}^{{k}} - 1 = {g(power - 1)}",
+            rf"{r}^{{k}} = {g(power)} = {r}^{{{k}}} \Rightarrow k = {k}",
+        ],
+    )
+
+
+GEO_SIGMA_UPPER_LIMIT_PARTS = (
+    PartSpec("general_term", _geo_sigma_upper_limit_general_term, default_marks=1),
+    PartSpec("sigma_limit", _geo_sigma_upper_limit_sigma_limit, default_marks=4),
 )
