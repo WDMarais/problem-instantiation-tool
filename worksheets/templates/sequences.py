@@ -11,6 +11,7 @@ import sympy
 
 from content.problems import arithmetic_sequence as arith_seq
 from content.problems import geometric_sequence as geo_seq
+from content.problems import quadratic_sequence as quad_seq
 from content.problems import series as series_fam
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.arithmetic_sequence import find_missing as arith_find_missing
@@ -295,10 +296,12 @@ def _quad_formula_latex(a: int, b: int, c: int) -> str:
 def template_quad_nth_term_formula(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
-    a, b, c = params["a"], params["b"], params["c"]
-    t1, t2, t3, t4 = params["t1"], params["t2"], params["t3"], params["t4"]
+    m = quad_seq.nth_term_model(params)
+    ask = m.ask("general_term")
+    a, b, c = ask.result("a"), ask.result("b"), ask.result("c")
+    t1, t2, t3, t4 = m.givens["terms"]
     d1, d2, d3 = t2 - t1, t3 - t2, t4 - t3
-    ans = sympy.latex(params["answer"])
+    ans = sympy.latex(ask.result("T_n"))
     if detail == "full":
         steps = [
             rf"\Delta:\ {d1},\ {d2},\ {d3}\qquad \Delta^2:\ {d2 - d1},\ {d3 - d2}",
@@ -322,9 +325,11 @@ def template_quad_nth_term_formula(
 def template_quad_find_term(
     params: dict, detail: str = "full", labeled: bool = True
 ) -> ProblemCard:
-    a, b, c = params["a"], params["b"], params["c"]
-    t1, t2, t3 = params["t1"], params["t2"], params["t3"]
-    nt, ans = params["n_target"], params["answer"]
+    m = quad_seq.find_term_model(params)
+    ask = m.ask("term")
+    a, b, c = ask.result("a"), ask.result("b"), ask.result("c")
+    t1, t2, t3 = m.givens["terms"]
+    nt, ans = m.givens["k"], ask.result("T_k")
     d1, d2 = t2 - t1, t3 - t2
     f_l = _quad_formula_latex(a, b, c)
     if detail == "full":
@@ -348,10 +353,12 @@ def template_quad_find_term(
 
 @registers(quad_consecutive_diff)
 def template_quad_consecutive_diff(params: dict, detail: str = "full") -> ProblemCard:
-    a, b = params["a"], params["b"]
-    shown = params["terms_shown"]
-    d, n, larger = params["diff"], params["n_index"], params["larger_term"]
-    f_l = _quad_formula_latex(a, b, params["c"])
+    m = quad_seq.consecutive_diff_model(params)
+    ask = m.ask("larger_term")
+    a, b = ask.result("a"), ask.result("b")
+    shown = list(m.givens["terms"])
+    d, n, larger = m.givens["D"], ask.result("n_index"), ask.result("larger_term")
+    f_l = _quad_formula_latex(a, b, ask.result("c"))
     ab = a + b
     ab_str = "" if ab == 0 else f"+ {ab}" if ab > 0 else f"- {-ab}"
     if detail == "full":
@@ -378,11 +385,12 @@ def template_quad_consecutive_diff(params: dict, detail: str = "full") -> Proble
 
 @registers(quad_shift_negative)
 def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemCard:
-    shown = params["terms_shown"]
-    gt = params["general_term_latex"]
-    last = params["last"]
-    ti, tb = params["t_interior"], params["t_boundary"]
-    m_lo, m_hi = params["m_low"], params["m_high"]
+    m = quad_seq.shift_negative_model(params)
+    shown, last = list(m.givens["terms"]), m.givens["last"]
+    gt = sympy.latex(m.givens["T_n"])
+    ask = m.ask("m_range")
+    ti, tb = ask.result("t_interior"), ask.result("t_boundary")
+    m_lo, m_hi = ask.result("m_low"), ask.result("m_high")
     if detail == "full":
         steps = [
             rf"T_2 = T_{{{last - 1}}} = {ti}\ \text{{(largest interior term)}};\ "
@@ -406,20 +414,19 @@ def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemC
 
 @registers(quad_next_terms)
 def template_quad_next_terms(params: dict, detail: str = "full") -> ProblemCard:
-    shown = params["terms_shown"]
-    n1, n2 = params["next_1"], params["next_2"]
+    m = quad_seq.next_terms_model(params)
+    shown, ask = list(m.givens["terms"]), m.ask("next_two")
+    n1, n2 = ask.result("next_1"), ask.result("next_2")
     d1 = [shown[i + 1] - shown[i] for i in range(3)]
-    sd = d1[1] - d1[0]  # constant second difference = 2a
-    step_a, step_b = d1[2] + sd, d1[2] + 2 * sd
+    sd, f4, f5 = ask.result("s"), ask.result("f4"), ask.result("f5")
     if detail == "full":
         steps = [
             rf"\Delta:\ {d1[0]},\ {d1[1]},\ {d1[2]}\qquad \Delta^2 = {sd}",
-            rf"T_5 = {shown[-1]} + ({d1[2]} + {sd}) = {n1}",
-            rf"T_6 = {n1} + ({step_a} + {sd}) = {n2}",
+            rf"T_5 = {shown[-1]} + ({f4} + {sd}) = {n1}",
+            rf"T_6 = {n1} + ({f5} + {sd}) = {n2}",
         ]
     else:
         steps = [rf"\Delta^2 = {sd};\quad {n1},\ {n2}"]
-    _ = step_b  # second next-difference, shown inline above
     return ProblemCard(
         instruction="Write down the next two terms of the quadratic sequence:",
         display_math=_seq_display(shown),
@@ -429,10 +436,12 @@ def template_quad_next_terms(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(quad_find_n)
 def template_quad_find_n(params: dict, detail: str = "full") -> ProblemCard:
-    a, b, c = params["a"], params["b"], params["c"]
-    t1, t2, t3 = params["t1"], params["t2"], params["t3"]
-    target, ans = params["target"], params["answer"]
-    or_l = sympy.latex(params["other_root"])
+    m = quad_seq.find_n_model(params)
+    ask = m.ask("which_term")
+    a, b, c = ask.result("a"), ask.result("b"), ask.result("c")
+    t1, t2, t3 = m.givens["terms"]
+    target, ans = m.givens["value"], ask.result("n_value")
+    or_l = sympy.latex(ask.result("other_root"))
     f_l = _quad_formula_latex(a, b, c)
     quad_l = _quad_formula_latex(a, b, c - target)
     if detail == "full":

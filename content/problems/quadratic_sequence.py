@@ -33,6 +33,8 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _n = sympy.Symbol("n")
@@ -330,6 +332,159 @@ shift_negative = Problem(
         marks=3,
     ),
 )
+
+
+# ---------------------------------------------------------------------------
+# The problem models: givens as the card prints them, one ask each, moves naming
+# ops in content.steps.sequences. The generators above are unchanged; each model
+# reads its results from the stored params, and the tests replay them.
+# ---------------------------------------------------------------------------
+
+OPS = sequences.OPS
+
+
+def _general_term_moves(p: dict, general_term) -> tuple[Move, ...]:
+    """Tₙ from the printed terms: 2a is the second difference, 3a + b the first
+    first difference, a + b + c the first term."""
+    a, b, c = p["a"], p["b"], p["c"]
+    return (
+        Move("second_difference", {"terms": "terms"}, {"s": 2 * a}),
+        Move("subtract", {"whole": "t2", "part": "t1"}, {"f1": 3 * a + b}),
+        Move("quad_a", {"s": "s"}, {"a": a}),
+        Move("quad_b", {"a": "a", "f1": "f1"}, {"b": b}),
+        Move("quad_c_from_first", {"a": "a", "b": "b", "t1": "t1"}, {"c": c}),
+        Move(
+            "quad_general_term", {"a": "a", "b": "b", "c": "c"}, {"T_n": general_term}
+        ),
+    )
+
+
+def _printed(terms) -> dict:
+    return {"terms": tuple(terms), "t1": terms[0], "t2": terms[1]}
+
+
+def nth_term_model(p: dict) -> ProblemModel:
+    """Tₙ from four terms."""
+    terms = (p["t1"], p["t2"], p["t3"], p["t4"])
+    return ProblemModel(
+        problem_id=nth_term_formula.id,
+        givens=_printed(terms),
+        asks=(Ask("general_term", _general_term_moves(p, p["answer"]), ("T_n",)),),
+    )
+
+
+def find_term_model(p: dict) -> ProblemModel:
+    """Tₖ for the printed k: Tₙ first, then n = k."""
+    terms = (p["t1"], p["t2"], p["t3"])
+    general_term = _answer_expr(p["a"], p["b"], p["c"])
+    moves = _general_term_moves(p, general_term) + (
+        Move("term_at", {"general_term": "T_n", "k": "k"}, {"T_k": p["answer"]}),
+    )
+    return ProblemModel(
+        problem_id=find_term.id,
+        givens={**_printed(terms), "k": p["n_target"]},
+        asks=(Ask("term", moves, ("T_k",)),),
+    )
+
+
+def find_n_model(p: dict) -> ProblemModel:
+    """Which term takes the printed value: Tₙ, then the quadratic in n."""
+    terms = (p["t1"], p["t2"], p["t3"])
+    general_term = _answer_expr(p["a"], p["b"], p["c"])
+    moves = _general_term_moves(p, general_term) + (
+        Move(
+            "quad_which_term",
+            {"general_term": "T_n", "value": "value"},
+            {"n_value": p["answer"], "other_root": p["other_root"]},
+        ),
+    )
+    return ProblemModel(
+        problem_id=find_n.id,
+        givens={**_printed(terms), "value": p["target"]},
+        asks=(Ask("which_term", moves, ("n_value",)),),
+    )
+
+
+def consecutive_diff_model(p: dict) -> ProblemModel:
+    """The larger of two consecutive terms D apart: Tₙ, then Tₙ₊₁ − Tₙ = D for n,
+    then Tₙ₊₁."""
+    general_term = _answer_expr(p["a"], p["b"], p["c"])
+    moves = _general_term_moves(p, general_term) + (
+        Move(
+            "consecutive_difference",
+            {"general_term": "T_n"},
+            {"difference": sequences.consecutive_difference(general_term)},
+        ),
+        Move(
+            "which_term",
+            {"general_term": "difference", "value": "D"},
+            {"n_index": p["n_index"]},
+        ),
+        Move(
+            "term_after",
+            {"general_term": "T_n", "index": "n_index"},
+            {"larger_term": p["larger_term"]},
+        ),
+    )
+    return ProblemModel(
+        problem_id=consecutive_diff.id,
+        givens={**_printed(p["terms_shown"]), "D": p["diff"]},
+        asks=(Ask("larger_term", moves, ("n_index", "larger_term")),),
+    )
+
+
+def shift_negative_model(p: dict) -> ProblemModel:
+    """m so that only the terms strictly between T₁ and T_last go negative: the
+    pattern is symmetric, so T₁ is the boundary and T₂ the largest inside."""
+    general_term = _answer_expr(p["a"], p["b"], p["c"])
+    moves = (
+        Move(
+            "term_at", {"general_term": "T_n", "k": 1}, {"t_boundary": p["t_boundary"]}
+        ),
+        Move(
+            "term_at", {"general_term": "T_n", "k": 2}, {"t_interior": p["t_interior"]}
+        ),
+        Move(
+            "shift_window",
+            {"boundary": "t_boundary", "interior": "t_interior"},
+            {
+                "m_low": p["m_low"],
+                "m_high": p["m_high"],
+                "boundary_values": p["boundary_values"],
+                "solution_set": p["solution_set"],
+            },
+        ),
+    )
+    return ProblemModel(
+        problem_id=shift_negative.id,
+        givens={
+            "terms": tuple(p["terms_shown"]),
+            "T_n": general_term,
+            "last": p["last"],
+        },
+        asks=(Ask("m_range", moves, ("boundary_values", "solution_set")),),
+    )
+
+
+def next_terms_model(p: dict) -> ProblemModel:
+    """T₅ and T₆: the next first difference is the last one plus the second
+    difference; add it on, twice."""
+    shown = p["terms_shown"]
+    s = 2 * p["a"]
+    f5 = shown[3] - shown[2] + s
+    moves = (
+        Move("second_difference", {"terms": "terms"}, {"s": s}),
+        Move("subtract", {"whole": "t4", "part": "t3"}, {"f4": shown[3] - shown[2]}),
+        Move("add_difference", {"term": "f4", "d": "s"}, {"f5": f5}),
+        Move("add_difference", {"term": "t4", "d": "f5"}, {"next_1": p["next_1"]}),
+        Move("add_difference", {"term": "f5", "d": "s"}, {"f6": f5 + s}),
+        Move("add_difference", {"term": "next_1", "d": "f6"}, {"next_2": p["next_2"]}),
+    )
+    return ProblemModel(
+        problem_id=next_terms.id,
+        givens={"terms": tuple(shown), "t3": shown[2], "t4": shown[3]},
+        asks=(Ask("next_two", moves, ("next_1", "next_2")),),
+    )
 
 
 # ---------------------------------------------------------------------------
