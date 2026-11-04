@@ -193,6 +193,29 @@ def k_three_roots(y1, y2, form: str) -> sympy.Set:
     return sympy.Interval.open(-hi, -lo)
 
 
+class NoPositiveRootsError(ValueError):
+    """``k_positive_roots``: the left turning point is not right of the y-axis, so
+    no line meets f three times at positive x."""
+
+
+def k_positive_roots(y1, y2, d, lead_sign, t1) -> sympy.Set:
+    """k for which y = f(x) + k has three positive x-intercepts, both turning
+    points right of the y-axis: the line y = −k between the turning points'
+    heights, and past the y-intercept d on the side the left arm comes from
+    (above d when f rises from −∞, below it when f falls from +∞), so that the
+    left arm meets it right of the axis."""
+    if t1 <= 0:
+        raise NoPositiveRootsError(f"the left turning point's x is {t1}, not > 0")
+    lo, hi = sorted((y1, y2))
+    if lead_sign > 0:
+        lo = max(lo, d)
+    else:
+        hi = min(hi, d)
+    if lo >= hi:
+        raise NoPositiveRootsError(f"no height between {lo} and {hi}")
+    return sympy.Interval.open(-hi, -lo)
+
+
 def shift_right(f, h) -> sympy.Expr:
     """f(x − h): f moved h to the right."""
     v = _var(f)
@@ -229,6 +252,9 @@ OPS: dict[str, Op] = {
     "negative_set": lambda f: (sign_set(f, "<"),),
     "concave_set": lambda f2, which: (concave_set(f2, which),),
     "k_three_roots": lambda y1, y2, form: (k_three_roots(y1, y2, form),),
+    "k_positive_roots": lambda y1, y2, d, lead_sign, t1: (
+        k_positive_roots(y1, y2, d, lead_sign, t1),
+    ),
     "shift_right": lambda f, h: (shift_right(f, h),),
     "product": lambda f, g: (sympy.expand(f * g),),
 }
