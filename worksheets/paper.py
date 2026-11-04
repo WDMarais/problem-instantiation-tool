@@ -2542,27 +2542,21 @@ _NOV2023_P1 = PaperSpec(
         # inequality, and its critical values are surds (±2/√3), a new kind of
         # number for quadratic_inequality.
         #
-        # Question 8 — STAND-IN (given): the source's cubic has leading coefficient
-        # −1; cubic_shared_analysis is always monic. The turning-points part is the
-        # source's 8.1 skill; the other two marks are the derivative and its roots,
-        # marked by hand. 8.2 is a sketch; 8.3 (k for three roots) and 8.4 (the
-        # tangent at the inflection point) are sub-parts the compound lacks.
+        # Question 8 — cubic_inflection_tangent, built for it (2026-11-04): f printed
+        # expanded and factorised, on cubic_double_root's stems. 8.2 (the sketch)
+        # is drawn by hand and not on the card, so 14 of the 18 marks.
         PaperSlot(
             "8",
-            4,
-            "cubic — the turning points",
-            problem_id="cubic_shared_analysis",
-            parts=(PartPick("turning_points", 4, "1"),),
-            stand_in="given",
-        ),
-        # STAND-IN (given): the source takes the gradient from 8.4's tangent;
-        # inclination_angle gives two points instead.
-        PaperSlot(
-            "8.5",
-            2,
-            "angle of inclination of a line",
-            problem_id="inclination_angle",
-            stand_in="given",
+            14,
+            "cubic — turning points, k for three roots, the tangent at the "
+            "inflection and its angle",
+            problem_id="cubic_inflection_tangent",
+            parts=(
+                PartPick("turning_points", suffix="1"),
+                PartPick("k_three_roots", suffix="3"),
+                PartPick("tangent", suffix="4"),
+                PartPick("inclination", suffix="5"),
+            ),
         ),
         # Question 9 — STAND-IN (context): the source's page-with-margins model;
         # ours is a bare Q(x) = ax + b/x, which also asks the minimum value the

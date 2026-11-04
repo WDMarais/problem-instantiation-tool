@@ -504,8 +504,11 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("7.1", 5, 5),
         ("7.2.1", 2, 2),
         ("7.2.2", 3, 3),
-        ("8.1", 4, 2),
-        ("8.5", 2, 2),
+        # Q8 on one stem (cubic_inflection_tangent, 2026-11-04)
+        ("8.1", 4, 3),
+        ("8.3", 2, 2),
+        ("8.4", 6, 4),
+        ("8.5", 2, 1),
         ("9.2", 3, 3),
         ("10.1.1", 2, 1),
         ("10.1.2", 2, 1),
@@ -525,8 +528,9 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # now hand-marked, 59 → 58. Q2.2 (quad_pattern_show, 2026-11-02): 72/58 → 80/61.
     # Q3.1 (geo_sigma_upper_limit, 2026-11-03): 80/61 → 84/64.
     # Q3.2 (linked_series_first_term, 2026-11-03): 84/64 → 89/67
-    assert sum(rs.slot.marks for rs in asked) == 89
-    assert sum(rs.auto_marks or 0 for rs in asked) == 67
+    # Q8 (cubic_inflection_tangent, 2026-11-04): 89/67 → 97/73
+    assert sum(rs.slot.marks for rs in asked) == 97
+    assert sum(rs.auto_marks or 0 for rs in asked) == 73
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
