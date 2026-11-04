@@ -2335,16 +2335,16 @@ _NOV2024_P1 = PaperSpec(
             ),
         ),
         #
-        # STAND-IN (given): the source gives a speed function and asks for its
-        # maximum; ours gives displacement, so the same "differentiate, set the
-        # next derivative to zero" chain sits one derivative deeper. 10.2 needs
-        # reverse differentiation, which the library never asks.
+        # Question 10 — one stem: a speed s′(t). 10.1 its greatest value (s″ = 0),
+        # 10.2 the distance to where it stops (s′ = 0, then s rebuilt from s′ by
+        # matching coefficients, as the memo does). Hand-marked: s″ = 0 set up,
+        # s′ factorised, the matching line.
         PaperSlot(
-            "10.1",
-            3,
-            "motion — velocity and its maximum from displacement",
-            problem_id="motion_calculus",
-            stand_in="given",
+            "10",
+            8,
+            "motion from its speed — greatest speed, and the distance to the stop",
+            problem_id="speed_distance",
+            parts=(PartPick("max_speed", 3, "1"), PartPick("distance", 5, "2")),
         ),
         # Question 11 — the source builds a three-set Venn (11.1 draw, 11.2 count)
         # and then tests independence on probabilities read off it. Only the
