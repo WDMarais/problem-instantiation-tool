@@ -2317,21 +2317,21 @@ _NOV2024_P1 = PaperSpec(
             "derivative from first principles",
             problem_id="derivative_first_principles",
         ),
-        # Question 9 — cubic_graph_analysis, built for the drawn cubic's closing
-        # parts (2026-10-16): f′ and f″ read off the turning points. 9.2 fits
-        # as-is. STAND-INS: 9.1 asks where f decreases, ours asks f′'s sign
-        # either way round; 9.3 asks concave up, ours up or down; 9.4 also wants
-        # the three roots positive (a y-intercept bound), ours only three.
+        # Question 9 — cubic_graph_positive_roots, built for it (2026-11-04): the
+        # whole question on one drawn cubic, the source's own asks (where f
+        # decreases, concave up, k for three positive x-intercepts), with the
+        # y-intercept labelled since 9.4 turns on it. Every mark is an answer.
         PaperSlot(
             "9",
             8,
-            "cubic read off its graph — f′'s sign and roots, concavity, k",
-            problem_id="cubic_graph_analysis",
+            "cubic read off its graph — decreasing, f′'s roots, concave up, k for "
+            "three positive roots",
+            problem_id="cubic_graph_positive_roots",
             parts=(
-                PartPick("f_prime_sign", 2, "1", stand_in="given"),
+                PartPick("decreasing", 2, "1"),
                 PartPick("derivative_roots", 2, "2"),
-                PartPick("concavity", 2, "3", stand_in="given"),
-                PartPick("k_three_roots", 2, "4", stand_in="given"),
+                PartPick("concave_up", 2, "3"),
+                PartPick("k_positive_roots", 2, "4"),
             ),
         ),
         #

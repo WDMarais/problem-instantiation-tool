@@ -5,6 +5,7 @@ points, optimisation, motion and concavity, and the shared-stem cubic compound.
 
 from __future__ import annotations
 
+import dataclasses
 from dataclasses import dataclass
 
 import sympy
@@ -16,6 +17,10 @@ from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_double_root import model as double_root_model
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.problems.cubic_graph_analysis import model as graph_model
+from content.problems.cubic_graph_positive_roots import cubic_graph_positive_roots
+from content.problems.cubic_graph_positive_roots import (
+    model as positive_roots_model,
+)
 from content.problems.cubic_inflection_tangent import cubic_inflection_tangent
 from content.problems.cubic_inflection_tangent import (
     model as inflection_tangent_model,
@@ -964,4 +969,131 @@ CUBIC_INFLECTION_TANGENT_PARTS = (
     PartSpec("k_three_roots", _it_k_three_roots, default_marks=2),
     PartSpec("tangent", _it_tangent, default_marks=6),
     PartSpec("inclination", _it_inclination, default_marks=2),
+)
+
+
+@dataclass(frozen=True)
+class _PositiveRootsValues:
+    """The drawn-cubic stem's values (the attributes ``_cubic_graph_scene`` reads)
+    and its answers, from the problem model."""
+
+    a: int
+    t1: int
+    t2: int
+    y1: int
+    y2: int
+    d: int
+    f: sympy.Expr
+    p: int  # the point of inflection's x
+    decreasing_set: sympy.Set
+    concave_up_set: sympy.Set
+    k_set: sympy.Set
+
+
+def _positive_roots_values(params: dict) -> _PositiveRootsValues:
+    res = positive_roots_model(params).results()
+    return _PositiveRootsValues(
+        **{k: params[k] for k in "a t1 t2 y1 y2 d".split()},
+        f=params["f_expanded"],
+        p=res["inflection_x"],
+        decreasing_set=res["decreasing_set"],
+        concave_up_set=res["concave_up_set"],
+        k_set=res["k_set"],
+    )
+
+
+def _positive_roots_scene(v: _PositiveRootsValues) -> CartesianScene:
+    """``cubic_graph_analysis``'s scene with the y-intercept labelled too: left of
+    the axis, above it when f rises into it (the curve is below there), below it
+    when f falls into it."""
+    scene = _cubic_graph_scene(v)
+    span = scene.y_max - scene.y_min
+    dy = 0.04 * span if v.a > 0 else -0.08 * span
+    return dataclasses.replace(
+        scene,
+        items=(
+            *scene.items,
+            ScenePoint(0.0, float(v.d)),
+            Label(-0.15, float(v.d) + dy, f"(0; {v.d})", anchor="end"),
+        ),
+    )
+
+
+@registers(cubic_graph_positive_roots)
+def template_cubic_graph_positive_roots(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a cubic read off its graph with both
+    turning points right of the y-axis (see
+    ``content/problems/cubic_graph_positive_roots.py``)."""
+    v = _positive_roots_values(params)
+    return ProblemCard(
+        instruction=(
+            r"The graph of a cubic function $f$ is drawn below. Its turning points "
+            rf"are $({v.t1};\ {v.y1})$ and $({v.t2};\ {v.y2})$, and it cuts the "
+            rf"$y$-axis at $(0;\ {v.d})$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_positive_roots_scene(v)),
+        subparts=compose_parts(
+            CUBIC_GRAPH_POSITIVE_ROOTS_PARTS, cubic_graph_positive_roots, v, detail
+        ),
+    )
+
+
+def _pr_decreasing(v: _PositiveRootsValues) -> PartText:
+    where = "between" if v.a > 0 else "outside"
+    return PartText(
+        r"For which values of $x$ is $f$ decreasing?",
+        [
+            rf"{_shape(v)}:\ f \text{{ decreases {where} the turning points}}",
+            _ineq(v.decreasing_set),
+        ],
+    )
+
+
+def _pr_concave_up(v: _PositiveRootsValues) -> PartText:
+    return PartText(
+        r"For which values of $x$ is $f$ concave up?",
+        [
+            r"\text{point of inflection halfway between the turning points: }"
+            rf" x = \dfrac{{{v.t1} + {v.t2}}}{{2}} = {v.p}",
+            r"\text{concave up on the side of the minimum: }" + _ineq(v.concave_up_set),
+        ],
+    )
+
+
+def _pr_k_positive_roots(v: _PositiveRootsValues) -> PartText:
+    lo, hi = sorted((v.y1, v.y2))
+    lines = [
+        r"f(x) + k = 0 \iff f(x) = -k",
+        rf"\text{{three meets with }} y = -k:\ {lo} < -k < {hi}",
+    ]
+    if v.a > 0:
+        side, cut, level = "above", lo < v.d, v.d == lo
+        bound, turn = rf"-k > {v.d}", "minimum"
+    else:
+        side, cut, level = "below", v.d < hi, v.d == hi
+        bound, turn = rf"-k < {v.d}", "maximum"
+    lines.append(
+        rf"\text{{all at }} x > 0 \text{{: the line {side} }} (0;\ {v.d}):\ {bound}"
+    )
+    if cut:
+        lines.append(r"\text{the } y\text{-intercept cuts the range short}")
+    elif level:
+        lines.append(rf"(0;\ {v.d}) \text{{ is level with the {turn}}}")
+    lines.append(_ineq(v.k_set).replace("x", "k"))
+    return PartText(
+        r"For which values of $k$ will $y = f(x) + k$ have three positive "
+        r"$x$-intercepts?",
+        lines,
+    )
+
+
+CUBIC_GRAPH_POSITIVE_ROOTS_PARTS = (
+    PartSpec("decreasing", _pr_decreasing, default_marks=2),
+    PartSpec("derivative_roots", _cg_derivative_roots, default_marks=2),
+    PartSpec("concave_up", _pr_concave_up, default_marks=2),
+    PartSpec("k_positive_roots", _pr_k_positive_roots, default_marks=2),
 )

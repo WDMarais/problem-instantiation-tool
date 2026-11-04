@@ -393,10 +393,10 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("8.1.2", 4, 3),
         ("8.2", 3, 3),
         ("8.3.1", 5, 5),
-        ("9.1", 2, 1),
+        ("9.1", 2, 2),
         ("9.2", 2, 2),
-        ("9.3", 2, 1),
-        ("9.4", 2, 1),
+        ("9.3", 2, 2),
+        ("9.4", 2, 2),
         ("10.1", 3, 3),
         ("11.3", 4, 2),
     ]
@@ -413,9 +413,10 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     asked = [rs for rs in rendered if not rs.is_stem]
     # Q2.1 whole (arithmetic_series, 2026-11-02): 96/70 → 100/70; 2.1.2 adds a
     # graded value, and 2.1.1's substitution is now marked by hand. Q2.2
-    # (quad_pattern_from_differences, 2026-11-02): 100/70 → 108/75
+    # (quad_pattern_from_differences, 2026-11-02): 100/70 → 108/75. Q9 on its own
+    # stem (cubic_graph_positive_roots, 2026-11-04): every mark an answer, → 108/78
     assert sum(rs.slot.marks for rs in asked) == 108
-    assert sum(rs.auto_marks or 0 for rs in asked) == 75
+    assert sum(rs.auto_marks or 0 for rs in asked) == 78
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
