@@ -30,6 +30,8 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 FRACTIONS = {
@@ -136,3 +138,75 @@ slow_clock_series = Problem(
         marks=7,
     ),
 )
+
+
+# The problem model: givens as the stem and the parts print them (the clock
+# readings, b, and the two fractions), one ask per part, moves naming ops in
+# content.steps.sequences. The generator is unchanged; the model reads its
+# results from the stored params, and the tests replay them.
+
+OPS = sequences.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The time part: n, a and r from the words, Sₙ, then the clock reading.
+    The ever part: S∞, how far off the asked-for reading is, and whether the
+    sums get there."""
+    a_r = (
+        Move("first_interval", {"fraction": "f", "b": "b"}, {"a": p["a"]}),
+        Move("as_ratio", {"fraction": "each_after"}, {"r": p["r"]}),
+    )
+    return ProblemModel(
+        problem_id=slow_clock_series.id,
+        givens={
+            "start": p["start"],
+            "end": p["end"],
+            "b": p["b"],
+            "f": p["f"],
+            "each_after": p["r"],
+            "target": p["target"],
+        },
+        asks=(
+            Ask(
+                "time",
+                (
+                    Move(
+                        "minutes_between",
+                        {"start": "start", "end": "end"},
+                        {"duration": p["duration"]},
+                    ),
+                    Move(
+                        "count_intervals",
+                        {"duration": "duration", "b": "b"},
+                        {"n": p["n"]},
+                    ),
+                    *a_r,
+                    Move("geo_sum", {"a": "a", "r": "r", "k": "n"}, {"s_n": p["s_n"]}),
+                    Move(
+                        "clock_after",
+                        {"start": "start", "minutes": "s_n"},
+                        {"time": p["time"]},
+                    ),
+                ),
+                answers=("n", "a", "r", "s_n", "time"),
+            ),
+            Ask(
+                "ever",
+                (
+                    *a_r,
+                    Move("geo_inf", {"a": "a", "r": "r"}, {"s_inf": p["s_inf"]}),
+                    Move(
+                        "minutes_between",
+                        {"start": "start", "end": "target"},
+                        {"target_minutes": p["target_minutes"]},
+                    ),
+                    Move(
+                        "reaches",
+                        {"limit": "s_inf", "minutes": "target_minutes"},
+                        {"ever": p["ever"]},
+                    ),
+                ),
+                answers=("s_inf", "ever"),
+            ),
+        ),
+    )

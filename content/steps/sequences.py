@@ -372,6 +372,107 @@ def solve_first_term(left, right, gap):
     return _exact(found[0])
 
 
+def arith_sum_general(a, d) -> sympy.Expr:
+    """Sₙ = n/2 [2a + (n − 1)d] in terms of n, expanded."""
+    return sympy.expand(n / 2 * (2 * a + (n - 1) * d))
+
+
+def sigma_by_sums(sum_formula, low, high):
+    """Σ from low to high of an arithmetic Tₙ as S_high − S_(low − 1): both sums,
+    then the difference."""
+    s_high, s_below = sum_formula.subs(n, high), sum_formula.subs(n, low - 1)
+    return _whole(s_high), _whole(s_below), _whole(s_high - s_below)
+
+
+# ── a quadratic pattern with x in its terms ─────────────────────────────────────
+
+pattern_x = sympy.Symbol("x")
+
+
+class NoUniqueXError(ValueError):
+    """``x_from_second_differences`` was given terms whose two second differences
+    do not fix x to one value."""
+
+
+def x_from_second_differences(terms):
+    """x from a pattern's four terms in x: its two second differences are equal."""
+    first = [y - z for z, y in zip(terms, terms[1:])]
+    s1, s2 = first[1] - first[0], first[2] - first[1]
+    found = sympy.solve(sympy.Eq(s1, s2), pattern_x)
+    if len(found) != 1:
+        raise NoUniqueXError(f"{s1} = {s2} gives x in {found}")
+    return _whole(found[0])
+
+
+def substitute_x(terms, x):
+    """The terms with x put in."""
+    return tuple(_whole(sympy.sympify(t).subs(pattern_x, x)) for t in terms)
+
+
+def first_term(terms):
+    """T₁."""
+    return terms[0]
+
+
+def first_difference(terms):
+    """T₂ − T₁."""
+    return terms[1] - terms[0]
+
+
+def first_n_past(sum_formula, target) -> int:
+    """The smallest whole n ≥ 1 whose sum is past the target: above it when the
+    sum's n² coefficient is positive, below it when negative. Solved as the
+    quadratic inequality: n is the first whole number past the larger root."""
+    lead = sympy.Poly(sum_formula, n).LC()
+    standard = sympy.expand((1 if lead > 0 else -1) * (sum_formula - target))
+    roots = sorted(sympy.solve(standard, n), key=float)
+    if len(roots) != 2 or roots[0] >= 1:
+        raise NotATermError(f"{sum_formula} past {target}: roots {roots}")
+    return int(sympy.floor(roots[1])) + 1
+
+
+# ── a geometric series told as two clocks ───────────────────────────────────────
+
+
+def _minutes(clock: str) -> int:
+    hours, minutes = clock.split(":")
+    return 60 * int(hours) + int(minutes)
+
+
+def minutes_between(start: str, end: str) -> int:
+    """How many minutes from one clock reading to a later one."""
+    return _minutes(end) - _minutes(start)
+
+
+def count_intervals(duration, b) -> int:
+    """n: how many b-minute intervals fit in the duration."""
+    if duration % b:
+        raise NotATermError(f"{duration} minutes is not a whole number of {b}s")
+    return duration // b
+
+
+def first_interval(fraction, b):
+    """a: the first interval moves the given fraction of b minutes."""
+    return sympy.Rational(fraction) * b
+
+
+def as_ratio(fraction):
+    """r: each interval moves the given fraction of the one before."""
+    return sympy.Rational(fraction)
+
+
+def clock_after(start: str, minutes) -> str:
+    """The reading a whole number of minutes, rounded half up, after start."""
+    whole = int(sympy.floor(sympy.Rational(minutes) + sympy.Rational(1, 2)))
+    total = _minutes(start) + whole
+    return f"{total // 60}:{total % 60:02d}"
+
+
+def reaches(limit, minutes) -> str:
+    """Whether sums that only ever get closer to ``limit`` pass ``minutes``."""
+    return "yes" if minutes < limit else "no"
+
+
 OPS: dict[str, Op] = {
     "common_difference": lambda terms: (common_difference(terms),),
     "arith_term": lambda a, d, k: (arith_term(a, d, k),),
@@ -419,6 +520,26 @@ OPS: dict[str, Op] = {
     "geo_term": lambda a, r, k: (geo_term(a, r, k),),
     "geo_sum": lambda a, r, k: (geo_sum(a, r, k),),
     "geo_inf": lambda a, r: (geo_inf(a, r),),
+    "arith_sum_general": lambda a, d: (arith_sum_general(a, d),),
+    # Σ from m to N as S_N − S_(m − 1)
+    "sigma_by_sums": lambda sum_formula, low, high: sigma_by_sums(
+        sum_formula, low, high
+    ),
+    # the two second differences, set equal
+    "x_from_second_differences": lambda terms: (x_from_second_differences(terms),),
+    "substitute_x": lambda terms, x: (substitute_x(terms, x),),
+    "first_term": lambda terms: (first_term(terms),),
+    "first_difference": lambda terms: (first_difference(terms),),
+    # the sum against the target as a quadratic inequality in n
+    "first_n_past": lambda sum_formula, target: (first_n_past(sum_formula, target),),
+    "minutes_between": lambda start, end: (minutes_between(start, end),),
+    "count_intervals": lambda duration, b: (count_intervals(duration, b),),
+    "first_interval": lambda fraction, b: (first_interval(fraction, b),),
+    "as_ratio": lambda fraction: (as_ratio(fraction),),
+    # add the sum to the start and round to the minute
+    "clock_after": lambda start, minutes: (clock_after(start, minutes),),
+    # S∞ is the most the sums ever reach
+    "reaches": lambda limit, minutes: (reaches(limit, minutes),),
     # set Sₙ equal to the total and solve the quadratic for the positive n
     "terms_for_sum": lambda a, d, total: (terms_for_sum(a, d, total),),
     # split the sum: p times the sum of 1..k, plus q added k times

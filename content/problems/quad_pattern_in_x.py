@@ -24,6 +24,8 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _n = sympy.Symbol("n")
@@ -127,3 +129,63 @@ quad_pattern_in_x = Problem(
         marks=11,
     ),
 )
+
+
+# The problem model: givens as the stem prints them (four terms in x) and the
+# target, one ask per part, moves naming ops in content.steps.sequences. The
+# generator is unchanged; the model reads its results from the stored params,
+# and the tests replay them.
+
+OPS = sequences.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """x from the second differences; Tₙ from the terms with x put in; the first
+    differences' sum against the target."""
+    a, b, c, x = p["a"], p["b"], p["c"], p["x"]
+    in_x = tuple(
+        pi * sequences.pattern_x + qi for pi, qi in zip(p["ps"], p["qs"], strict=True)
+    )
+    x_move = Move("x_from_second_differences", {"terms": "terms"}, {"x": x})
+    general = (
+        x_move,
+        Move(
+            "substitute_x", {"terms": "terms", "x": "x"}, {"values": tuple(p["values"])}
+        ),
+        Move("second_difference", {"terms": "values"}, {"s": 2 * a}),
+        Move("first_difference", {"terms": "values"}, {"f1": 3 * a + b}),
+        Move("first_term", {"terms": "values"}, {"t1": p["values"][0]}),
+        Move("quad_a", {"s": "s"}, {"a": a}),
+        Move("quad_b", {"a": "a", "f1": "f1"}, {"b": b}),
+        Move("quad_c_from_first", {"a": "a", "b": "b", "t1": "t1"}, {"c": c}),
+        Move(
+            "quad_general_term",
+            {"a": "a", "b": "b", "c": "c"},
+            {"general_term": p["general_term"]},
+        ),
+    )
+    return ProblemModel(
+        problem_id=quad_pattern_in_x.id,
+        givens={"terms": in_x, "target": p["target"]},
+        asks=(
+            Ask("x", (x_move,), answers=("x",)),
+            Ask("general", general, answers=("general_term",)),
+            Ask(
+                "n_sum",
+                general[:6]
+                + (
+                    Move(
+                        "arith_sum_general",
+                        {"a": "f1", "d": "s"},
+                        {"sum_formula": a * _n**2 + (2 * a + b) * _n},
+                    ),
+                    Move(
+                        "first_n_past",
+                        {"sum_formula": "sum_formula", "target": "target"},
+                        {"n_answer": p["n_answer"]},
+                    ),
+                ),
+                answers=("n_answer",),
+            ),
+        ),
+    )

@@ -204,3 +204,49 @@ def test_the_paper_slot_takes_the_whole_question():
     assert [rs.slot.number for rs in rows] == ["3", "3.1", "3.2"]
     assert [rs.slot.marks for rs in rows[1:]] == [5, 2]
     assert not any(rs.warnings or rs.mark_warning for rs in rows)
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _model(seed):
+    from content.problems.slow_clock_series import model
+
+    return model(_eng().instantiate(slow_clock_series.id, seed=seed).params)
+
+
+def test_each_ask_answers_its_parts_graded_keys():
+    by_part: dict[str, list[str]] = {}
+    for s in slow_clock_series.verifier_spec:
+        by_part.setdefault(s["part"], []).append(s["param_key"])
+    m = _model(1)
+    assert [a.key for a in m.asks] == ["time", "ever"]
+    for a in m.asks:
+        assert list(a.answers) == by_part[a.key], a.key
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    from content.problems.slow_clock_series import OPS
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in _SEEDS:
+        m = _model(seed)
+        got = replay(m, OPS)
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name)
+
+
+def test_a_slip_in_n_is_followed_through_to_the_time():
+    # numbers only: one interval too many; Sₙ and the time worked honestly from
+    # that n earn follow-through
+    from content.problems.slow_clock_series import OPS
+    from content.steps.sequences import clock_after
+    from problem_instantiation_tool.model import check
+
+    m = _model(1)
+    got = m.results()
+    n, a, r = got["n"] + 1, got["a"], got["r"]
+    s_n = a * (1 - r**n) / (1 - r)
+    typed = {"n": n, "s_n": s_n, "time": clock_after(m.givens["start"], s_n)}
+    status = {v.name: v.status for v in check(m, OPS, typed) if v.name in typed}
+    assert status == {"n": "wrong", "s_n": "follow_through", "time": "follow_through"}
