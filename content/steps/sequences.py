@@ -34,6 +34,11 @@ class NotLinearError(ValueError):
     """``boundary_n`` was given a derivative that is not linear in n."""
 
 
+class NotQuadraticError(ValueError):
+    """``second_difference`` was given terms whose second differences are not one
+    nonzero constant."""
+
+
 class NotAPowerError(ValueError):
     """``geo_which_term`` was given a value that is no whole power of the ratio:
     no term of the sequence takes it."""
@@ -175,6 +180,53 @@ def boundary_n(derivative):
 def quad_general_term(a, b, c) -> sympy.Expr:
     """Tₙ = an² + bn + c."""
     return a * n**2 + b * n + c
+
+
+def second_difference(terms):
+    """The constant second difference of a quadratic pattern's terms."""
+    first = [y - x for x, y in zip(terms, terms[1:])]
+    second = {y - x for x, y in zip(first, first[1:])}
+    if len(second) != 1 or 0 in second:
+        raise NotQuadraticError(f"{terms}: second differences {sorted(second)}")
+    return second.pop()
+
+
+def term_at(general_term, k):
+    """Tₖ: put n = k into the general term."""
+    return _whole(general_term.subs(n, k))
+
+
+def quad_which_term(general_term, value):
+    """The n with Tₙ = value for a quadratic Tₙ, and the root rejected: exactly
+    one root must be a positive whole number."""
+    roots = sympy.solve(sympy.Eq(general_term, value), n)
+    kept = [x for x in roots if x.is_integer and x > 0]
+    if len(roots) != 2 or len(kept) != 1:
+        raise NotATermError(f"{general_term} = {value} gives n in {roots}")
+    (other,) = [x for x in roots if x != kept[0]]
+    return int(kept[0]), other
+
+
+def consecutive_difference(general_term) -> sympy.Expr:
+    """Tₙ₊₁ − Tₙ, expanded: linear in n for a quadratic pattern."""
+    return sympy.expand(general_term.subs(n, n + 1) - general_term)
+
+
+def term_after(general_term, index):
+    """Tₖ₊₁ for k = index: the larger of the pair Tₖ, Tₖ₊₁ when the pattern
+    rises there."""
+    return term_at(general_term, index + 1)
+
+
+def shift_window(boundary, interior):
+    """m so that, with m added to every term, the boundary term stays ≥ 0 and the
+    largest interior term goes below 0: −boundary ≤ m < −interior. The two
+    thresholds, and the half-open interval."""
+    low, high = -boundary, -interior
+    if low >= high:
+        raise NotATermError(f"no m: −{boundary} ≤ m < −{interior} is empty")
+    window = sympy.Interval(low, high, left_open=False, right_open=True)
+    return low, high, frozenset({low, high}), window
 
 
 def inner_radius(radius):
@@ -345,6 +397,16 @@ OPS: dict[str, Op] = {
     "quad_c": lambda a, b, m, t_m: (quad_c(a, b, m, t_m),),
     "quad_general_term": lambda a, b, c: (quad_general_term(a, b, c),),
     "quad_c_from_first": lambda a, b, t1: (quad_c_from_first(a, b, t1),),
+    "second_difference": lambda terms: (second_difference(terms),),
+    "term_at": lambda general_term, k: (term_at(general_term, k),),
+    # set Tₙ equal to the value, solve the quadratic, reject the other root
+    "quad_which_term": lambda general_term, value: quad_which_term(general_term, value),
+    "consecutive_difference": lambda general_term: (
+        consecutive_difference(general_term),
+    ),
+    "term_after": lambda general_term, index: (term_after(general_term, index),),
+    # boundary + m ≥ 0 and interior + m < 0
+    "shift_window": lambda boundary, interior: shift_window(boundary, interior),
     "term_by_differences": lambda t1, f1, s, k: (term_by_differences(t1, f1, s, k),),
     "derivative_n": lambda general_term: (derivative_n(general_term),),
     # where Tₙ′ changes sign: past it the pattern only rises (or only falls)
