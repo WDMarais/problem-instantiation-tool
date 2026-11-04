@@ -27,7 +27,7 @@ class NoVariableError(ValueError):
 
 class NotOneRootError(ValueError):
     """``only_zero`` or ``zero_between`` found no root, or more than one, where the
-    step needs exactly one."""
+    step needs exactly one (``in_order``: not exactly two)."""
 
 
 class FlatSecondDerivativeError(ValueError):
@@ -159,6 +159,13 @@ def only_other(roots, known) -> sympy.Expr:
     return rest[0]
 
 
+def in_order(pair) -> tuple:
+    """The two turning points' x, left first."""
+    if len(pair) != 2:
+        raise NotOneRootError(f"{sorted(pair)} is not two roots")
+    return tuple(sorted(pair))
+
+
 def f_prime_shape(t1, t2, lead_sign) -> sympy.Expr:
     """f′ as the graph shows it: zero at the turning points, its sign that of the
     leading coefficient outside them (a cubic opening up rises at both ends)."""
@@ -201,6 +208,7 @@ OPS: dict[str, Op] = {
     "zero_between": lambda f, low, high: (zero_between(f, low, high),),
     "solve_equal": lambda f, value: (solve_equal(f, value),),
     "other_zero": lambda roots, known: (only_other(roots, known),),
+    "in_order": lambda pair: in_order(pair),
     "points_on": lambda f, xs: (points_on(f, xs),),
     "classify": lambda f2, xs: (classify(f2, xs),),
     "concavity_at": lambda f2, at: (concavity_at(f2, at),),

@@ -16,6 +16,10 @@ from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_double_root import model as double_root_model
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.problems.cubic_graph_analysis import model as graph_model
+from content.problems.cubic_inflection_tangent import cubic_inflection_tangent
+from content.problems.cubic_inflection_tangent import (
+    model as inflection_tangent_model,
+)
 from content.problems.cubic_level_model import cubic_level_model
 from content.problems.cubic_level_model import model as level_model
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
@@ -45,6 +49,7 @@ from worksheets.templates._format import (
     _par,
     _signed,
 )
+from worksheets.templates._line_steps import inclination_memo
 
 
 # ── calculus (ladder 8) ───────────────────────────────────────────────────────
@@ -872,4 +877,91 @@ LEVEL_PARTS = (
     PartSpec("start", _lv_start, default_marks=2),
     PartSpec("extreme", _lv_extreme, default_marks=3),
     PartSpec("fastest", _lv_fastest, default_marks=2),
+)
+
+
+@registers(cubic_inflection_tangent)
+def template_cubic_inflection_tangent(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P1 Q8: a cubic with a turning point
+    on the x-axis, printed expanded and factorised (see
+    ``content/problems/cubic_inflection_tangent.py``)."""
+    p = params
+    a, r, s = p["a"], p["r"], p["s"]
+    lead = _lead_tex(a)
+    return ProblemCard(
+        instruction="Given:",
+        display_math=(
+            rf"f(x) = {sympy.latex(p['f_expanded'])} = "
+            rf"{lead}(x {_signed(-r)})^2(x {_signed(-s)})"
+        ),
+        worked_steps=[],
+        # the parts read the model's results, laid over the params
+        subparts=compose_parts(
+            CUBIC_INFLECTION_TANGENT_PARTS,
+            cubic_inflection_tangent,
+            {**p, **inflection_tangent_model(p).results()},
+            detail,
+        ),
+    )
+
+
+def _it_turning_points(p: dict) -> PartText:
+    t1, t2, y1, y2 = p["t1"], p["t2"], p["y1"], p["y2"]
+    monic = sympy.expand(p["f1"] / (3 * p["a"]))
+    return PartText(
+        r"Determine the coordinates of the turning points of $f$.",
+        [
+            rf"f'(x) = {sympy.latex(p['f1'])} = 0",
+            rf"{sympy.latex(monic)} = 0",
+            rf"(x {_signed(-t1)})(x {_signed(-t2)}) = 0",
+            rf"x = {t1} \text{{ or }} x = {t2}",
+            rf"f({t1}) = {y1},\quad f({t2}) = {y2}",
+            rf"({t1};\ {y1}) \text{{ and }} ({t2};\ {y2})",
+        ],
+    )
+
+
+def _it_k_three_roots(p: dict) -> PartText:
+    lo, hi = sorted((p["y1"], p["y2"]))
+    return PartText(
+        r"Determine the values of $k$ for which $f(x) = k$ has three distinct real "
+        "roots.",
+        [
+            r"\text{three meets when the line } y = k \text{ lies strictly between "
+            r"the turning points' } y\text{-values}",
+            rf"{lo} < k < {hi}",
+        ],
+    )
+
+
+def _it_tangent(p: dict) -> PartText:
+    xi, yi, m = p["inflection_x"], p["inflection_y"], p["m"]
+    f2 = p["f2"]
+    return PartText(
+        r"Determine the equation of the tangent to $f$ at its point of inflection.",
+        [
+            rf"f''(x) = {sympy.latex(f2)} = 0 \;\Rightarrow\; x = {xi}",
+            rf"f({xi}) = {yi}:\quad ({xi};\ {yi})",
+            rf"m = f'({xi}) = {m}",
+            rf"{yi} = {m}({xi}) + c \;\Rightarrow\; c = {yi - m * xi}",
+            rf"y = {_line_tex(m, yi - m * xi)}",
+        ],
+    )
+
+
+def _it_inclination(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the size of the angle $\theta$ that this tangent makes with the "
+        r"positive $x$-axis.",
+        inclination_memo(p["m"]),
+    )
+
+
+CUBIC_INFLECTION_TANGENT_PARTS = (
+    PartSpec("turning_points", _it_turning_points, default_marks=4),
+    PartSpec("k_three_roots", _it_k_three_roots, default_marks=2),
+    PartSpec("tangent", _it_tangent, default_marks=6),
+    PartSpec("inclination", _it_inclination, default_marks=2),
 )
