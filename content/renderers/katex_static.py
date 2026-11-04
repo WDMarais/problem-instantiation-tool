@@ -36,9 +36,16 @@ _TOOL = Path(__file__).resolve().parents[2] / "tools" / "katex"
 _CONFIG = _TOOL / "deno.json"
 _SCRIPT = _TOOL / "prerender.ts"
 
-# One combined pass: ``$$…$$`` (display, group 1) or ``$…$`` (inline, group 2).
-# Display is tried first so a display span is never mis-split as two inline ones.
-_MATH = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$", re.DOTALL)
+# One combined pass: ``$$…$$`` (display, group 1) or ``$…$`` (inline, group 2,
+# with any punctuation straight after it, group 3). Display is tried first so a
+# display span is never mis-split as two inline ones.
+_MATH = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$([,.;:!?)]*)", re.DOTALL)
+
+# KaTeX's inline span ends in an inline-block, and Chrome will break the line
+# between it and a "," that follows, leaving the comma alone at the start of the
+# next line (a word joiner, U+2060, does not stop it). So inline math and the
+# punctuation after it go in one unbreakable span.
+_JOINED = '<span style="white-space:nowrap">{}{}</span>'
 
 
 class KatexRenderError(RuntimeError):
@@ -156,4 +163,9 @@ def prerender_body(html: str) -> str:
             raise KatexRenderError(f"{out}  (tex: {job['tex']!r})")
 
     it = iter(rendered)
-    return _MATH.sub(lambda _m: next(it), html)
+
+    def _place(m: re.Match[str]) -> str:
+        out = next(it)
+        return _JOINED.format(out, m.group(3)) if m.group(3) else out
+
+    return _MATH.sub(_place, html)
