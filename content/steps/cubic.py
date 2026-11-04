@@ -27,7 +27,8 @@ class NoVariableError(ValueError):
 
 class NotOneRootError(ValueError):
     """``only_zero`` or ``zero_between`` found no root, or more than one, where the
-    step needs exactly one (``in_order``: not exactly two)."""
+    step needs exactly one (``in_order``: not exactly two; ``only_positive``: not
+    exactly one positive)."""
 
 
 class FlatSecondDerivativeError(ValueError):
@@ -159,6 +160,24 @@ def only_other(roots, known) -> sympy.Expr:
     return rest[0]
 
 
+def only_positive(roots) -> sympy.Expr:
+    """The one positive root: a time after the start (t = 0 and earlier
+    rejected)."""
+    pos = [r for r in roots if r > 0]
+    if len(pos) != 1:
+        raise NotOneRootError(f"{sorted(roots)} has {len(pos)} positive roots")
+    return pos[0]
+
+
+def undo_derivative(f) -> sympy.Expr:
+    """The polynomial whose derivative is f and which is 0 where its letter is 0:
+    each term c·tⁿ of f comes from c/(n + 1)·tⁿ⁺¹ (s(t) = at³ + bt² + ct matched
+    to s′(t) = 3at² + 2bt + c)."""
+    v = _var(f)
+    poly = sympy.Poly(f, v)
+    return sympy.expand(sum(c * v ** (n + 1) / (n + 1) for (n,), c in poly.terms()))
+
+
 def in_order(pair) -> tuple:
     """The two turning points' x, left first."""
     if len(pair) != 2:
@@ -232,6 +251,8 @@ OPS: dict[str, Op] = {
     "solve_equal": lambda f, value: (solve_equal(f, value),),
     "other_zero": lambda roots, known: (only_other(roots, known),),
     "in_order": lambda pair: in_order(pair),
+    "only_positive": lambda roots: (only_positive(roots),),
+    "undo_derivative": lambda f: (undo_derivative(f),),
     "points_on": lambda f, xs: (points_on(f, xs),),
     "classify": lambda f2, xs: (classify(f2, xs),),
     "concavity_at": lambda f2, at: (concavity_at(f2, at),),

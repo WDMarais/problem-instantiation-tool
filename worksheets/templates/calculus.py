@@ -41,8 +41,11 @@ from content.problems.derivative_surd_product import derivative_surd_product
 from content.problems.motion_calculus import model as motion_model
 from content.problems.motion_calculus import motion_calculus
 from content.problems.optimisation_solve import optimisation_solve
+from content.problems.speed_distance import model as speed_model
+from content.problems.speed_distance import speed_distance
 from content.problems.tangent_line import model as tangent_model
 from content.problems.tangent_line import tangent_line
+from content.steps import cubic
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
@@ -1096,4 +1099,67 @@ CUBIC_GRAPH_POSITIVE_ROOTS_PARTS = (
     PartSpec("derivative_roots", _cg_derivative_roots, default_marks=2),
     PartSpec("concave_up", _pr_concave_up, default_marks=2),
     PartSpec("k_positive_roots", _pr_k_positive_roots, default_marks=2),
+)
+
+
+@registers(speed_distance)
+def template_speed_distance(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for motion given by its speed: the greatest
+    speed, and the distance to where it stops (see
+    ``content/problems/speed_distance.py``)."""
+    return ProblemCard(
+        instruction=(
+            r"A particle moves along a straight line, in one direction, from a point "
+            r"$O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ "
+            r"is given by the function below, where $s(t)$ is its distance from $O$ "
+            r"in metres."
+        ),
+        display_math=rf"s'(t) = {sympy.latex(params['speed'])}",
+        worked_steps=[],
+        # the parts read the model's results, laid over the params
+        subparts=compose_parts(
+            SPEED_DISTANCE_PARTS,
+            speed_distance,
+            {**params, **speed_model(params).results()},
+            detail,
+        ),
+    )
+
+
+def _sd_max_speed(p: dict) -> PartText:
+    tm = p["t_max"]
+    return PartText(
+        "What is the greatest speed of the particle?",
+        [
+            rf"s''(t) = {sympy.latex(p['rate'])} = 0",
+            rf"t = {tm} \ \text{{s}} \quad (s' \text{{ is a parabola opening down}})",
+            rf"s'({tm}) = {p['max_speed']} \ \text{{m/s}}",
+        ],
+    )
+
+
+def _sd_distance(p: dict) -> PartText:
+    speed, s, ts = p["speed"], p["distance_fn"], p["t_stop"]
+    a, b, c = (cubic.coefficient(s, n) for n in (3, 2, 1))
+    others = sorted(r for r in p["stops"] if r != ts)
+    reject = "".join(rf"t = {r} \ \text{{(rejected) or }} " for r in others)
+    return PartText(
+        "How far from $O$ is the particle when it stops?",
+        [
+            rf"s'(t) = {sympy.latex(speed)} = 0",
+            rf"{sympy.latex(sympy.factor(speed))} = 0",
+            rf"{reject}t = {ts} \ \text{{s}}",
+            r"s(t) = at^3 + bt^2 + ct \;\Rightarrow\; s'(t) = 3at^2 + 2bt + c",
+            rf"3a = {sympy.latex(3 * a)},\quad 2b = {sympy.latex(2 * b)},\quad "
+            rf"c = {sympy.latex(c)}",
+            rf"a = {sympy.latex(a)},\quad b = {sympy.latex(b)}",
+            rf"s(t) = {sympy.latex(s)}",
+            rf"s({ts}) = {p['distance']} \ \text{{m}}",
+        ],
+    )
+
+
+SPEED_DISTANCE_PARTS = (
+    PartSpec("max_speed", _sd_max_speed, default_marks=3),
+    PartSpec("distance", _sd_distance, default_marks=5),
 )
