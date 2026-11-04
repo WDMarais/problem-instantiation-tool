@@ -11,11 +11,13 @@ import sympy
 
 from content.problems.common_tangent_parabolas import common_tangent_parabolas
 from content.problems.concavity_inflection import concavity_inflection
+from content.problems.concavity_inflection import model as concavity_model
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.problems.cubic_level_model import cubic_level_model, v_of
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_stationary_points import cubic_stationary_points
+from content.problems.cubic_stationary_points import model as stationary_model
 from content.problems.derivative_first_principles import derivative_first_principles
 from content.problems.derivative_polynomial import derivative_polynomial
 from content.problems.derivative_rules import (
@@ -23,8 +25,10 @@ from content.problems.derivative_rules import (
     derivative_rules_rational_power,
 )
 from content.problems.derivative_surd_product import derivative_surd_product
+from content.problems.motion_calculus import model as motion_model
 from content.problems.motion_calculus import motion_calculus
 from content.problems.optimisation_solve import optimisation_solve
+from content.problems.tangent_line import model as tangent_model
 from content.problems.tangent_line import tangent_line
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
@@ -161,10 +165,9 @@ def template_common_tangent_parabolas(
 
 @registers(tangent_line)
 def template_tangent_line(params: dict, detail: str = "full") -> ProblemCard:
-    a, b, c, d = params["a"], params["b"], params["c"], params["d"]
-    x0, y0, grad = params["x0"], params["y0"], params["gradient"]
-    _xt = sympy.Symbol("x")
-    fprime = sympy.latex(sympy.diff(a * _xt**3 + b * _xt**2 + c * _xt + d, _xt))
+    res = tangent_model(params).results()
+    x0, y0, grad = params["x0"], res["y0"], res["gradient"]
+    fprime = sympy.latex(res["f1"])
     k = y0 - grad * x0
     full = [
         rf"f'(x) = {fprime}",
@@ -184,13 +187,12 @@ def template_tangent_line(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(cubic_stationary_points)
 def template_cubic_stationary_points(params: dict, detail: str = "full") -> ProblemCard:
-    a, b, c, d = params["a"], params["b"], params["c"], params["d"]
-    der = params["derivative_latex"]
-    _xc = sympy.Symbol("x")
-    fpp = sympy.latex(sympy.diff(a * _xc**3 + b * _xc**2 + c * _xc + d, _xc, 2))
-    xs = sorted(params["stationary_x"])
-    coords = sorted(params["tp_coords"])
-    labels = dict(params["classification"])
+    res = stationary_model(params).results()
+    der = sympy.latex(res["f1"])
+    fpp = sympy.latex(res["f2"])
+    xs = sorted(res["stationary_x"])
+    coords = sorted(res["tp_coords"])
+    labels = dict(res["classification"])
     x_str = r",\ ".join(str(xv) for xv in xs)
     coord_str = r",\quad ".join(rf"({xv};\ {yv})" for xv, yv in coords)
     class_str = r",\quad ".join(
@@ -235,10 +237,11 @@ def template_optimisation_solve(params: dict, detail: str = "full") -> ProblemCa
 
 @registers(motion_calculus)
 def template_motion_calculus(params: dict, detail: str = "full") -> ProblemCard:
-    t_max, vmax = params["t_max"], params["max_velocity"]
+    res = motion_model(params).results()
+    t_max, vmax = res["t_max"], res["max_velocity"]
     full = [
-        rf"v(t) = s'(t) = {params['velocity_latex']}",
-        rf"a(t) = s''(t) = {params['acceleration_latex']}",
+        rf"v(t) = s'(t) = {sympy.latex(res['velocity'])}",
+        rf"a(t) = s''(t) = {sympy.latex(res['acceleration'])}",
         rf"a(t) = 0 \Rightarrow t = {t_max}\ \text{{s}}",
         rf"v({t_max}) = {vmax}\ \text{{m/s}}\quad(\text{{maximum velocity}})",
     ]
@@ -254,11 +257,12 @@ def template_motion_calculus(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(concavity_inflection)
 def template_concavity_inflection(params: dict, detail: str = "full") -> ProblemCard:
-    xi, yi = params["inflection_x"], params["inflection_y"]
-    fpp = params["second_derivative_latex"]
-    a = params["a"]
-    rel = ">" if a > 0 else "<"
-    word = "concave up" if a > 0 else "concave down"
+    res = concavity_model(params).results()
+    xi, yi = res["inflection_x"], res["inflection_y"]
+    fpp = sympy.latex(res["f2"])
+    up = res["concavity_right"] == "concave_up"
+    rel = ">" if up else "<"
+    word = "concave up" if up else "concave down"
     full = [
         rf"f''(x) = {fpp}",
         rf"f''(x) = 0 \Rightarrow x = {xi}",

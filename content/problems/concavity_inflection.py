@@ -34,6 +34,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -84,6 +86,40 @@ concavity_inflection = Problem(
         # standalone sub-part mark not in our provenance notes → left unset
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """f″ = 0 for the inflection x, f there for its y, f″'s sign to the right for
+    the concavity."""
+    f = p["a"] * _x**3 + p["b"] * _x**2 + p["c"] * _x + p["d"]
+    return ProblemModel(
+        problem_id=concavity_inflection.id,
+        givens={"f": f},
+        asks=(
+            Ask(
+                "inflection",
+                (
+                    Move("derivative", {"f": "f"}, {"f1": sympy.diff(f, _x)}),
+                    Move("derivative", {"f": "f1"}, {"f2": sympy.diff(f, _x, 2)}),
+                    Move("only_zero", {"f": "f2"}, {"inflection_x": p["inflection_x"]}),
+                    Move(
+                        "evaluate",
+                        {"f": "f", "at": "inflection_x"},
+                        {"inflection_y": p["inflection_y"]},
+                    ),
+                    Move(
+                        "concavity_right",
+                        {"f2": "f2"},
+                        {"concavity_right": p["concavity_right"]},
+                    ),
+                ),
+                answers=("inflection_x", "concavity_right"),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":

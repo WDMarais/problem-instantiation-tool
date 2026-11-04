@@ -24,6 +24,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x, _y = sympy.symbols("x y")
@@ -73,6 +75,36 @@ tangent_line = Problem(
         marks=3,  # gradient f′(x₀) (1) + tangent equation (2)
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """m = f′(x₀), the point (x₀; f(x₀)), the line through it."""
+    f = p["a"] * _x**3 + p["b"] * _x**2 + p["c"] * _x + p["d"]
+    return ProblemModel(
+        problem_id=tangent_line.id,
+        givens={"f": f, "x0": p["x0"]},
+        asks=(
+            Ask(
+                "tangent",
+                (
+                    Move("derivative", {"f": "f"}, {"f1": sympy.diff(f, _x)}),
+                    Move(
+                        "evaluate", {"f": "f1", "at": "x0"}, {"gradient": p["gradient"]}
+                    ),
+                    Move("evaluate", {"f": "f", "at": "x0"}, {"y0": p["y0"]}),
+                    Move(
+                        "line_through",
+                        {"m": "gradient", "x0": "x0", "y0": "y0"},
+                        {"tangent_rhs": p["tangent_rhs"]},
+                    ),
+                ),
+                answers=("gradient", "tangent_rhs"),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":
