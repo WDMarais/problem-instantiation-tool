@@ -25,6 +25,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _t = sympy.Symbol("t")
@@ -85,3 +87,63 @@ cubic_level_model = Problem(
         marks=7,
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """V(0) for the start; V′ = 0 inside the interval for the turning point;
+    V″ = 0 for where V′ peaks."""
+    v = v_of(p["a"], p["q"], p["c"])
+    expand = Move("expand", {"f": "V"}, {"V_expanded": sympy.expand(v)})
+    differentiate = Move(
+        "derivative", {"f": "V_expanded"}, {"derivative": p["derivative"]}
+    )
+    return ProblemModel(
+        problem_id=cubic_level_model.id,
+        givens={"V": v, "q": p["q"]},
+        asks=(
+            Ask(
+                "start",
+                (Move("evaluate", {"f": "V", "at": 0}, {"start": p["start"]}),),
+                answers=("start",),
+            ),
+            Ask(
+                "extreme",
+                (
+                    expand,
+                    differentiate,
+                    Move(
+                        "zero_between",
+                        {"f": "derivative", "low": 0, "high": "q"},
+                        {"t_extreme": p["t_extreme"]},
+                    ),
+                    Move(
+                        "evaluate",
+                        {"f": "V", "at": "t_extreme"},
+                        {"v_extreme": p["v_extreme"]},
+                    ),
+                ),
+                answers=("derivative", "t_extreme"),
+            ),
+            Ask(
+                "fastest",
+                (
+                    expand,
+                    differentiate,
+                    Move(
+                        "derivative",
+                        {"f": "derivative"},
+                        {"second_derivative": p["second_derivative"]},
+                    ),
+                    Move(
+                        "only_zero",
+                        {"f": "second_derivative"},
+                        {"t_fastest": p["t_fastest"]},
+                    ),
+                ),
+                answers=("second_derivative", "t_fastest"),
+            ),
+        ),
+    )

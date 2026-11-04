@@ -13,9 +13,13 @@ from content.problems.common_tangent_parabolas import common_tangent_parabolas
 from content.problems.concavity_inflection import concavity_inflection
 from content.problems.concavity_inflection import model as concavity_model
 from content.problems.cubic_double_root import cubic_double_root
+from content.problems.cubic_double_root import model as double_root_model
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
-from content.problems.cubic_level_model import cubic_level_model, v_of
+from content.problems.cubic_graph_analysis import model as graph_model
+from content.problems.cubic_level_model import cubic_level_model
+from content.problems.cubic_level_model import model as level_model
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
+from content.problems.cubic_shared_analysis import model as shared_model
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.cubic_stationary_points import model as stationary_model
 from content.problems.derivative_first_principles import derivative_first_principles
@@ -328,24 +332,25 @@ class _CubicValues:
 
 
 def _cubic_values(params: dict) -> _CubicValues:
+    res = shared_model(params).results()
     return _CubicValues(
         p=params["p"],
         k=params["k"],
         q=params["q"],
-        x2=params["x2"],
-        y2=params["y2"],
+        x2=res["x2"],
+        y2=res["y2"],
         lo=params["lo"],
         hi=params["hi"],
         f_expanded=params["f_expanded"],
-        f_prime=params["f_prime"],
-        f_double=params["f_double"],
-        f_double_q=params["f_double_q"],
-        concavity_q=params["concavity_q"],
+        f_prime=res["f_prime"],
+        f_double=res["f_double"],
+        f_double_q=res["f_double_q"],
+        concavity_q=res["concavity_q"],
         y_intercept=params["y_intercept"],
-        h=params["h"],
-        d=params["d"],
-        x_star=params["x_star"],
-        d_max=params["d_max"],
+        h=res["h"],
+        d=res["d"],
+        x_star=res["x_star"],
+        d_max=res["d_max"],
     )
 
 
@@ -457,15 +462,20 @@ class _CubicGraphValues:
 
 
 def _cubic_graph_values(params: dict) -> _CubicGraphValues:
+    res = graph_model(params).results()
     return _CubicGraphValues(
         **{
             k: params[k]
+            for k in "a t1 t2 y1 y2 d sign_ask concave_ask k_form h".split()
+        },
+        **{
+            k: res[k]
             for k in (
-                "a t1 t2 y1 y2 d p sign_ask concave_ask k_form h f_prime_set "
-                "concave_set k_set shifted_set product_set decreasing_set "
+                "f_prime_set concave_set k_set shifted_set product_set decreasing_set "
                 "increasing_set concave_up_set concave_down_set"
             ).split()
         },
+        p=res["inflection_x"],
         f=params["f_expanded"],
     )
 
@@ -691,7 +701,13 @@ def template_cubic_double_root(params: dict, detail: str = "full") -> ProblemCar
         display_math="",
         worked_steps=[],
         graph_svg=render_scene(_cubic_double_root_scene(p)),
-        subparts=compose_parts(DOUBLE_ROOT_PARTS, cubic_double_root, p, detail),
+        # the parts read the model's results, laid over the params
+        subparts=compose_parts(
+            DOUBLE_ROOT_PARTS,
+            cubic_double_root,
+            {**p, **double_root_model(p).results()},
+            detail,
+        ),
     )
 
 
@@ -704,14 +720,10 @@ def _dr_coefficients(p: dict) -> PartText:
         [
             rf"h(x) = {lead}(x {_signed(-r)})^2(x {_signed(-s)})",
             rf"= {lead}({sympy.latex(sq)})(x {_signed(-s)})",
-            rf"= {sympy.latex(h_double_root(p))}",
+            rf"= {sympy.latex(p['h_expanded'])}",
             rf"p = {p['p']},\quad q = {p['q']},\quad r = {p['r']}",
         ],
     )
-
-
-def h_double_root(p: dict) -> sympy.Expr:
-    return sympy.expand(p["a"] * (_X - p["c_x"]) ** 2 * (_X - p["a_x"]))
 
 
 def _dr_ob(p: dict) -> PartText:
@@ -722,8 +734,7 @@ def _dr_ob(p: dict) -> PartText:
 
 
 def _dr_inflection(p: dict) -> PartText:
-    h = h_double_root(p)
-    hp, hpp = sympy.diff(h, _X), sympy.expand(sympy.diff(h, _X, 2))
+    hp, hpp = p["h1"], p["h2"]
     xi, yi = p["inflection_x"], p["inflection_y"]
     return PartText(
         r"Determine the coordinates of the point of inflection of $h$.",
@@ -738,9 +749,9 @@ def _dr_inflection(p: dict) -> PartText:
 
 
 def _dr_tangent(p: dict) -> PartText:
-    h = h_double_root(p)
-    hp = sympy.diff(h, _X)
-    m, xt, xo, yt = p["m"], p["tangent_x"], p["other_x"], p["tangent_y"]
+    hp = p["h1"]
+    m, xt, yt = p["m"], p["tangent_x"], p["tangent_y"]
+    (xo,) = (r for r in p["roots"] if r != xt)
     monic = sympy.expand((hp - m) / (3 * p["a"]))
     lo, hi = sorted((xt, xo))
     return PartText(
@@ -806,7 +817,10 @@ def template_cubic_level_model(params: dict, detail: str = "full") -> ProblemCar
             rf"0 \le t \le {q}\end{{gathered}}"
         ),
         worked_steps=[],
-        subparts=compose_parts(LEVEL_PARTS, cubic_level_model, p, detail),
+        # the parts read the model's results, laid over the params
+        subparts=compose_parts(
+            LEVEL_PARTS, cubic_level_model, {**p, **level_model(p).results()}, detail
+        ),
     )
 
 
@@ -816,14 +830,14 @@ def _lv_start(p: dict) -> PartText:
         "How much water is in the dam when measuring starts?",
         [
             rf"V(0) = {_lead_tex(a)}(0)^2(0 - {q}) + {c}",
-            rf"V(0) = {c} \ \text{{kilolitres}}",
+            rf"V(0) = {p['start']} \ \text{{kilolitres}}",
         ],
     )
 
 
 def _lv_extreme(p: dict) -> PartText:
     a, q, c = p["a"], p["q"], p["c"]
-    v = sympy.expand(v_of(a, q, c))
+    v = p["V_expanded"]
     te, ve = p["t_extreme"], p["v_extreme"]
     rel = "<" if a > 0 else ">"
     return PartText(

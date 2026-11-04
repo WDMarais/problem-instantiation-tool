@@ -42,6 +42,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -165,6 +167,78 @@ cubic_shared_analysis = Problem(
         marks=18,
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The printed f with k shown (9.1 is a show-that): f′ = 0 for the other
+    turning point; f″ at q for the concavity; d = −2f′ − f, d′ = 0 inside the
+    interval, d there for the greatest gap."""
+    f_prime = Move("derivative", {"f": "f"}, {"f_prime": p["f_prime"]})
+    return ProblemModel(
+        problem_id=cubic_shared_analysis.id,
+        givens={
+            "f": p["f_expanded"],
+            "k": p["k"],
+            "q": p["q"],
+            "lo": p["lo"],
+            "hi": p["hi"],
+        },
+        asks=(
+            Ask(
+                "turning_points",
+                (
+                    f_prime,
+                    Move(
+                        "zeros",
+                        {"f": "f_prime"},
+                        {"roots": frozenset((p["k"], p["x2"]))},
+                    ),
+                    Move(
+                        "other_zero", {"roots": "roots", "known": "k"}, {"x2": p["x2"]}
+                    ),
+                    Move("evaluate", {"f": "f", "at": "x2"}, {"y2": p["y2"]}),
+                ),
+                answers=("x2", "y2"),
+            ),
+            Ask(
+                "concavity",
+                (
+                    f_prime,
+                    Move("derivative", {"f": "f_prime"}, {"f_double": p["f_double"]}),
+                    Move(
+                        "evaluate",
+                        {"f": "f_double", "at": "q"},
+                        {"f_double_q": p["f_double_q"]},
+                    ),
+                    Move(
+                        "concavity_at",
+                        {"f2": "f_double", "at": "q"},
+                        {"concavity_q": p["concavity_q"]},
+                    ),
+                ),
+                answers=("concavity_q",),
+            ),
+            Ask(
+                "max_distance",
+                (
+                    f_prime,
+                    Move("scale", {"f": "f_prime", "k": -2}, {"h": p["h"]}),
+                    Move("difference", {"f": "h", "g": "f"}, {"d": p["d"]}),
+                    Move("derivative", {"f": "d"}, {"d_prime": sympy.diff(p["d"], _x)}),
+                    Move(
+                        "zero_between",
+                        {"f": "d_prime", "low": "lo", "high": "hi"},
+                        {"x_star": p["x_star"]},
+                    ),
+                    Move("evaluate", {"f": "d", "at": "x_star"}, {"d_max": p["d_max"]}),
+                ),
+                answers=("d_max",),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":

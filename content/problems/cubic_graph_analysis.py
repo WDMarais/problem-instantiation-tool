@@ -39,6 +39,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -148,3 +150,135 @@ cubic_graph_analysis = Problem(
         marks=8,
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """Read off the graph: the turning points and which way f opens give f′'s
+    shape (its zeros and signs), and f″'s from that; the parts are where those
+    shapes are positive or negative, the inflection halfway between the turning
+    points, and k between their heights."""
+    lead_sign = 1 if p["a"] > 0 else -1
+    shape = cubic.f_prime_shape(p["t1"], p["t2"], lead_sign)
+    shape2 = cubic.derivative(shape)
+    f1 = Move(
+        "f_prime_shape",
+        {"t1": "t1", "t2": "t2", "lead_sign": "lead_sign"},
+        {"f1": shape},
+    )
+    f2 = Move("derivative", {"f": "f1"}, {"f2": shape2})
+    roots = Move("zeros", {"f": "f1"}, {"derivative_roots": p["derivative_roots"]})
+    increasing = Move(
+        "positive_set", {"f": "f1"}, {"increasing_set": p["increasing_set"]}
+    )
+    return ProblemModel(
+        problem_id=cubic_graph_analysis.id,
+        givens={
+            "t1": p["t1"],
+            "t2": p["t2"],
+            "y1": p["y1"],
+            "y2": p["y2"],
+            "lead_sign": lead_sign,
+            "sign_ask": p["sign_ask"],
+            "concave_ask": p["concave_ask"],
+            "k_form": p["k_form"],
+            "h": p["h"],
+        },
+        asks=(
+            Ask("derivative_roots", (f1, roots), answers=("derivative_roots",)),
+            Ask(
+                "f_prime_sign",
+                (
+                    f1,
+                    Move(
+                        "sign_set",
+                        {"f": "f1", "relation": "sign_ask"},
+                        {"f_prime_set": p["f_prime_set"]},
+                    ),
+                ),
+                answers=("f_prime_set",),
+            ),
+            Ask(
+                "inflection",
+                (Move("midway", {"t1": "t1", "t2": "t2"}, {"inflection_x": p["p"]}),),
+                answers=("inflection_x",),
+            ),
+            Ask(
+                "concavity",
+                (
+                    f1,
+                    f2,
+                    Move(
+                        "concave_set",
+                        {"f2": "f2", "which": "concave_ask"},
+                        {"concave_set": p["concave_set"]},
+                    ),
+                ),
+                answers=("concave_set",),
+            ),
+            Ask(
+                "k_three_roots",
+                (
+                    Move(
+                        "k_three_roots",
+                        {"y1": "y1", "y2": "y2", "form": "k_form"},
+                        {"k_set": p["k_set"]},
+                    ),
+                ),
+                answers=("k_set",),
+            ),
+            Ask(
+                "shifted",
+                (
+                    f1,
+                    increasing,
+                    Move(
+                        "shift_right",
+                        {"f": "f1", "h": "h"},
+                        {"g1": cubic.shift_right(shape, p["h"])},
+                    ),
+                    Move(
+                        "positive_set", {"f": "g1"}, {"shifted_set": p["shifted_set"]}
+                    ),
+                ),
+                answers=("shifted_set",),
+            ),
+            Ask(
+                "product_sign",
+                (
+                    f1,
+                    f2,
+                    increasing,
+                    Move(
+                        "negative_set",
+                        {"f": "f1"},
+                        {"decreasing_set": p["decreasing_set"]},
+                    ),
+                    Move(
+                        "positive_set",
+                        {"f": "f2"},
+                        {"concave_up_set": p["concave_up_set"]},
+                    ),
+                    Move(
+                        "negative_set",
+                        {"f": "f2"},
+                        {"concave_down_set": p["concave_down_set"]},
+                    ),
+                    Move(
+                        "product",
+                        {"f": "f1", "g": "f2"},
+                        {"product": sympy.expand(shape * shape2)},
+                    ),
+                    Move(
+                        "negative_set",
+                        {"f": "product"},
+                        {"product_set": p["product_set"]},
+                    ),
+                ),
+                answers=("product_set",),
+            ),
+            Ask("stationary_x", (f1, roots), answers=("derivative_roots",)),
+        ),
+    )
