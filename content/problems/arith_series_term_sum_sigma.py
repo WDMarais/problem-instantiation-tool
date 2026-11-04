@@ -20,6 +20,8 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _n = sympy.Symbol("n")
@@ -72,3 +74,68 @@ arith_series_term_sum_sigma = Problem(
         marks=6,
     ),
 )
+
+
+# The problem model: givens as the stem and the Σ print them, one ask per part,
+# moves naming ops in content.steps.sequences. The generator is unchanged; the
+# model reads its results from the stored params, and the tests replay them.
+
+OPS = sequences.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The series' first three terms, the value, and the Σ's limits m and N
+    (the Σ prints the general term, which the term part derives)."""
+    a, d = p["a"], p["d"]
+    d_move = Move("common_difference", {"terms": "terms"}, {"d": d})
+    sum_move = Move(
+        "arith_sum_general", {"a": "a", "d": "d"}, {"sum_expr": p["sum_expr"]}
+    )
+    s, big_n, below = p["sum_expr"], p["n_term"], p["m"] - 1
+    return ProblemModel(
+        problem_id=arith_series_term_sum_sigma.id,
+        givens={
+            "terms": tuple(p["terms"]),
+            "a": a,
+            "value": p["value"],
+            "m": p["m"],
+            "N": big_n,
+        },
+        asks=(
+            Ask(
+                "term",
+                (
+                    d_move,
+                    Move(
+                        "arith_general_term",
+                        {"a": "a", "d": "d"},
+                        {"general_term": sequences.arith_general_term(a, d)},
+                    ),
+                    Move(
+                        "which_term",
+                        {"general_term": "general_term", "value": "value"},
+                        {"n_term": p["n_term"]},
+                    ),
+                ),
+                answers=("n_term",),
+            ),
+            Ask("sum_formula", (d_move, sum_move), answers=("sum_expr",)),
+            Ask(
+                "sigma",
+                (
+                    d_move,
+                    sum_move,
+                    Move(
+                        "sigma_by_sums",
+                        {"sum_formula": "sum_expr", "low": "m", "high": "N"},
+                        {
+                            "S_high": int(s.subs(_n, big_n)),
+                            "S_below": int(s.subs(_n, below)),
+                            "sigma": p["sigma"],
+                        },
+                    ),
+                ),
+                answers=("sigma",),
+            ),
+        ),
+    )

@@ -160,3 +160,70 @@ def test_the_paper_slot_takes_the_whole_question():
     assert [rs.slot.number for rs in rows] == ["2.2", "2.2.1", "2.2.2", "2.2.3"]
     assert [rs.slot.marks for rs in rows[1:]] == [4, 3, 4]
     assert not any(rs.warnings or rs.mark_warning for rs in rows)
+
+
+# --- the problem model ---------------------------------------------------------
+
+
+def _model(seed):
+    from content.problems.quad_pattern_in_x import model
+
+    return model(_eng().instantiate(quad_pattern_in_x.id, seed=seed).params)
+
+
+def test_each_ask_answers_its_parts_graded_keys():
+    by_part: dict[str, list[str]] = {}
+    for s in quad_pattern_in_x.verifier_spec:
+        by_part.setdefault(s["part"], []).append(s["param_key"])
+    m = _model(1)
+    assert [a.key for a in m.asks] == ["x", "general", "n_sum"]
+    for a in m.asks:
+        assert list(a.answers) == by_part[a.key], a.key
+
+
+def test_replaying_the_ops_gives_every_stored_result():
+    from content.problems.quad_pattern_in_x import OPS
+    from problem_instantiation_tool.model import replay, same
+
+    for seed in _SEEDS:
+        m = _model(seed)
+        got = replay(m, OPS)
+        for name, value in m.results().items():
+            assert same(got[name], value), (seed, name)
+
+
+def test_the_first_n_past_matches_counting():
+    # the op solves the quadratic inequality; first_past counts sums one by one
+    from content.steps.sequences import first_n_past
+
+    n = sympy.Symbol("n")
+    for seed in _SEEDS:
+        p = _eng().instantiate(quad_pattern_in_x.id, seed=seed).params
+        a, b, k = p["a"], p["b"], p["target"]
+        assert first_n_past(a * n**2 + (2 * a + b) * n, k) == first_past(a, b, k)
+
+
+def test_a_slip_in_b_is_followed_through_to_the_general_term():
+    # numbers only: 3a + b = T₂ − T₁ solved as b = (T₂ − T₁) + 3a; c and Tₙ worked
+    # honestly from that b earn follow-through. (A slip in x itself usually leaves
+    # terms with no constant second difference, so there is no Tₙ to follow.)
+    from content.problems.quad_pattern_in_x import OPS
+    from problem_instantiation_tool.model import check
+
+    m = _model(1)
+    got = m.results()
+    a, f1, t1 = got["a"], got["f1"], got["t1"]
+    b = f1 + 3 * a
+    c = t1 - a - b
+    n = sympy.Symbol("n")
+    typed = {"b": b, "c": c, "general_term": a * n**2 + b * n + c}
+    status = {
+        v.name: v.status
+        for v in check(m, OPS, typed)
+        if v.ask == "general" and v.name in typed
+    }
+    assert status == {
+        "b": "wrong",
+        "c": "follow_through",
+        "general_term": "follow_through",
+    }

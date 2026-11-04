@@ -14,6 +14,9 @@ from content.problems import geometric_sequence as geo_seq
 from content.problems import quadratic_sequence as quad_seq
 from content.problems import series as series_fam
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
+from content.problems.arith_series_term_sum_sigma import (
+    model as arith_series_term_sum_sigma_model,
+)
 from content.problems.arithmetic_sequence import find_missing as arith_find_missing
 from content.problems.arithmetic_sequence import find_n as arith_find_n
 from content.problems.arithmetic_sequence import find_term as arith_find_term
@@ -44,6 +47,7 @@ from content.problems.quad_pattern_from_differences import (
 from content.problems.quad_pattern_from_differences import (
     quad_pattern_from_differences,
 )
+from content.problems.quad_pattern_in_x import model as quad_pattern_in_x_model
 from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.quad_pattern_show import model as quad_pattern_show_model
 from content.problems.quad_pattern_show import quad_pattern_show
@@ -74,6 +78,7 @@ from content.problems.series import sigma_evaluate as arith_series_sigma
 from content.problems.shrinking_circles import model as shrinking_circles_model
 from content.problems.shrinking_circles import shrinking_circles
 from content.problems.slow_clock_series import FRACTIONS, slow_clock_series
+from content.problems.slow_clock_series import model as slow_clock_series_model
 from content.steps.sequences import first as sequences_first
 from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import (
@@ -912,33 +917,40 @@ def _quad_x_value(p: dict) -> PartText:
             rf"\text{{Second differences: }} {{{_lin(*s[0])}}};\ {_lin(*s[1])}",
             rf"{_lin(*s[0])} = {_lin(*s[1])}",
             rf"{_lin(coef, 0)} = {rhs}",
-            rf"x = {p['x']}",
+            rf"x = {quad_pattern_in_x_model(p).ask('x').result('x')}",
         ],
     )
 
 
 def _quad_x_general(p: dict) -> PartText:
-    a, b, c = p["a"], p["b"], p["c"]
-    t = p["values"]
+    ask = quad_pattern_in_x_model(p).ask("general")
+    a, b, c = ask.result("a"), ask.result("b"), ask.result("c")
+    t = list(ask.result("values"))
     d = [t[i + 1] - t[i] for i in range(3)]
     return PartText(
         "Hence, determine the general term $T_n$ of the pattern.",
         [
-            rf"x = {p['x']}:\quad " + r";\ ".join(str(v) for v in t),
+            rf"x = {ask.result('x')}:\quad " + r";\ ".join(str(v) for v in t),
             rf"\Delta:\ {d[0]};\ {d[1]};\ {d[2]}\qquad \Delta^2:\ {2 * a}",
             rf"2a = {2 * a} \;\Rightarrow\; a = {a}",
             rf"3a + b = {d[0]} \;\Rightarrow\; b = {b}",
             rf"a + b + c = {t[0]} \;\Rightarrow\; c = {c}",
-            rf"T_n = {sympy.latex(p['general_term'])}",
+            rf"T_n = {sympy.latex(ask.result('general_term'))}",
         ],
     )
 
 
 def _quad_x_sum(p: dict) -> PartText:
-    a, b, k, n_ans = p["a"], p["b"], p["target"], p["n_answer"]
+    m = quad_pattern_in_x_model(p)
+    ask = m.ask("n_sum")
+    a, d1, k, n_ans = (
+        ask.result("a"),
+        ask.result("f1"),
+        m.givens["target"],
+        ask.result("n_answer"),
+    )
     n = sympy.Symbol("n")
-    d1 = 3 * a + b
-    s_n = a * n**2 + (2 * a + b) * n
+    s_n = ask.result("sum_formula")
     sign = 1 if a > 0 else -1
     standard = sympy.expand(sign * (s_n - k))
     lo, hi = sorted(sympy.solve(standard, n), key=float)
@@ -1001,9 +1013,12 @@ def template_slow_clock_series(params: dict, detail: str = "full") -> ProblemCar
 
 
 def _clock_time(p: dict) -> PartText:
-    b, d, n, f, a, r = p["b"], p["duration"], p["n"], p["f"], p["a"], p["r"]
+    m = slow_clock_series_model(p)
+    ask = m.ask("time")
+    b, f = m.givens["b"], m.givens["f"]
+    d, n, a, r = (ask.result(k) for k in ("duration", "n", "a", "r"))
     a_l, r_l = _dec(float(a)), sympy.latex(r)
-    s_n = _dp2tex(_half_up(p["s_n"]))
+    s_n = _dp2tex(_half_up(ask.result("s_n")))
     return PartText(
         f"Determine the time clock B shows when clock A shows {p['end']}. Give "
         "the time to the nearest minute.",
@@ -1014,7 +1029,7 @@ def _clock_time(p: dict) -> PartText:
             rf"S_{{{n}}} = \frac{{{a_l}\left(1 - \left({r_l}\right)^{{{n}}}\right)}}"
             rf"{{1 - {r_l}}} = {s_n} \ \text{{minutes}}",
             rf"\text{{{p['start']} + {_num_text(s_n)} minutes}} \approx "
-            rf"\text{{{p['time']}}}",
+            rf"\text{{{ask.result('time')}}}",
         ],
     )
 
@@ -1025,10 +1040,12 @@ def _num_text(tex: str) -> str:
 
 
 def _clock_ever(p: dict) -> PartText:
-    a_l, r_l = _dec(float(p["a"])), sympy.latex(p["r"])
-    k, target = p["target_minutes"], p["target"]
-    inf_l, inf_v = _exact_or_dp2(p["s_inf"])
-    if p["ever"] == "yes":
+    m = slow_clock_series_model(p)
+    ask = m.ask("ever")
+    a_l, r_l = _dec(float(ask.result("a"))), sympy.latex(ask.result("r"))
+    k, target = ask.result("target_minutes"), m.givens["target"]
+    inf_l, inf_v = _exact_or_dp2(ask.result("s_inf"))
+    if ask.result("ever") == "yes":
         verdict = [
             rf"{k} < {inf_v}",
             rf"\text{{Yes: the sums pass {k} minutes, so clock B shows {target}}}",
@@ -1103,7 +1120,9 @@ def template_arith_series_term_sum_sigma(
 
 
 def _as_term(p: dict) -> PartText:
-    a, d, v, n = p["a"], p["d"], p["value"], p["n_term"]
+    m = arith_series_term_sum_sigma_model(p)
+    ask = m.ask("term")
+    a, v, d, n = m.givens["a"], m.givens["value"], ask.result("d"), ask.result("n_term")
     return PartText(
         f"Which term of the series is equal to ${v}$?",
         [
@@ -1115,27 +1134,31 @@ def _as_term(p: dict) -> PartText:
 
 
 def _as_sum(p: dict) -> PartText:
-    a, d = p["a"], p["d"]
+    m = arith_series_term_sum_sigma_model(p)
+    ask = m.ask("sum_formula")
+    a, d = m.givens["a"], ask.result("d")
     return PartText(
         r"Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify "
         "fully.",
         [
             rf"S_n = \frac{{n}}{{2}}\left[2({a}) + (n - 1)({d})\right]",
             rf"S_n = \frac{{n}}{{2}}\left[{_lin_n(d, 2 * a - d)}\right]",
-            rf"S_n = {sympy.latex(p['sum_expr'])}",
+            rf"S_n = {sympy.latex(ask.result('sum_expr'))}",
         ],
     )
 
 
 def _as_sigma(p: dict) -> PartText:
-    big_n, below = p["n_term"], p["m"] - 1
-    s = p["sum_expr"]
+    m = arith_series_term_sum_sigma_model(p)
+    ask = m.ask("sigma")
+    big_n, below = m.givens["N"], m.givens["m"] - 1
+    s = ask.result("sum_expr")
     return PartText(
         "Calculate the value of:",
         [
             rf"S_{{{big_n}}} - S_{{{below}}}",
             rf"= \left[{_s_at(s, big_n)}\right] - \left[{_s_at(s, below)}\right]",
-            rf"= {p['sigma']}",
+            rf"= {ask.result('sigma')}",
         ],
         display_math=_arith_sigma_tex(p),
     )
