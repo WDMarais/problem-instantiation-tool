@@ -31,6 +31,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _t = sympy.Symbol("t")
@@ -79,6 +81,38 @@ motion_calculus = Problem(
         marks=3,  # v(t) (1) + time at a=0 (1) + maximum velocity (1)
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """v = s′, a = v′, a = 0 for the time, v then for the maximum velocity."""
+    s = p["alpha"] * _t**3 + p["beta"] * _t**2 + p["gamma"] * _t + p["delta"]
+    return ProblemModel(
+        problem_id=motion_calculus.id,
+        givens={"s": s},
+        asks=(
+            Ask(
+                "max_velocity",
+                (
+                    Move("derivative", {"f": "s"}, {"velocity": p["velocity"]}),
+                    Move(
+                        "derivative",
+                        {"f": "velocity"},
+                        {"acceleration": sympy.diff(s, _t, 2)},
+                    ),
+                    Move("only_zero", {"f": "acceleration"}, {"t_max": p["t_max"]}),
+                    Move(
+                        "evaluate",
+                        {"f": "velocity", "at": "t_max"},
+                        {"max_velocity": p["max_velocity"]},
+                    ),
+                ),
+                answers=("velocity", "t_max", "max_velocity"),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":

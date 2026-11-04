@@ -35,6 +35,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -94,6 +96,42 @@ cubic_stationary_points = Problem(
         # apply — left unset.
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """f′ = 0 for the stationary x, f there for the points, f″'s sign for each
+    one's kind."""
+    f = p["a"] * _x**3 + p["b"] * _x**2 + p["c"] * _x + p["d"]
+    f1 = sympy.diff(f, _x)
+    xs = p["stationary_x"]
+    return ProblemModel(
+        problem_id=cubic_stationary_points.id,
+        givens={"f": f},
+        asks=(
+            Ask(
+                "turning_points",
+                (
+                    Move("derivative", {"f": "f"}, {"f1": f1}),
+                    Move("zeros", {"f": "f1"}, {"stationary_x": xs}),
+                    Move(
+                        "points_on",
+                        {"f": "f", "xs": "stationary_x"},
+                        {"tp_coords": p["tp_coords"]},
+                    ),
+                    Move("derivative", {"f": "f1"}, {"f2": sympy.diff(f, _x, 2)}),
+                    Move(
+                        "classify",
+                        {"f2": "f2", "xs": "stationary_x"},
+                        {"classification": p["classification"]},
+                    ),
+                ),
+                answers=("stationary_x", "tp_coords", "classification"),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":
