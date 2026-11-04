@@ -29,6 +29,8 @@ import random
 
 import sympy
 
+from content.steps import cubic
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x = sympy.Symbol("x")
@@ -124,3 +126,96 @@ cubic_double_root = Problem(
         marks=13,
     ),
 )
+
+
+OPS = cubic.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """h written from its roots and expanded; OB from h(0); h″ = 0 for the point of
+    inflection; h′ = m, the side the card names, the line through that point."""
+    h = p["a"] * (_x - p["c_x"]) ** 2 * (_x - p["a_x"])
+    h_expanded = sympy.expand(h)
+    h1 = sympy.diff(h_expanded, _x)
+    write = Move(
+        "write_double_root", {"a": "a", "double": "c_x", "single": "a_x"}, {"h": h}
+    )
+    expand = Move("expand", {"f": "h"}, {"h_expanded": h_expanded})
+    differentiate = Move("derivative", {"f": "h_expanded"}, {"h1": h1})
+    return ProblemModel(
+        problem_id=cubic_double_root.id,
+        givens={
+            "a": p["a"],
+            "c_x": p["c_x"],
+            "a_x": p["a_x"],
+            "m": p["m"],
+            "side": p["side"],
+        },
+        asks=(
+            Ask(
+                "coefficients",
+                (
+                    write,
+                    expand,
+                    Move("coefficient", {"f": "h_expanded", "power": 2}, {"p": p["p"]}),
+                    Move("coefficient", {"f": "h_expanded", "power": 1}, {"q": p["q"]}),
+                    Move("coefficient", {"f": "h_expanded", "power": 0}, {"r": p["r"]}),
+                ),
+                answers=("p", "q", "r"),
+            ),
+            Ask(
+                "ob",
+                (
+                    write,
+                    Move("evaluate", {"f": "h", "at": 0}, {"b_y": p["r"]}),
+                    Move("absolute", {"value": "b_y"}, {"ob": p["ob"]}),
+                ),
+                answers=("ob",),
+            ),
+            Ask(
+                "inflection",
+                (
+                    write,
+                    expand,
+                    differentiate,
+                    Move("derivative", {"f": "h1"}, {"h2": sympy.diff(h1, _x)}),
+                    Move("only_zero", {"f": "h2"}, {"inflection_x": p["inflection_x"]}),
+                    Move(
+                        "evaluate",
+                        {"f": "h", "at": "inflection_x"},
+                        {"inflection_y": p["inflection_y"]},
+                    ),
+                ),
+                answers=("inflection_x", "inflection_y"),
+            ),
+            Ask(
+                "tangent",
+                (
+                    write,
+                    expand,
+                    differentiate,
+                    Move(
+                        "solve_equal",
+                        {"f": "h1", "value": "m"},
+                        {"roots": frozenset((p["tangent_x"], p["other_x"]))},
+                    ),
+                    Move(
+                        "root_on_side",
+                        {"roots": "roots", "at": "c_x", "side": "side"},
+                        {"tangent_x": p["tangent_x"]},
+                    ),
+                    Move(
+                        "evaluate",
+                        {"f": "h", "at": "tangent_x"},
+                        {"tangent_y": p["tangent_y"]},
+                    ),
+                    Move(
+                        "line_through",
+                        {"m": "m", "x0": "tangent_x", "y0": "tangent_y"},
+                        {"tangent_rhs": p["tangent_rhs"]},
+                    ),
+                ),
+                answers=("tangent_x", "tangent_rhs"),
+            ),
+        ),
+    )
