@@ -20,6 +20,8 @@ import random
 
 import sympy
 
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 x = sympy.Symbol("x")
@@ -93,3 +95,46 @@ box_whisker_in_x = Problem(
     ],
     corpus_anchor=CorpusAnchor(paper="2026 May/June P2", question="2.2", marks=3),
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """Q₃ − Q₁ = IQR solved for x, then the asked value: the minimum or the median
+    at that x, or the maximum less the minimum."""
+    e = {pos: as_expr(*p["coeffs"][pos]) for pos in POSITIONS}
+    xv, vals = p["x"], p["values"]
+    find = {
+        "min": (Move("evaluate", {"expr": "min", "at": "x"}, {"answer": p["answer"]}),),
+        "median": (
+            Move("evaluate", {"expr": "median", "at": "x"}, {"answer": p["answer"]}),
+        ),
+        "range": (
+            Move("evaluate", {"expr": "min", "at": "x"}, {"min_value": vals["min"]}),
+            Move(
+                "difference",
+                {"a": "maximum", "b": "min_value"},
+                {"answer": p["answer"]},
+            ),
+        ),
+    }[p["target"]]
+    return ProblemModel(
+        problem_id=box_whisker_in_x.id,
+        givens={**e, "maximum": p["maximum"], "iqr": p["iqr"]},
+        asks=(
+            Ask(
+                "value",
+                (
+                    Move(
+                        "difference",
+                        {"a": "q3", "b": "q1"},
+                        {"spread": e["q3"] - e["q1"]},
+                    ),
+                    Move("solve_for_x", {"lhs": "spread", "rhs": "iqr"}, {"x": xv}),
+                    *find,
+                ),
+                answers=("x", "answer"),
+            ),
+        ),
+    )

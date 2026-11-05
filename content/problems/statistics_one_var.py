@@ -27,6 +27,8 @@ from collections import Counter
 
 import sympy
 
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 
@@ -83,6 +85,49 @@ problem = Problem(
         },
     ],
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The mode, the median, the quartiles as the medians of the halves (SA
+    convention), the range, and the share above Q₃."""
+    data = p["data"]
+    return ProblemModel(
+        problem_id=problem.id,
+        givens={"data": data},
+        asks=(
+            Ask(
+                "summary",
+                (
+                    Move("mode", {"data": "data"}, {"mode": p["mode"]}),
+                    Move("median", {"data": "data"}, {"median": p["median"]}),
+                    Move(
+                        "lower_half",
+                        {"data": "data"},
+                        {"lower": stats.lower_half(data)},
+                    ),
+                    Move("median", {"data": "lower"}, {"q1": p["q1"]}),
+                    Move(
+                        "upper_half",
+                        {"data": "data"},
+                        {"upper": stats.upper_half(data)},
+                    ),
+                    Move("median", {"data": "upper"}, {"q3": p["q3"]}),
+                    Move(
+                        "data_range", {"data": "data"}, {"data_range": p["data_range"]}
+                    ),
+                    Move(
+                        "pct_above",
+                        {"data": "data", "bound": "q3"},
+                        {"pct_above_q3": p["pct_above_q3"]},
+                    ),
+                ),
+                answers=("mode", "median", "q1", "q3", "data_range", "pct_above_q3"),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":

@@ -12,10 +12,13 @@ from decimal import Decimal
 import sympy
 
 from content.problems.box_whisker_in_x import POSITIONS, as_expr, box_whisker_in_x
+from content.problems.box_whisker_in_x import model as box_model
 from content.problems.box_whisker_in_x import x as box_x
 from content.problems.grouped_mean_solve import grouped_mean_solve
 from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
 from content.problems.mean_stddev import mean_stddev
+from content.problems.mean_stddev import model as spread_model
+from content.problems.premium_increase_analysis import model as premium_model
 from content.problems.premium_increase_analysis import premium_increase_analysis
 from content.problems.regression_line import regression_line
 from content.problems.regression_outlier import (
@@ -25,6 +28,7 @@ from content.problems.regression_outlier import (
 )
 from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import problem as stats_grouped
+from content.problems.statistics_one_var import model as one_var_model
 from content.problems.statistics_one_var import problem as stats_one_var
 from render.box_whisker import BoxLabel, box_whisker
 from render.cartesian import CartesianScene, Point, Polyline, render_scene
@@ -98,9 +102,10 @@ def template_grouped_mean_solve(params: dict, detail: str = "full") -> ProblemCa
 @registers(mean_stddev)
 def template_mean_stddev(params: dict, detail: str = "full") -> ProblemCard:
     data, n = params["data"], params["n"]
-    mean_dec = round(float(params["mean"]), 2)
-    sigma = round(float(params["stddev"]), 2)
-    within = params["within_1sd"]
+    res = spread_model(params).results()
+    mean_dec = round(float(res["mean"]), 2)
+    sigma = round(float(res["stddev"]), 2)
+    within = res["within_1sd"]
     lo = round(mean_dec - sigma, 2)
     hi = round(mean_dec + sigma, 2)
     full = [
@@ -164,24 +169,26 @@ class _PremiumValues:
 
 
 def _premium_values(params: dict) -> _PremiumValues:
-    mean_dec = round(float(params["mean"]), 2)
-    sigma = round(float(params["stddev"]), 2)
+    """The stem's values, its answers and working from the problem model."""
+    res = premium_model(params).results()
+    mean_dec = round(float(res["mean"]), 2)
+    sigma = round(float(res["stddev"]), 2)
     return _PremiumValues(
         data=params["data"],
-        n=params["n"],
+        n=res["n"],
         mean_dec=mean_dec,
         sigma=sigma,
-        within=params["within_1sd"],
+        within=res["within_1sd"],
         lo=round(mean_dec - sigma, 2),
         hi=round(mean_dec + sigma, 2),
         thr=params["threshold"],
         p=params["low_pct"],
-        k=params["k"],
-        low_c=params["low_count"],
-        high_c=params["high_count"],
-        low_s=params["low_sum"],
-        high_s=params["high_sum"],
-        low_inc=params["low_increased"],
+        k=res["k"],
+        low_c=res["low_count"],
+        high_c=res["high_count"],
+        low_s=res["low_sum"],
+        high_s=res["high_sum"],
+        low_inc=res["low_increased"],
         new_mean=params["new_mean_presented"],
     )
 
@@ -247,12 +254,13 @@ PREMIUM_PARTS = (
 @registers(stats_one_var)
 def template_stats_one_var(params: dict, detail: str = "full") -> ProblemCard:
     n = params["n"]
-    mode = sympy.latex(params["mode"])
-    median = sympy.latex(params["median"])
-    q1, q3 = sympy.latex(params["q1"]), sympy.latex(params["q3"])
-    rng = sympy.latex(params["data_range"])
+    res = one_var_model(params).results()
+    mode = sympy.latex(res["mode"])
+    median = sympy.latex(res["median"])
+    q1, q3 = sympy.latex(res["q1"]), sympy.latex(res["q3"])
+    rng = sympy.latex(res["data_range"])
     data = params["data"]
-    pct = round(params["pct_above_q3"], 1)
+    pct = round(res["pct_above_q3"], 1)
     full = [
         rf"\text{{mode}} = {mode}\quad(\text{{most frequent value}})",
         rf"\text{{median: position }} \tfrac{{{n}+1}}{{2}} "
@@ -700,8 +708,10 @@ _BW_ASK = {
 
 @registers(box_whisker_in_x)
 def template_box_whisker_in_x(params: dict, detail: str = "full") -> ProblemCard:
-    co, xv, iqr = params["coeffs"], params["x"], params["iqr"]
+    res = box_model(params).results()
+    co, xv, iqr = params["coeffs"], res["x"], params["iqr"]
     vals, top, target = params["values"], params["maximum"], params["target"]
+    answer = res["answer"]
     q1, q3 = co["q1"], co["q3"]
     lin = sympy.expand(as_expr(*q3) - as_expr(*q1))
     lcm = sympy.ilcm(q1[2], q3[2])
@@ -720,13 +730,13 @@ def template_box_whisker_in_x(params: dict, detail: str = "full") -> ProblemCard
     mn = co["min"]
     if target == "range":
         full.append(
-            rf"\text{{range}} = {top} - ({_bw_sub(*mn, xv)}) = {top} - {vals['min']} "
-            rf"= {params['answer']}\%"
+            rf"\text{{range}} = {top} - ({_bw_sub(*mn, xv)}) = {top} - "
+            rf"{res['min_value']} = {answer}\%"
         )
     else:
         name = "minimum" if target == "min" else "median"
         cf = co[target]
-        full.append(rf"\text{{{name}}} = ({_bw_sub(*cf, xv)})\% = {params['answer']}\%")
+        full.append(rf"\text{{{name}}} = ({_bw_sub(*cf, xv)})\% = {answer}\%")
     labels = tuple(_bw_label(*co[pos]) for pos in POSITIONS) + (BoxLabel(f"{top}%"),)
     five = tuple(vals[pos] for pos in POSITIONS) + (top,)
     return ProblemCard(
