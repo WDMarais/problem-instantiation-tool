@@ -214,6 +214,11 @@ _REVIEWED: dict[str, Verdict] = {
         hollow=False,
         work="substitute the given x into the line found in 1.1",
     ),
+    "2024_nov_p2 2.4": Verdict(
+        hollow=False,
+        work="draw the box from Q1 to Q3 with the median line, whiskers to the given "
+        "min and max, to scale; the memo draws it to mark against",
+    ),
     "2024_nov_p2 3.1": Verdict(
         hollow=False,
         work="read D and C off the figure and substitute into the gradient formula",
