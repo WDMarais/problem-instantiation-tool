@@ -20,6 +20,8 @@ from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
 from content.problems.grouped_ogive import model as ogive_model
 from content.problems.mean_stddev import mean_stddev
 from content.problems.mean_stddev import model as spread_model
+from content.problems.ogive_reading import model as ogive_reading_model
+from content.problems.ogive_reading import ogive_reading
 from content.problems.premium_increase_analysis import model as premium_model
 from content.problems.premium_increase_analysis import premium_increase_analysis
 from content.problems.regression_line import model as line_model
@@ -1079,4 +1081,173 @@ REGRESSION_TARGET_PARTS = (
     PartSpec("mean_y", _regression_target_mean_y, default_marks=1),
     PartSpec("sd_shift", _regression_target_sd_shift, default_marks=1),
     PartSpec("shortfall", _regression_target_shortfall, default_marks=2),
+)
+
+
+@registers(ogive_reading)
+def template_ogive_reading(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2024 Nov P2 2.1–2.5: an ogive of waiting
+    times is printed, and the median, Q₁, the IQR, a box plot (drawn, hand-marked)
+    and the percentage at or over a threshold are read off it. Engine-graded
+    1 + 1 + 2 + 0 + 2 = 6."""
+    return ProblemCard(
+        instruction=(
+            f"The ogive below shows the time, in minutes, that each of "
+            f"{params['n']} patients waited at a clinic on one day."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=_reading_ogive_svg(params),
+        subparts=compose_parts(OGIVE_READING_PARTS, ogive_reading, params, detail),
+    )
+
+
+def _or_res(p: dict) -> dict:
+    return ogive_reading_model(p).results()
+
+
+def _or_whole(v: float) -> int:
+    """A reading off a graph, to the minute."""
+    return math.floor(v + 0.5)
+
+
+def _share_tex(n: int, num: int, den: int) -> str:
+    """'\\tfrac{3n}{4} = \\tfrac{3(66)}{4} = 49{,}5'."""
+    v = num * n / den
+    shown = _numtex(int(v)) if v == int(v) else _numtex(v)
+    top, sub = ("n", str(n)) if num == 1 else (f"{num}n", f"{num}({n})")
+    return rf"\tfrac{{{top}}}{{{den}}} = \tfrac{{{sub}}}{{{den}}} = {shown}"
+
+
+def _reading_ogive_svg(p: dict, memo: bool = False) -> str:
+    """The printed ogive on a grid (every 10 minutes, every 5 patients), its
+    plotted points and the smooth curve through them; with ``memo``, the readings
+    drawn in: across at n/4, n/2, 3n/4 and down, and up at T and across."""
+    pts = p["ogive_points"]
+    n = p["n"]
+    curve = monotone_cubic(pts)
+    x1 = pts[-1][0]
+    y_max = (n // 10 + 1) * 10
+    grid = "#D1D5DB"
+    items: list = [
+        Polyline(((x, 0), (x, y_max)), color=grid, width=0.5)
+        for x in range(10, x1 + 1, 10)
+    ]
+    items += [
+        Polyline(((0, y), (x1, y)), color=grid, width=0.5)
+        for y in range(5, y_max + 1, 5)
+    ]
+    samples = 200
+    items.append(
+        Polyline(
+            tuple(
+                (x1 * i / samples, curve(x1 * i / samples)) for i in range(samples + 1)
+            )
+        )
+    )
+    items += [Point(px, py) for px, py in pts]
+    if memo:
+        res = _or_res(p)
+        red = {"color": "#DC2626", "width": 1.2, "dashed": True}
+        for key, share in (("q1", 0.25), ("median", 0.5), ("q3", 0.75)):
+            x, y = res[key], share * n
+            items.append(Polyline(((0, y), (x, y), (x, 0)), **red))
+        t, below = p["threshold"], res["below_threshold"]
+        items.append(Polyline(((t, 0), (t, below), (0, below)), **red))
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=x1,
+            y_min=0,
+            y_max=y_max,
+            items=tuple(items),
+            x_ticks=tuple(range(0, x1 + 1, 20)),
+            y_ticks=tuple(range(0, y_max + 1, 10)),
+            x_label="waiting time (minutes)",
+            y_label="cumulative frequency",
+        ),
+        width=420,
+        height=300,
+    )
+
+
+def _ogive_reading_median(p: dict) -> PartText:
+    m = _or_whole(_or_res(p)["median"])
+    return PartText(
+        "Estimate the median waiting time.",
+        [
+            _share_tex(p["n"], 1, 2)
+            + rf"\;\Rightarrow\; \text{{median}} \approx {m}\ \text{{min}}"
+            r"\ \text{(across to the curve, then down)}"
+        ],
+        memo_svg=_reading_ogive_svg(p, memo=True),
+    )
+
+
+def _ogive_reading_q1(p: dict) -> PartText:
+    q1 = _or_whole(_or_res(p)["q1"])
+    return PartText(
+        "Estimate the lower quartile of the waiting times.",
+        [_share_tex(p["n"], 1, 4) + rf"\;\Rightarrow\; Q_1 \approx {q1}\ \text{{min}}"],
+    )
+
+
+def _ogive_reading_iqr(p: dict) -> PartText:
+    res = _or_res(p)
+    q1, q3 = _or_whole(res["q1"]), _or_whole(res["q3"])
+    return PartText(
+        "Estimate the interquartile range of the waiting times.",
+        [
+            _share_tex(p["n"], 3, 4)
+            + rf"\;\Rightarrow\; Q_3 \approx {q3}\ \text{{min}}",
+            rf"\text{{IQR}} = Q_3 - Q_1 \approx {q3} - {q1} = {q3 - q1}\ \text{{min}}",
+        ],
+    )
+
+
+def _ogive_reading_box(p: dict) -> PartText:
+    res = _or_res(p)
+    five = (
+        p["shortest"],
+        _or_whole(res["q1"]),
+        _or_whole(res["median"]),
+        _or_whole(res["q3"]),
+        p["longest"],
+    )
+    names = (r"\text{min}", "Q_1", r"\text{median}", "Q_3", r"\text{max}")
+    return PartText(
+        f"The shortest wait was {p['shortest']} minutes and the longest was "
+        f"{p['longest']} minutes. Draw a box-and-whisker diagram of the waiting "
+        "times.",
+        [
+            r"\text{box } Q_1 \text{ to } Q_3 \text{, median line, whiskers}",
+            r";\ ".join(f"{name} = {v}" for name, v in zip(names, five)),
+        ],
+        memo_svg=box_whisker(five, tuple(BoxLabel(str(v)) for v in five)),
+    )
+
+
+def _ogive_reading_pct(p: dict) -> PartText:
+    res = _or_res(p)
+    n, t, count = p["n"], p["threshold"], res["count"]
+    pct = res["pct"]
+    rel = "=" if (pct * 100).is_integer else r"\approx"
+    return PartText(
+        f"Patients who waited {t} minutes or longer were given a voucher. "
+        "Estimate the percentage of the patients who were given a voucher.",
+        [
+            rf"\text{{at {t} min the curve reads}} \approx {n - count}"
+            r"\ \text{(waited less)}",
+            rf"{n} - {n - count} = {count}\ \text{{waited {t} min or longer}}",
+            rf"\tfrac{{{count}}}{{{n}}} \times 100 {rel} {_dp2tex(float(pct))}\%",
+        ],
+    )
+
+
+OGIVE_READING_PARTS = (
+    PartSpec("median", _ogive_reading_median, default_marks=1),
+    PartSpec("q1", _ogive_reading_q1, default_marks=1),
+    PartSpec("iqr", _ogive_reading_iqr, default_marks=2),
+    PartSpec("box", _ogive_reading_box, default_marks=2),
+    PartSpec("pct", _ogive_reading_pct, default_marks=2),
 )

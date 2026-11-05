@@ -1958,6 +1958,23 @@ _NOV2024_P2 = PaperSpec(
                 PartPick("shortfall", 2, "6"),
             ),
         ),
+        # Question 2.1–2.5 — ogive_reading: a printed ogive (our own context, waiting
+        # times at a clinic), the median, Q₁, the IQR, the box plot from given
+        # extremes and the percentage at or over a threshold, all read off it. The 8
+        # headline marks split 6 engine-graded + 2 hand-marked (the box plot).
+        PaperSlot(
+            "2",
+            8,
+            "ogive readings — median, Q₁, IQR, box plot, % at or over a threshold",
+            problem_id="ogive_reading",
+            parts=(
+                PartPick("median", 1, "1"),
+                PartPick("q1", 1, "2"),
+                PartPick("iqr", 2, "3"),
+                PartPick("box", 2, "4"),
+                PartPick("pct", 2, "5"),
+            ),
+        ),
         # 2.6 — a step rule on its own card: a charge per started block after a free
         # period. Both marks engine-graded.
         PaperSlot(

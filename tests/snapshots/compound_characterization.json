@@ -152294,6 +152294,7232 @@
     ]
    }
   },
+  "ogive_reading": {
+   "0": {
+    "canonicals": [
+     "62.2",
+     "42.8",
+     "80.0",
+     "37.2",
+     "14",
+     "175/8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d51322ee9cb07263",
+     "instruction": "The ogive below shows the time, in minutes, that each of 64 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{64}{2} = 32\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "8399e16301eac01f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{64}{4} = 16\\;\\Rightarrow\\; Q_1 \\approx 43\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(64)}{4} = 48\\;\\Rightarrow\\; Q_3 \\approx 80\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 80 - 43 = 37\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 111 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 14;\\ Q_1 = 43;\\ \\text{median} = 62;\\ Q_3 = 80;\\ \\text{max} = 111"
+       ],
+       "memo_svg": "6bf81ea4699bffe8",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 90 min the curve reads} \\approx 50\\ \\text{(waited less)}",
+        "64 - 50 = 14\\ \\text{waited 90 min or longer}",
+        "\\tfrac{14}{64} \\times 100 \\approx 21{,}88\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d51322ee9cb07263",
+     "instruction": "The ogive below shows the time, in minutes, that each of 64 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{64}{2} = 32\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "8399e16301eac01f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{64}{4} = 16\\;\\Rightarrow\\; Q_1 \\approx 43\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 80 - 43 = 37\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 111 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 14;\\ Q_1 = 43;\\ \\text{median} = 62;\\ Q_3 = 80;\\ \\text{max} = 111"
+       ],
+       "memo_svg": "6bf81ea4699bffe8",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{14}{64} \\times 100 \\approx 21{,}88\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 13.700000000000003,
+     "below_threshold": 50.3,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 14,
+     "freqs": [
+      3,
+      11,
+      16,
+      18,
+      4,
+      12
+     ],
+     "iqr": 37.2,
+     "longest": 111,
+     "median": 62.2,
+     "median_share": 0.5,
+     "n": 64,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       3
+      ],
+      [
+       40,
+       14
+      ],
+      [
+       60,
+       30
+      ],
+      [
+       80,
+       48
+      ],
+      [
+       100,
+       52
+      ],
+      [
+       120,
+       64
+      ]
+     ],
+     "pct": "175/8",
+     "q1": 42.8,
+     "q1_share": 0.25,
+     "q3": 80.0,
+     "q3_share": 0.75,
+     "shortest": 14,
+     "threshold": 90
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "61.4",
+     "22.7",
+     "77.6",
+     "54.89999999999999",
+     "58",
+     "2900/33"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "761fef0f2f1e058e",
+     "instruction": "The ogive below shows the time, in minutes, that each of 66 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{66}{2} = 33\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "dc4b171435784f97",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{66}{4} = 16{,}5\\;\\Rightarrow\\; Q_1 \\approx 23\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(66)}{4} = 49{,}5\\;\\Rightarrow\\; Q_3 \\approx 78\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 78 - 23 = 55\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 1 minutes and the longest was 101 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 1;\\ Q_1 = 23;\\ \\text{median} = 61;\\ Q_3 = 78;\\ \\text{max} = 101"
+       ],
+       "memo_svg": "35d9ab0c57b901d2",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 10 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 10 min the curve reads} \\approx 8\\ \\text{(waited less)}",
+        "66 - 8 = 58\\ \\text{waited 10 min or longer}",
+        "\\tfrac{58}{66} \\times 100 \\approx 87{,}88\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "761fef0f2f1e058e",
+     "instruction": "The ogive below shows the time, in minutes, that each of 66 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{66}{2} = 33\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "dc4b171435784f97",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{66}{4} = 16{,}5\\;\\Rightarrow\\; Q_1 \\approx 23\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 78 - 23 = 55\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 1 minutes and the longest was 101 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 1;\\ Q_1 = 23;\\ \\text{median} = 61;\\ Q_3 = 78;\\ \\text{max} = 101"
+       ],
+       "memo_svg": "35d9ab0c57b901d2",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 10 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{58}{66} \\times 100 \\approx 87{,}88\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 58.1,
+     "below_threshold": 7.9,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 58,
+     "freqs": [
+      15,
+      9,
+      8,
+      19,
+      4,
+      11
+     ],
+     "iqr": 54.89999999999999,
+     "longest": 101,
+     "median": 61.4,
+     "median_share": 0.5,
+     "n": 66,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       15
+      ],
+      [
+       40,
+       24
+      ],
+      [
+       60,
+       32
+      ],
+      [
+       80,
+       51
+      ],
+      [
+       100,
+       55
+      ],
+      [
+       120,
+       66
+      ]
+     ],
+     "pct": "2900/33",
+     "q1": 22.7,
+     "q1_share": 0.25,
+     "q3": 77.6,
+     "q3_share": 0.75,
+     "shortest": 1,
+     "threshold": 10
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "66.8",
+     "29.4",
+     "106.7",
+     "77.30000000000001",
+     "6",
+     "150/19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d3ed7979fe0818ab",
+     "instruction": "The ogive below shows the time, in minutes, that each of 76 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{76}{2} = 38\\;\\Rightarrow\\; \\text{median} \\approx 67\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "d3533a5661eff96f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{76}{4} = 19\\;\\Rightarrow\\; Q_1 \\approx 29\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(76)}{4} = 57\\;\\Rightarrow\\; Q_3 \\approx 107\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 107 - 29 = 78\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 135 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 5;\\ Q_1 = 29;\\ \\text{median} = 67;\\ Q_3 = 107;\\ \\text{max} = 135"
+       ],
+       "memo_svg": "7b8ae63ef6897e4d",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 130 min the curve reads} \\approx 70\\ \\text{(waited less)}",
+        "76 - 70 = 6\\ \\text{waited 130 min or longer}",
+        "\\tfrac{6}{76} \\times 100 \\approx 7{,}89\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d3ed7979fe0818ab",
+     "instruction": "The ogive below shows the time, in minutes, that each of 76 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{76}{2} = 38\\;\\Rightarrow\\; \\text{median} \\approx 67\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "d3533a5661eff96f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{76}{4} = 19\\;\\Rightarrow\\; Q_1 \\approx 29\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 107 - 29 = 78\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 135 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 5;\\ Q_1 = 29;\\ \\text{median} = 67;\\ Q_3 = 107;\\ \\text{max} = 135"
+       ],
+       "memo_svg": "7b8ae63ef6897e4d",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{6}{76} \\times 100 \\approx 7{,}89\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 6.099999999999994,
+     "below_threshold": 69.9,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 6,
+     "freqs": [
+      14,
+      10,
+      9,
+      15,
+      6,
+      10,
+      12
+     ],
+     "iqr": 77.30000000000001,
+     "longest": 135,
+     "median": 66.8,
+     "median_share": 0.5,
+     "n": 76,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       14
+      ],
+      [
+       40,
+       24
+      ],
+      [
+       60,
+       33
+      ],
+      [
+       80,
+       48
+      ],
+      [
+       100,
+       54
+      ],
+      [
+       120,
+       64
+      ],
+      [
+       140,
+       76
+      ]
+     ],
+     "pct": "150/19",
+     "q1": 29.4,
+     "q1_share": 0.25,
+     "q3": 106.7,
+     "q3_share": 0.75,
+     "shortest": 5,
+     "threshold": 130
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "66.4",
+     "36.4",
+     "85.8",
+     "49.4",
+     "52",
+     "2600/31"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9829f9baa33991ce",
+     "instruction": "The ogive below shows the time, in minutes, that each of 62 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{62}{2} = 31\\;\\Rightarrow\\; \\text{median} \\approx 66\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "438e82f6e4012226",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{62}{4} = 15{,}5\\;\\Rightarrow\\; Q_1 \\approx 36\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(62)}{4} = 46{,}5\\;\\Rightarrow\\; Q_3 \\approx 86\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 86 - 36 = 50\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 9 minutes and the longest was 111 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 9;\\ Q_1 = 36;\\ \\text{median} = 66;\\ Q_3 = 86;\\ \\text{max} = 111"
+       ],
+       "memo_svg": "4683d28865fec49c",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 30 min the curve reads} \\approx 10\\ \\text{(waited less)}",
+        "62 - 10 = 52\\ \\text{waited 30 min or longer}",
+        "\\tfrac{52}{62} \\times 100 \\approx 83{,}87\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9829f9baa33991ce",
+     "instruction": "The ogive below shows the time, in minutes, that each of 62 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{62}{2} = 31\\;\\Rightarrow\\; \\text{median} \\approx 66\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "438e82f6e4012226",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{62}{4} = 15{,}5\\;\\Rightarrow\\; Q_1 \\approx 36\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 86 - 36 = 50\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 9 minutes and the longest was 111 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 9;\\ Q_1 = 36;\\ \\text{median} = 66;\\ Q_3 = 86;\\ \\text{max} = 111"
+       ],
+       "memo_svg": "4683d28865fec49c",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{52}{62} \\times 100 \\approx 83{,}87\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 51.9,
+     "below_threshold": 10.1,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 52,
+     "freqs": [
+      3,
+      15,
+      9,
+      14,
+      18,
+      3
+     ],
+     "iqr": 49.4,
+     "longest": 111,
+     "median": 66.4,
+     "median_share": 0.5,
+     "n": 62,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       3
+      ],
+      [
+       40,
+       18
+      ],
+      [
+       60,
+       27
+      ],
+      [
+       80,
+       41
+      ],
+      [
+       100,
+       59
+      ],
+      [
+       120,
+       62
+      ]
+     ],
+     "pct": "2600/31",
+     "q1": 36.4,
+     "q1_share": 0.25,
+     "q3": 85.8,
+     "q3_share": 0.75,
+     "shortest": 9,
+     "threshold": 30
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "84.0",
+     "46.3",
+     "112.6",
+     "66.3",
+     "6",
+     "100/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "46827a347c05be71",
+     "instruction": "The ogive below shows the time, in minutes, that each of 66 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{66}{2} = 33\\;\\Rightarrow\\; \\text{median} \\approx 84\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "f712d499bec87773",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{66}{4} = 16{,}5\\;\\Rightarrow\\; Q_1 \\approx 46\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(66)}{4} = 49{,}5\\;\\Rightarrow\\; Q_3 \\approx 113\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 113 - 46 = 67\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 17 minutes and the longest was 139 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 17;\\ Q_1 = 46;\\ \\text{median} = 84;\\ Q_3 = 113;\\ \\text{max} = 139"
+       ],
+       "memo_svg": "7450c06278607ca3",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 130 min the curve reads} \\approx 60\\ \\text{(waited less)}",
+        "66 - 60 = 6\\ \\text{waited 130 min or longer}",
+        "\\tfrac{6}{66} \\times 100 \\approx 9{,}09\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "46827a347c05be71",
+     "instruction": "The ogive below shows the time, in minutes, that each of 66 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{66}{2} = 33\\;\\Rightarrow\\; \\text{median} \\approx 84\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "f712d499bec87773",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{66}{4} = 16{,}5\\;\\Rightarrow\\; Q_1 \\approx 46\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 113 - 46 = 67\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 17 minutes and the longest was 139 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 17;\\ Q_1 = 46;\\ \\text{median} = 84;\\ Q_3 = 113;\\ \\text{max} = 139"
+       ],
+       "memo_svg": "7450c06278607ca3",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{6}{66} \\times 100 \\approx 9{,}09\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 6.0,
+     "below_threshold": 60.0,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 6,
+     "freqs": [
+      10,
+      4,
+      9,
+      8,
+      11,
+      12,
+      12
+     ],
+     "iqr": 66.3,
+     "longest": 139,
+     "median": 84.0,
+     "median_share": 0.5,
+     "n": 66,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       10
+      ],
+      [
+       40,
+       14
+      ],
+      [
+       60,
+       23
+      ],
+      [
+       80,
+       31
+      ],
+      [
+       100,
+       42
+      ],
+      [
+       120,
+       54
+      ],
+      [
+       140,
+       66
+      ]
+     ],
+     "pct": "100/11",
+     "q1": 46.3,
+     "q1_share": 0.25,
+     "q3": 112.6,
+     "q3_share": 0.75,
+     "shortest": 17,
+     "threshold": 130
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "82.4",
+     "38.8",
+     "100.3",
+     "61.5",
+     "40",
+     "800/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3739b3b22cb4c35b",
+     "instruction": "The ogive below shows the time, in minutes, that each of 55 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{55}{2} = 27{,}5\\;\\Rightarrow\\; \\text{median} \\approx 82\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "1bb4dafd3af34098",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{55}{4} = 13{,}75\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(55)}{4} = 41{,}25\\;\\Rightarrow\\; Q_3 \\approx 100\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 100 - 39 = 61\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 109 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 5;\\ Q_1 = 39;\\ \\text{median} = 82;\\ Q_3 = 100;\\ \\text{max} = 109"
+       ],
+       "memo_svg": "634275902775c911",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 50 min the curve reads} \\approx 15\\ \\text{(waited less)}",
+        "55 - 15 = 40\\ \\text{waited 50 min or longer}",
+        "\\tfrac{40}{55} \\times 100 \\approx 72{,}73\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3739b3b22cb4c35b",
+     "instruction": "The ogive below shows the time, in minutes, that each of 55 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{55}{2} = 27{,}5\\;\\Rightarrow\\; \\text{median} \\approx 82\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "1bb4dafd3af34098",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{55}{4} = 13{,}75\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 100 - 39 = 61\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 109 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 5;\\ Q_1 = 39;\\ \\text{median} = 82;\\ Q_3 = 100;\\ \\text{max} = 109"
+       ],
+       "memo_svg": "634275902775c911",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{40}{55} \\times 100 \\approx 72{,}73\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 39.8,
+     "below_threshold": 15.2,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 40,
+     "freqs": [
+      9,
+      5,
+      3,
+      9,
+      15,
+      14
+     ],
+     "iqr": 61.5,
+     "longest": 109,
+     "median": 82.4,
+     "median_share": 0.5,
+     "n": 55,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       40,
+       14
+      ],
+      [
+       60,
+       17
+      ],
+      [
+       80,
+       26
+      ],
+      [
+       100,
+       41
+      ],
+      [
+       120,
+       55
+      ]
+     ],
+     "pct": "800/11",
+     "q1": 38.8,
+     "q1_share": 0.25,
+     "q3": 100.3,
+     "q3_share": 0.75,
+     "shortest": 5,
+     "threshold": 50
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "39.2",
+     "18.1",
+     "81.7",
+     "63.6",
+     "24",
+     "2400/73"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3369c2fa2d8f5759",
+     "instruction": "The ogive below shows the time, in minutes, that each of 73 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{73}{2} = 36{,}5\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "1d1cbe997be90280",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{73}{4} = 18{,}25\\;\\Rightarrow\\; Q_1 \\approx 18\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(73)}{4} = 54{,}75\\;\\Rightarrow\\; Q_3 \\approx 82\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 82 - 18 = 64\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 115 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 3;\\ Q_1 = 18;\\ \\text{median} = 39;\\ Q_3 = 82;\\ \\text{max} = 115"
+       ],
+       "memo_svg": "a08687aaca9aa747",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 70 min the curve reads} \\approx 49\\ \\text{(waited less)}",
+        "73 - 49 = 24\\ \\text{waited 70 min or longer}",
+        "\\tfrac{24}{73} \\times 100 \\approx 32{,}88\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3369c2fa2d8f5759",
+     "instruction": "The ogive below shows the time, in minutes, that each of 73 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{73}{2} = 36{,}5\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "1d1cbe997be90280",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{73}{4} = 18{,}25\\;\\Rightarrow\\; Q_1 \\approx 18\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 82 - 18 = 64\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 115 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 3;\\ Q_1 = 18;\\ \\text{median} = 39;\\ Q_3 = 82;\\ \\text{max} = 115"
+       ],
+       "memo_svg": "a08687aaca9aa747",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{24}{73} \\times 100 \\approx 32{,}88\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 23.6,
+     "below_threshold": 49.4,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 24,
+     "freqs": [
+      20,
+      17,
+      8,
+      9,
+      9,
+      10
+     ],
+     "iqr": 63.6,
+     "longest": 115,
+     "median": 39.2,
+     "median_share": 0.5,
+     "n": 73,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       40,
+       37
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       80,
+       54
+      ],
+      [
+       100,
+       63
+      ],
+      [
+       120,
+       73
+      ]
+     ],
+     "pct": "2400/73",
+     "q1": 18.1,
+     "q1_share": 0.25,
+     "q3": 81.7,
+     "q3_share": 0.75,
+     "shortest": 3,
+     "threshold": 70
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "66.8",
+     "32.9",
+     "104.4",
+     "71.5",
+     "43",
+     "430/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6f9fd7176623cbac",
+     "instruction": "The ogive below shows the time, in minutes, that each of 70 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{70}{2} = 35\\;\\Rightarrow\\; \\text{median} \\approx 67\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "8e1ac94354a95156",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{70}{4} = 17{,}5\\;\\Rightarrow\\; Q_1 \\approx 33\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(70)}{4} = 52{,}5\\;\\Rightarrow\\; Q_3 \\approx 104\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 104 - 33 = 71\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 11 minutes and the longest was 128 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 11;\\ Q_1 = 33;\\ \\text{median} = 67;\\ Q_3 = 104;\\ \\text{max} = 128"
+       ],
+       "memo_svg": "56df46ca9a0d79a1",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 50 min the curve reads} \\approx 27\\ \\text{(waited less)}",
+        "70 - 27 = 43\\ \\text{waited 50 min or longer}",
+        "\\tfrac{43}{70} \\times 100 \\approx 61{,}43\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6f9fd7176623cbac",
+     "instruction": "The ogive below shows the time, in minutes, that each of 70 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{70}{2} = 35\\;\\Rightarrow\\; \\text{median} \\approx 67\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "8e1ac94354a95156",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{70}{4} = 17{,}5\\;\\Rightarrow\\; Q_1 \\approx 33\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 104 - 33 = 71\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 11 minutes and the longest was 128 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 11;\\ Q_1 = 33;\\ \\text{median} = 67;\\ Q_3 = 104;\\ \\text{max} = 128"
+       ],
+       "memo_svg": "56df46ca9a0d79a1",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{43}{70} \\times 100 \\approx 61{,}43\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 43.4,
+     "below_threshold": 26.6,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 43,
+     "freqs": [
+      9,
+      13,
+      9,
+      12,
+      8,
+      7,
+      12
+     ],
+     "iqr": 71.5,
+     "longest": 128,
+     "median": 66.8,
+     "median_share": 0.5,
+     "n": 70,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       40,
+       22
+      ],
+      [
+       60,
+       31
+      ],
+      [
+       80,
+       43
+      ],
+      [
+       100,
+       51
+      ],
+      [
+       120,
+       58
+      ],
+      [
+       140,
+       70
+      ]
+     ],
+     "pct": "430/7",
+     "q1": 32.9,
+     "q1_share": 0.25,
+     "q3": 104.4,
+     "q3_share": 0.75,
+     "shortest": 11,
+     "threshold": 50
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "56.3",
+     "24.8",
+     "90.2",
+     "65.4",
+     "56",
+     "70"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fb48b1642d998bc0",
+     "instruction": "The ogive below shows the time, in minutes, that each of 80 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{80}{2} = 40\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "2e60b93566456d96",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{80}{4} = 20\\;\\Rightarrow\\; Q_1 \\approx 25\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(80)}{4} = 60\\;\\Rightarrow\\; Q_3 \\approx 90\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 90 - 25 = 65\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 14;\\ Q_1 = 25;\\ \\text{median} = 56;\\ Q_3 = 90;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "9ab6b5a972a28d91",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 30 min the curve reads} \\approx 24\\ \\text{(waited less)}",
+        "80 - 24 = 56\\ \\text{waited 30 min or longer}",
+        "\\tfrac{56}{80} \\times 100 = 70{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fb48b1642d998bc0",
+     "instruction": "The ogive below shows the time, in minutes, that each of 80 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{80}{2} = 40\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "2e60b93566456d96",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{80}{4} = 20\\;\\Rightarrow\\; Q_1 \\approx 25\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 90 - 25 = 65\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 14;\\ Q_1 = 25;\\ \\text{median} = 56;\\ Q_3 = 90;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "9ab6b5a972a28d91",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{56}{80} \\times 100 = 70{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 55.6,
+     "below_threshold": 24.4,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 56,
+     "freqs": [
+      16,
+      16,
+      10,
+      14,
+      8,
+      15,
+      1
+     ],
+     "iqr": 65.4,
+     "longest": 129,
+     "median": 56.3,
+     "median_share": 0.5,
+     "n": 80,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       16
+      ],
+      [
+       40,
+       32
+      ],
+      [
+       60,
+       42
+      ],
+      [
+       80,
+       56
+      ],
+      [
+       100,
+       64
+      ],
+      [
+       120,
+       79
+      ],
+      [
+       140,
+       80
+      ]
+     ],
+     "pct": "70",
+     "q1": 24.8,
+     "q1_share": 0.25,
+     "q3": 90.2,
+     "q3_share": 0.75,
+     "shortest": 14,
+     "threshold": 30
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "61.9",
+     "35.6",
+     "91.7",
+     "56.1",
+     "20",
+     "250/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "bcf6b09ff8a61718",
+     "instruction": "The ogive below shows the time, in minutes, that each of 72 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{72}{2} = 36\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "43cef10acfc3ac24",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{72}{4} = 18\\;\\Rightarrow\\; Q_1 \\approx 36\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(72)}{4} = 54\\;\\Rightarrow\\; Q_3 \\approx 92\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 92 - 36 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 13 minutes and the longest was 105 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 13;\\ Q_1 = 36;\\ \\text{median} = 62;\\ Q_3 = 92;\\ \\text{max} = 105"
+       ],
+       "memo_svg": "482703579dbdd429",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 90 min the curve reads} \\approx 52\\ \\text{(waited less)}",
+        "72 - 52 = 20\\ \\text{waited 90 min or longer}",
+        "\\tfrac{20}{72} \\times 100 \\approx 27{,}78\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "bcf6b09ff8a61718",
+     "instruction": "The ogive below shows the time, in minutes, that each of 72 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{72}{2} = 36\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "43cef10acfc3ac24",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{72}{4} = 18\\;\\Rightarrow\\; Q_1 \\approx 36\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 92 - 36 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 13 minutes and the longest was 105 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 13;\\ Q_1 = 36;\\ \\text{median} = 62;\\ Q_3 = 92;\\ \\text{max} = 105"
+       ],
+       "memo_svg": "482703579dbdd429",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{20}{72} \\times 100 \\approx 27{,}78\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 19.6,
+     "below_threshold": 52.4,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 20,
+     "freqs": [
+      8,
+      13,
+      14,
+      9,
+      17,
+      11
+     ],
+     "iqr": 56.1,
+     "longest": 105,
+     "median": 61.9,
+     "median_share": 0.5,
+     "n": 72,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       8
+      ],
+      [
+       40,
+       21
+      ],
+      [
+       60,
+       35
+      ],
+      [
+       80,
+       44
+      ],
+      [
+       100,
+       61
+      ],
+      [
+       120,
+       72
+      ]
+     ],
+     "pct": "250/9",
+     "q1": 35.6,
+     "q1_share": 0.25,
+     "q3": 91.7,
+     "q3_share": 0.75,
+     "shortest": 13,
+     "threshold": 90
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "61.1",
+     "35.0",
+     "101.2",
+     "66.2",
+     "20",
+     "2000/61"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f8efb36dc561d602",
+     "instruction": "The ogive below shows the time, in minutes, that each of 61 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{61}{2} = 30{,}5\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "6ad6d0e009420564",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{61}{4} = 15{,}25\\;\\Rightarrow\\; Q_1 \\approx 35\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(61)}{4} = 45{,}75\\;\\Rightarrow\\; Q_3 \\approx 101\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 101 - 35 = 66\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 16 minutes and the longest was 106 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 16;\\ Q_1 = 35;\\ \\text{median} = 61;\\ Q_3 = 101;\\ \\text{max} = 106"
+       ],
+       "memo_svg": "4c4f076cb01b2706",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 90 min the curve reads} \\approx 41\\ \\text{(waited less)}",
+        "61 - 41 = 20\\ \\text{waited 90 min or longer}",
+        "\\tfrac{20}{61} \\times 100 \\approx 32{,}79\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f8efb36dc561d602",
+     "instruction": "The ogive below shows the time, in minutes, that each of 61 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{61}{2} = 30{,}5\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "6ad6d0e009420564",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{61}{4} = 15{,}25\\;\\Rightarrow\\; Q_1 \\approx 35\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 101 - 35 = 66\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 16 minutes and the longest was 106 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 16;\\ Q_1 = 35;\\ \\text{median} = 61;\\ Q_3 = 101;\\ \\text{max} = 106"
+       ],
+       "memo_svg": "4c4f076cb01b2706",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{20}{61} \\times 100 \\approx 32{,}79\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 20.0,
+     "below_threshold": 41.0,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 20,
+     "freqs": [
+      4,
+      15,
+      11,
+      8,
+      7,
+      16
+     ],
+     "iqr": 66.2,
+     "longest": 106,
+     "median": 61.1,
+     "median_share": 0.5,
+     "n": 61,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       4
+      ],
+      [
+       40,
+       19
+      ],
+      [
+       60,
+       30
+      ],
+      [
+       80,
+       38
+      ],
+      [
+       100,
+       45
+      ],
+      [
+       120,
+       61
+      ]
+     ],
+     "pct": "2000/61",
+     "q1": 35.0,
+     "q1_share": 0.25,
+     "q3": 101.2,
+     "q3_share": 0.75,
+     "shortest": 16,
+     "threshold": 90
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "77.7",
+     "61.7",
+     "97.2",
+     "35.5",
+     "6",
+     "10"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e326b3b078f4ba58",
+     "instruction": "The ogive below shows the time, in minutes, that each of 60 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{60}{2} = 30\\;\\Rightarrow\\; \\text{median} \\approx 78\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "1ceab98305bda5b2",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{60}{4} = 15\\;\\Rightarrow\\; Q_1 \\approx 62\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(60)}{4} = 45\\;\\Rightarrow\\; Q_3 \\approx 97\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 97 - 62 = 35\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 104 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 3;\\ Q_1 = 62;\\ \\text{median} = 78;\\ Q_3 = 97;\\ \\text{max} = 104"
+       ],
+       "memo_svg": "17585e3d6e803d43",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 110 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 110 min the curve reads} \\approx 54\\ \\text{(waited less)}",
+        "60 - 54 = 6\\ \\text{waited 110 min or longer}",
+        "\\tfrac{6}{60} \\times 100 = 10{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e326b3b078f4ba58",
+     "instruction": "The ogive below shows the time, in minutes, that each of 60 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{60}{2} = 30\\;\\Rightarrow\\; \\text{median} \\approx 78\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "1ceab98305bda5b2",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{60}{4} = 15\\;\\Rightarrow\\; Q_1 \\approx 62\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 97 - 62 = 35\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 104 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 3;\\ Q_1 = 62;\\ \\text{median} = 78;\\ Q_3 = 97;\\ \\text{max} = 104"
+       ],
+       "memo_svg": "17585e3d6e803d43",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 110 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{6}{60} \\times 100 = 10{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 6.399999999999999,
+     "below_threshold": 53.6,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 6,
+     "freqs": [
+      3,
+      7,
+      4,
+      18,
+      15,
+      13
+     ],
+     "iqr": 35.5,
+     "longest": 104,
+     "median": 77.7,
+     "median_share": 0.5,
+     "n": 60,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       3
+      ],
+      [
+       40,
+       10
+      ],
+      [
+       60,
+       14
+      ],
+      [
+       80,
+       32
+      ],
+      [
+       100,
+       47
+      ],
+      [
+       120,
+       60
+      ]
+     ],
+     "pct": "10",
+     "q1": 61.7,
+     "q1_share": 0.25,
+     "q3": 97.2,
+     "q3_share": 0.75,
+     "shortest": 3,
+     "threshold": 110
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "56.3",
+     "30.1",
+     "86.0",
+     "55.9",
+     "38",
+     "76"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f0a5097bc523091f",
+     "instruction": "The ogive below shows the time, in minutes, that each of 50 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{50}{2} = 25\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "fe362b5581d7be00",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{50}{4} = 12{,}5\\;\\Rightarrow\\; Q_1 \\approx 30\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(50)}{4} = 37{,}5\\;\\Rightarrow\\; Q_3 \\approx 86\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 86 - 30 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 2 minutes and the longest was 114 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 2;\\ Q_1 = 30;\\ \\text{median} = 56;\\ Q_3 = 86;\\ \\text{max} = 114"
+       ],
+       "memo_svg": "62a7354291d13a15",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 30 min the curve reads} \\approx 12\\ \\text{(waited less)}",
+        "50 - 12 = 38\\ \\text{waited 30 min or longer}",
+        "\\tfrac{38}{50} \\times 100 = 76{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f0a5097bc523091f",
+     "instruction": "The ogive below shows the time, in minutes, that each of 50 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{50}{2} = 25\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "fe362b5581d7be00",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{50}{4} = 12{,}5\\;\\Rightarrow\\; Q_1 \\approx 30\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 86 - 30 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 2 minutes and the longest was 114 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 2;\\ Q_1 = 30;\\ \\text{median} = 56;\\ Q_3 = 86;\\ \\text{max} = 114"
+       ],
+       "memo_svg": "62a7354291d13a15",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{38}{50} \\times 100 = 76{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 37.6,
+     "below_threshold": 12.4,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 38,
+     "freqs": [
+      4,
+      17,
+      5,
+      9,
+      8,
+      7
+     ],
+     "iqr": 55.9,
+     "longest": 114,
+     "median": 56.3,
+     "median_share": 0.5,
+     "n": 50,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       4
+      ],
+      [
+       40,
+       21
+      ],
+      [
+       60,
+       26
+      ],
+      [
+       80,
+       35
+      ],
+      [
+       100,
+       43
+      ],
+      [
+       120,
+       50
+      ]
+     ],
+     "pct": "76",
+     "q1": 30.1,
+     "q1_share": 0.25,
+     "q3": 86.0,
+     "q3_share": 0.75,
+     "shortest": 2,
+     "threshold": 30
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "61.3",
+     "38.5",
+     "73.5",
+     "35.0",
+     "45",
+     "90"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "636357c987adc888",
+     "instruction": "The ogive below shows the time, in minutes, that each of 50 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{50}{2} = 25\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "caaa4cab20288e01",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{50}{4} = 12{,}5\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(50)}{4} = 37{,}5\\;\\Rightarrow\\; Q_3 \\approx 74\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 74 - 39 = 35\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 114 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 14;\\ Q_1 = 39;\\ \\text{median} = 61;\\ Q_3 = 74;\\ \\text{max} = 114"
+       ],
+       "memo_svg": "c69e1321a8df2390",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 10 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 10 min the curve reads} \\approx 5\\ \\text{(waited less)}",
+        "50 - 5 = 45\\ \\text{waited 10 min or longer}",
+        "\\tfrac{45}{50} \\times 100 = 90{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "636357c987adc888",
+     "instruction": "The ogive below shows the time, in minutes, that each of 50 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{50}{2} = 25\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "caaa4cab20288e01",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{50}{4} = 12{,}5\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 74 - 39 = 35\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 114 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 14;\\ Q_1 = 39;\\ \\text{median} = 61;\\ Q_3 = 74;\\ \\text{max} = 114"
+       ],
+       "memo_svg": "c69e1321a8df2390",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 10 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{45}{50} \\times 100 = 90{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 45.2,
+     "below_threshold": 4.8,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 45,
+     "freqs": [
+      9,
+      4,
+      11,
+      19,
+      6,
+      1
+     ],
+     "iqr": 35.0,
+     "longest": 114,
+     "median": 61.3,
+     "median_share": 0.5,
+     "n": 50,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       40,
+       13
+      ],
+      [
+       60,
+       24
+      ],
+      [
+       80,
+       43
+      ],
+      [
+       100,
+       49
+      ],
+      [
+       120,
+       50
+      ]
+     ],
+     "pct": "90",
+     "q1": 38.5,
+     "q1_share": 0.25,
+     "q3": 73.5,
+     "q3_share": 0.75,
+     "shortest": 14,
+     "threshold": 10
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "60.7",
+     "27.3",
+     "91.0",
+     "63.7",
+     "20",
+     "2000/77"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ef690632ad9c8f4a",
+     "instruction": "The ogive below shows the time, in minutes, that each of 77 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "fd04972103de37b1",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{77}{4} = 19{,}25\\;\\Rightarrow\\; Q_1 \\approx 27\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(77)}{4} = 57{,}75\\;\\Rightarrow\\; Q_3 \\approx 91\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 91 - 27 = 64\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 17 minutes and the longest was 106 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 17;\\ Q_1 = 27;\\ \\text{median} = 61;\\ Q_3 = 91;\\ \\text{max} = 106"
+       ],
+       "memo_svg": "cefeb3f67a1b5f3c",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 90 min the curve reads} \\approx 57\\ \\text{(waited less)}",
+        "77 - 57 = 20\\ \\text{waited 90 min or longer}",
+        "\\tfrac{20}{77} \\times 100 \\approx 25{,}97\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ef690632ad9c8f4a",
+     "instruction": "The ogive below shows the time, in minutes, that each of 77 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 61\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "fd04972103de37b1",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{77}{4} = 19{,}25\\;\\Rightarrow\\; Q_1 \\approx 27\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 91 - 27 = 64\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 17 minutes and the longest was 106 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 17;\\ Q_1 = 27;\\ \\text{median} = 61;\\ Q_3 = 91;\\ \\text{max} = 106"
+       ],
+       "memo_svg": "cefeb3f67a1b5f3c",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{20}{77} \\times 100 \\approx 25{,}97\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 19.5,
+     "below_threshold": 57.5,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 20,
+     "freqs": [
+      14,
+      14,
+      10,
+      16,
+      7,
+      16
+     ],
+     "iqr": 63.7,
+     "longest": 106,
+     "median": 60.7,
+     "median_share": 0.5,
+     "n": 77,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       14
+      ],
+      [
+       40,
+       28
+      ],
+      [
+       60,
+       38
+      ],
+      [
+       80,
+       54
+      ],
+      [
+       100,
+       61
+      ],
+      [
+       120,
+       77
+      ]
+     ],
+     "pct": "2000/77",
+     "q1": 27.3,
+     "q1_share": 0.25,
+     "q3": 91.0,
+     "q3_share": 0.75,
+     "shortest": 17,
+     "threshold": 90
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "67.6",
+     "44.7",
+     "100.0",
+     "55.3",
+     "0",
+     "0"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "37cc86338442c0df",
+     "instruction": "The ogive below shows the time, in minutes, that each of 80 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{80}{2} = 40\\;\\Rightarrow\\; \\text{median} \\approx 68\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "e60a7ae5ee2e964b",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{80}{4} = 20\\;\\Rightarrow\\; Q_1 \\approx 45\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(80)}{4} = 60\\;\\Rightarrow\\; Q_3 \\approx 100\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 100 - 45 = 55\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 10 minutes and the longest was 139 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 10;\\ Q_1 = 45;\\ \\text{median} = 68;\\ Q_3 = 100;\\ \\text{max} = 139"
+       ],
+       "memo_svg": "7703dd05df45c1fa",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 130 min the curve reads} \\approx 80\\ \\text{(waited less)}",
+        "80 - 80 = 0\\ \\text{waited 130 min or longer}",
+        "\\tfrac{0}{80} \\times 100 = 0{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "37cc86338442c0df",
+     "instruction": "The ogive below shows the time, in minutes, that each of 80 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{80}{2} = 40\\;\\Rightarrow\\; \\text{median} \\approx 68\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "e60a7ae5ee2e964b",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{80}{4} = 20\\;\\Rightarrow\\; Q_1 \\approx 45\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 100 - 45 = 55\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 10 minutes and the longest was 139 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 10;\\ Q_1 = 45;\\ \\text{median} = 68;\\ Q_3 = 100;\\ \\text{max} = 139"
+       ],
+       "memo_svg": "7703dd05df45c1fa",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{0}{80} \\times 100 = 0{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 0.20000000000000284,
+     "below_threshold": 79.8,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 0,
+     "freqs": [
+      6,
+      10,
+      19,
+      12,
+      13,
+      19,
+      1
+     ],
+     "iqr": 55.3,
+     "longest": 139,
+     "median": 67.6,
+     "median_share": 0.5,
+     "n": 80,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       6
+      ],
+      [
+       40,
+       16
+      ],
+      [
+       60,
+       35
+      ],
+      [
+       80,
+       47
+      ],
+      [
+       100,
+       60
+      ],
+      [
+       120,
+       79
+      ],
+      [
+       140,
+       80
+      ]
+     ],
+     "pct": "0",
+     "q1": 44.7,
+     "q1_share": 0.25,
+     "q3": 100.0,
+     "q3_share": 0.75,
+     "shortest": 10,
+     "threshold": 130
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "88.2",
+     "56.0",
+     "116.9",
+     "60.900000000000006",
+     "9",
+     "900/77"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "247655b8747c17d1",
+     "instruction": "The ogive below shows the time, in minutes, that each of 77 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 88\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "2852f0f736ef667b",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{77}{4} = 19{,}25\\;\\Rightarrow\\; Q_1 \\approx 56\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(77)}{4} = 57{,}75\\;\\Rightarrow\\; Q_3 \\approx 117\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 117 - 56 = 61\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 12 minutes and the longest was 125 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 12;\\ Q_1 = 56;\\ \\text{median} = 88;\\ Q_3 = 117;\\ \\text{max} = 125"
+       ],
+       "memo_svg": "faff1604fff57e0b",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 130 min the curve reads} \\approx 68\\ \\text{(waited less)}",
+        "77 - 68 = 9\\ \\text{waited 130 min or longer}",
+        "\\tfrac{9}{77} \\times 100 \\approx 11{,}69\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "247655b8747c17d1",
+     "instruction": "The ogive below shows the time, in minutes, that each of 77 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 88\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "2852f0f736ef667b",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{77}{4} = 19{,}25\\;\\Rightarrow\\; Q_1 \\approx 56\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 117 - 56 = 61\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 12 minutes and the longest was 125 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 12;\\ Q_1 = 56;\\ \\text{median} = 88;\\ Q_3 = 117;\\ \\text{max} = 125"
+       ],
+       "memo_svg": "faff1604fff57e0b",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 130 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{9}{77} \\times 100 \\approx 11{,}69\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 8.799999999999997,
+     "below_threshold": 68.2,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 9,
+     "freqs": [
+      3,
+      1,
+      19,
+      10,
+      14,
+      13,
+      17
+     ],
+     "iqr": 60.900000000000006,
+     "longest": 125,
+     "median": 88.2,
+     "median_share": 0.5,
+     "n": 77,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       3
+      ],
+      [
+       40,
+       4
+      ],
+      [
+       60,
+       23
+      ],
+      [
+       80,
+       33
+      ],
+      [
+       100,
+       47
+      ],
+      [
+       120,
+       60
+      ],
+      [
+       140,
+       77
+      ]
+     ],
+     "pct": "900/77",
+     "q1": 56.0,
+     "q1_share": 0.25,
+     "q3": 116.9,
+     "q3_share": 0.75,
+     "shortest": 12,
+     "threshold": 130
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "59.2",
+     "22.0",
+     "78.3",
+     "56.3",
+     "25",
+     "2500/69"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "58379b358326f271",
+     "instruction": "The ogive below shows the time, in minutes, that each of 69 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{69}{2} = 34{,}5\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "0bf05e637f349292",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{69}{4} = 17{,}25\\;\\Rightarrow\\; Q_1 \\approx 22\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(69)}{4} = 51{,}75\\;\\Rightarrow\\; Q_3 \\approx 78\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 78 - 22 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 119 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 3;\\ Q_1 = 22;\\ \\text{median} = 59;\\ Q_3 = 78;\\ \\text{max} = 119"
+       ],
+       "memo_svg": "717b76e97ea518f1",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 70 min the curve reads} \\approx 44\\ \\text{(waited less)}",
+        "69 - 44 = 25\\ \\text{waited 70 min or longer}",
+        "\\tfrac{25}{69} \\times 100 \\approx 36{,}23\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "58379b358326f271",
+     "instruction": "The ogive below shows the time, in minutes, that each of 69 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{69}{2} = 34{,}5\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "0bf05e637f349292",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{69}{4} = 17{,}25\\;\\Rightarrow\\; Q_1 \\approx 22\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 78 - 22 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 119 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 3;\\ Q_1 = 22;\\ \\text{median} = 59;\\ Q_3 = 78;\\ \\text{max} = 119"
+       ],
+       "memo_svg": "717b76e97ea518f1",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{25}{69} \\times 100 \\approx 36{,}23\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 25.0,
+     "below_threshold": 44.0,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 25,
+     "freqs": [
+      16,
+      10,
+      9,
+      18,
+      9,
+      7
+     ],
+     "iqr": 56.3,
+     "longest": 119,
+     "median": 59.2,
+     "median_share": 0.5,
+     "n": 69,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       16
+      ],
+      [
+       40,
+       26
+      ],
+      [
+       60,
+       35
+      ],
+      [
+       80,
+       53
+      ],
+      [
+       100,
+       62
+      ],
+      [
+       120,
+       69
+      ]
+     ],
+     "pct": "2500/69",
+     "q1": 22.0,
+     "q1_share": 0.25,
+     "q3": 78.3,
+     "q3_share": 0.75,
+     "shortest": 3,
+     "threshold": 70
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "56.3",
+     "38.5",
+     "87.3",
+     "48.8",
+     "6",
+     "300/37"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6ed7f30ecc2cab94",
+     "instruction": "The ogive below shows the time, in minutes, that each of 74 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{74}{2} = 37\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "c878fd95be1c3449",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{74}{4} = 18{,}5\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(74)}{4} = 55{,}5\\;\\Rightarrow\\; Q_3 \\approx 87\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 87 - 39 = 48\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 20 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 20;\\ Q_1 = 39;\\ \\text{median} = 56;\\ Q_3 = 87;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "6a9d35d89b27e6cf",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 110 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 110 min the curve reads} \\approx 68\\ \\text{(waited less)}",
+        "74 - 68 = 6\\ \\text{waited 110 min or longer}",
+        "\\tfrac{6}{74} \\times 100 \\approx 8{,}11\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6ed7f30ecc2cab94",
+     "instruction": "The ogive below shows the time, in minutes, that each of 74 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{74}{2} = 37\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "c878fd95be1c3449",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{74}{4} = 18{,}5\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 87 - 39 = 48\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 20 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 20;\\ Q_1 = 39;\\ \\text{median} = 56;\\ Q_3 = 87;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "6a9d35d89b27e6cf",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 110 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{6}{74} \\times 100 \\approx 8{,}11\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 6.299999999999997,
+     "below_threshold": 67.7,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 6,
+     "freqs": [
+      1,
+      19,
+      20,
+      8,
+      19,
+      1,
+      6
+     ],
+     "iqr": 48.8,
+     "longest": 129,
+     "median": 56.3,
+     "median_share": 0.5,
+     "n": 74,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       1
+      ],
+      [
+       40,
+       20
+      ],
+      [
+       60,
+       40
+      ],
+      [
+       80,
+       48
+      ],
+      [
+       100,
+       67
+      ],
+      [
+       120,
+       68
+      ],
+      [
+       140,
+       74
+      ]
+     ],
+     "pct": "300/37",
+     "q1": 38.5,
+     "q1_share": 0.25,
+     "q3": 87.3,
+     "q3_share": 0.75,
+     "shortest": 20,
+     "threshold": 110
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "49.4",
+     "27.5",
+     "100.0",
+     "72.5",
+     "17",
+     "425/16"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9e5c9eed577e5a9c",
+     "instruction": "The ogive below shows the time, in minutes, that each of 64 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{64}{2} = 32\\;\\Rightarrow\\; \\text{median} \\approx 49\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "474e4ff450d5b6a7",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{64}{4} = 16\\;\\Rightarrow\\; Q_1 \\approx 28\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(64)}{4} = 48\\;\\Rightarrow\\; Q_3 \\approx 100\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 100 - 28 = 72\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 20 minutes and the longest was 133 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 20;\\ Q_1 = 28;\\ \\text{median} = 49;\\ Q_3 = 100;\\ \\text{max} = 133"
+       ],
+       "memo_svg": "51f34004b9360954",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 90 min the curve reads} \\approx 47\\ \\text{(waited less)}",
+        "64 - 47 = 17\\ \\text{waited 90 min or longer}",
+        "\\tfrac{17}{64} \\times 100 \\approx 26{,}56\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9e5c9eed577e5a9c",
+     "instruction": "The ogive below shows the time, in minutes, that each of 64 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{64}{2} = 32\\;\\Rightarrow\\; \\text{median} \\approx 49\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "474e4ff450d5b6a7",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{64}{4} = 16\\;\\Rightarrow\\; Q_1 \\approx 28\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 100 - 28 = 72\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 20 minutes and the longest was 133 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 20;\\ Q_1 = 28;\\ \\text{median} = 49;\\ Q_3 = 100;\\ \\text{max} = 133"
+       ],
+       "memo_svg": "51f34004b9360954",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 90 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{17}{64} \\times 100 \\approx 26{,}56\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 17.1,
+     "below_threshold": 46.9,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 17,
+     "freqs": [
+      11,
+      14,
+      14,
+      7,
+      2,
+      9,
+      7
+     ],
+     "iqr": 72.5,
+     "longest": 133,
+     "median": 49.4,
+     "median_share": 0.5,
+     "n": 64,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       11
+      ],
+      [
+       40,
+       25
+      ],
+      [
+       60,
+       39
+      ],
+      [
+       80,
+       46
+      ],
+      [
+       100,
+       48
+      ],
+      [
+       120,
+       57
+      ],
+      [
+       140,
+       64
+      ]
+     ],
+     "pct": "425/16",
+     "q1": 27.5,
+     "q1_share": 0.25,
+     "q3": 100.0,
+     "q3_share": 0.75,
+     "shortest": 20,
+     "threshold": 90
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "84.0",
+     "31.2",
+     "124.3",
+     "93.1",
+     "36",
+     "3600/59"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "be54e780810ac638",
+     "instruction": "The ogive below shows the time, in minutes, that each of 59 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{59}{2} = 29{,}5\\;\\Rightarrow\\; \\text{median} \\approx 84\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "9f17d8e5a43c273c",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{59}{4} = 14{,}75\\;\\Rightarrow\\; Q_1 \\approx 31\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(59)}{4} = 44{,}25\\;\\Rightarrow\\; Q_3 \\approx 124\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 124 - 31 = 93\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 11 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 11;\\ Q_1 = 31;\\ \\text{median} = 84;\\ Q_3 = 124;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "c8bacca6614aadb0",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 50 min the curve reads} \\approx 23\\ \\text{(waited less)}",
+        "59 - 23 = 36\\ \\text{waited 50 min or longer}",
+        "\\tfrac{36}{59} \\times 100 \\approx 61{,}02\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "be54e780810ac638",
+     "instruction": "The ogive below shows the time, in minutes, that each of 59 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{59}{2} = 29{,}5\\;\\Rightarrow\\; \\text{median} \\approx 84\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "9f17d8e5a43c273c",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{59}{4} = 14{,}75\\;\\Rightarrow\\; Q_1 \\approx 31\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 124 - 31 = 93\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 11 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 11;\\ Q_1 = 31;\\ \\text{median} = 84;\\ Q_3 = 124;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "c8bacca6614aadb0",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{36}{59} \\times 100 \\approx 61{,}02\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 36.1,
+     "below_threshold": 22.9,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 36,
+     "freqs": [
+      9,
+      10,
+      7,
+      3,
+      3,
+      9,
+      18
+     ],
+     "iqr": 93.1,
+     "longest": 129,
+     "median": 84.0,
+     "median_share": 0.5,
+     "n": 59,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       40,
+       19
+      ],
+      [
+       60,
+       26
+      ],
+      [
+       80,
+       29
+      ],
+      [
+       100,
+       32
+      ],
+      [
+       120,
+       41
+      ],
+      [
+       140,
+       59
+      ]
+     ],
+     "pct": "3600/59",
+     "q1": 31.2,
+     "q1_share": 0.25,
+     "q3": 124.3,
+     "q3_share": 0.75,
+     "shortest": 11,
+     "threshold": 50
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "61.8",
+     "20.5",
+     "94.6",
+     "74.1",
+     "39",
+     "1300/19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6a95a38bb84dc947",
+     "instruction": "The ogive below shows the time, in minutes, that each of 57 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{57}{2} = 28{,}5\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "0b0a4cff5a4a658e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{57}{4} = 14{,}25\\;\\Rightarrow\\; Q_1 \\approx 21\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(57)}{4} = 42{,}75\\;\\Rightarrow\\; Q_3 \\approx 95\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 95 - 21 = 74\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 20 minutes and the longest was 127 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 20;\\ Q_1 = 21;\\ \\text{median} = 62;\\ Q_3 = 95;\\ \\text{max} = 127"
+       ],
+       "memo_svg": "cbabbc07644d2066",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 30 min the curve reads} \\approx 18\\ \\text{(waited less)}",
+        "57 - 18 = 39\\ \\text{waited 30 min or longer}",
+        "\\tfrac{39}{57} \\times 100 \\approx 68{,}42\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6a95a38bb84dc947",
+     "instruction": "The ogive below shows the time, in minutes, that each of 57 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{57}{2} = 28{,}5\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "0b0a4cff5a4a658e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{57}{4} = 14{,}25\\;\\Rightarrow\\; Q_1 \\approx 21\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 95 - 21 = 74\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 20 minutes and the longest was 127 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 20;\\ Q_1 = 21;\\ \\text{median} = 62;\\ Q_3 = 95;\\ \\text{max} = 127"
+       ],
+       "memo_svg": "cbabbc07644d2066",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{39}{57} \\times 100 \\approx 68{,}42\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 39.1,
+     "below_threshold": 17.9,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 39,
+     "freqs": [
+      14,
+      7,
+      7,
+      5,
+      13,
+      6,
+      5
+     ],
+     "iqr": 74.1,
+     "longest": 127,
+     "median": 61.8,
+     "median_share": 0.5,
+     "n": 57,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       14
+      ],
+      [
+       40,
+       21
+      ],
+      [
+       60,
+       28
+      ],
+      [
+       80,
+       33
+      ],
+      [
+       100,
+       46
+      ],
+      [
+       120,
+       52
+      ],
+      [
+       140,
+       57
+      ]
+     ],
+     "pct": "1300/19",
+     "q1": 20.5,
+     "q1_share": 0.25,
+     "q3": 94.6,
+     "q3_share": 0.75,
+     "shortest": 20,
+     "threshold": 30
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "100.7",
+     "38.7",
+     "122.7",
+     "84.0",
+     "46",
+     "4600/63"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4995e8c0a3c91100",
+     "instruction": "The ogive below shows the time, in minutes, that each of 63 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{63}{2} = 31{,}5\\;\\Rightarrow\\; \\text{median} \\approx 101\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "92dbafee77547e37",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{63}{4} = 15{,}75\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(63)}{4} = 47{,}25\\;\\Rightarrow\\; Q_3 \\approx 123\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 123 - 39 = 84\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 134 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 5;\\ Q_1 = 39;\\ \\text{median} = 101;\\ Q_3 = 123;\\ \\text{max} = 134"
+       ],
+       "memo_svg": "3d990eb7001cf3a0",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 50 min the curve reads} \\approx 17\\ \\text{(waited less)}",
+        "63 - 17 = 46\\ \\text{waited 50 min or longer}",
+        "\\tfrac{46}{63} \\times 100 \\approx 73{,}02\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4995e8c0a3c91100",
+     "instruction": "The ogive below shows the time, in minutes, that each of 63 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{63}{2} = 31{,}5\\;\\Rightarrow\\; \\text{median} \\approx 101\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "92dbafee77547e37",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{63}{4} = 15{,}75\\;\\Rightarrow\\; Q_1 \\approx 39\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 123 - 39 = 84\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 134 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 5;\\ Q_1 = 39;\\ \\text{median} = 101;\\ Q_3 = 123;\\ \\text{max} = 134"
+       ],
+       "memo_svg": "3d990eb7001cf3a0",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 50 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{46}{63} \\times 100 \\approx 73{,}02\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 46.2,
+     "below_threshold": 16.8,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 46,
+     "freqs": [
+      7,
+      9,
+      1,
+      1,
+      13,
+      14,
+      18
+     ],
+     "iqr": 84.0,
+     "longest": 134,
+     "median": 100.7,
+     "median_share": 0.5,
+     "n": 63,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       7
+      ],
+      [
+       40,
+       16
+      ],
+      [
+       60,
+       17
+      ],
+      [
+       80,
+       18
+      ],
+      [
+       100,
+       31
+      ],
+      [
+       120,
+       45
+      ],
+      [
+       140,
+       63
+      ]
+     ],
+     "pct": "4600/63",
+     "q1": 38.7,
+     "q1_share": 0.25,
+     "q3": 122.7,
+     "q3_share": 0.75,
+     "shortest": 5,
+     "threshold": 50
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "43.5",
+     "25.1",
+     "81.1",
+     "55.99999999999999",
+     "48",
+     "480/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9eecdcfe63395b21",
+     "instruction": "The ogive below shows the time, in minutes, that each of 70 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{70}{2} = 35\\;\\Rightarrow\\; \\text{median} \\approx 44\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "39635f85524ea948",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{70}{4} = 17{,}5\\;\\Rightarrow\\; Q_1 \\approx 25\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(70)}{4} = 52{,}5\\;\\Rightarrow\\; Q_3 \\approx 81\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 81 - 25 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 136 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 5;\\ Q_1 = 25;\\ \\text{median} = 44;\\ Q_3 = 81;\\ \\text{max} = 136"
+       ],
+       "memo_svg": "9a47f763f78fc577",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 30 min the curve reads} \\approx 22\\ \\text{(waited less)}",
+        "70 - 22 = 48\\ \\text{waited 30 min or longer}",
+        "\\tfrac{48}{70} \\times 100 \\approx 68{,}57\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9eecdcfe63395b21",
+     "instruction": "The ogive below shows the time, in minutes, that each of 70 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{70}{2} = 35\\;\\Rightarrow\\; \\text{median} \\approx 44\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "39635f85524ea948",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{70}{4} = 17{,}5\\;\\Rightarrow\\; Q_1 \\approx 25\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 81 - 25 = 56\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 136 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 5;\\ Q_1 = 25;\\ \\text{median} = 44;\\ Q_3 = 81;\\ \\text{max} = 136"
+       ],
+       "memo_svg": "9a47f763f78fc577",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{48}{70} \\times 100 \\approx 68{,}57\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 47.6,
+     "below_threshold": 22.4,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 48,
+     "freqs": [
+      13,
+      19,
+      15,
+      5,
+      12,
+      4,
+      2
+     ],
+     "iqr": 55.99999999999999,
+     "longest": 136,
+     "median": 43.5,
+     "median_share": 0.5,
+     "n": 70,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       13
+      ],
+      [
+       40,
+       32
+      ],
+      [
+       60,
+       47
+      ],
+      [
+       80,
+       52
+      ],
+      [
+       100,
+       64
+      ],
+      [
+       120,
+       68
+      ],
+      [
+       140,
+       70
+      ]
+     ],
+     "pct": "480/7",
+     "q1": 25.1,
+     "q1_share": 0.25,
+     "q3": 81.1,
+     "q3_share": 0.75,
+     "shortest": 5,
+     "threshold": 30
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "61.5",
+     "27.3",
+     "107.5",
+     "80.2",
+     "36",
+     "3600/77"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d7c54f6197a95992",
+     "instruction": "The ogive below shows the time, in minutes, that each of 77 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "bb9c233a4226c55d",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{77}{4} = 19{,}25\\;\\Rightarrow\\; Q_1 \\approx 27\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(77)}{4} = 57{,}75\\;\\Rightarrow\\; Q_3 \\approx 108\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 108 - 27 = 81\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 138 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 3;\\ Q_1 = 27;\\ \\text{median} = 62;\\ Q_3 = 108;\\ \\text{max} = 138"
+       ],
+       "memo_svg": "c90c9a43ef44e5c6",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 70 min the curve reads} \\approx 41\\ \\text{(waited less)}",
+        "77 - 41 = 36\\ \\text{waited 70 min or longer}",
+        "\\tfrac{36}{77} \\times 100 \\approx 46{,}75\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d7c54f6197a95992",
+     "instruction": "The ogive below shows the time, in minutes, that each of 77 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 62\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "bb9c233a4226c55d",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{77}{4} = 19{,}25\\;\\Rightarrow\\; Q_1 \\approx 27\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 108 - 27 = 81\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 3 minutes and the longest was 138 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 3;\\ Q_1 = 27;\\ \\text{median} = 62;\\ Q_3 = 108;\\ \\text{max} = 138"
+       ],
+       "memo_svg": "c90c9a43ef44e5c6",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{36}{77} \\times 100 \\approx 46{,}75\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 36.0,
+     "below_threshold": 41.0,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 36,
+     "freqs": [
+      13,
+      17,
+      8,
+      6,
+      8,
+      16,
+      9
+     ],
+     "iqr": 80.2,
+     "longest": 138,
+     "median": 61.5,
+     "median_share": 0.5,
+     "n": 77,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       13
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       60,
+       38
+      ],
+      [
+       80,
+       44
+      ],
+      [
+       100,
+       52
+      ],
+      [
+       120,
+       68
+      ],
+      [
+       140,
+       77
+      ]
+     ],
+     "pct": "3600/77",
+     "q1": 27.3,
+     "q1_share": 0.25,
+     "q3": 107.5,
+     "q3_share": 0.75,
+     "shortest": 3,
+     "threshold": 70
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "59.0",
+     "27.1",
+     "84.8",
+     "57.699999999999996",
+     "65",
+     "6500/71"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fabc044c295d8afc",
+     "instruction": "The ogive below shows the time, in minutes, that each of 71 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{71}{2} = 35{,}5\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "19c0501b12f4e968",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{71}{4} = 17{,}75\\;\\Rightarrow\\; Q_1 \\approx 27\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(71)}{4} = 53{,}25\\;\\Rightarrow\\; Q_3 \\approx 85\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 85 - 27 = 58\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 19 minutes and the longest was 108 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 19;\\ Q_1 = 27;\\ \\text{median} = 59;\\ Q_3 = 85;\\ \\text{max} = 108"
+       ],
+       "memo_svg": "8f95cec71d871851",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 10 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 10 min the curve reads} \\approx 6\\ \\text{(waited less)}",
+        "71 - 6 = 65\\ \\text{waited 10 min or longer}",
+        "\\tfrac{65}{71} \\times 100 \\approx 91{,}55\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fabc044c295d8afc",
+     "instruction": "The ogive below shows the time, in minutes, that each of 71 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{71}{2} = 35{,}5\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "19c0501b12f4e968",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{71}{4} = 17{,}75\\;\\Rightarrow\\; Q_1 \\approx 27\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 85 - 27 = 58\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 19 minutes and the longest was 108 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 19;\\ Q_1 = 27;\\ \\text{median} = 59;\\ Q_3 = 85;\\ \\text{max} = 108"
+       ],
+       "memo_svg": "8f95cec71d871851",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 10 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{65}{71} \\times 100 \\approx 91{,}55\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 65.2,
+     "below_threshold": 5.8,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 65,
+     "freqs": [
+      12,
+      16,
+      8,
+      13,
+      18,
+      4
+     ],
+     "iqr": 57.699999999999996,
+     "longest": 108,
+     "median": 59.0,
+     "median_share": 0.5,
+     "n": 71,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       12
+      ],
+      [
+       40,
+       28
+      ],
+      [
+       60,
+       36
+      ],
+      [
+       80,
+       49
+      ],
+      [
+       100,
+       67
+      ],
+      [
+       120,
+       71
+      ]
+     ],
+     "pct": "6500/71",
+     "q1": 27.1,
+     "q1_share": 0.25,
+     "q3": 84.8,
+     "q3_share": 0.75,
+     "shortest": 19,
+     "threshold": 10
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "52.6",
+     "33.1",
+     "84.3",
+     "51.199999999999996",
+     "28",
+     "700/19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "780ac7376ed28943",
+     "instruction": "The ogive below shows the time, in minutes, that each of 76 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{76}{2} = 38\\;\\Rightarrow\\; \\text{median} \\approx 53\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "cbac8e6d1b07c286",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{76}{4} = 19\\;\\Rightarrow\\; Q_1 \\approx 33\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(76)}{4} = 57\\;\\Rightarrow\\; Q_3 \\approx 84\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 84 - 33 = 51\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 111 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 14;\\ Q_1 = 33;\\ \\text{median} = 53;\\ Q_3 = 84;\\ \\text{max} = 111"
+       ],
+       "memo_svg": "3000e359ba2b8cb0",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 70 min the curve reads} \\approx 48\\ \\text{(waited less)}",
+        "76 - 48 = 28\\ \\text{waited 70 min or longer}",
+        "\\tfrac{28}{76} \\times 100 \\approx 36{,}84\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "780ac7376ed28943",
+     "instruction": "The ogive below shows the time, in minutes, that each of 76 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{76}{2} = 38\\;\\Rightarrow\\; \\text{median} \\approx 53\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "cbac8e6d1b07c286",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{76}{4} = 19\\;\\Rightarrow\\; Q_1 \\approx 33\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 84 - 33 = 51\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 14 minutes and the longest was 111 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 14;\\ Q_1 = 33;\\ \\text{median} = 53;\\ Q_3 = 84;\\ \\text{max} = 111"
+       ],
+       "memo_svg": "3000e359ba2b8cb0",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{28}{76} \\times 100 \\approx 36{,}84\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 27.6,
+     "below_threshold": 48.4,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 28,
+     "freqs": [
+      7,
+      19,
+      18,
+      9,
+      20,
+      3
+     ],
+     "iqr": 51.199999999999996,
+     "longest": 111,
+     "median": 52.6,
+     "median_share": 0.5,
+     "n": 76,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       7
+      ],
+      [
+       40,
+       26
+      ],
+      [
+       60,
+       44
+      ],
+      [
+       80,
+       53
+      ],
+      [
+       100,
+       73
+      ],
+      [
+       120,
+       76
+      ]
+     ],
+     "pct": "700/19",
+     "q1": 33.1,
+     "q1_share": 0.25,
+     "q3": 84.3,
+     "q3_share": 0.75,
+     "shortest": 14,
+     "threshold": 70
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "34.4",
+     "19.1",
+     "71.1",
+     "51.99999999999999",
+     "0",
+     "0"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "86511a36b1df6478",
+     "instruction": "The ogive below shows the time, in minutes, that each of 61 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{61}{2} = 30{,}5\\;\\Rightarrow\\; \\text{median} \\approx 34\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "afd5ee1f19f03b27",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{61}{4} = 15{,}25\\;\\Rightarrow\\; Q_1 \\approx 19\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(61)}{4} = 45{,}75\\;\\Rightarrow\\; Q_3 \\approx 71\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 71 - 19 = 52\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 114 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 5;\\ Q_1 = 19;\\ \\text{median} = 34;\\ Q_3 = 71;\\ \\text{max} = 114"
+       ],
+       "memo_svg": "3c3cab65d53706ce",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 110 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 110 min the curve reads} \\approx 61\\ \\text{(waited less)}",
+        "61 - 61 = 0\\ \\text{waited 110 min or longer}",
+        "\\tfrac{0}{61} \\times 100 = 0{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "86511a36b1df6478",
+     "instruction": "The ogive below shows the time, in minutes, that each of 61 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{61}{2} = 30{,}5\\;\\Rightarrow\\; \\text{median} \\approx 34\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "afd5ee1f19f03b27",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{61}{4} = 15{,}25\\;\\Rightarrow\\; Q_1 \\approx 19\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 71 - 19 = 52\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 5 minutes and the longest was 114 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 5;\\ Q_1 = 19;\\ \\text{median} = 34;\\ Q_3 = 71;\\ \\text{max} = 114"
+       ],
+       "memo_svg": "3c3cab65d53706ce",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 110 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{0}{61} \\times 100 = 0{,}00\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 0.20000000000000284,
+     "below_threshold": 60.8,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 0,
+     "freqs": [
+      16,
+      19,
+      6,
+      9,
+      10,
+      1
+     ],
+     "iqr": 51.99999999999999,
+     "longest": 114,
+     "median": 34.4,
+     "median_share": 0.5,
+     "n": 61,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       16
+      ],
+      [
+       40,
+       35
+      ],
+      [
+       60,
+       41
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       100,
+       60
+      ],
+      [
+       120,
+       61
+      ]
+     ],
+     "pct": "0",
+     "q1": 19.1,
+     "q1_share": 0.25,
+     "q3": 71.1,
+     "q3_share": 0.75,
+     "shortest": 5,
+     "threshold": 110
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "85.5",
+     "62.1",
+     "111.7",
+     "49.6",
+     "70",
+     "3500/39"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "0c6c27e74a468d4c",
+     "instruction": "The ogive below shows the time, in minutes, that each of 78 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{78}{2} = 39\\;\\Rightarrow\\; \\text{median} \\approx 86\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "3ea6a0681311e00d",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{78}{4} = 19{,}5\\;\\Rightarrow\\; Q_1 \\approx 62\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(78)}{4} = 58{,}5\\;\\Rightarrow\\; Q_3 \\approx 112\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 112 - 62 = 50\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 4 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 4;\\ Q_1 = 62;\\ \\text{median} = 86;\\ Q_3 = 112;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "939bf3ba564c39ce",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 30 min the curve reads} \\approx 8\\ \\text{(waited less)}",
+        "78 - 8 = 70\\ \\text{waited 30 min or longer}",
+        "\\tfrac{70}{78} \\times 100 \\approx 89{,}74\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "0c6c27e74a468d4c",
+     "instruction": "The ogive below shows the time, in minutes, that each of 78 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{78}{2} = 39\\;\\Rightarrow\\; \\text{median} \\approx 86\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "3ea6a0681311e00d",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{78}{4} = 19{,}5\\;\\Rightarrow\\; Q_1 \\approx 62\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 112 - 62 = 50\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 4 minutes and the longest was 129 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 4;\\ Q_1 = 62;\\ \\text{median} = 86;\\ Q_3 = 112;\\ \\text{max} = 129"
+       ],
+       "memo_svg": "939bf3ba564c39ce",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 30 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{70}{78} \\times 100 \\approx 89{,}74\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 69.5,
+     "below_threshold": 8.5,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140
+     ],
+     "count": 70,
+     "freqs": [
+      8,
+      1,
+      9,
+      17,
+      14,
+      16,
+      13
+     ],
+     "iqr": 49.6,
+     "longest": 129,
+     "median": 85.5,
+     "median_share": 0.5,
+     "n": 78,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       8
+      ],
+      [
+       40,
+       9
+      ],
+      [
+       60,
+       18
+      ],
+      [
+       80,
+       35
+      ],
+      [
+       100,
+       49
+      ],
+      [
+       120,
+       65
+      ],
+      [
+       140,
+       78
+      ]
+     ],
+     "pct": "3500/39",
+     "q1": 62.1,
+     "q1_share": 0.25,
+     "q3": 111.7,
+     "q3_share": 0.75,
+     "shortest": 4,
+     "threshold": 30
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "54.4",
+     "31.6",
+     "80.5",
+     "48.9",
+     "17",
+     "100/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "321f211e21f18f70",
+     "instruction": "The ogive below shows the time, in minutes, that each of 51 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{51}{2} = 25{,}5\\;\\Rightarrow\\; \\text{median} \\approx 54\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "c1d343e1bd6bd0c4",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{51}{4} = 12{,}75\\;\\Rightarrow\\; Q_1 \\approx 32\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{3n}{4} = \\tfrac{3(51)}{4} = 38{,}25\\;\\Rightarrow\\; Q_3 \\approx 81\\ \\text{min}",
+        "\\text{IQR} = Q_3 - Q_1 \\approx 81 - 32 = 49\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 7 minutes and the longest was 101 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{box } Q_1 \\text{ to } Q_3 \\text{, median line, whiskers}",
+        "\\text{min} = 7;\\ Q_1 = 32;\\ \\text{median} = 54;\\ Q_3 = 81;\\ \\text{max} = 101"
+       ],
+       "memo_svg": "25ae5407850a224d",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{at 70 min the curve reads} \\approx 34\\ \\text{(waited less)}",
+        "51 - 34 = 17\\ \\text{waited 70 min or longer}",
+        "\\tfrac{17}{51} \\times 100 \\approx 33{,}33\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "321f211e21f18f70",
+     "instruction": "The ogive below shows the time, in minutes, that each of 51 patients waited at a clinic on one day.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the median waiting time.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{2} = \\tfrac{51}{2} = 25{,}5\\;\\Rightarrow\\; \\text{median} \\approx 54\\ \\text{min}\\ \\text{(across to the curve, then down)}"
+       ],
+       "memo_svg": "c1d343e1bd6bd0c4",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Estimate the lower quartile of the waiting times.",
+       "marks": 1,
+       "memo_steps": [
+        "\\tfrac{n}{4} = \\tfrac{51}{4} = 12{,}75\\;\\Rightarrow\\; Q_1 \\approx 32\\ \\text{min}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Estimate the interquartile range of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{IQR} = Q_3 - Q_1 \\approx 81 - 32 = 49\\ \\text{min}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The shortest wait was 7 minutes and the longest was 101 minutes. Draw a box-and-whisker diagram of the waiting times.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{min} = 7;\\ Q_1 = 32;\\ \\text{median} = 54;\\ Q_3 = 81;\\ \\text{max} = 101"
+       ],
+       "memo_svg": "25ae5407850a224d",
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Patients who waited 70 minutes or longer were given a voucher. Estimate the percentage of the patients who were given a voucher.",
+       "marks": 2,
+       "memo_steps": [
+        "\\tfrac{17}{51} \\times 100 \\approx 33{,}33\\%"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "at_or_above": 17.4,
+     "below_threshold": 33.6,
+     "bounds": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+     ],
+     "count": 17,
+     "freqs": [
+      9,
+      7,
+      13,
+      9,
+      11,
+      2
+     ],
+     "iqr": 48.9,
+     "longest": 101,
+     "median": 54.4,
+     "median_share": 0.5,
+     "n": 51,
+     "ogive_points": [
+      [
+       0,
+       0
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       40,
+       16
+      ],
+      [
+       60,
+       29
+      ],
+      [
+       80,
+       38
+      ],
+      [
+       100,
+       49
+      ],
+      [
+       120,
+       51
+      ]
+     ],
+     "pct": "100/3",
+     "q1": 31.6,
+     "q1_share": 0.25,
+     "q3": 80.5,
+     "q3_share": 0.75,
+     "shortest": 7,
+     "threshold": 70
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "median",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q1",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "q3",
+      "tolerance": 2
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "iqr",
+      "tolerance": 4
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "count",
+      "tolerance": 1
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "pct",
+      "tolerance": 2
+     }
+    ]
+   }
+  },
   "outfit_counting": {
    "0": {
     "canonicals": [

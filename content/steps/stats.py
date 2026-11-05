@@ -279,6 +279,25 @@ def ogive_median(points) -> float:
     return round(read_x(curve, points[-1][1] / 2, points[0][0], points[-1][0]), 1)
 
 
+def ogive_read(points, share) -> float:
+    """The x where the smooth curve through the ogive's points reaches ``share``
+    of n (¼ for Q₁, ½ for the median, ¾ for Q₃), to 1 dp."""
+    curve = monotone_cubic(points)
+    y = float(share * points[-1][1])
+    return round(read_x(curve, y, points[0][0], points[-1][0]), 1)
+
+
+def ogive_read_y(points, at) -> float:
+    """The cumulative frequency the smooth curve through the ogive's points gives
+    at x = ``at``, to 1 dp."""
+    return round(monotone_cubic(points)(at), 1)
+
+
+def percent(part, total) -> sympy.Rational:
+    """``part`` as a percentage of ``total``, exact."""
+    return sympy.Rational(100 * part, total)
+
+
 def known_sum_f(freqs) -> int:
     """Σf over the classes whose frequency is given (the unknown is None)."""
     return sum(f for f in freqs if f is not None)
@@ -390,6 +409,9 @@ OPS: dict[str, Op] = {
     "pie_angle": lambda freq, total: (pie_angle(freq, total),),
     "ogive_points": lambda bounds, cum: (ogive_points(bounds, cum),),
     "ogive_median": lambda points: (ogive_median(points),),
+    "ogive_read": lambda points, share: (ogive_read(points, share),),
+    "ogive_read_y": lambda points, at: (ogive_read_y(points, at),),
+    "percent": lambda part, total: (percent(part, total),),
     "known_sum_f": lambda freqs: (known_sum_f(freqs),),
     "known_sum_fx": lambda mids, freqs: (known_sum_fx(mids, freqs),),
     "unknown_midpoint": lambda mids, freqs: (unknown_midpoint(mids, freqs),),
