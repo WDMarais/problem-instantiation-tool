@@ -28,62 +28,15 @@ from __future__ import annotations
 
 import random
 
+from content.steps import stats
+from content.steps.stats import monotone_cubic, read_x
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 
 def interval_label(lo: int, hi: int) -> str:
     """The table's class label, '50 < x ≤ 60'."""
     return f"{lo} < x ≤ {hi}"
-
-
-def monotone_cubic(points: list[tuple[float, float]]):
-    """f(x) through `points` (x strictly increasing, y non-decreasing): the
-    Fritsch–Carlson monotone cubic Hermite interpolant. Raises ValueError outside
-    [x₀; xₙ]."""
-    xs = [p[0] for p in points]
-    ys = [p[1] for p in points]
-    n = len(points)
-    h = [xs[k + 1] - xs[k] for k in range(n - 1)]
-    d = [(ys[k + 1] - ys[k]) / h[k] for k in range(n - 1)]
-    m = [d[0]] + [
-        (d[k - 1] + d[k]) / 2 if d[k - 1] * d[k] > 0 else 0.0 for k in range(1, n - 1)
-    ]
-    m.append(d[-1])
-    for k in range(n - 1):
-        if d[k] == 0:
-            m[k] = m[k + 1] = 0.0
-            continue
-        a, b = m[k] / d[k], m[k + 1] / d[k]
-        s = a * a + b * b
-        if s > 9:
-            tau = 3 / s**0.5
-            m[k], m[k + 1] = tau * a * d[k], tau * b * d[k]
-
-    def f(x: float) -> float:
-        if not xs[0] <= x <= xs[-1]:
-            raise ValueError(f"{x} is outside the ogive's [{xs[0]}; {xs[-1]}]")
-        k = max(i for i in range(n - 1) if xs[i] <= x) if x < xs[-1] else n - 2
-        t = (x - xs[k]) / h[k]
-        h00 = 2 * t**3 - 3 * t**2 + 1
-        h10 = t**3 - 2 * t**2 + t
-        h01 = -2 * t**3 + 3 * t**2
-        h11 = t**3 - t**2
-        return h00 * ys[k] + h10 * h[k] * m[k] + h01 * ys[k + 1] + h11 * h[k] * m[k + 1]
-
-    return f
-
-
-def read_x(f, y: float, lo: float, hi: float) -> float:
-    """The x where the increasing curve f reaches y, by bisection on [lo; hi]."""
-    if not f(lo) <= y <= f(hi):
-        raise ValueError(f"{y} is not between f({lo}) and f({hi})")
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        if f(mid) < y:
-            lo = mid
-        else:
-            hi = mid
-    return (lo + hi) / 2
 
 
 def linear_median(bounds: list[int], cum: list[int]) -> float:
@@ -168,3 +121,56 @@ grouped_ogive = Problem(
     ],
     corpus_anchor=CorpusAnchor(paper="2026 May/June P2", question="2.1", marks=7),
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The modal class, the running totals marked in two halves, and the median
+    read off the curve through the ogive's points at n / 2."""
+    return ProblemModel(
+        problem_id=grouped_ogive.id,
+        givens={"bounds": p["bounds"], "labels": p["labels"], "freqs": p["freqs"]},
+        asks=(
+            Ask(
+                "modal",
+                (
+                    Move(
+                        "modal_class",
+                        {"labels": "labels", "freqs": "freqs"},
+                        {"modal_class": p["modal_class"]},
+                    ),
+                ),
+                answers=("modal_class",),
+            ),
+            Ask(
+                "cumulative",
+                (
+                    Move("cumulative", {"freqs": "freqs"}, {"cum": p["cum"]}),
+                    Move(
+                        "halves",
+                        {"values": "cum"},
+                        {"cum_first": p["cum_first"], "cum_last": p["cum_last"]},
+                    ),
+                ),
+                answers=("cum_first", "cum_last"),
+            ),
+            Ask(
+                "median",
+                (
+                    Move(
+                        "ogive_points",
+                        {"bounds": "bounds", "cum": "cum"},
+                        {"ogive_points": p["ogive_points"]},
+                    ),
+                    Move(
+                        "ogive_median",
+                        {"points": "ogive_points"},
+                        {"median": p["median"]},
+                    ),
+                ),
+                answers=("median",),
+            ),
+        ),
+    )

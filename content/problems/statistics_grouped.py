@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import random
 
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 
@@ -113,6 +115,52 @@ problem = Problem(
         {"kind": "self_graded", "marks_possible": 1},
     ],
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The least-frequent class, the class holding the percentile (from the running
+    totals), and the modal class's pie angle. The histogram is self-marked."""
+    cumulative = stats.cumulative(p["freqs"])
+    lf = {"labels": "labels", "freqs": "freqs"}
+    return ProblemModel(
+        problem_id=problem.id,
+        givens={
+            "labels": p["labels"],
+            "freqs": p["freqs"],
+            "total": p["total"],
+            "percentile_p": p["percentile_p"],
+        },
+        asks=(
+            Ask(
+                "classes",
+                (
+                    Move(
+                        "least_frequent_class",
+                        lf,
+                        {"least_freq_class": p["least_freq_class"]},
+                    ),
+                    Move("cumulative", {"freqs": "freqs"}, {"cum": cumulative}),
+                    Move(
+                        "percentile_class",
+                        {"labels": "labels", "cum": "cum", "pct": "percentile_p"},
+                        {"percentile_class": p["percentile_class"]},
+                    ),
+                    Move(
+                        "largest", {"values": "freqs"}, {"modal_freq": p["modal_freq"]}
+                    ),
+                    Move(
+                        "pie_angle",
+                        {"freq": "modal_freq", "total": "total"},
+                        {"pie_angle": p["pie_angle"]},
+                    ),
+                ),
+                answers=("least_freq_class", "percentile_class", "pie_angle"),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":

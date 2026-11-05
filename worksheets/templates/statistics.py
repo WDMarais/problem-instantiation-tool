@@ -15,7 +15,9 @@ from content.problems.box_whisker_in_x import POSITIONS, as_expr, box_whisker_in
 from content.problems.box_whisker_in_x import model as box_model
 from content.problems.box_whisker_in_x import x as box_x
 from content.problems.grouped_mean_solve import grouped_mean_solve
+from content.problems.grouped_mean_solve import model as mean_solve_model
 from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
+from content.problems.grouped_ogive import model as ogive_model
 from content.problems.mean_stddev import mean_stddev
 from content.problems.mean_stddev import model as spread_model
 from content.problems.premium_increase_analysis import model as premium_model
@@ -29,6 +31,7 @@ from content.problems.regression_outlier import (
 )
 from content.problems.regression_outlier import model as outlier_model
 from content.problems.started_block_charge import started_block_charge
+from content.problems.statistics_grouped import model as grouped_model
 from content.problems.statistics_grouped import problem as stats_grouped
 from content.problems.statistics_one_var import model as one_var_model
 from content.problems.statistics_one_var import problem as stats_one_var
@@ -72,14 +75,11 @@ def _grouped_table_latex(intervals: list[tuple[int, int]], freqs: list) -> str:
 
 @registers(grouped_mean_solve)
 def template_grouped_mean_solve(params: dict, detail: str = "full") -> ProblemCard:
-    mids = params["midpoints"]
-    freqs = params["frequencies"]  # None at the unknown class
-    j = params["unknown_index"]
     xbar = params["mean_given"]
-    k = params["unknown_frequency"]
-    m_j = mids[j]
-    sum_kf = sum(f for i, f in enumerate(freqs) if i != j)
-    sum_kfm = sum(f * mids[i] for i, f in enumerate(freqs) if i != j)
+    res = mean_solve_model(params).results()
+    k = res["unknown_frequency"]
+    m_j = res["m_unknown"]
+    sum_kf, sum_kfm = res["sum_f"], res["sum_fx"]
     rhs = xbar * sum_kf - sum_kfm  # (m_j − x̄)·k = rhs
     coeff = m_j - xbar
     full = [
@@ -287,10 +287,11 @@ def template_stats_grouped(params: dict, detail: str = "full") -> ProblemCard:
     intervals, freqs, total = params["intervals"], params["freqs"], params["total"]
     p = params["percentile_p"]
     pct_pos = p / 100 * total
-    modal_freq = params["modal_freq"]
-    least = params["least_freq_class"].replace("≤", r"\le ")
-    pct_class = params["percentile_class"].replace("≤", r"\le ")
-    angle = params["pie_angle"]
+    res = grouped_model(params).results()
+    modal_freq = res["modal_freq"]
+    least = res["least_freq_class"].replace("≤", r"\le ")
+    pct_class = res["percentile_class"].replace("≤", r"\le ")
+    angle = res["pie_angle"]
     full = [
         rf"\text{{least frequency }} = {min(freqs)} "
         rf"\;\Rightarrow\; {least}",
@@ -608,18 +609,20 @@ def template_grouped_ogive(params: dict, detail: str = "full") -> ProblemCard:
 
 def _ogive_modal(p: dict) -> PartText:
     top = max(p["freqs"])
+    modal = ogive_model(p).results()["modal_class"]
     return PartText(
         "Write down the modal class interval for the data.",
         [
             rf"\text{{largest frequency}} = {top} \;\Rightarrow\; "
-            + p["modal_class"].replace("≤", r"\le")
+            + modal.replace("≤", r"\le")
         ],
     )
 
 
 def _ogive_cumulative(p: dict) -> PartText:
-    half = len(p["cum_first"])
-    cum = p["cum"]
+    res = ogive_model(p).results()
+    half = len(res["cum_first"])
+    cum = res["cum"]
     return PartText(
         "Complete a cumulative frequency column for the table.",
         [
@@ -633,7 +636,8 @@ def _ogive_cumulative(p: dict) -> PartText:
 
 
 def _ogive_draw(p: dict) -> PartText:
-    pts = p["ogive_points"]
+    res = ogive_model(p).results()
+    pts = res["ogive_points"]
     shown = [f"({x};\\ {y})" for x, y in pts[1:]]
     cut = (len(shown) + 1) // 2  # two lines, so the list fits an A5 page
     return PartText(
@@ -644,14 +648,15 @@ def _ogive_draw(p: dict) -> PartText:
             ";\\ ".join(shown[cut:]),
             r"\text{joined with a smooth curve}",
         ],
-        memo_svg=_ogive_svg(pts, p["n"], p["median"]),
+        memo_svg=_ogive_svg(pts, p["n"], res["median"]),
     )
 
 
 def _ogive_median(p: dict) -> PartText:
     n = p["n"]
     half = _numtex(n / 2 if n % 2 else n // 2)
-    read = math.floor(p["median"] + 0.5)  # a reading off a graph, to the nearest %
+    # a reading off a graph, to the nearest %
+    read = math.floor(ogive_model(p).results()["median"] + 0.5)
     return PartText(
         "Use the ogive to estimate the median of the data.",
         [

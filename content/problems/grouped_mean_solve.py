@@ -25,6 +25,8 @@ from __future__ import annotations
 
 import random
 
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 # Class midpoints (width-10 intervals: 10<x≤20 → 15, 20<x≤30 → 25, …).
@@ -94,6 +96,59 @@ grouped_mean_solve = Problem(
         # our answer-level scheme grades the single value k, so marks left unset.
     ),
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """Σf and Σf·x over the known classes, then k from the estimated mean:
+    (Σfx + m·k) / (Σf + k) = x̄, m the unknown class's midpoint."""
+    mf = {"mids": "midpoints", "freqs": "frequencies"}
+    known = [f for f in p["frequencies"] if f is not None]
+    return ProblemModel(
+        problem_id=grouped_mean_solve.id,
+        givens={
+            "midpoints": p["midpoints"],
+            "frequencies": p["frequencies"],
+            "mean_given": p["mean_given"],
+        },
+        asks=(
+            Ask(
+                "k",
+                (
+                    Move(
+                        "known_sum_f", {"freqs": "frequencies"}, {"sum_f": sum(known)}
+                    ),
+                    Move(
+                        "known_sum_fx",
+                        mf,
+                        {
+                            "sum_fx": stats.known_sum_fx(
+                                p["midpoints"], p["frequencies"]
+                            )
+                        },
+                    ),
+                    Move(
+                        "unknown_midpoint",
+                        mf,
+                        {"m_unknown": p["midpoints"][p["unknown_index"]]},
+                    ),
+                    Move(
+                        "frequency_from_mean",
+                        {
+                            "sum_f": "sum_f",
+                            "sum_fx": "sum_fx",
+                            "at": "m_unknown",
+                            "mean": "mean_given",
+                        },
+                        {"unknown_frequency": p["unknown_frequency"]},
+                    ),
+                ),
+                answers=("unknown_frequency",),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":
