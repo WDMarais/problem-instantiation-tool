@@ -150,6 +150,139 @@ def sd_effect(kind) -> str:
     return _SD_EFFECT[kind]
 
 
+# ── grouped data ────────────────────────────────────────────────────────────────
+
+
+def monotone_cubic(points: list[tuple[float, float]]):
+    """f(x) through `points` (x strictly increasing, y non-decreasing): the
+    Fritsch–Carlson monotone cubic Hermite interpolant. Raises ValueError outside
+    [x₀; xₙ]."""
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    n = len(points)
+    h = [xs[k + 1] - xs[k] for k in range(n - 1)]
+    d = [(ys[k + 1] - ys[k]) / h[k] for k in range(n - 1)]
+    m = [d[0]] + [
+        (d[k - 1] + d[k]) / 2 if d[k - 1] * d[k] > 0 else 0.0 for k in range(1, n - 1)
+    ]
+    m.append(d[-1])
+    for k in range(n - 1):
+        if d[k] == 0:
+            m[k] = m[k + 1] = 0.0
+            continue
+        a, b = m[k] / d[k], m[k + 1] / d[k]
+        s = a * a + b * b
+        if s > 9:
+            tau = 3 / s**0.5
+            m[k], m[k + 1] = tau * a * d[k], tau * b * d[k]
+
+    def f(x: float) -> float:
+        if not xs[0] <= x <= xs[-1]:
+            raise ValueError(f"{x} is outside the ogive's [{xs[0]}; {xs[-1]}]")
+        k = max(i for i in range(n - 1) if xs[i] <= x) if x < xs[-1] else n - 2
+        t = (x - xs[k]) / h[k]
+        h00 = 2 * t**3 - 3 * t**2 + 1
+        h10 = t**3 - 2 * t**2 + t
+        h01 = -2 * t**3 + 3 * t**2
+        h11 = t**3 - t**2
+        return h00 * ys[k] + h10 * h[k] * m[k] + h01 * ys[k + 1] + h11 * h[k] * m[k + 1]
+
+    return f
+
+
+def read_x(f, y: float, lo: float, hi: float) -> float:
+    """The x where the increasing curve f reaches y, by bisection on [lo; hi]."""
+    if not f(lo) <= y <= f(hi):
+        raise ValueError(f"{y} is not between f({lo}) and f({hi})")
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if f(mid) < y:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+def _only(labels, freqs, pick) -> str:
+    target = pick(freqs)
+    if freqs.count(target) != 1:
+        raise NoUniqueModeError(f"{list(freqs)}: {target} is not one class's alone")
+    return labels[freqs.index(target)]
+
+
+def modal_class(labels, freqs) -> str:
+    """The class with the largest frequency."""
+    return _only(labels, freqs, max)
+
+
+def least_frequent_class(labels, freqs) -> str:
+    """The class with the smallest frequency."""
+    return _only(labels, freqs, min)
+
+
+def cumulative(freqs) -> list[int]:
+    """The cumulative frequency column: the running totals."""
+    out, run = [], 0
+    for f in freqs:
+        run += f
+        out.append(run)
+    return out
+
+
+def halves(values) -> tuple[tuple, tuple]:
+    """A column split into its first len // 2 entries and the rest."""
+    half = len(values) // 2
+    return tuple(values[:half]), tuple(values[half:])
+
+
+def percentile_class(labels, cum, pct) -> str:
+    """The class holding the pct-th percentile: the first whose running total
+    reaches pct% of n."""
+    pos = pct / 100 * cum[-1]
+    return labels[next(i for i, c in enumerate(cum) if c >= pos)]
+
+
+def pie_angle(freq, total) -> int:
+    """A class's sector in a pie chart, to the nearest degree."""
+    return round(freq / total * 360)
+
+
+def ogive_points(bounds, cum) -> list[tuple[int, int]]:
+    """Grounded at the lowest boundary, then each upper boundary with its running
+    total."""
+    return [(bounds[0], 0)] + list(zip(bounds[1:], cum))
+
+
+def ogive_median(points) -> float:
+    """The median read off the smooth curve through the ogive's points at n / 2,
+    to 1 dp."""
+    curve = monotone_cubic(points)
+    return round(read_x(curve, points[-1][1] / 2, points[0][0], points[-1][0]), 1)
+
+
+def known_sum_f(freqs) -> int:
+    """Σf over the classes whose frequency is given (the unknown is None)."""
+    return sum(f for f in freqs if f is not None)
+
+
+def known_sum_fx(mids, freqs) -> int:
+    """Σf·x over the classes whose frequency is given, x the class midpoint."""
+    return sum(f * m for m, f in zip(mids, freqs) if f is not None)
+
+
+def unknown_midpoint(mids, freqs):
+    """The midpoint of the one class whose frequency is unknown."""
+    (m,) = [m for m, f in zip(mids, freqs) if f is None]
+    return m
+
+
+def frequency_from_mean(sum_f, sum_fx, at, mean) -> sympy.Rational:
+    """k in (Σfx + at·k) / (Σf + k) = mean: (at − mean)·k = mean·Σf − Σfx."""
+    if at == mean:
+        raise NotOneSolutionError(f"the unknown class's midpoint {at} is the mean")
+    return sympy.Rational(mean * sum_f - sum_fx, at - mean)
+
+
 # ── a split at a threshold, and a percentage increase on each side ─────────────
 
 
@@ -224,6 +357,23 @@ OPS: dict[str, Op] = {
     "correlation": lambda xs, ys: (correlation(xs, ys),),
     "predict": lambda a, b, at: (predict(a, b, at),),
     "sd_effect": lambda kind: (sd_effect(kind),),
+    "modal_class": lambda labels, freqs: (modal_class(labels, freqs),),
+    "least_frequent_class": lambda labels, freqs: (
+        least_frequent_class(labels, freqs),
+    ),
+    "largest": lambda values: (max(values),),
+    "cumulative": lambda freqs: (cumulative(freqs),),
+    "halves": lambda values: halves(values),
+    "percentile_class": lambda labels, cum, pct: (percentile_class(labels, cum, pct),),
+    "pie_angle": lambda freq, total: (pie_angle(freq, total),),
+    "ogive_points": lambda bounds, cum: (ogive_points(bounds, cum),),
+    "ogive_median": lambda points: (ogive_median(points),),
+    "known_sum_f": lambda freqs: (known_sum_f(freqs),),
+    "known_sum_fx": lambda mids, freqs: (known_sum_fx(mids, freqs),),
+    "unknown_midpoint": lambda mids, freqs: (unknown_midpoint(mids, freqs),),
+    "frequency_from_mean": lambda sum_f, sum_fx, at, mean: (
+        frequency_from_mean(sum_f, sum_fx, at, mean),
+    ),
     "below": lambda data, threshold: (below(data, threshold),),
     "at_or_above": lambda data, threshold: (at_or_above(data, threshold),),
     "count": lambda values: (len(values),),

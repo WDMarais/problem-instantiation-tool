@@ -199,7 +199,8 @@ def check(
 
 
 def same(a: Any, b: Any) -> bool:
-    """Whether two model values are equal: tuples element-wise, dicts (a function
+    """Whether two model values are equal: tuples and lists (a column, a run of
+    points) element-wise, each only to its own kind, dicts (a function
     by its coefficients) key by key, frozensets (a set of values, k = 2 or k = 6)
     as matched values, sympy sets and names as they are, numbers and expressions
     symbolically."""
@@ -217,13 +218,14 @@ def same(a: Any, b: Any) -> bool:
             and a.keys() == b.keys()
             and all(same(a[k], b[k]) for k in a)
         )
-    if isinstance(a, tuple) or isinstance(b, tuple):
-        return (
-            isinstance(a, tuple)
-            and isinstance(b, tuple)
-            and len(a) == len(b)
-            and all(same(x, y) for x, y in zip(a, b))
-        )
+    for kind in (tuple, list):
+        if isinstance(a, kind) or isinstance(b, kind):
+            return (
+                isinstance(a, kind)
+                and isinstance(b, kind)
+                and len(a) == len(b)
+                and all(same(x, y) for x, y in zip(a, b))
+            )
     if isinstance(a, (str, sympy.Set)) or isinstance(b, (str, sympy.Set)):
         return a == b
     return sympy.simplify(sympy.sympify(a) - sympy.sympify(b)) == 0
