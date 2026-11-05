@@ -20,12 +20,14 @@ from content.problems.mean_stddev import mean_stddev
 from content.problems.mean_stddev import model as spread_model
 from content.problems.premium_increase_analysis import model as premium_model
 from content.problems.premium_increase_analysis import premium_increase_analysis
+from content.problems.regression_line import model as line_model
 from content.problems.regression_line import regression_line
 from content.problems.regression_outlier import (
     fit,
     loo_residuals,
     regression_outlier,
 )
+from content.problems.regression_outlier import model as outlier_model
 from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import problem as stats_grouped
 from content.problems.statistics_one_var import model as one_var_model
@@ -351,22 +353,23 @@ class _RegressionValues:
 
 
 def _regression_values(params: dict) -> _RegressionValues:
-    b, a = _half_up(params["gradient"]), _half_up(params["intercept"])
+    res = line_model(params).results()
+    b, a = _half_up(res["gradient"]), _half_up(res["intercept"])
     return _RegressionValues(
         n=params["n"],
         b=b,
         a=a,
-        r=params["correlation"],
+        r=res["correlation"],
         x_pred=params["x_pred"],
         # worked from the 2-dp line the memo substitutes, so its arithmetic checks
         pred=_half_up(
             sympy.Rational(str(a)) + sympy.Rational(str(b)) * params["x_pred"]
         ),
         y_sum=sum(params["ys"]),
-        ybar_tex=_mean_tex(params["mean_y"]),
+        ybar_tex=_mean_tex(res["mean_y"]),
         shift_kind=params["y_shift_kind"],
         shift_by=params["y_shift_by"],
-        sd_effect=params["sd_effect"],
+        sd_effect=res["sd_effect"],
     )
 
 
@@ -828,7 +831,8 @@ def _scatter_svg(
 
 def _ro_line(p: dict) -> tuple[float, float]:
     """The 2-dp line the memo writes, (A, B)."""
-    return _half_up(p["intercept"]), _half_up(p["gradient"])
+    res = outlier_model(p).results()
+    return _half_up(res["intercept"]), _half_up(res["gradient"])
 
 
 def _regression_outlier_line(p: dict) -> PartText:
@@ -865,8 +869,9 @@ _COUNT_ASKED = {
 
 
 def _regression_outlier_spread(p: dict) -> PartText:
-    ys, n, sd = p["ys"], p["n"], p["sd_y"]
-    mean = float(p["mean_y"])
+    res = outlier_model(p).results()
+    ys, n, sd = p["ys"], p["n"], res["sd_y"]
+    mean = float(res["mean_y"])
     hi, lo = _half_up(mean + sd), _half_up(mean - sd)
     if p["direction"] == "above":
         edge = rf"\bar{{y}} + \sigma = {_dp2tex(hi)}"
@@ -886,11 +891,11 @@ def _regression_outlier_spread(p: dict) -> PartText:
         f"Calculate how many orders {_COUNT_ASKED[p['direction']]}.",
         [
             rf"\bar{{y}} = \frac{{{sum(ys)}}}{{{n}}} "
-            + _numtex(_mean_tex(p["mean_y"])),
+            + _numtex(_mean_tex(res["mean_y"])),
             rf"\sigma_y = {_dp2tex(sd)}",
             edge,
             rf"{test}:\ {listed}",
-            rf"\text{{number of orders}} = {int(p['count'])}",
+            rf"\text{{number of orders}} = {int(res['count'])}",
         ],
     )
 
