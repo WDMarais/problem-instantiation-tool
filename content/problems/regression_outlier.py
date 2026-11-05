@@ -43,6 +43,8 @@ import random
 import sympy
 
 from content.problems.regression_line import xy_table_latex
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 CLEAN = 12  # minutes: every point of clean data lies this near its leave-one-out line
@@ -192,3 +194,69 @@ regression_outlier = Problem(
     ],
     corpus_anchor=CorpusAnchor(paper="2026 May/June P2", question="1", marks=10),
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The line from the calculator's fit (every point, the outlier included), ŷ at
+    the stated x, then ȳ and σ of the y and the count against ȳ ± σ. The outlier
+    part is read off the data and marked by hand, so it has no ask here."""
+    var = stats.variance(p["ys"], p["mean_y"])
+    return ProblemModel(
+        problem_id=regression_outlier.id,
+        givens={
+            "xs": p["xs"],
+            "ys": p["ys"],
+            "x_pred": p["x_pred"],
+            "direction": p["direction"],
+        },
+        asks=(
+            Ask(
+                "line",
+                (
+                    Move(
+                        "least_squares",
+                        {"xs": "xs", "ys": "ys"},
+                        {"intercept": p["intercept"], "gradient": p["gradient"]},
+                    ),
+                ),
+                answers=("gradient", "intercept"),
+            ),
+            Ask(
+                "predict",
+                (
+                    Move(
+                        "predict",
+                        {"a": "intercept", "b": "gradient", "at": "x_pred"},
+                        {"prediction": p["prediction"]},
+                    ),
+                ),
+                answers=("prediction",),
+            ),
+            Ask(
+                "spread",
+                (
+                    Move("mean", {"data": "ys"}, {"mean_y": p["mean_y"]}),
+                    Move(
+                        "variance",
+                        {"data": "ys", "centre": "mean_y"},
+                        {"variance_y": var},
+                    ),
+                    Move("calculator_sd", {"var": "variance_y"}, {"sd_y": p["sd_y"]}),
+                    Move(
+                        "count_beyond",
+                        {
+                            "data": "ys",
+                            "centre": "mean_y",
+                            "var": "variance_y",
+                            "direction": "direction",
+                        },
+                        {"count": p["count"]},
+                    ),
+                ),
+                answers=("mean_y", "sd_y", "count"),
+            ),
+        ),
+    )

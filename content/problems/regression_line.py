@@ -38,6 +38,8 @@ import random
 
 import sympy
 
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 
@@ -192,6 +194,69 @@ regression_line = Problem(
         # standalone answer-mark split is left unset rather than forced to match.
     ),
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """The line from the calculator's fit, r, ŷ at the stated x, ȳ, and what
+    changing every y does to σ."""
+    xy = {"xs": "xs", "ys": "ys"}
+    return ProblemModel(
+        problem_id=regression_line.id,
+        givens={
+            "xs": p["xs"],
+            "ys": p["ys"],
+            "x_pred": p["x_pred"],
+            "y_shift_kind": p["y_shift_kind"],
+        },
+        asks=(
+            Ask(
+                "line",
+                (
+                    Move(
+                        "least_squares",
+                        xy,
+                        {"intercept": p["intercept"], "gradient": p["gradient"]},
+                    ),
+                ),
+                answers=("gradient", "intercept"),
+            ),
+            Ask(
+                "r",
+                (Move("correlation", xy, {"correlation": p["correlation"]}),),
+                answers=("correlation",),
+            ),
+            Ask(
+                "predict",
+                (
+                    Move(
+                        "predict",
+                        {"a": "intercept", "b": "gradient", "at": "x_pred"},
+                        {"prediction": p["prediction"]},
+                    ),
+                ),
+                answers=("prediction",),
+            ),
+            Ask(
+                "mean_y",
+                (Move("mean", {"data": "ys"}, {"mean_y": p["mean_y"]}),),
+                answers=("mean_y",),
+            ),
+            Ask(
+                "sd_shift",
+                (
+                    Move(
+                        "sd_effect",
+                        {"kind": "y_shift_kind"},
+                        {"sd_effect": p["sd_effect"]},
+                    ),
+                ),
+                answers=("sd_effect",),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":

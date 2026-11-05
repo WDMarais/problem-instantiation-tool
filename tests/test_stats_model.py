@@ -1,12 +1,13 @@
 """
-The one-variable data families on the problem model: mean_stddev,
-premium_increase_analysis, stats_one_var and box_whisker_in_x each have a model
-whose givens are what the card prints and whose moves name ops in
+The data families on the problem model: mean_stddev, premium_increase_analysis,
+stats_one_var, box_whisker_in_x, regression_line and regression_outlier each have a
+model whose givens are what the card prints and whose moves name ops in
 ``content.steps.stats``.
 
 The answers are checked against independent computations (Python's statistics
-module for x̄ and σ, a fresh count, the quartiles by position, the IQR equation
-solved by substitution), against the graded params, and by replaying the ops.
+module for x̄, σ, the least-squares line and r, a fresh count, the quartiles by
+position, the IQR equation solved by substitution, σ of the changed y), against
+the graded params, and by replaying the ops.
 Numbers only.
 """
 
@@ -20,15 +21,20 @@ from content.problems import (
     box_whisker_in_x,
     mean_stddev,
     premium_increase_analysis,
+    regression_line,
+    regression_outlier,
     statistics_one_var,
 )
 from content.steps.stats import (
     NotOneSolutionError,
     NoUniqueModeError,
+    UnknownDirectionError,
+    count_beyond,
     count_within,
     lower_half,
     median,
     mode,
+    sd_effect,
     solve_for_x,
     unknown_increase,
     upper_half,
@@ -43,8 +49,11 @@ _PROBLEMS = {
     premium_increase_analysis: premium_increase_analysis.premium_increase_analysis,
     statistics_one_var: statistics_one_var.problem,
     box_whisker_in_x: box_whisker_in_x.box_whisker_in_x,
+    regression_line: regression_line.regression_line,
+    regression_outlier: regression_outlier.regression_outlier,
 }
 _SEEDS = range(200)
+DIRS = ("above", "below", "within")
 _x = sympy.Symbol("x")
 
 
@@ -118,6 +127,52 @@ def test_the_iqr_equation_holds_at_x():
         assert (q3 - q1).subs(_x, xv) == p["iqr"], seed
 
 
+def test_the_line_and_r_match_the_statistics_module():
+    for mod in (regression_line, regression_outlier):
+        for seed, p, m in _models(mod):
+            ans = m.answers()
+            fit = pystats.linear_regression(p["xs"], p["ys"])
+            assert abs(float(ans["gradient"]) - fit.slope) < 1e-9, seed
+            assert abs(float(ans["intercept"]) - fit.intercept) < 1e-9, seed
+            pred = fit.intercept + fit.slope * p["x_pred"]
+            assert abs(float(ans["prediction"]) - pred) < 1e-9, seed
+            if mod is regression_line:
+                r = pystats.correlation(p["xs"], p["ys"])
+                assert abs(ans["correlation"] - r) < 1e-4, seed
+                assert ans["mean_y"] == Fraction(sum(p["ys"]), len(p["ys"])), seed
+
+
+def test_the_sd_effect_is_what_changing_every_y_does():
+    for seed, p, m in _models(regression_line):
+        kind, by = p["y_shift_kind"], p["y_shift_by"]
+        moved = {
+            "add": lambda y: y + by,
+            "subtract": lambda y: y - by,
+            "multiply": lambda y: y * by,
+            "divide": lambda y: y / by,
+        }[kind]
+        before, after = pystats.pstdev(p["ys"]), pystats.pstdev(map(moved, p["ys"]))
+        expect = (
+            "stay the same"
+            if abs(after - before) < 1e-9
+            else ("increase" if after > before else "decrease")
+        )
+        assert m.answers()["sd_effect"] == expect, seed
+
+
+def test_the_count_against_one_sigma_is_a_fresh_count():
+    for seed, p, m in _models(regression_outlier):
+        ys, ans = p["ys"], m.answers()
+        mu, sigma = pystats.fmean(ys), pystats.pstdev(ys)
+        assert abs(ans["sd_y"] - sigma) < 1e-4, seed
+        hits = {
+            "above": [y for y in ys if y > mu + sigma],
+            "below": [y for y in ys if y < mu - sigma],
+            "within": [y for y in ys if mu - sigma <= y <= mu + sigma],
+        }[p["direction"]]
+        assert ans["count"] == len(hits), seed
+
+
 def test_the_ops_on_small_cases():
     # SA quartiles: odd n leaves the median out of both halves
     data = (1, 3, 5, 7, 9, 11, 13)
@@ -129,6 +184,10 @@ def test_the_ops_on_small_cases():
     # k from a new mean: (110 + 200(1 + k/100)) / 3 = 150 → k = 70
     assert unknown_increase(110, 200, 3, 150) == 70
     assert whole(sympy.Rational(139, 2)) == 70 and whole(sympy.Rational(69, 1)) == 69
+    # (1, 2, 3, 6): x̄ = 3, σ² = 3.5; 6 is past x̄ + σ, 1 past x̄ − σ, 2 and 3 within
+    data = (1, 2, 3, 6)
+    got = [count_beyond(data, 3, sympy.Rational(7, 2), d) for d in DIRS]
+    assert got == [1, 1, 2]
 
 
 def test_the_ops_refuse_what_has_no_single_answer():
@@ -136,3 +195,7 @@ def test_the_ops_refuse_what_has_no_single_answer():
         mode((1, 1, 2, 2))
     with pytest.raises(NotOneSolutionError):
         solve_for_x(2 * _x - (2 * _x + 1), 3)
+    with pytest.raises(UnknownDirectionError):
+        count_beyond((1, 2), 1, 1, "sideways")
+    with pytest.raises(UnknownDirectionError):
+        sd_effect("square")

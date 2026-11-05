@@ -29,6 +29,10 @@ class NotOneSolutionError(ValueError):
     """``solve_for_x`` found no solution, or more than one."""
 
 
+class UnknownDirectionError(ValueError):
+    """A count or a change named a direction or kind the op doesn't know."""
+
+
 # ── one-variable data ───────────────────────────────────────────────────────────
 
 
@@ -87,6 +91,63 @@ def data_range(data) -> sympy.Integer:
 def pct_above(data, bound) -> float:
     """The percentage of values strictly above ``bound``."""
     return sum(1 for x in data if x > float(bound)) / len(data) * 100
+
+
+def count_beyond(data, centre, var, direction) -> sympy.Integer:
+    """How many values lie more than one σ above the mean ("above"), more than one σ
+    below it ("below"), or within one σ ("within"), decided exactly by comparing
+    (x − x̄)² with σ²."""
+    if direction == "above":
+        k = sum(1 for x in data if x > centre and (x - centre) ** 2 > var)
+    elif direction == "below":
+        k = sum(1 for x in data if x < centre and (x - centre) ** 2 > var)
+    elif direction == "within":
+        k = count_within(data, centre, var)
+    else:
+        raise UnknownDirectionError(f"no count in the direction {direction!r}")
+    return sympy.Integer(k)
+
+
+# ── two-variable data ───────────────────────────────────────────────────────────
+
+
+def least_squares(xs, ys) -> tuple[sympy.Rational, sympy.Rational]:
+    """The least-squares line ŷ = A + Bx: B = Sxy / Sxx, A = ȳ − Bx̄, exact."""
+    xbar, ybar = mean(xs), mean(ys)
+    sxx = sum((x - xbar) ** 2 for x in xs)
+    sxy = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys))
+    b = sxy / sxx
+    return ybar - b * xbar, b
+
+
+def correlation(xs, ys) -> float:
+    """r = Sxy / √(Sxx·Syy), as the calculator gives it, to 4 dp."""
+    xbar, ybar = mean(xs), mean(ys)
+    sxx = sum((x - xbar) ** 2 for x in xs)
+    syy = sum((y - ybar) ** 2 for y in ys)
+    sxy = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys))
+    return round(float(sxy / sympy.sqrt(sxx * syy)), 4)
+
+
+def predict(a, b, at) -> sympy.Rational:
+    """ŷ = A + B·x at the given x."""
+    return a + b * at
+
+
+_SD_EFFECT = {
+    "add": "stay the same",
+    "subtract": "stay the same",
+    "multiply": "increase",
+    "divide": "decrease",
+}
+
+
+def sd_effect(kind) -> str:
+    """What changing every value that way does to σ: adding or subtracting a
+    constant leaves every deviation as it was; scaling scales them."""
+    if kind not in _SD_EFFECT:
+        raise UnknownDirectionError(f"no effect known for changing every y by {kind}")
+    return _SD_EFFECT[kind]
 
 
 # ── a split at a threshold, and a percentage increase on each side ─────────────
@@ -156,6 +217,13 @@ OPS: dict[str, Op] = {
     "mode": lambda data: (mode(data),),
     "data_range": lambda data: (data_range(data),),
     "pct_above": lambda data, bound: (pct_above(data, bound),),
+    "count_beyond": lambda data, centre, var, direction: (
+        count_beyond(data, centre, var, direction),
+    ),
+    "least_squares": lambda xs, ys: least_squares(xs, ys),
+    "correlation": lambda xs, ys: (correlation(xs, ys),),
+    "predict": lambda a, b, at: (predict(a, b, at),),
+    "sd_effect": lambda kind: (sd_effect(kind),),
     "below": lambda data, threshold: (below(data, threshold),),
     "at_or_above": lambda data, threshold: (at_or_above(data, threshold),),
     "count": lambda values: (len(values),),
