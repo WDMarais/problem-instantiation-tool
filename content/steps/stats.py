@@ -13,6 +13,7 @@ returns one value per result.
 from __future__ import annotations
 
 from collections import Counter
+from decimal import ROUND_HALF_UP, Decimal
 
 import sympy
 
@@ -132,6 +133,24 @@ def correlation(xs, ys) -> float:
 def predict(a, b, at) -> sympy.Rational:
     """ŷ = A + B·x at the given x."""
     return a + b * at
+
+
+def to_2dp(value) -> sympy.Rational:
+    """A value as the memo writes it, to 2 dp, a half rounded away from zero (as
+    the calculator does: −0,585 → −0,59)."""
+    exact = Decimal(int(value.p)) / Decimal(int(value.q))
+    return sympy.Rational(str(exact.quantize(Decimal("0.01"), ROUND_HALF_UP)))
+
+
+def round_up(value) -> sympy.Integer:
+    """The least whole number at or above ``value`` (a minimum is met only by
+    reaching it)."""
+    return sympy.ceiling(value)
+
+
+def furthest_below(xs, ys, a, b) -> tuple[int, int]:
+    """The point (x; y) that falls furthest below the line ŷ = A + Bx."""
+    return max(zip(xs, ys), key=lambda pt: a + b * pt[0] - pt[1])
 
 
 _SD_EFFECT = {
@@ -357,6 +376,9 @@ OPS: dict[str, Op] = {
     "correlation": lambda xs, ys: (correlation(xs, ys),),
     "predict": lambda a, b, at: (predict(a, b, at),),
     "sd_effect": lambda kind: (sd_effect(kind),),
+    "to_2dp": lambda value: (to_2dp(value),),
+    "round_up": lambda value: (round_up(value),),
+    "furthest_below": lambda xs, ys, a, b: furthest_below(xs, ys, a, b),
     "modal_class": lambda labels, freqs: (modal_class(labels, freqs),),
     "least_frequent_class": lambda labels, freqs: (
         least_frequent_class(labels, freqs),

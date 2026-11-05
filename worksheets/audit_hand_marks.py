@@ -210,10 +210,6 @@ _REVIEWED: dict[str, Verdict] = {
         work="rewrite each ratio at its reference angle with the right sign before "
         "multiplying",
     ),
-    "2024_nov_p2 1.3": Verdict(
-        hollow=False,
-        work="substitute x = 5 into the line found in 1.1",
-    ),
     "2023_nov_p2 1.2": Verdict(
         hollow=False,
         work="substitute the given x into the line found in 1.1",

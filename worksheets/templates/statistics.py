@@ -30,6 +30,8 @@ from content.problems.regression_outlier import (
     regression_outlier,
 )
 from content.problems.regression_outlier import model as outlier_model
+from content.problems.regression_target import model as regression_target_model
+from content.problems.regression_target import regression_target
 from content.problems.started_block_charge import started_block_charge
 from content.problems.statistics_grouped import model as grouped_model
 from content.problems.statistics_grouped import problem as stats_grouped
@@ -945,4 +947,136 @@ REGRESSION_OUTLIER_PARTS = (
     PartSpec("predict", _regression_outlier_predict, default_marks=2),
     PartSpec("spread", _regression_outlier_spread, default_marks=4),
     PartSpec("outlier", _regression_outlier_outlier, default_marks=1),
+)
+
+
+@registers(regression_target)
+def template_regression_target(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2024 Nov P2 1: a table of route lengths and
+    parcels delivered, negatively associated, whose regression line the company
+    uses as the minimum parcels for a route; the line, r, a target, ȳ, the effect
+    on σ of changing every y, and the most extra parcels any driver needs.
+    Engine-graded 2 + 1 + 1 + 1 + 1 + 1 = 7."""
+    return ProblemCard(
+        instruction=(
+            rf"A courier company recorded, for each of {params['n']} drivers, the "
+            r"length $x$ (in km) of their delivery route and the number of parcels "
+            r"$y$ they delivered in one shift. The data are shown below. The company "
+            r"uses the least-squares regression line as the minimum number of "
+            r"parcels it expects from a driver on a route of that length."
+        ),
+        display_math=params["table_latex"],
+        worked_steps=[],
+        subparts=compose_parts(
+            REGRESSION_TARGET_PARTS, regression_target, params, detail
+        ),
+    )
+
+
+def _rt_res(p: dict) -> dict:
+    return regression_target_model(p).results()
+
+
+def _rt_line(p: dict) -> tuple[float, float]:
+    """The 2-dp line the memo writes, (A, B)."""
+    res = _rt_res(p)
+    return float(res["a_2dp"]), float(res["b_2dp"])
+
+
+def _regression_target_line(p: dict) -> PartText:
+    a, b = _rt_line(p)
+    return PartText(
+        r"Determine the equation of the least-squares regression line.",
+        [
+            r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
+            rf"A = {_dp2tex(a)},\quad B = {_dp2tex(b)}",
+            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x",
+        ],
+    )
+
+
+def _regression_target_r(p: dict) -> PartText:
+    r = _rt_res(p)["correlation"]
+    return PartText(
+        "Write down the correlation coefficient.",
+        [rf"r = {_numtex(f'{r:.4f}')}"],
+    )
+
+
+def _regression_target_predict(p: dict) -> PartText:
+    a, b = _rt_line(p)
+    x = p["x_pred"]
+    pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
+    return PartText(
+        rf"Predict the minimum number of parcels the company expects from a driver "
+        rf"on a route of {x} km.",
+        [
+            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x})",
+            rf"\hat{{y}} = {_dp2tex(pred)}",
+        ],
+    )
+
+
+def _regression_target_mean_y(p: dict) -> PartText:
+    res = _rt_res(p)
+    return PartText(
+        "Write down the mean number of parcels delivered.",
+        [
+            rf"\bar{{y}} = \frac{{{sum(p['ys'])}}}{{{p['n']}}} "
+            + _numtex(_mean_tex(res["mean_y"]))
+        ],
+    )
+
+
+def _regression_target_sd_shift(p: dict) -> PartText:
+    kind, by = p["y_shift_kind"], p["y_shift_by"]
+    effect = _rt_res(p)["sd_effect"]
+    if kind in ("add", "subtract"):
+        sign, change = ("+", "more") if kind == "add" else ("-", "fewer")
+        phrase = f"{by} {change} parcels"
+        why = (
+            rf"y \to y {sign} {by}:\ \text{{each deviation }} y - \bar{{y}} "
+            r"\text{ is unchanged}"
+        )
+    elif kind == "multiply":
+        phrase = f"{_TIMES[by]} as many parcels"
+        why = (
+            rf"y \to {by}y:\ \text{{each deviation }} y - \bar{{y}} "
+            rf"\text{{ is multiplied by }} {by}"
+        )
+    else:
+        raise ValueError(f"no wording for changing every y by {kind} {by}")
+    return PartText(
+        f"Suppose every driver had delivered {phrase} in the shift. How would this "
+        "affect the standard deviation of the number of parcels delivered?",
+        [why, rf"\text{{the standard deviation would {effect}}}"],
+    )
+
+
+def _regression_target_shortfall(p: dict) -> PartText:
+    res = _rt_res(p)
+    a, b = _rt_line(p)
+    x, y = res["x_low"], res["y_low"]
+    exact = _half_up(res["target_exact"])
+    return PartText(
+        "Determine the largest number of extra parcels any one of these drivers "
+        "would have to deliver to reach the company's minimum.",
+        [
+            rf"\text{{furthest below the line: }}({x};\ {y})",
+            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x}) = {_dp2tex(exact)}"
+            rf"\;\Rightarrow\; \text{{minimum}} = {int(res['target'])}"
+            r"\text{ parcels}",
+            rf"\text{{extra parcels}} = {int(res['target'])} - {y} "
+            rf"= {int(res['increase'])}",
+        ],
+    )
+
+
+REGRESSION_TARGET_PARTS = (
+    PartSpec("line", _regression_target_line, default_marks=3),
+    PartSpec("r", _regression_target_r, default_marks=1),
+    PartSpec("predict", _regression_target_predict, default_marks=2),
+    PartSpec("mean_y", _regression_target_mean_y, default_marks=1),
+    PartSpec("sd_shift", _regression_target_sd_shift, default_marks=1),
+    PartSpec("shortfall", _regression_target_shortfall, default_marks=2),
 )

@@ -1938,18 +1938,25 @@ _NOV2024_P2 = PaperSpec(
     title="Mathematics P2 — Practice (draft)",
     source="2024 November P2 (partial)",
     slots=(
-        # Question 1 — regression. A COMPOUND slot asking five of regression_line's
-        # seven parts in the source's order (least-squares line, r, a prediction, the
-        # mean of y, the effect on the standard deviation of changing every y), so no
-        # scatter plot or intercept reason. The generator's association is always
-        # positive where the source's is negative: same shape, other sign. The 8
-        # headline marks split 6 engine-graded + 2 hand-marked (the method lines).
+        # Question 1 whole — regression_target: a negative association whose line is
+        # a minimum target, in the source's order (the line, r, a target, ȳ, the
+        # effect on σ of changing every y, and the most extra any point below the
+        # line needs to reach it). The 10 headline marks split 7 engine-graded + 3
+        # hand-marked (the equation line, the substitution, naming the point).
         PaperSlot(
             "1",
-            8,
-            "regression — line, correlation, predict, mean of y, effect on the SD",
-            problem_id="regression_line",
-            parts=("line", "r", "predict", "mean_y", "sd_shift"),
+            10,
+            "regression as a minimum target — line, r, a target, ȳ, σ, largest "
+            "shortfall",
+            problem_id="regression_target",
+            parts=(
+                PartPick("line", 3, "1"),
+                PartPick("r", 1, "2"),
+                PartPick("predict", 2, "3"),
+                PartPick("mean_y", 1, "4"),
+                PartPick("sd_shift", 1, "5"),
+                PartPick("shortfall", 2, "6"),
+            ),
         ),
         # 2.6 — a step rule on its own card: a charge per started block after a free
         # period. Both marks engine-graded.
