@@ -31,6 +31,8 @@ import random
 
 import sympy
 
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _N = 15
@@ -138,6 +140,106 @@ premium_increase_analysis = Problem(
         marks=9,
     ),
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """One ask per part. 1.1–1.3 as ``mean_stddev``. 1.4 splits the data at the
+    threshold, raises the lower group's total by p% (written to the cent), and
+    solves the new mean, as printed, for k."""
+    data = p["data"]
+    var = stats.variance(data, p["mean"])
+    low, high = (
+        stats.below(data, p["threshold"]),
+        stats.at_or_above(data, p["threshold"]),
+    )
+    k_exact = stats.unknown_increase(
+        p["low_increased"], p["high_sum"], p["n"], p["new_mean_presented"]
+    )
+    return ProblemModel(
+        problem_id=premium_increase_analysis.id,
+        givens={"data": data, "threshold": p["threshold"]},
+        asks=(
+            Ask(
+                "mean",
+                (
+                    Move("count", {"values": "data"}, {"n": p["n"]}),
+                    Move("mean", {"data": "data"}, {"mean": p["mean"]}),
+                ),
+                answers=("mean",),
+            ),
+            Ask(
+                "stddev",
+                (
+                    Move(
+                        "variance",
+                        {"data": "data", "centre": "mean"},
+                        {"variance": var},
+                    ),
+                    Move("calculator_sd", {"var": "variance"}, {"stddev": p["stddev"]}),
+                ),
+                answers=("stddev",),
+            ),
+            Ask(
+                "within_1sd",
+                (
+                    Move(
+                        "count_within",
+                        {"data": "data", "centre": "mean", "var": "variance"},
+                        {"within_1sd": p["within_1sd"]},
+                    ),
+                ),
+                answers=("within_1sd",),
+            ),
+            Ask(
+                "k",
+                (
+                    Move(
+                        "below",
+                        {"data": "data", "threshold": "threshold"},
+                        {"low": low},
+                    ),
+                    Move(
+                        "at_or_above",
+                        {"data": "data", "threshold": "threshold"},
+                        {"high": high},
+                    ),
+                    Move("count", {"values": "low"}, {"low_count": p["low_count"]}),
+                    Move("count", {"values": "high"}, {"high_count": p["high_count"]}),
+                    Move("total", {"values": "low"}, {"low_sum": p["low_sum"]}),
+                    Move("total", {"values": "high"}, {"high_sum": p["high_sum"]}),
+                    Move(
+                        "increase",
+                        {"amount": "low_sum", "pct": "low_pct"},
+                        {"low_raised": stats.increase(p["low_sum"], p["low_pct"])},
+                    ),
+                    Move(
+                        "to_cents",
+                        {"amount": "low_raised"},
+                        {"low_increased": p["low_increased"]},
+                    ),
+                    Move(
+                        "unknown_increase",
+                        {
+                            "fixed": "low_increased",
+                            "base": "high_sum",
+                            "n": "n",
+                            "new_mean": "new_mean",
+                        },
+                        {"k_exact": k_exact},
+                    ),
+                    Move("whole", {"value": "k_exact"}, {"k": p["k"]}),
+                ),
+                answers=("k",),
+                givens={
+                    "low_pct": p["low_pct"],
+                    "new_mean": p["new_mean_presented"],
+                },
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":

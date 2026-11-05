@@ -27,6 +27,8 @@ import random
 
 import sympy
 
+from content.steps import stats
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 
@@ -83,6 +85,38 @@ mean_stddev = Problem(
         # the standalone answer-mark split is left unset rather than forced.
     ),
 )
+
+
+OPS = stats.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """x̄, the population variance, σ from it, and the values within one σ."""
+    var = stats.variance(p["data"], p["mean"])
+    return ProblemModel(
+        problem_id=mean_stddev.id,
+        givens={"data": p["data"]},
+        asks=(
+            Ask(
+                "spread",
+                (
+                    Move("mean", {"data": "data"}, {"mean": p["mean"]}),
+                    Move(
+                        "variance",
+                        {"data": "data", "centre": "mean"},
+                        {"variance": var},
+                    ),
+                    Move("calculator_sd", {"var": "variance"}, {"stddev": p["stddev"]}),
+                    Move(
+                        "count_within",
+                        {"data": "data", "centre": "mean", "var": "variance"},
+                        {"within_1sd": p["within_1sd"]},
+                    ),
+                ),
+                answers=("mean", "stddev", "within_1sd"),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":
