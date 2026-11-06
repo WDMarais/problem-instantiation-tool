@@ -163,11 +163,11 @@ def test_the_real_papers_teach_the_matcher_and_leave_little_unplaced():
     # the live 2025 P1 is the paper the pairs were learned from: every mark covered
     p1 = [r for r in records if r.paper == "2025_may_p1"]
     assert all(covered(r, learned) for r in p1)
-    # unplaced: 2025 P2's renumbered Euclidean block, and 2023 Nov P2 1.5 (one slot
-    # for three tagged parts). A new one means a built number drifted from its tag.
+    # unplaced: 2025 P2's renumbered Euclidean block. A new one means a built number
+    # drifted from its tag. (2023 Nov P2 1.5 left on 2026-11-06, when one slot for
+    # three tagged parts became 1.5.1–1.5.3.)
     assert {(s.paper, s.number.split(".")[0]) for s in learned.unplaced} == {
         ("2025_may_p2", "9"),
         ("2025_may_p2", "10"),
         ("2025_may_p2", "11"),
-        ("2023_nov_p2", "1"),
     }

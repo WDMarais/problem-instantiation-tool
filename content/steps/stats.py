@@ -26,6 +26,10 @@ class NoUniqueModeError(ValueError):
     """Two or more values share the highest frequency, so there is no one mode."""
 
 
+class NoDirectionError(ValueError):
+    """``describe_r`` was given r = 0, which is neither positive nor negative."""
+
+
 class NotOneSolutionError(ValueError):
     """``solve_for_x`` found no solution, or more than one."""
 
@@ -133,6 +137,19 @@ def correlation(xs, ys) -> float:
 def predict(a, b, at) -> sympy.Rational:
     """ŷ = A + B·x at the given x."""
     return a + b * at
+
+
+R_BANDS = ((0.9, "very strong"), (0.7, "strong"), (0.5, "moderate"), (0.3, "weak"))
+
+
+def describe_r(r) -> str:
+    """The strength and direction r describes: |r| from 0,9 very strong, from 0,7
+    strong, from 0,5 moderate, from 0,3 weak, else very weak; then positive or
+    negative. Raises NoDirectionError at r = 0."""
+    if r == 0:
+        raise NoDirectionError("r = 0 has no direction")
+    strength = next((name for edge, name in R_BANDS if abs(r) >= edge), "very weak")
+    return f"{strength} {'positive' if r > 0 else 'negative'}"
 
 
 def to_2dp(value) -> sympy.Rational:
@@ -407,6 +424,7 @@ OPS: dict[str, Op] = {
     "correlation": lambda xs, ys: (correlation(xs, ys),),
     "predict": lambda a, b, at: (predict(a, b, at),),
     "sd_effect": lambda kind: (sd_effect(kind),),
+    "describe_r": lambda r: (describe_r(r),),
     "to_2dp": lambda value: (to_2dp(value),),
     "round_up": lambda value: (round_up(value),),
     "furthest_below": lambda xs, ys, a, b: furthest_below(xs, ys, a, b),

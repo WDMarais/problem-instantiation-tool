@@ -2636,32 +2636,26 @@ _NOV2023_P2 = PaperSpec(
     title="Mathematics P2 — Practice (draft)",
     source="2023 November P2 (partial)",
     slots=(
-        # Question 1 — regression, three of regression_line's parts in the source's
-        # order. STAND-IN (context): the source's x runs in the hundreds with a
-        # slope near 0,2; ours is items against minutes. 1.4 (interpret r) is a
-        # describe.
+        # Question 1 whole — regression_spread: the line, a prediction, r and the
+        # band it names, then a second data set's mean, σ and a count below x̄ − σ,
+        # in the source's order. Our own context (a café's drinks against the
+        # day's temperature; the staff's tips). The 12 headline marks split 8
+        # engine-graded (B, A, the prediction, r, its meaning, the mean, σ, the
+        # count) + 4 hand-marked (the equation, the substitution, Σx / n, x̄ − σ).
         PaperSlot(
             "1",
-            6,
-            "regression — the line, a prediction, the correlation",
-            problem_id="regression_line",
+            12,
+            "regression — line, prediction, r and its meaning; mean, σ, a count",
+            problem_id="regression_spread",
             parts=(
                 PartPick("line", 3, "1"),
                 PartPick("predict", 2, "2"),
                 PartPick("r", 1, "3"),
+                PartPick("interpret", 1, "4"),
+                PartPick("mean", 2, "5.1"),
+                PartPick("sd", 1, "5.2"),
+                PartPick("below", 2, "5.3"),
             ),
-            stand_in="given",
-        ),
-        # 1.5 as one card: the source's three parts are the mean, σ, and a count
-        # against x̄ − σ. STAND-IN (direction): mean_stddev counts the values
-        # WITHIN one σ, where the source counts those below x̄ − σ.
-        PaperSlot(
-            "1.5",
-            5,
-            "mean, standard deviation, and a count against one σ",
-            problem_id="mean_stddev",
-            auto_marks=3,
-            stand_in="direction",
         ),
         # Question 2 whole — grouped_absent: the cumulative column, n, a count below
         # a boundary, and k absentees split evenly across two classes found from the

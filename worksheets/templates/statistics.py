@@ -34,6 +34,8 @@ from content.problems.regression_outlier import (
     regression_outlier,
 )
 from content.problems.regression_outlier import model as outlier_model
+from content.problems.regression_spread import model as regression_spread_model
+from content.problems.regression_spread import regression_spread
 from content.problems.regression_target import model as regression_target_model
 from content.problems.regression_target import regression_target
 from content.problems.started_block_charge import started_block_charge
@@ -41,6 +43,7 @@ from content.problems.statistics_grouped import model as grouped_model
 from content.problems.statistics_grouped import problem as stats_grouped
 from content.problems.statistics_one_var import model as one_var_model
 from content.problems.statistics_one_var import problem as stats_one_var
+from content.steps import stats
 from render.box_whisker import BoxLabel, box_whisker
 from render.cartesian import CartesianScene, Point, Polyline, render_scene
 from worksheets.cards import ProblemCard
@@ -1348,4 +1351,148 @@ GROUPED_ABSENT_PARTS = (
     PartSpec("n", _grouped_absent_n, default_marks=1),
     PartSpec("below", _grouped_absent_below, default_marks=1),
     PartSpec("k", _grouped_absent_k, default_marks=4),
+)
+
+
+@registers(regression_spread)
+def template_regression_spread(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 1: a café's daily maximum
+    temperature against the cold (or hot) drinks it sold, then the tips its staff
+    received on the same days; the line, a prediction, r and what it says, the mean
+    tip, σ, and how many tips lie more than σ below the mean.
+    Engine-graded 2 + 1 + 1 + 1 + 1 + 1 + 1 = 8."""
+    return ProblemCard(
+        instruction=(
+            rf"A café recorded, on each of {params['n']} days, the maximum "
+            r"temperature $x$ (in °C) and the number of "
+            rf"{params['drink']} drinks $y$ it sold. The data are shown below."
+        ),
+        display_math=params["table_latex"],
+        worked_steps=[],
+        subparts=compose_parts(
+            REGRESSION_SPREAD_PARTS, regression_spread, params, detail
+        ),
+    )
+
+
+def _rs_res(p: dict) -> dict:
+    return regression_spread_model(p).results()
+
+
+def _rs_line(p: dict) -> tuple[float, float]:
+    """The 2-dp line the memo writes, (A, B)."""
+    res = _rs_res(p)
+    return _half_up(res["intercept"]), _half_up(res["gradient"])
+
+
+def _regression_spread_line(p: dict) -> PartText:
+    a, b = _rs_line(p)
+    return PartText(
+        r"Determine the equation of the least-squares regression line.",
+        [
+            r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
+            rf"A = {_dp2tex(a)},\quad B = {_dp2tex(b)}",
+            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x",
+        ],
+    )
+
+
+def _regression_spread_predict(p: dict) -> PartText:
+    a, b = _rs_line(p)
+    x = p["x_pred"]
+    pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
+    return PartText(
+        rf"Predict the number of {p['drink']} drinks the café would sell on a day "
+        rf"with a maximum temperature of {x} °C.",
+        [
+            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x})",
+            rf"\hat{{y}} = {_dp2tex(pred)}",
+        ],
+    )
+
+
+def _regression_spread_r(p: dict) -> PartText:
+    r = _rs_res(p)["correlation"]
+    return PartText(
+        "Write down the correlation coefficient.",
+        [rf"r = {_numtex(f'{r:.4f}')}"],
+    )
+
+
+def _regression_spread_interpret(p: dict) -> PartText:
+    r = _rs_res(p)["correlation"]
+    strength, direction = _rs_res(p)["interpretation"].rsplit(" ", 1)
+    edges = [e for e, _ in stats.R_BANDS if abs(r) >= e]
+    if edges:
+        size = rf"|r| = {_numtex(f'{abs(r):.4f}')} \ge {_numtex(edges[0])}"
+    else:
+        size = rf"|r| = {_numtex(f'{abs(r):.4f}')} < 0{{,}}3"
+    sign = "r > 0" if r > 0 else "r < 0"
+    return PartText(
+        "Describe the strength and direction of the relationship between the "
+        "maximum temperature and the number of drinks sold "
+        "(for example: moderate positive).",
+        [
+            rf"{size}\;\Rightarrow\;\text{{{strength}}}",
+            rf"{sign}\;\Rightarrow\;\text{{{direction}}}",
+            rf"\text{{{strength} {direction}}}",
+        ],
+    )
+
+
+def _tips_list(tips: list[int]) -> str:
+    return "; ".join(f"R{t}" for t in tips)
+
+
+def _regression_spread_mean(p: dict) -> PartText:
+    res = _rs_res(p)
+    return PartText(
+        "On the same days the café's staff received these tips: "
+        f"{_tips_list(p['tips'])}. Calculate the mean tip.",
+        [
+            rf"\sum x = {' + '.join(map(str, p['tips']))} = {sum(p['tips'])}",
+            rf"\bar{{x}} = \dfrac{{\sum x}}{{n}} = \dfrac{{{sum(p['tips'])}}}"
+            rf"{{{p['n']}}} " + _numtex(_mean_tex(res["mean_tip"])),
+        ],
+    )
+
+
+def _regression_spread_sd(p: dict) -> PartText:
+    sd = _rs_res(p)["sd_tip"]
+    return PartText(
+        "Calculate the standard deviation of the tips.",
+        [
+            r"\text{enter the tips in STAT mode and read off }\sigma",
+            rf"\sigma = {_dp2tex(_half_up(sd))}",
+        ],
+    )
+
+
+def _regression_spread_below(p: dict) -> PartText:
+    res = _rs_res(p)
+    tips, sd = p["tips"], res["sd_tip"]
+    mean = float(res["mean_tip"])
+    m2, s2 = _half_up(res["mean_tip"]), _half_up(sd)
+    lo = _half_up(m2 - s2)  # tips are kept 0,05 clear of x̄ − σ, so this counts true
+    hits = sorted(t for t in tips if t < mean - sd)
+    listed = r";\ ".join(map(str, hits)) if hits else r"\text{none}"
+    return PartText(
+        "On how many days were the tips more than one standard deviation below "
+        "the mean?",
+        [
+            rf"\bar{{x}} - \sigma = {_dp2tex(m2)} - {_dp2tex(s2)} = {_dp2tex(lo)}",
+            rf"\text{{tips below }}{_dp2tex(lo)}:\ {listed}",
+            rf"\text{{number of days}} = {int(res['count_below'])}",
+        ],
+    )
+
+
+REGRESSION_SPREAD_PARTS = (
+    PartSpec("line", _regression_spread_line, default_marks=3),
+    PartSpec("predict", _regression_spread_predict, default_marks=2),
+    PartSpec("r", _regression_spread_r, default_marks=1),
+    PartSpec("interpret", _regression_spread_interpret, default_marks=1),
+    PartSpec("mean", _regression_spread_mean, default_marks=2),
+    PartSpec("sd", _regression_spread_sd, default_marks=1),
+    PartSpec("below", _regression_spread_below, default_marks=2),
 )
