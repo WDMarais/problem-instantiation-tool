@@ -557,6 +557,9 @@ def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
         ("1.2", 2, 1),
         ("1.3", 1, 1),
         ("1.5", 5, 3),
+        ("2.1", 2, 2),
+        ("2.2", 1, 1),
+        ("2.3", 1, 1),
         ("2.4", 4, 1),
         ("3.3", 2, 2),
         ("3.4", 3, 3),
@@ -583,11 +586,11 @@ def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
 
 def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
     # The triage classed 3 of 150 as fitting as-is; 2024 P2 reached 63. Q4 whole
-    # (2026-11-02) took it from 53/31.
+    # (2026-11-02) took it from 53/31, and Q2 whole (grouped_absent) to 69/39.
     rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 65
-    assert sum(rs.auto_marks or 0 for rs in asked) == 35
+    assert sum(rs.slot.marks for rs in asked) == 69
+    assert sum(rs.auto_marks or 0 for rs in asked) == 39
 
 
 def test_draft_papers_stay_off_the_demo_site():

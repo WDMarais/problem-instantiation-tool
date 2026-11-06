@@ -321,6 +321,18 @@ def frequency_from_mean(sum_f, sum_fx, at, mean) -> sympy.Rational:
     return sympy.Rational(mean * sum_f - sum_fx, at - mean)
 
 
+def split_midpoint(mid_a, mid_b) -> sympy.Rational:
+    """Where an unknown k split evenly between two classes counts in Σfx: half at
+    each midpoint is all of k at their average."""
+    return sympy.Rational(mid_a + mid_b, 2)
+
+
+def count_below(uppers, cum, at) -> int:
+    """How many fall below the class boundary ``at``: the running total of the
+    class that ends there."""
+    return cum[list(uppers).index(at)]
+
+
 # ── a split at a threshold, and a percentage increase on each side ─────────────
 
 
@@ -418,6 +430,8 @@ OPS: dict[str, Op] = {
     "frequency_from_mean": lambda sum_f, sum_fx, at, mean: (
         frequency_from_mean(sum_f, sum_fx, at, mean),
     ),
+    "split_midpoint": lambda mid_a, mid_b: (split_midpoint(mid_a, mid_b),),
+    "count_below": lambda uppers, cum, at: (count_below(uppers, cum, at),),
     "below": lambda data, threshold: (below(data, threshold),),
     "at_or_above": lambda data, threshold: (at_or_above(data, threshold),),
     "count": lambda values: (len(values),),

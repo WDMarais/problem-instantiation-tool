@@ -14,6 +14,8 @@ import sympy
 from content.problems.box_whisker_in_x import POSITIONS, as_expr, box_whisker_in_x
 from content.problems.box_whisker_in_x import model as box_model
 from content.problems.box_whisker_in_x import x as box_x
+from content.problems.grouped_absent import grouped_absent
+from content.problems.grouped_absent import model as absent_model
 from content.problems.grouped_mean_solve import grouped_mean_solve
 from content.problems.grouped_mean_solve import model as mean_solve_model
 from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
@@ -534,9 +536,14 @@ def template_started_block_charge(params: dict, detail: str = "full") -> Problem
 # ── grouped marks: modal class, cumulative frequency, ogive, median ─────────────
 
 
-def _ogive_table_latex(labels: list[str], freqs: list[int], cum=None) -> str:
+def _ogive_table_latex(
+    labels: list[str],
+    freqs: list[int],
+    cum=None,
+    variable: str = r"\text{marks (as a \%)}",
+) -> str:
     """The class/frequency table, with the cumulative column when ``cum`` is given."""
-    head = r"\text{marks (as a \%)} & \text{frequency}"
+    head = variable + r" & \text{frequency}"
     cols = "c|c"
     if cum is not None:
         head += r" & \text{cumulative frequency}"
@@ -1250,4 +1257,95 @@ OGIVE_READING_PARTS = (
     PartSpec("iqr", _ogive_reading_iqr, default_marks=2),
     PartSpec("box", _ogive_reading_box, default_marks=2),
     PartSpec("pct", _ogive_reading_pct, default_marks=2),
+)
+
+
+@registers(grouped_absent)
+def template_grouped_absent(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 Q2: the cumulative column, n,
+    a count below a boundary, and the absentees split across two classes found
+    from the new mean. Engine-graded 2 + 1 + 1 + 1 = 5."""
+    return ProblemCard(
+        instruction=(
+            "The learners in a grade were asked how many books they read during a "
+            "term. The results are summarised in the table below."
+        ),
+        display_math=_ogive_table_latex(
+            params["labels"], params["freqs"], variable=_BOOKS
+        ),
+        worked_steps=[],
+        subparts=compose_parts(GROUPED_ABSENT_PARTS, grouped_absent, params, detail),
+    )
+
+
+_BOOKS = r"\text{books read}"
+
+
+def _ga_res(p: dict) -> dict:
+    return absent_model(p).results()
+
+
+def _grouped_absent_cumulative(p: dict) -> PartText:
+    res = _ga_res(p)
+    return PartText(
+        "Complete a cumulative frequency column for the table.",
+        [
+            r"\text{running totals: } " + ";\\ ".join(str(c) for c in res["cum_first"]),
+            r"\text{then } " + ";\\ ".join(str(c) for c in res["cum_last"]),
+            _ogive_table_latex(p["labels"], p["freqs"], res["cum"], variable=_BOOKS),
+        ],
+    )
+
+
+def _grouped_absent_n(p: dict) -> PartText:
+    return PartText(
+        "How many learners were asked?",
+        [rf"\text{{the last running total: }} n = {_ga_res(p)['n']}"],
+    )
+
+
+def _grouped_absent_below(p: dict) -> PartText:
+    at = p["below_at"]
+    label = p["labels"][p["uppers"].index(at)].replace("≤", r"\le")
+    return PartText(
+        f"How many learners read fewer than {at} books during the term?",
+        [rf"\text{{running total of }} {label}\text{{: }} {_ga_res(p)['below']}"],
+    )
+
+
+def _grouped_absent_k(p: dict) -> PartText:
+    res = _ga_res(p)
+    a, b = p["split"]
+    la, lb = (p["labels"][i].replace("≤", r"\le") for i in (a, b))
+    ma, mb, mean, n = p["mid_a"], p["mid_b"], p["mean_given"], res["n"]
+    s, c, k = res["sum_fx"], int(res["split_mid"]), res["k"]
+    terms = " + ".join(f"{f}({m})" for f, m in zip(p["freqs"], p["midpoints"]))
+    num, den = mean * n - s, c - mean
+    if den < 0:
+        num, den = -num, -den
+        solve = rf"({mean} - {c})k = {s} - {mean}({n})"
+    else:
+        solve = rf"({c} - {mean})k = {mean}({n}) - {s}"
+    return PartText(
+        f"On the day the learners were asked, k learners were absent. Half of them "
+        f"read ${la}$ books and the rest read ${lb}$ books. With these k learners "
+        f"included, the estimated mean is {mean} books per learner. How many "
+        "learners were absent?",
+        [
+            r"\text{midpoints: } " + r";\ ".join(str(m) for m in p["midpoints"]),
+            rf"\textstyle\sum f x = {terms} = {s}",
+            rf"\dfrac{{{s} + \tfrac{{k}}{{2}}({ma}) + \tfrac{{k}}{{2}}({mb})}}"
+            rf"{{{n} + k}} = {mean}",
+            rf"{s} + {c}k = {mean}({n}) + {mean}k",
+            solve,
+            rf"k = \frac{{{num}}}{{{den}}} = {k}" if den != 1 else rf"k = {k}",
+        ],
+    )
+
+
+GROUPED_ABSENT_PARTS = (
+    PartSpec("cumulative", _grouped_absent_cumulative, default_marks=2),
+    PartSpec("n", _grouped_absent_n, default_marks=1),
+    PartSpec("below", _grouped_absent_below, default_marks=1),
+    PartSpec("k", _grouped_absent_k, default_marks=4),
 )

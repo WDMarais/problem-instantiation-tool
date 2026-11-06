@@ -2663,20 +2663,22 @@ _NOV2023_P2 = PaperSpec(
             auto_marks=3,
             stand_in="direction",
         ),
-        # 2.1–2.3 (a cumulative-frequency column and reads off it) are out:
-        # stats_grouped asks other things of its table.
-        #
-        # 2.4 — STAND-IN (given): grouped_mean_solve's anchor is this item, but its
-        # unknown k sits in one class where the source splits k across two classes
-        # on top of their known counts. The three hand marks are the midpoints, the
-        # mean equation and its solving, all on our page.
+        # Question 2 whole — grouped_absent: the cumulative column, n, a count below
+        # a boundary, and k absentees split evenly across two classes found from the
+        # new estimated mean, in the source's order. Our own context (books read).
+        # The 8 headline marks split 5 engine-graded (the column's two halves, n,
+        # the count, k) + 3 hand-marked (Σfx, the mean equation, solving it).
         PaperSlot(
-            "2.4",
-            4,
-            "grouped data — an unknown frequency from the estimated mean",
-            problem_id="grouped_mean_solve",
-            auto_marks=1,
-            stand_in="given",
+            "2",
+            8,
+            "grouped data — cumulative column, n, a count below, absentees k",
+            problem_id="grouped_absent",
+            parts=(
+                PartPick("cumulative", 2, "1"),
+                PartPick("n", 1, "2"),
+                PartPick("below", 1, "3"),
+                PartPick("k", 4, "4"),
+            ),
         ),
         # Question 3 — flat STAND-INS, each on its own points, where the source asks
         # them all of one right-angled triangle (the 2024 P2 Q4 pattern). 3.1 (a
