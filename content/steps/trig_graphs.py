@@ -253,6 +253,132 @@ def tan_asymptotes(s: int) -> tuple[int, int]:
     return xs[0], xs[1]
 
 
+# ── waves on a window: a·sin(bx + φ) or a·cos(bx + φ) ──────────────────────────
+#
+# A wave is (fn, amp, freq, phase): amp·fn(freq·x + phase), angles in degrees.
+
+
+def wave_value(wave, x: float) -> float:
+    fn, amp, freq, phase = wave
+    t = math.radians(freq * x + phase)
+    return amp * (math.sin(t) if fn == "sin" else math.cos(t))
+
+
+def wave_zeros(wave, lo: int, hi: int) -> list[sympy.Rational]:
+    """Every x in [lo; hi] where the wave is 0: freq·x + phase = k·180° (sin) or
+    90° + k·180° (cos), exact."""
+    fn, _, freq, phase = wave
+    base = 0 if fn == "sin" else 90
+    out = []
+    for k in range(-8, 9):
+        x = sympy.Rational(base + 180 * k - phase, freq)
+        if lo <= x <= hi:
+            out.append(x)
+    return sorted(out)
+
+
+def window_points(wave, lo: int, hi: int) -> list[tuple[sympy.Rational, sympy.Expr]]:
+    """Where the wave's least and greatest values on [lo; hi] can be: the window's
+    ends and the turning points inside it, as (x, value) exact, by x."""
+    fn, amp, freq, phase = wave
+    base = 90 if fn == "sin" else 0  # turning points: freq·x + phase = base + k·180°
+    xs = {sympy.Integer(lo), sympy.Integer(hi)}
+    for k in range(-8, 9):
+        x = sympy.Rational(base + 180 * k - phase, freq)
+        if lo < x < hi:
+            xs.add(x)
+    return [(x, exact_wave(wave, x)) for x in sorted(xs)]
+
+
+def least_greatest(points) -> tuple[sympy.Expr, sympy.Expr]:
+    """The least and greatest of the points' values."""
+    ys = [y for _, y in points]
+    return min(ys, key=float), max(ys, key=float)
+
+
+def exact_wave(wave, x) -> sympy.Expr:
+    """The wave at x, exact."""
+    fn, amp, freq, phase = wave
+    t = sympy.pi * (freq * sympy.Rational(x) + phase) / 180
+    return amp * (sympy.sin(t) if fn == "sin" else sympy.cos(t))
+
+
+def product_sign(waves, rel: str, lo: int, hi: int) -> tuple[tuple, sympy.Set]:
+    """Where the product of the waves is > 0 (``rel`` "gt") or < 0 ("lt") on
+    [lo; hi]: the open intervals between consecutive zeros (the window's ends
+    included) on which the middle value has that sign; and their union."""
+    cuts = sorted(
+        {sympy.Integer(lo), sympy.Integer(hi)}.union(
+            *(wave_zeros(w, lo, hi) for w in waves)
+        )
+    )
+    sign = 1 if rel == "gt" else -1
+
+    def value(x):
+        out = 1.0
+        for w in waves:
+            out *= wave_value(w, x)
+        return out
+
+    ivs = tuple(
+        (a, b) for a, b in zip(cuts, cuts[1:]) if sign * value(float(a + b) / 2) > 0
+    )
+    return ivs, sympy.Union(*(sympy.Interval.open(a, b) for a, b in ivs))
+
+
+def level_solutions(wave, level, lo: int, hi: int) -> list[sympy.Rational]:
+    """Every x in [lo; hi] where the wave equals ``level`` (a special value of
+    sin or cos times amp), exact, ascending."""
+    fn, amp, freq, phase = wave
+    c = sympy.Rational(level) / amp
+    if fn == "sin":
+        base = sympy.asin(c) * 180 / sympy.pi
+        angles = {base, 180 - base}
+    else:
+        base = sympy.acos(c) * 180 / sympy.pi
+        angles = {base, -base}
+    if not all(a.is_Rational for a in angles):
+        raise NotSpecialError(f"{fn} = {c} has no special angle")
+    out = set()
+    for a in angles:
+        for k in range(-8, 9):
+            x = (a + 360 * k - phase) / freq
+            if lo <= x <= hi:
+                out.add(sympy.Rational(x))
+    return sorted(out)
+
+
+def wave_at_most(wave, shift, rel: str, lo: int, hi: int) -> tuple[tuple, sympy.Set]:
+    """Where wave + shift ≤ 0 (``rel`` "le") or ≥ 0 ("ge") on [lo; hi]: the closed
+    intervals between the solutions of wave = −shift (the window's ends included)
+    whose middle has that sign, merged where they touch; and their union."""
+    cuts = sorted(
+        {sympy.Integer(lo), sympy.Integer(hi)}
+        | set(level_solutions(wave, -shift, lo, hi))
+    )
+    sign = -1 if rel == "le" else 1
+    keep = [
+        (a, b)
+        for a, b in zip(cuts, cuts[1:])
+        if sign * (wave_value(wave, float(a + b) / 2) + shift) > 0
+    ]
+    merged: list[tuple] = []
+    for a, b in keep:
+        if merged and merged[-1][1] == a:
+            merged[-1] = (merged[-1][0], b)
+        else:
+            merged.append((a, b))
+    return tuple(merged), sympy.Union(*(sympy.Interval(a, b) for a, b in merged))
+
+
+def shifted_cosine(amp: int, phase: int, s: int) -> sympy.Expr:
+    """amp·cos(x + phase) moved s° left (s < 0: right), amp·cos(x + phase + s),
+    simplified."""
+    return sympy.simplify(
+        amp * sympy.cos(X + sympy.pi * sympy.Rational(phase + s, 180))
+    )
+
+
 def _counted(roots: list[float]) -> tuple[list[float], sympy.Integer]:
     return [round(r, 2) for r in roots], sympy.Integer(len(roots))
 
@@ -280,4 +406,17 @@ OPS: dict[str, Op] = {
     "difference": lambda left, right: (sympy.nsimplify(left - right),),
     "crossings": lambda fn, a, p, k: _counted(crossings(fn, a, p, k)),
     "tan_asymptotes": lambda s: tuple(sympy.Integer(x) for x in tan_asymptotes(s)),
+    "window_points": lambda wave, lo, hi: (window_points(wave, lo, hi),),
+    "least_greatest": lambda points: least_greatest(points),
+    "wave_zeros": lambda wave, lo, hi: (wave_zeros(wave, lo, hi),),
+    "product_sign": lambda waves, rel, lo, hi: product_sign(waves, rel, lo, hi),
+    "move_across": lambda value: (-value,),  # f + e ≤ 0 ⇔ f ≤ −e
+    "level_solutions": lambda wave, level, lo, hi: (
+        level_solutions(wave, level, lo, hi),
+    ),
+    "wave_at_most": lambda wave, shift, rel, lo, hi: wave_at_most(
+        wave, shift, rel, lo, hi
+    ),
+    "negate_wave": lambda wave: ((wave[0], -wave[1], wave[2], wave[3]),),
+    "shifted_cosine": lambda amp, phase, s: (shifted_cosine(amp, phase, s),),
 }

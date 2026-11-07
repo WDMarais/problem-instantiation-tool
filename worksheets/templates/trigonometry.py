@@ -21,6 +21,8 @@ from content.problems.rform_skills import (
     rform_match_coefficients,
     rform_solve,
 )
+from content.problems.sine_and_shifted_cosine import model as ssc_model
+from content.problems.sine_and_shifted_cosine import sine_and_shifted_cosine
 from content.problems.sine_rule_proof import sine_rule_proof
 from content.problems.sinusoid_and_tan import model as sin_tan_model
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
@@ -764,6 +766,197 @@ SINUSOID_TAN_PARTS = (
     PartSpec("diff", _st_diff, default_marks=1),
     PartSpec("count", _st_count, default_marks=1),
     PartSpec("asymptotes", _st_asymptotes, default_marks=2),
+)
+
+
+# ── a sine and a shifted cosine on [0°; 180°] (2023 Nov P2 Q6) ─────────────────
+
+_WINDOW = r"x \in [0^\circ;\ 180^\circ]"
+
+
+def _deg(x) -> str:
+    return rf"{sympy.latex(x)}^\circ"
+
+
+def _degs(xs) -> str:
+    return r",\ ".join(_deg(x) for x in xs)
+
+
+def _ssc_f(p: dict, var: str = "x", a=None) -> str:
+    a = p["a"] if a is None else a
+    return rf"{_coef_tex(a)}\sin {p['b']}{var}"
+
+
+def _plus_angle(var: str, t) -> str:
+    """``var + t°`` (or − |t|°), t ≠ 0."""
+    return rf"{var} {'+' if t > 0 else '-'} {abs(t)}^\circ"
+
+
+def _ssc_g(p: dict) -> str:
+    return rf"{_coef_tex(p['c'])}\cos({_plus_angle('x', p['theta'])})"
+
+
+def _ivs_tex(ivs, open_: bool) -> str:
+    lb, rb = ("(", ")") if open_ else ("[", "]")
+    return r"\ \cup\ ".join(rf"{lb}{_deg(lo)};\ {_deg(hi)}{rb}" for lo, hi in ivs)
+
+
+def _ssc_graph(p: dict) -> str:
+    xa, ya = p["point_a"]
+    graph = {
+        "curves": [
+            {
+                "id": "f",
+                "func": "sin",
+                "amplitude": p["a"],
+                "period_deg": 360 // p["b"],
+            },
+            {
+                "id": "g",
+                "func": "cos",
+                "amplitude": p["c"],
+                "period_deg": 360,
+                "phase_shift_deg": p["theta"],
+            },
+        ],
+        "x_domain_deg": [0, 180],
+        "points": [{"x": xa, "y": ya, "label": "A"}],
+    }
+    return render_trig_graph(graph, width=500, height=250)
+
+
+@registers(sine_and_shifted_cosine)
+def template_sine_and_shifted_cosine(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 Q6: f = a·sin(bx) and
+    g = c·cos(x + θ) drawn on [0°; 180°], A marked on f where f = −e. 10 of the 12
+    marks are engine-graded; 2's evaluation and 4's equation are hand-marked."""
+    xa, ya = params["point_a"]
+    return ProblemCard(
+        instruction=(
+            rf"The graphs of $f(x) = {_ssc_f(params)}$ and $g(x) = {_ssc_g(params)}$ "
+            rf"are drawn for ${_WINDOW}$. The point $A({_deg(xa)};\ {ya})$ lies on "
+            r"$f$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(SSC_PARTS, sine_and_shifted_cosine, params, detail),
+        graph_svg=_ssc_graph(params),
+    )
+
+
+def _ssc_period(p: dict) -> PartText:
+    res = ssc_model(p).results()
+    return PartText(
+        "Write down the period of $f$.",
+        [
+            rf"\text{{period}} = \frac{{360^\circ}}{{{p['b']}}} "
+            rf"= {res['answer_period']}^\circ"
+        ],
+    )
+
+
+def _ssc_range(p: dict) -> PartText:
+    res = ssc_model(p).results()
+    c, theta = p["c"], p["theta"]
+    lines = [r"\text{the least and greatest values lie at the ends or a turning point}"]
+    for x, y in res["g_points"]:
+        turn = "" if x in (0, 180) else r"\quad\text{(turning point)}"
+        lines.append(
+            rf"g({_deg(x)}) = {_coef_tex(c)}\cos({_deg(x + theta)}) "
+            rf"= {sympy.latex(y)}{turn}"
+        )
+    lines.append(rf"y \in [{sympy.latex(res['g_lo'])};\ {sympy.latex(res['g_hi'])}]")
+    return PartText(
+        rf"Determine the range of $g$ for ${_WINDOW}$.",
+        lines,
+    )
+
+
+def _ssc_prod(p: dict) -> PartText:
+    res = ssc_model(p).results()
+    rel = ">" if p["prod_rel"] == "gt" else "<"
+    same_or_not = "the same sign" if rel == ">" else "opposite signs"
+    return PartText(
+        rf"For which values of $x$, ${_WINDOW}$, is $f(x)\cdot g(x) {rel} 0$?",
+        [
+            rf"f(x) = 0 \text{{ at }} x = {_degs(res['f_zeros'])}",
+            rf"g(x) = 0 \text{{ at }} x = {_degs(res['g_zeros'])}",
+            rf"f(x)\cdot g(x) {rel} 0 \text{{ where }} f \text{{ and }} g "
+            rf"\text{{ have {same_or_not}}}",
+            rf"x \in {_ivs_tex(res['prod_intervals'], open_=True)}",
+        ],
+    )
+
+
+def _plus_const(e: int) -> str:
+    return rf"{'+' if e > 0 else '-'} {abs(e)}"
+
+
+def _ssc_level(p: dict) -> PartText:
+    res = ssc_model(p).results()
+    a, b, e = p["a"], p["b"], p["e"]
+    le = p["level_rel"] == "le"
+    rel = r"\le" if le else r"\ge"
+    # dividing by a flips the inequality when a < 0
+    sin_rel = rel if a > 0 else (r"\ge" if le else r"\le")
+    return PartText(
+        rf"For which values of $x$, ${_WINDOW}$, is $f(x) {_plus_const(e)} {rel} 0$?",
+        [
+            rf"{_ssc_f(p)} {rel} {res['level']} \Rightarrow \sin {b}x {sin_rel} "
+            rf"{sympy.latex(sympy.Rational(res['level'], a))}",
+            rf"f(x) = {res['level']} \text{{ at }} x = {_degs(res['level_xs'])}"
+            r"\quad\text{(A is the first)}",
+            rf"x \in {_ivs_tex(res['level_intervals'], open_=False)}",
+        ],
+    )
+
+
+def _ssc_k(p: dict) -> PartText:
+    res = ssc_model(p).results()
+    a, b, d = p["a"], p["b"], p["d"]
+    ks = res["answer_k"]
+    return PartText(
+        rf"Let $p(x) = -f(x)$. The point $D(k;\ {d})$ lies on $p$. Determine every "
+        rf"value of $k$ with ${_WINDOW.replace('x', 'k')}$.",
+        [
+            rf"p(x) = {_ssc_f(p, a=-a)}",
+            rf"{_ssc_f(p, 'k', a=-a)} = {d} \Rightarrow \sin {b}k "
+            rf"= {sympy.latex(sympy.Rational(d, -a))}",
+            rf"{b}k = {_degs(b * k for k in ks)}",
+            rf"k = {_degs(ks)}",
+        ],
+    )
+
+
+def _ssc_shift(p: dict) -> PartText:
+    res = ssc_model(p).results()
+    s, c, theta = p["shift"], p["c"], p["theta"]
+    way = "left" if s > 0 else "right"
+    inner = _plus_angle(_plus_angle("x", s), theta)
+    total = theta + s
+    moved = (
+        rf"{_coef_tex(c)}\cos x"
+        if total == 0
+        else (rf"{_coef_tex(c)}\cos({_plus_angle('x', total)})")
+    )
+    return PartText(
+        rf"The graph of $g$ is translated ${abs(s)}^\circ$ to the {way} to give $h$. "
+        r"Write $h(x)$ in its simplest form.",
+        [
+            rf"h(x) = g({_plus_angle('x', s)}) = {_coef_tex(c)}\cos({inner})",
+            rf"h(x) = {moved}"
+            + ("" if total == 0 else rf" = {sympy.latex(res['answer_shift'])}"),
+        ],
+    )
+
+
+SSC_PARTS = (
+    PartSpec("period", _ssc_period, default_marks=1, suffix="1"),
+    PartSpec("range", _ssc_range, default_marks=2, suffix="2"),
+    PartSpec("prod", _ssc_prod, default_marks=2, suffix="3.1"),
+    PartSpec("level", _ssc_level, default_marks=2, suffix="3.2"),
+    PartSpec("k", _ssc_k, default_marks=3, suffix="4"),
+    PartSpec("shift", _ssc_shift, default_marks=2, suffix="5"),
 )
 
 
