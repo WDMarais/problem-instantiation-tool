@@ -89,6 +89,30 @@ def test_require_exact_form_rejects_decimal_but_keeps_surds():
     assert _rate(prob, "7.0710678").marks_awarded == 0
 
 
+def test_require_exact_form_rejects_typed_decimals_of_a_fraction():
+    prob = _problem("rat_strict", sympy.Rational(1, 3), {"require_exact_form": True})
+    assert _rate(prob, "1/3").marks_awarded == 1
+    for typed in ("0.33", "0.333", "0.3333333", "0.3333333333333333"):
+        assert _rate(prob, typed).marks_awarded == 0, typed
+
+
+def test_require_exact_form_keeps_a_decimal_that_is_the_fraction():
+    prob = _problem(
+        "rat_strict_quarter", sympy.Rational(-1, 4), {"require_exact_form": True}
+    )
+    assert _rate(prob, "-0.25").marks_awarded == 1
+
+
+def test_require_exact_form_quirk_a_python_float_at_full_precision_passes():
+    # sympy compares a Float to a fraction at the Float's own 53 bits, so the
+    # double nearest 1/3 equals 1/3. Nobody types a Python float; only test code
+    # submits one, so tests hand the grader strings (tests/answer_entry.py).
+    prob = _problem(
+        "rat_strict_float", sympy.Rational(1, 3), {"require_exact_form": True}
+    )
+    assert _rate(prob, 1 / 3).marks_awarded == 1
+
+
 # --- explicit tolerance overrides the generous default ----------------------
 
 

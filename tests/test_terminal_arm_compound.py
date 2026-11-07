@@ -11,6 +11,7 @@ import math
 
 import pytest
 import sympy
+from answer_entry import calc_decimal, exact_at
 
 from content.problems import terminal_arm_compound as module
 from content.problems.terminal_arm_compound import terminal_arm_compound
@@ -105,9 +106,9 @@ def test_exact_answers_score_eight_and_a_decimal_loses_its_part():
         r = _rate(eng.instantiate(terminal_arm_compound.id, seed=seed))
         assert r.marks_awarded == 8 == r.marks_possible, seed
     inst = eng.instantiate(terminal_arm_compound.id, seed=1)
-    # what a calculator gives, to 2 decimals
-    decimal = sympy.Float(round(float(inst.params["answer_compound"]), 2))
-    assert _rate(inst, {"answer_compound": decimal}).marks_awarded == 4
+    assert not exact_at(inst.params["answer_compound"])
+    typed = calc_decimal(inst.params["answer_compound"])
+    assert _rate(inst, {"answer_compound": typed}).marks_awarded == 4
 
 
 def test_a_wrong_sign_on_the_first_ratio_is_followed_through():
