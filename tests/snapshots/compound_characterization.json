@@ -216966,6 +216966,3698 @@
     ]
    }
   },
+  "ratio_double_reduction": {
+   "0": {
+    "canonicals": [
+     "-2*sqrt(14)/9",
+     "-20*sqrt(14)/81",
+     "5/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{5}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 4, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{25}{81} = \\frac{56}{81}",
+        "\\sin\\theta = -\\frac{\\sqrt{56}}{9} = - \\frac{2 \\sqrt{14}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{2 \\sqrt{14}}{9}\\right)\\left(\\frac{5}{9}\\right) = - \\frac{20 \\sqrt{14}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(720^\\circ - \\theta) = \\cos(2(360^\\circ) - \\theta) = \\cos(-\\theta)",
+        "= \\cos\\theta = \\frac{5}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{5}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = -\\frac{\\sqrt{56}}{9} = - \\frac{2 \\sqrt{14}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{2 \\sqrt{14}}{9}\\right)\\left(\\frac{5}{9}\\right) = - \\frac{20 \\sqrt{14}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = \\frac{5}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-20*sqrt(14)/81",
+     "answer_other": "-2*sqrt(14)/9",
+     "answer_reduce": "5/9",
+     "base": 720,
+     "base0": 0,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 4,
+     "red_fn": "cos",
+     "sign": -1,
+     "value": "5/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "-4*sqrt(3)/7",
+     "8*sqrt(3)/49",
+     "-4*sqrt(3)/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{7}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{1}{49} = \\frac{48}{49}",
+        "\\cos\\theta = -\\frac{\\sqrt{48}}{7} = - \\frac{4 \\sqrt{3}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{1}{7}\\right)\\left(- \\frac{4 \\sqrt{3}}{7}\\right) = \\frac{8 \\sqrt{3}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(720^\\circ - \\theta) = \\cos(2(360^\\circ) - \\theta) = \\cos(-\\theta)",
+        "= \\cos\\theta = - \\frac{4 \\sqrt{3}}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{7}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = -\\frac{\\sqrt{48}}{7} = - \\frac{4 \\sqrt{3}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{1}{7}\\right)\\left(- \\frac{4 \\sqrt{3}}{7}\\right) = \\frac{8 \\sqrt{3}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = - \\frac{4 \\sqrt{3}}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "8*sqrt(3)/49",
+     "answer_other": "-4*sqrt(3)/7",
+     "answer_reduce": "-4*sqrt(3)/7",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 3,
+     "red_fn": "cos",
+     "sign": -1,
+     "value": "-1/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "-sqrt(11)/6",
+     "-5*sqrt(11)/18",
+     "-sqrt(11)/6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{5}{6}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{25}{36} = \\frac{11}{36}",
+        "\\cos\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{5}{6}\\right)\\left(- \\frac{\\sqrt{11}}{6}\\right) = - \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(720^\\circ - \\theta) = \\cos(2(360^\\circ) - \\theta) = \\cos(-\\theta)",
+        "= \\cos\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{5}{6}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{5}{6}\\right)\\left(- \\frac{\\sqrt{11}}{6}\\right) = - \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-5*sqrt(11)/18",
+     "answer_other": "-sqrt(11)/6",
+     "answer_reduce": "-sqrt(11)/6",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 2,
+     "red_fn": "cos",
+     "sign": -1,
+     "value": "5/6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "-4*sqrt(2)/9",
+     "56*sqrt(2)/81",
+     "-4*sqrt(2)/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{7}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{49}{81} = \\frac{32}{81}",
+        "\\sin\\theta = -\\frac{\\sqrt{32}}{9} = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{4 \\sqrt{2}}{9}\\right)\\left(- \\frac{7}{9}\\right) = \\frac{56 \\sqrt{2}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(540^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(540^\\circ - \\theta) = \\sin(360^\\circ + 180^\\circ - \\theta) = \\sin(180^\\circ - \\theta)",
+        "= \\sin\\theta = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{7}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = -\\frac{\\sqrt{32}}{9} = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{4 \\sqrt{2}}{9}\\right)\\left(- \\frac{7}{9}\\right) = \\frac{56 \\sqrt{2}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(540^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\sin\\theta = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "56*sqrt(2)/81",
+     "answer_other": "-4*sqrt(2)/9",
+     "answer_reduce": "-4*sqrt(2)/9",
+     "base": 540,
+     "base0": 180,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 3,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "-7/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "-4/5",
+     "-24/25",
+     "-3/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{3}{5}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 4, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}",
+        "\\sin\\theta = - \\frac{4}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{4}{5}\\right)\\left(\\frac{3}{5}\\right) = - \\frac{24}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(630^\\circ - \\theta) = \\sin(360^\\circ + 270^\\circ - \\theta) = \\sin(270^\\circ - \\theta)",
+        "= - \\cos\\theta = - \\frac{3}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{3}{5}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = - \\frac{4}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{4}{5}\\right)\\left(\\frac{3}{5}\\right) = - \\frac{24}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\cos\\theta = - \\frac{3}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-24/25",
+     "answer_other": "-4/5",
+     "answer_reduce": "-3/5",
+     "base": 630,
+     "base0": 270,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 4,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "3/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "sqrt(21)/5",
+     "4*sqrt(21)/25",
+     "-sqrt(21)/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{2}{5}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (0^\\circ;\\ 180^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 1, where } \\sin\\theta > 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{4}{25} = \\frac{21}{25}",
+        "\\sin\\theta = \\frac{\\sqrt{21}}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{\\sqrt{21}}{5}\\right)\\left(\\frac{2}{5}\\right) = \\frac{4 \\sqrt{21}}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(540^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(540^\\circ + \\theta) = \\sin(360^\\circ + 180^\\circ + \\theta) = \\sin(180^\\circ + \\theta)",
+        "= - \\sin\\theta = - \\frac{\\sqrt{21}}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{2}{5}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = \\frac{\\sqrt{21}}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{\\sqrt{21}}{5}\\right)\\left(\\frac{2}{5}\\right) = \\frac{4 \\sqrt{21}}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(540^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = - \\frac{\\sqrt{21}}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "4*sqrt(21)/25",
+     "answer_other": "sqrt(21)/5",
+     "answer_reduce": "-sqrt(21)/5",
+     "base": 540,
+     "base0": 180,
+     "fn": "cos",
+     "hi": 180,
+     "lo": 0,
+     "quad": 1,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "2/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "sqrt(13)/7",
+     "12*sqrt(13)/49",
+     "6/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{6}{7}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (-90^\\circ;\\ 90^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 1, where } \\cos\\theta > 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{36}{49} = \\frac{13}{49}",
+        "\\cos\\theta = \\frac{\\sqrt{13}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{6}{7}\\right)\\left(\\frac{\\sqrt{13}}{7}\\right) = \\frac{12 \\sqrt{13}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(630^\\circ + \\theta) = \\cos(360^\\circ + 270^\\circ + \\theta) = \\cos(270^\\circ + \\theta)",
+        "= \\sin\\theta = \\frac{6}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{6}{7}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = \\frac{\\sqrt{13}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{6}{7}\\right)\\left(\\frac{\\sqrt{13}}{7}\\right) = \\frac{12 \\sqrt{13}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\sin\\theta = \\frac{6}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "12*sqrt(13)/49",
+     "answer_other": "sqrt(13)/7",
+     "answer_reduce": "6/7",
+     "base": 630,
+     "base0": 270,
+     "fn": "sin",
+     "hi": 90,
+     "lo": -90,
+     "quad": 1,
+     "red_fn": "cos",
+     "sign": 1,
+     "value": "6/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "-2*sqrt(2)/3",
+     "-4*sqrt(2)/9",
+     "-2*sqrt(2)/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{1}{3}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{1}{9} = \\frac{8}{9}",
+        "\\cos\\theta = -\\frac{\\sqrt{8}}{3} = - \\frac{2 \\sqrt{2}}{3}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{1}{3}\\right)\\left(- \\frac{2 \\sqrt{2}}{3}\\right) = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(450^\\circ + \\theta) = \\sin(360^\\circ + 90^\\circ + \\theta) = \\sin(90^\\circ + \\theta)",
+        "= \\cos\\theta = - \\frac{2 \\sqrt{2}}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{1}{3}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = -\\frac{\\sqrt{8}}{3} = - \\frac{2 \\sqrt{2}}{3}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{1}{3}\\right)\\left(- \\frac{2 \\sqrt{2}}{3}\\right) = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = - \\frac{2 \\sqrt{2}}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-4*sqrt(2)/9",
+     "answer_other": "-2*sqrt(2)/3",
+     "answer_reduce": "-2*sqrt(2)/3",
+     "base": 450,
+     "base0": 90,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 2,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "1/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "-sqrt(11)/6",
+     "5*sqrt(11)/18",
+     "-sqrt(11)/6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{5}{6}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{25}{36} = \\frac{11}{36}",
+        "\\sin\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{\\sqrt{11}}{6}\\right)\\left(- \\frac{5}{6}\\right) = \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(720^\\circ + \\theta) = \\sin(2(360^\\circ) + \\theta)",
+        "= \\sin\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{5}{6}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{\\sqrt{11}}{6}\\right)\\left(- \\frac{5}{6}\\right) = \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\sin\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "5*sqrt(11)/18",
+     "answer_other": "-sqrt(11)/6",
+     "answer_reduce": "-sqrt(11)/6",
+     "base": 720,
+     "base0": 0,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 3,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "-5/6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "-sqrt(65)/9",
+     "8*sqrt(65)/81",
+     "4/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{4}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{16}{81} = \\frac{65}{81}",
+        "\\sin\\theta = - \\frac{\\sqrt{65}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{\\sqrt{65}}{9}\\right)\\left(- \\frac{4}{9}\\right) = \\frac{8 \\sqrt{65}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(630^\\circ + \\theta) = \\sin(360^\\circ + 270^\\circ + \\theta) = \\sin(270^\\circ + \\theta)",
+        "= - \\cos\\theta = \\frac{4}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{4}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = - \\frac{\\sqrt{65}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{\\sqrt{65}}{9}\\right)\\left(- \\frac{4}{9}\\right) = \\frac{8 \\sqrt{65}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\cos\\theta = \\frac{4}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "8*sqrt(65)/81",
+     "answer_other": "-sqrt(65)/9",
+     "answer_reduce": "4/9",
+     "base": 630,
+     "base0": 270,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 3,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "-4/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "-sqrt(5)/3",
+     "4*sqrt(5)/9",
+     "2/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{2}{3}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{4}{9} = \\frac{5}{9}",
+        "\\cos\\theta = - \\frac{\\sqrt{5}}{3}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{2}{3}\\right)\\left(- \\frac{\\sqrt{5}}{3}\\right) = \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(720^\\circ - \\theta) = \\sin(2(360^\\circ) - \\theta) = \\sin(-\\theta)",
+        "= - \\sin\\theta = \\frac{2}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{2}{3}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = - \\frac{\\sqrt{5}}{3}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{2}{3}\\right)\\left(- \\frac{\\sqrt{5}}{3}\\right) = \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = \\frac{2}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "4*sqrt(5)/9",
+     "answer_other": "-sqrt(5)/3",
+     "answer_reduce": "2/3",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 3,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "-2/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "-4*sqrt(2)/9",
+     "-56*sqrt(2)/81",
+     "-7/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{7}{9}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{49}{81} = \\frac{32}{81}",
+        "\\cos\\theta = -\\frac{\\sqrt{32}}{9} = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{7}{9}\\right)\\left(- \\frac{4 \\sqrt{2}}{9}\\right) = - \\frac{56 \\sqrt{2}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(630^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(630^\\circ - \\theta) = \\cos(360^\\circ + 270^\\circ - \\theta) = \\cos(270^\\circ - \\theta)",
+        "= - \\sin\\theta = - \\frac{7}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{7}{9}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = -\\frac{\\sqrt{32}}{9} = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{7}{9}\\right)\\left(- \\frac{4 \\sqrt{2}}{9}\\right) = - \\frac{56 \\sqrt{2}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(630^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = - \\frac{7}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-56*sqrt(2)/81",
+     "answer_other": "-4*sqrt(2)/9",
+     "answer_reduce": "-7/9",
+     "base": 630,
+     "base0": 270,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 2,
+     "red_fn": "cos",
+     "sign": -1,
+     "value": "7/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "-2*sqrt(2)/3",
+     "4*sqrt(2)/9",
+     "-1/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{3}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{1}{9} = \\frac{8}{9}",
+        "\\cos\\theta = -\\frac{\\sqrt{8}}{3} = - \\frac{2 \\sqrt{2}}{3}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{1}{3}\\right)\\left(- \\frac{2 \\sqrt{2}}{3}\\right) = \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(630^\\circ + \\theta) = \\cos(360^\\circ + 270^\\circ + \\theta) = \\cos(270^\\circ + \\theta)",
+        "= \\sin\\theta = - \\frac{1}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{3}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = -\\frac{\\sqrt{8}}{3} = - \\frac{2 \\sqrt{2}}{3}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{1}{3}\\right)\\left(- \\frac{2 \\sqrt{2}}{3}\\right) = \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\sin\\theta = - \\frac{1}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "4*sqrt(2)/9",
+     "answer_other": "-2*sqrt(2)/3",
+     "answer_reduce": "-1/3",
+     "base": 630,
+     "base0": 270,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 3,
+     "red_fn": "cos",
+     "sign": 1,
+     "value": "-1/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "-2*sqrt(6)/5",
+     "4*sqrt(6)/25",
+     "1/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{5}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{1}{25} = \\frac{24}{25}",
+        "\\cos\\theta = -\\frac{\\sqrt{24}}{5} = - \\frac{2 \\sqrt{6}}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{1}{5}\\right)\\left(- \\frac{2 \\sqrt{6}}{5}\\right) = \\frac{4 \\sqrt{6}}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(720^\\circ - \\theta) = \\sin(2(360^\\circ) - \\theta) = \\sin(-\\theta)",
+        "= - \\sin\\theta = \\frac{1}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{5}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = -\\frac{\\sqrt{24}}{5} = - \\frac{2 \\sqrt{6}}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{1}{5}\\right)\\left(- \\frac{2 \\sqrt{6}}{5}\\right) = \\frac{4 \\sqrt{6}}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = \\frac{1}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "4*sqrt(6)/25",
+     "answer_other": "-2*sqrt(6)/5",
+     "answer_reduce": "1/5",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 3,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "-1/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "sqrt(11)/6",
+     "-5*sqrt(11)/18",
+     "-5/6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{5}{6}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (-90^\\circ;\\ 90^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 4, where } \\cos\\theta > 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{25}{36} = \\frac{11}{36}",
+        "\\cos\\theta = \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{5}{6}\\right)\\left(\\frac{\\sqrt{11}}{6}\\right) = - \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(720^\\circ + \\theta) = \\sin(2(360^\\circ) + \\theta)",
+        "= \\sin\\theta = - \\frac{5}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{5}{6}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{5}{6}\\right)\\left(\\frac{\\sqrt{11}}{6}\\right) = - \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\sin\\theta = - \\frac{5}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-5*sqrt(11)/18",
+     "answer_other": "sqrt(11)/6",
+     "answer_reduce": "-5/6",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 90,
+     "lo": -90,
+     "quad": 4,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "-5/6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "-sqrt(15)/4",
+     "sqrt(15)/8",
+     "sqrt(15)/4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{4}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{1}{16} = \\frac{15}{16}",
+        "\\cos\\theta = - \\frac{\\sqrt{15}}{4}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{1}{4}\\right)\\left(- \\frac{\\sqrt{15}}{4}\\right) = \\frac{\\sqrt{15}}{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(630^\\circ + \\theta) = \\sin(360^\\circ + 270^\\circ + \\theta) = \\sin(270^\\circ + \\theta)",
+        "= - \\cos\\theta = \\frac{\\sqrt{15}}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{4}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = - \\frac{\\sqrt{15}}{4}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{1}{4}\\right)\\left(- \\frac{\\sqrt{15}}{4}\\right) = \\frac{\\sqrt{15}}{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\cos\\theta = \\frac{\\sqrt{15}}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "sqrt(15)/8",
+     "answer_other": "-sqrt(15)/4",
+     "answer_reduce": "sqrt(15)/4",
+     "base": 630,
+     "base0": 270,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 3,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "-1/4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "-4*sqrt(5)/9",
+     "-8*sqrt(5)/81",
+     "1/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{1}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 4, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{1}{81} = \\frac{80}{81}",
+        "\\sin\\theta = -\\frac{\\sqrt{80}}{9} = - \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{4 \\sqrt{5}}{9}\\right)\\left(\\frac{1}{9}\\right) = - \\frac{8 \\sqrt{5}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(720^\\circ - \\theta) = \\cos(2(360^\\circ) - \\theta) = \\cos(-\\theta)",
+        "= \\cos\\theta = \\frac{1}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{1}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = -\\frac{\\sqrt{80}}{9} = - \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{4 \\sqrt{5}}{9}\\right)\\left(\\frac{1}{9}\\right) = - \\frac{8 \\sqrt{5}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = \\frac{1}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-8*sqrt(5)/81",
+     "answer_other": "-4*sqrt(5)/9",
+     "answer_reduce": "1/9",
+     "base": 720,
+     "base0": 0,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 4,
+     "red_fn": "cos",
+     "sign": -1,
+     "value": "1/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "4*sqrt(2)/9",
+     "56*sqrt(2)/81",
+     "-4*sqrt(2)/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{7}{9}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (0^\\circ;\\ 180^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 1, where } \\sin\\theta > 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{49}{81} = \\frac{32}{81}",
+        "\\sin\\theta = \\frac{\\sqrt{32}}{9} = \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{4 \\sqrt{2}}{9}\\right)\\left(\\frac{7}{9}\\right) = \\frac{56 \\sqrt{2}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(540^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(540^\\circ + \\theta) = \\sin(360^\\circ + 180^\\circ + \\theta) = \\sin(180^\\circ + \\theta)",
+        "= - \\sin\\theta = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{7}{9}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = \\frac{\\sqrt{32}}{9} = \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{4 \\sqrt{2}}{9}\\right)\\left(\\frac{7}{9}\\right) = \\frac{56 \\sqrt{2}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(540^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = - \\frac{4 \\sqrt{2}}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "56*sqrt(2)/81",
+     "answer_other": "4*sqrt(2)/9",
+     "answer_reduce": "-4*sqrt(2)/9",
+     "base": 540,
+     "base0": 180,
+     "fn": "cos",
+     "hi": 180,
+     "lo": 0,
+     "quad": 1,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "7/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "-4*sqrt(5)/9",
+     "-8*sqrt(5)/81",
+     "-4*sqrt(5)/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{1}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 4, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{1}{81} = \\frac{80}{81}",
+        "\\sin\\theta = -\\frac{\\sqrt{80}}{9} = - \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{4 \\sqrt{5}}{9}\\right)\\left(\\frac{1}{9}\\right) = - \\frac{8 \\sqrt{5}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(450^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(450^\\circ - \\theta) = \\cos(360^\\circ + 90^\\circ - \\theta) = \\cos(90^\\circ - \\theta)",
+        "= \\sin\\theta = - \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{1}{9}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = -\\frac{\\sqrt{80}}{9} = - \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{4 \\sqrt{5}}{9}\\right)\\left(\\frac{1}{9}\\right) = - \\frac{8 \\sqrt{5}}{81}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(450^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\sin\\theta = - \\frac{4 \\sqrt{5}}{9}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-8*sqrt(5)/81",
+     "answer_other": "-4*sqrt(5)/9",
+     "answer_reduce": "-4*sqrt(5)/9",
+     "base": 450,
+     "base0": 90,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 4,
+     "red_fn": "cos",
+     "sign": -1,
+     "value": "1/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "-sqrt(55)/8",
+     "3*sqrt(55)/32",
+     "-3/8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{3}{8}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 3, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{9}{64} = \\frac{55}{64}",
+        "\\cos\\theta = - \\frac{\\sqrt{55}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{3}{8}\\right)\\left(- \\frac{\\sqrt{55}}{8}\\right) = \\frac{3 \\sqrt{55}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(720^\\circ + \\theta) = \\sin(2(360^\\circ) + \\theta)",
+        "= \\sin\\theta = - \\frac{3}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{3}{8}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = - \\frac{\\sqrt{55}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{3}{8}\\right)\\left(- \\frac{\\sqrt{55}}{8}\\right) = \\frac{3 \\sqrt{55}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\sin\\theta = - \\frac{3}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "3*sqrt(55)/32",
+     "answer_other": "-sqrt(55)/8",
+     "answer_reduce": "-3/8",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 3,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "-3/8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "sqrt(39)/8",
+     "-5*sqrt(39)/32",
+     "-5/8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{5}{8}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (0^\\circ;\\ 180^\\circ) \\text{ and } \\cos\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\sin\\theta > 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{25}{64} = \\frac{39}{64}",
+        "\\sin\\theta = \\frac{\\sqrt{39}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{\\sqrt{39}}{8}\\right)\\left(- \\frac{5}{8}\\right) = - \\frac{5 \\sqrt{39}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(450^\\circ - \\theta) = \\sin(360^\\circ + 90^\\circ - \\theta) = \\sin(90^\\circ - \\theta)",
+        "= \\cos\\theta = - \\frac{5}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{5}{8}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = \\frac{\\sqrt{39}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{\\sqrt{39}}{8}\\right)\\left(- \\frac{5}{8}\\right) = - \\frac{5 \\sqrt{39}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = - \\frac{5}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-5*sqrt(39)/32",
+     "answer_other": "sqrt(39)/8",
+     "answer_reduce": "-5/8",
+     "base": 450,
+     "base0": 90,
+     "fn": "cos",
+     "hi": 180,
+     "lo": 0,
+     "quad": 2,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "-5/8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "-sqrt(55)/8",
+     "-3*sqrt(55)/32",
+     "-3/8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{3}{8}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{9}{64} = \\frac{55}{64}",
+        "\\cos\\theta = - \\frac{\\sqrt{55}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{3}{8}\\right)\\left(- \\frac{\\sqrt{55}}{8}\\right) = - \\frac{3 \\sqrt{55}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(720^\\circ - \\theta) = \\sin(2(360^\\circ) - \\theta) = \\sin(-\\theta)",
+        "= - \\sin\\theta = - \\frac{3}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{3}{8}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = - \\frac{\\sqrt{55}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{3}{8}\\right)\\left(- \\frac{\\sqrt{55}}{8}\\right) = - \\frac{3 \\sqrt{55}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = - \\frac{3}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-3*sqrt(55)/32",
+     "answer_other": "-sqrt(55)/8",
+     "answer_reduce": "-3/8",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 2,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "3/8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "4/5",
+     "24/25",
+     "4/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{3}{5}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (-90^\\circ;\\ 90^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 1, where } \\cos\\theta > 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}",
+        "\\cos\\theta = \\frac{4}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(720^\\circ + \\theta) = \\cos(2(360^\\circ) + \\theta)",
+        "= \\cos\\theta = \\frac{4}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{3}{5}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = \\frac{4}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(720^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = \\frac{4}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "24/25",
+     "answer_other": "4/5",
+     "answer_reduce": "4/5",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 90,
+     "lo": -90,
+     "quad": 1,
+     "red_fn": "cos",
+     "sign": 1,
+     "value": "3/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "2*sqrt(6)/7",
+     "20*sqrt(6)/49",
+     "-5/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{5}{7}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (-90^\\circ;\\ 90^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 1, where } \\cos\\theta > 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{25}{49} = \\frac{24}{49}",
+        "\\cos\\theta = \\frac{\\sqrt{24}}{7} = \\frac{2 \\sqrt{6}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{5}{7}\\right)\\left(\\frac{2 \\sqrt{6}}{7}\\right) = \\frac{20 \\sqrt{6}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos(450^\\circ + \\theta) = \\cos(360^\\circ + 90^\\circ + \\theta) = \\cos(90^\\circ + \\theta)",
+        "= - \\sin\\theta = - \\frac{5}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{5}{7}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = \\frac{\\sqrt{24}}{7} = \\frac{2 \\sqrt{6}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{5}{7}\\right)\\left(\\frac{2 \\sqrt{6}}{7}\\right) = \\frac{20 \\sqrt{6}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = - \\frac{5}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "20*sqrt(6)/49",
+     "answer_other": "2*sqrt(6)/7",
+     "answer_reduce": "-5/7",
+     "base": 450,
+     "base0": 90,
+     "fn": "sin",
+     "hi": 90,
+     "lo": -90,
+     "quad": 1,
+     "red_fn": "cos",
+     "sign": 1,
+     "value": "5/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "2*sqrt(6)/5",
+     "-4*sqrt(6)/25",
+     "2*sqrt(6)/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{5}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (-90^\\circ;\\ 90^\\circ) \\text{ and } \\sin\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 4, where } \\cos\\theta > 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{1}{25} = \\frac{24}{25}",
+        "\\cos\\theta = \\frac{\\sqrt{24}}{5} = \\frac{2 \\sqrt{6}}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{1}{5}\\right)\\left(\\frac{2 \\sqrt{6}}{5}\\right) = - \\frac{4 \\sqrt{6}}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(450^\\circ + \\theta) = \\sin(360^\\circ + 90^\\circ + \\theta) = \\sin(90^\\circ + \\theta)",
+        "= \\cos\\theta = \\frac{2 \\sqrt{6}}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = - \\frac{1}{5}$, where $\\theta \\in (-90^\\circ;\\ 90^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = \\frac{\\sqrt{24}}{5} = \\frac{2 \\sqrt{6}}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{1}{5}\\right)\\left(\\frac{2 \\sqrt{6}}{5}\\right) = - \\frac{4 \\sqrt{6}}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = \\frac{2 \\sqrt{6}}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-4*sqrt(6)/25",
+     "answer_other": "2*sqrt(6)/5",
+     "answer_reduce": "2*sqrt(6)/5",
+     "base": 450,
+     "base0": 90,
+     "fn": "sin",
+     "hi": 90,
+     "lo": -90,
+     "quad": 4,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "-1/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "-sqrt(39)/8",
+     "-5*sqrt(39)/32",
+     "5/8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{5}{8}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (180^\\circ;\\ 360^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 4, where } \\sin\\theta < 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{25}{64} = \\frac{39}{64}",
+        "\\sin\\theta = - \\frac{\\sqrt{39}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(- \\frac{\\sqrt{39}}{8}\\right)\\left(\\frac{5}{8}\\right) = - \\frac{5 \\sqrt{39}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(450^\\circ + \\theta) = \\sin(360^\\circ + 90^\\circ + \\theta) = \\sin(90^\\circ + \\theta)",
+        "= \\cos\\theta = \\frac{5}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{5}{8}$, where $\\theta \\in (180^\\circ;\\ 360^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = - \\frac{\\sqrt{39}}{8}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(- \\frac{\\sqrt{39}}{8}\\right)\\left(\\frac{5}{8}\\right) = - \\frac{5 \\sqrt{39}}{32}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = \\frac{5}{8}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-5*sqrt(39)/32",
+     "answer_other": "-sqrt(39)/8",
+     "answer_reduce": "5/8",
+     "base": 450,
+     "base0": 90,
+     "fn": "cos",
+     "hi": 360,
+     "lo": 180,
+     "quad": 4,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "5/8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "-sqrt(11)/6",
+     "-5*sqrt(11)/18",
+     "-5/6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{5}{6}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{25}{36} = \\frac{11}{36}",
+        "\\cos\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{5}{6}\\right)\\left(- \\frac{\\sqrt{11}}{6}\\right) = - \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(720^\\circ - \\theta) = \\sin(2(360^\\circ) - \\theta) = \\sin(-\\theta)",
+        "= - \\sin\\theta = - \\frac{5}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{5}{6}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = - \\frac{\\sqrt{11}}{6}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{5}{6}\\right)\\left(- \\frac{\\sqrt{11}}{6}\\right) = - \\frac{5 \\sqrt{11}}{18}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(720^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\sin\\theta = - \\frac{5}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-5*sqrt(11)/18",
+     "answer_other": "-sqrt(11)/6",
+     "answer_reduce": "-5/6",
+     "base": 720,
+     "base0": 0,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 2,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "5/6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "sqrt(7)/4",
+     "3*sqrt(7)/8",
+     "-3/4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{3}{4}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (0^\\circ;\\ 180^\\circ) \\text{ and } \\cos\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 1, where } \\sin\\theta > 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{9}{16} = \\frac{7}{16}",
+        "\\sin\\theta = \\frac{\\sqrt{7}}{4}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{\\sqrt{7}}{4}\\right)\\left(\\frac{3}{4}\\right) = \\frac{3 \\sqrt{7}}{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(630^\\circ + \\theta) = \\sin(360^\\circ + 270^\\circ + \\theta) = \\sin(270^\\circ + \\theta)",
+        "= - \\cos\\theta = - \\frac{3}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = \\frac{3}{4}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = \\frac{\\sqrt{7}}{4}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{\\sqrt{7}}{4}\\right)\\left(\\frac{3}{4}\\right) = \\frac{3 \\sqrt{7}}{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(630^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= - \\cos\\theta = - \\frac{3}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "3*sqrt(7)/8",
+     "answer_other": "sqrt(7)/4",
+     "answer_reduce": "-3/4",
+     "base": 630,
+     "base0": 270,
+     "fn": "cos",
+     "hi": 180,
+     "lo": 0,
+     "quad": 1,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "3/4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "-3/5",
+     "-24/25",
+     "-3/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{4}{5}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (90^\\circ;\\ 270^\\circ) \\text{ and } \\sin\\theta > 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\cos\\theta < 0",
+        "\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{16}{25} = \\frac{9}{25}",
+        "\\cos\\theta = - \\frac{3}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{4}{5}\\right)\\left(- \\frac{3}{5}\\right) = - \\frac{24}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(450^\\circ + \\theta) = \\sin(360^\\circ + 90^\\circ + \\theta) = \\sin(90^\\circ + \\theta)",
+        "= \\cos\\theta = - \\frac{3}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\sin\\theta = \\frac{4}{5}$, where $\\theta \\in (90^\\circ;\\ 270^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\cos\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\cos\\theta = - \\frac{3}{5}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{4}{5}\\right)\\left(- \\frac{3}{5}\\right) = - \\frac{24}{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ + \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = - \\frac{3}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-24/25",
+     "answer_other": "-3/5",
+     "answer_reduce": "-3/5",
+     "base": 450,
+     "base0": 90,
+     "fn": "sin",
+     "hi": 270,
+     "lo": 90,
+     "quad": 2,
+     "red_fn": "sin",
+     "sign": 1,
+     "value": "4/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "2*sqrt(10)/7",
+     "-12*sqrt(10)/49",
+     "-3/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{3}{7}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\theta \\in (0^\\circ;\\ 180^\\circ) \\text{ and } \\cos\\theta < 0, \\text{ so } \\theta \\text{ is in quadrant 2, where } \\sin\\theta > 0",
+        "\\sin^2\\theta = 1 - \\cos^2\\theta = 1 - \\frac{9}{49} = \\frac{40}{49}",
+        "\\sin\\theta = \\frac{\\sqrt{40}}{7} = \\frac{2 \\sqrt{10}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta",
+        "= 2\\left(\\frac{2 \\sqrt{10}}{7}\\right)\\left(- \\frac{3}{7}\\right) = - \\frac{12 \\sqrt{10}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin(450^\\circ - \\theta) = \\sin(360^\\circ + 90^\\circ - \\theta) = \\sin(90^\\circ - \\theta)",
+        "= \\cos\\theta = - \\frac{3}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "Given: $\\cos\\theta = - \\frac{3}{7}$, where $\\theta \\in (0^\\circ;\\ 180^\\circ)$. Without using a calculator, determine the value of each of the following.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "\\sin\\theta = \\frac{\\sqrt{40}}{7} = \\frac{2 \\sqrt{10}}{7}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin 2\\theta$",
+       "marks": 3,
+       "memo_steps": [
+        "= 2\\left(\\frac{2 \\sqrt{10}}{7}\\right)\\left(- \\frac{3}{7}\\right) = - \\frac{12 \\sqrt{10}}{49}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "$\\sin(450^\\circ - \\theta)$",
+       "marks": 3,
+       "memo_steps": [
+        "= \\cos\\theta = - \\frac{3}{7}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_double": "-12*sqrt(10)/49",
+     "answer_other": "2*sqrt(10)/7",
+     "answer_reduce": "-3/7",
+     "base": 450,
+     "base0": 90,
+     "fn": "cos",
+     "hi": 180,
+     "lo": 0,
+     "quad": 2,
+     "red_fn": "sin",
+     "sign": -1,
+     "value": "-3/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_other",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_double",
+      "require_exact_form": true
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "answer_reduce",
+      "require_exact_form": true
+     }
+    ]
+   }
+  },
   "reduce_to_compound_ratio": {
    "0": {
     "canonicals": [

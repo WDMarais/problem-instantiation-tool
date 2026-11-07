@@ -579,8 +579,9 @@ def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
         ("4.4", 3, 2),
         ("4.5", 4, 2),
         ("4.6", 4, 2),
-        # no 5.1.3: the card's version is thinner than the source's marks, so the
-        # hand marks would be hollow
+        ("5.1.1", 3, 3),
+        ("5.1.2", 3, 3),
+        ("5.1.3", 3, 3),
         ("5.2.1", 4, None),
         ("5.2.3", 2, 2),
         ("5.3.1", 3, None),
@@ -599,11 +600,12 @@ def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
     # The triage classed 3 of 150 as fitting as-is; 2024 P2 reached 63. Q4 whole
     # (2026-11-02) took it from 53/31, Q2 whole (grouped_absent) to 69/39, and Q1
     # whole (regression_spread, 2026-11-06) to 70/40, and Q6 whole
-    # (sine_and_shifted_cosine, 2026-11-07) to 77/45.
+    # (sine_and_shifted_cosine, 2026-11-07) to 77/45, and Q5.1 whole
+    # (ratio_double_reduction, 2026-11-07) to 86/54.
     rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 77
-    assert sum(rs.auto_marks or 0 for rs in asked) == 45
+    assert sum(rs.slot.marks for rs in asked) == 86
+    assert sum(rs.auto_marks or 0 for rs in asked) == 54
 
 
 def test_draft_papers_stay_off_the_demo_site():

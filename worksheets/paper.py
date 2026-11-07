@@ -2737,11 +2737,21 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("translate", 4, "6"),
             ),
         ),
-        # Question 5.1 is out. trig_given_ratio's reduction part would stand in for
-        # 5.1.3, but some of its draws (cos(−θ) with cos θ given) ask nothing the
-        # stem has not stated, and the source's 3 marks pay for a two-stage
-        # reduction (450° − β). 5.1.1 wants a surd cosine from a given sine and
-        # 5.1.2 a double angle, neither of which the card has.
+        # Question 5.1 whole — ratio_double_reduction: sin θ or cos θ given on an
+        # interval of two quadrants; the other ratio (a surd as a rule, as the
+        # source's), sin 2θ, and a ratio of an angle past 360°, all engine-graded
+        # on the exact value.
+        PaperSlot(
+            "5.1",
+            9,
+            "one ratio — the other ratio, sin 2θ, a reduction past 360°",
+            problem_id="ratio_double_reduction",
+            parts=(
+                PartPick("other", 3, "1"),
+                PartPick("double", 3, "2"),
+                PartPick("reduce", 3, "3"),
+            ),
+        ),
         #
         # 5.2.1 — prove an identity (hand-marked static pool). STAND-IN (given):
         # the pool's identities, not the source's.
