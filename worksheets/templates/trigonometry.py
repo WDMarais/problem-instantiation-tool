@@ -22,12 +22,18 @@ from content.problems.rform_skills import (
     rform_solve,
 )
 from content.problems.sine_rule_proof import sine_rule_proof
+from content.problems.sinusoid_and_tan import model as sin_tan_model
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
 from content.problems.trig_3d_tower import problem as trig_3d_tower
 from content.problems.trig_given_ratio import trig_given_ratio
+from content.problems.trig_graph_analysis import model as graph_analysis_model
 from content.problems.trig_graph_analysis import trig_graph_analysis
 from content.problems.trig_graph_properties import (
+    amplitude_model,
+    decreasing_model,
+    range_model,
+    solve_model,
     trig_graph_amplitude,
     trig_graph_decreasing,
     trig_graph_range,
@@ -54,7 +60,8 @@ from worksheets.templates._format import _dp2tex
 
 @registers(trig_graph_amplitude)
 def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
-    a, b = params["a"], params["b"]
+    res = amplitude_model(params).results()
+    a, b = res["answer_a"], res["answer_b"]
     svg = render_trig_graph(params["graph"])
     return ProblemCard(
         instruction="From the graph, state the values of a and b.",
@@ -69,7 +76,8 @@ def template_trig_graph_range(params: dict, **_) -> ProblemCard:
     fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
     expr, inner = params["expr_latex"], params["inner_latex"]
     theta = params["theta"]
-    mn, mx = int(params["answer_min"]), int(params["answer_max"])
+    res = range_model(params).results()
+    mn, mx = int(res["answer_min"]), int(res["answer_max"])
     period_deg = 360 // n
     graph = {
         "curves": [
@@ -104,7 +112,8 @@ def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
     fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
     expr = params["expr_latex"]
     dl, du = params["domain_lower"], params["domain_upper"]
-    lo, hi = int(params["answer_lower"]), int(params["answer_upper"])
+    res = decreasing_model(params).results()
+    lo, hi = int(res["answer_lower"]), int(res["answer_upper"])
     period_deg = 360 // n
     graph = {
         "curves": [
@@ -144,13 +153,11 @@ def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
 @registers(trig_graph_solve)
 def template_trig_graph_solve(params: dict, **_) -> ProblemCard:
     a, b, n, k = params["a"], params["b"], params["n"], params["k"]
-    x1, x2 = params["answer_x1"], params["answer_x2"]
+    res = solve_model(params).results()
+    x1, x2 = res["answer_x1"], res["answer_x2"]
     period = params["period"]
-    R_sym = sympy.sqrt(a**2 + b**2)
-    R_latex = sympy.latex(R_sym)
-    R_val = float(R_sym)
-    phi = math.degrees(math.atan2(b, a))
-    alpha = math.degrees(math.asin(k / R_val))
+    R_latex = sympy.latex(res["R"])
+    phi, alpha = res["phi"], res["alpha"]
     np = "" if n == 1 else str(n)  # prefix for nx in the argument
     a_str = "" if a == 1 else str(a)
     b_str = "" if b == 1 else str(b)
@@ -418,6 +425,8 @@ class _TrigGraphValues:
     q: int
     b: int  # g(x) = sin(bx)
     bx: str  # g's argument as printed, "x" / "bx"
+    period: int  # g's period, 360°/b
+    level: sympy.Rational  # f ≤ 0 ⇔ cos x against this level, −q/a
     shift: int  # h is g shifted this many degrees to the right
     f_latex: str
     g_latex: str
@@ -430,11 +439,14 @@ class _TrigGraphValues:
 
 def _trig_graph_values(params: dict) -> _TrigGraphValues:
     b = params["b"]
+    res = graph_analysis_model(params).results()
     return _TrigGraphValues(
         a=params["a"],
         q=params["q"],
         b=b,
         bx="x" if b == 1 else f"{b}x",
+        period=int(res["answer_period"]),
+        level=res["level"],
         shift=params["shift_deg"],
         f_latex=params["f_latex"],
         g_latex=params["g_latex"],
@@ -457,7 +469,7 @@ def _trig_graph_period(v: _TrigGraphValues) -> PartText:
     b = v.b
     return PartText(
         r"Write down the period of $g$.",
-        [rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {360 // b}^\circ"],
+        [rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {v.period}^\circ"],
     )
 
 
@@ -491,7 +503,7 @@ def _trig_graph_prod_negative(v: _TrigGraphValues) -> PartText:
 
 def _trig_graph_f_le_0(v: _TrigGraphValues) -> PartText:
     a = v.a
-    c_l = sympy.latex(sympy.Rational(-v.q, a))
+    c_l = sympy.latex(v.level)
     # a·cos x ≤ −q; dividing by a flips it when a < 0
     cos_rel = r"\le" if a > 0 else r"\ge"
     return PartText(
@@ -623,6 +635,7 @@ class _SinTanValues:
 
 
 def _sinusoid_tan_values(params: dict) -> _SinTanValues:
+    res = sin_tan_model(params).results()
     return _SinTanValues(
         fn=params["fn"],
         a=params["a"],
@@ -633,14 +646,14 @@ def _sinusoid_tan_values(params: dict) -> _SinTanValues:
         shift=params["shift"],
         f_latex=params["f_latex"],
         g_latex=params["g_latex"],
-        deriv_intervals=params["deriv_intervals"],
-        turning_points=params["turning_points"],
-        roots=params["roots"],
-        g_x0=params["g_x0"],
-        f_x0=params["f_x0"],
-        diff=params["answer_diff"],
-        count=int(params["answer_count"]),
-        asym=(int(params["answer_asym_1"]), int(params["answer_asym_2"])),
+        deriv_intervals=res["deriv_intervals"],
+        turning_points=res["turning_points"],
+        roots=res["roots"],
+        g_x0=res["g_x0"],
+        f_x0=res["f_x0"],
+        diff=res["answer_diff"],
+        count=int(res["answer_count"]),
+        asym=(int(res["answer_asym_1"]), int(res["answer_asym_2"])),
     )
 
 

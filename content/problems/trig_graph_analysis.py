@@ -26,14 +26,13 @@ marks are engine-graded.
 
 from __future__ import annotations
 
-import math
 import random
 
 import sympy
 
+from content.steps import trig_graphs as tg
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
-
-_X = sympy.Symbol("x", real=True)
 
 # (|a|, q) with −q/a ∈ {−½, 0, ½} for either sign of a, so f ≤ 0 has a nice
 # boundary angle
@@ -41,8 +40,6 @@ _FQ = ((2, 1), (4, 2), (2, -1), (4, -2), (2, 0), (3, 0), (4, 0))
 _B = (1, 2, 3)
 # right-shift options per b: multiples of 90°/b, so sin(b(x − s°)) is a single ±sin/±cos
 _SHIFT = {1: (90, 180, 270), 2: (45, 90, 135), 3: (30, 60, 90)}
-# cos x = c at the boundary angle B (0° ≤ B ≤ 180°)
-_BOUNDARY = {sympy.Rational(-1, 2): 120, sympy.Integer(0): 90, sympy.Rational(1, 2): 60}
 
 
 def _f_latex(a: int, q: int) -> str:
@@ -66,17 +63,8 @@ def _iv_latex(lo, hi, lo_open: bool, hi_open: bool, *, degrees: bool) -> str:
     return rf"{lb}{lo}{deg};\ {hi}{deg}{rb}"
 
 
-def _where_positive(fn, zeros: set[int]) -> list[tuple[int, int]]:
-    """The open intervals of [−180°; 180°] on which ``fn`` (of x in degrees) is
-    positive, given every zero of ``fn`` there — the domain's ends included, since
-    a sign change can only happen at a zero."""
-    cuts = sorted(zeros | {-180, 180})
-    return [(lo, hi) for lo, hi in zip(cuts, cuts[1:]) if fn((lo + hi) / 2) > 0]
-
-
-def _open_union(ivs: list[tuple[int, int]]) -> tuple[sympy.Set, str]:
-    s = sympy.Union(*(sympy.Interval.open(lo, hi) for lo, hi in ivs))
-    return s, r"\ \cup\ ".join(
+def _open_union_latex(ivs) -> str:
+    return r"\ \cup\ ".join(
         _iv_latex(lo, hi, True, True, degrees=True) for lo, hi in ivs
     )
 
@@ -88,49 +76,35 @@ def _gen(rng: random.Random) -> dict:
     # have no solution
     a = abs_a * (rng.choice((1, -1)) if b != 1 else 1)
     s = rng.choice(_SHIFT[b])
-    c = sympy.Rational(-q, a)  # the cos level for f ≤ 0
-    boundary = _BOUNDARY[c]
-
-    def sin_deg(x):
-        return math.sin(math.radians(x))
-
-    # every zero of sin x and of sin(bx) on the domain: multiples of 180°/b
-    sin_zeros = {-180, 0, 180}
-    sinb_zeros = {k * 180 // b for k in range(-b, b + 1)}
+    # the cos level −q/a for f ≤ 0, and the angle B in [0°; 180°] with cos B = it
+    boundary = tg.special_angle(tg.cos_level(a, q))
 
     # 7.1 range of f — an interval of f's values, so no degree sign on its ends
-    range_set = sympy.Interval(q - abs_a, q + abs_a)
-    range_latex = _iv_latex(q - abs_a, q + abs_a, False, False, degrees=False)
+    lo, hi = tg.range_bounds(a, q)
+    range_set = sympy.Interval(lo, hi)
+    range_latex = _iv_latex(lo, hi, False, False, degrees=False)
 
     # 7.3 f increasing: f′ = −a sin x > 0
-    incr_set, incr_latex = _open_union(
-        _where_positive(lambda x: -a * sin_deg(x), sin_zeros)
-    )
+    incr_ivs, incr_set = tg.sine_product_positive(-a, (1,))
+    incr_latex = _open_union_latex(incr_ivs)
 
     # 7.4.1 g·f′ < 0 ⇔ a·sin(bx)·sin x > 0  (f′ = −a sin x)
-    prod_set, prod_latex = _open_union(
-        _where_positive(
-            lambda x: a * sin_deg(b * x) * sin_deg(x), sin_zeros | sinb_zeros
-        )
-    )
+    prod_ivs, prod_set = tg.sine_product_positive(a, (b, 1))
+    prod_latex = _open_union_latex(prod_ivs)
 
     # 7.4.2 f ≤ 0 ⇔ a·cos x ≤ −q: cos x ≤ c when a > 0, cos x ≥ c when a < 0
+    fneg_set = tg.cos_at_most_zero(a, boundary)
     if a > 0:
-        fneg_set = sympy.Union(
-            sympy.Interval(-180, -boundary), sympy.Interval(boundary, 180)
-        )
         fneg_latex = (
             _iv_latex(-180, -boundary, False, False, degrees=True)
             + r"\ \cup\ "
             + _iv_latex(boundary, 180, False, False, degrees=True)
         )
     else:
-        fneg_set = sympy.Interval(-boundary, boundary)
         fneg_latex = _iv_latex(-boundary, boundary, False, False, degrees=True)
 
     # 7.5 shift g right by s°: h = sin(b(x − s°)) → a single ±sin/±cos
-    shift_rad = sympy.pi * sympy.Rational(s, 180)
-    shift_expr = sympy.simplify(sympy.sin(b * _X - b * shift_rad))
+    shift_expr = tg.shifted_sine(b, s)
 
     return {
         "a": a,
@@ -204,6 +178,103 @@ trig_graph_analysis = Problem(
         marks=10,
     ),
 )
+
+
+OPS = tg.OPS
+
+
+def model(p: dict) -> ProblemModel:
+    """f = a cos x + q and g = sin(bx) on [−180°; 180°]: the range of f, the period
+    of g, where f′ = −a sin x > 0, where g·f′ < 0 (a·sin(bx)·sin x > 0), where
+    f ≤ 0 (cos x against −q/a), and g shifted s° right."""
+    a, q, b = p["a"], p["q"], p["b"]
+    lo, hi = tg.range_bounds(a, q)
+    incr_ivs, _ = tg.sine_product_positive(-a, (1,))
+    prod_ivs, _ = tg.sine_product_positive(a, (b, 1))
+    return ProblemModel(
+        problem_id=trig_graph_analysis.id,
+        givens={"a": a, "q": q, "b": b, "s": p["shift_deg"]},
+        asks=(
+            Ask(
+                "range",
+                (
+                    Move(
+                        "range_bounds",
+                        {"a": "a", "q": "q"},
+                        {"range_lo": lo, "range_hi": hi},
+                    ),
+                    Move(
+                        "closed_interval",
+                        {"lo": "range_lo", "hi": "range_hi"},
+                        {"answer_range": p["answer_range"]},
+                    ),
+                ),
+                answers=("answer_range",),
+            ),
+            Ask(
+                "period",
+                (Move("period", {"n": "b"}, {"answer_period": p["answer_period"]}),),
+                answers=("answer_period",),
+            ),
+            Ask(
+                "increasing",
+                (
+                    Move("cos_derivative", {"a": "a"}, {"fprime_coeff": -a}),
+                    Move(
+                        "sine_product_positive",
+                        {"coeff": "fprime_coeff", "freqs": (1,)},
+                        {
+                            "incr_intervals": incr_ivs,
+                            "answer_increasing": p["answer_increasing"],
+                        },
+                    ),
+                ),
+                answers=("answer_increasing",),
+            ),
+            Ask(
+                "prod_negative",
+                (
+                    Move(
+                        "sine_product_positive",
+                        {"coeff": "a", "freqs": (b, 1)},
+                        {
+                            "prod_intervals": prod_ivs,
+                            "answer_prod_negative": p["answer_prod_negative"],
+                        },
+                    ),
+                ),
+                answers=("answer_prod_negative",),
+            ),
+            Ask(
+                "f_le_0",
+                (
+                    Move(
+                        "cos_level",
+                        {"a": "a", "q": "q"},
+                        {"level": tg.cos_level(a, q)},
+                    ),
+                    Move("special_angle", {"c": "level"}, {"boundary": p["boundary"]}),
+                    Move(
+                        "cos_at_most_zero",
+                        {"a": "a", "boundary": "boundary"},
+                        {"answer_f_nonpositive": p["answer_f_nonpositive"]},
+                    ),
+                ),
+                answers=("answer_f_nonpositive",),
+            ),
+            Ask(
+                "shift",
+                (
+                    Move(
+                        "shifted_sine",
+                        {"b": "b", "s": "s"},
+                        {"answer_shift": p["answer_shift"]},
+                    ),
+                ),
+                answers=("answer_shift",),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":
