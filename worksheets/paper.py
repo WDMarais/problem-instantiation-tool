@@ -2048,6 +2048,19 @@ _NOV2024_P2 = PaperSpec(
             "prove a compound-angle identity (hand-marked — outside the variable set)",
             static=_COMPOUND_ANGLE_IDENTITY_PROOFS,
         ),
+        # Question 6.3 whole — double_angle_extreme: g(x) a double angle in
+        # disguise; its maximum or minimum value, then the smallest x in the
+        # interval where g takes it. All 4 marks engine-graded.
+        PaperSlot(
+            "6.3",
+            4,
+            "a double angle in disguise — its max or min, and the smallest x for it",
+            problem_id="double_angle_extreme",
+            parts=(
+                PartPick("value", 3, "1"),
+                PartPick("x", 1, "2"),
+            ),
+        ),
         # Question 7 whole — tan_and_double_angle: f = t·tan x on [−180°; 180°], its
         # asymptote and sign on a half of the domain, g = 1 ± cos 2x's period and
         # sketch, and the general solution of an equation the double-angle

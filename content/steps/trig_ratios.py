@@ -90,6 +90,33 @@ def compound(fn: str, op: int, sa, ca, sb, cb) -> sympy.Expr:
     return sympy.nsimplify(ca * cb - op * sa * sb)
 
 
+def double_angle_form(form: str, c: int, k: int) -> tuple:
+    """(amplitude, ratio of 2x) of a double angle printed in disguise:
+    (c − 2c·sin²x)/k and (2c·cos²x − c)/k are (c/k)·cos 2x, (2c·sin x·cos x)/k is
+    (c/k)·sin 2x."""
+    fn2 = "sin" if form == "sin_cos" else "cos"
+    return sympy.Rational(c, k), fn2
+
+
+def extreme_value(amp, which: str) -> sympy.Expr:
+    """The maximum (|amp|) or minimum (−|amp|) of amp·sin 2x or amp·cos 2x."""
+    return abs(amp) if which == "max" else -abs(amp)
+
+
+def extreme_x(fn2: str, amp, which: str, lo: int, lo_open: bool) -> int:
+    """The smallest x from lo (open or closed) where amp·fn2(2x) takes its max or
+    min: there fn2(2x) is +1 or −1, so 2x is one angle plus whole turns, and x
+    repeats every 180°."""
+    top = (which == "max") == (amp > 0)  # fn2(2x) = +1, else −1
+    first = {("cos", True): 0, ("cos", False): 90, ("sin", True): 45}.get(
+        (fn2, top), 135
+    )
+    x = first
+    while x < lo or (lo_open and x == lo):
+        x += 180
+    return x
+
+
 OPS = {
     "quadrant": lambda fn, value, lo, hi: (quadrant(fn, value, lo, hi),),
     "other_ratio": lambda fn, value, quad: (other_ratio(fn, value, quad),),
@@ -101,5 +128,10 @@ OPS = {
     "compound": lambda fn, op, sa, ca, sb, cb: (compound(fn, op, sa, ca, sb, cb),),
     "reduce_quarter": lambda fn, base, sign, s, c: (
         reduce_quarter(fn, base, sign, s, c),
+    ),
+    "double_angle_form": lambda form, c, k: double_angle_form(form, c, k),
+    "extreme_value": lambda amp, which: (extreme_value(amp, which),),
+    "extreme_x": lambda fn2, amp, which, lo, lo_open: (
+        extreme_x(fn2, amp, which, lo, lo_open),
     ),
 }
