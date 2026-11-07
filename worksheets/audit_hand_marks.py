@@ -232,6 +232,16 @@ _REVIEWED: dict[str, Verdict] = {
         hollow=False,
         work="expansion, both special values, sin θ from the quadrant, simplify",
     ),
+    "2024_nov_p2 7.3.2": Verdict(
+        hollow=False,
+        work="draw 1 ± cos 2x with its turning points on the axis and at 2; the "
+        "memo lists what must appear, the drawing earns the marks",
+    ),
+    "2024_nov_p2 7.4": Verdict(
+        hollow=False,
+        work="divide by cos x for t·tan x, the double-angle identity for g, read "
+        "the meeting points off both graphs, then the general solution",
+    ),
     "2023_nov_p2 4.1": Verdict(
         hollow=False,
         work="substitute y_D into the circle for p = ±…, then reject one root by "

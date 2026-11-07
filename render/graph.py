@@ -127,7 +127,8 @@ def trig_scene(
     """Translate a trig graph encoding into a ``CartesianScene``. A ``"tan"``
     curve (``period_deg`` sets its angle as for sin, so 360 for tan x, whose
     branches then repeat every 180°) is drawn branch by branch; it does not
-    stretch the window, and ``"asymptotes": True`` dashes its asymptotes in. An
+    stretch the window (an optional ``"y_extent": [lo, hi]`` does, and ticks its
+    ends), and ``"asymptotes": True`` dashes its asymptotes in. An
     optional ``"points"`` list marks named points ({"x", "y", "label"}) as dots."""
     curves = graph["curves"]
     x_min = float(graph["x_domain_deg"][0])
@@ -146,6 +147,9 @@ def trig_scene(
         y_extremes.append(k_line)
     if range_band is not None:
         y_extremes += list(range_band)
+    # a tan curve does not stretch the window; "y_extent" sets it by hand
+    y_extent = [float(y) for y in graph.get("y_extent", ())]
+    y_extremes += y_extent
     span = max(max(y_extremes) - min(y_extremes), 1.0)
     pad = span * 0.18
     y_max, y_min = max(y_extremes) + pad, min(y_extremes) - pad
@@ -175,6 +179,7 @@ def trig_scene(
         y_tick_set.add(k_line)
     if range_band is not None:
         y_tick_set.update(range_band)
+    y_tick_set.update(y_extent)
     y_ticks = sorted(v for v in y_tick_set if y_min <= v <= y_max)
 
     # ── items: bands (under) → k-line → curves → curve labels (over) ──
