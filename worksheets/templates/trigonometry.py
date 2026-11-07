@@ -26,6 +26,9 @@ from content.problems.sine_and_shifted_cosine import sine_and_shifted_cosine
 from content.problems.sine_rule_proof import sine_rule_proof
 from content.problems.sinusoid_and_tan import model as sin_tan_model
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
+from content.problems.tan_and_double_angle import HALVES as TAD_HALVES
+from content.problems.tan_and_double_angle import model as tad_model
+from content.problems.tan_and_double_angle import tan_and_double_angle
 from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
 from content.problems.trig_3d_tower import problem as trig_3d_tower
 from content.problems.trig_given_ratio import trig_given_ratio
@@ -957,6 +960,181 @@ SSC_PARTS = (
     PartSpec("level", _ssc_level, default_marks=2, suffix="3.2"),
     PartSpec("k", _ssc_k, default_marks=3, suffix="4"),
     PartSpec("shift", _ssc_shift, default_marks=2, suffix="5"),
+)
+
+# ── tan x and 1 ± cos 2x (2024 Nov P2 Q7) ──────────────────────────────────────
+
+
+def _half_tex(half: str) -> str:
+    lo, hi = TAD_HALVES[half]
+    return rf"x \in [{lo}^\circ;\ {hi}^\circ]"
+
+
+def _tad_f(p: dict) -> str:
+    return rf"{_coef_tex(p['t'])}\tan x"
+
+
+def _tad_g(p: dict) -> str:
+    return rf"1 {'+' if p['g_sign'] > 0 else '-'} \cos 2x"
+
+
+def _set_tex(s) -> str:
+    """A union of points and intervals as the memo writes it: x = −180° or
+    x ∈ (−90°; 0°]."""
+    parts = s.args if isinstance(s, sympy.Union) else (s,)
+    out = []
+    for piece in sorted(parts, key=lambda q: float(q.inf)):
+        if isinstance(piece, sympy.FiniteSet):
+            out += [rf"x = {_deg(x)}" for x in sorted(piece)]
+        else:
+            lb = "(" if piece.left_open else "["
+            rb = ")" if piece.right_open else "]"
+            out.append(rf"x \in {lb}{_deg(piece.start)};\ {_deg(piece.end)}{rb}")
+    return r" \text{ or } ".join(out)
+
+
+def _tad_graph(p: dict, with_g: bool = False) -> str:
+    curves = [
+        {
+            "id": "f",
+            "func": "tan",
+            "amplitude": p["t"],
+            "period_deg": 360,
+            "asymptotes": True,
+        }
+    ]
+    if with_g:
+        curves.append(
+            {
+                "id": "g",
+                "func": "cos",
+                "amplitude": p["g_sign"],
+                "period_deg": 180,
+                "offset": 1,
+            }
+        )
+    # tan alone sets no y-window; both graphs share one that holds g's 0 to 2
+    graph = {"curves": curves, "x_domain_deg": [-180, 180], "y_extent": [-2, 2]}
+    return render_trig_graph(graph, width=500, height=280)
+
+
+@registers(tan_and_double_angle)
+def template_tan_and_double_angle(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2024 Nov P2 Q7: f = t·tan x drawn on
+    [−180°; 180°], then g = 1 ± cos 2x. 4 of the 11 marks are engine-graded; the
+    sketch of g and the general solution are hand-marked."""
+    return ProblemCard(
+        instruction=(
+            rf"The graph of $f(x) = {_tad_f(params)}$ is drawn for ${_DOMAIN}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(TAD_PARTS, tan_and_double_angle, params, detail),
+        graph_svg=_tad_graph(params),
+    )
+
+
+def _tad_asymptote(p: dict) -> PartText:
+    res = tad_model(p).results()
+    return PartText(
+        "Write down the equation of the asymptote of $f$ for "
+        rf"${_half_tex(p['asym_half'])}$.",
+        [
+            r"\tan x \text{ is undefined where } \cos x = 0:\ "
+            r"x = 90^\circ + k \cdot 180^\circ",
+            rf"x = {_deg(res['answer_asymptote'])}",
+        ],
+    )
+
+
+def _tad_sign(p: dict) -> PartText:
+    res = tad_model(p).results()
+    lo, hi = TAD_HALVES[p["sign_half"]]
+    rel = r"\le" if p["sign_rel"] == "le" else r"\ge"
+    asym = 90 if lo == 0 else -90
+    zeros = [x for x in (-180, 0, 180) if lo <= x <= hi]
+    return PartText(
+        rf"For which values of $x$, ${_half_tex(p['sign_half'])}$, is "
+        rf"$f(x) {rel} 0$?",
+        [
+            rf"f(x) = 0 \text{{ at }} x = {_degs(zeros)}; "
+            rf"\text{{ asymptote at }} x = {_deg(asym)}",
+            rf"f(x) {rel} 0 \text{{ where the graph is on or "
+            rf"{'below' if p['sign_rel'] == 'le' else 'above'} the }} x\text{{-axis}}",
+            _set_tex(res["answer_sign"]),
+        ],
+    )
+
+
+def _tad_period(p: dict) -> PartText:
+    res = tad_model(p).results()
+    return PartText(
+        rf"Given $g(x) = {_tad_g(p)}$. Write down the period of $g$.",
+        [rf"\text{{period}} = \frac{{360^\circ}}{{2}} = {res['answer_period']}^\circ"],
+    )
+
+
+def _points_tex(xs, y: int) -> str:
+    return ",\\ ".join(rf"({x}^\circ;\ {y})" for x in xs)
+
+
+def _tad_sketch(p: dict) -> PartText:
+    up = p["g_sign"] > 0
+    tops, bottoms = ((-180, 0, 180), (-90, 90)) if up else ((-90, 90), (-180, 0, 180))
+    return PartText(
+        rf"On the same set of axes, draw the graph of $g(x) = {_tad_g(p)}$ for "
+        rf"${_DOMAIN}$. Show the intercepts and the turning points.",
+        [
+            rf"\text{{maxima }} {_points_tex(tops, 2)}",
+            rf"\text{{minima on the }} x\text{{-axis }} {_points_tex(bottoms, 0)}",
+            rf"y\text{{-intercept }} (0;\ {2 if up else 0})",
+        ],
+        memo_svg=_tad_graph(p, with_g=True),
+    )
+
+
+def _tad_general(p: dict) -> PartText:
+    t, up = p["t"], p["g_sign"] > 0
+    sin_term = rf"{'-' if t > 0 else '+'} \sin x"
+    t_tan = rf"{_coef_tex(t)}\tan x"
+    if up:
+        equation = rf"2\cos^3 x {sin_term} = 0"
+        steps = [
+            rf"2\cos^3 x = {_coef_tex(t)}\sin x \Rightarrow 2\cos^2 x "
+            rf"= {_coef_tex(t)}\frac{{\sin x}}{{\cos x}} = {t_tan}",
+            rf"2\cos^2 x = 1 + \cos 2x, \text{{ so }} 1 + \cos 2x = {t_tan}",
+        ]
+    else:
+        equation = rf"2\sin^2 x \cos x {sin_term} = 0"
+        steps = [
+            rf"2\sin^2 x \cos x = {_coef_tex(t)}\sin x \Rightarrow 2\sin^2 x "
+            rf"= {_coef_tex(t)}\frac{{\sin x}}{{\cos x}} = {t_tan}",
+            rf"2\sin^2 x = 1 - \cos 2x, \text{{ so }} 1 - \cos 2x = {t_tan}",
+        ]
+    meets = p["meets"]
+    steps.append(
+        rf"f(x) = g(x) \text{{ where the graphs meet: }} x = {_degs(meets)}"
+        r" \text{ (repeating every } 180^\circ)"
+    )
+    steps.append(
+        r" \text{ or } ".join(
+            rf"x = {_deg(m)} + k \cdot 180^\circ" if m else r"x = k \cdot 180^\circ"
+            for m in meets
+        )
+        + r",\ k \in \mathbb{Z}"
+    )
+    return PartText(
+        f"Use the graphs to determine the general solution of ${equation}$.",
+        steps,
+    )
+
+
+TAD_PARTS = (
+    PartSpec("asymptote", _tad_asymptote, default_marks=1, suffix="1"),
+    PartSpec("sign", _tad_sign, default_marks=2, suffix="2"),
+    PartSpec("period", _tad_period, default_marks=1, suffix="3.1"),
+    PartSpec("sketch", _tad_sketch, default_marks=3, suffix="3.2"),
+    PartSpec("general", _tad_general, default_marks=4, suffix="4"),
 )
 
 

@@ -459,7 +459,11 @@ def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
         ("5.1.3", 4, 1),
         ("6.1.1", 2, None),
         ("6.1.2", 6, None),
+        ("7.1", 1, 1),
+        ("7.2", 2, 2),
         ("7.3.1", 1, 1),
+        ("7.3.2", 3, 0),
+        ("7.4", 4, 0),
         ("9.1", 2, 2),
         ("10.1", 6, None),
     ]
@@ -472,11 +476,12 @@ def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
     # does not do, not compositions it has not been asked for. The two numbers
     # together are what the generalising pass is being aimed at. Q4 whole (the
     # circle compound, 2026-11-01) took it from 63 to 70, and Q1 whole (1.6's
-    # shortfall, regression_target) to 72, and 2.1–2.5 (ogive_reading) to 80.
+    # shortfall, regression_target) to 72, and 2.1–2.5 (ogive_reading) to 80, and
+    # Q7 whole (tan_and_double_angle, 2026-11-07) to 90.
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 80
-    assert sum(rs.auto_marks or 0 for rs in asked) == 40
+    assert sum(rs.slot.marks for rs in asked) == 90
+    assert sum(rs.auto_marks or 0 for rs in asked) == 43
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

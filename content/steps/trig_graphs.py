@@ -383,6 +383,45 @@ def _counted(roots: list[float]) -> tuple[list[float], sympy.Integer]:
     return [round(r, 2) for r in roots], sympy.Integer(len(roots))
 
 
+# ── t·tan x against 1 ± cos 2x ────────────────────────────────────────────────
+
+
+class NoSingleAsymptoteError(ValueError):
+    """The window holds no asymptote of tan x, or more than one."""
+
+
+def tan_asymptote(lo: int, hi: int) -> sympy.Integer:
+    """The one asymptote of tan x, x = 90° + k·180°, in [lo; hi]."""
+    xs = [90 + 180 * k for k in range(-4, 4) if lo <= 90 + 180 * k <= hi]
+    if len(xs) != 1:
+        raise NoSingleAsymptoteError(f"[{lo}; {hi}] holds asymptotes {xs}")
+    return sympy.Integer(xs[0])
+
+
+def tan_sign(t: int, rel: str, lo: int, hi: int) -> sympy.Set:
+    """Where t·tan x ≤ 0 (``rel`` "le") or ≥ 0 ("ge") on [lo; hi]: the open pieces
+    between the zeros (x = k·180°) and the asymptotes whose middle has that sign,
+    and every zero; sympy merges a zero into the piece it ends."""
+    zeros = [180 * k for k in range(-4, 5) if lo <= 180 * k <= hi]
+    asym = [90 + 180 * k for k in range(-4, 4) if lo < 90 + 180 * k < hi]
+    cuts = sorted({lo, hi, *zeros, *asym})
+    sign = -1 if rel == "le" else 1
+    keep = [
+        sympy.Interval.open(a, b)
+        for a, b in zip(cuts, cuts[1:])
+        if sign * t * math.tan(math.radians((a + b) / 2)) > 0
+    ]
+    return sympy.Union(*keep, sympy.FiniteSet(*zeros))
+
+
+def double_angle_meets(t: int, g_sign: int) -> tuple[int, ...]:
+    """Where t·tan x = 1 + g_sign·cos 2x, as the angles in (−90°; 90°] that repeat
+    every 180°. 1 + cos 2x = 2cos²x, so t·sin x = 2cos³x has t·tan x = 2cos²x, met
+    once a period, at tan x = t (there 2cos²x = 1). 1 − cos 2x = 2sin²x, so
+    sin x·(t − sin 2x) = 0 (cos x is never 0 on a solution): x = 0° or sin 2x = t."""
+    return (45 * t,) if g_sign == 1 else tuple(sorted((0, 45 * t)))
+
+
 OPS: dict[str, Op] = {
     "amplitude": lambda a: (amplitude(a),),
     "range_bounds": lambda a, q: range_bounds(a, q),
@@ -419,4 +458,6 @@ OPS: dict[str, Op] = {
     ),
     "negate_wave": lambda wave: ((wave[0], -wave[1], wave[2], wave[3]),),
     "shifted_cosine": lambda amp, phase, s: (shifted_cosine(amp, phase, s),),
+    "tan_asymptote": lambda lo, hi: (tan_asymptote(lo, hi),),
+    "tan_sign": lambda t, rel, lo, hi: (tan_sign(t, rel, lo, hi),),
 }

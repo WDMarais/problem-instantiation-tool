@@ -2057,16 +2057,24 @@ _NOV2024_P2 = PaperSpec(
             "prove a compound-angle identity (hand-marked — outside the variable set)",
             static=_COMPOUND_ANGLE_IDENTITY_PROOFS,
         ),
-        # 7.3.1 — a STAND-IN pick: the period of g = sin(bx) from trig_graph_analysis
-        # (the source's g is cos(bx) + q; the period is 360°/b either way). Its stem
-        # also gives and draws f, which nothing here asks about.
+        # Question 7 whole — tan_and_double_angle: f = t·tan x on [−180°; 180°], its
+        # asymptote and sign on a half of the domain, g = 1 ± cos 2x's period and
+        # sketch, and the general solution of an equation the double-angle
+        # identity turns into f(x) = g(x), in the source's order. The 11 headline
+        # marks split 4 engine-graded (7.1, 7.2, 7.3.1) + 7 hand-marked (the
+        # sketch and the general solution).
         PaperSlot(
-            "7.3",
-            1,
-            "period of a trig graph",
-            problem_id="trig_graph_analysis",
-            parts=("period",),
-            stand_in="given",
+            "7",
+            11,
+            "trig graphs — tan's asymptote and sign, 1 ± cos 2x, a general solution",
+            problem_id="tan_and_double_angle",
+            parts=(
+                PartPick("asymptote", 1, "1"),
+                PartPick("sign", 2, "2"),
+                PartPick("period", 1, "3.1"),
+                PartPick("sketch", 3, "3.2"),
+                PartPick("general", 4, "4"),
+            ),
         ),
         # Question 9.1 — a COMPOUND pick from the cyclic-quad chase, one of its two
         # parts, both value_and_reason and both fully engine-graded.
