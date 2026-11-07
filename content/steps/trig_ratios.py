@@ -18,6 +18,15 @@ class NotAQuarterTurnError(ValueError):
     """A reduction's base angle is not a whole number of quarter turns."""
 
 
+class NotInTermsOfGivenError(ValueError):
+    """A reduced ratio is not ± the given ratio, so it has no single expression in
+    the given letter."""
+
+
+# sin and cos of the angle a reduction runs on, as letters
+S, C = sympy.symbols("S C")
+
+
 # quadrant → (sign of cos, sign of sin); quadrant k spans (90(k−1)°; 90k°)
 SIGNS = {1: (1, 1), 2: (-1, 1), 3: (-1, -1), 4: (1, -1)}
 
@@ -90,12 +99,27 @@ def compound(fn: str, op: int, sa, ca, sb, cb) -> sympy.Expr:
     return sympy.nsimplify(ca * cb - op * sa * sb)
 
 
-def double_angle_form(form: str, c: int, k: int) -> tuple:
+def double_angle_form(form: str, c, k: int) -> tuple:
     """(amplitude, ratio of 2x) of a double angle printed in disguise:
-    (c − 2c·sin²x)/k and (2c·cos²x − c)/k are (c/k)·cos 2x, (2c·sin x·cos x)/k is
-    (c/k)·sin 2x."""
+    (c − 2c·sin²x)/k, (2c·cos²x − c)/k and (c·cos²x − c·sin²x)/k ("diff_sq") are
+    (c/k)·cos 2x, (2c·sin x·cos x)/k is (c/k)·sin 2x."""
     fn2 = "sin" if form == "sin_cos" else "cos"
     return sympy.Rational(c, k), fn2
+
+
+def twice(angle: int) -> int:
+    """The shift of 2θ when θ is shifted by angle: θ = angle ± α/2 gives
+    2θ = 2·angle ± α."""
+    return 2 * angle
+
+
+def in_terms_of(amp, reduced, given: str, letter) -> sympy.Expr:
+    """amp · (± the given ratio) with the given ratio written as the letter."""
+    ratio = S if given == "sin" else C
+    out = sympy.expand(amp * reduced.subs(ratio, letter))
+    if out.has(S) or out.has(C):
+        raise NotInTermsOfGivenError(f"{reduced} given {given}")
+    return out
 
 
 def extreme_value(amp, which: str) -> sympy.Expr:
@@ -130,6 +154,10 @@ OPS = {
         reduce_quarter(fn, base, sign, s, c),
     ),
     "double_angle_form": lambda form, c, k: double_angle_form(form, c, k),
+    "twice": lambda angle: (twice(angle),),
+    "in_terms_of": lambda amp, reduced, given, letter: (
+        in_terms_of(amp, reduced, given, letter),
+    ),
     "extreme_value": lambda amp, which: (extreme_value(amp, which),),
     "extreme_x": lambda fn2, amp, which, lo, lo_open: (
         extreme_x(fn2, amp, which, lo, lo_open),

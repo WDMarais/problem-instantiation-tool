@@ -14,6 +14,8 @@ import sympy
 from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.double_angle_extreme import double_angle_extreme
 from content.problems.double_angle_extreme import model as dae_model
+from content.problems.double_angle_in_p import double_angle_in_p
+from content.problems.double_angle_in_p import model as dip_model
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.ratio_double_reduction import model as rdr_model
@@ -2193,3 +2195,64 @@ DAE_PARTS = (
     PartSpec("value", _dae_value, default_marks=3, suffix="1"),
     PartSpec("x", _dae_x, default_marks=1, suffix="2"),
 )
+
+
+# ── a double angle of a shifted half-angle, in terms of p (2024 Nov P2 Q5.2)
+
+
+def _dip_theta(sign: int, shift: int) -> str:
+    """θ as printed: α/2 ± s°, or s° − α/2."""
+    half = r"\frac{\alpha}{2}"
+    if sign > 0:
+        return rf"{half} {'+' if shift > 0 else '-'} {abs(shift)}^\circ"
+    return rf"{shift}^\circ - {half}"
+
+
+def _dip_two_theta(sign: int, base: int) -> str:
+    """2θ: α ± 2s°, or 2s° − α."""
+    if sign > 0:
+        return rf"\alpha {'+' if base > 0 else '-'} {abs(base)}^\circ"
+    return rf"{base}^\circ - \alpha"
+
+
+def _dip_over(top: str, k: int) -> str:
+    # \dfrac: the memo prints inline, and α/2 nests inside this fraction
+    return top if k == 1 else rf"\dfrac{{{top}}}{{{k}}}"
+
+
+@registers(double_angle_in_p)
+def template_double_angle_in_p(params: dict, detail: str = "full") -> ProblemCard:
+    """The card for 2024 Nov P2 Q5.2: given sin α or cos α as p, an expression in
+    a shifted half of α, in terms of p. All 4 marks engine-graded; the memo is the
+    double angle, the reduction and the substitution."""
+    res = dip_model(params).results()
+    k, form, given, fn2 = params["k"], params["form"], params["given"], res["fn2"]
+    th = rf"\left({_dip_theta(params['sign'], params['shift'])}\right)"
+    expr = {
+        "sin_cos": rf"\cos{th}\sin{th}",
+        "diff_sq": rf"\cos^2{th} - \sin^2{th}",
+        "sin_sq": rf"1 - 2\sin^2{th}",
+        "cos_sq": rf"2\cos^2{th} - 1",
+    }[form]
+    two = rf"\{fn2}\left({_dip_two_theta(params['sign'], res['base'])}\right)"
+    red = res["reduced"]
+    red_tex = rf"{'-' if red.could_extract_minus_sign() else ''}\{given}\alpha"
+    steps = []
+    if form == "sin_cos":
+        steps.append(_dip_over(rf"2\cos{th}\sin{th}", 2 * k))
+        k2 = 2 * k
+    else:
+        k2 = k
+    steps += [
+        _dip_over(two, k2),
+        _dip_over(red_tex, k2),
+        sympy.latex(res["answer"]),
+    ]
+    return ProblemCard(
+        instruction=(
+            rf"If $\{given}\alpha = p$, express the following in terms of $p$, "
+            "without using a calculator:"
+        ),
+        display_math=_dip_over(expr, k),
+        worked_steps=[_dip_over(expr, k)] + ["= " + s for s in steps],
+    )
