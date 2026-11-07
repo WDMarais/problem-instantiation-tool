@@ -11,6 +11,7 @@ import math
 
 import pytest
 import sympy
+from answer_entry import calc_decimal, exact_at
 
 from content.problems import double_angle_extreme as module
 from content.problems.double_angle_extreme import double_angle_extreme
@@ -93,13 +94,10 @@ def test_exact_answers_score_four_and_a_decimal_loses_the_value():
     for seed in range(40):
         inst = eng.instantiate(double_angle_extreme.id, seed=seed)
         v = inst.params["answer_value"]
-        if v.is_Integer:
+        if exact_at(v):  # 1/4, 3/2 … are exact at 2 decimals, and earn the mark
+            assert _rate(inst, {"answer_value": calc_decimal(v)}).marks_awarded == 4
             continue
-        # what a calculator gives, to 2 decimals
-        if round(float(v), 2) == float(v):  # 1/4, 3/2 … are exact at 2 decimals
-            continue
-        decimal = sympy.Float(round(float(v), 2))
-        assert _rate(inst, {"answer_value": decimal}).marks_awarded == 1
+        assert _rate(inst, {"answer_value": calc_decimal(v)}).marks_awarded == 1
         return
     pytest.fail("no draw with a fraction that rounds")
 

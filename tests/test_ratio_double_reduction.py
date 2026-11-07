@@ -12,6 +12,7 @@ import random
 
 import pytest
 import sympy
+from answer_entry import calc_decimal, exact_at
 
 from content.problems import ratio_double_reduction as module
 from content.problems.ratio_double_reduction import ratio_double_reduction
@@ -107,8 +108,9 @@ def test_exact_answers_score_nine_and_a_decimal_scores_nothing():
         r = _rate(eng.instantiate(ratio_double_reduction.id, seed=seed))
         assert r.marks_awarded == 9 == r.marks_possible, seed
     inst = eng.instantiate(ratio_double_reduction.id, seed=1)
-    decimal = sympy.Float(round(float(inst.params["answer_double"]), 2))
-    assert _rate(inst, {"answer_double": decimal}).marks_awarded == 6
+    assert not exact_at(inst.params["answer_double"])
+    typed = calc_decimal(inst.params["answer_double"])
+    assert _rate(inst, {"answer_double": typed}).marks_awarded == 6
 
 
 def test_a_wrong_sign_in_the_other_ratio_is_followed_through():
