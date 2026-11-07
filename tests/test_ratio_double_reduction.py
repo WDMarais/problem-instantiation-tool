@@ -107,7 +107,7 @@ def test_exact_answers_score_nine_and_a_decimal_scores_nothing():
         r = _rate(eng.instantiate(ratio_double_reduction.id, seed=seed))
         assert r.marks_awarded == 9 == r.marks_possible, seed
     inst = eng.instantiate(ratio_double_reduction.id, seed=1)
-    decimal = sympy.Float(float(inst.params["answer_double"]))
+    decimal = sympy.Float(round(float(inst.params["answer_double"]), 2))
     assert _rate(inst, {"answer_double": decimal}).marks_awarded == 6
 
 

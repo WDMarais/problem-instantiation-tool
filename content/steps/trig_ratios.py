@@ -72,12 +72,33 @@ def reduce_quarter(fn: str, base: int, sign: int, s, c) -> sympy.Expr:
     return sympy.nsimplify(cb * cx - sb * sx)
 
 
+def radius(x: int, y: int) -> sympy.Expr:
+    """r = √(x² + y²) for a point (x; y) on the terminal arm."""
+    return sympy.sqrt(x**2 + y**2)
+
+
+def point_ratio(fn: str, x: int, y: int, r) -> sympy.Expr:
+    """sin = y/r, cos = x/r for a point on the terminal arm."""
+    return sympy.nsimplify((y if fn == "sin" else x) / sympy.nsimplify(r))
+
+
+def compound(fn: str, op: int, sa, ca, sb, cb) -> sympy.Expr:
+    """fn(A + op·B): sin(A ± B) = sin A cos B ± cos A sin B, cos(A ± B) =
+    cos A cos B ∓ sin A sin B."""
+    if fn == "sin":
+        return sympy.nsimplify(sa * cb + op * ca * sb)
+    return sympy.nsimplify(ca * cb - op * sa * sb)
+
+
 OPS = {
     "quadrant": lambda fn, value, lo, hi: (quadrant(fn, value, lo, hi),),
     "other_ratio": lambda fn, value, quad: (other_ratio(fn, value, quad),),
     "sin_double": lambda s, c: (sin_double(s, c),),
     "cos_double": lambda s, c: (cos_double(s, c),),
     "drop_turns": lambda base: (drop_turns(base),),
+    "radius": lambda x, y: (radius(x, y),),
+    "point_ratio": lambda fn, x, y, r: (point_ratio(fn, x, y, r),),
+    "compound": lambda fn, op, sa, ca, sb, cb: (compound(fn, op, sa, ca, sb, cb),),
     "reduce_quarter": lambda fn, base, sign, s, c: (
         reduce_quarter(fn, base, sign, s, c),
     ),
