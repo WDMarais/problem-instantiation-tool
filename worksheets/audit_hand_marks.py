@@ -228,10 +228,6 @@ _REVIEWED: dict[str, Verdict] = {
         work="the parallel side gives DE/DA = DB/DC, square it for the area ratio, "
         "then take the complement for the quadrilateral",
     ),
-    "2024_nov_p2 5.1.3": Verdict(
-        hollow=False,
-        work="expansion, both special values, sin θ from the quadrant, simplify",
-    ),
     "2024_nov_p2 7.3.2": Verdict(
         hollow=False,
         work="draw 1 ± cos 2x with its turning points on the axis and at 2; the "

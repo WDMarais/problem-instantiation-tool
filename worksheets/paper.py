@@ -2018,29 +2018,20 @@ _NOV2024_P2 = PaperSpec(
                 PartPick("perp", 3, "6"),
             ),
         ),
-        # Question 5.1.3 — a COMPOUND pick, and the same lever P1's Q4 used: the
-        # 2025 M/J shared-stem card (cos θ + quadrant) fills another year's
-        # compound-angle item by asking one of its three parts.
-        #
-        # STAND-IN (given): the source's second angle is handed over as a sine plus
-        # a range, so finding its cosine is part of the work; ours is a special
-        # angle read off the table. What survives is the same 4 marks of work —
-        # sin θ by Pythagoras and the quadrant, the expansion, the substitution,
-        # the exact value — so only the final value is engine-graded, as in 2025.
-        #
-        # The source's 5.1.1 and 5.1.2 are OUT. 5.1.1 (cos θ from a point on the
-        # terminal arm, 2) is the skill trig_cast_ratios has, but that card grades
-        # sin, cos AND tan for 3 and names no parts, so it cannot be cut down to a
-        # 2-mark slot — a part-key gap, not a maths one. 5.1.2 wants a double angle,
-        # which nothing in the library does. Note that our stem therefore *gives*
-        # cos θ, which the source makes the student derive in 5.1.1.
+        # Question 5.1 whole — terminal_arm_compound: P(x; y) drawn on the terminal
+        # arm of A; a ratio of A, a double angle of A, then a compound angle of A
+        # and B, with B given by one ratio and an interval whose sign picks its
+        # quadrant. All 8 marks are engine-graded on the exact value.
         PaperSlot(
             "5.1",
-            4,
-            "compound angle — cos(θ ± A) from a given ratio and quadrant",
-            problem_id="trig_given_ratio",
-            parts=(PartPick("compound", 4, "3"),),
-            stand_in="given",
+            8,
+            "terminal arm — a ratio of A, a double angle, a compound angle with B",
+            problem_id="terminal_arm_compound",
+            parts=(
+                PartPick("ratio", 2, "1"),
+                PartPick("double", 2, "2"),
+                PartPick("compound", 4, "3"),
+            ),
         ),
         # Question 6.1 — compound angles, two hand-marked static pools (see above):
         # 6.1.1 derives one expansion from another, 6.1.2 proves an identity through

@@ -31,6 +31,8 @@ from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.tan_and_double_angle import HALVES as TAD_HALVES
 from content.problems.tan_and_double_angle import model as tad_model
 from content.problems.tan_and_double_angle import tan_and_double_angle
+from content.problems.terminal_arm_compound import model as tac_model
+from content.problems.terminal_arm_compound import terminal_arm_compound
 from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
 from content.problems.trig_3d_tower import problem as trig_3d_tower
 from content.problems.trig_given_ratio import trig_given_ratio
@@ -50,6 +52,8 @@ from content.problems.trig_half_angle_show import trig_half_angle_show
 from content.problems.trig_simplify import trig_simplify_product, trig_simplify_reduce
 from content.problems.trig_sum_to_product import trig_sum_to_product
 from content.steps.trig_ratios import reduce_quarter
+from render.cartesian import CartesianScene, Label, Polyline, render_scene
+from render.cartesian import Point as CartPoint
 from render.geometry import (
     Angle,
     GeometryFigure,
@@ -1961,4 +1965,144 @@ RDR_PARTS = (
     PartSpec("other", _rdr_other, default_marks=3, suffix="1"),
     PartSpec("double", _rdr_double, default_marks=3, suffix="2"),
     PartSpec("reduce", _rdr_reduce, default_marks=3, suffix="3"),
+)
+
+
+# ── a point on the terminal arm, a double and a compound angle (2024 Nov P2 Q5.1)
+
+
+def _terminal_arm_svg(x: int, y: int) -> str:
+    """O, the arm OP to P(x; y), and A's arc from the positive x-axis turning
+    anticlockwise to OP. No ticks: the coordinates are on P."""
+    reach = max(abs(x), abs(y)) * 1.45
+    turn = math.degrees(math.atan2(y, x)) % 360
+    arc_r = reach * 0.22
+    arc = tuple(
+        (
+            arc_r * math.cos(math.radians(turn * i / 40)),
+            arc_r * math.sin(math.radians(turn * i / 40)),
+        )
+        for i in range(41)
+    )
+    mid = math.radians(turn / 2)
+    scene = CartesianScene(
+        x_min=-reach,
+        x_max=reach,
+        y_min=-reach,
+        y_max=reach,
+        items=(
+            Polyline(points=((0, 0), (x, y)), color="#2563EB"),
+            Polyline(points=arc, color="#DC2626", width=1.5),
+            Label(
+                arc_r * 1.45 * math.cos(mid),
+                arc_r * 1.45 * math.sin(mid),
+                "A",
+                color="#DC2626",
+                italic=True,
+            ),
+            Label(-reach * 0.06, -reach * 0.09, "O", color="#111827"),
+            CartPoint(x, y, label=f"P({x}; {y})"),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=300, height=300)
+
+
+def _tac_ratios(p: dict, res: dict) -> tuple:
+    """(sin A, cos A, sin B, cos B) as the model holds them."""
+    a1, a2 = res["answer_ratio"], res["other_a"]
+    sa, ca = (a1, a2) if p["fn1"] == "sin" else (a2, a1)
+    b1, b2 = p["value_b"], res["other_b"]
+    sb, cb = (b1, b2) if p["fn_b"] == "sin" else (b2, b1)
+    return sa, ca, sb, cb
+
+
+@registers(terminal_arm_compound)
+def template_terminal_arm_compound(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2024 Nov P2 Q5.1: P(x; y) drawn on the
+    terminal arm of A; a ratio of A, a double angle of A, then a compound angle
+    with B given by one ratio and an interval. All 8 marks are engine-graded on the
+    exact value."""
+    return ProblemCard(
+        instruction=(
+            rf"In the diagram, $P({params['x']};\ {params['y']})$ lies on the "
+            r"terminal arm of the angle $A$, measured anticlockwise from the "
+            r"positive $x$-axis. Without using a calculator, determine the value of "
+            "each of the following."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(TAC_PARTS, terminal_arm_compound, params, detail),
+        graph_svg=_terminal_arm_svg(params["x"], params["y"]),
+    )
+
+
+def _tac_ratio(p: dict) -> PartText:
+    res = tac_model(p).results()
+    fn, x, y = p["fn1"], p["x"], p["y"]
+    side = "y" if fn == "sin" else "x"
+    return PartText(
+        rf"$\{fn} A$",
+        [
+            rf"r = \sqrt{{({x})^2 + ({y})^2}} = {res['r']}",
+            rf"\{fn} A = \frac{{{side}}}{{r}} = {sympy.latex(res['answer_ratio'])}",
+        ],
+    )
+
+
+def _tac_double(p: dict) -> PartText:
+    res = tac_model(p).results()
+    sa, ca, _, _ = _tac_ratios(p, res)
+    other = "cos" if p["fn1"] == "sin" else "sin"
+    first = rf"\{other} A = {sympy.latex(res['other_a'])}"
+    if p["dbl"] == "cos":
+        steps = [
+            first,
+            r"\cos 2A = \cos^2 A - \sin^2 A",
+            rf"= \left({sympy.latex(ca)}\right)^2 - \left({sympy.latex(sa)}\right)^2"
+            rf" = {sympy.latex(res['answer_double'])}",
+        ]
+    else:
+        steps = [
+            first,
+            r"\sin 2A = 2\sin A\cos A",
+            rf"= 2\left({sympy.latex(sa)}\right)\left({sympy.latex(ca)}\right)"
+            rf" = {sympy.latex(res['answer_double'])}",
+        ]
+    return PartText(rf"$\{p['dbl']} 2A$", steps)
+
+
+def _tac_compound(p: dict) -> PartText:
+    res = tac_model(p).results()
+    sa, ca, sb, cb = _tac_ratios(p, res)
+    fn_b, vb, lo, hi = p["fn_b"], p["value_b"], p["lo"], p["hi"]
+    other_b = "cos" if fn_b == "sin" else "sin"
+    q = res["quad_b"]
+    pm = "+" if p["op"] > 0 else "-"
+    mp = "-" if p["op"] > 0 else "+"
+    comp = p["comp_fn"]
+    L = sympy.latex
+    if comp == "sin":
+        rule = rf"\sin(A {pm} B) = \sin A\cos B {pm} \cos A\sin B"
+        sub = rf"= ({L(sa)})({L(cb)}) {pm} ({L(ca)})({L(sb)})"
+    else:
+        rule = rf"\cos(A {pm} B) = \cos A\cos B {mp} \sin A\sin B"
+        sub = rf"= ({L(ca)})({L(cb)}) {mp} ({L(sa)})({L(sb)})"
+    return PartText(
+        rf"$\{comp}(A {pm} B)$, given that $\{fn_b} B = {L(vb)}$ and "
+        rf"${lo}^\circ < B < {hi}^\circ$",
+        [
+            rf"\{fn_b} B {'<' if vb < 0 else '>'} 0 \text{{ on }} "
+            rf"({lo}^\circ;\ {hi}^\circ) \text{{ only in quadrant {q}}}",
+            rf"\{other_b} B = {L(res['other_b'])}",
+            rule,
+            rf"{sub} = {L(res['answer_compound'])}",
+        ],
+    )
+
+
+TAC_PARTS = (
+    PartSpec("ratio", _tac_ratio, default_marks=2, suffix="1"),
+    PartSpec("double", _tac_double, default_marks=2, suffix="2"),
+    PartSpec("compound", _tac_compound, default_marks=4, suffix="3"),
 )
