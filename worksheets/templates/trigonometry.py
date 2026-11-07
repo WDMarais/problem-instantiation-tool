@@ -12,6 +12,8 @@ from dataclasses import dataclass
 import sympy
 
 from content.problems.compound_angle_collapse import compound_angle_collapse
+from content.problems.double_angle_extreme import double_angle_extreme
+from content.problems.double_angle_extreme import model as dae_model
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.ratio_double_reduction import model as rdr_model
@@ -2105,4 +2107,89 @@ TAC_PARTS = (
     PartSpec("ratio", _tac_ratio, default_marks=2, suffix="1"),
     PartSpec("double", _tac_double, default_marks=2, suffix="2"),
     PartSpec("compound", _tac_compound, default_marks=4, suffix="3"),
+)
+
+
+# ── a double angle in disguise: its max or min, and where (2024 Nov P2 Q6.3)
+
+
+def _dae_g_tex(p: dict) -> str:
+    """g(x) as printed: the double angle hidden in sin²x, cos²x or sin x cos x."""
+    c, k, form = p["c"], p["k"], p["form"]
+    if form == "sin_sq":
+        top = rf"{c} {'-' if c > 0 else '+'} {abs(2 * c)}\sin^2 x"
+    elif form == "cos_sq":
+        top = rf"{2 * c}\cos^2 x {'-' if c > 0 else '+'} {abs(c)}"
+    else:
+        top = rf"{2 * c}\sin x\cos x"
+    return rf"\dfrac{{{top}}}{{{k}}}"
+
+
+def _dae_word(p: dict) -> str:
+    return "maximum" if p["which"] == "max" else "minimum"
+
+
+def _dae_interval(p: dict) -> str:
+    left = "(" if p["lo_open"] else "["
+    right = ")" if p["hi_open"] else "]"
+    return rf"{left}{_deg(p['lo'])};\ {_deg(p['hi'])}{right}"
+
+
+@registers(double_angle_extreme)
+def template_double_angle_extreme(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2024 Nov P2 Q6.3: g(x) with a double angle
+    in disguise; its maximum or minimum value, then the smallest x in an interval
+    where g takes it. All 4 marks are engine-graded."""
+    return ProblemCard(
+        instruction=rf"Given: $g(x) = {_dae_g_tex(params)}$.",
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(DAE_PARTS, double_angle_extreme, params, detail),
+    )
+
+
+def _dae_value(p: dict) -> PartText:
+    res = dae_model(p).results()
+    c, k, form, fn2 = p["c"], p["k"], p["form"], res["fn2"]
+    inner = {
+        "sin_sq": r"1 - 2\sin^2 x",
+        "cos_sq": r"2\cos^2 x - 1",
+        "sin_cos": r"2\sin x\cos x",
+    }[form]
+    L = sympy.latex
+    amp = res["amp"]
+    top = (which := p["which"]) == "max"
+    edge = 1 if top == (amp > 0) else -1
+    coeff = {1: "", -1: "-"}.get(amp, L(amp))
+    return PartText(
+        rf"Determine the {_dae_word(p)} value of $g$.",
+        [
+            rf"g(x) = \frac{{{c}({inner})}}{{{k}}} = {coeff}\{fn2} 2x",
+            rf"-1 \le \{fn2} 2x \le 1",
+            rf"\text{{{which} }} g = {L(res['amp'])}({edge}) "
+            rf"= {L(res['answer_value'])}",
+        ],
+    )
+
+
+def _dae_x(p: dict) -> PartText:
+    res = dae_model(p).results()
+    fn2, amp, x = res["fn2"], res["amp"], res["answer_x"]
+    edge = 1 if (p["which"] == "max") == (amp > 0) else -1
+    first = x % 180
+    return PartText(
+        rf"Hence, determine the smallest value of $x \in {_dae_interval(p)}$ for "
+        rf"which $g$ takes its {_dae_word(p)} value.",
+        [
+            rf"\{fn2} 2x = {edge}",
+            rf"2x = {_deg(2 * first)} + k \cdot 360^\circ,\ k \in \mathbb{{Z}}",
+            rf"x = {_deg(first)} + k \cdot 180^\circ",
+            rf"x \in {_dae_interval(p)}:\ x = {_deg(x)}",
+        ],
+    )
+
+
+DAE_PARTS = (
+    PartSpec("value", _dae_value, default_marks=3, suffix="1"),
+    PartSpec("x", _dae_x, default_marks=1, suffix="2"),
 )
