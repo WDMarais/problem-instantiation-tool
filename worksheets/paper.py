@@ -2033,6 +2033,15 @@ _NOV2024_P2 = PaperSpec(
                 PartPick("compound", 4, "3"),
             ),
         ),
+        # Question 5.2 whole — double_angle_in_p: sin α or cos α given as p, an
+        # expression in a shifted half of α written in terms of p. 4 marks,
+        # engine-graded on the expression.
+        PaperSlot(
+            "5.2",
+            4,
+            "a double angle of a shifted half-angle, in terms of p",
+            problem_id="double_angle_in_p",
+        ),
         # Question 6.1 — compound angles, two hand-marked static pools (see above):
         # 6.1.1 derives one expansion from another, 6.1.2 proves an identity through
         # the reduction formulas and the compound-angle expansions.
