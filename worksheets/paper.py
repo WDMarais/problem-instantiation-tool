@@ -2765,25 +2765,25 @@ _NOV2023_P2 = PaperSpec(
             "derive a compound-angle formula (hand-marked — outside the variable set)",
             static=_COMPOUND_ANGLE_DERIVATIONS,
         ),
-        # Question 6 — a COMPOUND pick from trig_graph_analysis. STAND-IN (given):
-        # the source's pair is 2 sin 2x and −cos(x + 45°) on [0°; 180°]; ours is
-        # a·cos x + q and sin(bx) on [−180°; 180°]. 6.3.1 reads the sign of g·f′
-        # where the source reads f·g; 6.5 shifts a bare sin(bx) right where the
-        # source shifts a phase-shifted cosine left. Out: 6.2, because the card's
-        # range is a one-line write-down where the source's 2 marks pay for
-        # evaluating g at the ends of a restricted domain; 6.3.2 (f ≤ −1), because
-        # the card's f ≤ 0 grades 3 and the slot is worth 2; and 6.4.
+        # Question 6 whole — sine_and_shifted_cosine: a·sin(bx) and c·cos(x + θ) on
+        # [0°; 180°], with the period, g's range on the window, where f·g has a
+        # sign, where f + e ≤ 0 (or ≥ 0), the k with D(k; d) on p = −f, and g
+        # shifted to a single ±sin x or ±cos x, in the source's order. The 12
+        # headline marks split 10 engine-graded + 2 hand-marked (evaluating g at
+        # the ends and turning point; the equation p(k) = d).
         PaperSlot(
             "6",
-            5,
-            "trig graphs — period, a product's sign, a shift",
-            problem_id="trig_graph_analysis",
+            12,
+            "trig graphs — period, range, a product's sign, f ≤ −e, a point, a shift",
+            problem_id="sine_and_shifted_cosine",
             parts=(
                 PartPick("period", 1, "1"),
-                PartPick("prod_negative", 2, "3.1"),
+                PartPick("range", 2, "2"),
+                PartPick("prod", 2, "3.1"),
+                PartPick("level", 2, "3.2"),
+                PartPick("k", 3, "4"),
                 PartPick("shift", 2, "5"),
             ),
-            stand_in="given",
         ),
         # Question 7 is out: trig_3d_tower finds heights from angles, and the
         # source uses the area rule, a symbolic answer, and solves for an angle.

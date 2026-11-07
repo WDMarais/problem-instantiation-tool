@@ -40,6 +40,7 @@ from render.cartesian import (
     CartesianScene,
     ConstantLine,
     Label,
+    Point,
     Polyline,
     render_scene,
 )
@@ -126,7 +127,8 @@ def trig_scene(
     """Translate a trig graph encoding into a ``CartesianScene``. A ``"tan"``
     curve (``period_deg`` sets its angle as for sin, so 360 for tan x, whose
     branches then repeat every 180°) is drawn branch by branch; it does not
-    stretch the window, and ``"asymptotes": True`` dashes its asymptotes in."""
+    stretch the window, and ``"asymptotes": True`` dashes its asymptotes in. An
+    optional ``"points"`` list marks named points ({"x", "y", "label"}) as dots."""
     curves = graph["curves"]
     x_min = float(graph["x_domain_deg"][0])
     x_max = float(graph["x_domain_deg"][1])
@@ -224,6 +226,11 @@ def trig_scene(
                 )
             )
     items.extend(labels)
+    # marked points, e.g. a named point on a curve: {"x", "y", "label"}
+    items.extend(
+        Point(float(pt["x"]), float(pt["y"]), label=pt.get("label"))
+        for pt in graph.get("points", ())
+    )
 
     return CartesianScene(
         x_min=x_min,
