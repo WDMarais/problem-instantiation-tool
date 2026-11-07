@@ -23,6 +23,8 @@ import random
 
 import sympy
 
+from content.steps import trig_graphs as tg
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 _A_CHOICES = [1, 2, 3, 4, 5]
@@ -93,8 +95,8 @@ def _gen_amplitude(rng: random.Random) -> dict:
         "b": b,
         "n": n,
         "graph": _graph_encoding("sin", a, "cos", b, n, (-period, period)),
-        "answer_a": sympy.Integer(a),
-        "answer_b": sympy.Integer(b),
+        "answer_a": tg.amplitude(a),
+        "answer_b": tg.amplitude(b),
     }
 
 
@@ -120,6 +122,7 @@ def _gen_range(rng: random.Random) -> dict:
     n = rng.choice(_N_CHOICES)
     q = rng.choice(_Q_CHOICES)
     theta = rng.choice(_THETA_CHOICES)
+    lo, hi = tg.range_bounds(a, q)
     return {
         "fn": fn,
         "a": a,
@@ -128,8 +131,8 @@ def _gen_range(rng: random.Random) -> dict:
         "theta": theta,
         "expr_latex": _trig_expr_latex(fn, a, n, theta, q),
         "inner_latex": _inner_latex(fn, n, theta),
-        "answer_min": sympy.Integer(q - a),
-        "answer_max": sympy.Integer(q + a),
+        "answer_min": lo,
+        "answer_max": hi,
     }
 
 
@@ -149,14 +152,6 @@ trig_graph_range = Problem(
 # ── 3. trig_graph_decreasing ───────────────────────────────────────────────────
 
 
-def _decreasing_endpoints(fn: str, n: int) -> tuple[int, int]:
-    """(lower, upper) of the first strictly decreasing interval in degrees."""
-    if fn == "cos":
-        return 0, 180 // n
-    else:
-        return 90 // n, 270 // n
-
-
 def _decreasing_domain(fn: str, n: int) -> tuple[int, int]:
     """Domain that shows the full decreasing interval without ambiguity."""
     if fn == "cos":
@@ -171,7 +166,7 @@ def _gen_decreasing(rng: random.Random) -> dict:
     a = rng.choice(_A_CHOICES)
     n = rng.choice(_N_CHOICES)
     q = rng.choice(_Q_CHOICES)
-    lower, upper = _decreasing_endpoints(fn, n)
+    lower, upper = tg.decreasing_interval(fn, n)
     domain = _decreasing_domain(fn, n)
     return {
         "fn": fn,
@@ -181,8 +176,8 @@ def _gen_decreasing(rng: random.Random) -> dict:
         "expr_latex": _trig_expr_latex(fn, a, n, 0, q),
         "domain_lower": domain[0],
         "domain_upper": domain[1],
-        "answer_lower": sympy.Integer(lower),
-        "answer_upper": sympy.Integer(upper),
+        "answer_lower": lower,
+        "answer_upper": upper,
     }
 
 
@@ -202,17 +197,6 @@ trig_graph_decreasing = Problem(
 # ── 4. trig_graph_solve ────────────────────────────────────────────────────────
 
 
-def _solve_x(a: int, b: int, n: int, k: int) -> tuple[float, float]:
-    """Return (x1, x2) in degrees in [0°, 360°/n), sorted ascending."""
-    R = math.sqrt(a**2 + b**2)
-    phi = math.atan2(b, a)
-    alpha = math.asin(k / R)
-    period = 360.0 / n
-    x1 = math.degrees(phi + alpha) / n % period
-    x2 = math.degrees(phi + math.pi - alpha) / n % period
-    return tuple(sorted([x1, x2]))
-
-
 def _gen_solve(rng: random.Random) -> dict:
     while True:
         a = rng.choice(_A_SOLVE)
@@ -223,7 +207,7 @@ def _gen_solve(rng: random.Random) -> dict:
         if k_max < 1:
             continue
         k = rng.randint(1, k_max)
-        x1, x2 = _solve_x(a, b, n, k)
+        x1, x2 = tg.rform_solutions(a, b, n, k)
         period = 360 // n
         graph = _graph_encoding("sin", a, "cos", b, n, (0, period))
         graph["k_line"] = k
@@ -260,6 +244,103 @@ trig_graph_solve = Problem(
         },
     ],
 )
+
+
+# ── the problem models ─────────────────────────────────────────────────────────
+
+OPS = tg.OPS
+
+
+def amplitude_model(p: dict) -> ProblemModel:
+    """The amplitudes of f = a sin(nx) and g = b cos(nx), read off the graph."""
+    return ProblemModel(
+        problem_id=trig_graph_amplitude.id,
+        givens={"a": p["a"], "b": p["b"], "n": p["n"]},
+        asks=(
+            Ask(
+                "amplitudes",
+                (
+                    Move("amplitude", {"a": "a"}, {"answer_a": p["answer_a"]}),
+                    Move("amplitude", {"a": "b"}, {"answer_b": p["answer_b"]}),
+                ),
+                answers=("answer_a", "answer_b"),
+            ),
+        ),
+    )
+
+
+def range_model(p: dict) -> ProblemModel:
+    """The range of a·fn(nx + θ) + q: q ∓ a, whatever fn, n and θ are."""
+    return ProblemModel(
+        problem_id=trig_graph_range.id,
+        givens={k: p[k] for k in ("fn", "a", "n", "q", "theta")},
+        asks=(
+            Ask(
+                "range",
+                (
+                    Move(
+                        "range_bounds",
+                        {"a": "a", "q": "q"},
+                        {"answer_min": p["answer_min"], "answer_max": p["answer_max"]},
+                    ),
+                ),
+                answers=("answer_min", "answer_max"),
+            ),
+        ),
+    )
+
+
+def decreasing_model(p: dict) -> ProblemModel:
+    """Where a·fn(nx) + q decreases: from fn's maximum to its next minimum."""
+    return ProblemModel(
+        problem_id=trig_graph_decreasing.id,
+        givens={k: p[k] for k in ("fn", "a", "n", "q")},
+        asks=(
+            Ask(
+                "decreasing",
+                (
+                    Move(
+                        "decreasing_interval",
+                        {"fn": "fn", "n": "n"},
+                        {
+                            "answer_lower": p["answer_lower"],
+                            "answer_upper": p["answer_upper"],
+                        },
+                    ),
+                ),
+                answers=("answer_lower", "answer_upper"),
+            ),
+        ),
+    )
+
+
+def solve_model(p: dict) -> ProblemModel:
+    """a sin(nx) − b cos(nx) = k: R and φ, the reference angle, the two x."""
+    a, b, k = p["a"], p["b"], p["k"]
+    R, phi = tg.r_form(a, b)
+    return ProblemModel(
+        problem_id=trig_graph_solve.id,
+        givens={"a": a, "b": b, "n": p["n"], "k": k},
+        asks=(
+            Ask(
+                "solve",
+                (
+                    Move("r_form", {"a": "a", "b": "b"}, {"R": R, "phi": phi}),
+                    Move(
+                        "reference_angle",
+                        {"k": "k", "R": "R"},
+                        {"alpha": tg.reference_angle(k, R)},
+                    ),
+                    Move(
+                        "rform_solutions",
+                        {"a": "a", "b": "b", "n": "n", "k": "k"},
+                        {"answer_x1": p["answer_x1"], "answer_x2": p["answer_x2"]},
+                    ),
+                ),
+                answers=("answer_x1", "answer_x2"),
+            ),
+        ),
+    )
 
 
 # ── Demo ───────────────────────────────────────────────────────────────────────
