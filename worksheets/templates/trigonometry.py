@@ -14,6 +14,8 @@ import sympy
 from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.ratio_double_reduction import model as rdr_model
+from content.problems.ratio_double_reduction import ratio_double_reduction
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
 from content.problems.rform_skills import (
     rform_find_phi,
@@ -47,6 +49,7 @@ from content.problems.trig_graph_properties import (
 from content.problems.trig_half_angle_show import trig_half_angle_show
 from content.problems.trig_simplify import trig_simplify_product, trig_simplify_reduce
 from content.problems.trig_sum_to_product import trig_sum_to_product
+from content.steps.trig_ratios import reduce_quarter
 from render.geometry import (
     Angle,
     GeometryFigure,
@@ -1843,4 +1846,119 @@ def _flagpole_sine_rule_show_dc(p: dict) -> PartText:
 FLAGPOLE_SINE_RULE_SHOW_PARTS = (
     PartSpec("bc", _flagpole_sine_rule_show_bc, default_marks=1),
     PartSpec("dc", _flagpole_sine_rule_show_dc, default_marks=5),
+)
+
+
+# ── one ratio, sin 2θ and a reduction past 360° (2023 Nov P2 Q5.1) ─────────────
+
+_S, _C = sympy.symbols("S C")
+_RATIO_TEX = {_S: r"\sin\theta", _C: r"\cos\theta"}
+
+
+def _ratio_expr_tex(expr) -> str:
+    """±S or ±C as ±sin θ or ±cos θ."""
+    return sympy.latex(expr, symbol_names=_RATIO_TEX)
+
+
+def _angle_tex(base: int, sign: int) -> str:
+    if base == 0:
+        return r"\theta" if sign > 0 else r"-\theta"
+    return rf"{base}^\circ {'+' if sign > 0 else '-'} \theta"
+
+
+@registers(ratio_double_reduction)
+def template_ratio_double_reduction(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 Q5.1: sin θ or cos θ given on an
+    interval; the other ratio, sin 2θ and a ratio of an angle past 360°. All 9
+    marks are engine-graded on the exact value."""
+    lo, hi = params["lo"], params["hi"]
+    return ProblemCard(
+        instruction=(
+            rf"Given: $\{params['fn']}\theta = {sympy.latex(params['value'])}$, "
+            rf"where $\theta \in ({_deg(lo)};\ {_deg(hi)})$. Without using a "
+            "calculator, determine the value of each of the following."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(RDR_PARTS, ratio_double_reduction, params, detail),
+    )
+
+
+def _rdr_other(p: dict) -> PartText:
+    res = rdr_model(p).results()
+    fn, value = p["fn"], p["value"]
+    other = "cos" if fn == "sin" else "sin"
+    q = res["quad"]
+    sq = 1 - value**2
+    rel = "<" if res["answer_other"] < 0 else ">"
+    return PartText(
+        rf"$\{other}\theta$",
+        [
+            rf"\theta \in ({_deg(p['lo'])};\ {_deg(p['hi'])}) \text{{ and }} "
+            rf"\{fn}\theta {'<' if value < 0 else '>'} 0, \text{{ so }} \theta "
+            rf"\text{{ is in quadrant {q}, where }} \{other}\theta {rel} 0",
+            rf"\{other}^2\theta = 1 - \{fn}^2\theta = 1 - {sympy.latex(value**2)}"
+            rf" = {sympy.latex(sq)}",
+            rf"\{other}\theta = {_root_tex(sq, res['answer_other'] < 0)}"
+            rf"{sympy.latex(res['answer_other'])}",
+        ],
+    )
+
+
+def _root_tex(sq, negative: bool) -> str:
+    """±√n/q followed by "=", when n has a square factor to take out (√48/7 before
+    4√3/7); nothing when the root is already simplest or whole."""
+    n, q = sympy.fraction(sq)
+    if not isinstance(sympy.sqrt(n), sympy.Mul):  # whole, or already simplest
+        return ""
+    den = sympy.sqrt(q)  # q is a square: the given ratio's denominator squared
+    return rf"{'-' if negative else ''}\frac{{\sqrt{{{n}}}}}{{{den}}} = "
+
+
+def _rdr_double(p: dict) -> PartText:
+    res = rdr_model(p).results()
+    s, c = (
+        (p["value"], res["answer_other"])
+        if p["fn"] == "sin"
+        else (res["answer_other"], p["value"])
+    )
+    return PartText(
+        r"$\sin 2\theta$",
+        [
+            r"\sin 2\theta = 2\sin\theta\cos\theta",
+            rf"= 2\left({sympy.latex(s)}\right)\left({sympy.latex(c)}\right) "
+            rf"= {sympy.latex(res['answer_double'])}",
+        ],
+    )
+
+
+def _rdr_reduce(p: dict) -> PartText:
+    res = rdr_model(p).results()
+    fn, base, sign, base0 = p["red_fn"], p["base"], p["sign"], res["base0"]
+    turns = (base - base0) // 360
+    ratio = reduce_quarter(fn, base0, sign, _S, _C)
+    lhs = rf"\{fn}({_angle_tex(base, sign)})"
+    whole = r"360^\circ" if turns == 1 else rf"{turns}(360^\circ)"
+    pm = "+" if sign > 0 else "-"
+    through = (
+        rf"{whole} + {base0}^\circ {pm} \theta" if base0 else rf"{whole} {pm} \theta"
+    )
+    return PartText(
+        rf"${lhs}$",
+        [
+            rf"{lhs} = \{fn}({through})"
+            + (
+                ""
+                if base0 == 0 and sign > 0
+                else rf" = \{fn}({_angle_tex(base0, sign)})"
+            ),
+            rf"= {_ratio_expr_tex(ratio)} = {sympy.latex(res['answer_reduce'])}",
+        ],
+    )
+
+
+RDR_PARTS = (
+    PartSpec("other", _rdr_other, default_marks=3, suffix="1"),
+    PartSpec("double", _rdr_double, default_marks=3, suffix="2"),
+    PartSpec("reduce", _rdr_reduce, default_marks=3, suffix="3"),
 )
