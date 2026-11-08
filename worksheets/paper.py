@@ -2100,6 +2100,20 @@ _NOV2024_P2 = PaperSpec(
                 PartPick("general", 4, "4"),
             ),
         ),
+        # Question 8 whole — building_worker: a building KL, observers P and Q on
+        # the ground, a worker at W on KL. PK by tan, then LW by the cosine rule's
+        # quadratic in KQ, tan in the vertical triangle and a difference. The 9
+        # headline marks split 2 engine-graded (PK, LW) + 7 hand-marked.
+        PaperSlot(
+            "8",
+            9,
+            "3-D — a foot's distance by tan; a worker's height by the cosine rule",
+            problem_id="building_worker",
+            parts=(
+                PartPick("base", 2, "1"),
+                PartPick("below", 7, "2"),
+            ),
+        ),
         # Question 9.1 — a COMPOUND pick from the cyclic-quad chase, one of its two
         # parts, both value_and_reason and both fully engine-graded.
         #
