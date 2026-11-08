@@ -122,6 +122,64 @@ def in_terms_of(amp, reduced, given: str, letter) -> sympy.Expr:
     return out
 
 
+class NotAUnitValueError(ValueError):
+    """unit_angles was asked for a value other than ±1."""
+
+
+class NoLeastValueError(ValueError):
+    """The least value of an expression falls where it is undefined, so it is never
+    reached."""
+
+
+class NotLinearInRatioError(ValueError):
+    """An expression is not linear in the ratio, so its extremes are not at ±1."""
+
+
+def pythagoras_sub(expr, keep, swap) -> sympy.Expr:
+    """expr with swap² written as 1 − keep² (sin²x + cos²x = 1), expanded."""
+    return sympy.expand(expr.subs(swap**2, 1 - keep**2))
+
+
+def cancel_quotient(num, den) -> sympy.Expr:
+    """num/den with the common factor cancelled."""
+    return sympy.cancel(num / den)
+
+
+def ratio_zero(den, ratio) -> sympy.Expr:
+    """The one value of the ratio where den is 0."""
+    (value,) = sympy.solve(den, ratio)
+    return value
+
+
+# the angle in [0°; 360°) where sin or cos is ±1
+_UNIT = {("sin", 1): 90, ("sin", -1): 270, ("cos", 1): 0, ("cos", -1): 180}
+
+
+def unit_angles(fn: str, value, lo: int, hi: int) -> tuple[int, ...]:
+    """Every x in [lo°; hi°] with fn x = value, for value ±1: one angle each turn."""
+    if (fn, value) not in _UNIT:
+        raise NotAUnitValueError(f"{fn} x = {value}")
+    first = _UNIT[(fn, value)]
+    return tuple(x for x in range(first - 720, hi + 1, 360) if x >= lo)
+
+
+def least_on_range(expr, ratio, excluded) -> sympy.Expr:
+    """The least value of expr, linear in a ratio that runs over [−1; 1] except
+    where the quotient is undefined: it sits at an end, ±1, and raises if that end
+    is the excluded one."""
+    if sympy.degree(expr, ratio) != 1:
+        raise NotLinearInRatioError(str(expr))
+    end = min((-1, 1), key=lambda r: expr.subs(ratio, r))
+    if end == excluded:
+        raise NoLeastValueError(f"{expr} at {ratio} = {end}")
+    return expr.subs(ratio, end)
+
+
+def add(value, q) -> sympy.Expr:
+    """value + q: a function moved up q."""
+    return value + q
+
+
 def extreme_value(amp, which: str) -> sympy.Expr:
     """The maximum (|amp|) or minimum (−|amp|) of amp·sin 2x or amp·cos 2x."""
     return abs(amp) if which == "max" else -abs(amp)
@@ -158,6 +216,14 @@ OPS = {
     "in_terms_of": lambda amp, reduced, given, letter: (
         in_terms_of(amp, reduced, given, letter),
     ),
+    "pythagoras_sub": lambda expr, keep, swap: (pythagoras_sub(expr, keep, swap),),
+    "cancel_quotient": lambda num, den: (cancel_quotient(num, den),),
+    "ratio_zero": lambda den, ratio: (ratio_zero(den, ratio),),
+    "unit_angles": lambda fn, value, lo, hi: (unit_angles(fn, value, lo, hi),),
+    "least_on_range": lambda expr, ratio, excluded: (
+        least_on_range(expr, ratio, excluded),
+    ),
+    "add": lambda value, q: (add(value, q),),
     "extreme_value": lambda amp, which: (extreme_value(amp, which),),
     "extreme_x": lambda fn2, amp, which, lo, lo_open: (
         extreme_x(fn2, amp, which, lo, lo_open),
