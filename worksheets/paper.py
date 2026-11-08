@@ -2779,14 +2779,19 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("minimum", 2, "3"),
             ),
         ),
-        # 5.3.1 — derive one compound-angle expansion from another (hand-marked
-        # static pool, as 2024 P2 6.1.1). 5.3.2 (a general solution) and 5.4 (a
-        # double-angle simplification) are out.
+        # Question 5.3 whole — sine_compound_equation: derive sin(A ∓ B) from
+        # cos(A − B) (3), then the general solution of an equation whose left side
+        # is that expansion (5). Both hand-marked, as the other general solutions.
+        # 5.4 (a double-angle simplification) is out.
         PaperSlot(
-            "5.3.1",
-            3,
-            "derive a compound-angle formula (hand-marked — outside the variable set)",
-            static=_COMPOUND_ANGLE_DERIVATIONS,
+            "5.3",
+            8,
+            "derive sin(A ± B), then a general solution with it",
+            problem_id="sine_compound_equation",
+            parts=(
+                PartPick("derive", 3, "1"),
+                PartPick("general", 5, "2"),
+            ),
         ),
         # Question 6 whole — sine_and_shifted_cosine: a·sin(bx) and c·cos(x + θ) on
         # [0°; 180°], with the period, g's range on the window, where f·g has a

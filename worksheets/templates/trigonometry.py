@@ -30,6 +30,7 @@ from content.problems.rform_skills import (
 )
 from content.problems.sine_and_shifted_cosine import model as ssc_model
 from content.problems.sine_and_shifted_cosine import sine_and_shifted_cosine
+from content.problems.sine_compound_equation import sine_compound_equation
 from content.problems.sine_rule_proof import sine_rule_proof
 from content.problems.sinusoid_and_tan import model as sin_tan_model
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
@@ -56,6 +57,7 @@ from content.problems.trig_graph_properties import (
 from content.problems.trig_half_angle_show import trig_half_angle_show
 from content.problems.trig_simplify import trig_simplify_product, trig_simplify_reduce
 from content.problems.trig_sum_to_product import trig_sum_to_product
+from content.steps.trig_ratios import X as _SCE_X
 from content.steps.trig_ratios import reduce_quarter
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as CartPoint
@@ -2057,6 +2059,117 @@ def _qi_minimum(p: dict) -> PartText:
             else r"\text{minimum} = 0",
         ],
     )
+
+
+# ── derive sin(A ± B), then a general solution with it (2023 Nov P2 Q5.3) ────────
+
+
+def _x_term(c) -> str:
+    return {1: "x", -1: "-x"}.get(int(c), f"{c}x")
+
+
+def _lin_tex(expr, const_first: bool = False) -> str:
+    """c·x + d in degrees: 48° − x, 90° − 2x, 3x − 129°, 2x."""
+    c, d = expr.coeff(_SCE_X), expr.subs(_SCE_X, 0)
+    if d == 0:
+        return _x_term(c)
+    if c == 0:
+        return _deg(d)
+    if const_first:
+        sign = "+" if c > 0 else "-"
+        return rf"{_deg(d)} {sign} {_x_term(abs(c))}"
+    sign = "+" if d > 0 else "-"
+    return rf"{_x_term(c)} {sign} {_deg(abs(d))}"
+
+
+def _sce_sides(p: dict) -> tuple[str, str]:
+    """The equation's two sides as printed."""
+    a = _deg(p["a"])
+    if p["a_first"]:
+        pm = "+" if p["op"] > 0 else "-"
+        left = rf"\sin {a}\cos x {pm} \cos {a}\sin x"
+    else:
+        left = rf"\sin x\cos {a} - \cos x\sin {a}"
+    return left, rf"\{p['rhs']} 2x"
+
+
+def _sce_formula(op: int) -> tuple[str, str]:
+    pm = "+" if op > 0 else "-"
+    return rf"\sin(A {pm} B)", rf"\sin A\cos B {pm} \cos A\sin B"
+
+
+@registers(sine_compound_equation)
+def template_sine_compound_equation(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 Q5.3: derive sin(A ∓ B) from
+    cos(A − B), then a general solution with it. Both parts are hand-marked."""
+    return ProblemCard(
+        instruction=(r"Given: $\cos(A - B) = \cos A\cos B + \sin A\sin B$."),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(SCE_PARTS, sine_compound_equation, params, detail),
+    )
+
+
+def _sce_derive(p: dict) -> PartText:
+    lhs, rhs = _sce_formula(p["op"])
+    if p["op"] < 0:
+        steps = [
+            r"\sin(A - B) = \cos\left(90^\circ - (A - B)\right)",
+            r"= \cos\left((90^\circ - A) - (-B)\right)",
+            r"= \cos(90^\circ - A)\cos(-B) + \sin(90^\circ - A)\sin(-B)",
+            r"= \sin A\cos B + \cos A(-\sin B)",
+            r"= \sin A\cos B - \cos A\sin B",
+        ]
+    else:
+        steps = [
+            r"\sin(A + B) = \cos\left(90^\circ - (A + B)\right)",
+            r"= \cos\left((90^\circ - A) - B\right)",
+            r"= \cos(90^\circ - A)\cos B + \sin(90^\circ - A)\sin B",
+            r"= \sin A\cos B + \cos A\sin B",
+        ]
+    return PartText(
+        f"Use this identity to deduce that ${lhs} = {rhs}$.",
+        steps,
+    )
+
+
+def _sce_general(p: dict) -> PartText:
+    left, right = _sce_sides(p)
+    u = rf"\sin({_lin_tex(p['u'], const_first=p['a_first'])})"
+    v = rf"\sin({_lin_tex(p['v'], const_first=True)})"
+    vt = _lin_tex(p["v"], const_first=True)
+    ut = _lin_tex(p["u"], const_first=p["a_first"])
+    k360 = r"k \cdot 360^\circ"
+    steps = [rf"{left} = {u}"]
+    if p["rhs"] == "cos":
+        steps.append(rf"\cos 2x = {v}")
+    steps += [
+        rf"{u} = {v}",
+        rf"{ut} = {vt} + {k360} \quad \text{{or}} \quad "
+        rf"{ut} = 180^\circ - ({vt}) + {k360}",
+        # a line per case, as the memo gives each its marks; then both together
+        *(
+            rf"{_lin_tex(p[c])} = {k360}, \text{{ so }} x = {_deg(p[b])} + k \cdot "
+            rf"{_deg(p[t])}"
+            for c, b, t in (
+                ("case1", "base1", "period1"),
+                ("case2", "base2", "period2"),
+            )
+        ),
+        rf"x = {_deg(p['base1'])} + k \cdot {_deg(p['period1'])} \quad \text{{or}}"
+        rf" \quad x = {_deg(p['base2'])} + k \cdot {_deg(p['period2'])},"
+        r"\ k \in \mathbb{Z}",
+    ]
+    return PartText(
+        f"Hence, or otherwise, find the general solution of ${left} = {right}$.",
+        steps,
+    )
+
+
+SCE_PARTS = (
+    PartSpec("derive", _sce_derive, default_marks=3, suffix="1"),
+    PartSpec("general", _sce_general, default_marks=5, suffix="2"),
+)
 
 
 QI_PARTS = (
