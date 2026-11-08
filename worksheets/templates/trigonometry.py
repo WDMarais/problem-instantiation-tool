@@ -28,6 +28,7 @@ from content.problems.rform_skills import (
     rform_match_coefficients,
     rform_solve,
 )
+from content.problems.root_trig_quadratic import root_trig_quadratic
 from content.problems.sine_and_shifted_cosine import model as ssc_model
 from content.problems.sine_and_shifted_cosine import sine_and_shifted_cosine
 from content.problems.sine_compound_equation import sine_compound_equation
@@ -64,6 +65,7 @@ from content.steps.trig_ratios import C as _TAQ_C
 from content.steps.trig_ratios import S as _TAQ_S
 from content.steps.trig_ratios import X as _SCE_X
 from content.steps.trig_ratios import reduce_quarter
+from content.steps.trig_ratios import ref_angle as rtq_ref_angle
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as CartPoint
 from render.geometry import (
@@ -2607,4 +2609,114 @@ def template_double_angle_in_p(params: dict, detail: str = "full") -> ProblemCar
         ),
         display_math=_dip_over(expr, k),
         worked_steps=[_dip_over(expr, k)] + ["= " + s for s in steps],
+    )
+
+
+# ── √(quadratic in sin x or cos x) = d on an interval (2024 Nov P2 Q6.2) ─────────
+
+
+_RTQ_AXIS = {("sin", 1): 90, ("sin", -1): 270, ("cos", 1): 0, ("cos", -1): 180}
+
+
+def _rtq_angle(x) -> str:
+    """A solution as the memo prints it: whole degrees exactly, else 2 places."""
+    return _deg(x) if x == int(x) else rf"{_dp2tex(float(x))}^\circ"
+
+
+def _rtq_term(c: int, body: str, first: bool) -> str:
+    sign = ("-" if c < 0 else "") if first else (" - " if c < 0 else " + ")
+    mag = abs(c)
+    return sign + (body if mag == 1 and body else f"{mag}{body}")
+
+
+def _rtq_red_tex(red) -> str:
+    fn, base, sign = red
+    x = "x" if sign > 0 else "-x"
+    arg = x if base == 0 else rf"{base}^\circ {'+' if sign > 0 else '-'} x"
+    return rf"\{fn}({arg})"
+
+
+def _rtq_value(v) -> str:
+    if v.q == 1:
+        return str(v.p)
+    return rf"{'-' if v < 0 else ''}\frac{{{abs(v.p)}}}{{{v.q}}}"
+
+
+def _rtq_factor(v, r: str) -> str:
+    """(q·r − p) for the root p/q."""
+    lead = "" if v.q == 1 else str(v.q)
+    return rf"({lead}{r} {'-' if v > 0 else '+'} {abs(v.p)})"
+
+
+def _rtq_interval(p: dict) -> str:
+    lo, hi, closed = p["interval"]
+    left, right = ("[", "]") if closed else ("(", ")")
+    return rf"x \in {left}{_deg(lo)};\ {_deg(hi)}{right}"
+
+
+def _rtq_radicand(p: dict) -> str:
+    r = p["ratio"]
+    return (
+        _rtq_term(p["a"], rf"\{r}^2 x", True)
+        + _rtq_term(p["b"], _rtq_red_tex(p["red"]), False)
+        + _rtq_term(p["c"], "", False)
+    )
+
+
+@registers(root_trig_quadratic)
+def template_root_trig_quadratic(params: dict, detail: str = "full") -> ProblemCard:
+    """2024 Nov P2 Q6.2: f(x) = √(a·r² + b·(a reduction of r) + c) = d, solved on
+    an interval. The memo squares, reduces, factorises, rejects a root outside
+    [−1; 1] and finds the angles; the solution set (2) is engine-graded, the
+    working (4) hand-marked."""
+    p = params
+    r = rf"\{p['ratio']} x"
+    a, b = p["a"], p["b"]
+    eps = p["red_value"] / (_TAQ_S if p["ratio"] == "sin" else _TAQ_C)
+    lin = int(b * eps)
+    k = p["c"] - p["d"] ** 2
+    quad = (
+        _rtq_term(a, rf"\{p['ratio']}^2 x", True)
+        + _rtq_term(lin, r, False)
+        + _rtq_term(k, "", False)
+    )
+    lo, hi, closed = p["interval"]
+    roots, kept = p["roots"], p["kept"]
+    vals = [rf"{r} = {_rtq_value(v)}" for v in roots]
+    out = [v for v in roots if v not in kept]
+    if out:
+        why = ">" if out[0] > 1 else "<"
+        bound = "1" if why == ">" else "-1"
+        vals[roots.index(out[0])] += (
+            rf"\ \text{{(no solution: }}{_rtq_value(out[0])} {why} {bound}\text{{)}}"
+        )
+    refs = []
+    for v in kept:
+        if abs(v) == 1:  # no reference angle: one angle on the axis, each turn
+            at = _deg(_RTQ_AXIS[p["ratio"], v])
+            refs.append(rf"{r} = {_rtq_value(v)}:\ x = {at} + k \cdot 360^\circ")
+        else:
+            ref = _rtq_angle(rtq_ref_angle(p["ratio"], v))
+            refs.append(rf"{r} = {_rtq_value(v)}:\ \text{{reference angle }} {ref}")
+    xs = r" \text{ or } ".join(rf"x = {_rtq_angle(x)}" for x in p["answer_x"])
+    if p["ratio"] == "cos" and 1 in kept and not closed:
+        xs += (
+            rf"\ \ (\text{{at }} \cos x = 1\text{{, }} x = {_deg(lo)} \text{{ or }} "
+            rf"{_deg(hi)}\text{{, outside the interval}})"
+        )
+    steps = [
+        rf"{_rtq_radicand(p)} = {p['d'] ** 2}",
+        rf"{_rtq_red_tex(p['red'])} = {'' if eps > 0 else '-'}{r}:\ \ {quad} = 0",
+        rf"{_rtq_factor(roots[0], r)}{_rtq_factor(roots[1], r)} = 0",
+        r" \text{ or } ".join(vals),
+        r";\ \ ".join(refs),
+        xs,
+    ]
+    return ProblemCard(
+        instruction=(
+            rf"Let $f(x) = \sqrt{{{_rtq_radicand(p)}}}$. Find every $x$ with "
+            rf"${_rtq_interval(p)}$ for which $f(x) = {p['d']}$."
+        ),
+        display_math="",
+        worked_steps=steps if detail == "full" else steps[-1:],
     )
