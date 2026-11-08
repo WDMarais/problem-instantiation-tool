@@ -18,6 +18,7 @@ from content.problems.double_angle_in_p import double_angle_in_p
 from content.problems.double_angle_in_p import model as dip_model
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.mast_area_angle import mast_area_angle
 from content.problems.quotient_identity import quotient_identity
 from content.problems.ratio_double_reduction import model as rdr_model
 from content.problems.ratio_double_reduction import ratio_double_reduction
@@ -1864,6 +1865,178 @@ def _flagpole_sine_rule_show_dc(p: dict) -> PartText:
 FLAGPOLE_SINE_RULE_SHOW_PARTS = (
     PartSpec("bc", _flagpole_sine_rule_show_bc, default_marks=1),
     PartSpec("dc", _flagpole_sine_rule_show_dc, default_marks=5),
+)
+
+
+# ── a mast over a triangle of known area (2023 Nov P2 Q7) ────────────────────────
+
+_MAA_BETA = {
+    "depression": r"The angle of depression from $M$ to $B$ is $\beta$.",
+    "elevation": r"From $B$, the angle of elevation of $M$ is $\beta$.",
+    "top": r"$N\hat{M}B = \beta$.",
+}
+
+
+def _mast_scene(p: dict) -> str:
+    """The mast MN over the horizontal triangle NAB. Not to scale; only the
+    letters, p and the angles in letters are shown."""
+    N, B = (0.0, 2.5, 0.0), (4.4, 0.4, 0.0)
+    # α drawn acute or obtuse as the question says, so the figure does not
+    # contradict it (not to scale otherwise)
+    A = (-1.6, -1.6, 0.0) if p["acute"] else (-2.6, -0.2, 0.0)
+    M = (0.0, 2.5, 4.6)
+    mid = ((N[0] + A[0]) / 2, (N[1] + A[1]) / 2, 0.0)
+    points = [
+        Point3D("M", *M, label_dir=(0.0, 1.0)),
+        Point3D("N", *N, label_dir=(-1.0, 0.3)),
+        Point3D("A", *A, label_dir=(-0.6, -1.0)),
+        Point3D("B", *B, label_dir=(1.0, -0.2)),
+        Point3D(
+            "p",
+            *mid,
+            dot=False,
+            label="p",
+            label_dir=(-0.4, -1.0) if p["acute"] else (-1.0, 0.3),
+        ),
+    ]
+    segments = [
+        Segment("M", "N"),
+        Segment("M", "B"),
+        Segment("N", "B"),
+        Segment("N", "A"),
+        Segment("A", "B"),
+    ]
+    if p["at"] == "depression":
+        # the horizontal through M, parallel to NB: β opens below it
+        points.append(
+            Point3D("H", 2.42, 1.345, 4.6, dot=False, label="")
+        )  # fmt: skip
+        segments.append(Segment("M", "H", dashed=True))
+        beta = Angle(vertex="M", a="H", b="B", label="β", radius=34)
+    elif p["at"] == "elevation":
+        beta = Angle(vertex="B", a="N", b="M", label="β", radius=40)
+    else:
+        beta = Angle(vertex="M", a="N", b="B", label="β", radius=30)
+    scene = Scene3D(
+        points=points,
+        faces=[
+            Face(("N", "A", "B"), fill="#d97706", opacity=0.16),  # the ground
+            Face(("M", "N", "B"), fill="#3b82f6", opacity=0.10),  # upright MNB
+        ],
+        segments=segments,
+        angles=[
+            Angle(vertex="N", a="M", b="B", right=True),
+            Angle(vertex="N", a="A", b="B", label="α", radius=24),
+            beta,
+        ],
+        view=View(azimuth_deg=35.0, elevation_deg=32.0),
+        width=360,
+        height=280,
+        pad=40,
+    )
+    return _render_scene3d(scene)
+
+
+@registers(mast_area_angle)
+def template_mast_area_angle(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 Q7: the mast MN over the
+    horizontal triangle NAB of area q. NB in letters (1 of 2 engine-graded), the
+    show-that for MN (hand-marked), and α from numbers (1 of 3 engine-graded)."""
+    return ProblemCard(
+        instruction=(
+            r"$MN$ is a vertical mast with its foot $N$ on level ground. The points "
+            r"$N$, $A$ and $B$ lie in the same horizontal plane. "
+            r"$A\hat{N}B = \alpha$, $NA = p$ metres and the area of "
+            rf"$\triangle NAB$ is $q$ m$^2$. {_MAA_BETA[params['at']]}"
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(MAA_PARTS, mast_area_angle, params, detail),
+        graph_svg=_mast_scene(params),
+    )
+
+
+def _maa_height_tex(at: str) -> str:
+    if at == "top":
+        return r"\dfrac{2q}{p\sin\alpha\tan\beta}"
+    return r"\dfrac{2q\tan\beta}{p\sin\alpha}"
+
+
+def _maa_side(p: dict) -> PartText:
+    return PartText(
+        r"Write $NB$ in terms of $p$, $q$ and $\alpha$.",
+        [
+            r"\text{Area }\triangle NAB = \tfrac{1}{2}\,NA\cdot NB\sin A\hat{N}B",
+            r"q = \tfrac{1}{2}\,p\cdot NB\sin\alpha",
+            r"NB = \dfrac{2q}{p\sin\alpha}",
+        ],
+    )
+
+
+def _maa_show(p: dict) -> PartText:
+    at = p["at"]
+    if at == "depression":
+        reason = (
+            r"M\hat{B}N = \beta\quad(\text{alternate }\angle\text{s; the horizontal "
+            r"through } M \parallel NB)"
+        )
+    elif at == "elevation":
+        reason = r"M\hat{B}N = \beta\quad(\text{angle of elevation})"
+    else:
+        reason = r"N\hat{M}B = \beta\quad(\text{given})"
+    if at == "top":
+        ratio, solved = r"\tan\beta = \dfrac{NB}{MN}", r"MN = \dfrac{NB}{\tan\beta}"
+    else:
+        ratio, solved = r"\tan\beta = \dfrac{MN}{NB}", r"MN = NB\tan\beta"
+    return PartText(
+        rf"Show that $MN = {_maa_height_tex(at)}$.",
+        [
+            reason,
+            rf"{ratio}\quad(\triangle MNB,\ M\hat{{N}}B = 90^\circ)",
+            rf"{solved} = {_maa_height_tex(at)}",
+        ],
+    )
+
+
+def _maa_angle(p: dict) -> PartText:
+    h, pp, q, beta = p["h"], p["p"], p["q"], p["beta"]
+    which = "<" if p["acute"] else ">"
+    tan = rf"\tan {beta}^\circ"
+    if p["at"] == "top":
+        sub = rf"{h} = \dfrac{{2({q})}}{{{pp}\sin\alpha\,{tan}}}"
+        sin = rf"\sin\alpha = \dfrac{{2({q})}}{{{pp}({h}){tan}}}"
+    else:
+        sub = rf"{h} = \dfrac{{2({q}){tan}}}{{{pp}\sin\alpha}}"
+        sin = rf"\sin\alpha = \dfrac{{2({q}){tan}}}{{{pp}({h})}}"
+    v = float(p["sin_value"])
+    shown = f"{int(v * 10**4) / 10**4:.4f}".replace(".", "{,}") + r"\ldots"
+    alpha = _dp2tex(float(p["answer_alpha"]))
+    if p["acute"]:
+        last = [
+            rf"\sin\alpha = {shown}",
+            rf"\alpha = {alpha}^\circ\quad(\alpha < 90^\circ)",
+        ]
+    else:
+        ref = _dp2tex(float(180 - p["answer_alpha"]))
+        last = [
+            rf"\sin\alpha = {shown}:\ \text{{reference angle }} {ref}^\circ",
+            rf"\alpha = 180^\circ - {ref}^\circ = {alpha}^\circ"
+            r"\quad(\alpha > 90^\circ)",
+        ]
+    return PartText(_maa_ask(p, which), [sub, sin, *last])
+
+
+def _maa_ask(p: dict, which: str) -> str:
+    return (
+        rf"Calculate $\alpha$ if $\alpha {which} 90^\circ$, $MN = {p['h']}$ m, "
+        rf"$p = {p['p']}$ m, $q = {p['q']}$ m$^2$ and $\beta = {p['beta']}^\circ$."
+    )
+
+
+MAA_PARTS = (
+    PartSpec("side", _maa_side, default_marks=2),
+    PartSpec("show", _maa_show, default_marks=2),
+    PartSpec("angle", _maa_angle, default_marks=3),
 )
 
 

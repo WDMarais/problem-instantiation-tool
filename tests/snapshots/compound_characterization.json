@@ -161178,6 +161178,3488 @@
     ]
    }
   },
+  "mast_area_angle": {
+   "0": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "3506/25"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 80$ m, $p = 145$ m, $q = 5500$ m$^2$ and $\\beta = 34^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "80 = \\dfrac{2(5500)\\tan 34^\\circ}{145\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(5500)\\tan 34^\\circ}{145(80)}",
+        "\\sin\\alpha = 0{,}6396\\ldots:\\ \\text{reference angle } 39{,}76^\\circ",
+        "\\alpha = 180^\\circ - 39{,}76^\\circ = 140{,}24^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 80$ m, $p = 145$ m, $q = 5500$ m$^2$ and $\\beta = 34^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 39{,}76^\\circ = 140{,}24^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "3506/25",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 34,
+     "h": 80,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 145,
+     "q": 5500,
+     "sin_value": "55*tan(17*pi/90)/58"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "5549/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 90$ m, $p = 95$ m, $q = 4350$ m$^2$ and $\\beta = 39^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "90 = \\dfrac{2(4350)\\tan 39^\\circ}{95\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(4350)\\tan 39^\\circ}{95(90)}",
+        "\\sin\\alpha = 0{,}8239\\ldots",
+        "\\alpha = 55{,}49^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 90$ m, $p = 95$ m, $q = 4350$ m$^2$ and $\\beta = 39^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 55{,}49^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "5549/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 39,
+     "h": 90,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 95,
+     "q": 4350,
+     "sin_value": "-58*(sqrt(3)*(1/4 - sqrt(5)/4)/2 + sqrt(sqrt(5)/8 + 5/8)/2)/(57*(-1/8 + sqrt(5)/8 + sqrt(3)*sqrt(sqrt(5)/8 + 5/8)/2)) + 58/(57*(-1/8 + sqrt(5)/8 + sqrt(3)*sqrt(sqrt(5)/8 + 5/8)/2))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "2549/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 150$ m, $p = 60$ m, $q = 4350$ m$^2$ and $\\beta = 66^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "150 = \\dfrac{2(4350)}{60\\sin\\alpha\\,\\tan 66^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(4350)}{60(150)\\tan 66^\\circ}",
+        "\\sin\\alpha = 0{,}4303\\ldots",
+        "\\alpha = 25{,}49^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 150$ m, $p = 60$ m, $q = 4350$ m$^2$ and $\\beta = 66^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 25{,}49^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "2549/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 66,
+     "h": 150,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 60,
+     "q": 4350,
+     "sin_value": "29/(30*(-(-sqrt(3)*sqrt(sqrt(5)/8 + 5/8)/2 - 1/8 + sqrt(5)/8)/(-sqrt(3)*(1/4 - sqrt(5)/4)/2 + sqrt(sqrt(5)/8 + 5/8)/2) + 1/(-sqrt(3)*(1/4 - sqrt(5)/4)/2 + sqrt(sqrt(5)/8 + 5/8)/2)))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "17561/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 130$ m, $p = 120$ m, $q = 450$ m$^2$ and $\\beta = 53^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "130 = \\dfrac{2(450)\\tan 53^\\circ}{120\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(450)\\tan 53^\\circ}{120(130)}",
+        "\\sin\\alpha = 0{,}0765\\ldots:\\ \\text{reference angle } 4{,}39^\\circ",
+        "\\alpha = 180^\\circ - 4{,}39^\\circ = 175{,}61^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 130$ m, $p = 120$ m, $q = 450$ m$^2$ and $\\beta = 53^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 4{,}39^\\circ = 175{,}61^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "17561/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 53,
+     "h": 130,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 120,
+     "q": 450,
+     "sin_value": "3*tan(53*pi/180)/52"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "2951/20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 125$ m, $p = 100$ m, $q = 4450$ m$^2$ and $\\beta = 37^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "125 = \\dfrac{2(4450)\\tan 37^\\circ}{100\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(4450)\\tan 37^\\circ}{100(125)}",
+        "\\sin\\alpha = 0{,}5365\\ldots:\\ \\text{reference angle } 32{,}45^\\circ",
+        "\\alpha = 180^\\circ - 32{,}45^\\circ = 147{,}55^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 125$ m, $p = 100$ m, $q = 4450$ m$^2$ and $\\beta = 37^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 32{,}45^\\circ = 147{,}55^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "2951/20",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 37,
+     "h": 125,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 100,
+     "q": 4450,
+     "sin_value": "89*tan(37*pi/180)/125"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "10977/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 45$ m, $p = 120$ m, $q = 1650$ m$^2$ and $\\beta = 57^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "45 = \\dfrac{2(1650)\\tan 57^\\circ}{120\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(1650)\\tan 57^\\circ}{120(45)}",
+        "\\sin\\alpha = 0{,}9410\\ldots:\\ \\text{reference angle } 70{,}23^\\circ",
+        "\\alpha = 180^\\circ - 70{,}23^\\circ = 109{,}77^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 45$ m, $p = 120$ m, $q = 1650$ m$^2$ and $\\beta = 57^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 70{,}23^\\circ = 109{,}77^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "10977/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 57,
+     "h": 45,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 120,
+     "q": 1650,
+     "sin_value": "-11*(-sqrt(3)*(1/4 + sqrt(5)/4)/2 + sqrt(5/8 - sqrt(5)/8)/2)/(18*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2)) + 11/(18*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "839/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 60$ m, $p = 135$ m, $q = 1800$ m$^2$ and $\\beta = 33^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "60 = \\dfrac{2(1800)\\tan 33^\\circ}{135\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(1800)\\tan 33^\\circ}{135(60)}",
+        "\\sin\\alpha = 0{,}2886\\ldots",
+        "\\alpha = 16{,}78^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 60$ m, $p = 135$ m, $q = 1800$ m$^2$ and $\\beta = 33^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 16{,}78^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "839/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 33,
+     "h": 60,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 135,
+     "q": 1800,
+     "sin_value": "-4*(-sqrt(5/8 - sqrt(5)/8)/2 + sqrt(3)*(1/4 + sqrt(5)/4)/2)/(9*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2)) + 4/(9*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "79/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 100$ m, $p = 135$ m, $q = 400$ m$^2$ and $\\beta = 25^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "100 = \\dfrac{2(400)\\tan 25^\\circ}{135\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(400)\\tan 25^\\circ}{135(100)}",
+        "\\sin\\alpha = 0{,}0276\\ldots",
+        "\\alpha = 1{,}58^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 100$ m, $p = 135$ m, $q = 400$ m$^2$ and $\\beta = 25^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 1{,}58^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "79/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 25,
+     "h": 100,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 135,
+     "q": 400,
+     "sin_value": "8*tan(5*pi/36)/135"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "7461/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 95$ m, $p = 65$ m, $q = 2850$ m$^2$ and $\\beta = 29^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "95 = \\dfrac{2(2850)\\tan 29^\\circ}{65\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(2850)\\tan 29^\\circ}{65(95)}",
+        "\\sin\\alpha = 0{,}5116\\ldots:\\ \\text{reference angle } 30{,}78^\\circ",
+        "\\alpha = 180^\\circ - 30{,}78^\\circ = 149{,}22^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 95$ m, $p = 65$ m, $q = 2850$ m$^2$ and $\\beta = 29^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 30{,}78^\\circ = 149{,}22^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "7461/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 29,
+     "h": 95,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 65,
+     "q": 2850,
+     "sin_value": "12*tan(29*pi/180)/13"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "6261/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 145$ m, $p = 65$ m, $q = 2500$ m$^2$ and $\\beta = 33^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "145 = \\dfrac{2(2500)}{65\\sin\\alpha\\,\\tan 33^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(2500)}{65(145)\\tan 33^\\circ}",
+        "\\sin\\alpha = 0{,}8169\\ldots:\\ \\text{reference angle } 54{,}78^\\circ",
+        "\\alpha = 180^\\circ - 54{,}78^\\circ = 125{,}22^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 145$ m, $p = 65$ m, $q = 2500$ m$^2$ and $\\beta = 33^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 54{,}78^\\circ = 125{,}22^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "6261/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 33,
+     "h": 145,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 65,
+     "q": 2500,
+     "sin_value": "200/(377*(-(-sqrt(5/8 - sqrt(5)/8)/2 + sqrt(3)*(1/4 + sqrt(5)/4)/2)/(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2) + 1/(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2)))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "273/20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 125$ m, $p = 90$ m, $q = 2300$ m$^2$ and $\\beta = 30^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "125 = \\dfrac{2(2300)\\tan 30^\\circ}{90\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(2300)\\tan 30^\\circ}{90(125)}",
+        "\\sin\\alpha = 0{,}2360\\ldots",
+        "\\alpha = 13{,}65^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 125$ m, $p = 90$ m, $q = 2300$ m$^2$ and $\\beta = 30^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 13{,}65^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "273/20",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 30,
+     "h": 125,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 90,
+     "q": 2300,
+     "sin_value": "92*sqrt(3)/675"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "351/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 145$ m, $p = 100$ m, $q = 950$ m$^2$ and $\\beta = 47^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "145 = \\dfrac{2(950)}{100\\sin\\alpha\\,\\tan 47^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(950)}{100(145)\\tan 47^\\circ}",
+        "\\sin\\alpha = 0{,}1221\\ldots",
+        "\\alpha = 7{,}02^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 145$ m, $p = 100$ m, $q = 950$ m$^2$ and $\\beta = 47^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 7{,}02^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "351/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 47,
+     "h": 145,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 100,
+     "q": 950,
+     "sin_value": "19/(145*tan(47*pi/180))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "773/20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 145$ m, $p = 135$ m, $q = 5700$ m$^2$ and $\\beta = 47^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "145 = \\dfrac{2(5700)\\tan 47^\\circ}{135\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(5700)\\tan 47^\\circ}{135(145)}",
+        "\\sin\\alpha = 0{,}6245\\ldots",
+        "\\alpha = 38{,}65^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 145$ m, $p = 135$ m, $q = 5700$ m$^2$ and $\\beta = 47^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 38{,}65^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "773/20",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 47,
+     "h": 145,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 135,
+     "q": 5700,
+     "sin_value": "152*tan(47*pi/180)/261"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "2579/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 60$ m, $p = 125$ m, $q = 4250$ m$^2$ and $\\beta = 69^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "60 = \\dfrac{2(4250)}{125\\sin\\alpha\\,\\tan 69^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(4250)}{125(60)\\tan 69^\\circ}",
+        "\\sin\\alpha = 0{,}4350\\ldots",
+        "\\alpha = 25{,}79^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 60$ m, $p = 125$ m, $q = 4250$ m$^2$ and $\\beta = 69^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 25{,}79^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "2579/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 69,
+     "h": 60,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 125,
+     "q": 4250,
+     "sin_value": "17/(15*(-(-sqrt(sqrt(5)/8 + 5/8)/2 + sqrt(3)*(1/4 - sqrt(5)/4)/2)/(-sqrt(5)/8 + 1/8 + sqrt(3)*sqrt(sqrt(5)/8 + 5/8)/2) + 1/(-sqrt(5)/8 + 1/8 + sqrt(3)*sqrt(sqrt(5)/8 + 5/8)/2)))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "15003/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "26ae916c227829fa",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 130$ m, $p = 85$ m, $q = 4250$ m$^2$ and $\\beta = 33^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "130 = \\dfrac{2(4250)\\tan 33^\\circ}{85\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(4250)\\tan 33^\\circ}{85(130)}",
+        "\\sin\\alpha = 0{,}4995\\ldots:\\ \\text{reference angle } 29{,}97^\\circ",
+        "\\alpha = 180^\\circ - 29{,}97^\\circ = 150{,}03^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "26ae916c227829fa",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 130$ m, $p = 85$ m, $q = 4250$ m$^2$ and $\\beta = 33^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 29{,}97^\\circ = 150{,}03^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "15003/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 33,
+     "h": 130,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 85,
+     "q": 4250,
+     "sin_value": "-10*(-sqrt(5/8 - sqrt(5)/8)/2 + sqrt(3)*(1/4 + sqrt(5)/4)/2)/(13*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2)) + 10/(13*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "461/20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 75$ m, $p = 145$ m, $q = 5850$ m$^2$ and $\\beta = 20^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "75 = \\dfrac{2(5850)\\tan 20^\\circ}{145\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(5850)\\tan 20^\\circ}{145(75)}",
+        "\\sin\\alpha = 0{,}3915\\ldots",
+        "\\alpha = 23{,}05^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 75$ m, $p = 145$ m, $q = 5850$ m$^2$ and $\\beta = 20^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 23{,}05^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "461/20",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 20,
+     "h": 75,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 145,
+     "q": 5850,
+     "sin_value": "156*tan(pi/9)/145"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "1507/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "88cabcdd84791f6e",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 80$ m, $p = 100$ m, $q = 2450$ m$^2$ and $\\beta = 23^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "80 = \\dfrac{2(2450)\\tan 23^\\circ}{100\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(2450)\\tan 23^\\circ}{100(80)}",
+        "\\sin\\alpha = 0{,}2599\\ldots",
+        "\\alpha = 15{,}07^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "88cabcdd84791f6e",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 80$ m, $p = 100$ m, $q = 2450$ m$^2$ and $\\beta = 23^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 15{,}07^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "1507/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 23,
+     "h": 80,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 100,
+     "q": 2450,
+     "sin_value": "49*tan(23*pi/180)/80"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "4052/25"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 150$ m, $p = 110$ m, $q = 1350$ m$^2$ and $\\beta = 28^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "150 = \\dfrac{2(1350)}{110\\sin\\alpha\\,\\tan 28^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(1350)}{110(150)\\tan 28^\\circ}",
+        "\\sin\\alpha = 0{,}3077\\ldots:\\ \\text{reference angle } 17{,}92^\\circ",
+        "\\alpha = 180^\\circ - 17{,}92^\\circ = 162{,}08^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 150$ m, $p = 110$ m, $q = 1350$ m$^2$ and $\\beta = 28^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 17{,}92^\\circ = 162{,}08^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "4052/25",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 28,
+     "h": 150,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 110,
+     "q": 1350,
+     "sin_value": "9/(55*tan(7*pi/45))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "1833/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "88cabcdd84791f6e",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 25$ m, $p = 140$ m, $q = 1800$ m$^2$ and $\\beta = 17^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "25 = \\dfrac{2(1800)\\tan 17^\\circ}{140\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(1800)\\tan 17^\\circ}{140(25)}",
+        "\\sin\\alpha = 0{,}3144\\ldots",
+        "\\alpha = 18{,}33^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "88cabcdd84791f6e",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 25$ m, $p = 140$ m, $q = 1800$ m$^2$ and $\\beta = 17^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 18{,}33^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "1833/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 17,
+     "h": 25,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 140,
+     "q": 1800,
+     "sin_value": "36*tan(17*pi/180)/35"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "907/20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 125$ m, $p = 50$ m, $q = 2950$ m$^2$ and $\\beta = 53^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "125 = \\dfrac{2(2950)}{50\\sin\\alpha\\,\\tan 53^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(2950)}{50(125)\\tan 53^\\circ}",
+        "\\sin\\alpha = 0{,}7113\\ldots",
+        "\\alpha = 45{,}35^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 125$ m, $p = 50$ m, $q = 2950$ m$^2$ and $\\beta = 53^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 45{,}35^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "907/20",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 53,
+     "h": 125,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 50,
+     "q": 2950,
+     "sin_value": "118/(125*tan(53*pi/180))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "7059/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 105$ m, $p = 70$ m, $q = 1800$ m$^2$ and $\\beta = 38^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "105 = \\dfrac{2(1800)}{70\\sin\\alpha\\,\\tan 38^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(1800)}{70(105)\\tan 38^\\circ}",
+        "\\sin\\alpha = 0{,}6269\\ldots:\\ \\text{reference angle } 38{,}82^\\circ",
+        "\\alpha = 180^\\circ - 38{,}82^\\circ = 141{,}18^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 105$ m, $p = 70$ m, $q = 1800$ m$^2$ and $\\beta = 38^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 38{,}82^\\circ = 141{,}18^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "7059/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 38,
+     "h": 105,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 70,
+     "q": 1800,
+     "sin_value": "24/(49*tan(19*pi/90))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "564/25"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 105$ m, $p = 115$ m, $q = 4750$ m$^2$ and $\\beta = 26^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "105 = \\dfrac{2(4750)\\tan 26^\\circ}{115\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(4750)\\tan 26^\\circ}{115(105)}",
+        "\\sin\\alpha = 0{,}3837\\ldots",
+        "\\alpha = 22{,}56^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 105$ m, $p = 115$ m, $q = 4750$ m$^2$ and $\\beta = 26^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 22{,}56^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "564/25",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 26,
+     "h": 105,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 115,
+     "q": 4750,
+     "sin_value": "380*tan(13*pi/90)/483"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "7811/100"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 75$ m, $p = 115$ m, $q = 5600$ m$^2$ and $\\beta = 53^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "75 = \\dfrac{2(5600)}{115\\sin\\alpha\\,\\tan 53^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(5600)}{115(75)\\tan 53^\\circ}",
+        "\\sin\\alpha = 0{,}9785\\ldots",
+        "\\alpha = 78{,}11^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 75$ m, $p = 115$ m, $q = 5600$ m$^2$ and $\\beta = 53^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 78{,}11^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "7811/100",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 53,
+     "h": 75,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 115,
+     "q": 5600,
+     "sin_value": "448/(345*tan(53*pi/180))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "1028/25"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 110$ m, $p = 30$ m, $q = 4050$ m$^2$ and $\\beta = 15^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "110 = \\dfrac{2(4050)\\tan 15^\\circ}{30\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(4050)\\tan 15^\\circ}{30(110)}",
+        "\\sin\\alpha = 0{,}6576\\ldots",
+        "\\alpha = 41{,}12^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e6db01b67256131f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 110$ m, $p = 30$ m, $q = 4050$ m$^2$ and $\\beta = 15^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 41{,}12^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "1028/25",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 15,
+     "h": 110,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 30,
+     "q": 4050,
+     "sin_value": "54/11 - 27*sqrt(3)/11"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "8167/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "26ae916c227829fa",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 40$ m, $p = 30$ m, $q = 600$ m$^2$ and $\\beta = 16^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "40 = \\dfrac{2(600)\\tan 16^\\circ}{30\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(600)\\tan 16^\\circ}{30(40)}",
+        "\\sin\\alpha = 0{,}2867\\ldots:\\ \\text{reference angle } 16{,}66^\\circ",
+        "\\alpha = 180^\\circ - 16{,}66^\\circ = 163{,}34^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "26ae916c227829fa",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 40$ m, $p = 30$ m, $q = 600$ m$^2$ and $\\beta = 16^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 16{,}66^\\circ = 163{,}34^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "8167/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 16,
+     "h": 40,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 30,
+     "q": 600,
+     "sin_value": "tan(4*pi/45)"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "7073/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 135$ m, $p = 75$ m, $q = 5250$ m$^2$ and $\\beta = 59^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "135 = \\dfrac{2(5250)}{75\\sin\\alpha\\,\\tan 59^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(5250)}{75(135)\\tan 59^\\circ}",
+        "\\sin\\alpha = 0{,}6231\\ldots:\\ \\text{reference angle } 38{,}54^\\circ",
+        "\\alpha = 180^\\circ - 38{,}54^\\circ = 141{,}46^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e32ea4e77e5b86d9",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 135$ m, $p = 75$ m, $q = 5250$ m$^2$ and $\\beta = 59^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 38{,}54^\\circ = 141{,}46^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "7073/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 59,
+     "h": 135,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 75,
+     "q": 5250,
+     "sin_value": "28/(27*tan(59*pi/180))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "131/2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "N\\hat{M}B = \\beta\\quad(\\text{given})",
+        "\\tan\\beta = \\dfrac{NB}{MN}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 95$ m, $p = 140$ m, $q = 1850$ m$^2$ and $\\beta = 17^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "95 = \\dfrac{2(1850)}{140\\sin\\alpha\\,\\tan 17^\\circ}",
+        "\\sin\\alpha = \\dfrac{2(1850)}{140(95)\\tan 17^\\circ}",
+        "\\sin\\alpha = 0{,}9099\\ldots",
+        "\\alpha = 65{,}50^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d25843c5daddac0f",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. $N\\hat{M}B = \\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = \\dfrac{NB}{\\tan\\beta} = \\dfrac{2q}{p\\sin\\alpha\\tan\\beta}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 95$ m, $p = 140$ m, $q = 1850$ m$^2$ and $\\beta = 17^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 65{,}50^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "131/2",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "top",
+     "beta": 17,
+     "h": 95,
+     "height": "2*q/(p*sin(alpha)*tan(beta))",
+     "p": 140,
+     "q": 1850,
+     "sin_value": "37/(133*tan(17*pi/180))"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "103/50"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "88cabcdd84791f6e",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 80$ m, $p = 120$ m, $q = 500$ m$^2$ and $\\beta = 19^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "80 = \\dfrac{2(500)\\tan 19^\\circ}{120\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(500)\\tan 19^\\circ}{120(80)}",
+        "\\sin\\alpha = 0{,}0358\\ldots",
+        "\\alpha = 2{,}06^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "88cabcdd84791f6e",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha < 90^\\circ$, $MN = 80$ m, $p = 120$ m, $q = 500$ m$^2$ and $\\beta = 19^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 2{,}06^\\circ\\quad(\\alpha < 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": true,
+     "answer_alpha": "103/50",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 19,
+     "h": 80,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 120,
+     "q": 500,
+     "sin_value": "5*tan(19*pi/180)/48"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "170"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "26ae916c227829fa",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{alternate }\\angle\\text{s; the horizontal through } M \\parallel NB)",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 145$ m, $p = 100$ m, $q = 1500$ m$^2$ and $\\beta = 40^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "145 = \\dfrac{2(1500)\\tan 40^\\circ}{100\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(1500)\\tan 40^\\circ}{100(145)}",
+        "\\sin\\alpha = 0{,}1736\\ldots:\\ \\text{reference angle } 10{,}00^\\circ",
+        "\\alpha = 180^\\circ - 10{,}00^\\circ = 170{,}00^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "26ae916c227829fa",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. The angle of depression from $M$ to $B$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 145$ m, $p = 100$ m, $q = 1500$ m$^2$ and $\\beta = 40^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 10{,}00^\\circ = 170{,}00^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "170",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "depression",
+     "beta": 40,
+     "h": 145,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 100,
+     "q": 1500,
+     "sin_value": "6*tan(2*pi/9)/29"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "2*q/(p*sin(alpha))",
+     "4359/25"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Area }\\triangle NAB = \\tfrac{1}{2}\\,NA\\cdot NB\\sin A\\hat{N}B",
+        "q = \\tfrac{1}{2}\\,p\\cdot NB\\sin\\alpha",
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "M\\hat{B}N = \\beta\\quad(\\text{angle of elevation})",
+        "\\tan\\beta = \\dfrac{MN}{NB}\\quad(\\triangle MNB,\\ M\\hat{N}B = 90^\\circ)",
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 90$ m, $p = 115$ m, $q = 700$ m$^2$ and $\\beta = 36^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "90 = \\dfrac{2(700)\\tan 36^\\circ}{115\\sin\\alpha}",
+        "\\sin\\alpha = \\dfrac{2(700)\\tan 36^\\circ}{115(90)}",
+        "\\sin\\alpha = 0{,}0982\\ldots:\\ \\text{reference angle } 5{,}64^\\circ",
+        "\\alpha = 180^\\circ - 5{,}64^\\circ = 174{,}36^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7c692779750c4ff1",
+     "instruction": "$MN$ is a vertical mast with its foot $N$ on level ground. The points $N$, $A$ and $B$ lie in the same horizontal plane. $A\\hat{N}B = \\alpha$, $NA = p$ metres and the area of $\\triangle NAB$ is $q$ m$^2$. From $B$, the angle of elevation of $M$ is $\\beta$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write $NB$ in terms of $p$, $q$ and $\\alpha$.",
+       "marks": 2,
+       "memo_steps": [
+        "NB = \\dfrac{2q}{p\\sin\\alpha}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $MN = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}$.",
+       "marks": 2,
+       "memo_steps": [
+        "MN = NB\\tan\\beta = \\dfrac{2q\\tan\\beta}{p\\sin\\alpha}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $\\alpha$ if $\\alpha > 90^\\circ$, $MN = 90$ m, $p = 115$ m, $q = 700$ m$^2$ and $\\beta = 36^\\circ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\alpha = 180^\\circ - 5{,}64^\\circ = 174{,}36^\\circ\\quad(\\alpha > 90^\\circ)"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "acute": false,
+     "answer_alpha": "4359/25",
+     "answer_side": "2*q/(p*sin(alpha))",
+     "at": "elevation",
+     "beta": 36,
+     "h": 90,
+     "height": "2*q*tan(beta)/(p*sin(alpha))",
+     "p": 115,
+     "q": 700,
+     "sin_value": "28*sqrt(5 - 2*sqrt(5))/207"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_side"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_alpha",
+      "tolerance": 0.01
+     }
+    ]
+   }
+  },
   "ogive_reading": {
    "0": {
     "canonicals": [

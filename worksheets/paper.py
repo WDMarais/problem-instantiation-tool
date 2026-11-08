@@ -2833,8 +2833,22 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("shift", 2, "5"),
             ),
         ),
-        # Question 7 is out: trig_3d_tower finds heights from angles, and the
-        # source uses the area rule, a symbolic answer, and solves for an angle.
+        # Question 7 whole — mast_area_angle: a mast over a horizontal triangle of
+        # area q; a side in letters by the area rule, the show-that for the mast,
+        # and the triangle's angle from numbers (acute, or obtuse as a curveball).
+        # The 7 headline marks split 2 engine-graded (the side's expression, α) +
+        # 5 hand-marked (the area rule, the show-that, the substitution).
+        PaperSlot(
+            "7",
+            7,
+            "3-D — a side by the area rule, show the mast's height, the angle",
+            problem_id="mast_area_angle",
+            parts=(
+                PartPick("side", 2, "1"),
+                PartPick("show", 2, "2"),
+                PartPick("angle", 3, "3"),
+            ),
+        ),
         #
         # 8.1 — the angle-at-the-centre proof is in this hand-marked pool, which
         # draws one of its circle-theorem proofs.
