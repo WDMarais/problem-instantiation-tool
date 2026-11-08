@@ -11,6 +11,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.building_worker import building_worker
 from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.double_angle_extreme import double_angle_extreme
 from content.problems.double_angle_extreme import model as dae_model
@@ -2031,6 +2032,171 @@ def _maa_ask(p: dict, which: str) -> str:
         rf"Calculate $\alpha$ if $\alpha {which} 90^\circ$, $MN = {p['h']}$ m, "
         rf"$p = {p['p']}$ m, $q = {p['q']}$ m$^2$ and $\beta = {p['beta']}^\circ$."
     )
+
+
+# ── a worker on a building (2024 Nov P2 Q8) ──────────────────────────────────────
+
+
+def _bw_deg_text(x) -> str:
+    """An angle for the figure, as plain text: 122°, or 46,85° with a comma."""
+    x = sympy.Rational(x)
+    return f"{int(x)}°" if x == int(x) else f"{float(x):.2f}°".replace(".", ",")
+
+
+def _bw_num(x) -> str:
+    """A length or angle for the memo: whole, or to two decimals."""
+    x = sympy.Rational(x)
+    return str(int(x)) if x == int(x) else _dp2tex(float(x))
+
+
+def _building_scene(p: dict) -> str:
+    """The building KL over the ground triangle PKQ, the worker W on KL. Not to
+    scale (W's place on KL is fixed); the given angles are labelled."""
+    K, L, W = (0.6, 3.0, 0.0), (0.6, 3.0, 5.2), (0.6, 3.0, 2.2)
+    P, Q = (-4.0, 0.0, 0.0), (4.0, 0.0, 0.0)
+    points = [
+        Point3D("P", *P, label_dir=(-0.7, -0.9)),
+        Point3D("Q", *Q, label_dir=(1.0, -0.3)),
+        Point3D("K", *K, label_dir=(-1.0, 0.4)),
+        Point3D("L", *L, label_dir=(0.0, 1.0)),
+        Point3D("W", *W, label_dir=(-1.0, 0.0)),
+    ]
+    segments = [
+        Segment("P", "Q"),
+        Segment("P", "K"),
+        Segment("K", "Q"),
+        Segment("K", "L"),
+        Segment("P", "L"),
+        Segment("W", "Q"),
+    ]
+    theta = _bw_deg_text(p["theta"])
+    if p["at_p"] == "elevation":
+        # the wedge KPL is thin on screen: a long arc, where it is wide enough
+        at_p = Angle(
+            vertex="P", a="K", b="L", label=theta, radius=62, label_offset=(6, -2)
+        )
+    else:
+        points.append(Point3D("H", -1.7, 1.5, 5.2, dot=False, label=""))
+        segments.append(Segment("L", "H", dashed=True))
+        at_p = Angle(
+            vertex="L", a="H", b="P", label=theta, radius=34, label_offset=(-16, 2)
+        )
+    given = _bw_deg_text(p["given_w"])
+    if p["at_w"] == "obtuse_at_w":
+        at_w = Angle(vertex="W", a="L", b="Q", label=given, radius=22)
+    else:
+        at_w = Angle(vertex="Q", a="K", b="W", label=given, radius=40)
+    scene = Scene3D(
+        points=points,
+        faces=[
+            Face(("P", "Q", "K"), fill="#d97706", opacity=0.13),  # the ground
+            Face(("K", "Q", "L"), fill="#3b82f6", opacity=0.09),  # upright KQL
+        ],
+        segments=segments,
+        angles=[
+            Angle(vertex="K", a="L", b="Q", right=True),
+            Angle(vertex="K", a="P", b="Q", label=_bw_deg_text(p["angle_k"])),
+            at_p,
+            at_w,
+        ],
+        view=View(azimuth_deg=25.0, elevation_deg=35.0),
+        width=380,
+        height=300,
+        pad=48,
+    )
+    return _render_scene3d(scene)
+
+
+_BW_AT_P = {
+    "elevation": "The angle of elevation of $L$ from $P$ is ${t}$.",
+    "depression": "The angle of depression from $L$ to $P$ is ${t}$.",
+}
+_BW_AT_W = {
+    "obtuse_at_w": r"$L\hat{{W}}Q = {g}$.",
+    "elevation_of_w": "The angle of elevation of $W$ from $Q$ is ${g}$.",
+}
+
+
+def _bw_deg(x) -> str:
+    return rf"{_bw_num(x)}^\circ"
+
+
+@registers(building_worker)
+def template_building_worker(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2024 Nov P2 Q8: a building KL, observers P
+    and Q on the ground, a worker at W on KL. PK by tan (1 of 2 engine-graded);
+    LW by the cosine rule's quadratic, tan and a difference (1 of 7)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            rf"$KL$ is a vertical building with its foot $K$ and its top $L$, and "
+            rf"$KL = {p['h']}$ m. Two observers stand at $P$ and $Q$, "
+            rf"${p['d']}$ m apart, in the same horizontal plane as $K$. A worker "
+            r"is at $W$ on $KL$. "
+            + _BW_AT_P[p["at_p"]].format(t=_bw_deg(p["theta"]))
+            + rf" $P\hat{{K}}Q = {_bw_deg(p['angle_k'])}$. "
+            + _BW_AT_W[p["at_w"]].format(g=_bw_deg(p["given_w"]))
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(BW_PARTS, building_worker, params, detail),
+        graph_svg=_building_scene(params),
+    )
+
+
+def _bw_base(p: dict) -> PartText:
+    t = _bw_deg(p["theta"])
+    reason = r"\quad(\text{alt. }\angle\text{s})" if p["at_p"] == "depression" else ""
+    return PartText(
+        "How far is $P$ from $K$?",
+        [
+            rf"\tan {t} = \dfrac{{KL}}{{PK}} = \dfrac{{{p['h']}}}{{PK}}{reason}",
+            rf"PK = \dfrac{{{p['h']}}}{{\tan {t}}} = {_bw_num(p['answer_base'])}"
+            r"\text{ m}",
+        ],
+    )
+
+
+def _bw_signed(x) -> str:
+    x = sympy.Rational(x)
+    return f"{'+' if x >= 0 else '-'} {_bw_num(abs(x))}"
+
+
+def _bw_below(p: dict) -> PartText:
+    pk, d, k = _bw_num(p["answer_base"]), p["d"], _bw_deg(p["angle_k"])
+    side, rise = _bw_num(p["side"]), _bw_num(p["rise"])
+    if p["at_w"] == "obtuse_at_w":
+        angle = _bw_deg(p["angle_w"])
+        at_w = [
+            rf"Q\hat{{W}}K = 180^\circ - {_bw_deg(p['given_w'])} = {angle}"
+            r"\quad(\angle\text{s on a straight line})",
+            rf"\tan {angle} = \dfrac{{KQ}}{{KW}}:\ KW = \dfrac{{{side}}}"
+            rf"{{\tan {angle}}} = {rise}\text{{ m}}",
+        ]
+    else:
+        phi = _bw_deg(p["given_w"])
+        at_w = [
+            rf"W\hat{{Q}}K = {phi},\ W\hat{{K}}Q = 90^\circ",
+            rf"\tan {phi} = \dfrac{{KW}}{{KQ}}:\ KW = {side}\tan {phi} = {rise}"
+            r"\text{ m}",
+        ]
+    return PartText(
+        "Find $LW$, how far the worker is below the top.",
+        [
+            r"PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\cos P\hat{K}Q\quad(\text{cosine rule})",
+            rf"{d}^2 = x^2 + {pk}^2 - 2x({pk})\cos {k}",
+            rf"x^2 {_bw_signed(p['b'])}x {_bw_signed(p['c'])} = 0",
+            rf"KQ = x = {side}\text{{ m}}\quad(x > 0)",
+            *at_w,
+            rf"LW = {p['h']} - {rise} = {_bw_num(p['answer_below'])}\text{{ m}}",
+        ],
+    )
+
+
+BW_PARTS = (
+    PartSpec("base", _bw_base, default_marks=2),
+    PartSpec("below", _bw_below, default_marks=7),
+)
 
 
 MAA_PARTS = (
