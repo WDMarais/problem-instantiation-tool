@@ -1,10 +1,14 @@
 """
 Moves on one angle's ratios: the quadrant from an interval and a sign, the other
 ratio by Pythagoras, the double angles, and reduction of an angle past 360°. All
-values are exact (SymPy rationals and surds); angles are whole degrees.
+values are exact (SymPy rationals and surds); angles are whole degrees, except a
+calculator's reference angle, rounded to two decimals as the memo rounds it.
 """
 
 from __future__ import annotations
+
+import math
+from decimal import ROUND_HALF_UP, Decimal
 
 import sympy
 
@@ -270,6 +274,66 @@ def as_ratio(q) -> sympy.Expr:
     return k * ratio
 
 
+class NotRationalRootsError(ValueError):
+    """A quadratic in a ratio does not split into two rational roots, so it does
+    not factorise over the integers."""
+
+
+def squared_quadratic(a: int, letter, b: int, red, c: int, d: int) -> sympy.Expr:
+    """√(a·letter² + b·red + c) = d, squared and set to 0, with the reduced term
+    red already written in the letter: a·letter² + b·red + c − d²."""
+    return sympy.expand(a * letter**2 + b * red + c - d**2)
+
+
+def quadratic_roots(poly, letter) -> tuple:
+    """The two rational roots of a quadratic in the letter, least first."""
+    roots = sympy.Poly(poly, letter).all_roots()
+    if len(roots) != 2 or not all(r.is_Rational for r in roots):
+        raise NotRationalRootsError(str(poly))
+    return tuple(sorted(roots))
+
+
+def ratio_range(roots) -> tuple:
+    """The roots a sine or cosine can take: those in [−1; 1]."""
+    return tuple(r for r in roots if -1 <= r <= 1)
+
+
+def ref_angle(fn: str, value):
+    """The reference angle of |value|: a whole degree where it is one (30°, 60°,
+    90°, 0°), else rounded to two decimals, half up, as the memo rounds it."""
+    v = float(abs(value))
+    ref = math.degrees(math.asin(v) if fn == "sin" else math.acos(v))
+    if abs(ref - round(ref)) < 1e-9:
+        return sympy.Integer(round(ref))
+    two_dp = Decimal(repr(ref)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return sympy.Rational(str(two_dp))
+
+
+def _base_angles(fn: str, value) -> set:
+    """The angles in [0°; 360°) where fn = value, by the reference angle's
+    quadrants."""
+    a = ref_angle(fn, value)
+    if fn == "sin":
+        both = (a, 180 - a) if value >= 0 else (180 + a, 360 - a)
+    else:
+        both = (a, 360 - a) if value >= 0 else (180 - a, 180 + a)
+    return {x % 360 for x in both}
+
+
+def ratio_angles(fn: str, values, lo: int, hi: int, closed: bool) -> tuple:
+    """Every x in the interval (lo; hi), or [lo; hi] when closed, where fn x is
+    one of the values, least first."""
+    out = set()
+    for v in values:
+        for base in _base_angles(fn, v):
+            x = base + 360 * math.floor((lo - base) / 360)
+            while x <= hi:
+                if lo < x < hi or (closed and x in (lo, hi)):
+                    out.add(x)
+                x += 360
+    return tuple(sorted(out))
+
+
 def extreme_value(amp, which: str) -> sympy.Expr:
     """The maximum (|amp|) or minimum (−|amp|) of amp·sin 2x or amp·cos 2x."""
     return abs(amp) if which == "max" else -abs(amp)
@@ -323,6 +387,14 @@ OPS = {
     "divide": lambda num, den: (divide(num, den),),
     "expand_sin_double": lambda q: (expand_sin_double(q),),
     "as_ratio": lambda q: (as_ratio(q),),
+    "squared_quadratic": lambda a, letter, b, red, c, d: (
+        squared_quadratic(a, letter, b, red, c, d),
+    ),
+    "quadratic_roots": lambda poly, letter: (quadratic_roots(poly, letter),),
+    "ratio_range": lambda roots: (ratio_range(roots),),
+    "ratio_angles": lambda fn, values, lo, hi, closed: (
+        ratio_angles(fn, values, lo, hi, closed),
+    ),
     "extreme_value": lambda amp, which: (extreme_value(amp, which),),
     "extreme_x": lambda fn2, amp, which, lo, lo_open: (
         extreme_x(fn2, amp, which, lo, lo_open),

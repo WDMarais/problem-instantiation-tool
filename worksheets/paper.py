@@ -2057,6 +2057,17 @@ _NOV2024_P2 = PaperSpec(
             "prove a compound-angle identity (hand-marked — outside the variable set)",
             static=_COMPOUND_ANGLE_IDENTITY_PROOFS,
         ),
+        # Question 6.2 whole — root_trig_quadratic: √(a·r² + b·(a reduction of r)
+        # + c) = d, r = sin x or cos x, solved on an interval. The solution set (2)
+        # is engine-graded; squaring, reducing, factorising and rejecting a root
+        # outside [−1; 1] (4) are hand-marked.
+        PaperSlot(
+            "6.2",
+            6,
+            "a root of a quadratic in sin x or cos x equals d, on an interval",
+            problem_id="root_trig_quadratic",
+            auto_marks=2,
+        ),
         # Question 6.3 whole — double_angle_extreme: g(x) a double angle in
         # disguise; its maximum or minimum value, then the smallest x in the
         # interval where g takes it. All 4 marks engine-graded.
