@@ -180,6 +180,40 @@ def add(value, q) -> sympy.Expr:
     return value + q
 
 
+class NoUnknownError(ValueError):
+    """A case's equation has no x left in it, so it fixes no family of x."""
+
+
+# the unknown angle, in degrees, of an equation's general solution
+X = sympy.Symbol("x")
+
+
+def sine_of_compound(a: int, op: int, a_first: bool) -> sympy.Expr:
+    """The angle whose sine is sin a°·cos x + op·cos a°·sin x (a − x, a + x) or
+    sin x·cos a° − cos x·sin a° (x − a): sin(A ± B) read backwards."""
+    return a + op * X if a_first else X - a
+
+
+def co_ratio_arg(n: int) -> sympy.Expr:
+    """cos nx = sin(90° − nx): the angle whose sine it is."""
+    return 90 - n * X
+
+
+def sine_cases(u, v) -> tuple:
+    """sin u = sin v: u = v + k·360° or u = 180° − v + k·360°, each written as
+    (an expression in x) = k·360°."""
+    return sympy.expand(u - v), sympy.expand(u - (180 - v))
+
+
+def solve_case(lin) -> tuple:
+    """c·x + d = k·360° gives x = −d/c + k·(360°/|c|): (base, period)."""
+    c = lin.coeff(X)
+    if c == 0:
+        raise NoUnknownError(str(lin))
+    d = lin.subs(X, 0)
+    return sympy.nsimplify(-d / c), sympy.nsimplify(360 / abs(c))
+
+
 def extreme_value(amp, which: str) -> sympy.Expr:
     """The maximum (|amp|) or minimum (−|amp|) of amp·sin 2x or amp·cos 2x."""
     return abs(amp) if which == "max" else -abs(amp)
@@ -224,6 +258,10 @@ OPS = {
         least_on_range(expr, ratio, excluded),
     ),
     "add": lambda value, q: (add(value, q),),
+    "sine_of_compound": lambda a, op, a_first: (sine_of_compound(a, op, a_first),),
+    "co_ratio_arg": lambda n: (co_ratio_arg(n),),
+    "sine_cases": lambda u, v: sine_cases(u, v),
+    "solve_case": lambda lin: solve_case(lin),
     "extreme_value": lambda amp, which: (extreme_value(amp, which),),
     "extreme_x": lambda fn2, amp, which, lo, lo_open: (
         extreme_x(fn2, amp, which, lo, lo_open),

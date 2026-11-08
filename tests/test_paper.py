@@ -593,7 +593,8 @@ def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
         ("5.2.1", 4, 0),
         ("5.2.2", 2, 2),
         ("5.2.3", 2, 2),
-        ("5.3.1", 3, None),
+        ("5.3.1", 3, 0),
+        ("5.3.2", 5, 0),
         ("6.1", 1, 1),
         ("6.2", 2, 1),
         ("6.3.1", 2, 2),
@@ -611,10 +612,11 @@ def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
     # whole (regression_spread, 2026-11-06) to 70/40, and Q6 whole
     # (sine_and_shifted_cosine, 2026-11-07) to 77/45, and Q5.1 whole
     # (ratio_double_reduction, 2026-11-07) to 86/54, and Q5.2 whole
-    # (quotient_identity, 2026-11-08) to 88/56.
+    # (quotient_identity, 2026-11-08) to 88/56, and Q5.3 whole
+    # (sine_compound_equation, 2026-11-08, hand-marked) to 93/56.
     rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 88
+    assert sum(rs.slot.marks for rs in asked) == 93
     assert sum(rs.auto_marks or 0 for rs in asked) == 56
 
 
