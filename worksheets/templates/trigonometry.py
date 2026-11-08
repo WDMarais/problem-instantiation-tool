@@ -57,6 +57,11 @@ from content.problems.trig_graph_properties import (
 from content.problems.trig_half_angle_show import trig_half_angle_show
 from content.problems.trig_simplify import trig_simplify_product, trig_simplify_reduce
 from content.problems.trig_sum_to_product import trig_sum_to_product
+from content.problems.triple_angle_quotient import triple_angle_quotient
+from content.steps.trig_ratios import C2 as _TAQ_C2
+from content.steps.trig_ratios import S2 as _TAQ_S2
+from content.steps.trig_ratios import C as _TAQ_C
+from content.steps.trig_ratios import S as _TAQ_S
 from content.steps.trig_ratios import X as _SCE_X
 from content.steps.trig_ratios import reduce_quarter
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
@@ -2177,6 +2182,146 @@ QI_PARTS = (
     PartSpec("undefined", _qi_undefined, default_marks=2, suffix="2"),
     PartSpec("minimum", _qi_minimum, default_marks=2, suffix="3"),
 )
+
+
+# ── f 3x ± f x over 1 ± cos 2x or a second sum, to one ratio (2023 Nov P2 Q5.4) ──
+
+# the letters of trig_ratios, as LaTeX; S2 can be printed as its expansion
+_TAQ_TEX = {_TAQ_S2: r"\sin 2x", _TAQ_C2: r"\cos 2x", _TAQ_S: r"\sin x"}
+_TAQ_TEX[_TAQ_C] = r"\cos x"
+
+
+def _taq_signed(terms) -> str:
+    """[(sign, tex), …] joined: a − b + c, a leading − kept."""
+    out = ""
+    for i, (s, t) in enumerate(terms):
+        out += ("-" if s < 0 else "") if i == 0 else (" - " if s < 0 else " + ")
+        out += t
+    return out
+
+
+def _taq_ordered(lead, other, lead_first: bool) -> list:
+    return [lead, other] if lead_first else [other, lead]
+
+
+def _taq_mono(e, expand_s2: bool = False) -> str:
+    """A monomial in the letters as LaTeX: 2\\sin 2x\\cos x, -2\\sin^2 x, 1."""
+    k, rest = sympy.Mul(e).as_coeff_Mul()
+    powers = rest.as_powers_dict() if rest != 1 else {}
+    body = ""
+    for letter in (_TAQ_S2, _TAQ_C2, _TAQ_S, _TAQ_C):
+        n = powers.get(letter, 0)
+        if not n:
+            continue
+        if letter == _TAQ_S2 and expand_s2:
+            body += r"(2\sin x\cos x)" if n == 1 else rf"(2\sin x\cos x)^{n}"
+            continue
+        tex = _TAQ_TEX[letter]
+        body += tex if n == 1 else tex.replace(" ", f"^{n} ", 1)
+    if not body:
+        return sympy.latex(k)
+    return {1: "", -1: "-"}.get(int(k), sympy.latex(k)) + body
+
+
+def _taq_frac(q, expand_s2: bool = False) -> str:
+    n, d = sympy.fraction(sympy.factor_terms(q))
+    if d == 1:
+        return _taq_mono(n, expand_s2)
+    neg = sympy.Mul(n).as_coeff_Mul()[0] < 0
+    top = _taq_mono(-n if neg else n, expand_s2)
+    return ("-" if neg else "") + rf"\dfrac{{{top}}}{{{_taq_mono(d, expand_s2)}}}"
+
+
+def _taq_sum_side(fn: str, s3: int, s1: int, lead_first: bool) -> dict:
+    """f 3x ± f x as printed, and about 2x: rewritten and expanded."""
+    lead = (s3, rf"\{fn} 3x")
+    other = (s1, rf"\{fn} x")
+    plus, minus = (rf"\{fn}(2x + x)", rf"\{fn}(2x - x)")
+    split = {lead[1]: (s3, plus), other[1]: (s1, minus)}
+    expand = {
+        "sin": {
+            plus: ((1, r"\sin 2x\cos x"), (1, r"\cos 2x\sin x")),
+            minus: ((1, r"\sin 2x\cos x"), (-1, r"\cos 2x\sin x")),
+        },
+        "cos": {
+            plus: ((1, r"\cos 2x\cos x"), (-1, r"\sin 2x\sin x")),
+            minus: ((1, r"\cos 2x\cos x"), (1, r"\sin 2x\sin x")),
+        },
+    }[fn]
+    order = _taq_ordered(lead, other, lead_first)
+    four = [
+        (s * t_sign, t_tex)
+        for _, tex in order
+        for s, arg in (split[tex],)
+        for t_sign, t_tex in expand[arg]
+    ]
+    return {
+        "print": _taq_signed(order),
+        "split": _taq_signed([split[tex] for _, tex in order]),
+        "four": _taq_signed(four),
+    }
+
+
+def _taq_double_side(s2: int, s0: int, lead_first: bool) -> dict:
+    """s2·cos 2x + s0 as printed, and with cos 2x written so the 1 cancels."""
+    cos2 = r"2\cos^2 x - 1" if s2 == s0 else r"1 - 2\sin^2 x"
+    sub = cos2 if s2 > 0 else rf"({cos2})"
+    order = _taq_ordered((s2, r"\cos 2x"), (s0, "1"), lead_first)
+    subbed = [(s2, sub) if t == r"\cos 2x" else (s, t) for s, t in order]
+    return {"print": _taq_signed(order), "sub": _taq_signed(subbed)}
+
+
+def _taq_sides(p: dict) -> tuple[dict, dict]:
+    num = _taq_sum_side(*p["num"], p["num_lead_first"])
+    den = p["den"]
+    if den[0] == "double":
+        return num, _taq_double_side(den[1], den[2], p["den_lead_first"])
+    return num, _taq_sum_side(*den[1:], p["den_lead_first"])
+
+
+def _taq_expr(p: dict) -> str:
+    num, den = _taq_sides(p)
+    return rf"\dfrac{{{num['print']}}}{{{den['print']}}}"
+
+
+@registers(triple_angle_quotient)
+def template_triple_angle_quotient(params: dict, detail: str = "full") -> ProblemCard:
+    """2023 Nov P2 Q5.4: f 3x ± f x over 1 ± cos 2x (or a second such sum), to a
+    single ratio. The memo writes 3x and x about 2x, makes cos 2x cancel the
+    constant, then sin 2x = 2 sin x cos x; the answer (1) is engine-graded under
+    the single-ratio form gate, the working (5) is hand-marked."""
+    p = params
+    num, den = _taq_sides(p)
+    num_c, den_c = _taq_mono(p["num_c"]), _taq_mono(p["den_c"])
+    if "four" in den:
+        den_line = rf"{den['print']} = {den['split']} = {den_c}"
+    else:
+        den_line = rf"{den['print']} = {den['sub']} = {den_c}"
+    raw = rf"\dfrac{{{num_c}}}{{{den_c}}}"
+    if p["q_sub"] != p["q"]:  # sin 2x opened up, before cancelling
+        then = rf"\dfrac{{{_taq_mono(p['num_c'], True)}}}{{{den_c}}}"
+    else:
+        then = _taq_frac(p["q"])
+    steps = [
+        rf"{num['print']} = {num['split']}",
+        rf"= {num['four']} = {num_c}",
+        den_line,
+        rf"\text{{expression}} = {raw}",
+        f"= {then}",
+        f"= {_taq_answer(p['answer'])}",
+    ]
+    return ProblemCard(
+        instruction="Simplify to a single trigonometric ratio:",
+        display_math=_taq_expr(p),
+        worked_steps=steps if detail == "full" else steps[-1:],
+    )
+
+
+def _taq_answer(a) -> str:
+    k, ratio = a.as_coeff_Mul()
+    arg = "2x" if ratio.args[0] != _SCE_X else "x"
+    name = type(ratio).__name__
+    return {1: "", -1: "-"}.get(int(k), sympy.latex(k)) + rf"\{name} {arg}"
 
 
 # ── a point on the terminal arm, a double and a compound angle (2024 Nov P2 Q5.1)

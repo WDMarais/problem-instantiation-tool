@@ -177,3 +177,26 @@ def test_a_memo_that_is_itself_unfactorised_is_caught_at_instantiation():
     with pytest.raises(AnswerFormError) as exc:
         _rate(_problem(_EXPANDED, form="factorised"), _EXPANDED)
     assert exc.value.form == "factorised"
+
+
+# ── "single_ratio": a number times one trig function ───────────────────────────
+
+
+def test_a_single_ratio_passes_with_or_without_a_number_in_front():
+    for ratio in (2 * sympy.sin(_x), -sympy.tan(2 * _x), sympy.cos(_x)):
+        assert _rate(_problem(ratio, form="single_ratio"), ratio).marks_awarded == 2
+
+
+def test_the_quotient_copied_back_is_not_a_single_ratio():
+    # (sin 3x + sin x)/(cos 2x + 1) equals 2 sin x by zero, and SymPy does not
+    # apply sum-to-product on construction, so the copy-back stays a quotient
+    answer = 2 * sympy.sin(_x)
+    copied = (sympy.sin(3 * _x) + sympy.sin(_x)) / (sympy.cos(2 * _x) + 1)
+    assert sympy.simplify(copied - answer) == 0
+    problem = _problem(answer, form="single_ratio")
+    assert _rate(problem, copied).marks_awarded == 0
+
+
+def test_a_ratio_of_two_ratios_is_not_a_single_ratio():
+    problem = _problem(sympy.tan(2 * _x), form="single_ratio")
+    assert _rate(problem, sympy.sin(2 * _x) / sympy.cos(2 * _x)).marks_awarded == 0
