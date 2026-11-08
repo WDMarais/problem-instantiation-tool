@@ -2546,10 +2546,23 @@ _NOV2023_P1 = PaperSpec(
         # other way (base and shift from points) and has none of those parts —
         # a new compound, plus the log function the library does not have.
         #
-        # Question 5 is wholly out: a parabola with a = −½ and y = d/x through its
-        # turning point, on one stem. Neither hyperbola generator reaches p = q = 0,
-        # and 5.6 (a parametric discriminant) and 5.7 (a tangent at a given
-        # gradient) are gaps.
+        # Question 5 whole — parabola_hyperbola, built for it: f in vertex form and
+        # g = d/x through f's turning point, a line h = mx + k for 5.6 and 5.7.
+        PaperSlot(
+            "5",
+            18,
+            "A parabola and a hyperbola through its turning point",
+            problem_id="parabola_hyperbola",
+            parts=(
+                PartPick("turning_point", 2, "1"),
+                PartPick("c_point", 2, "2"),
+                PartPick("d_value", 1, "3"),
+                PartPick("g_range", 1, "4"),
+                PartPick("product_sign", 3, "5"),
+                PartPick("k_no_meet", 5, "6"),
+                PartPick("shift_to_tangent", 4, "7"),
+            ),
+        ),
         #
         # Question 6 — finance. STAND-IN (given): the source's term is 6 months;
         # finance_compound_periodic_rate's is whole years. The skill is the same

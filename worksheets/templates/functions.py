@@ -32,6 +32,7 @@ from content.problems.parabola_from_graph import model as roots_model
 from content.problems.parabola_from_graph import parabola_from_graph
 from content.problems.parabola_from_turning_point import model as vertex_model
 from content.problems.parabola_from_turning_point import parabola_from_turning_point
+from content.problems.parabola_hyperbola import parabola_hyperbola
 from content.problems.parabola_properties import model as parabola_model
 from content.problems.parabola_properties import parabola_properties
 from problem_instantiation_tool.model import ProblemModel
@@ -1629,4 +1630,214 @@ PARABOLA_EXP_PARTS = (
     PartSpec("is_function", _pe_is_function, default_marks=1),
     PartSpec("h_inverse", _pe_h_inverse, default_marks=3),
     PartSpec("sketch", _pe_sketch, default_marks=3),
+)
+
+
+def _ph_tex(n) -> str:
+    """A number for the memo: whole, or a fraction as \\dfrac."""
+    return sympy.latex(sympy.Rational(n)).replace(r"\frac", r"\dfrac")
+
+
+def _ph_coef(a) -> str:
+    """The leading coefficient before a bracket: "", "-", "2", "-\\dfrac{1}{2}"."""
+    return "" if a == 1 else "-" if a == -1 else _ph_tex(a)
+
+
+def _ph_f_tex(p: dict) -> str:
+    """f in vertex form, as printed: -\\dfrac{1}{2}(x - 1)^2 + 8."""
+    return rf"{_ph_coef(p['a'])}{_factor_tex(p['p'])}^2 {_signed(p['q'])}"
+
+
+def _ph_scene(p: dict) -> CartesianScene:
+    """f and g = d/x, B (f's turning point, on g) and C (f's y-intercept) named
+    by letter; their coordinates are what the parts ask. The axes are g's
+    asymptotes."""
+    r1, r2 = p["x_roots"]
+    # B's image through the origin is on g too: holding it shows both branches
+    xs = (r1, r2, 0, p["p"], -p["p"])
+    x_lo, x_hi = min(xs) - 1.5, max(xs) + 1.5
+    ys = [0.0, float(p["q"]), -float(p["q"]), float(p["c_y"])]
+    pad = max(2.0, 0.15 * (max(ys) - min(ys)))  # room for B's label at the top
+    y_lo, y_hi = min(ys) - pad, max(ys) + pad
+    span = y_hi - y_lo
+
+    def _clip(y: float) -> float:
+        return min(max(y, y_lo - span), y_hi + span)
+
+    a, h, q, d = float(p["a"]), p["p"], p["q"], p["d"]
+    n = 160
+    f_pts = tuple(
+        (x, _clip(a * (x - h) ** 2 + q))
+        for x in (x_lo + (x_hi - x_lo) * i / n for i in range(n + 1))
+    )
+    # each branch from where it leaves the clip band to the window's edge, spaced
+    # geometrically so the bend near the axis is smooth
+    eps = abs(d) / (3 * span + abs(y_lo) + abs(y_hi))
+
+    def _branch(end: float) -> tuple:
+        sign = 1 if end > 0 else -1
+        ratio = abs(end) / eps
+        return tuple(
+            (sign * eps * ratio ** (i / n), _clip(d / (sign * eps * ratio ** (i / n))))
+            for i in range(n + 1)
+        )
+
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            Polyline(points=f_pts),
+            Polyline(points=_branch(x_hi), color="#16A34A"),
+            Polyline(points=_branch(x_lo), color="#16A34A"),
+            ScenePoint(float(h), float(q), label="B", color="#DC2626"),
+            ScenePoint(0.0, float(p["c_y"]), label="C", color="#DC2626"),
+        ),
+    )
+
+
+@registers(parabola_hyperbola)
+def template_parabola_hyperbola(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P1 Q5: f in vertex form and
+    g = d/x through B, f's turning point; C is f's y-intercept. Seven parts (see
+    ``content/problems/parabola_hyperbola.py``)."""
+    p = params
+    r1, r2 = p["x_roots"]
+    return ProblemCard(
+        instruction=(
+            rf"The graphs of $f(x) = {_ph_f_tex(p)}$ and "
+            r"$g(x) = \dfrac{d}{x}$ are drawn below. B, the turning point of $f$, "
+            r"lies on $g$. $f$ cuts the $x$-axis at "
+            rf"$({r1};\ 0)$ and $({r2};\ 0)$, and the $y$-axis at C."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_ph_scene(p)),
+        subparts=compose_parts(PH_PARTS, parabola_hyperbola, params, detail),
+    )
+
+
+def _ph_turning_point(p: dict) -> PartText:
+    return PartText(
+        "Write down the coordinates of B.",
+        [
+            r"f(x) = a(x - p)^2 + q \text{ has its turning point at } (p;\ q)",
+            rf"B = ({p['tp_x']};\ {p['tp_y']})",
+        ],
+    )
+
+
+def _ph_c_point(p: dict) -> PartText:
+    c = _ph_tex(p["c_y"])
+    steps = [
+        rf"f(0) = {_ph_coef(p['a'])}(0 {_signed(-p['p'])})^2 {_signed(p['q'])}"
+        rf" = {c}",
+        rf"C = (0;\ {c})",
+    ]
+    if p["c_y"] == 0:
+        steps.append(r"\text{C is the origin, an } x\text{-intercept too.}")
+    return PartText("Calculate the coordinates of C.", steps)
+
+
+def _ph_d_value(p: dict) -> PartText:
+    return PartText(
+        "Calculate the value of $d$.",
+        [
+            rf"{p['q']} = \dfrac{{d}}{{{p['p']}}}\quad(\text{{B on }} g)",
+            rf"d = {p['d']}",
+        ],
+    )
+
+
+def _ph_g_range(p: dict) -> PartText:
+    return PartText(
+        "Write down the range of $g$.",
+        [r"y \in \mathbb{R},\ y \ne 0\quad(\text{the asymptote } y = 0)"],
+    )
+
+
+def _ph_product_sign(p: dict) -> PartText:
+    r1, r2 = p["x_roots"]
+    if p["a"] < 0:
+        f_sign = (
+            rf"f(x) \ge 0 \text{{ for }} {r1} \le x \le {r2},\ f(x) < 0 "
+            r"\text{ elsewhere}"
+        )
+    else:
+        f_sign = (
+            rf"f(x) \le 0 \text{{ for }} {r1} \le x \le {r2},\ f(x) > 0 "
+            r"\text{ elsewhere}"
+        )
+    pos, neg = ("x > 0", "x < 0") if p["d"] > 0 else ("x < 0", "x > 0")
+    return PartText(
+        r"For which values of $x$ is $f(x) \cdot g(x) \le 0$?",
+        [
+            r"f(x) = 0, \text{ or } f \text{ and } g \text{ of opposite signs}"
+            r"\ (g(x) \ne 0,\ x \ne 0)",
+            f_sign,
+            rf"g(x) > 0 \text{{ for }} {pos},\ g(x) < 0 \text{{ for }} {neg}",
+            _ineq(p["product_set"]),
+        ],
+    )
+
+
+def _ph_g_tex(d: int) -> str:
+    """d/x with its sign outside: -\\dfrac{27}{x}."""
+    return rf"{'-' if d < 0 else ''}\dfrac{{{abs(d)}}}{{x}}"
+
+
+def _ph_h_tex(m, k) -> str:
+    return _line_tex(m, k) if k != "k" else rf"{_line_tex(m, 0)} + k"
+
+
+def _ph_k_no_meet(p: dict) -> PartText:
+    m, d = p["m"], p["d"]
+    bound = p["k_set"].sup
+    return PartText(
+        rf"Calculate the values of $k$ for which $h(x) = {_ph_h_tex(m, 'k')}$ does "
+        r"not meet $g$.",
+        [
+            rf"{_ph_h_tex(m, 'k')} = {_ph_g_tex(d)}",
+            rf"{_coef(m)}x^2 + kx {_signed(-d)} = 0",
+            rf"\Delta = k^2 - 4({m})({-d}) < 0\quad(\text{{no real roots}})",
+            rf"k^2 {_signed(4 * m * d)} < 0:\quad \text{{critical values }} "
+            rf"k = \pm {bound}",
+            _ineq(p["k_set"], "k"),
+        ],
+    )
+
+
+def _ph_shift_to_tangent(p: dict) -> PartText:
+    m, d, k, s = p["m"], p["d"], p["k_tan"], p["r_x"]
+    r_y, f_r, t = _ph_tex(p["r_y"]), _ph_tex(p["f_at_r"]), _ph_tex(p["t"])
+    side = "k > 0" if k > 0 else "k < 0"
+    steps = [
+        rf"R \text{{ right of the }} y\text{{-axis}}: {side},\ k = {k},\ "
+        rf"h(x) = {_line_tex(m, k)}",
+        rf"{_line_tex(m, k)} = {_ph_g_tex(d)} \;\Rightarrow\; "
+        rf"{_coef(m)}x^2 {_signed(k)}x {_signed(-d)} = 0",
+        rf"x^2 {_signed(-2 * s)}x + {s * s} = 0 \;\Rightarrow\; (x - {s})^2 = 0,\ "
+        rf"x = {s}",
+        rf"R = ({s};\ {r_y}),\quad f({s}) = {f_r}",
+        rf"{f_r} + t = {r_y} \;\Rightarrow\; t = {t}",
+    ]
+    if (s, p["r_y"]) == (p["tp_x"], p["tp_y"]):
+        steps.append(r"\text{R is B: } f \text{ already passes through it.}")
+    quadrant = p["quadrant"]
+    return PartText(
+        rf"$h$ is a tangent to $g$ at R, a point in the {quadrant} quadrant. "
+        r"Calculate $t$ for which $y = f(x) + t$ passes through R.",
+        steps,
+    )
+
+
+PH_PARTS = (
+    PartSpec("turning_point", _ph_turning_point, default_marks=2),
+    PartSpec("c_point", _ph_c_point, default_marks=2),
+    PartSpec("d_value", _ph_d_value, default_marks=1),
+    PartSpec("g_range", _ph_g_range, default_marks=1),
+    PartSpec("product_sign", _ph_product_sign, default_marks=3),
+    PartSpec("k_no_meet", _ph_k_no_meet, default_marks=5),
+    PartSpec("shift_to_tangent", _ph_shift_to_tangent, default_marks=4),
 )
