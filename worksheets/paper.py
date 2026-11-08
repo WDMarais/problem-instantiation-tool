@@ -2782,7 +2782,6 @@ _NOV2023_P2 = PaperSpec(
         # Question 5.3 whole — sine_compound_equation: derive sin(A ∓ B) from
         # cos(A − B) (3), then the general solution of an equation whose left side
         # is that expansion (5). Both hand-marked, as the other general solutions.
-        # 5.4 (a double-angle simplification) is out.
         PaperSlot(
             "5.3",
             8,
@@ -2792,6 +2791,16 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("derive", 3, "1"),
                 PartPick("general", 5, "2"),
             ),
+        ),
+        # Question 5.4 whole — triple_angle_quotient: f 3x ± f x over 1 ± cos 2x or
+        # a second such sum, to a single ratio. The answer (1) is engine-graded
+        # under the single-ratio form gate; the working (5) is hand-marked.
+        PaperSlot(
+            "5.4",
+            6,
+            "f 3x ± f x over 1 ± cos 2x, to a single trig ratio",
+            problem_id="triple_angle_quotient",
+            auto_marks=1,
         ),
         # Question 6 whole — sine_and_shifted_cosine: a·sin(bx) and c·cos(x + θ) on
         # [0°; 180°], with the period, g's range on the window, where f·g has a

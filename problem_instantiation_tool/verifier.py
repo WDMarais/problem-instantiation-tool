@@ -61,6 +61,12 @@ _ANSWER_FORMS: dict[str, Callable[[sympy.Basic], bool]] = {
     "product": lambda e: isinstance(e, sympy.Mul),
     "sum": lambda e: isinstance(e, sympy.Add),
     "factorised": lambda e: not isinstance(e, sympy.Add),
+    # "to a single trigonometric ratio": a number times one trig function, 2 sin x
+    # or −tan 2x. A quotient of ratios, even one equal to it, is not one.
+    "single_ratio": lambda e: isinstance(
+        e.as_coeff_Mul()[1],
+        sympy.functions.elementary.trigonometric.TrigonometricFunction,
+    ),
 }
 
 

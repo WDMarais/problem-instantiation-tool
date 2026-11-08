@@ -214,6 +214,62 @@ def solve_case(lin) -> tuple:
     return sympy.nsimplify(-d / c), sympy.nsimplify(360 / abs(c))
 
 
+class NotASingleRatioError(ValueError):
+    """A simplified quotient is not a number times one of sin x, cos x, tan x or
+    tan 2x (a 1/tan, or a cos 2x left over), so it has no single-ratio form."""
+
+
+# sin 2x and cos 2x as letters, beside S and C for sin x and cos x
+S2, C2 = sympy.symbols("S2 C2")
+
+# f(2x + x) and f(2x − x), expanded: the two angles 3x and x are written about 2x
+_ABOUT_2X = {
+    "sin": (S2 * C + C2 * S, S2 * C - C2 * S),
+    "cos": (C2 * C - S2 * S, C2 * C + S2 * S),
+}
+
+
+def about_2x(fn: str, s3: int, s1: int) -> sympy.Expr:
+    """s3·fn 3x + s1·fn x with 3x = 2x + x and x = 2x − x, expanded: two of the
+    four terms cancel and the other two add, leaving ±2 times one product."""
+    plus, minus = _ABOUT_2X[fn]
+    return sympy.expand(s3 * plus + s1 * minus)
+
+
+def cos_double_const(s2: int, s0: int) -> sympy.Expr:
+    """s2·cos 2x + s0, with cos 2x written so the constant cancels: 2cos²x − 1
+    when the two have the same sign, 1 − 2sin²x when they differ."""
+    cos2 = 2 * C**2 - 1 if s2 == s0 else 1 - 2 * S**2
+    return sympy.expand(s2 * cos2 + s0)
+
+
+def divide(num, den) -> sympy.Expr:
+    """num / den with the common factors cancelled."""
+    return sympy.cancel(num / den)
+
+
+def expand_sin_double(q) -> sympy.Expr:
+    """sin 2x = 2 sin x cos x where it helps: everywhere, unless a cos 2x is left
+    in q (then q is a ratio of 2x, and sin 2x stays to make tan 2x)."""
+    if C2 in q.free_symbols:
+        return q
+    return sympy.cancel(q.subs(S2, 2 * S * C))
+
+
+def as_ratio(q) -> sympy.Expr:
+    """q as k times a single ratio of x: k·sin x, k·cos x, k·tan x or k·tan 2x."""
+    k, rest = sympy.Mul(q).as_coeff_Mul()
+    ratio = {
+        S: sympy.sin(X),
+        C: sympy.cos(X),
+        S / C: sympy.tan(X),
+        S2 / C2: sympy.tan(2 * X),
+    }.get(rest)
+    if ratio is None or not k.is_Rational:
+        raise NotASingleRatioError(str(q))
+    return k * ratio
+
+
 def extreme_value(amp, which: str) -> sympy.Expr:
     """The maximum (|amp|) or minimum (−|amp|) of amp·sin 2x or amp·cos 2x."""
     return abs(amp) if which == "max" else -abs(amp)
@@ -262,6 +318,11 @@ OPS = {
     "co_ratio_arg": lambda n: (co_ratio_arg(n),),
     "sine_cases": lambda u, v: sine_cases(u, v),
     "solve_case": lambda lin: solve_case(lin),
+    "about_2x": lambda fn, s3, s1: (about_2x(fn, s3, s1),),
+    "cos_double_const": lambda s2, s0: (cos_double_const(s2, s0),),
+    "divide": lambda num, den: (divide(num, den),),
+    "expand_sin_double": lambda q: (expand_sin_double(q),),
+    "as_ratio": lambda q: (as_ratio(q),),
     "extreme_value": lambda amp, which: (extreme_value(amp, which),),
     "extreme_x": lambda fn2, amp, which, lo, lo_open: (
         extreme_x(fn2, amp, which, lo, lo_open),
