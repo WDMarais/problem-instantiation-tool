@@ -18,6 +18,7 @@ from content.problems.double_angle_in_p import double_angle_in_p
 from content.problems.double_angle_in_p import model as dip_model
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.quotient_identity import quotient_identity
 from content.problems.ratio_double_reduction import model as rdr_model
 from content.problems.ratio_double_reduction import ratio_double_reduction
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
@@ -1969,6 +1970,99 @@ RDR_PARTS = (
     PartSpec("other", _rdr_other, default_marks=3, suffix="1"),
     PartSpec("double", _rdr_double, default_marks=3, suffix="2"),
     PartSpec("reduce", _rdr_reduce, default_marks=3, suffix="3"),
+)
+
+
+# ── a quotient identity, where it is undefined, its minimum (2023 Nov P2 Q5.2) ──
+
+
+def _qi_bits(p: dict) -> dict:
+    """The quotient's pieces as LaTeX: the ratio r, the other o, the numerator,
+    the denominator and the simplified form 1 ∓ r."""
+    r = rf"\{p['ratio']} x"
+    o_fn = "cos" if p["ratio"] == "sin" else "sin"
+    o4, prod = rf"\{o_fn}^4 x", r"\sin^2 x\cos^2 x"
+    num = f"{o4} + {prod}" if p["order"] == "quartic_first" else f"{prod} + {o4}"
+    plus = p["den_sign"] > 0
+    return {
+        "r": r,
+        "o2": rf"\{o_fn}^2 x",
+        "r2": rf"\{p['ratio']}^2 x",
+        "num": num,
+        "den": f"1 {'+' if plus else '-'} {r}",
+        "simp": f"1 {'-' if plus else '+'} {r}",
+    }
+
+
+def _qi_quotient(p: dict) -> str:
+    b = _qi_bits(p)
+    return rf"\dfrac{{{b['num']}}}{{{b['den']}}}"
+
+
+@registers(quotient_identity)
+def template_quotient_identity(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 Q5.2: a quotient that simplifies
+    to 1 ∓ sin x or 1 ∓ cos x. The proof (4) is hand-marked; where it is undefined
+    (2) and its minimum (2) are engine-graded."""
+    return ProblemCard(
+        instruction="Consider the expression",
+        display_math=_qi_quotient(params),
+        worked_steps=[],
+        subparts=compose_parts(QI_PARTS, quotient_identity, params, detail),
+    )
+
+
+def _qi_prove(p: dict) -> PartText:
+    b = _qi_bits(p)
+    den = b["den"]
+    return PartText(
+        f"Prove that the expression is equal to ${b['simp']}$.",
+        [
+            rf"\text{{LHS}} = {_qi_quotient(p)}",
+            rf"= \dfrac{{{b['o2']}({b['o2']} + {b['r2']})}}{{{den}}}",
+            rf"= \dfrac{{{b['o2']}}}{{{den}}} \quad ({b['o2']} + {b['r2']} = 1)",
+            rf"= \dfrac{{1 - {b['r2']}}}{{{den}}}",
+            rf"= \dfrac{{({b['simp']})({den})}}{{{den}}}",
+            rf"= {b['simp']} = \text{{RHS}}",
+        ],
+    )
+
+
+def _qi_undefined(p: dict) -> PartText:
+    b = _qi_bits(p)
+    zero = int(p["zero"])
+    return PartText(
+        rf"For which value(s) of $x \in [{_deg(p['lo'])};\ {_deg(p['hi'])}]$ is "
+        "the expression undefined?",
+        [
+            f"{b['den']} = 0",
+            f"{b['r']} = {zero}",
+            rf"x = {_degs(p['answer_undefined'])}",
+        ],
+    )
+
+
+def _qi_minimum(p: dict) -> PartText:
+    b = _qi_bits(p)
+    q = p["q"]
+    tail = "" if q == 0 else rf" {'+' if q > 0 else '-'} {abs(q)}"
+    end = -int(p["zero"])
+    return PartText(
+        rf"Write down the minimum value of $y = {_qi_quotient(p)}{tail}$.",
+        [
+            rf"y = {b['simp']}{tail}, \text{{ and }} -1 \le {b['r']} \le 1",
+            rf"\text{{least at }} {b['r']} = {end} \text{{, where }} {b['den']} \ne 0",
+            rf"\text{{minimum}} = 0{tail} = {sympy.latex(p['answer_min'])}"
+            if q
+            else r"\text{minimum} = 0",
+        ],
+    )
+
+
+QI_PARTS = (
+    PartSpec("prove", _qi_prove, default_marks=4, suffix="1"),
+    PartSpec("undefined", _qi_undefined, default_marks=2, suffix="2"),
+    PartSpec("minimum", _qi_minimum, default_marks=2, suffix="3"),
 )
 
 

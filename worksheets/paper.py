@@ -2765,27 +2765,19 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("reduce", 3, "3"),
             ),
         ),
-        #
-        # 5.2.1 — prove an identity (hand-marked static pool). STAND-IN (given):
-        # the pool's identities, not the source's.
+        # Question 5.2 whole — quotient_identity: a quotient that simplifies to
+        # 1 ∓ sin x or 1 ∓ cos x; prove it (4, hand-marked), where it is undefined
+        # on an interval (2) and the minimum of y = quotient + q (2), engine-graded.
         PaperSlot(
-            "5.2.1",
-            4,
-            "prove a trigonometric identity (hand-marked — outside the variable set)",
-            static=_Q6_IDENTITY_PROOFS,
-            stand_in="given",
-        ),
-        # 5.2.2 (where the quotient is undefined) is out: trig_equation's RHS is a
-        # positive special value on a fixed interval.
-        #
-        # 5.2.3 — STAND-IN (given): the source asks the minimum of the function
-        # 5.2.1 simplified; ours states a shifted sine and asks its range.
-        PaperSlot(
-            "5.2.3",
-            2,
-            "range of a trigonometric function",
-            problem_id="trig_graph_range",
-            stand_in="given",
+            "5.2",
+            8,
+            "a quotient identity — prove it, where it is undefined, its minimum",
+            problem_id="quotient_identity",
+            parts=(
+                PartPick("prove", 4, "1"),
+                PartPick("undefined", 2, "2"),
+                PartPick("minimum", 2, "3"),
+            ),
         ),
         # 5.3.1 — derive one compound-angle expansion from another (hand-marked
         # static pool, as 2024 P2 6.1.1). 5.3.2 (a general solution) and 5.4 (a

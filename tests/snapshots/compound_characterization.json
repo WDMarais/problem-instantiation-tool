@@ -219848,6 +219848,3703 @@
     ]
    }
   },
+  "quotient_identity": {
+   "0": {
+    "canonicals": [
+     "(0, 360)",
+     "-1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = 0^\\circ,\\ 360^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x - 1, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 0^\\circ,\\ 360^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-1",
+     "answer_undefined": [
+      0,
+      360
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 360,
+     "least": "0",
+     "lo": 0,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "product_first",
+     "q": -1,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "(-90,)",
+     "-3"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} - 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x - 3, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 - 3 = -3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} - 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 3 = -3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-3",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": -3,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "(90,)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 - \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 - \\sin x}",
+        "= \\dfrac{(1 + \\sin x)(1 - \\sin x)}{1 - \\sin x}",
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\sin x = 0",
+        "\\sin x = 1",
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\sin x + 1, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = -1 \\text{, where } 1 - \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      90
+     ],
+     "den": "1 - S",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": 1,
+     "ratio": "sin",
+     "simplified": "S + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "(0,)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x + 1, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": 1,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "(-360, 0)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = -360^\\circ,\\ 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x + 1, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -360^\\circ,\\ 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      -360,
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "product_first",
+     "q": 1,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "(-360, 0)",
+     "2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = -360^\\circ,\\ 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x + 2, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -360^\\circ,\\ 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "2",
+     "answer_undefined": [
+      -360,
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": 2,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "(-90,)",
+     "2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x + 2, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "2",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": 2,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "(-90,)",
+     "2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x + 2, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "2",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": 2,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "(0,)",
+     "-1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x - 1, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 - \\cos x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-1",
+     "answer_undefined": [
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "product_first",
+     "q": -1,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "(0,)",
+     "-1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x - 1, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-1",
+     "answer_undefined": [
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": -1,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "(-90,)",
+     "0"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "0",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": 0,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "(-90,)",
+     "-2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x - 2, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-2",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": -2,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "(270,)",
+     "-1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = 270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x - 1, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} - 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 1 = -1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-1",
+     "answer_undefined": [
+      270
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 360,
+     "least": "0",
+     "lo": 0,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": -1,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "(-270,)",
+     "2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 - \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 - \\sin x}",
+        "= \\dfrac{(1 + \\sin x)(1 - \\sin x)}{1 - \\sin x}",
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\sin x = 0",
+        "\\sin x = 1",
+        "x = -270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\sin x + 2, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = -1 \\text{, where } 1 - \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "2",
+     "answer_undefined": [
+      -270
+     ],
+     "den": "1 - S",
+     "den_sign": -1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": 2,
+     "ratio": "sin",
+     "simplified": "S + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "(-270,)",
+     "0"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 - \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 - \\sin x}",
+        "= \\dfrac{(1 + \\sin x)(1 - \\sin x)}{1 - \\sin x}",
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\sin x = 0",
+        "\\sin x = 1",
+        "x = -270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\sin x, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = -1 \\text{, where } 1 - \\sin x \\ne 0",
+        "\\text{minimum} = 0"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "0",
+     "answer_undefined": [
+      -270
+     ],
+     "den": "1 - S",
+     "den_sign": -1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": 0,
+     "ratio": "sin",
+     "simplified": "S + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "(270,)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = 270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x + 1, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      270
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 360,
+     "least": "0",
+     "lo": 0,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": 1,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "(180,)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 + \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 + \\cos x}",
+        "= \\dfrac{(1 - \\cos x)(1 + \\cos x)}{1 + \\cos x}",
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\cos x = 0",
+        "\\cos x = -1",
+        "x = 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\cos x + 1, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = 1 \\text{, where } 1 + \\cos x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      180
+     ],
+     "den": "C + 1",
+     "den_sign": 1,
+     "hi": 360,
+     "least": "0",
+     "lo": 0,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "product_first",
+     "q": 1,
+     "ratio": "cos",
+     "simplified": "1 - C",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "(180,)",
+     "-2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 + \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 + \\cos x}",
+        "= \\dfrac{(1 - \\cos x)(1 + \\cos x)}{1 + \\cos x}",
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\cos x = 0",
+        "\\cos x = -1",
+        "x = 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\cos x - 2, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = 1 \\text{, where } 1 + \\cos x \\ne 0",
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-2",
+     "answer_undefined": [
+      180
+     ],
+     "den": "C + 1",
+     "den_sign": 1,
+     "hi": 360,
+     "least": "0",
+     "lo": 0,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": -2,
+     "ratio": "cos",
+     "simplified": "1 - C",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "(180,)",
+     "3"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 + \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 + \\cos x}",
+        "= \\dfrac{(1 - \\cos x)(1 + \\cos x)}{1 + \\cos x}",
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\cos x = 0",
+        "\\cos x = -1",
+        "x = 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x} + 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\cos x + 3, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = 1 \\text{, where } 1 + \\cos x \\ne 0",
+        "\\text{minimum} = 0 + 3 = 3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\sin^4 x}{1 + \\cos x} + 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 3 = 3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "3",
+     "answer_undefined": [
+      180
+     ],
+     "den": "C + 1",
+     "den_sign": 1,
+     "hi": 360,
+     "least": "0",
+     "lo": 0,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "product_first",
+     "q": 3,
+     "ratio": "cos",
+     "simplified": "1 - C",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "(-90,)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x + 1, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": 1,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "(0,)",
+     "-2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x - 2, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-2",
+     "answer_undefined": [
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": -2,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "(-90,)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x + 1, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": 1,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "(-270,)",
+     "3"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 - \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 - \\sin x}",
+        "= \\dfrac{(1 + \\sin x)(1 - \\sin x)}{1 - \\sin x}",
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\sin x = 0",
+        "\\sin x = 1",
+        "x = -270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x} + 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\sin x + 3, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = -1 \\text{, where } 1 - \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 3 = 3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -270^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x} + 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 3 = 3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "3",
+     "answer_undefined": [
+      -270
+     ],
+     "den": "1 - S",
+     "den_sign": -1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": 3,
+     "ratio": "sin",
+     "simplified": "S + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "(-90,)",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 + \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 + \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 + \\sin x}",
+        "= \\dfrac{(1 - \\sin x)(1 + \\sin x)}{1 + \\sin x}",
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\sin x = 0",
+        "\\sin x = -1",
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\sin x + 1, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = 1 \\text{, where } 1 + \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 + \\sin x} + 1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 1 = 1"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "1",
+     "answer_undefined": [
+      -90
+     ],
+     "den": "S + 1",
+     "den_sign": 1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": 1,
+     "ratio": "sin",
+     "simplified": "1 - S",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "(90,)",
+     "2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 - \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 - \\sin x}",
+        "= \\dfrac{(1 + \\sin x)(1 - \\sin x)}{1 - \\sin x}",
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\sin x = 0",
+        "\\sin x = 1",
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\sin x + 2, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = -1 \\text{, where } 1 - \\sin x \\ne 0",
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [0^\\circ;\\ 360^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^2 x\\cos^2 x + \\cos^4 x}{1 - \\sin x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "2",
+     "answer_undefined": [
+      90
+     ],
+     "den": "1 - S",
+     "den_sign": -1,
+     "hi": 360,
+     "least": "0",
+     "lo": 0,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "product_first",
+     "q": 2,
+     "ratio": "sin",
+     "simplified": "S + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "(-360, 0)",
+     "3"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = -360^\\circ,\\ 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} + 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x + 3, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 + 3 = 3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-360^\\circ;\\ 0^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -360^\\circ,\\ 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} + 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 3 = 3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "3",
+     "answer_undefined": [
+      -360,
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 0,
+     "least": "0",
+     "lo": -360,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": 3,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "(90,)",
+     "-3"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 - \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 - \\sin x}",
+        "= \\dfrac{(1 + \\sin x)(1 - \\sin x)}{1 - \\sin x}",
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\sin x = 0",
+        "\\sin x = 1",
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} - 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\sin x - 3, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = -1 \\text{, where } 1 - \\sin x \\ne 0",
+        "\\text{minimum} = 0 - 3 = -3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} - 3$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 3 = -3"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-3",
+     "answer_undefined": [
+      90
+     ],
+     "den": "1 - S",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": -3,
+     "ratio": "sin",
+     "simplified": "S + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "(-180, 180)",
+     "2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 + \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 + \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 + \\cos x}",
+        "= \\dfrac{(1 - \\cos x)(1 + \\cos x)}{1 + \\cos x}",
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 + \\cos x = 0",
+        "\\cos x = -1",
+        "x = -180^\\circ,\\ 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 - \\cos x + 2, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = 1 \\text{, where } 1 + \\cos x \\ne 0",
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 - \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 - \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = -180^\\circ,\\ 180^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 + \\cos x} + 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 + 2 = 2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "2",
+     "answer_undefined": [
+      -180,
+      180
+     ],
+     "den": "C + 1",
+     "den_sign": 1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": 2,
+     "ratio": "cos",
+     "simplified": "1 - C",
+     "zero": "-1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "(90,)",
+     "-2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x(\\cos^2 x + \\sin^2 x)}{1 - \\sin x}",
+        "= \\dfrac{\\cos^2 x}{1 - \\sin x} \\quad (\\cos^2 x + \\sin^2 x = 1)",
+        "= \\dfrac{1 - \\sin^2 x}{1 - \\sin x}",
+        "= \\dfrac{(1 + \\sin x)(1 - \\sin x)}{1 - \\sin x}",
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\sin x = 0",
+        "\\sin x = 1",
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\sin x - 2, \\text{ and } -1 \\le \\sin x \\le 1",
+        "\\text{least at } \\sin x = -1 \\text{, where } 1 - \\sin x \\ne 0",
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\sin x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\sin x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 90^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\cos^4 x + \\sin^2 x\\cos^2 x}{1 - \\sin x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-2",
+     "answer_undefined": [
+      90
+     ],
+     "den": "1 - S",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**4 + C**2*S**2",
+     "num1": "1 - S**2",
+     "order": "quartic_first",
+     "q": -2,
+     "ratio": "sin",
+     "simplified": "S + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "(0,)",
+     "-2"
+    ],
+    "card": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{LHS} = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x(\\sin^2 x + \\cos^2 x)}{1 - \\cos x}",
+        "= \\dfrac{\\sin^2 x}{1 - \\cos x} \\quad (\\sin^2 x + \\cos^2 x = 1)",
+        "= \\dfrac{1 - \\cos^2 x}{1 - \\cos x}",
+        "= \\dfrac{(1 + \\cos x)(1 - \\cos x)}{1 - \\cos x}",
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "1 - \\cos x = 0",
+        "\\cos x = 1",
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 1 + \\cos x - 2, \\text{ and } -1 \\le \\cos x \\le 1",
+        "\\text{least at } \\cos x = -1 \\text{, where } 1 - \\cos x \\ne 0",
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x}",
+     "graph_svg": null,
+     "instruction": "Consider the expression",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that the expression is equal to $1 + \\cos x$.",
+       "marks": 4,
+       "memo_steps": [
+        "= 1 + \\cos x = \\text{RHS}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "For which value(s) of $x \\in [-180^\\circ;\\ 180^\\circ]$ is the expression undefined?",
+       "marks": 2,
+       "memo_steps": [
+        "x = 0^\\circ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the minimum value of $y = \\dfrac{\\sin^4 x + \\sin^2 x\\cos^2 x}{1 - \\cos x} - 2$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{minimum} = 0 - 2 = -2"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_min": "-2",
+     "answer_undefined": [
+      0
+     ],
+     "den": "1 - C",
+     "den_sign": -1,
+     "hi": 180,
+     "least": "0",
+     "lo": -180,
+     "num": "C**2*S**2 + S**4",
+     "num1": "1 - C**2",
+     "order": "quartic_first",
+     "q": -2,
+     "ratio": "cos",
+     "simplified": "C + 1",
+     "zero": "1"
+    },
+    "verifier_steps": [
+     {
+      "kind": "set_equality",
+      "marks_possible": 2,
+      "param_key": "answer_undefined"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 2,
+      "param_key": "answer_min"
+     }
+    ]
+   }
+  },
   "ratio_double_reduction": {
    "0": {
     "canonicals": [
