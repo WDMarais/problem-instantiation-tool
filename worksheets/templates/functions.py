@@ -13,6 +13,7 @@ import sympy
 
 from content.problems.circle_from_graph import circle_from_graph
 from content.problems.circle_from_graph import model as circle_from_graph_model
+from content.problems.exponential_and_line import exponential_and_line
 from content.problems.exponential_from_graph import exponential_from_graph
 from content.problems.exponential_inverse import exponential_inverse
 from content.problems.hyperbola_and_line import hyperbola_and_line
@@ -1840,4 +1841,182 @@ PH_PARTS = (
     PartSpec("product_sign", _ph_product_sign, default_marks=3),
     PartSpec("k_no_meet", _ph_k_no_meet, default_marks=5),
     PartSpec("shift_to_tangent", _ph_shift_to_tangent, default_marks=4),
+)
+
+
+def _el_base_tex(b) -> str:
+    """The base as printed: 2, or (\\dfrac{1}{4}) in brackets."""
+    return str(b) if b.q == 1 else rf"\left({_ph_tex(b)}\right)"
+
+
+def _el_power_tex(b, x) -> str:
+    """b raised to a whole x, as printed: 2^{3}, (\\dfrac{1}{4})^{-2}."""
+    return rf"{_el_base_tex(b)}^{{{x}}}"
+
+
+def _el_interval_tex(s: sympy.Interval) -> str:
+    """An interval in bracket notation, as the memo writes a domain: [-2;\\ 4)."""
+    left = "(" if s.left_open else "["
+    right = ")" if s.right_open else "]"
+    return rf"\left{left}{_ph_tex(s.inf)};\ {_ph_tex(s.sup)}\right{right}"
+
+
+def _el_f_tex(p: dict) -> str:
+    return rf"{_el_base_tex(p['b'])}^{{x}} - {p['c']}"
+
+
+def _el_scene(p: dict) -> CartesianScene:
+    """f on its domain, each end a dot (in it) or an open circle (out of it), its
+    asymptote dashed and unlabelled (4.1 asks for it), and the line h through A
+    and B, named by letter."""
+    b, c, dom = float(p["b"]), p["c"], p["domain"]
+    lo, hi = float(dom.inf), float(dom.sup)
+
+    def f(x: float) -> float:
+        return b**x - c
+
+    ys = [0.0, -float(c), f(lo), f(hi)]
+    pad = max(1.5, 0.1 * (max(ys) - min(ys)))
+    y_lo, y_hi = min(ys) - pad, max(ys) + pad
+    x_lo, x_hi = min(lo, 0.0) - 1.0, max(hi, 0.0) + 1.0
+    n = 160
+    f_pts = tuple((x, f(x)) for x in (lo + (hi - lo) * i / n for i in range(n + 1)))
+    m, k = float(p["m"]), float(p["a_y"])
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            ConstantLine("h", -float(c)),
+            Polyline(
+                points=((x_lo, m * x_lo + k), (x_hi, m * x_hi + k)), color="#16A34A"
+            ),
+            Polyline(points=f_pts),
+            ScenePoint(lo, f(lo), hollow=dom.left_open),
+            ScenePoint(hi, f(hi), hollow=dom.right_open),
+            ScenePoint(0.0, k, label="A", color="#DC2626"),
+            ScenePoint(float(p["x_b"]), 0.0, label="B", color="#DC2626"),
+        ),
+    )
+
+
+@registers(exponential_and_line)
+def template_exponential_and_line(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P1 Q4: f = b^x − c on a restricted
+    domain, A and B its intercepts, the line h through them and g = f + c. Seven
+    parts (see ``content/problems/exponential_and_line.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            rf"The graph of $f(x) = {_el_f_tex(p)}$, for "
+            rf"$x \in {_el_interval_tex(p['domain'])}$, is drawn below with the "
+            r"line $h$. $f$ cuts the $y$-axis at A and the $x$-axis at B, and $h$ "
+            r"passes through both."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_el_scene(p)),
+        subparts=compose_parts(EL_PARTS, exponential_and_line, params, detail),
+    )
+
+
+def _el_asymptote(p: dict) -> PartText:
+    return PartText(
+        "Write down the equation of the asymptote of $f$.",
+        [
+            rf"\text{{as }} x \to {'-' if p['b'] > 1 else ''}\infty:\ "
+            rf"{_el_base_tex(p['b'])}^{{x}} \to 0 \text{{, so }} f \to -{p['c']}:"
+            rf"\quad y = -{p['c']}"
+        ],
+    )
+
+
+def _el_x_intercept(p: dict) -> PartText:
+    b, c, xb = p["b"], p["c"], p["x_b"]
+    return PartText(
+        "Calculate the coordinates of B.",
+        [
+            rf"f(x) = 0:\quad {_el_base_tex(b)}^{{x}} = {c} = {_el_power_tex(b, xb)}",
+            rf"x = {xb}:\quad B = ({xb};\ 0)",
+        ],
+    )
+
+
+def _el_line_equation(p: dict) -> PartText:
+    b, c, xb, ay = p["b"], p["c"], p["x_b"], p["a_y"]
+    m = _ph_tex(p["m"])
+    return PartText(
+        r"Determine the equation of $h$ in the form $h(x) = \ldots$",
+        [
+            rf"f(0) = {_el_power_tex(b, 0)} - {c} = {ay}:\quad A = (0;\ {ay})",
+            rf"m = \dfrac{{0 - ({ay})}}{{{xb} - 0}} = {m}",
+            rf"h(x) = {_ph_coef(p['m'])}x {_signed(ay)}",
+        ],
+    )
+
+
+def _el_vertical_distance(p: dict) -> PartText:
+    b, c, x0 = p["b"], p["c"], p["x0"]
+    hx, fx = p["h_x0"], p["f_x0"]
+    top, bottom = ("h", "f") if hx > fx else ("f", "h")
+    where = "between" if hx > fx else "outside"
+    gap = rf"{_ph_tex(max(hx, fx))} - ({_ph_tex(min(hx, fx))})"
+    return PartText(
+        rf"Calculate the vertical distance between $h$ and $f$ at $x = {x0}$.",
+        [
+            rf"h({x0}) = {_ph_tex(p['m'])}({x0}) {_signed(p['a_y'])} = {_ph_tex(hx)}",
+            rf"f({x0}) = {_el_power_tex(b, x0)} - {c} = {_ph_tex(fx)}",
+            rf"{top} \text{{ is above }} {bottom} \text{{ {where} A and B: }}"
+            rf"{gap} = {_ph_tex(p['distance'])}",
+        ],
+    )
+
+
+def _el_shifted(p: dict) -> PartText:
+    c, dom = p["c"], _el_interval_tex(p["domain"])
+    return PartText(
+        rf"$g(x) = f(x) + {c}$. Write down the equation of $g$, with its domain.",
+        [
+            rf"g(x) = {_el_f_tex(p)} + {c} = {_el_base_tex(p['b'])}^{{x}},"
+            rf"\quad x \in {dom}"
+        ],
+    )
+
+
+def _el_inverse_domain(p: dict) -> PartText:
+    b, dom = p["b"], p["domain"]
+    lo, hi = dom.inf, dom.sup
+    way = "rises" if b > 1 else "falls"
+    return PartText(
+        r"Write down the domain of $g^{-1}$.",
+        [
+            rf"g \text{{ {way}}}:\ g({lo}) = {_ph_tex(b**lo)},\ "
+            rf"g({hi}) = {_ph_tex(b**hi)}",
+            rf"\text{{range of }} g = \text{{domain of }} g^{{-1}}:\quad "
+            rf"x \in {_el_interval_tex(p['inv_domain'])}",
+        ],
+    )
+
+
+def _el_inverse_equation(p: dict) -> PartText:
+    b = p["b"]
+    sub = sympy.latex(b)  # \frac, small in a subscript
+    return PartText(
+        r"Write down the equation of $g^{-1}$ in the form $y = \ldots$",
+        [
+            rf"\text{{swap }} x \text{{ and }} y:\quad x = {_el_base_tex(b)}^{{y}}",
+            rf"y = \log_{{{sub}}} x,\quad x \in {_el_interval_tex(p['inv_domain'])}",
+        ],
+    )
+
+
+EL_PARTS = (
+    PartSpec("asymptote", _el_asymptote, default_marks=1),
+    PartSpec("x_intercept", _el_x_intercept, default_marks=2),
+    PartSpec("line_equation", _el_line_equation, default_marks=3),
+    PartSpec("vertical_distance", _el_vertical_distance, default_marks=3),
+    PartSpec("shifted", _el_shifted, default_marks=1),
+    PartSpec("inverse_domain", _el_inverse_domain, default_marks=2),
+    PartSpec("inverse_equation", _el_inverse_equation, default_marks=2),
 )
