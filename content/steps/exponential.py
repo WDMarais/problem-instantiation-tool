@@ -59,4 +59,43 @@ OPS: dict[str, Op] = {
     "combine": lambda f, scale, shift: (sympy.expand(scale * f + shift),),
     "inverse": lambda f: (_inverse(f),),
     "swap": lambda point: ((point[1], point[0]),),
+    # f = ±b^x + q flattens out towards y = q, the term without x
+    "asymptote_of": lambda f: (sympy.sympify(f).as_independent(_x)[0],),
+    "image_of": lambda f, domain: (image_of(f, domain),),
+    "real_root": lambda f: (real_root(f),),
+    "log_inverse": lambda f: (log_inverse(f),),
+    # the gap between two graphs at one x, whichever is on top
+    "vertical_distance": lambda y1, y2: (abs(y1 - y2),),
 }
+
+
+class NotOneRootError(ValueError):
+    """``real_root`` was given an f that is 0 at no real x, or at more than one."""
+
+
+def real_root(f) -> sympy.Expr:
+    """The one real x where f = 0 (over the complex numbers b^x = c has more)."""
+    roots = sympy.solveset(sympy.sympify(f), _x, sympy.S.Reals)
+    if not isinstance(roots, sympy.FiniteSet) or len(roots) != 1:
+        raise NotOneRootError(f"{f} = 0 has real roots {roots}")
+    (root,) = roots
+    return root
+
+
+def log_inverse(f) -> sympy.Expr:
+    """f = b^x: swapping gives x = b^y, so y = log_b x. (``inverse`` solves over the
+    complex numbers, where x = (1/4)^y has a second branch.)"""
+    f = sympy.sympify(f)
+    if not (isinstance(f, sympy.Pow) and f.exp == _x and not f.base.has(_x)):
+        raise NoInverseError(f"{f} is not b^x")
+    return sympy.log(_x) / sympy.log(f.base)
+
+
+def image_of(f, domain: sympy.Interval) -> sympy.Interval:
+    """The values a monotone f takes on an interval: its ends map to the image's
+    ends, each closed where the domain's end is, swapped when f decreases."""
+    f = sympy.sympify(f)
+    lo, hi = f.subs(_x, domain.inf), f.subs(_x, domain.sup)
+    if lo <= hi:
+        return sympy.Interval(lo, hi, domain.left_open, domain.right_open)
+    return sympy.Interval(hi, lo, domain.right_open, domain.left_open)

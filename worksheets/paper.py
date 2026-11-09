@@ -2540,11 +2540,23 @@ _NOV2023_P1 = PaperSpec(
             problem_id="linked_series_first_term",
             auto_marks=3,
         ),
-        # Question 4 is wholly out: f = b^x − c is given on a restricted domain and
-        # asked for its asymptote, x-intercept, a line through its intercepts, a
-        # vertical gap, a shift, and a log inverse. exponential_inverse runs the
-        # other way (base and shift from points) and has none of those parts —
-        # a new compound, plus the log function the library does not have.
+        # Question 4 whole — exponential_and_line, built for it: f = b^x − c on a
+        # restricted domain, the line h through its intercepts, g = f + c and g⁻¹.
+        PaperSlot(
+            "4",
+            14,
+            "An exponential on a restricted domain, a line, and the log inverse",
+            problem_id="exponential_and_line",
+            parts=(
+                PartPick("asymptote", 1, "1"),
+                PartPick("x_intercept", 2, "2"),
+                PartPick("line_equation", 3, "3"),
+                PartPick("vertical_distance", 3, "4"),
+                PartPick("shifted", 1, "5"),
+                PartPick("inverse_domain", 2, "6"),
+                PartPick("inverse_equation", 2, "7"),
+            ),
+        ),
         #
         # Question 5 whole — parabola_hyperbola, built for it: f in vertex form and
         # g = d/x through f's turning point, a line h = mx + k for 5.6 and 5.7.

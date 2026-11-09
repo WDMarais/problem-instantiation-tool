@@ -86,6 +86,7 @@ class Point:
     droplines: bool = False
     color: str = _POINT_COLOR
     group: str | None = None  # see `_in_group`
+    hollow: bool = False  # an open circle: the end of a domain that leaves it out
 
 
 @dataclass(frozen=True)
@@ -630,7 +631,13 @@ def _emit_point(pt: Point, sx, sy, ax_x, ax_y, placer):
             f' stroke="{_AXIS_COLOR}" stroke-width="1" stroke-dasharray="3,2"'
             f' opacity="0.55"/>'
         )
-    dot = f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.6" fill="{_AXIS_COLOR}"/>'
+    if pt.hollow:
+        dot = (
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="white"'
+            f' stroke="{_AXIS_COLOR}" stroke-width="1.4"/>'
+        )
+    else:
+        dot = f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.6" fill="{_AXIS_COLOR}"/>'
     # the dot is an obstacle for every label placed afterwards
     placer.block((px - 3, py - 3, px + 3, py + 3))
     if pt.label is None:

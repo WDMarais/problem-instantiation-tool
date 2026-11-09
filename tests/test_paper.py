@@ -524,6 +524,14 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         # a geometric Σ solved for k; its Sₖ substitution is hand-marked
         ("3.1.2", 4, 3),
         ("3.2", 5, 3),
+        # Q4 on one stem (exponential_and_line, 2026-11-09)
+        ("4.1", 1, 1),
+        ("4.2", 2, 1),
+        ("4.3", 3, 2),
+        ("4.4", 3, 1),
+        ("4.5", 1, 1),
+        ("4.6", 2, 1),
+        ("4.7", 2, 1),
         # Q5 on one stem (parabola_hyperbola, 2026-11-08)
         ("5.1", 2, 2),
         ("5.2", 2, 1),
@@ -566,8 +574,9 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # Q3.2 (linked_series_first_term, 2026-11-03): 84/64 → 89/67
     # Q8 (cubic_inflection_tangent, 2026-11-04): 89/67 → 97/73
     # Q5 (parabola_hyperbola, 2026-11-08): 97/73 → 115/81
-    assert sum(rs.slot.marks for rs in asked) == 115
-    assert sum(rs.auto_marks or 0 for rs in asked) == 81
+    # Q4 (exponential_and_line, 2026-11-09): 115/81 → 129/89
+    assert sum(rs.slot.marks for rs in asked) == 129
+    assert sum(rs.auto_marks or 0 for rs in asked) == 89
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
