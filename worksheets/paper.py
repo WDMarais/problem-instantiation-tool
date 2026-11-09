@@ -2745,43 +2745,29 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("k", 4, "4"),
             ),
         ),
-        # Question 3 — flat STAND-INS, each on its own points, where the source asks
-        # them all of one right-angled triangle (the 2024 P2 Q4 pattern). 3.1 (a
-        # side in surd form), 3.2, 3.6 (the area) and 3.8 have no flat card that
-        # asks only them; a right-triangle compound would link all eight.
-        # 3.3 — the card asks the gradient too, which is the source's 3.2.
+        # Question 3 whole — right_triangle_circumcentre, a COMPOUND built for it
+        # (2026-11-09): the triangle LSN by its vertices, right-angled at L, and
+        # θ the inclination of SN; SL in surd form, m_SN, θ, LN̂S from the
+        # inclinations, the parallel through L, the area from the legs, P as the
+        # midpoint of the diameter SN, and LP̂S as twice LN̂S, in the source's
+        # order. The 20 headline marks split 11 engine-graded (SL, m_SN, θ, m_LN,
+        # LN̂S, the line, LN, the area, P's two coordinates, LP̂S) + 9 hand-marked
+        # (the formulas and substitutions, tan θ, α, the reasons).
         PaperSlot(
-            "3.3",
-            2,
-            "gradient and angle of inclination of a line",
-            problem_id="inclination_angle",
-            stand_in="given",
-        ),
-        # The source's two lines share a vertex of the triangle; ours are two
-        # independent lines, folded to the acute angle as the source's is.
-        PaperSlot(
-            "3.4",
-            3,
-            "angle between two lines from their inclinations",
-            problem_id="angle_between_lines",
-            stand_in="given",
-        ),
-        PaperSlot(
-            "3.5",
-            3,
-            "line through a point parallel to a given line",
-            problem_id="line_equation",
-            stand_in="given",
-        ),
-        # The source's right angle makes P the hypotenuse's midpoint; circumcentre
-        # takes a general triangle, so ours is found by perpendicular bisectors.
-        PaperSlot(
-            "3.7",
-            3,
-            "the point equidistant from three vertices",
-            problem_id="circumcentre",
-            auto_marks=2,
-            stand_in="given",
+            "3",
+            20,
+            "right-angled triangle — side, gradient, θ, LN̂S, parallel, area, P, LP̂S",
+            problem_id="right_triangle_circumcentre",
+            parts=(
+                PartPick("side", 2, "1"),
+                PartPick("gradient", 2, "2"),
+                PartPick("inclination", 2, "3"),
+                PartPick("angle_n", 3, "4"),
+                PartPick("parallel", 3, "5"),
+                PartPick("area", 3, "6"),
+                PartPick("centre", 3, "7"),
+                PartPick("angle_p", 2, "8"),
+            ),
         ),
         # Question 4 whole — a COMPOUND built for it (2026-11-02): the small circle
         # about O, the large one about G(t; 0), the common tangent DF and E its

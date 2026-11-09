@@ -37,6 +37,7 @@ from content.problems.inclination_angle import inclination_angle
 from content.problems.line_equation import line_equation
 from content.problems.parallel_lines_circle import parallel_lines_circle
 from content.problems.perpendicular_foot import perpendicular_foot
+from content.problems.right_triangle_circumcentre import right_triangle_circumcentre
 from content.steps import lines
 from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
@@ -1813,4 +1814,185 @@ CIRCLE_COMMON_TANGENT_PARTS = (
     PartSpec("t", _circle_common_tangent_t, default_marks=3),
     PartSpec("large_circle", _circle_common_tangent_large_circle, default_marks=4),
     PartSpec("translate", _circle_common_tangent_translate, default_marks=4),
+)
+
+
+def _right_triangle_scene(params: dict) -> str:
+    """The triangle LSN at its true vertices, labelled by letter only (the parts
+    work from the printed coordinates); O is in view so the axes show. P is not
+    drawn: 3.7 finds it."""
+    pts = {k: (float(params[k][0]), float(params[k][1])) for k in ("L", "S", "N")}
+    xs = [0.0] + [x for x, _ in pts.values()]
+    ys = [0.0] + [y for _, y in pts.values()]
+    padx = max((max(xs) - min(xs)) * 0.12, 1.0)
+    pady = max((max(ys) - min(ys)) * 0.12, 1.0)
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Polyline(
+                points=(pts["L"], pts["S"], pts["N"], pts["L"]), color=_AG_TRI_COLOR
+            ),
+            *(ScenePoint(x, y, label=k) for k, (x, y) in pts.items()),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=440, height=352)
+
+
+@registers(right_triangle_circumcentre)
+def template_right_triangle_circumcentre(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P2 3. The triangle LSN, right-angled
+    at L, by its vertices; θ the inclination of SN. Eight parts: SL, m_SN, θ, LN̂S,
+    the parallel through L, the area, the circumcentre P and LP̂S."""
+    L, S, N = (_pt(params[k]) for k in ("L", "S", "N"))
+    return ProblemCard(
+        instruction=(
+            rf"The triangle $LSN$ has vertices $L{L}$, $S{S}$ and $N{N}$, and "
+            r"$S\hat{L}N = 90^\circ$. $\theta$ is the angle of inclination of $SN$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            RIGHT_TRIANGLE_CIRCUMCENTRE_PARTS,
+            right_triangle_circumcentre,
+            params,
+            detail,
+        ),
+        graph_svg=_right_triangle_scene(params),
+    )
+
+
+def _rt_length(name: str, p, q) -> list[str]:
+    """The substitution, then the surd: √d² simplified only when a square comes
+    out (the shared ``length_memo`` would print √10 = √10)."""
+    (x1, y1), (x2, y2) = p, q
+    d2 = lines.distance_sq(p, q)
+    result = rf"{name} = \sqrt{{{d2}}}"
+    if lines.length(p, q) != sympy.sqrt(d2, evaluate=False):
+        result += rf" = {sympy.latex(lines.length(p, q))}"
+    return [rf"{name} = \sqrt{{({x1} - {_par(x2)})^2 + ({y1} - {_par(y2)})^2}}", result]
+
+
+def _rt_side(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the length of $SL$. Leave your answer in surd form.",
+        _rt_length("SL", p["S"], p["L"]),
+    )
+
+
+def _rt_gradient(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the gradient of $SN$.",
+        [
+            r"m_{SN} = \frac{y_S - y_N}{x_S - x_N}",
+            gradient_memo("SN", p["S"], p["N"]),
+        ],
+    )
+
+
+def _rt_inclination(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the size of $\theta$.",
+        inclination_memo(p["m_SN"], "m_{SN}", r"\theta"),
+    )
+
+
+def _rt_angle_n(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the size of $L\hat{N}S$.",
+        [
+            gradient_memo("LN", p["L"], p["N"]),
+            *inclination_memo(p["m_LN"], "m_{LN}", r"\alpha"),
+            *_rt_between(p["incl_LN"], p["theta"], p["angle_N"]),
+        ],
+    )
+
+
+def _deg(x: float) -> str:
+    """A degree value as the memo prints it: to 2 dp, a whole one without ``.0``."""
+    return str(int(x)) if x == int(x) else str(round(x, 2))
+
+
+def _rt_between(alpha: float, theta: float, angle: float) -> list[str]:
+    """LN̂S from the inclinations of LN (α) and SN (θ): their difference is the
+    angle between the lines; when that is obtuse, LN̂S is its supplement."""
+    (s1, t1), (s2, t2) = sorted(
+        ((r"\alpha", alpha), (r"\theta", theta)), key=lambda st: -st[1]
+    )
+    diff = round(t1 - t2, 2)
+    first = rf"{s1} - {s2} = {_deg(t1)}^\circ - {_deg(t2)}^\circ = {_deg(diff)}^\circ"
+    if diff <= 90:
+        return [rf"L\hat{{N}}S = {first}"]
+    return [
+        first,
+        rf"L\hat{{N}}S = 180^\circ - {_deg(diff)}^\circ = {_deg(angle)}^\circ"
+        r"\quad(\angle\text{s on a straight line})",
+    ]
+
+
+def _rt_parallel(p: dict) -> PartText:
+    m = p["m_SN"]
+    return PartText(
+        r"Determine the equation of the line through $L$ parallel to $SN$, in the "
+        r"form $y = mx + c$.",
+        [
+            rf"m = m_{{SN}} = {sympy.latex(m)}\quad(\text{{parallel lines}})",
+            intercept_memo(m, p["L"]),
+            line_memo(None, m, p["c_par"]),
+        ],
+    )
+
+
+def _rt_area(p: dict) -> PartText:
+    sl, ln = sympy.latex(p["SL"]), sympy.latex(p["LN"])
+    return PartText(
+        r"Calculate the area of $\triangle LSN$.",
+        [
+            r"S\hat{L}N = 90^\circ \Rightarrow SL \perp LN",
+            *_rt_length("LN", p["L"], p["N"]),
+            rf"\text{{area}} = \tfrac12 \cdot SL \cdot LN = \tfrac12({sl})({ln}) = "
+            rf"{sympy.latex(p['area'])}",
+        ],
+    )
+
+
+def _rt_centre(p: dict) -> PartText:
+    return PartText(
+        r"$P$ is the point equidistant from $L$, $S$ and $N$. Calculate the "
+        r"coordinates of $P$.",
+        [
+            r"S\hat{L}N = 90^\circ \Rightarrow SN \text{ is a diameter}"
+            r"\quad(\text{converse } \angle \text{ in semicircle})",
+            midpoint_memo("P", p["S"], p["N"]),
+        ],
+    )
+
+
+def _rt_angle_p(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the size of $L\hat{P}S$.",
+        [
+            r"PL = PS = PN\ (\text{radii}):\ L\hat{P}S \text{ is the angle at the "
+            r"centre on arc } LS",
+            rf"L\hat{{P}}S = 2L\hat{{N}}S = 2({_deg(p['angle_N'])}^\circ) = "
+            rf"{_deg(p['angle_P'])}^\circ"
+            r"\quad(\angle \text{ at centre} = 2\times\angle\text{ at circumference})",
+        ],
+    )
+
+
+RIGHT_TRIANGLE_CIRCUMCENTRE_PARTS = (
+    PartSpec("side", _rt_side, default_marks=2),
+    PartSpec("gradient", _rt_gradient, default_marks=2),
+    PartSpec("inclination", _rt_inclination, default_marks=2),
+    PartSpec("angle_n", _rt_angle_n, default_marks=3),
+    PartSpec("parallel", _rt_parallel, default_marks=3),
+    PartSpec("area", _rt_area, default_marks=3),
+    PartSpec("centre", _rt_centre, default_marks=3),
+    PartSpec("angle_p", _rt_angle_p, default_marks=2),
 )

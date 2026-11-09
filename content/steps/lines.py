@@ -128,4 +128,11 @@ OPS: dict[str, Op] = {
     "angle_between_inclinations": lambda theta1, theta2: (
         round(acute_between(theta1, theta2), 2),
     ),
+    # the midpoint as its two coordinates, each graded on its own
+    "midpoint_coords": lambda p, q: midpoint(p, q),
+    # a right-angled triangle's area from its two legs: ½ × leg × leg
+    "right_triangle_area": lambda leg1, leg2: (leg1 * leg2 / 2,),
+    # the angle at the centre, twice the angle at the circumference on the same
+    # arc, from that angle as printed (2 dp)
+    "angle_at_centre": lambda inscribed: (round(2 * inscribed, 2),),
 }
