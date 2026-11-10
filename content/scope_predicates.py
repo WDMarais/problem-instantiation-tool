@@ -82,6 +82,7 @@ from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.line_equation import line_equation
+from content.problems.line_gap_arrangement import line_gap_arrangement
 from content.problems.linear_equation import problem as linear_add_pos
 from content.problems.linear_equations import (
     linear_double_inequality,
@@ -3653,4 +3654,21 @@ def right_triangle_circumcentre_in_scope(instance: ProblemInstance) -> list[str]
     ):
         if x1 == x2 or y1 == y2:
             reasons.append(f"{name} is upright or level")
+    return reasons
+
+
+@in_scope_of(line_gap_arrangement)
+def line_gap_arrangement_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: n people in a line and a pair of them. The tutee counts n! and the
+    arrangements with exactly k between the pair. In scope when n is a whole number
+    of at least 3 and 0 ≤ k ≤ n − 2, so the pair and the gap fit in the line —
+    checked independently of the generator."""
+    n, k = instance.params["n"], instance.params["k"]
+    reasons = []
+    if not (isinstance(n, int) and n >= 3):
+        reasons.append(f"n = {n} is not a line of at least 3")
+    if not (isinstance(k, int) and k >= 0):
+        reasons.append(f"k = {k} is not a whole number of people")
+    elif isinstance(n, int) and k + 2 > n:
+        reasons.append(f"the pair and {k} between them need {k + 2} places")
     return reasons

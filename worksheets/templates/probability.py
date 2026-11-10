@@ -22,6 +22,7 @@ from content.problems.independent_events import (
     independent_intersection,
     independent_union,
 )
+from content.problems.line_gap_arrangement import line_gap_arrangement
 from content.problems.outfit_counting import CATEGORIES, outfit_counting
 from content.problems.prob_mutually_exclusive import prob_mutually_exclusive
 from content.problems.probability_venn import (
@@ -692,4 +693,86 @@ def _venn_diagram(p: dict) -> PartText:
 VENN3_PARTS = (
     PartSpec("n_a", _venn_n_a, default_marks=3),
     PartSpec("diagram", _venn_diagram, default_marks=6),
+)
+
+
+@registers(line_gap_arrangement)
+def template_line_gap_arrangement(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 line-gap question: n people arranged
+    at random in a line, then the chance of exactly k between a named pair (see
+    ``content/problems/line_gap_arrangement.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=f"{p['n']} {p['noun']} {p['setting']}.",
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            LINE_GAP_ARRANGEMENT_PARTS, line_gap_arrangement, p, detail
+        ),
+    )
+
+
+def _grouped(n) -> str:
+    """A whole number for LaTeX with space-grouped thousands: ``322\\,560``."""
+    return f"{int(n):,}".replace(",", r"\,")
+
+
+def _line_gap_all(p: dict) -> PartText:
+    n = p["n"]
+    return PartText(
+        f"In how many different ways can the {n} {p['noun']} be arranged?",
+        [
+            rf"\text{{{n} different {p['noun']} in {n} places: }} {n}!",
+            rf"n(S) = {n}! = {_grouped(p['total'])}",
+        ],
+    )
+
+
+def _gap_event(p: dict) -> str:
+    k, pair, noun = p["k"], p["pair"], p["noun"]
+    if k == 0:
+        return f"the {pair} {noun} will be next to each other"
+    others = p["one"] if k == 1 else noun
+    return f"there will be exactly {k} {others} between the {pair} {noun}"
+
+
+def _positions(count: int) -> str:
+    return "position" if count == 1 else "positions"
+
+
+def _gap_places(positions: int) -> str:
+    """Where the first of the pair can stand, as a list of places."""
+    if positions == 1:
+        return r"\text{only place } 1"
+    if positions == 2:
+        return r"\text{place } 1 \text{ or } 2"
+    return rf"\text{{places }} 1 \text{{ to }} {positions}"
+
+
+def _line_gap_gap(p: dict) -> PartText:
+    n, k, pos = p["n"], p["k"], p["positions"]
+    rest = n - 2
+    fill = (
+        r"\text{the pair side by side fill } 2"
+        if k == 0
+        else rf"\text{{the pair and the {k} between them fill }} {k + 2}"
+    )
+    return PartText(
+        f"Calculate the probability that {_gap_event(p)}.",
+        [
+            rf"{fill} \text{{ places}}",
+            rf"\text{{the first of the pair stands in }} {_gap_places(pos)}: "
+            rf"{pos} \text{{ {_positions(pos)}}}",
+            rf"\text{{the pair can swap: }} 2;\ \text{{the other }} {rest} "
+            rf"\text{{ fill the rest: }} {rest}!",
+            rf"n(E) = {pos} \times 2 \times {rest}! = {_grouped(p['event'])}",
+            rf"P(E) = \dfrac{{{_grouped(p['event'])}}}{{{n}!}} = "
+            rf"{_dfrac(p['p_gap'])}",
+        ],
+    )
+
+
+LINE_GAP_ARRANGEMENT_PARTS = (
+    PartSpec("all", _line_gap_all, default_marks=1),
+    PartSpec("gap", _line_gap_gap, default_marks=4),
 )
