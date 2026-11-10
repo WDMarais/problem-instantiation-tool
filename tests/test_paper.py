@@ -557,7 +557,9 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("10.1.1", 2, 1),
         ("10.1.2", 2, 1),
         ("10.2.2", 3, 1),
+        # Q10.3 on one stem (line_gap_arrangement, 2026-11-10)
         ("10.3.1", 1, 1),
+        ("10.3.2", 4, 1),
     ]
     assert not [w for rs in rendered for w in rs.warnings]
 
@@ -575,8 +577,9 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # Q8 (cubic_inflection_tangent, 2026-11-04): 89/67 → 97/73
     # Q5 (parabola_hyperbola, 2026-11-08): 97/73 → 115/81
     # Q4 (exponential_and_line, 2026-11-09): 115/81 → 129/89
-    assert sum(rs.slot.marks for rs in asked) == 129
-    assert sum(rs.auto_marks or 0 for rs in asked) == 89
+    # Q10.3 (line_gap_arrangement, 2026-11-10): 129/89 → 133/90
+    assert sum(rs.slot.marks for rs in asked) == 133
+    assert sum(rs.auto_marks or 0 for rs in asked) == 90
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

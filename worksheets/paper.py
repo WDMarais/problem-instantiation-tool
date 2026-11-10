@@ -2689,13 +2689,20 @@ _NOV2023_P1 = PaperSpec(
             auto_marks=1,
             stand_in="given",
         ),
+        # Question 10.3 whole — line_gap_arrangement, built for it: n in a line,
+        # n!, then the chance of exactly k between a named pair (block positions,
+        # × 2 for the pair's order, (n − 2)! for the rest). n! and the probability
+        # are engine-graded; the three counting steps are hand-marked.
         PaperSlot(
-            "10.3.1",
-            1,
-            "arrangements of people in a line",
-            problem_id="counting_all",
+            "10.3",
+            5,
+            "arrangements in a line — all of them, and a pair k apart",
+            problem_id="line_gap_arrangement",
+            parts=(
+                PartPick("all", 1, "1"),
+                PartPick("gap", 4, "2"),
+            ),
         ),
-        # 10.3.2 (exactly k people between two named ones) is a gap.
     ),
 )
 
