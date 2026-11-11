@@ -6,6 +6,7 @@ points, optimisation, motion and concavity, and the shared-stem cubic compound.
 from __future__ import annotations
 
 import dataclasses
+import math
 from dataclasses import dataclass
 
 import sympy
@@ -27,6 +28,7 @@ from content.problems.cubic_inflection_tangent import (
 )
 from content.problems.cubic_level_model import cubic_level_model
 from content.problems.cubic_level_model import model as level_model
+from content.problems.cubic_positive_gradient import RELATIONS, cubic_positive_gradient
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_shared_analysis import model as shared_model
 from content.problems.cubic_stationary_points import cubic_stationary_points
@@ -1163,3 +1165,83 @@ SPEED_DISTANCE_PARTS = (
     PartSpec("max_speed", _sd_max_speed, default_marks=3),
     PartSpec("distance", _sd_distance, default_marks=5),
 )
+
+
+@registers(cubic_positive_gradient)
+def template_cubic_positive_gradient(params: dict, detail: str = "full") -> ProblemCard:
+    """2023 Nov P1 7.3: where the tangent to a cubic has a positive (or negative)
+    gradient. The memo sets f′ against 0, finds the critical values (x² = −C/A when
+    f′ has no x term, else the formula) and reads the region off f′'s shape (see
+    ``content/problems/cubic_positive_gradient.py``)."""
+    p = params
+    fp = p["derivative"]
+    fp_tex = sympy.latex(fp, order="lex")
+    big_a, big_b, big_c = (int(fp.coeff(_X, k)) for k in (2, 1, 0))
+    rel = p["relation"]
+    lo, hi = sorted(p["critical_values"], key=float)
+    # f′ = 0 divided by its common factor, made to open upwards
+    k = math.gcd(big_a, big_b, big_c) * (1 if big_a > 0 else -1)
+    qa, qb, qc = big_a // k, big_b // k, big_c // k
+    zero = rf"\text{{critical values: }} {fp_tex} = 0"
+    finding = [zero]
+    if k != 1:
+        q_tex = sympy.latex(qa * _X**2 + qb * _X + qc, order="lex")
+        finding.append(rf"{q_tex} = 0")
+    if qb == 0:
+        finding.append(rf"x^2 = {_root_tex(sympy.Rational(-qc, qa))}")
+    elif qc == 0:
+        finding.append(rf"x({sympy.latex(qa * _X + qb)}) = 0")
+    else:
+        disc = qb**2 - 4 * qa * qc
+        finding.append(rf"x = \dfrac{{{-qb} \pm \sqrt{{{disc}}}}}{{{2 * qa}}}")
+    opens = "downwards" if big_a < 0 else "upwards"
+    region = "between" if (big_a < 0) == (rel == ">") else "outside"
+    steps = [
+        rf"f'(x) = {fp_tex} {rel} 0",
+        *finding,
+        rf"x = {_root_tex(lo)} \text{{ or }} x = {_root_tex(hi)}",
+        rf"f' \text{{ opens {opens}, so }} f'(x) {rel} 0 \text{{ {region} them}}",
+        rf"\therefore\; {_ineq_tex(p['solution_set'])}",
+    ]
+    return ProblemCard(
+        instruction=(
+            "For which values of $x$ will the tangent to $f$ have a "
+            f"{RELATIONS[rel]} gradient?"
+        ),
+        display_math=rf"f(x) = {sympy.latex(p['f'], order='lex')}",
+        worked_steps=steps if detail == "full" else steps[-2:],
+    )
+
+
+def _root_tex(r) -> str:
+    """An exact root as a memo writes it: a fraction or a surd over one denominator,
+    rational part first: (1 − √73)/6, −2√3/3, 4/3."""
+    num, den = sympy.fraction(sympy.together(r))
+    if num.is_Rational:
+        if den == 1:
+            return sympy.latex(r)
+        sign = "-" if r < 0 else ""
+        return rf"{sign}\dfrac{{{abs(num)}}}{{{den}}}"
+    rational, surd = num.as_independent(sympy.Pow, as_Add=True)
+    if rational == 0:
+        sign, top = ("-" if surd.could_extract_minus_sign() else ""), abs(surd)
+        body = sympy.latex(top)
+        return f"{sign}{body}" if den == 1 else rf"{sign}\dfrac{{{body}}}{{{den}}}"
+    op = "-" if surd.could_extract_minus_sign() else "+"
+    top = rf"{rational} {op} {sympy.latex(abs(surd))}"
+    return top if den == 1 else rf"\dfrac{{{top}}}{{{den}}}"
+
+
+def _ineq_tex(s: sympy.Set, var: str = "x") -> str:
+    """``_ineq`` with each end written by ``_root_tex``, for surd or fraction ends."""
+    if isinstance(s, sympy.Union):
+        return r" \text{ or } ".join(_ineq_tex(part, var) for part in s.args)
+    lo, hi = s.inf, s.sup
+    lop = "<" if s.left_open else r"\le"
+    hip = "<" if s.right_open else r"\le"
+    if lo == -sympy.oo:
+        return rf"{var} {hip} {_root_tex(hi)}"
+    if hi == sympy.oo:
+        gt = ">" if s.left_open else r"\ge"
+        return rf"{var} {gt} {_root_tex(lo)}"
+    return rf"{_root_tex(lo)} {lop} {var} {hip} {_root_tex(hi)}"

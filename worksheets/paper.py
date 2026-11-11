@@ -2643,9 +2643,14 @@ _NOV2023_P1 = PaperSpec(
             "differentiate a root of a power and a negative power",
             problem_id="derivative_rules_rational_power",
         ),
-        # 7.3 is out: f′ > 0 for a cubic needs a derivative front-end to the
-        # inequality, and its critical values are surds (±2/√3), a new kind of
-        # number for quadratic_inequality.
+        # 7.3 — cubic_positive_gradient, built for it (2026-11-11): f′ against 0,
+        # surd critical values (the user's OK, 2026-11-11), the sign from f′'s shape.
+        PaperSlot(
+            "7.3",
+            3,
+            "where the tangent to a cubic has a positive or negative gradient",
+            problem_id="cubic_positive_gradient",
+        ),
         #
         # Question 8 — cubic_inflection_tangent, built for it (2026-11-04): f printed
         # expanded and factorised, on cubic_double_root's stems. 8.2 (the sketch)
