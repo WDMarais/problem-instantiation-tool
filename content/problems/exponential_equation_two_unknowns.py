@@ -12,14 +12,18 @@ answer is their sum.
 
 **The draw.** A bracket b^k ± 1 is even when b is odd, so it is a power of an odd
 prime only when b = 2: one side is always on 2 and the other on an odd prime q.
-The sides come from every bracket with the power of 2 in it at most 2⁵ = 32 (the
-source's largest is 2³): 2 ± 1, 2² ± 1, 2³ ± 1, 2⁴ + 1, 2⁵ − 1 on the 2 side and
-3 ± 1, 3² − 1, 5 − 1, 7 + 1, 17 − 1, 31 + 1 on the odd side. Either prime can carry
-m (the source puts m on 2), every pairing of a 2-bracket with an odd bracket on the
-same q is equally likely, and each lower exponent is m or n plus −1 to 2 (the source
-has m and n). 2 − 1 = 1 is left out of the family: it makes its side a single power
-with nothing to factor or match (the side the method is about), and it would have
-been 7 of 20 pairings. Nothing is rejected.
+Such brackets are rare (2^k ± 1 is a prime power only for the Fermat and Mersenne
+primes and 8 + 1 = 9), so the bound is on the bracket, not the letters: every one
+with the power of 2 in it at most 2⁸ = 256 (the source's largest is 2³; the next,
+2¹³ − 1 = 8191, jumps to a four-digit bracket). That is 2 + 1, 2² ± 1, 2³ ± 1,
+2⁴ + 1, 2⁵ − 1, 2⁷ − 1, 2⁸ + 1 on the 2 side and 3 ± 1, 3² − 1, 5 − 1, 7 + 1,
+17 − 1, 31 + 1, 127 + 1, 257 − 1 on the odd side. Either prime can carry m (the
+source puts m on 2), every pairing of a 2-bracket with an odd bracket on the same q
+is equally likely, and each lower exponent is m or n plus −3 to 4 (the source has m
+and n): the offsets only move m and n, not the method. 2 − 1 = 1 is left out of
+the family: it makes its side a single power with nothing to factor or match (the
+side the method is about), and it would have been a third of the pairings. Nothing
+is rejected.
 
 Engine-graded: m and n together, and m + n (2 of 4). The factoring and the prime
 bases are hand-marked working.
@@ -36,8 +40,8 @@ from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 OPS = prime_powers.OPS
 
-_MAX_K = 5  # the largest power of 2 in a bracket: 2⁵ = 32
-_LO = (-1, 2)  # each lower exponent is the letter plus this much
+_MAX_K = 8  # the largest power of 2 in a bracket: 2⁸ = 256
+_LO = (-3, 4)  # each lower exponent is the letter plus this much
 
 
 def _factors(v: int) -> dict[int, int]:

@@ -29,7 +29,7 @@ from worksheets.templates.exponents import (
 )
 
 _SEEDS = range(200)
-_WINDOW = range(-12, 13)
+_WINDOW = range(-16, 17)
 
 
 def _all(n=200):
@@ -105,7 +105,7 @@ def test_the_source_numbers_reproduce_its_answers():
 
 
 def test_draws_reach_every_shape():
-    ps = [inst.params for _, inst in _all(600)]
+    ps = [inst.params for _, inst in _all(800)]
     # m on 2 and m on the odd prime, every odd prime, every pairing
     assert {p["base_m"] for p in ps} >= {2, 3}
     assert {p["base_m"] for p in ps} | {p["base_n"] for p in ps} == {
@@ -115,6 +115,8 @@ def test_draws_reach_every_shape():
         7,
         17,
         31,
+        127,
+        257,
     }
     seen = {
         tuple(
@@ -128,8 +130,8 @@ def test_draws_reach_every_shape():
         for p in ps
     }
     assert len(seen) == len(module.PAIRINGS)
-    # every lower exponent from the letter − 1 to the letter + 2
-    assert {p["lo_m"] for p in ps} == {p["lo_n"] for p in ps} == {-1, 0, 1, 2}
+    # every lower exponent from the letter − 3 to the letter + 4
+    assert {p["lo_m"] for p in ps} == {p["lo_n"] for p in ps} == set(range(-3, 5))
     # answers of both signs, and zero
     assert min(p["answer"] for p in ps) < 0 < max(p["answer"] for p in ps)
     assert any(p["answer"] == 0 for p in ps)
