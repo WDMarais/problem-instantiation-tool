@@ -550,6 +550,7 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("7.1", 5, 5),
         ("7.2.1", 2, 2),
         ("7.2.2", 3, 3),
+        ("7.3", 3, 3),
         # Q8 on one stem (cubic_inflection_tangent, 2026-11-04)
         ("8.1", 4, 3),
         ("8.3", 2, 2),
@@ -581,8 +582,9 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # Q4 (exponential_and_line, 2026-11-09): 115/81 → 129/89
     # Q10.3 (line_gap_arrangement, 2026-11-10): 129/89 → 133/90
     # Q1.3 (exponential_equation_two_unknowns, 2026-11-11): 133/90 → 137/92
-    assert sum(rs.slot.marks for rs in asked) == 137
-    assert sum(rs.auto_marks or 0 for rs in asked) == 92
+    # Q7.3 (cubic_positive_gradient, 2026-11-11): 137/92 → 140/95
+    assert sum(rs.slot.marks for rs in asked) == 140
+    assert sum(rs.auto_marks or 0 for rs in asked) == 95
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
