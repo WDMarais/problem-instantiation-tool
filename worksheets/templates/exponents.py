@@ -17,6 +17,9 @@ from content.problems.exponential_equation import (
     exponential_equation,
     exponential_equation_split,
 )
+from content.problems.exponential_equation_two_unknowns import (
+    exponential_equation_two_unknowns,
+)
 from worksheets.cards import (
     ProblemCard,
 )
@@ -178,3 +181,64 @@ def template_exponent_simplify_constant(
         display_math=expr,
         worked_steps=steps if detail == "full" else steps[-1:],
     )
+
+
+@registers(exponential_equation_two_unknowns)
+def template_exponential_equation_two_unknowns(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """2023 Nov P1 1.3: p^(m+a) ± p^(m+b) = q^(n+c) ± q^(n+d) for integers m and n;
+    find m + n. The memo factors each side, writes each bracket as a power of the
+    other prime, and equates both exponents to 0 (see
+    ``content/problems/exponential_equation_two_unknowns.py``)."""
+    p = params
+    sides = {v: _tu_side(p, v) for v in "mn"}
+    m, n = p["m"], p["n"]
+    lhs, rhs = sides["m"], sides["n"]
+    valued = rf"{lhs['low']}\cdot {p['bracket_m']} = {rhs['low']}\cdot {p['bracket_n']}"
+    primed = rf"{lhs['low']}\cdot {lhs['other']} = {rhs['low']}\cdot {rhs['other']}"
+    steps = [
+        rf"{lhs['factored']} = {rhs['factored']}",
+        # the brackets as powers of the primes, when they are not primes already
+        *dict.fromkeys([valued, primed]),
+        rf"{_power(p['base_m'], _lin('m', p['lo_m'] - p['i']))} = "
+        rf"{_power(p['base_n'], _lin('n', p['lo_n'] - p['j']))}"
+        r"\quad \text{(different primes: both exponents are } 0)",
+        rf"m = {m},\quad n = {n}",
+        rf"m + n = {p['answer']}",
+    ]
+    return ProblemCard(
+        instruction=(
+            r"Given the equation below, where $m$ and $n$ are integers, determine "
+            r"the value of $m + n$:"
+        ),
+        display_math=rf"{lhs['printed']} = {rhs['printed']}",
+        worked_steps=steps if detail == "full" else steps[-3:],
+    )
+
+
+def _lin(var: str, c: int) -> str:
+    """var + c as LaTeX: 'm', 'm+2', 'm-1'."""
+    return var if c == 0 else f"{var}{c:+d}"
+
+
+def _power(base: int, exp: str) -> str:
+    return f"{base}^{{{exp}}}"
+
+
+def _tu_side(p: dict, v: str) -> dict:
+    """One side of the two-unknowns equation, printed, factored, and with its
+    bracket as a power of the other side's prime."""
+    base, hi, lo, sign = (p[f"{g}_{v}"] for g in ("base", "hi", "lo", "sign"))
+    other_base = p["base_n" if v == "m" else "base_m"]
+    k = hi - lo
+    op = "+" if sign > 0 else "-"
+    low = _power(base, _lin(v, lo))
+    big = str(base) if k == 1 else _power(base, str(k))
+    e = p["j" if v == "m" else "i"]
+    return {
+        "printed": rf"{_power(base, _lin(v, hi))} {op} {low}",
+        "factored": rf"{low}\left({big} {op} 1\right)",
+        "low": low,
+        "other": str(other_base) if e == 1 else _power(other_base, str(e)),
+    }
