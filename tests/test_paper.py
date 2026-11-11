@@ -513,6 +513,8 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         # 1.1.4 came after the cold build: the one display option it waited on
         ("1.1.4", 4, 3),
         ("1.2", 5, 4),
+        # Q1.3 whole (exponential_equation_two_unknowns, 2026-11-11)
+        ("1.3", 4, 2),
         ("2.1.1", 3, 2),
         ("2.1.2", 2, 1),
         ("2.1.3", 3, 2),
@@ -578,8 +580,9 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # Q5 (parabola_hyperbola, 2026-11-08): 97/73 → 115/81
     # Q4 (exponential_and_line, 2026-11-09): 115/81 → 129/89
     # Q10.3 (line_gap_arrangement, 2026-11-10): 129/89 → 133/90
-    assert sum(rs.slot.marks for rs in asked) == 133
-    assert sum(rs.auto_marks or 0 for rs in asked) == 90
+    # Q1.3 (exponential_equation_two_unknowns, 2026-11-11): 133/90 → 137/92
+    assert sum(rs.slot.marks for rs in asked) == 137
+    assert sum(rs.auto_marks or 0 for rs in asked) == 92
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

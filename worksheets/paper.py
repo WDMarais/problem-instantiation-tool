@@ -2492,7 +2492,17 @@ _NOV2023_P1 = PaperSpec(
             auto_marks=4,
             stand_in="given",
         ),
-        # 1.3 (two bases, exponents matched by prime factors) is a gap.
+        # Question 1.3 whole — exponential_equation_two_unknowns, built for it: two
+        # sides on two primes, each factored to a bracket that is a power of the
+        # other prime. (m, n) and m + n are engine-graded; the factoring and the
+        # prime bases are hand-marked.
+        PaperSlot(
+            "1.3",
+            4,
+            "two bases, two integer exponents — factor, match prime powers, m + n",
+            problem_id="exponential_equation_two_unknowns",
+            auto_marks=2,
+        ),
         #
         # Question 2.1 — one arithmetic series asked three ways, on one stem.
         PaperSlot(
