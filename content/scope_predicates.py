@@ -44,6 +44,7 @@ from content.problems.circle_perpendicular_tangents import circle_perpendicular_
 from content.problems.circle_tangent import circle_tangent
 from content.problems.circumcentre import circumcentre
 from content.problems.compound_angle_collapse import compound_angle_collapse
+from content.problems.conditional_tree import conditional_tree
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import LIMIT as _CG_LIMIT
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
@@ -3750,4 +3751,23 @@ def poster_margins_in_scope(instance: ProblemInstance) -> list[str]:
     square, rem = divmod(h * area, v)
     if rem or math.isqrt(square) ** 2 != square:
         reasons.append(f"the least area is at x = √({h}·{area}/{v}), not a whole cm")
+    return reasons
+
+
+@in_scope_of(conditional_tree)
+def conditional_tree_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: three percentages — a first event, and a second event after it
+    happens and after it does not. The tutee draws the tree and adds the two paths
+    to one outcome. In scope when every percentage is a whole number strictly
+    between 0 and 100 (each branch can happen) and the outcome asked is the second
+    event or its complement — checked independently of the generator."""
+    g = instance.params
+    reasons = []
+    for key in ("p_pct", "q1_pct", "q2_pct"):
+        v = g.get(key)
+        if not isinstance(v, int) or not 0 < v < 100:
+            reasons.append(f"{key} = {v!r} is not a whole percentage in 1..99")
+    if g.get("ask") not in ("yes", "not"):
+        ask = g.get("ask")
+        reasons.append(f"ask = {ask!r} is neither the event nor its complement")
     return reasons

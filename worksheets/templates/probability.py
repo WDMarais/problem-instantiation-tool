@@ -10,6 +10,9 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.conditional_tree import CONTEXTS as CONDITIONAL_TREE_CONTEXTS
+from content.problems.conditional_tree import conditional_tree
+from content.problems.conditional_tree import model as tree_model
 from content.problems.counting_arrangements import (
     counting_all,
     counting_not_together,
@@ -35,6 +38,7 @@ from content.problems.tree_probability import (
     tree_draw_one_each,
     tree_total_probability,
 )
+from render.geometry import GeometryFigure, Point, Segment, render_figure
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
 from worksheets.cards import ProblemCard
 from worksheets.registration import registers
@@ -775,4 +779,163 @@ def _line_gap_gap(p: dict) -> PartText:
 LINE_GAP_ARRANGEMENT_PARTS = (
     PartSpec("all", _line_gap_all, default_marks=1),
     PartSpec("gap", _line_gap_gap, default_marks=4),
+)
+
+
+@registers(conditional_tree)
+def template_conditional_tree(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P1 10.2: three percentages for a
+    two-stage experiment, the tree, then one outcome's chance (see
+    ``content/problems/conditional_tree.py``)."""
+    p = params
+    c = CONDITIONAL_TREE_CONTEXTS[p["context"]]
+    return ProblemCard(
+        instruction=(
+            f"The probability that {c['first']} is {p['p_pct']}%. {c['if_yes']}, "
+            f"the probability that {c['second']} is {p['q1_pct']}%. {c['if_no']}, "
+            f"the probability that {c['second']} is {p['q2_pct']}%."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CONDITIONAL_TREE_PARTS,
+            conditional_tree,
+            {**p, **tree_model(p).results()},
+            detail,
+        ),
+    )
+
+
+def _dec(r) -> str:
+    """An exact probability of hundredths (or their products) as a decimal for
+    LaTeX: ``63/100`` → ``0{,}63``, ``1263/2000`` → ``0{,}6315``."""
+    r = sympy.Rational(r)
+    scaled = r * 10**4
+    if scaled.q != 1:
+        raise NotADecimalError(f"{r} is not a whole number of ten-thousandths")
+    whole, frac = divmod(int(scaled), 10**4)
+    digits = f"{frac:04d}".rstrip("0")
+    return f"{whole}{{,}}{digits}" if digits else str(whole)
+
+
+class NotADecimalError(ValueError):
+    """A tree's probability that does not end within four decimal places."""
+
+
+def _tree_figure(p: dict) -> str:
+    """The tree on its side: the first fork, then a fork after each branch, each
+    branch with its probability and each end with its outcome."""
+    a, a_not, b, b_not = CONDITIONAL_TREE_CONTEXTS[p["context"]]["labels"]
+    pts = [Point("O", 0, 0, dot=False, label="")]
+    segs = []
+    first = (("F1", 60, a, p["p"]), ("F0", -60, a_not, p["p_not"]))
+    seconds = {
+        "F1": ((30, b, p["q1"]), (-30, b_not, p["q1_not"])),
+        "F0": ((30, b, p["q2"]), (-30, b_not, p["q2_not"])),
+    }
+    for name, y, label, prob in first:
+        up = 1.0 if y > 0 else -1.0
+        pts += [
+            Point(name, 120, y, dot=False, label=""),
+            # the fork's name above (or below) it, ending just past the node, so
+            # it clears both the branch in and the branch out
+            Point(
+                f"{name}n",
+                128 - _half_width(label),
+                y + 16 * up,
+                dot=False,
+                label=label,
+                label_dir=(0.0, 0.0),
+            ),
+            Point(
+                f"{name}p",
+                60,
+                y / 2,
+                dot=False,
+                label=_plain(prob),
+                label_dir=(-0.4, up),
+            ),
+        ]
+        segs.append(Segment("O", name))
+        for i, (dy, leaf, q) in enumerate(seconds[name]):
+            leaf_y = y + dy
+            n = f"{name}L{i}"
+            pts += [
+                Point(n, 250, leaf_y, dot=False, label=""),
+                # centred on its own point, starting a gap past the branch's end
+                Point(
+                    f"{n}n",
+                    256 + _half_width(leaf),
+                    leaf_y,
+                    dot=False,
+                    label=leaf,
+                    label_dir=(0.0, 0.0),
+                ),
+                Point(
+                    f"{n}p",
+                    185,
+                    y + dy / 2,
+                    dot=False,
+                    label=_plain(q),
+                    label_dir=(-0.3, 1.0 if dy > 0 else -1.0),
+                ),
+            ]
+            segs.append(Segment(name, n))
+    # the figure fits its points, not its text: an empty point at the end of the
+    # widest leaf name keeps it inside the frame
+    edge = 256 + 2 * max(_half_width(b), _half_width(b_not))
+    pts.append(Point("E", edge, 0, dot=False, label=""))
+    fig = GeometryFigure(points=pts, segments=segs, width=380, height=260, pad=20)
+    return render_figure(fig)
+
+
+def _half_width(label: str) -> float:
+    """Half a 14px italic label's width, in the tree's layout units (about 1 px
+    each at its size)."""
+    return 3.6 * len(label)
+
+
+def _plain(r) -> str:
+    """``_dec`` for an SVG label: a plain decimal comma."""
+    return _dec(r).replace("{,}", ",")
+
+
+def _conditional_tree_tree(p: dict) -> PartText:
+    a, a_not, b, b_not = CONDITIONAL_TREE_CONTEXTS[p["context"]]["labels"]
+    return PartText(
+        "Draw a tree diagram to show this information, with the probability on "
+        "every branch.",
+        [
+            rf"\text{{first fork: {a} }} {_dec(p['p'])},\ \text{{{a_not} }} "
+            rf"1 - {_dec(p['p'])} = {_dec(p['p_not'])}",
+            rf"\text{{after {a}: {b} }} {_dec(p['q1'])},\ \text{{{b_not} }} "
+            rf"1 - {_dec(p['q1'])} = {_dec(p['q1_not'])}",
+            rf"\text{{after {a_not}: {b} }} {_dec(p['q2'])},\ \text{{{b_not} }} "
+            rf"1 - {_dec(p['q2'])} = {_dec(p['q2_not'])}",
+        ],
+        memo_svg=_tree_figure(p),
+    )
+
+
+def _conditional_tree_total(p: dict) -> PartText:
+    c = CONDITIONAL_TREE_CONTEXTS[p["context"]]
+    a, a_not, b, b_not = c["labels"]
+    yes = p["ask"] == "yes"
+    out = b if yes else b_not
+    q1, q2 = (p["q1"], p["q2"]) if yes else (p["q1_not"], p["q2_not"])
+    return PartText(
+        f"Calculate the probability that {c['second'] if yes else c['second_not']}.",
+        [
+            rf"P(\text{{{out}}}) = P(\text{{{a}; {out}}}) + "
+            rf"P(\text{{{a_not}; {out}}})",
+            rf"= {_dec(p['p'])} \times {_dec(q1)} + {_dec(p['p_not'])} \times "
+            rf"{_dec(q2)}",
+            rf"= {_dec(p['via_first'])} + {_dec(p['via_other'])} = {_dec(p['answer'])}",
+        ],
+    )
+
+
+CONDITIONAL_TREE_PARTS = (
+    PartSpec("tree", _conditional_tree_tree, default_marks=3),
+    PartSpec("total", _conditional_tree_total, default_marks=3),
 )
