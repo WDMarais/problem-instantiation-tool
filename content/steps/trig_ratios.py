@@ -12,6 +12,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import sympy
 
+from content.steps.exact import exact
+
 
 class QuadrantNotFixedError(ValueError):
     """The interval holds no quadrant, or more than one, where the given ratio has
@@ -54,17 +56,17 @@ def other_ratio(fn: str, value, quad: int) -> sympy.Expr:
     """sin from cos or cos from sin: ±√(1 − value²), signed by the quadrant."""
     c, s = SIGNS[quad]
     sign = s if fn == "cos" else c
-    return sign * sympy.sqrt(1 - sympy.nsimplify(value) ** 2)
+    return sign * sympy.sqrt(1 - exact(value) ** 2)
 
 
 def sin_double(s, c) -> sympy.Expr:
     """sin 2θ = 2 sin θ cos θ."""
-    return sympy.nsimplify(2 * s * c)
+    return exact(2 * s * c)
 
 
 def cos_double(s, c) -> sympy.Expr:
     """cos 2θ = cos²θ − sin²θ."""
-    return sympy.nsimplify(c**2 - s**2)
+    return exact(c**2 - s**2)
 
 
 def drop_turns(base: int) -> int:
@@ -81,8 +83,8 @@ def reduce_quarter(fn: str, base: int, sign: int, s, c) -> sympy.Expr:
     cb, sb = sympy.cos(rad), sympy.sin(rad)
     sx, cx = sign * s, c  # sin(sign·θ), cos(sign·θ)
     if fn == "sin":
-        return sympy.nsimplify(sb * cx + cb * sx)
-    return sympy.nsimplify(cb * cx - sb * sx)
+        return exact(sb * cx + cb * sx)
+    return exact(cb * cx - sb * sx)
 
 
 def radius(x: int, y: int) -> sympy.Expr:
@@ -92,15 +94,15 @@ def radius(x: int, y: int) -> sympy.Expr:
 
 def point_ratio(fn: str, x: int, y: int, r) -> sympy.Expr:
     """sin = y/r, cos = x/r for a point on the terminal arm."""
-    return sympy.nsimplify((y if fn == "sin" else x) / sympy.nsimplify(r))
+    return exact((y if fn == "sin" else x) / exact(r))
 
 
 def compound(fn: str, op: int, sa, ca, sb, cb) -> sympy.Expr:
     """fn(A + op·B): sin(A ± B) = sin A cos B ± cos A sin B, cos(A ± B) =
     cos A cos B ∓ sin A sin B."""
     if fn == "sin":
-        return sympy.nsimplify(sa * cb + op * ca * sb)
-    return sympy.nsimplify(ca * cb - op * sa * sb)
+        return exact(sa * cb + op * ca * sb)
+    return exact(ca * cb - op * sa * sb)
 
 
 def double_angle_form(form: str, c, k: int) -> tuple:
@@ -215,7 +217,7 @@ def solve_case(lin) -> tuple:
     if c == 0:
         raise NoUnknownError(str(lin))
     d = lin.subs(X, 0)
-    return sympy.nsimplify(-d / c), sympy.nsimplify(360 / abs(c))
+    return exact(-d / c), exact(360 / abs(c))
 
 
 class NotASingleRatioError(ValueError):

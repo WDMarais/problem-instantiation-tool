@@ -14,6 +14,7 @@ import math
 
 import sympy
 
+from content.steps.exact import exact
 from problem_instantiation_tool.model import Op
 
 X = sympy.Symbol("x", real=True)
@@ -442,7 +443,7 @@ OPS: dict[str, Op] = {
     "closed_union": lambda ivs: (closed_union(ivs),),
     "tan_value": lambda k, x0: (tan_value(k, x0),),
     "exact_sinusoid": lambda fn, a, p, x0: (exact_sinusoid(fn, a, p, x0),),
-    "difference": lambda left, right: (sympy.nsimplify(left - right),),
+    "difference": lambda left, right: (exact(left - right),),
     "crossings": lambda fn, a, p, k: _counted(crossings(fn, a, p, k)),
     "tan_asymptotes": lambda s: tuple(sympy.Integer(x) for x in tan_asymptotes(s)),
     "window_points": lambda wave, lo, hi: (window_points(wave, lo, hi),),

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import sympy
 
+from content.steps.exact import exact
 from problem_instantiation_tool.model import Op
 
 
@@ -19,10 +20,7 @@ class NotAProbabilityError(TypeError):
 
 
 def _exact(x) -> sympy.Rational:
-    # not nsimplify: it "simplifies" 5307/10000 into a product of surds
-    if isinstance(x, float):
-        return sympy.Rational(str(x))
-    r = sympy.sympify(x)
+    r = exact(x)
     if not r.is_Rational:
         raise NotAProbabilityError(f"{x!r} is not an exact rational")
     return r
