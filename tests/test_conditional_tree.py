@@ -103,24 +103,37 @@ def test_draws_reach_every_shape():
     assert min(pcts) < 5 and max(pcts) > 95
 
 
-def _rate(inst, answer):
-    return inst.verifier.rate(SolutionAttempt(steps=[SubmittedStep(answer)]))
+def _rate(inst, branches, answer):
+    """Marks for the tree's three other branches, then the outcome."""
+    steps = [SubmittedStep(v) for v in (*branches, answer)]
+    return inst.verifier.rate(SolutionAttempt(steps=steps)).marks_awarded
 
 
-def test_the_answer_mark_round_trips():
+def _branches(card):
+    """The three other branches, worked from the stem's percentages."""
+    p, q1, q2, _ = _read(card)
+    return [sympy.Rational(100 - v, 100) for v in (p, q1, q2)]
+
+
+def test_every_mark_round_trips():
     for seed, inst in _all(40):
         p = inst.params
-        assert _rate(inst, p["answer"]).marks_awarded == 1, seed
-        # the calculator's decimal is the same answer
-        assert _rate(inst, float(p["answer"])).marks_awarded == 1, seed
+        branches = _branches(template(p))
+        assert _rate(inst, branches, _count(template(p))) == 4, seed
+        # the calculator's decimals are the same answers
+        floats = [float(b) for b in branches]
+        assert _rate(inst, floats, float(p["answer"])) == 4, seed
+        # the given branches copied, not their partners: unless a given one is
+        # 50 %, no tree mark
+        given = [1 - b for b in branches]
+        halves = sum(b == sympy.Rational(1, 2) for b in branches)
+        assert _rate(inst, given, p["answer"]) == 1 + halves, seed
         # the other outcome (the complement slip)
-        assert _rate(inst, 1 - p["answer"]).marks_awarded == 0 or (
+        assert _rate(inst, branches, 1 - p["answer"]) == 3 or (
             p["answer"] == sympy.Rational(1, 2)
         ), seed
         # one path only
-        assert _rate(inst, p["via_first"]).marks_awarded == 0 or (
-            p["via_other"] == 0
-        ), seed
+        assert _rate(inst, branches, p["via_first"]) == 3 or (p["via_other"] == 0), seed
 
 
 def test_replaying_the_ops_gives_every_stored_result():

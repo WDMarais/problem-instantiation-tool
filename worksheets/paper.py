@@ -2700,8 +2700,9 @@ _NOV2023_P1 = PaperSpec(
             auto_marks=1,
         ),
         # Question 10.2 whole — conditional_tree, built for it (2026-11-12): three
-        # percentages, the tree (hand-marked; the memo draws it), then the second
-        # event or its complement (the source's), whose value is engine-graded.
+        # percentages, the tree (its three complements engine-graded; the memo
+        # draws it), then the second event or its complement (the source's),
+        # whose value is engine-graded.
         PaperSlot(
             "10.2",
             6,

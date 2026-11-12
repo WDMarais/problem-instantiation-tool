@@ -20,8 +20,9 @@ the second event or its complement, evenly. Answers are exact: products of
 hundredths, at most four decimal places (the source: 5 %, 72 %, 35 %, asked the
 complement, 0,6315).
 
-Engine-graded: the outcome's probability (1 of 3 on that part). The tree, and the
-two products substituted, are hand-marked.
+Engine-graded: each fork's other branch (all 3 of the tree's marks) and the
+outcome's probability (1 of 3 on that part). The two products substituted are
+hand-marked.
 """
 
 from __future__ import annotations
@@ -99,8 +100,8 @@ def _asks(r, ask: str) -> tuple[Ask, ...]:
                 Move("complement", {"p": "q1"}, {"q1_not": r["q1_not"]}),
                 Move("complement", {"p": "q2"}, {"q2_not": r["q2_not"]}),
             ),
-            # the tree is a drawing: hand-marked
-            answers=(),
+            # each fork's other branch is graded; the drawing itself is not
+            answers=("p_not", "q1_not", "q2_not"),
         ),
         Ask(
             "total",
@@ -163,11 +164,17 @@ conditional_tree = Problem(
         {
             "kind": "symbolic_equality",
             "marks_possible": 1,
-            "param_key": "answer",
-            "part": "total",
-        },
+            "param_key": key,
+            "part": part,
+        }
+        for key, part in (
+            ("p_not", "tree"),
+            ("q1_not", "tree"),
+            ("q2_not", "tree"),
+            ("answer", "total"),
+        )
     ],
-    # the paper's 6 marks are 1 engine-graded; the anchor's marks are checked
+    # the paper's 6 marks are 4 engine-graded; the anchor's marks are checked
     # against the verifier's total, so it records none
     corpus_anchor=CorpusAnchor(paper="2023 Nov P1", question="10.2"),
 )
