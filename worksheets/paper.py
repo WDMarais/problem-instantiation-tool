@@ -2668,15 +2668,19 @@ _NOV2023_P1 = PaperSpec(
                 PartPick("inclination", suffix="5"),
             ),
         ),
-        # Question 9 — STAND-IN (context): the source's page-with-margins model;
-        # ours is a bare Q(x) = ax + b/x, which also asks the minimum value the
-        # source does not. 9.1 (set up the model) is a show-that.
+        # Question 9 whole — poster_margins, built for it (2026-11-11): a printed
+        # rectangle inside page margins; the show-that for the page's area (the
+        # other side engine-graded, the product and expansion hand-marked), then
+        # the x that minimises it (A′ and x engine-graded, A′ = 0 hand-marked).
         PaperSlot(
-            "9.2",
-            3,
-            "optimisation — the x that minimises",
-            problem_id="optimisation_solve",
-            stand_in="context",
+            "9",
+            6,
+            "optimisation — show a page's area inside its margins, then minimise it",
+            problem_id="poster_margins",
+            parts=(
+                PartPick("show", 3, "1"),
+                PartPick("minimise", 3, "2"),
+            ),
         ),
         # Question 10 — probability. 10.1 is filled flat: the source's two parts
         # share P(A) and P(B).

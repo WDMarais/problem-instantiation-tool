@@ -43,6 +43,7 @@ from content.problems.derivative_surd_product import derivative_surd_product
 from content.problems.motion_calculus import model as motion_model
 from content.problems.motion_calculus import motion_calculus
 from content.problems.optimisation_solve import optimisation_solve
+from content.problems.poster_margins import poster_margins
 from content.problems.speed_distance import model as speed_model
 from content.problems.speed_distance import speed_distance
 from content.problems.tangent_line import model as tangent_model
@@ -50,6 +51,7 @@ from content.problems.tangent_line import tangent_line
 from content.steps import cubic
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
+from render.geometry import GeometryFigure, Point, Segment, render_figure
 from worksheets.cards import ProblemCard
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
@@ -1245,3 +1247,115 @@ def _ineq_tex(s: sympy.Set, var: str = "x") -> str:
         gt = ">" if s.left_open else r"\ge"
         return rf"{var} {gt} {_root_tex(lo)}"
     return rf"{_root_tex(lo)} {lop} {var} {hip} {_root_tex(hi)}"
+
+
+@registers(poster_margins)
+def template_poster_margins(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P1 9: a printed rectangle ABCD of
+    area P inside the page's margins, AD = x. The show-that for the page's area
+    (hand-marked), then the x that minimises it (A′ and x engine-graded; see
+    ``content/problems/poster_margins.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            "The diagram shows a page with a printed rectangle $ABCD$ on it. The "
+            rf"area of $ABCD$ is ${p['area']}$ cm$^2$ and $AD = x$ cm. $ABCD$ is "
+            rf"${p['a']}$ cm from the left and right edges of the page and "
+            rf"${p['b']}$ cm from the top and bottom edges."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(POSTER_MARGINS_PARTS, poster_margins, params, detail),
+        graph_svg=_poster_figure(p),
+    )
+
+
+def _pm_sides(p: dict) -> tuple[int, int]:
+    """(the margin at AD's ends, the other margin)."""
+    if p["direction"] == "across":
+        return p["a"], p["b"]
+    return p["b"], p["a"]
+
+
+def _pm_area_tex(p: dict) -> str:
+    """A(x) printed as the source prints it: the 1/x term, the x term, the
+    constant."""
+    (h, v), area = _pm_sides(p), p["area"]
+    return rf"\dfrac{{{2 * h * area}}}{{x}} + {2 * v}x + {area + 4 * h * v}"
+
+
+def _poster_margins_show(p: dict) -> PartText:
+    h, v = _pm_sides(p)
+    area, side = p["area"], "AB"
+    return PartText(
+        rf"Show that the total area of the page is $A(x) = {_pm_area_tex(p)}$.",
+        [
+            rf"x \cdot {side} = {area} \;\Rightarrow\; {side} = \dfrac{{{area}}}{{x}}",
+            rf"A(x) = (x + {2 * h})\left(\dfrac{{{area}}}{{x}} + {2 * v}\right)",
+            rf"= {area} + {2 * v}x + \dfrac{{{2 * h * area}}}{{x}} + {4 * h * v}",
+            rf"= {_pm_area_tex(p)}",
+        ],
+    )
+
+
+def _poster_margins_minimise(p: dict) -> PartText:
+    h, v = _pm_sides(p)
+    k = 2 * h * p["area"]
+    best = p["best_x"]
+    return PartText(
+        "Determine the value of $x$ for which the total area of the page is a minimum.",
+        [
+            rf"A(x) = {k}x^{{-1}} + {2 * v}x + {p['area'] + 4 * h * v}",
+            rf"A'(x) = -{k}x^{{-2}} + {2 * v} = 0",
+            rf"{2 * v}x^2 = {k} \;\Rightarrow\; x^2 = {k // (2 * v)}",
+            rf"x = {best} \quad (x > 0)",
+        ],
+    )
+
+
+def _poster_figure(p: dict) -> str:
+    """The page and ABCD, not to scale: AD across the top (the source) or down
+    the left, with the margins' sizes in them."""
+    W, H, M = 200.0, 250.0, 46.0  # page, and the margins as drawn
+    x0, x1, y0, y1 = M, W - M, M, H - M
+    if p["direction"] == "across":
+        corners = {"A": (x0, y1), "D": (x1, y1), "C": (x1, y0), "B": (x0, y0)}
+        x_at = ((x0 + x1) / 2, y1 - 14)
+    else:
+        corners = {"A": (x0, y1), "D": (x0, y0), "C": (x1, y0), "B": (x1, y1)}
+        x_at = (x0 + 14, (y1 + y0) / 2)
+    # each letter just inside its corner, towards the rectangle's centre
+    pts = [
+        Point(n, xx, yy, dot=False, label_dir=(W / 2 - xx, H / 2 - yy))
+        for n, (xx, yy) in corners.items()
+    ]
+    page = {"P1": (0, 0), "P2": (W, 0), "P3": (W, H), "P4": (0, H)}
+    pts += [Point(n, xx, yy, dot=False, label="") for n, (xx, yy) in page.items()]
+    mid_y, mid_x = H / 2, W / 2
+    ends = {
+        "L0": (0, mid_y), "L1": (x0, mid_y), "R0": (W, mid_y), "R1": (x1, mid_y),
+        "T0": (mid_x, H), "T1": (mid_x, y1), "B0": (mid_x, 0), "B1": (mid_x, y0),
+    }  # fmt: skip
+    pts += [Point(n, xx, yy, dot=False, label="") for n, (xx, yy) in ends.items()]
+    a, bb = f"{p['a']} cm", f"{p['b']} cm"
+    labels = {
+        "la": (M / 2, mid_y + 10, a), "ra": (W - M / 2, mid_y + 10, a),
+        "tb": (mid_x + 26, H - M / 2, bb), "bb": (mid_x + 26, M / 2, bb),
+        "lx": (*x_at, "x"),
+    }  # fmt: skip
+    pts += [
+        Point(n, xx, yy, dot=False, label=text, label_dir=(0.0, 0.0))
+        for n, (xx, yy, text) in labels.items()
+    ]
+    order = list(corners)
+    segs = [Segment(order[i], order[(i + 1) % 4]) for i in range(4)]
+    segs += [Segment(f"P{i}", f"P{i % 4 + 1}") for i in range(1, 5)]
+    segs += [Segment(f"{e}0", f"{e}1", dashed=True) for e in "LRTB"]
+    fig = GeometryFigure(points=pts, segments=segs, width=300, height=340, pad=24)
+    return render_figure(fig)
+
+
+POSTER_MARGINS_PARTS = (
+    PartSpec("show", _poster_margins_show, default_marks=3),
+    PartSpec("minimise", _poster_margins_minimise, default_marks=3),
+)

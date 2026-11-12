@@ -93,6 +93,8 @@ _SHOW_THAT_INTERMEDIATES = {
     ("quad_pattern_show", "show_term"): {"f_last"},
     # "monotone" is printed; Tₙ′ and the n past which it keeps its sign are not
     ("quad_pattern_show", "show_monotone"): {"dT", "n_bound"},
+    # A(x) is printed; the rectangle's other side, P/x, is not
+    ("poster_margins", "show"): {"other"},
 }
 
 
