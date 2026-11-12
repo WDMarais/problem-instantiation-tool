@@ -935,6 +935,87 @@ def _it_turning_points(p: dict) -> PartText:
     )
 
 
+def _it_landmarks(p: dict) -> tuple[int, int, int]:
+    """The turning point off the axis, (r + 2s)/3 and f there, and f(0)."""
+    f = p["f_expanded"]
+    t = (p["r"] + 2 * p["s"]) // 3
+    return t, int(f.subs(_X, t)), int(f.subs(_X, 0))
+
+
+def _it_sketch_scene(p: dict) -> CartesianScene:
+    """f with its intercepts and turning points, each labelled with its coordinates
+    on a side of the curve it leaves clear."""
+    r, s = p["r"], p["s"]
+    t2, y2, y0 = _it_landmarks(p)
+    fn = sympy.lambdify(_X, p["f_expanded"])
+    xs = (0, r, s, t2)
+    x_lo, x_hi = min(xs) - 1.5, max(xs) + 1.5
+    ys = [0.0, float(y2), float(y0)]
+    pad = max(2.0, 0.15 * (max(ys) - min(ys)))
+    y_lo, y_hi = min(ys) - pad, max(ys) + pad
+    span = y_hi - y_lo
+
+    def _xs(i: int) -> float:
+        return x_lo + (x_hi - x_lo) * i / 200
+
+    curve = tuple(
+        (_xs(i), min(max(float(fn(_xs(i))), y_lo - span), y_hi + span))
+        for i in range(201)
+    )
+    up, down = 0.07 * span, -0.11 * span  # a label's baseline above / below a point
+    away = down if y2 > 0 else up  # the side of the axis the hump does not reach
+    beyond = "start" if s > t2 else "end"  # past s, on the hump's side, is clear
+    items = [
+        Polyline(points=curve),
+        ScenePoint(float(r), 0.0),
+        Label(float(r), away, f"({r}; 0)"),
+        ScenePoint(float(s), 0.0),
+        Label(float(s) + (0.2 if s > t2 else -0.2), -away, f"({s}; 0)", anchor=beyond),
+        ScenePoint(float(t2), float(y2)),
+    ]
+    if t2 == 0:  # the other turning point is the y-intercept
+        items.append(Label(0.15, float(y2) - away, f"(0; {y2})", anchor="start"))
+    else:
+        items.append(Label(float(t2), float(y2) - away, f"({t2}; {y2})"))
+        # right of the y-axis, on the side the curve heads away from
+        rising = float(p["f1"].subs(_X, 0)) > 0
+        items += [
+            ScenePoint(0.0, float(y0)),
+            Label(
+                0.15, float(y0) + (down if rising else up), f"(0; {y0})", anchor="start"
+            ),
+        ]
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo - 0.1 * span,
+        y_max=y_hi + 0.1 * span,
+        items=tuple(items),
+    )
+
+
+def _it_sketch(p: dict) -> PartText:
+    r, s = p["r"], p["s"]
+    t2, y2, y0 = _it_landmarks(p)
+    lead = _lead_tex(p["a"])
+    ends = "rises" if p["a"] > 0 else "falls"
+    tp = rf"\text{{turning points: }} ({r};\ 0) \text{{ and }} ({t2};\ {y2})"
+    if t2 == 0:
+        tp += r"\text{, the second also the } y\text{-intercept}"
+    return PartText(
+        r"Sketch the graph of $f$, showing the coordinates of its turning points "
+        "and of its intercepts with the axes.",
+        [
+            rf"f(x) = 0:\ {lead}(x {_signed(-r)})^2(x {_signed(-s)}) = 0",
+            rf"x = {r}\ (\text{{double — touches}})\ \text{{or}}\ x = {s}",
+            rf"f(0) = {y0}",
+            tp,
+            rf"a {'>' if p['a'] > 0 else '<'} 0:\ f \text{{ {ends} to the right}}",
+        ],
+        memo_svg=render_scene(_it_sketch_scene(p)),
+    )
+
+
 def _it_k_three_roots(p: dict) -> PartText:
     lo, hi = sorted((p["y1"], p["y2"]))
     return PartText(
@@ -973,6 +1054,7 @@ def _it_inclination(p: dict) -> PartText:
 
 CUBIC_INFLECTION_TANGENT_PARTS = (
     PartSpec("turning_points", _it_turning_points, default_marks=4),
+    PartSpec("sketch", _it_sketch, default_marks=4),
     PartSpec("k_three_roots", _it_k_three_roots, default_marks=2),
     PartSpec("tangent", _it_tangent, default_marks=6),
     PartSpec("inclination", _it_inclination, default_marks=2),

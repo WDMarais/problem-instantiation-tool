@@ -6,14 +6,14 @@ f(x) = a(x − r)²(x − s), printed as its expansion and as that product. The 
 
 - **turning_points** (8.1): f′(x) = 0 gives both stationary x; f there gives the
   points, one of them (r; 0) on the axis;
+- **sketch** (8.2): hand-marked — the graph through both x-intercepts (touching
+  at the double root), the y-intercept and the turning points; the memo draws it;
 - **k_three_roots** (8.3): f(x) = k has three distinct real roots when the line
   y = k lies strictly between the turning points' heights;
 - **tangent** (8.4): f″(x) = 0 gives the point of inflection, f′ there the
   tangent's gradient, and the line through the point follows;
 - **inclination** (8.5): the angle that tangent makes with the positive x-axis,
   from tan θ = m (θ = 180° + arctan m when m < 0).
-
-The source's 8.2 (sketch f) is drawn by hand and not on this card.
 
 The stems are ``cubic_double_root``'s (the same scene, other asks): a ∈ {±1, ±2},
 roots r ≠ s, neither 0, a multiple of 3 apart so the other turning point

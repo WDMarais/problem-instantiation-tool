@@ -83618,6 +83618,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ (x - 2)^2(x + 4) = 0",
+        "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+        "f(0) = 16",
+        "\\text{turning points: } (2;\\ 0) \\text{ and } (-2;\\ 32)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "c6bf65104989ff91",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -83626,7 +83641,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -83640,7 +83655,7 @@
         "16 = -12(0) + c \\;\\Rightarrow\\; c = 16",
         "y = -12x + 16"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -83651,7 +83666,7 @@
         "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -83673,6 +83688,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "c6bf65104989ff91",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -83680,7 +83706,7 @@
        "memo_steps": [
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -83690,7 +83716,7 @@
        "memo_steps": [
         "y = -12x + 16"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -83700,7 +83726,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -83796,6 +83822,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x + 2)^2(x - 1) = 0",
+        "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+        "f(0) = 4",
+        "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ 4)\\text{, the second also the } y\\text{-intercept}",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "291e72acf760e289",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -83804,7 +83845,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -83818,7 +83859,7 @@
         "2 = 3(-1) + c \\;\\Rightarrow\\; c = 5",
         "y = 3x + 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -83829,7 +83870,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -83851,6 +83892,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "291e72acf760e289",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -83858,7 +83910,7 @@
        "memo_steps": [
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -83868,7 +83920,7 @@
        "memo_steps": [
         "y = 3x + 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -83878,7 +83930,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -83974,6 +84026,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -2(x + 1)^2(x - 2) = 0",
+        "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+        "f(0) = 4",
+        "\\text{turning points: } (-1;\\ 0) \\text{ and } (1;\\ 8)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "459ff74f3c0ccd44",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -83982,7 +84049,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 8"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -83996,7 +84063,7 @@
         "4 = 6(0) + c \\;\\Rightarrow\\; c = 4",
         "y = 6x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84007,7 +84074,7 @@
         "\\tan\\theta = m = 6",
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84029,6 +84096,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "459ff74f3c0ccd44",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84036,7 +84114,7 @@
        "memo_steps": [
         "0 < k < 8"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84046,7 +84124,7 @@
        "memo_steps": [
         "y = 6x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84056,7 +84134,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84152,6 +84230,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ (x - 5)^2(x - 2) = 0",
+        "x = 5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+        "f(0) = -50",
+        "\\text{turning points: } (5;\\ 0) \\text{ and } (3;\\ 4)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "a12519c43762743e",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84160,7 +84253,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84174,7 +84267,7 @@
         "2 = -3(4) + c \\;\\Rightarrow\\; c = 14",
         "y = -3x + 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84185,7 +84278,7 @@
         "\\tan\\theta = m = -3\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84207,6 +84300,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "a12519c43762743e",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84214,7 +84318,7 @@
        "memo_steps": [
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84224,7 +84328,7 @@
        "memo_steps": [
         "y = -3x + 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84234,7 +84338,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84330,6 +84434,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ 2(x + 2)^2(x - 1) = 0",
+        "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+        "f(0) = -8",
+        "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ -8)\\text{, the second also the } y\\text{-intercept}",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "718f388db9fb29e5",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84338,7 +84457,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84352,7 +84471,7 @@
         "-4 = -6(-1) + c \\;\\Rightarrow\\; c = -10",
         "y = -6x - 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84363,7 +84482,7 @@
         "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84385,6 +84504,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "718f388db9fb29e5",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84392,7 +84522,7 @@
        "memo_steps": [
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84402,7 +84532,7 @@
        "memo_steps": [
         "y = -6x - 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84412,7 +84542,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84508,6 +84638,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 5)^2(x - 2) = 0",
+        "x = 5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+        "f(0) = 50",
+        "\\text{turning points: } (5;\\ 0) \\text{ and } (3;\\ -4)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "cafdad7aa0b10a90",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84516,7 +84661,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84530,7 +84675,7 @@
         "-2 = 3(4) + c \\;\\Rightarrow\\; c = -14",
         "y = 3x - 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84541,7 +84686,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84563,6 +84708,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "cafdad7aa0b10a90",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84570,7 +84726,7 @@
        "memo_steps": [
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84580,7 +84736,7 @@
        "memo_steps": [
         "y = 3x - 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84590,7 +84746,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84686,6 +84842,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x + 4)^2(x - 2) = 0",
+        "x = -4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+        "f(0) = 32",
+        "\\text{turning points: } (-4;\\ 0) \\text{ and } (0;\\ 32)\\text{, the second also the } y\\text{-intercept}",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "c45a8870846d084e",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84694,7 +84865,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84708,7 +84879,7 @@
         "16 = 12(-2) + c \\;\\Rightarrow\\; c = 40",
         "y = 12x + 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84719,7 +84890,7 @@
         "\\tan\\theta = m = 12",
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84741,6 +84912,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "c45a8870846d084e",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84748,7 +84930,7 @@
        "memo_steps": [
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84758,7 +84940,7 @@
        "memo_steps": [
         "y = 12x + 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84768,7 +84950,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84864,6 +85046,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 2)^2(x + 1) = 0",
+        "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -1",
+        "f(0) = -4",
+        "\\text{turning points: } (2;\\ 0) \\text{ and } (0;\\ -4)\\text{, the second also the } y\\text{-intercept}",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "83ddb41b75eea46c",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84872,7 +85069,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84886,7 +85083,7 @@
         "-2 = 3(1) + c \\;\\Rightarrow\\; c = -5",
         "y = 3x - 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84897,7 +85094,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -84919,6 +85116,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "83ddb41b75eea46c",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -84926,7 +85134,7 @@
        "memo_steps": [
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -84936,7 +85144,7 @@
        "memo_steps": [
         "y = 3x - 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -84946,7 +85154,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85042,6 +85250,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ (x - 1)^2(x + 5) = 0",
+        "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -5",
+        "f(0) = 5",
+        "\\text{turning points: } (1;\\ 0) \\text{ and } (-3;\\ 32)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "d8d8d87a7cb81e52",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85050,7 +85273,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85064,7 +85287,7 @@
         "16 = -12(-1) + c \\;\\Rightarrow\\; c = 4",
         "y = -12x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85075,7 +85298,7 @@
         "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85097,6 +85320,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "d8d8d87a7cb81e52",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85104,7 +85338,7 @@
        "memo_steps": [
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85114,7 +85348,7 @@
        "memo_steps": [
         "y = -12x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85124,7 +85358,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85220,6 +85454,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ 2(x - 2)^2(x - 5) = 0",
+        "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 5",
+        "f(0) = -40",
+        "\\text{turning points: } (2;\\ 0) \\text{ and } (4;\\ -8)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "1d5ebd685302d743",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85228,7 +85477,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85242,7 +85491,7 @@
         "-4 = -6(3) + c \\;\\Rightarrow\\; c = 14",
         "y = -6x + 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85253,7 +85502,7 @@
         "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85275,6 +85524,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "1d5ebd685302d743",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85282,7 +85542,7 @@
        "memo_steps": [
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85292,7 +85552,7 @@
        "memo_steps": [
         "y = -6x + 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85302,7 +85562,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85398,6 +85658,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 1)^2(x + 2) = 0",
+        "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+        "f(0) = -2",
+        "\\text{turning points: } (1;\\ 0) \\text{ and } (-1;\\ -4)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "12faadb829db67ec",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85406,7 +85681,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85420,7 +85695,7 @@
         "-2 = 3(0) + c \\;\\Rightarrow\\; c = -2",
         "y = 3x - 2"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85431,7 +85706,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85453,6 +85728,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "12faadb829db67ec",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85460,7 +85746,7 @@
        "memo_steps": [
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85470,7 +85756,7 @@
        "memo_steps": [
         "y = 3x - 2"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85480,7 +85766,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85576,6 +85862,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -2(x - 1)^2(x + 2) = 0",
+        "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+        "f(0) = -4",
+        "\\text{turning points: } (1;\\ 0) \\text{ and } (-1;\\ -8)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "74dc6c6bee535e36",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85584,7 +85885,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85598,7 +85899,7 @@
         "-4 = 6(0) + c \\;\\Rightarrow\\; c = -4",
         "y = 6x - 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85609,7 +85910,7 @@
         "\\tan\\theta = m = 6",
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85631,6 +85932,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "74dc6c6bee535e36",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85638,7 +85950,7 @@
        "memo_steps": [
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85648,7 +85960,7 @@
        "memo_steps": [
         "y = 6x - 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85658,7 +85970,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85754,6 +86066,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -2(x - 2)^2(x + 1) = 0",
+        "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -1",
+        "f(0) = -8",
+        "\\text{turning points: } (2;\\ 0) \\text{ and } (0;\\ -8)\\text{, the second also the } y\\text{-intercept}",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "86151317da3c7de9",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85762,7 +86089,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85776,7 +86103,7 @@
         "-4 = 6(1) + c \\;\\Rightarrow\\; c = -10",
         "y = 6x - 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85787,7 +86114,7 @@
         "\\tan\\theta = m = 6",
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85809,6 +86136,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "86151317da3c7de9",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85816,7 +86154,7 @@
        "memo_steps": [
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85826,7 +86164,7 @@
        "memo_steps": [
         "y = 6x - 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85836,7 +86174,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85932,6 +86270,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x + 1)^2(x + 4) = 0",
+        "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+        "f(0) = -4",
+        "\\text{turning points: } (-1;\\ 0) \\text{ and } (-3;\\ -4)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "76672b4f83ae591b",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85940,7 +86293,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -85954,7 +86307,7 @@
         "-2 = 3(-2) + c \\;\\Rightarrow\\; c = 4",
         "y = 3x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -85965,7 +86318,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -85987,6 +86340,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "76672b4f83ae591b",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -85994,7 +86358,7 @@
        "memo_steps": [
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86004,7 +86368,7 @@
        "memo_steps": [
         "y = 3x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86014,7 +86378,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86110,6 +86474,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x + 1)^2(x - 5) = 0",
+        "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 5",
+        "f(0) = 5",
+        "\\text{turning points: } (-1;\\ 0) \\text{ and } (3;\\ 32)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "54d5468ccf3225a5",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86118,7 +86497,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86132,7 +86511,7 @@
         "16 = 12(1) + c \\;\\Rightarrow\\; c = 4",
         "y = 12x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86143,7 +86522,7 @@
         "\\tan\\theta = m = 12",
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86165,6 +86544,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "54d5468ccf3225a5",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86172,7 +86562,7 @@
        "memo_steps": [
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86182,7 +86572,7 @@
        "memo_steps": [
         "y = 12x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86192,7 +86582,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86288,6 +86678,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x + 2)^2(x - 1) = 0",
+        "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+        "f(0) = 4",
+        "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ 4)\\text{, the second also the } y\\text{-intercept}",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "291e72acf760e289",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86296,7 +86701,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86310,7 +86715,7 @@
         "2 = 3(-1) + c \\;\\Rightarrow\\; c = 5",
         "y = 3x + 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86321,7 +86726,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86343,6 +86748,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "291e72acf760e289",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86350,7 +86766,7 @@
        "memo_steps": [
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86360,7 +86776,7 @@
        "memo_steps": [
         "y = 3x + 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86370,7 +86786,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86466,6 +86882,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ (x + 4)^2(x - 2) = 0",
+        "x = -4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+        "f(0) = -32",
+        "\\text{turning points: } (-4;\\ 0) \\text{ and } (0;\\ -32)\\text{, the second also the } y\\text{-intercept}",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "322365e645af1474",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86474,7 +86905,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86488,7 +86919,7 @@
         "-16 = -12(-2) + c \\;\\Rightarrow\\; c = -40",
         "y = -12x - 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86499,7 +86930,7 @@
         "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86521,6 +86952,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "322365e645af1474",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86528,7 +86970,7 @@
        "memo_steps": [
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86538,7 +86980,7 @@
        "memo_steps": [
         "y = -12x - 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86548,7 +86990,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86644,6 +87086,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ (x - 2)^2(x + 4) = 0",
+        "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+        "f(0) = 16",
+        "\\text{turning points: } (2;\\ 0) \\text{ and } (-2;\\ 32)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "c6bf65104989ff91",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86652,7 +87109,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86666,7 +87123,7 @@
         "16 = -12(0) + c \\;\\Rightarrow\\; c = 16",
         "y = -12x + 16"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86677,7 +87134,7 @@
         "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86699,6 +87156,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "c6bf65104989ff91",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86706,7 +87174,7 @@
        "memo_steps": [
         "0 < k < 32"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86716,7 +87184,7 @@
        "memo_steps": [
         "y = -12x + 16"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86726,7 +87194,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86822,6 +87290,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ (x - 1)^2(x - 4) = 0",
+        "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 4",
+        "f(0) = -4",
+        "\\text{turning points: } (1;\\ 0) \\text{ and } (3;\\ -4)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "30aa23ca6913ead7",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86830,7 +87313,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86844,7 +87327,7 @@
         "-2 = -3(2) + c \\;\\Rightarrow\\; c = 4",
         "y = -3x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86855,7 +87338,7 @@
         "\\tan\\theta = m = -3\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -86877,6 +87360,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "30aa23ca6913ead7",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -86884,7 +87378,7 @@
        "memo_steps": [
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -86894,7 +87388,7 @@
        "memo_steps": [
         "y = -3x + 4"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -86904,7 +87398,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87000,6 +87494,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 2)^2(x + 4) = 0",
+        "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+        "f(0) = -16",
+        "\\text{turning points: } (2;\\ 0) \\text{ and } (-2;\\ -32)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "b92fb800ce80f02f",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87008,7 +87517,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87022,7 +87531,7 @@
         "-16 = 12(0) + c \\;\\Rightarrow\\; c = -16",
         "y = 12x - 16"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87033,7 +87542,7 @@
         "\\tan\\theta = m = 12",
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87055,6 +87564,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "b92fb800ce80f02f",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87062,7 +87582,7 @@
        "memo_steps": [
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87072,7 +87592,7 @@
        "memo_steps": [
         "y = 12x - 16"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87082,7 +87602,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87178,6 +87698,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ 2(x + 1)^2(x + 4) = 0",
+        "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+        "f(0) = 8",
+        "\\text{turning points: } (-1;\\ 0) \\text{ and } (-3;\\ 8)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "c82542e6dd4747a0",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87186,7 +87721,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 8"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87200,7 +87735,7 @@
         "4 = -6(-2) + c \\;\\Rightarrow\\; c = -8",
         "y = -6x - 8"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87211,7 +87746,7 @@
         "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87233,6 +87768,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "c82542e6dd4747a0",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87240,7 +87786,7 @@
        "memo_steps": [
         "0 < k < 8"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87250,7 +87796,7 @@
        "memo_steps": [
         "y = -6x - 8"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87260,7 +87806,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87356,6 +87902,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x + 3)^2(x + 6) = 0",
+        "x = -3\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -6",
+        "f(0) = -54",
+        "\\text{turning points: } (-3;\\ 0) \\text{ and } (-5;\\ -4)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "cff05cd64c6f5259",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87364,7 +87925,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87378,7 +87939,7 @@
         "-2 = 3(-4) + c \\;\\Rightarrow\\; c = 10",
         "y = 3x + 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87389,7 +87950,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87411,6 +87972,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "cff05cd64c6f5259",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87418,7 +87990,7 @@
        "memo_steps": [
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87428,7 +88000,7 @@
        "memo_steps": [
         "y = 3x + 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87438,7 +88010,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87534,6 +88106,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -2(x - 4)^2(x - 1) = 0",
+        "x = 4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+        "f(0) = 32",
+        "\\text{turning points: } (4;\\ 0) \\text{ and } (2;\\ -8)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "7147cdbdf4801f58",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87542,7 +88129,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87556,7 +88143,7 @@
         "-4 = 6(3) + c \\;\\Rightarrow\\; c = -22",
         "y = 6x - 22"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87567,7 +88154,7 @@
         "\\tan\\theta = m = 6",
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87589,6 +88176,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "7147cdbdf4801f58",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87596,7 +88194,7 @@
        "memo_steps": [
         "-8 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87606,7 +88204,7 @@
        "memo_steps": [
         "y = 6x - 22"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87616,7 +88214,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87712,6 +88310,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 4)^2(x + 2) = 0",
+        "x = 4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+        "f(0) = -32",
+        "\\text{turning points: } (4;\\ 0) \\text{ and } (0;\\ -32)\\text{, the second also the } y\\text{-intercept}",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "83bcf8c7d305583f",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87720,7 +88333,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87734,7 +88347,7 @@
         "-16 = 12(2) + c \\;\\Rightarrow\\; c = -40",
         "y = 12x - 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87745,7 +88358,7 @@
         "\\tan\\theta = m = 12",
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87767,6 +88380,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "83bcf8c7d305583f",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87774,7 +88398,7 @@
        "memo_steps": [
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87784,7 +88408,7 @@
        "memo_steps": [
         "y = 12x - 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87794,7 +88418,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87890,6 +88514,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 4)^2(x + 2) = 0",
+        "x = 4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+        "f(0) = -32",
+        "\\text{turning points: } (4;\\ 0) \\text{ and } (0;\\ -32)\\text{, the second also the } y\\text{-intercept}",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "83bcf8c7d305583f",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87898,7 +88537,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87912,7 +88551,7 @@
         "-16 = 12(2) + c \\;\\Rightarrow\\; c = -40",
         "y = 12x - 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87923,7 +88562,7 @@
         "\\tan\\theta = m = 12",
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -87945,6 +88584,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "83bcf8c7d305583f",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -87952,7 +88602,7 @@
        "memo_steps": [
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -87962,7 +88612,7 @@
        "memo_steps": [
         "y = 12x - 40"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -87972,7 +88622,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88068,6 +88718,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 5)^2(x + 1) = 0",
+        "x = 5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -1",
+        "f(0) = -25",
+        "\\text{turning points: } (5;\\ 0) \\text{ and } (1;\\ -32)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "feaa3d6abfef4332",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88076,7 +88741,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88090,7 +88755,7 @@
         "-16 = 12(3) + c \\;\\Rightarrow\\; c = -52",
         "y = 12x - 52"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88101,7 +88766,7 @@
         "\\tan\\theta = m = 12",
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88123,6 +88788,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "feaa3d6abfef4332",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88130,7 +88806,7 @@
        "memo_steps": [
         "-32 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88140,7 +88816,7 @@
        "memo_steps": [
         "y = 12x - 52"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88150,7 +88826,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88246,6 +88922,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x + 5)^2(x + 2) = 0",
+        "x = -5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+        "f(0) = -50",
+        "\\text{turning points: } (-5;\\ 0) \\text{ and } (-3;\\ 4)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "cc1893be7075e1ac",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88254,7 +88945,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88268,7 +88959,7 @@
         "2 = 3(-4) + c \\;\\Rightarrow\\; c = 14",
         "y = 3x + 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88279,7 +88970,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88301,6 +88992,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "cc1893be7075e1ac",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88308,7 +89010,7 @@
        "memo_steps": [
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88318,7 +89020,7 @@
        "memo_steps": [
         "y = 3x + 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88328,7 +89030,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88424,6 +89126,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ (x + 2)^2(x - 1) = 0",
+        "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+        "f(0) = -4",
+        "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ -4)\\text{, the second also the } y\\text{-intercept}",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "2f7e33ab1fcde4cb",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88432,7 +89149,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88446,7 +89163,7 @@
         "-2 = -3(-1) + c \\;\\Rightarrow\\; c = -5",
         "y = -3x - 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88457,7 +89174,7 @@
         "\\tan\\theta = m = -3\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88479,6 +89196,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "2f7e33ab1fcde4cb",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88486,7 +89214,7 @@
        "memo_steps": [
         "-4 < k < 0"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88496,7 +89224,7 @@
        "memo_steps": [
         "y = -3x - 5"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88506,7 +89234,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88602,6 +89330,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ -(x - 3)^2(x - 6) = 0",
+        "x = 3\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 6",
+        "f(0) = 54",
+        "\\text{turning points: } (3;\\ 0) \\text{ and } (5;\\ 4)",
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "ecf4a9a454f52265",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88610,7 +89353,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88624,7 +89367,7 @@
         "2 = 3(4) + c \\;\\Rightarrow\\; c = -10",
         "y = 3x - 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88635,7 +89378,7 @@
         "\\tan\\theta = m = 3",
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88657,6 +89400,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a < 0:\\ f \\text{ falls to the right}"
+       ],
+       "memo_svg": "ecf4a9a454f52265",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88664,7 +89418,7 @@
        "memo_steps": [
         "0 < k < 4"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88674,7 +89428,7 @@
        "memo_steps": [
         "y = 3x - 10"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88684,7 +89438,7 @@
        "memo_steps": [
         "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88780,6 +89534,21 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "f(x) = 0:\\ 2(x + 2)^2(x + 5) = 0",
+        "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -5",
+        "f(0) = 40",
+        "\\text{turning points: } (-2;\\ 0) \\text{ and } (-4;\\ 8)",
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "16b752be2d8dadce",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88788,7 +89557,7 @@
         "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
         "0 < k < 8"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88802,7 +89571,7 @@
         "4 = -6(-3) + c \\;\\Rightarrow\\; c = -14",
         "y = -6x - 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88813,7 +89582,7 @@
         "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -88835,6 +89604,17 @@
        "suffix": "1"
       },
       {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+       "marks": 4,
+       "memo_steps": [
+        "a > 0:\\ f \\text{ rises to the right}"
+       ],
+       "memo_svg": "16b752be2d8dadce",
+       "suffix": "2"
+      },
+      {
        "auto_marks": 2,
        "display_math": "",
        "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
@@ -88842,7 +89622,7 @@
        "memo_steps": [
         "0 < k < 8"
        ],
-       "suffix": "2"
+       "suffix": "3"
       },
       {
        "auto_marks": 4,
@@ -88852,7 +89632,7 @@
        "memo_steps": [
         "y = -6x - 14"
        ],
-       "suffix": "3"
+       "suffix": "4"
       },
       {
        "auto_marks": 1,
@@ -88862,7 +89642,7 @@
        "memo_steps": [
         "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
        ],
-       "suffix": "4"
+       "suffix": "5"
       }
      ],
      "worked_steps": []
