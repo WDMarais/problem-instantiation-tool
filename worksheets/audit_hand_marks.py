@@ -75,6 +75,12 @@ _REVIEWED: dict[str, Verdict] = {
         work="reflect f in y = 3, show g' > 0 everywhere, then draw an always-"
         "increasing cubic through a negative y-intercept — the sketch is the work",
     ),
+    "2023_nov_p1 10.2.1": Verdict(
+        hollow=False,
+        work="draw the two-stage tree with all six branches labelled, three of "
+        "them the complements the student works out — the memo lists each fork, "
+        "the drawing earns the marks",
+    ),
     "2025_mj_p1 9.4": Verdict(
         hollow=False,
         work="plot the cubic with both turning points and all three intercepts "

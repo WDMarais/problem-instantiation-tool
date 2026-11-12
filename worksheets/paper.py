@@ -2699,15 +2699,18 @@ _NOV2023_P1 = PaperSpec(
             problem_id="independent_union",
             auto_marks=1,
         ),
-        # STAND-IN (given): the source gives percentages and asks the complement of
-        # the usual branch; ours gives fractions. 10.2.1 draws the tree.
+        # Question 10.2 whole — conditional_tree, built for it (2026-11-12): three
+        # percentages, the tree (hand-marked; the memo draws it), then the second
+        # event or its complement (the source's), whose value is engine-graded.
         PaperSlot(
-            "10.2.2",
-            3,
-            "tree diagram — total probability of an outcome",
-            problem_id="tree_total_probability",
-            auto_marks=1,
-            stand_in="given",
+            "10.2",
+            6,
+            "tree diagram from percentages — draw it, then the chance of an outcome",
+            problem_id="conditional_tree",
+            parts=(
+                PartPick("tree", 3, "1"),
+                PartPick("total", 3, "2"),
+            ),
         ),
         # Question 10.3 whole — line_gap_arrangement, built for it: n in a line,
         # n!, then the chance of exactly k between a named pair (block positions,
