@@ -556,7 +556,9 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("8.3", 2, 2),
         ("8.4", 6, 4),
         ("8.5", 2, 1),
-        ("9.2", 3, 3),
+        # Q9 on one stem (poster_margins, 2026-11-11)
+        ("9.1", 3, 1),
+        ("9.2", 3, 2),
         ("10.1.1", 2, 1),
         ("10.1.2", 2, 1),
         ("10.2.2", 3, 1),
@@ -583,7 +585,8 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # Q10.3 (line_gap_arrangement, 2026-11-10): 129/89 → 133/90
     # Q1.3 (exponential_equation_two_unknowns, 2026-11-11): 133/90 → 137/92
     # Q7.3 (cubic_positive_gradient, 2026-11-11): 137/92 → 140/95
-    assert sum(rs.slot.marks for rs in asked) == 140
+    # Q9 (poster_margins, 2026-11-11): 9.1 in, 9.2's stand-in replaced: 143/95
+    assert sum(rs.slot.marks for rs in asked) == 143
     assert sum(rs.auto_marks or 0 for rs in asked) == 95
 
 

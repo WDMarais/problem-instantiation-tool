@@ -115,6 +115,7 @@ from content.problems.parabola_hyperbola import parabola_hyperbola
 from content.problems.parabola_properties import parabola_properties
 from content.problems.parallel_lines_circle import parallel_lines_circle
 from content.problems.perpendicular_foot import perpendicular_foot
+from content.problems.poster_margins import poster_margins
 from content.problems.probability_venn import (
     prob_count_intersection,
     prob_venn_intersection,
@@ -3726,4 +3727,27 @@ def cubic_positive_gradient_in_scope(instance: ProblemInstance) -> list[str]:
     a, b, c = (poly.coeff_monomial(x**k) for k in (3, 2, 1))
     if 4 * b**2 - 12 * a * c <= 0:
         reasons.append(f"f′ of {f} has fewer than two real zeros")
+    return reasons
+
+
+@in_scope_of(poster_margins)
+def poster_margins_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a printed rectangle ABCD of area P cm² with AD = x cm, a cm from
+    the left and right edges of the page and b cm from the top and bottom, AD across
+    or down the page. The tutee shows the page's area as a function of x and finds
+    the x that minimises it. In scope when P, a and b are positive whole numbers, AD
+    runs across or down, and the least area falls at a whole number of cm: the
+    page's area is (x + 2h)(P/x + 2v) for h the margin at AD's ends, least at
+    x = √(hP/v) — checked independently of the generator."""
+    g = instance.params
+    reasons = []
+    area, a, b, direction = g["area"], g["a"], g["b"], g["direction"]
+    if not all(isinstance(n, int) and n > 0 for n in (area, a, b)):
+        return [f"area {area} and margins {a}, {b} are not positive whole numbers"]
+    if direction not in ("across", "down"):
+        return [f"AD runs {direction!r}, not across or down"]
+    h, v = (a, b) if direction == "across" else (b, a)
+    square, rem = divmod(h * area, v)
+    if rem or math.isqrt(square) ** 2 != square:
+        reasons.append(f"the least area is at x = √({h}·{area}/{v}), not a whole cm")
     return reasons

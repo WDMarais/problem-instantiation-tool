@@ -227298,6 +227298,3038 @@
     ]
    }
   },
+  "poster_margins": {
+   "0": {
+    "canonicals": [
+     "1444/x",
+     "8 - 11552/x**2",
+     "38"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "206c209e1c28e0da",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1444$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{11552}{x} + 8x + 1508$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 1444 \\;\\Rightarrow\\; AB = \\dfrac{1444}{x}",
+        "A(x) = (x + 8)\\left(\\dfrac{1444}{x} + 8\\right)",
+        "= 1444 + 8x + \\dfrac{11552}{x} + 64",
+        "= \\dfrac{11552}{x} + 8x + 1508"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 11552x^{-1} + 8x + 1508",
+        "A'(x) = -11552x^{-2} + 8 = 0",
+        "8x^2 = 11552 \\;\\Rightarrow\\; x^2 = 1444",
+        "x = 38 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "206c209e1c28e0da",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1444$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{11552}{x} + 8x + 1508$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{11552}{x} + 8x + 1508"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 38 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "area": 1444,
+     "b": 4,
+     "best_x": "38",
+     "derivative": "8 - 11552/x**2",
+     "direction": "down",
+     "other": "1444/x",
+     "other_page": "8 + 1444/x",
+     "page_area": "8*x + 1508 + 11552/x",
+     "stationary": "frozenset({-38, 38})",
+     "x_page": "x + 8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "121/x",
+     "4 - 484/x**2",
+     "11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "639cf6c419f2aab0",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $121$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{484}{x} + 4x + 137$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 121 \\;\\Rightarrow\\; AB = \\dfrac{121}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{121}{x} + 4\\right)",
+        "= 121 + 4x + \\dfrac{484}{x} + 16",
+        "= \\dfrac{484}{x} + 4x + 137"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 484x^{-1} + 4x + 137",
+        "A'(x) = -484x^{-2} + 4 = 0",
+        "4x^2 = 484 \\;\\Rightarrow\\; x^2 = 121",
+        "x = 11 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "639cf6c419f2aab0",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $121$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{484}{x} + 4x + 137$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{484}{x} + 4x + 137"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 11 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 121,
+     "b": 2,
+     "best_x": "11",
+     "derivative": "4 - 484/x**2",
+     "direction": "across",
+     "other": "121/x",
+     "other_page": "4 + 121/x",
+     "page_area": "4*x + 137 + 484/x",
+     "stationary": "frozenset({11, -11})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "200/x",
+     "4 - 400/x**2",
+     "10"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "eb0f67bb195b1827",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $200$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{400}{x} + 4x + 208$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 200 \\;\\Rightarrow\\; AB = \\dfrac{200}{x}",
+        "A(x) = (x + 2)\\left(\\dfrac{200}{x} + 4\\right)",
+        "= 200 + 4x + \\dfrac{400}{x} + 8",
+        "= \\dfrac{400}{x} + 4x + 208"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 400x^{-1} + 4x + 208",
+        "A'(x) = -400x^{-2} + 4 = 0",
+        "4x^2 = 400 \\;\\Rightarrow\\; x^2 = 100",
+        "x = 10 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "eb0f67bb195b1827",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $200$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{400}{x} + 4x + 208$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{400}{x} + 4x + 208"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 10 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 200,
+     "b": 1,
+     "best_x": "10",
+     "derivative": "4 - 400/x**2",
+     "direction": "down",
+     "other": "200/x",
+     "other_page": "4 + 200/x",
+     "page_area": "4*x + 208 + 400/x",
+     "stationary": "frozenset({10, -10})",
+     "x_page": "x + 2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "625/x",
+     "10 - 6250/x**2",
+     "25"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "424f61fc7dbbbc4e",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $625$ cm$^2$ and $AD = x$ cm. $ABCD$ is $5$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{6250}{x} + 10x + 725$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 625 \\;\\Rightarrow\\; AB = \\dfrac{625}{x}",
+        "A(x) = (x + 10)\\left(\\dfrac{625}{x} + 10\\right)",
+        "= 625 + 10x + \\dfrac{6250}{x} + 100",
+        "= \\dfrac{6250}{x} + 10x + 725"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 6250x^{-1} + 10x + 725",
+        "A'(x) = -6250x^{-2} + 10 = 0",
+        "10x^2 = 6250 \\;\\Rightarrow\\; x^2 = 625",
+        "x = 25 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "424f61fc7dbbbc4e",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $625$ cm$^2$ and $AD = x$ cm. $ABCD$ is $5$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{6250}{x} + 10x + 725$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{6250}{x} + 10x + 725"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 25 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 5,
+     "area": 625,
+     "b": 5,
+     "best_x": "25",
+     "derivative": "10 - 6250/x**2",
+     "direction": "down",
+     "other": "625/x",
+     "other_page": "10 + 625/x",
+     "page_area": "10*x + 725 + 6250/x",
+     "stationary": "frozenset({25, -25})",
+     "x_page": "x + 10"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "1920/x",
+     "12 - 19200/x**2",
+     "40"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e0dd11840b66dad5",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1920$ cm$^2$ and $AD = x$ cm. $ABCD$ is $6$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{19200}{x} + 12x + 2040$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 1920 \\;\\Rightarrow\\; AB = \\dfrac{1920}{x}",
+        "A(x) = (x + 10)\\left(\\dfrac{1920}{x} + 12\\right)",
+        "= 1920 + 12x + \\dfrac{19200}{x} + 120",
+        "= \\dfrac{19200}{x} + 12x + 2040"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 19200x^{-1} + 12x + 2040",
+        "A'(x) = -19200x^{-2} + 12 = 0",
+        "12x^2 = 19200 \\;\\Rightarrow\\; x^2 = 1600",
+        "x = 40 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e0dd11840b66dad5",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1920$ cm$^2$ and $AD = x$ cm. $ABCD$ is $6$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{19200}{x} + 12x + 2040$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{19200}{x} + 12x + 2040"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 40 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 6,
+     "area": 1920,
+     "b": 5,
+     "best_x": "40",
+     "derivative": "12 - 19200/x**2",
+     "direction": "down",
+     "other": "1920/x",
+     "other_page": "12 + 1920/x",
+     "page_area": "12*x + 2040 + 19200/x",
+     "stationary": "frozenset({-40, 40})",
+     "x_page": "x + 10"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "484/x",
+     "6 - 2904/x**2",
+     "22"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "dbee6c895be9e58a",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $484$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2904}{x} + 6x + 520$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 484 \\;\\Rightarrow\\; AB = \\dfrac{484}{x}",
+        "A(x) = (x + 6)\\left(\\dfrac{484}{x} + 6\\right)",
+        "= 484 + 6x + \\dfrac{2904}{x} + 36",
+        "= \\dfrac{2904}{x} + 6x + 520"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 2904x^{-1} + 6x + 520",
+        "A'(x) = -2904x^{-2} + 6 = 0",
+        "6x^2 = 2904 \\;\\Rightarrow\\; x^2 = 484",
+        "x = 22 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "dbee6c895be9e58a",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $484$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2904}{x} + 6x + 520$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{2904}{x} + 6x + 520"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 22 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "area": 484,
+     "b": 3,
+     "best_x": "22",
+     "derivative": "6 - 2904/x**2",
+     "direction": "down",
+     "other": "484/x",
+     "other_page": "6 + 484/x",
+     "page_area": "6*x + 520 + 2904/x",
+     "stationary": "frozenset({-22, 22})",
+     "x_page": "x + 6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "150/x",
+     "12 - 300/x**2",
+     "5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "191b6b866c1dffcd",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $150$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{300}{x} + 12x + 174$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 150 \\;\\Rightarrow\\; AB = \\dfrac{150}{x}",
+        "A(x) = (x + 2)\\left(\\dfrac{150}{x} + 12\\right)",
+        "= 150 + 12x + \\dfrac{300}{x} + 24",
+        "= \\dfrac{300}{x} + 12x + 174"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 300x^{-1} + 12x + 174",
+        "A'(x) = -300x^{-2} + 12 = 0",
+        "12x^2 = 300 \\;\\Rightarrow\\; x^2 = 25",
+        "x = 5 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "191b6b866c1dffcd",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $150$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{300}{x} + 12x + 174$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{300}{x} + 12x + 174"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 5 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "area": 150,
+     "b": 6,
+     "best_x": "5",
+     "derivative": "12 - 300/x**2",
+     "direction": "across",
+     "other": "150/x",
+     "other_page": "12 + 150/x",
+     "page_area": "12*x + 174 + 300/x",
+     "stationary": "frozenset({-5, 5})",
+     "x_page": "x + 2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "1440/x",
+     "10 - 5760/x**2",
+     "24"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "2fb1afdf664eb588",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1440$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{5760}{x} + 10x + 1480$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 1440 \\;\\Rightarrow\\; AB = \\dfrac{1440}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{1440}{x} + 10\\right)",
+        "= 1440 + 10x + \\dfrac{5760}{x} + 40",
+        "= \\dfrac{5760}{x} + 10x + 1480"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 5760x^{-1} + 10x + 1480",
+        "A'(x) = -5760x^{-2} + 10 = 0",
+        "10x^2 = 5760 \\;\\Rightarrow\\; x^2 = 576",
+        "x = 24 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "2fb1afdf664eb588",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1440$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{5760}{x} + 10x + 1480$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{5760}{x} + 10x + 1480"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 24 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 1440,
+     "b": 5,
+     "best_x": "24",
+     "derivative": "10 - 5760/x**2",
+     "direction": "across",
+     "other": "1440/x",
+     "other_page": "10 + 1440/x",
+     "page_area": "10*x + 1480 + 5760/x",
+     "stationary": "frozenset({-24, 24})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "196/x",
+     "8 - 1568/x**2",
+     "14"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "206c209e1c28e0da",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $196$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1568}{x} + 8x + 260$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 196 \\;\\Rightarrow\\; AB = \\dfrac{196}{x}",
+        "A(x) = (x + 8)\\left(\\dfrac{196}{x} + 8\\right)",
+        "= 196 + 8x + \\dfrac{1568}{x} + 64",
+        "= \\dfrac{1568}{x} + 8x + 260"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1568x^{-1} + 8x + 260",
+        "A'(x) = -1568x^{-2} + 8 = 0",
+        "8x^2 = 1568 \\;\\Rightarrow\\; x^2 = 196",
+        "x = 14 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "206c209e1c28e0da",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $196$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1568}{x} + 8x + 260$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1568}{x} + 8x + 260"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 14 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "area": 196,
+     "b": 4,
+     "best_x": "14",
+     "derivative": "8 - 1568/x**2",
+     "direction": "down",
+     "other": "196/x",
+     "other_page": "8 + 196/x",
+     "page_area": "8*x + 260 + 1568/x",
+     "stationary": "frozenset({-14, 14})",
+     "x_page": "x + 8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "441/x",
+     "12 - 5292/x**2",
+     "21"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3eefba37aa7b3fbb",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $441$ cm$^2$ and $AD = x$ cm. $ABCD$ is $6$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{5292}{x} + 12x + 585$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 441 \\;\\Rightarrow\\; AB = \\dfrac{441}{x}",
+        "A(x) = (x + 12)\\left(\\dfrac{441}{x} + 12\\right)",
+        "= 441 + 12x + \\dfrac{5292}{x} + 144",
+        "= \\dfrac{5292}{x} + 12x + 585"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 5292x^{-1} + 12x + 585",
+        "A'(x) = -5292x^{-2} + 12 = 0",
+        "12x^2 = 5292 \\;\\Rightarrow\\; x^2 = 441",
+        "x = 21 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3eefba37aa7b3fbb",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $441$ cm$^2$ and $AD = x$ cm. $ABCD$ is $6$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{5292}{x} + 12x + 585$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{5292}{x} + 12x + 585"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 21 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 6,
+     "area": 441,
+     "b": 6,
+     "best_x": "21",
+     "derivative": "12 - 5292/x**2",
+     "direction": "down",
+     "other": "441/x",
+     "other_page": "12 + 441/x",
+     "page_area": "12*x + 585 + 5292/x",
+     "stationary": "frozenset({-21, 21})",
+     "x_page": "x + 12"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "288/x",
+     "8 - 1152/x**2",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e103f02961fd7f7c",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $288$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1152}{x} + 8x + 320$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 288 \\;\\Rightarrow\\; AB = \\dfrac{288}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{288}{x} + 8\\right)",
+        "= 288 + 8x + \\dfrac{1152}{x} + 32",
+        "= \\dfrac{1152}{x} + 8x + 320"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1152x^{-1} + 8x + 320",
+        "A'(x) = -1152x^{-2} + 8 = 0",
+        "8x^2 = 1152 \\;\\Rightarrow\\; x^2 = 144",
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e103f02961fd7f7c",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $288$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1152}{x} + 8x + 320$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1152}{x} + 8x + 320"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 288,
+     "b": 4,
+     "best_x": "12",
+     "derivative": "8 - 1152/x**2",
+     "direction": "across",
+     "other": "288/x",
+     "other_page": "8 + 288/x",
+     "page_area": "8*x + 320 + 1152/x",
+     "stationary": "frozenset({-12, 12})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "882/x",
+     "4 - 1764/x**2",
+     "21"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3a8858f9dcc755a9",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $882$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1764}{x} + 4x + 890$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 882 \\;\\Rightarrow\\; AB = \\dfrac{882}{x}",
+        "A(x) = (x + 2)\\left(\\dfrac{882}{x} + 4\\right)",
+        "= 882 + 4x + \\dfrac{1764}{x} + 8",
+        "= \\dfrac{1764}{x} + 4x + 890"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1764x^{-1} + 4x + 890",
+        "A'(x) = -1764x^{-2} + 4 = 0",
+        "4x^2 = 1764 \\;\\Rightarrow\\; x^2 = 441",
+        "x = 21 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3a8858f9dcc755a9",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $882$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1764}{x} + 4x + 890$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1764}{x} + 4x + 890"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 21 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "area": 882,
+     "b": 2,
+     "best_x": "21",
+     "derivative": "4 - 1764/x**2",
+     "direction": "across",
+     "other": "882/x",
+     "other_page": "4 + 882/x",
+     "page_area": "4*x + 890 + 1764/x",
+     "stationary": "frozenset({-21, 21})",
+     "x_page": "x + 2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "192/x",
+     "6 - 384/x**2",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ecd6be726bb2984b",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $192$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{384}{x} + 6x + 204$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 192 \\;\\Rightarrow\\; AB = \\dfrac{192}{x}",
+        "A(x) = (x + 2)\\left(\\dfrac{192}{x} + 6\\right)",
+        "= 192 + 6x + \\dfrac{384}{x} + 12",
+        "= \\dfrac{384}{x} + 6x + 204"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 384x^{-1} + 6x + 204",
+        "A'(x) = -384x^{-2} + 6 = 0",
+        "6x^2 = 384 \\;\\Rightarrow\\; x^2 = 64",
+        "x = 8 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ecd6be726bb2984b",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $192$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{384}{x} + 6x + 204$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{384}{x} + 6x + 204"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 8 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "area": 192,
+     "b": 3,
+     "best_x": "8",
+     "derivative": "6 - 384/x**2",
+     "direction": "across",
+     "other": "192/x",
+     "other_page": "6 + 192/x",
+     "page_area": "6*x + 204 + 384/x",
+     "stationary": "frozenset({-8, 8})",
+     "x_page": "x + 2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "784/x",
+     "4 - 3136/x**2",
+     "28"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "8a0e0f8a07f08611",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $784$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{3136}{x} + 4x + 800$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 784 \\;\\Rightarrow\\; AB = \\dfrac{784}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{784}{x} + 4\\right)",
+        "= 784 + 4x + \\dfrac{3136}{x} + 16",
+        "= \\dfrac{3136}{x} + 4x + 800"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 3136x^{-1} + 4x + 800",
+        "A'(x) = -3136x^{-2} + 4 = 0",
+        "4x^2 = 3136 \\;\\Rightarrow\\; x^2 = 784",
+        "x = 28 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "8a0e0f8a07f08611",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $784$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{3136}{x} + 4x + 800$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{3136}{x} + 4x + 800"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 28 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 784,
+     "b": 2,
+     "best_x": "28",
+     "derivative": "4 - 3136/x**2",
+     "direction": "down",
+     "other": "784/x",
+     "other_page": "4 + 784/x",
+     "page_area": "4*x + 800 + 3136/x",
+     "stationary": "frozenset({-28, 28})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "216/x",
+     "6 - 864/x**2",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ac6369f341504490",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $216$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{864}{x} + 6x + 240$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 216 \\;\\Rightarrow\\; AB = \\dfrac{216}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{216}{x} + 6\\right)",
+        "= 216 + 6x + \\dfrac{864}{x} + 24",
+        "= \\dfrac{864}{x} + 6x + 240"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 864x^{-1} + 6x + 240",
+        "A'(x) = -864x^{-2} + 6 = 0",
+        "6x^2 = 864 \\;\\Rightarrow\\; x^2 = 144",
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ac6369f341504490",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $216$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{864}{x} + 6x + 240$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{864}{x} + 6x + 240"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "area": 216,
+     "b": 2,
+     "best_x": "12",
+     "derivative": "6 - 864/x**2",
+     "direction": "down",
+     "other": "216/x",
+     "other_page": "6 + 216/x",
+     "page_area": "6*x + 240 + 864/x",
+     "stationary": "frozenset({-12, 12})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "289/x",
+     "4 - 1156/x**2",
+     "17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "639cf6c419f2aab0",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $289$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1156}{x} + 4x + 305$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 289 \\;\\Rightarrow\\; AB = \\dfrac{289}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{289}{x} + 4\\right)",
+        "= 289 + 4x + \\dfrac{1156}{x} + 16",
+        "= \\dfrac{1156}{x} + 4x + 305"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1156x^{-1} + 4x + 305",
+        "A'(x) = -1156x^{-2} + 4 = 0",
+        "4x^2 = 1156 \\;\\Rightarrow\\; x^2 = 289",
+        "x = 17 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "639cf6c419f2aab0",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $289$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1156}{x} + 4x + 305$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1156}{x} + 4x + 305"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 17 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 289,
+     "b": 2,
+     "best_x": "17",
+     "derivative": "4 - 1156/x**2",
+     "direction": "across",
+     "other": "289/x",
+     "other_page": "4 + 289/x",
+     "page_area": "4*x + 305 + 1156/x",
+     "stationary": "frozenset({17, -17})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "375/x",
+     "10 - 2250/x**2",
+     "15"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ca2b4457e9d8e70c",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $375$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2250}{x} + 10x + 435$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 375 \\;\\Rightarrow\\; AB = \\dfrac{375}{x}",
+        "A(x) = (x + 6)\\left(\\dfrac{375}{x} + 10\\right)",
+        "= 375 + 10x + \\dfrac{2250}{x} + 60",
+        "= \\dfrac{2250}{x} + 10x + 435"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 2250x^{-1} + 10x + 435",
+        "A'(x) = -2250x^{-2} + 10 = 0",
+        "10x^2 = 2250 \\;\\Rightarrow\\; x^2 = 225",
+        "x = 15 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ca2b4457e9d8e70c",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $375$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2250}{x} + 10x + 435$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{2250}{x} + 10x + 435"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 15 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "area": 375,
+     "b": 5,
+     "best_x": "15",
+     "derivative": "10 - 2250/x**2",
+     "direction": "across",
+     "other": "375/x",
+     "other_page": "10 + 375/x",
+     "page_area": "10*x + 435 + 2250/x",
+     "stationary": "frozenset({-15, 15})",
+     "x_page": "x + 6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "1296/x",
+     "8 - 10368/x**2",
+     "36"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4ada18195d46c183",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1296$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{10368}{x} + 8x + 1360$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 1296 \\;\\Rightarrow\\; AB = \\dfrac{1296}{x}",
+        "A(x) = (x + 8)\\left(\\dfrac{1296}{x} + 8\\right)",
+        "= 1296 + 8x + \\dfrac{10368}{x} + 64",
+        "= \\dfrac{10368}{x} + 8x + 1360"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 10368x^{-1} + 8x + 1360",
+        "A'(x) = -10368x^{-2} + 8 = 0",
+        "8x^2 = 10368 \\;\\Rightarrow\\; x^2 = 1296",
+        "x = 36 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4ada18195d46c183",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1296$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{10368}{x} + 8x + 1360$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{10368}{x} + 8x + 1360"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 36 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "area": 1296,
+     "b": 4,
+     "best_x": "36",
+     "derivative": "8 - 10368/x**2",
+     "direction": "across",
+     "other": "1296/x",
+     "other_page": "8 + 1296/x",
+     "page_area": "8*x + 1360 + 10368/x",
+     "stationary": "frozenset({-36, 36})",
+     "x_page": "x + 8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "900/x",
+     "8 - 7200/x**2",
+     "30"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4ada18195d46c183",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $900$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{7200}{x} + 8x + 964$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 900 \\;\\Rightarrow\\; AB = \\dfrac{900}{x}",
+        "A(x) = (x + 8)\\left(\\dfrac{900}{x} + 8\\right)",
+        "= 900 + 8x + \\dfrac{7200}{x} + 64",
+        "= \\dfrac{7200}{x} + 8x + 964"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 7200x^{-1} + 8x + 964",
+        "A'(x) = -7200x^{-2} + 8 = 0",
+        "8x^2 = 7200 \\;\\Rightarrow\\; x^2 = 900",
+        "x = 30 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4ada18195d46c183",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $900$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $4$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{7200}{x} + 8x + 964$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{7200}{x} + 8x + 964"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 30 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "area": 900,
+     "b": 4,
+     "best_x": "30",
+     "derivative": "8 - 7200/x**2",
+     "direction": "across",
+     "other": "900/x",
+     "other_page": "8 + 900/x",
+     "page_area": "8*x + 964 + 7200/x",
+     "stationary": "frozenset({-30, 30})",
+     "x_page": "x + 8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "360/x",
+     "10 - 1440/x**2",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "2fb1afdf664eb588",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $360$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1440}{x} + 10x + 400$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 360 \\;\\Rightarrow\\; AB = \\dfrac{360}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{360}{x} + 10\\right)",
+        "= 360 + 10x + \\dfrac{1440}{x} + 40",
+        "= \\dfrac{1440}{x} + 10x + 400"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1440x^{-1} + 10x + 400",
+        "A'(x) = -1440x^{-2} + 10 = 0",
+        "10x^2 = 1440 \\;\\Rightarrow\\; x^2 = 144",
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "2fb1afdf664eb588",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $360$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1440}{x} + 10x + 400$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1440}{x} + 10x + 400"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 360,
+     "b": 5,
+     "best_x": "12",
+     "derivative": "10 - 1440/x**2",
+     "direction": "across",
+     "other": "360/x",
+     "other_page": "10 + 360/x",
+     "page_area": "10*x + 400 + 1440/x",
+     "stationary": "frozenset({-12, 12})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "243/x",
+     "4 - 2916/x**2",
+     "27"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "8ac3785f59311f6d",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $243$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2916}{x} + 4x + 291$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 243 \\;\\Rightarrow\\; AB = \\dfrac{243}{x}",
+        "A(x) = (x + 12)\\left(\\dfrac{243}{x} + 4\\right)",
+        "= 243 + 4x + \\dfrac{2916}{x} + 48",
+        "= \\dfrac{2916}{x} + 4x + 291"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 2916x^{-1} + 4x + 291",
+        "A'(x) = -2916x^{-2} + 4 = 0",
+        "4x^2 = 2916 \\;\\Rightarrow\\; x^2 = 729",
+        "x = 27 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "8ac3785f59311f6d",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $243$ cm$^2$ and $AD = x$ cm. $ABCD$ is $2$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2916}{x} + 4x + 291$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{2916}{x} + 4x + 291"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 27 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "area": 243,
+     "b": 6,
+     "best_x": "27",
+     "derivative": "4 - 2916/x**2",
+     "direction": "down",
+     "other": "243/x",
+     "other_page": "4 + 243/x",
+     "page_area": "4*x + 291 + 2916/x",
+     "stationary": "frozenset({27, -27})",
+     "x_page": "x + 12"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "726/x",
+     "12 - 1452/x**2",
+     "11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "191b6b866c1dffcd",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $726$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1452}{x} + 12x + 750$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 726 \\;\\Rightarrow\\; AB = \\dfrac{726}{x}",
+        "A(x) = (x + 2)\\left(\\dfrac{726}{x} + 12\\right)",
+        "= 726 + 12x + \\dfrac{1452}{x} + 24",
+        "= \\dfrac{1452}{x} + 12x + 750"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1452x^{-1} + 12x + 750",
+        "A'(x) = -1452x^{-2} + 12 = 0",
+        "12x^2 = 1452 \\;\\Rightarrow\\; x^2 = 121",
+        "x = 11 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "191b6b866c1dffcd",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $726$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $6$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1452}{x} + 12x + 750$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1452}{x} + 12x + 750"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 11 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "area": 726,
+     "b": 6,
+     "best_x": "11",
+     "derivative": "12 - 1452/x**2",
+     "direction": "across",
+     "other": "726/x",
+     "other_page": "12 + 726/x",
+     "page_area": "12*x + 750 + 1452/x",
+     "stationary": "frozenset({11, -11})",
+     "x_page": "x + 2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "196/x",
+     "8 - 392/x**2",
+     "7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c1bfda089105cae2",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $196$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{392}{x} + 8x + 212$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 196 \\;\\Rightarrow\\; AB = \\dfrac{196}{x}",
+        "A(x) = (x + 2)\\left(\\dfrac{196}{x} + 8\\right)",
+        "= 196 + 8x + \\dfrac{392}{x} + 16",
+        "= \\dfrac{392}{x} + 8x + 212"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 392x^{-1} + 8x + 212",
+        "A'(x) = -392x^{-2} + 8 = 0",
+        "8x^2 = 392 \\;\\Rightarrow\\; x^2 = 49",
+        "x = 7 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c1bfda089105cae2",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $196$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{392}{x} + 8x + 212$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{392}{x} + 8x + 212"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 7 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "area": 196,
+     "b": 1,
+     "best_x": "7",
+     "derivative": "8 - 392/x**2",
+     "direction": "down",
+     "other": "196/x",
+     "other_page": "8 + 196/x",
+     "page_area": "8*x + 212 + 392/x",
+     "stationary": "frozenset({-7, 7})",
+     "x_page": "x + 2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "507/x",
+     "2 - 3042/x**2",
+     "39"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "07147195945108e5",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $507$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{3042}{x} + 2x + 519$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 507 \\;\\Rightarrow\\; AB = \\dfrac{507}{x}",
+        "A(x) = (x + 6)\\left(\\dfrac{507}{x} + 2\\right)",
+        "= 507 + 2x + \\dfrac{3042}{x} + 12",
+        "= \\dfrac{3042}{x} + 2x + 519"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 3042x^{-1} + 2x + 519",
+        "A'(x) = -3042x^{-2} + 2 = 0",
+        "2x^2 = 3042 \\;\\Rightarrow\\; x^2 = 1521",
+        "x = 39 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "07147195945108e5",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $507$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{3042}{x} + 2x + 519$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{3042}{x} + 2x + 519"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 39 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "area": 507,
+     "b": 1,
+     "best_x": "39",
+     "derivative": "2 - 3042/x**2",
+     "direction": "across",
+     "other": "507/x",
+     "other_page": "2 + 507/x",
+     "page_area": "2*x + 519 + 3042/x",
+     "stationary": "frozenset({-39, 39})",
+     "x_page": "x + 6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "363/x",
+     "2 - 2178/x**2",
+     "33"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e5047b4649a52755",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $363$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2178}{x} + 2x + 375$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 363 \\;\\Rightarrow\\; AB = \\dfrac{363}{x}",
+        "A(x) = (x + 6)\\left(\\dfrac{363}{x} + 2\\right)",
+        "= 363 + 2x + \\dfrac{2178}{x} + 12",
+        "= \\dfrac{2178}{x} + 2x + 375"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 2178x^{-1} + 2x + 375",
+        "A'(x) = -2178x^{-2} + 2 = 0",
+        "2x^2 = 2178 \\;\\Rightarrow\\; x^2 = 1089",
+        "x = 33 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e5047b4649a52755",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $363$ cm$^2$ and $AD = x$ cm. $ABCD$ is $1$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{2178}{x} + 2x + 375$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{2178}{x} + 2x + 375"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 33 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "area": 363,
+     "b": 3,
+     "best_x": "33",
+     "derivative": "2 - 2178/x**2",
+     "direction": "down",
+     "other": "363/x",
+     "other_page": "2 + 363/x",
+     "page_area": "2*x + 375 + 2178/x",
+     "stationary": "frozenset({33, -33})",
+     "x_page": "x + 6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "324/x",
+     "6 - 1944/x**2",
+     "18"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "dbee6c895be9e58a",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $324$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1944}{x} + 6x + 360$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 324 \\;\\Rightarrow\\; AB = \\dfrac{324}{x}",
+        "A(x) = (x + 6)\\left(\\dfrac{324}{x} + 6\\right)",
+        "= 324 + 6x + \\dfrac{1944}{x} + 36",
+        "= \\dfrac{1944}{x} + 6x + 360"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1944x^{-1} + 6x + 360",
+        "A'(x) = -1944x^{-2} + 6 = 0",
+        "6x^2 = 1944 \\;\\Rightarrow\\; x^2 = 324",
+        "x = 18 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "dbee6c895be9e58a",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $324$ cm$^2$ and $AD = x$ cm. $ABCD$ is $3$ cm from the left and right edges of the page and $3$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1944}{x} + 6x + 360$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1944}{x} + 6x + 360"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 18 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "area": 324,
+     "b": 3,
+     "best_x": "18",
+     "derivative": "6 - 1944/x**2",
+     "direction": "down",
+     "other": "324/x",
+     "other_page": "6 + 324/x",
+     "page_area": "6*x + 360 + 1944/x",
+     "stationary": "frozenset({18, -18})",
+     "x_page": "x + 6"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "576/x",
+     "8 - 1152/x**2",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c1bfda089105cae2",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $576$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1152}{x} + 8x + 592$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 576 \\;\\Rightarrow\\; AB = \\dfrac{576}{x}",
+        "A(x) = (x + 2)\\left(\\dfrac{576}{x} + 8\\right)",
+        "= 576 + 8x + \\dfrac{1152}{x} + 16",
+        "= \\dfrac{1152}{x} + 8x + 592"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1152x^{-1} + 8x + 592",
+        "A'(x) = -1152x^{-2} + 8 = 0",
+        "8x^2 = 1152 \\;\\Rightarrow\\; x^2 = 144",
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c1bfda089105cae2",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $576$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1152}{x} + 8x + 592$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1152}{x} + 8x + 592"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 12 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "area": 576,
+     "b": 1,
+     "best_x": "12",
+     "derivative": "8 - 1152/x**2",
+     "direction": "down",
+     "other": "576/x",
+     "other_page": "8 + 576/x",
+     "page_area": "8*x + 592 + 1152/x",
+     "stationary": "frozenset({-12, 12})",
+     "x_page": "x + 2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "196/x",
+     "2 - 1568/x**2",
+     "28"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "dabaf6c27612bbd3",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $196$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1568}{x} + 2x + 212$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 196 \\;\\Rightarrow\\; AB = \\dfrac{196}{x}",
+        "A(x) = (x + 8)\\left(\\dfrac{196}{x} + 2\\right)",
+        "= 196 + 2x + \\dfrac{1568}{x} + 16",
+        "= \\dfrac{1568}{x} + 2x + 212"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 1568x^{-1} + 2x + 212",
+        "A'(x) = -1568x^{-2} + 2 = 0",
+        "2x^2 = 1568 \\;\\Rightarrow\\; x^2 = 784",
+        "x = 28 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "dabaf6c27612bbd3",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $196$ cm$^2$ and $AD = x$ cm. $ABCD$ is $4$ cm from the left and right edges of the page and $1$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{1568}{x} + 2x + 212$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{1568}{x} + 2x + 212"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 28 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "area": 196,
+     "b": 1,
+     "best_x": "28",
+     "derivative": "2 - 1568/x**2",
+     "direction": "across",
+     "other": "196/x",
+     "other_page": "2 + 196/x",
+     "page_area": "2*x + 212 + 1568/x",
+     "stationary": "frozenset({-28, 28})",
+     "x_page": "x + 8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "1452/x",
+     "12 - 5808/x**2",
+     "22"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "95193ed7c1c36071",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1452$ cm$^2$ and $AD = x$ cm. $ABCD$ is $6$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{5808}{x} + 12x + 1500$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 1452 \\;\\Rightarrow\\; AB = \\dfrac{1452}{x}",
+        "A(x) = (x + 4)\\left(\\dfrac{1452}{x} + 12\\right)",
+        "= 1452 + 12x + \\dfrac{5808}{x} + 48",
+        "= \\dfrac{5808}{x} + 12x + 1500"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 5808x^{-1} + 12x + 1500",
+        "A'(x) = -5808x^{-2} + 12 = 0",
+        "12x^2 = 5808 \\;\\Rightarrow\\; x^2 = 484",
+        "x = 22 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "95193ed7c1c36071",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1452$ cm$^2$ and $AD = x$ cm. $ABCD$ is $6$ cm from the left and right edges of the page and $2$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{5808}{x} + 12x + 1500$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{5808}{x} + 12x + 1500"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 22 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 6,
+     "area": 1452,
+     "b": 2,
+     "best_x": "22",
+     "derivative": "12 - 5808/x**2",
+     "direction": "down",
+     "other": "1452/x",
+     "other_page": "12 + 1452/x",
+     "page_area": "12*x + 1500 + 5808/x",
+     "stationary": "frozenset({-22, 22})",
+     "x_page": "x + 4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "1296/x",
+     "10 - 12960/x**2",
+     "36"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "424f61fc7dbbbc4e",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1296$ cm$^2$ and $AD = x$ cm. $ABCD$ is $5$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{12960}{x} + 10x + 1396$.",
+       "marks": 3,
+       "memo_steps": [
+        "x \\cdot AB = 1296 \\;\\Rightarrow\\; AB = \\dfrac{1296}{x}",
+        "A(x) = (x + 10)\\left(\\dfrac{1296}{x} + 10\\right)",
+        "= 1296 + 10x + \\dfrac{12960}{x} + 100",
+        "= \\dfrac{12960}{x} + 10x + 1396"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "A(x) = 12960x^{-1} + 10x + 1396",
+        "A'(x) = -12960x^{-2} + 10 = 0",
+        "10x^2 = 12960 \\;\\Rightarrow\\; x^2 = 1296",
+        "x = 36 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "424f61fc7dbbbc4e",
+     "instruction": "The diagram shows a page with a printed rectangle $ABCD$ on it. The area of $ABCD$ is $1296$ cm$^2$ and $AD = x$ cm. $ABCD$ is $5$ cm from the left and right edges of the page and $5$ cm from the top and bottom edges.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Show that the total area of the page is $A(x) = \\dfrac{12960}{x} + 10x + 1396$.",
+       "marks": 3,
+       "memo_steps": [
+        "= \\dfrac{12960}{x} + 10x + 1396"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "marks": 3,
+       "memo_steps": [
+        "x = 36 \\quad (x > 0)"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 5,
+     "area": 1296,
+     "b": 5,
+     "best_x": "36",
+     "derivative": "10 - 12960/x**2",
+     "direction": "down",
+     "other": "1296/x",
+     "other_page": "10 + 1296/x",
+     "page_area": "10*x + 1396 + 12960/x",
+     "stationary": "frozenset({-36, 36})",
+     "x_page": "x + 10"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "other"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "best_x"
+     }
+    ]
+   }
+  },
   "premium_increase_analysis": {
    "0": {
     "canonicals": [
