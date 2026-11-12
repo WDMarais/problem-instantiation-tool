@@ -275,17 +275,47 @@ def test_predicate_rejects_a_cubic_without_two_turning_points():
 # --- template + registration ------------------------------------------------
 
 
-def test_template_builds_four_parts_and_is_registered():
+def test_template_builds_five_parts_and_is_registered():
     from worksheets.generate import PROBLEMS
     from worksheets.templates.calculus import template_cubic_inflection_tangent
 
     _, p = next(_params())
     for detail in ("full", "short"):
         card = template_cubic_inflection_tangent(p, detail=detail)
-        assert [sp.marks for sp in card.subparts] == [4, 2, 6, 2]
-        assert [sp.auto_marks for sp in card.subparts] == [3, 2, 4, 1]
+        assert [sp.marks for sp in card.subparts] == [4, 4, 2, 6, 2]
+        assert [sp.auto_marks for sp in card.subparts] == [3, 0, 2, 4, 1]
         assert all(sp.memo_steps for sp in card.subparts)
     assert (
         PROBLEMS[cubic_inflection_tangent.id].template
         is template_cubic_inflection_tangent
     )
+
+
+# --- 8.2, the sketch (hand-marked) ---------------------------------------------
+
+
+def test_the_sketch_labels_every_landmark_of_the_printed_f():
+    import re
+
+    from worksheets.templates.calculus import template_cubic_inflection_tangent
+
+    seen_on_axis = False
+    for seed, p in _params():
+        card = template_cubic_inflection_tangent(p)
+        f = p["f_expanded"]  # the given, printed as the stem
+        assert sympy.latex(f) in card.display_math, seed
+        sketch = card.subparts[1]
+        assert sketch.suffix == "2" and sketch.auto_marks == 0, seed
+        roots = {int(r) for r in sympy.solve(f, _x)}
+        want = {(r, 0) for r in roots} | {(0, int(f.subs(_x, 0)))}
+        want |= {(int(t), int(y)) for t, y in _turning_points(f)}
+        drawn = {
+            (int(a), int(b))
+            for a, b in re.findall(r">\((-?\d+); (-?\d+)\)</text>", sketch.memo_svg)
+        }
+        assert drawn == want, seed
+        seen_on_axis |= len(want) == 4  # the other turning point is the y-intercept
+        # the double root is named as the one the curve touches
+        (double,) = [r for r in roots if sympy.diff(f, _x).subs(_x, r) == 0]
+        assert rf"x = {double}\ (\text{{double — touches}})" in sketch.memo_steps[1]
+    assert seen_on_axis

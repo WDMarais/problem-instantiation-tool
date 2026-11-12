@@ -2652,17 +2652,18 @@ _NOV2023_P1 = PaperSpec(
             problem_id="cubic_positive_gradient",
         ),
         #
-        # Question 8 — cubic_inflection_tangent, built for it (2026-11-04): f printed
-        # expanded and factorised, on cubic_double_root's stems. 8.2 (the sketch)
-        # is drawn by hand and not on the card, so 14 of the 18 marks.
+        # Question 8 whole — cubic_inflection_tangent, built for it (2026-11-04): f
+        # printed expanded and factorised, on cubic_double_root's stems. 8.2 (the
+        # sketch, 2026-11-12) is hand-marked; its memo draws the graph.
         PaperSlot(
             "8",
-            14,
-            "cubic — turning points, k for three roots, the tangent at the "
-            "inflection and its angle",
+            18,
+            "cubic — turning points, a sketch, k for three roots, the tangent at "
+            "the inflection and its angle",
             problem_id="cubic_inflection_tangent",
             parts=(
                 PartPick("turning_points", suffix="1"),
+                PartPick("sketch", suffix="2"),
                 PartPick("k_three_roots", suffix="3"),
                 PartPick("tangent", suffix="4"),
                 PartPick("inclination", suffix="5"),
