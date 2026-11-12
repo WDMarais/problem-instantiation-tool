@@ -65965,6 +65965,9 @@
   "conditional_tree": {
    "0": {
     "canonicals": [
+     "1/2",
+     "1/50",
+     "23/50",
      "19/25"
     ],
     "card": {
@@ -65974,7 +65977,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66008,7 +66011,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66051,12 +66054,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "1": {
     "canonicals": [
+     "41/50",
+     "27/100",
+     "1/50",
      "187/200"
     ],
     "card": {
@@ -66066,7 +66087,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66100,7 +66121,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66143,12 +66164,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "10": {
     "canonicals": [
+     "13/50",
+     "19/20",
+     "9/20",
      "41/50"
     ],
     "card": {
@@ -66158,7 +66197,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66192,7 +66231,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66235,12 +66274,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "11": {
     "canonicals": [
+     "21/50",
+     "7/25",
+     "2/5",
      "413/1250"
     ],
     "card": {
@@ -66250,7 +66307,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66284,7 +66341,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66327,12 +66384,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "12": {
     "canonicals": [
+     "39/100",
+     "13/20",
+     "3/20",
      "91/200"
     ],
     "card": {
@@ -66342,7 +66417,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66376,7 +66451,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66419,12 +66494,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "13": {
     "canonicals": [
+     "33/50",
+     "31/50",
+     "3/25",
      "71/100"
     ],
     "card": {
@@ -66434,7 +66527,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66468,7 +66561,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66511,12 +66604,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "14": {
     "canonicals": [
+     "43/50",
+     "21/100",
+     "1/10",
      "4423/5000"
     ],
     "card": {
@@ -66526,7 +66637,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66560,7 +66671,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66603,12 +66714,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "15": {
     "canonicals": [
+     "73/100",
+     "49/50",
+     "33/100",
      "989/2000"
     ],
     "card": {
@@ -66618,7 +66747,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66652,7 +66781,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66695,12 +66824,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "16": {
     "canonicals": [
+     "53/100",
+     "39/100",
+     "19/50",
      "3847/10000"
     ],
     "card": {
@@ -66710,7 +66857,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66744,7 +66891,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66787,12 +66934,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "17": {
     "canonicals": [
+     "33/100",
+     "23/50",
+     "61/100",
      "1019/2000"
     ],
     "card": {
@@ -66802,7 +66967,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66836,7 +67001,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66879,12 +67044,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "18": {
     "canonicals": [
+     "19/25",
+     "21/25",
+     "3/20",
      "789/2500"
     ],
     "card": {
@@ -66894,7 +67077,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66928,7 +67111,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -66971,12 +67154,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "19": {
     "canonicals": [
+     "13/100",
+     "47/50",
+     "33/100",
      "1393/10000"
     ],
     "card": {
@@ -66986,7 +67187,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67020,7 +67221,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67063,12 +67264,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "2": {
     "canonicals": [
+     "23/25",
+     "22/25",
+     "89/100",
      "2223/2500"
     ],
     "card": {
@@ -67078,7 +67297,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67112,7 +67331,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67155,12 +67374,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "20": {
     "canonicals": [
+     "7/100",
+     "3/25",
+     "1/100",
      "8877/10000"
     ],
     "card": {
@@ -67170,7 +67407,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67204,7 +67441,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67247,12 +67484,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "21": {
     "canonicals": [
+     "39/50",
+     "23/50",
+     "11/100",
      "187/1000"
     ],
     "card": {
@@ -67262,7 +67517,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67296,7 +67551,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67339,12 +67594,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "22": {
     "canonicals": [
+     "41/50",
+     "17/25",
+     "24/25",
      "1137/1250"
     ],
     "card": {
@@ -67354,7 +67627,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67388,7 +67661,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67431,12 +67704,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "23": {
     "canonicals": [
+     "31/50",
+     "89/100",
+     "97/100",
      "2349/2500"
     ],
     "card": {
@@ -67446,7 +67737,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67480,7 +67771,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67523,12 +67814,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "24": {
     "canonicals": [
+     "2/25",
+     "1/2",
+     "1/4",
      "13/25"
     ],
     "card": {
@@ -67538,7 +67847,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67572,7 +67881,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67615,12 +67924,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "25": {
     "canonicals": [
+     "51/100",
+     "1/100",
+     "49/50",
      "4953/10000"
     ],
     "card": {
@@ -67630,7 +67957,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67664,7 +67991,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67707,12 +68034,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "26": {
     "canonicals": [
+     "1/25",
+     "37/50",
+     "3/20",
      "709/2500"
     ],
     "card": {
@@ -67722,7 +68067,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67756,7 +68101,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67799,12 +68144,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "27": {
     "canonicals": [
+     "4/25",
+     "19/50",
+     "1/10",
      "419/1250"
     ],
     "card": {
@@ -67814,7 +68177,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67848,7 +68211,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67891,12 +68254,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "28": {
     "canonicals": [
+     "17/20",
+     "1/25",
+     "83/100",
      "577/2000"
     ],
     "card": {
@@ -67906,7 +68287,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67940,7 +68321,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -67983,12 +68364,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "29": {
     "canonicals": [
+     "29/100",
+     "9/10",
+     "11/20",
      "1597/2000"
     ],
     "card": {
@@ -67998,7 +68397,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68032,7 +68431,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68075,12 +68474,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "3": {
     "canonicals": [
+     "69/100",
+     "6/25",
+     "3/10",
      "3593/5000"
     ],
     "card": {
@@ -68090,7 +68507,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68124,7 +68541,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68167,12 +68584,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "4": {
     "canonicals": [
+     "69/100",
+     "61/100",
+     "43/50",
      "313/400"
     ],
     "card": {
@@ -68182,7 +68617,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68216,7 +68651,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68259,12 +68694,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "5": {
     "canonicals": [
+     "1/5",
+     "67/100",
+     "1/20",
      "273/500"
     ],
     "card": {
@@ -68274,7 +68727,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68308,7 +68761,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68351,12 +68804,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "6": {
     "canonicals": [
+     "13/50",
+     "89/100",
+     "37/100",
      "1887/2500"
     ],
     "card": {
@@ -68366,7 +68837,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68400,7 +68871,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68443,12 +68914,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "7": {
     "canonicals": [
+     "29/50",
+     "4/5",
+     "49/100",
      "1899/5000"
     ],
     "card": {
@@ -68458,7 +68947,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68492,7 +68981,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68535,12 +69024,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "8": {
     "canonicals": [
+     "7/10",
+     "13/25",
+     "51/100",
      "487/1000"
     ],
     "card": {
@@ -68550,7 +69057,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68584,7 +69091,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68627,12 +69134,30 @@
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
       "param_key": "answer"
      }
     ]
    },
    "9": {
     "canonicals": [
+     "2/5",
+     "21/100",
+     "13/25",
      "167/500"
     ],
     "card": {
@@ -68642,7 +69167,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68676,7 +69201,7 @@
      "marks": null,
      "subparts": [
       {
-       "auto_marks": 0,
+       "auto_marks": 3,
        "display_math": "",
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
@@ -68716,6 +69241,21 @@
      "via_other": "26/125"
     },
     "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "p_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q1_not"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q2_not"
+     },
      {
       "kind": "symbolic_equality",
       "marks_possible": 1,

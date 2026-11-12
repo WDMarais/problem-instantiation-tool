@@ -563,7 +563,7 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("10.1.1", 2, 1),
         ("10.1.2", 2, 1),
         # Q10.2 on one stem (conditional_tree, 2026-11-12)
-        ("10.2.1", 3, 0),
+        ("10.2.1", 3, 3),
         ("10.2.2", 3, 1),
         # Q10.3 on one stem (line_gap_arrangement, 2026-11-10)
         ("10.3.1", 1, 1),
@@ -591,8 +591,9 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # Q9 (poster_margins, 2026-11-11): 9.1 in, 9.2's stand-in replaced: 143/95
     # Q8.2 (the cubic's sketch, hand-marked, 2026-11-12): 143/95 → 147/95
     # Q10.2 (conditional_tree, 2026-11-12): 10.2.1 in, the stand-in replaced: 150/95
+    # the tree's three complements engine-graded (2026-11-12): 150/98
     assert sum(rs.slot.marks for rs in asked) == 150
-    assert sum(rs.auto_marks or 0 for rs in asked) == 95
+    assert sum(rs.auto_marks or 0 for rs in asked) == 98
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
