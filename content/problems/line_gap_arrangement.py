@@ -34,13 +34,14 @@ from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 OPS = counting.OPS
 _N = (6, 12)
 
-# Display only: (singular, plural, how they are arranged, the picked-out pair).
+# Display only: (singular, plural, how they are arranged, the picked-out pair as
+# a whole noun phrase, since "captains" are players already).
 CONTEXTS: tuple[tuple[str, str, str, str], ...] = (
     (
         "learner",
         "learners",
         "stand randomly in a line, one behind the other",
-        "2 youngest",
+        "2 youngest learners",
     ),
     (
         "player",
@@ -48,8 +49,18 @@ CONTEXTS: tuple[tuple[str, str, str, str], ...] = (
         "stand randomly in a row for a team photograph",
         "2 captains",
     ),
-    ("friend", "friends", "sit randomly in a row of seats at a concert", "2 oldest"),
-    ("runner", "runners", "line up randomly side by side at the start", "2 fastest"),
+    (
+        "friend",
+        "friends",
+        "sit randomly in a row of seats at a concert",
+        "2 oldest friends",
+    ),
+    (
+        "runner",
+        "runners",
+        "line up randomly side by side at the start",
+        "2 fastest runners",
+    ),
 )
 
 
