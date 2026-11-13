@@ -12,6 +12,7 @@ F1 predicate is exercised both ways. Numbers only.
 """
 
 import math
+import re
 import types
 
 import sympy
@@ -295,7 +296,6 @@ def test_template_builds_five_parts_and_is_registered():
 
 
 def test_the_sketch_labels_every_landmark_of_the_printed_f():
-    import re
 
     from worksheets.templates.calculus import template_cubic_inflection_tangent
 
@@ -319,3 +319,29 @@ def test_the_sketch_labels_every_landmark_of_the_printed_f():
         (double,) = [r for r in roots if sympy.diff(f, _x).subs(_x, r) == 0]
         assert rf"x = {double}\ (\text{{double — touches}})" in sketch.memo_steps[1]
     assert seen_on_axis
+
+
+def _multiply_out(line):
+    """The factorised line of 8.1's memo, multiplied out: ``x(x - 2) = 0`` or
+    ``(x - 1)(x + 3) = 0``."""
+    left = line.split("=")[0].replace(" ", "")
+    factors = re.fullmatch(r"(x|\(x[+-]\d+\))\((x[+-]\d+)\)", left)
+    assert factors, line
+    return sympy.expand(
+        sympy.sympify(factors.group(1)) * sympy.sympify(factors.group(2))
+    )
+
+
+def test_the_factorised_derivative_is_written_as_it_would_be_by_hand():
+    from worksheets.templates.calculus import template_cubic_inflection_tangent
+
+    seen_zero = False
+    for seed, p in _params():
+        f = p["f_expanded"]
+        line = template_cubic_inflection_tangent(p).subparts[0].memo_steps[2]
+        # monic f′, from the printed f: its roots are the turning points' x
+        monic = sympy.expand(sympy.diff(f, _x) / sympy.Poly(f, _x).LC() / 3)
+        assert _multiply_out(line) == monic, seed
+        assert "+ 0" not in line and "- 0" not in line, seed
+        seen_zero |= line.startswith("x(")
+    assert seen_zero
