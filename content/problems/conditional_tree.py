@@ -83,7 +83,7 @@ CONTEXTS: tuple[dict, ...] = (
         "if_no": "On an evening without it",
         "second": "a family cooks on its gas stove",
         "second_not": "the family does NOT cook on its gas stove",
-        "labels": ("Load-shedding", "None", "Gas", "No gas"),
+        "labels": ("Load-shedding", "No load-shedding", "Gas", "No gas"),
     },
 )
 
