@@ -66202,11 +66202,11 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{first fork: Load-shedding } 0{,}74,\\ \\text{None } 1 - 0{,}74 = 0{,}26",
+        "\\text{first fork: Load-shedding } 0{,}74,\\ \\text{No load-shedding } 1 - 0{,}74 = 0{,}26",
         "\\text{after Load-shedding: Gas } 0{,}05,\\ \\text{No gas } 1 - 0{,}05 = 0{,}95",
-        "\\text{after None: Gas } 0{,}55,\\ \\text{No gas } 1 - 0{,}55 = 0{,}45"
+        "\\text{after No load-shedding: Gas } 0{,}55,\\ \\text{No gas } 1 - 0{,}55 = 0{,}45"
        ],
-       "memo_svg": "8f2c0e977d6d0316",
+       "memo_svg": "4359460f983c22a9",
        "suffix": "1"
       },
       {
@@ -66215,7 +66215,7 @@
        "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
        "marks": 3,
        "memo_steps": [
-        "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{None; No gas})",
+        "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{No load-shedding; No gas})",
         "= 0{,}74 \\times 0{,}95 + 0{,}26 \\times 0{,}45",
         "= 0{,}703 + 0{,}117 = 0{,}82"
        ],
@@ -66236,9 +66236,9 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{after None: Gas } 0{,}55,\\ \\text{No gas } 1 - 0{,}55 = 0{,}45"
+        "\\text{after No load-shedding: Gas } 0{,}55,\\ \\text{No gas } 1 - 0{,}55 = 0{,}45"
        ],
-       "memo_svg": "8f2c0e977d6d0316",
+       "memo_svg": "4359460f983c22a9",
        "suffix": "1"
       },
       {
@@ -66312,11 +66312,11 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{first fork: Load-shedding } 0{,}58,\\ \\text{None } 1 - 0{,}58 = 0{,}42",
+        "\\text{first fork: Load-shedding } 0{,}58,\\ \\text{No load-shedding } 1 - 0{,}58 = 0{,}42",
         "\\text{after Load-shedding: Gas } 0{,}72,\\ \\text{No gas } 1 - 0{,}72 = 0{,}28",
-        "\\text{after None: Gas } 0{,}6,\\ \\text{No gas } 1 - 0{,}6 = 0{,}4"
+        "\\text{after No load-shedding: Gas } 0{,}6,\\ \\text{No gas } 1 - 0{,}6 = 0{,}4"
        ],
-       "memo_svg": "628fef783185c2a9",
+       "memo_svg": "74bfd703f759a48f",
        "suffix": "1"
       },
       {
@@ -66325,7 +66325,7 @@
        "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
        "marks": 3,
        "memo_steps": [
-        "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{None; No gas})",
+        "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{No load-shedding; No gas})",
         "= 0{,}58 \\times 0{,}28 + 0{,}42 \\times 0{,}4",
         "= 0{,}1624 + 0{,}168 = 0{,}3304"
        ],
@@ -66346,9 +66346,9 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{after None: Gas } 0{,}6,\\ \\text{No gas } 1 - 0{,}6 = 0{,}4"
+        "\\text{after No load-shedding: Gas } 0{,}6,\\ \\text{No gas } 1 - 0{,}6 = 0{,}4"
        ],
-       "memo_svg": "628fef783185c2a9",
+       "memo_svg": "74bfd703f759a48f",
        "suffix": "1"
       },
       {
@@ -67192,11 +67192,11 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{first fork: Load-shedding } 0{,}87,\\ \\text{None } 1 - 0{,}87 = 0{,}13",
+        "\\text{first fork: Load-shedding } 0{,}87,\\ \\text{No load-shedding } 1 - 0{,}87 = 0{,}13",
         "\\text{after Load-shedding: Gas } 0{,}06,\\ \\text{No gas } 1 - 0{,}06 = 0{,}94",
-        "\\text{after None: Gas } 0{,}67,\\ \\text{No gas } 1 - 0{,}67 = 0{,}33"
+        "\\text{after No load-shedding: Gas } 0{,}67,\\ \\text{No gas } 1 - 0{,}67 = 0{,}33"
        ],
-       "memo_svg": "d608322a6c833e63",
+       "memo_svg": "c2e6fbbf9733a4b8",
        "suffix": "1"
       },
       {
@@ -67205,7 +67205,7 @@
        "instruction": "Calculate the probability that a family cooks on its gas stove.",
        "marks": 3,
        "memo_steps": [
-        "P(\\text{Gas}) = P(\\text{Load-shedding; Gas}) + P(\\text{None; Gas})",
+        "P(\\text{Gas}) = P(\\text{Load-shedding; Gas}) + P(\\text{No load-shedding; Gas})",
         "= 0{,}87 \\times 0{,}06 + 0{,}13 \\times 0{,}67",
         "= 0{,}0522 + 0{,}0871 = 0{,}1393"
        ],
@@ -67226,9 +67226,9 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{after None: Gas } 0{,}67,\\ \\text{No gas } 1 - 0{,}67 = 0{,}33"
+        "\\text{after No load-shedding: Gas } 0{,}67,\\ \\text{No gas } 1 - 0{,}67 = 0{,}33"
        ],
-       "memo_svg": "d608322a6c833e63",
+       "memo_svg": "c2e6fbbf9733a4b8",
        "suffix": "1"
       },
       {
@@ -68732,11 +68732,11 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{first fork: Load-shedding } 0{,}8,\\ \\text{None } 1 - 0{,}8 = 0{,}2",
+        "\\text{first fork: Load-shedding } 0{,}8,\\ \\text{No load-shedding } 1 - 0{,}8 = 0{,}2",
         "\\text{after Load-shedding: Gas } 0{,}33,\\ \\text{No gas } 1 - 0{,}33 = 0{,}67",
-        "\\text{after None: Gas } 0{,}95,\\ \\text{No gas } 1 - 0{,}95 = 0{,}05"
+        "\\text{after No load-shedding: Gas } 0{,}95,\\ \\text{No gas } 1 - 0{,}95 = 0{,}05"
        ],
-       "memo_svg": "468ee5e0ff7ff5b0",
+       "memo_svg": "e5d721b9697b9e37",
        "suffix": "1"
       },
       {
@@ -68745,7 +68745,7 @@
        "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
        "marks": 3,
        "memo_steps": [
-        "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{None; No gas})",
+        "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{No load-shedding; No gas})",
         "= 0{,}8 \\times 0{,}67 + 0{,}2 \\times 0{,}05",
         "= 0{,}536 + 0{,}01 = 0{,}546"
        ],
@@ -68766,9 +68766,9 @@
        "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
        "marks": 3,
        "memo_steps": [
-        "\\text{after None: Gas } 0{,}95,\\ \\text{No gas } 1 - 0{,}95 = 0{,}05"
+        "\\text{after No load-shedding: Gas } 0{,}95,\\ \\text{No gas } 1 - 0{,}95 = 0{,}05"
        ],
-       "memo_svg": "468ee5e0ff7ff5b0",
+       "memo_svg": "e5d721b9697b9e37",
        "suffix": "1"
       },
       {
