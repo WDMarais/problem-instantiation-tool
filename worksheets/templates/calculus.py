@@ -927,12 +927,21 @@ def _it_turning_points(p: dict) -> PartText:
         [
             rf"f'(x) = {sympy.latex(p['f1'])} = 0",
             rf"{sympy.latex(monic)} = 0",
-            rf"(x {_signed(-t1)})(x {_signed(-t2)}) = 0",
+            rf"{_it_factors(t1, t2)} = 0",
             rf"x = {t1} \text{{ or }} x = {t2}",
             rf"f({t1}) = {y1},\quad f({t2}) = {y2}",
             rf"({t1};\ {y1}) \text{{ and }} ({t2};\ {y2})",
         ],
     )
+
+
+def _it_factors(t1: int, t2: int) -> str:
+    """(x − t1)(x − t2), with a root at 0 written as the factor x, first:
+    x(x − 2), not (x + 0)(x − 2)."""
+    if 0 in (t1, t2):
+        other = t2 if t1 == 0 else t1
+        return rf"x(x {_signed(-other)})"
+    return rf"(x {_signed(-t1)})(x {_signed(-t2)})"
 
 
 def _it_landmarks(p: dict) -> tuple[int, int, int]:
