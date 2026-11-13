@@ -735,9 +735,9 @@ def _line_gap_all(p: dict) -> PartText:
 def _gap_event(p: dict) -> str:
     k, pair, noun = p["k"], p["pair"], p["noun"]
     if k == 0:
-        return f"the {pair} {noun} will be next to each other"
+        return f"the {pair} will be next to each other"
     others = p["one"] if k == 1 else noun
-    return f"there will be exactly {k} {others} between the {pair} {noun}"
+    return f"there will be exactly {k} {others} between the {pair}"
 
 
 def _positions(count: int) -> str:

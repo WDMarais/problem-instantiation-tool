@@ -175480,7 +175480,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "5/66",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 5,
      "setting": "line up randomly side by side at the start",
      "total": "479001600"
@@ -175573,7 +175573,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "2/21",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 2,
      "setting": "stand randomly in a line, one behind the other",
      "total": "5040"
@@ -175666,7 +175666,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "1/5",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 9,
      "setting": "line up randomly side by side at the start",
      "total": "3628800"
@@ -175759,7 +175759,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "1/36",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 1,
      "setting": "line up randomly side by side at the start",
      "total": "362880"
@@ -175852,7 +175852,7 @@
      "noun": "friends",
      "one": "friend",
      "p_gap": "1/9",
-     "pair": "2 oldest",
+     "pair": "2 oldest friends",
      "positions": 4,
      "setting": "sit randomly in a row of seats at a concert",
      "total": "362880"
@@ -175895,7 +175895,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 2 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 2 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "\\text{the pair and the 2 between them fill } 4 \\text{ places}",
@@ -175928,7 +175928,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 2 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 2 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "P(E) = \\dfrac{7\\,200}{8!} = \\dfrac{5}{28}"
@@ -175988,7 +175988,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
@@ -176021,7 +176021,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "P(E) = \\dfrac{48}{6!} = \\dfrac{1}{15}"
@@ -176131,7 +176131,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "2/7",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 6,
      "setting": "stand randomly in a line, one behind the other",
      "total": "5040"
@@ -176224,7 +176224,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "1/7",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 4,
      "setting": "line up randomly side by side at the start",
      "total": "40320"
@@ -176317,7 +176317,7 @@
      "noun": "friends",
      "one": "friend",
      "p_gap": "1/15",
-     "pair": "2 oldest",
+     "pair": "2 oldest friends",
      "positions": 3,
      "setting": "sit randomly in a row of seats at a concert",
      "total": "3628800"
@@ -176410,7 +176410,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "2/7",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 6,
      "setting": "line up randomly side by side at the start",
      "total": "5040"
@@ -176503,7 +176503,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "2/11",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 10,
      "setting": "stand randomly in a line, one behind the other",
      "total": "39916800"
@@ -176596,7 +176596,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "1/6",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 11,
      "setting": "stand randomly in a line, one behind the other",
      "total": "479001600"
@@ -176689,7 +176689,7 @@
      "noun": "friends",
      "one": "friend",
      "p_gap": "8/55",
-     "pair": "2 oldest",
+     "pair": "2 oldest friends",
      "positions": 8,
      "setting": "sit randomly in a row of seats at a concert",
      "total": "39916800"
@@ -176782,7 +176782,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "1/7",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 3,
      "setting": "line up randomly side by side at the start",
      "total": "5040"
@@ -176875,7 +176875,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "5/21",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 5,
      "setting": "stand randomly in a line, one behind the other",
      "total": "5040"
@@ -176968,7 +176968,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "7/66",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 7,
      "setting": "stand randomly in a line, one behind the other",
      "total": "479001600"
@@ -177011,7 +177011,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 6 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 6 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "\\text{the pair and the 6 between them fill } 8 \\text{ places}",
@@ -177044,7 +177044,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 6 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 6 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "P(E) = \\dfrac{2\\,903\\,040}{11!} = \\dfrac{4}{55}"
@@ -177104,7 +177104,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that the 2 captains players will be next to each other.",
+       "instruction": "Calculate the probability that the 2 captains will be next to each other.",
        "marks": 4,
        "memo_steps": [
         "\\text{the pair side by side fill } 2 \\text{ places}",
@@ -177137,7 +177137,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that the 2 captains players will be next to each other.",
+       "instruction": "Calculate the probability that the 2 captains will be next to each other.",
        "marks": 4,
        "memo_steps": [
         "P(E) = \\dfrac{80\\,640}{9!} = \\dfrac{2}{9}"
@@ -177197,7 +177197,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 3 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 3 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "\\text{the pair and the 3 between them fill } 5 \\text{ places}",
@@ -177230,7 +177230,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 3 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 3 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "P(E) = \\dfrac{5\\,080\\,320}{11!} = \\dfrac{7}{55}"
@@ -177340,7 +177340,7 @@
      "noun": "friends",
      "one": "friend",
      "p_gap": "3/55",
-     "pair": "2 oldest",
+     "pair": "2 oldest friends",
      "positions": 3,
      "setting": "sit randomly in a row of seats at a concert",
      "total": "39916800"
@@ -177383,7 +177383,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 1 player between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 1 player between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "\\text{the pair and the 1 between them fill } 3 \\text{ places}",
@@ -177416,7 +177416,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 1 player between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 1 player between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "P(E) = \\dfrac{192}{6!} = \\dfrac{4}{15}"
@@ -177526,7 +177526,7 @@
      "noun": "friends",
      "one": "friend",
      "p_gap": "8/45",
-     "pair": "2 oldest",
+     "pair": "2 oldest friends",
      "positions": 8,
      "setting": "sit randomly in a row of seats at a concert",
      "total": "3628800"
@@ -177569,7 +177569,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
@@ -177602,7 +177602,7 @@
       {
        "auto_marks": 1,
        "display_math": "",
-       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains players.",
+       "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
        "marks": 4,
        "memo_steps": [
         "P(E) = \\dfrac{480}{7!} = \\dfrac{2}{21}"
@@ -177712,7 +177712,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "4/21",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 4,
      "setting": "stand randomly in a line, one behind the other",
      "total": "5040"
@@ -177805,7 +177805,7 @@
      "noun": "friends",
      "one": "friend",
      "p_gap": "1/9",
-     "pair": "2 oldest",
+     "pair": "2 oldest friends",
      "positions": 5,
      "setting": "sit randomly in a row of seats at a concert",
      "total": "3628800"
@@ -177898,7 +177898,7 @@
      "noun": "learners",
      "one": "learner",
      "p_gap": "1/33",
-     "pair": "2 youngest",
+     "pair": "2 youngest learners",
      "positions": 2,
      "setting": "stand randomly in a line, one behind the other",
      "total": "479001600"
@@ -177991,7 +177991,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "3/14",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 6,
      "setting": "line up randomly side by side at the start",
      "total": "40320"
@@ -178084,7 +178084,7 @@
      "noun": "runners",
      "one": "runner",
      "p_gap": "4/21",
-     "pair": "2 fastest",
+     "pair": "2 fastest runners",
      "positions": 4,
      "setting": "line up randomly side by side at the start",
      "total": "5040"
@@ -178177,7 +178177,7 @@
      "noun": "friends",
      "one": "friend",
      "p_gap": "1/12",
-     "pair": "2 oldest",
+     "pair": "2 oldest friends",
      "positions": 3,
      "setting": "sit randomly in a row of seats at a concert",
      "total": "362880"
