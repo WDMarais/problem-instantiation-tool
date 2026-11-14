@@ -16,11 +16,15 @@ margins; the page's area is their product, expanded (the show-that, whose result
 printed). Then A′, its zeros, and the positive one.
 
 **The draw.** Each margin is 1 to 6 cm (the source's 4 and 3 sit inside), AD
-across or down, and the least area at a whole number of cm, x = 5 to 40: the draw
-picks the margins and x and sets P = v·x²/h, keeping only a whole P from 100 to
-2 000 cm² (the source: 3·24²/4 = 432). A(x) is 2v·x + 2hP/x + const with both
-coefficients positive, so its one stationary point on x > 0 is the minimum.
-Equal margins (a = b) stay at their natural rate.
+across or down, P a whole number of cm² from 100 to 2 000, and the least area at
+x = 5 to 40 cm. Half the draws put it at a whole number of cm, as the source does:
+the draw picks the margins and x and sets P = v·x²/h, keeping a whole P (the
+source: 3·24²/4 = 432). The other half pick the margins and P and keep only an x
+that is not whole: x² = hP/v is then a fraction or a non-square, and x is given
+to one decimal place, as a measured length would be (the user's call, 2026-11-14:
+a decimal, not a surd form). A(x) is 2v·x + 2hP/x + const with both coefficients
+positive, so its one stationary point on x > 0 is the minimum. Equal margins
+(a = b) stay at their natural rate.
 
 Engine-graded: the other side P/x (1 of 3 on the show-that, as the memo's first
 mark), A′(x) and x (2 of 3 on the minimise part). The product, its expansion and
@@ -29,6 +33,7 @@ setting A′(x) = 0 are hand-marked.
 
 from __future__ import annotations
 
+import math
 import random
 from collections import defaultdict
 
@@ -114,19 +119,39 @@ def _draws() -> list[tuple[int, int, int]]:
 DRAWS = _draws()
 
 
+def is_whole(h: int, v: int, area: int) -> bool:
+    """Is the least-area x = √(hP/v) a whole number of cm?"""
+    square, rem = divmod(h * area, v)
+    return rem == 0 and math.isqrt(square) ** 2 == square
+
+
+def _uneven(rng: random.Random) -> tuple[int, int, int]:
+    """(h, v, P): a whole P whose least-area x is not whole, within XS."""
+    lo, hi = XS[0] ** 2, XS[-1] ** 2
+    while True:
+        h, v = rng.choice(MARGINS), rng.choice(MARGINS)
+        area = rng.randint(*AREAS)
+        if lo <= sympy.Rational(h * area, v) <= hi and not is_whole(h, v, area):
+            return h, v, area
+
+
 def _gen(rng: random.Random) -> dict:
-    h, v, x = rng.choice(DRAWS)
+    if rng.random() < 0.5:
+        h, v, x = rng.choice(DRAWS)
+        area = v * x * x // h
+    else:
+        h, v, area = _uneven(rng)
     direction = rng.choice(DIRECTIONS)
     a, b = (h, v) if direction == "across" else (v, h)
-    drawn = {"area": v * x * x // h, "a": a, "b": b, "direction": direction}
+    drawn = {"area": area, "a": a, "b": b, "direction": direction}
     blank = ProblemModel(
         "poster_margins", _givens(drawn), _asks(defaultdict(lambda: None))
     )
     return {**drawn, **replay(blank, OPS)}
 
 
-def _step(kind: str, key: str, part: str) -> dict:
-    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, **extra) -> dict:
+    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part} | extra
 
 
 poster_margins = Problem(
@@ -138,7 +163,8 @@ poster_margins = Problem(
     verifier_spec=[
         _step("symbolic_equality", "other", "show"),
         _step("symbolic_equality", "derivative", "minimise"),
-        _step("numeric_equality", "best_x", "minimise"),
+        # x to one decimal place, when it is not whole
+        _step("numeric_equality", "best_x", "minimise", tolerance=0.05),
     ],
     corpus_anchor=CorpusAnchor(paper="2023 Nov P1", question="9", marks=6),
 )
