@@ -14,6 +14,7 @@ from content.problems.factorise_skills import (
     factorise_enumerate,
     factorise_sign_case,
 )
+from content.problems.factorised_roots import factorised_roots
 from content.problems.linear_equation import problem as linear_add_pos_problem
 from content.problems.linear_equations import (
     linear_double_inequality,
@@ -40,6 +41,7 @@ from content.problems.zero_product_rule import (
     zero_product_standard,
 )
 from content.steps.simultaneous import letters
+from content.steps.zero_product import factor
 from worksheets.cards import (
     ProblemCard,
 )
@@ -802,4 +804,46 @@ def template_reciprocal_simultaneous(params: dict, detail: str = "full") -> Prob
         instruction="Solve for $x$ and $y$ simultaneously:",
         display_math=display,
         worked_steps=steps if detail == "full" else steps[-2:],
+    )
+
+
+@registers(factorised_roots)
+def template_factorised_roots(params: dict, detail: str = "full") -> ProblemCard:
+    """k·(x − m)(x − n) = 0, already factorised (2024 Nov P1 1.1.1): each factor
+    set to 0 (k cannot be), then the roots (see
+    ``content/problems/factorised_roots.py``)."""
+    k = params["k"]
+    first, second = (factor(params[key]) for key in ("m", "n"))
+    lead = {1: "", -1: "-"}.get(k, str(k))
+
+    # x on its own, every other factor bracketed: x(x - 3), (x - 2)(x + 5);
+    # a factor twice is squared: x^2, (x - 4)^2
+    def bare(f):
+        return sympy.latex(f) if f == factor(0) else f"({sympy.latex(f)})"
+
+    equal = first == second
+    product = f"{bare(first)}^2" if equal else bare(first) + bare(second)
+    steps = []
+    if k != 1:
+        rest = "the squared factor is" if equal else "one of the other factors is"
+        steps.append(rf"{k} \neq 0\text{{, so {rest} }} 0")
+    if equal:
+        if first != factor(0):
+            steps.append(rf"{sympy.latex(first)} = 0")
+        steps.append(
+            rf"x = {params['first_root']}\quad \text{{(equal roots: one value)}}"
+        )
+    else:
+        steps.append(
+            rf"{sympy.latex(first)} = 0 \;\text{{ or }}\; {sympy.latex(second)} = 0"
+        )
+        # in the order of their factors, as the student reads them off
+        steps.append(
+            rf"x = {params['first_root']} \;\text{{ or }}\; "
+            rf"x = {params['second_root']}"
+        )
+    return ProblemCard(
+        instruction="Solve for $x$:",
+        display_math=f"{lead}{product} = 0",
+        worked_steps=steps if detail == "full" else steps[-1:],
     )
