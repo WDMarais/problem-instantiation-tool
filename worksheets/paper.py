@@ -2480,17 +2480,16 @@ _NOV2023_P1 = PaperSpec(
             auto_marks=3,
             display="rearrange",
         ),
-        # STAND-IN (given): the source's partner equation is 1/x + 1/y = c, which
-        # clears to a second-degree equation with an xy term; the conic card prints
-        # one with xy and y² terms already cleared. Same chain after the clearing,
-        # which is the step not asked. The 5th mark is isolate-and-substitute.
+        # Question 1.2 whole — reciprocal_simultaneous, built for it: a line and
+        # p/x + q/y = k, cleared by xy to a quadratic. The x-values and y-values are
+        # engine-graded; isolating, substituting and the standard form are
+        # hand-marked.
         PaperSlot(
             "1.2",
             5,
             "nonlinear simultaneous equations",
-            problem_id="nonlinear_simultaneous_conic",
-            auto_marks=4,
-            stand_in="given",
+            problem_id="reciprocal_simultaneous",
+            auto_marks=2,
         ),
         # Question 1.3 whole — exponential_equation_two_unknowns, built for it: two
         # sides on two primes, each factored to a bracket that is a power of the
