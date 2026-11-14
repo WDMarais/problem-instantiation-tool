@@ -67,6 +67,19 @@ def test_the_newer_memos_print_their_steps_values():
     assert line.endswith(r"= 63.44^\circ") and "116.57^\\circ - 53.13" in line
 
 
+def test_a_surd_that_does_not_simplify_is_not_restated():
+    # (0; 0) to (1; 3): √10 is the answer, not "√10 = √10"
+    assert memo.length_memo("PQ", (0, 0), (1, 3)).endswith(r"(0 - 3)^2} = \sqrt{10}")
+    assert memo.length_memo("PQ", (0, 0), (3, 4)).endswith(r"\sqrt{25} = 5")
+
+
+def test_a_whole_angle_prints_whole():
+    assert memo.inclination_memo(1)[-1].endswith(r"= 45^\circ")
+    assert memo.inclination_memo(-1)[-1].endswith(r"180^\circ - 45^\circ = 135^\circ")
+    line = memo.acute_between_memo("x", ("a", 45.0), ("b", 135.0))
+    assert line.endswith(r"135^\circ - 45^\circ = 90^\circ")
+
+
 def test_acute_between_folds_an_obtuse_difference():
     assert lines.acute_between(170.0, 20.0) == 30.0
     assert lines.acute_between(20.0, 110.0) == 90.0

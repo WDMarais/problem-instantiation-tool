@@ -817,7 +817,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(22 - 19)^2 + (10 - 8)^2} = \\sqrt{13} = \\sqrt{13}",
+        "DB = \\sqrt{(22 - 19)^2 + (10 - 8)^2} = \\sqrt{13}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{13}}{5 \\sqrt{13}} = \\frac{1}{5}"
        ],
        "suffix": "5"
@@ -1068,7 +1068,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(16 - 14)^2 + (-4 - (-3))^2} = \\sqrt{5} = \\sqrt{5}",
+        "DB = \\sqrt{(16 - 14)^2 + (-4 - (-3))^2} = \\sqrt{5}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{5}}{4 \\sqrt{5}} = \\frac{1}{4}"
        ],
        "suffix": "5"
@@ -1318,7 +1318,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(9 - 7)^2 + (-4 - (-3))^2} = \\sqrt{5} = \\sqrt{5}",
+        "DB = \\sqrt{(9 - 7)^2 + (-4 - (-3))^2} = \\sqrt{5}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{5}}{4 \\sqrt{5}} = \\frac{1}{4}"
        ],
        "suffix": "5"
@@ -1568,7 +1568,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(-15 - (-13))^2 + (15 - 12)^2} = \\sqrt{13} = \\sqrt{13}",
+        "DB = \\sqrt{(-15 - (-13))^2 + (15 - 12)^2} = \\sqrt{13}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{13}}{5 \\sqrt{13}} = \\frac{1}{5}"
        ],
        "suffix": "5"
@@ -2321,7 +2321,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(2 - 3)^2 + (4 - 3)^2} = \\sqrt{2} = \\sqrt{2}",
+        "DB = \\sqrt{(2 - 3)^2 + (4 - 3)^2} = \\sqrt{2}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{2}}{4 \\sqrt{2}} = \\frac{1}{4}"
        ],
        "suffix": "5"
@@ -2822,7 +2822,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(-22 - (-19))^2 + (10 - 8)^2} = \\sqrt{13} = \\sqrt{13}",
+        "DB = \\sqrt{(-22 - (-19))^2 + (10 - 8)^2} = \\sqrt{13}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{13}}{5 \\sqrt{13}} = \\frac{1}{5}"
        ],
        "suffix": "5"
@@ -3323,7 +3323,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(4 - 2)^2 + (-4 - (-3))^2} = \\sqrt{5} = \\sqrt{5}",
+        "DB = \\sqrt{(4 - 2)^2 + (-4 - (-3))^2} = \\sqrt{5}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{5}}{4 \\sqrt{5}} = \\frac{1}{4}"
        ],
        "suffix": "5"
@@ -4325,7 +4325,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(-1 - 1)^2 + (15 - 10)^2} = \\sqrt{29} = \\sqrt{29}",
+        "DB = \\sqrt{(-1 - 1)^2 + (15 - 10)^2} = \\sqrt{29}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{29}}{3 \\sqrt{29}} = \\frac{1}{3}"
        ],
        "suffix": "5"
@@ -4576,7 +4576,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(1 - 3)^2 + (10 - 5)^2} = \\sqrt{29} = \\sqrt{29}",
+        "DB = \\sqrt{(1 - 3)^2 + (10 - 5)^2} = \\sqrt{29}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{29}}{2 \\sqrt{29}} = \\frac{1}{2}"
        ],
        "suffix": "5"
@@ -5078,7 +5078,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(4 - 5)^2 + (-8 - (-6))^2} = \\sqrt{5} = \\sqrt{5}",
+        "DB = \\sqrt{(4 - 5)^2 + (-8 - (-6))^2} = \\sqrt{5}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{5}}{4 \\sqrt{5}} = \\frac{1}{4}"
        ],
        "suffix": "5"
@@ -5329,7 +5329,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(10 - 5)^2 + (-9 - (-6))^2} = \\sqrt{34} = \\sqrt{34}",
+        "DB = \\sqrt{(10 - 5)^2 + (-9 - (-6))^2} = \\sqrt{34}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{34}}{3 \\sqrt{34}} = \\frac{1}{3}"
        ],
        "suffix": "5"
@@ -5829,7 +5829,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(-11 - (-9))^2 + (-15 - (-12))^2} = \\sqrt{13} = \\sqrt{13}",
+        "DB = \\sqrt{(-11 - (-9))^2 + (-15 - (-12))^2} = \\sqrt{13}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{13}}{5 \\sqrt{13}} = \\frac{1}{5}"
        ],
        "suffix": "5"
@@ -6079,7 +6079,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(-13 - (-10))^2 + (8 - 6)^2} = \\sqrt{13} = \\sqrt{13}",
+        "DB = \\sqrt{(-13 - (-10))^2 + (8 - 6)^2} = \\sqrt{13}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{13}}{4 \\sqrt{13}} = \\frac{1}{4}"
        ],
        "suffix": "5"
@@ -6830,7 +6830,7 @@
        "instruction": "Calculate the value of $\\dfrac{DB}{DC}$.",
        "marks": 2,
        "memo_steps": [
-        "DB = \\sqrt{(9 - 7)^2 + (-3 - (-2))^2} = \\sqrt{5} = \\sqrt{5}",
+        "DB = \\sqrt{(9 - 7)^2 + (-3 - (-2))^2} = \\sqrt{5}",
         "\\frac{DB}{DC} = \\frac{\\sqrt{5}}{3 \\sqrt{5}} = \\frac{1}{3}"
        ],
        "suffix": "5"
@@ -32610,7 +32610,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-8 + 0}{2};\\ \\frac{2 + 11}{2}\\right) = (-4;\\ \\frac{13}{2})",
-        "AC = \\sqrt{(-8 - 0)^2 + (2 - 11)^2} = \\sqrt{145} = \\sqrt{145}",
+        "AC = \\sqrt{(-8 - 0)^2 + (2 - 11)^2} = \\sqrt{145}",
         "(x + 4)^2 + (y - \\frac{13}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{145}{4}",
         "x^2 + 8x + y^2 - 13y + 22 = 0",
         "x^2 + 8x + y^2 - 13y + 22 = x^2 + 6x + y^2 - 12y + 20",
@@ -32911,7 +32911,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{6 + 0}{2};\\ \\frac{2 + 3}{2}\\right) = (3;\\ \\frac{5}{2})",
-        "AC = \\sqrt{(6 - 0)^2 + (2 - 3)^2} = \\sqrt{37} = \\sqrt{37}",
+        "AC = \\sqrt{(6 - 0)^2 + (2 - 3)^2} = \\sqrt{37}",
         "(x - 3)^2 + (y - \\frac{5}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{37}{4}",
         "x^2 - 6x + y^2 - 5y + 6 = 0",
         "x^2 - 6x + y^2 - 5y + 6 = x^2 - 2x + y^2 - 8y - 8",
@@ -33212,7 +33212,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-5 + (-6)}{2};\\ \\frac{-2 + 4}{2}\\right) = (- \\frac{11}{2};\\ 1)",
-        "AC = \\sqrt{(-5 - (-6))^2 + (-2 - 4)^2} = \\sqrt{37} = \\sqrt{37}",
+        "AC = \\sqrt{(-5 - (-6))^2 + (-2 - 4)^2} = \\sqrt{37}",
         "(x + \\frac{11}{2})^2 + (y - 1)^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{37}{4}",
         "x^2 + 11x + y^2 - 2y + 22 = 0",
         "x^2 + 11x + y^2 - 2y + 22 = x^2 + 4x + y^2 - 4y - 17",
@@ -33513,7 +33513,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-7 + (-1)}{2};\\ \\frac{1 + (-6)}{2}\\right) = (-4;\\ - \\frac{5}{2})",
-        "AC = \\sqrt{(-7 - (-1))^2 + (1 - (-6))^2} = \\sqrt{85} = \\sqrt{85}",
+        "AC = \\sqrt{(-7 - (-1))^2 + (1 - (-6))^2} = \\sqrt{85}",
         "(x + 4)^2 + (y + \\frac{5}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{85}{4}",
         "x^2 + 8x + y^2 + 5y + 1 = 0",
         "x^2 + 8x + y^2 + 5y + 1 = x^2 + 8x + y^2 + 8y + 7",
@@ -33814,7 +33814,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-3 + (-8)}{2};\\ \\frac{8 + 11}{2}\\right) = (- \\frac{11}{2};\\ \\frac{19}{2})",
-        "AC = \\sqrt{(-3 - (-8))^2 + (8 - 11)^2} = \\sqrt{34} = \\sqrt{34}",
+        "AC = \\sqrt{(-3 - (-8))^2 + (8 - 11)^2} = \\sqrt{34}",
         "(x + \\frac{11}{2})^2 + (y - \\frac{19}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{17}{2}",
         "x^2 + 11x + y^2 - 19y + 112 = 0",
         "x^2 + 11x + y^2 - 19y + 112 = x^2 + 8x + y^2 - 12y + 27",
@@ -35018,7 +35018,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-18 + 20}{2};\\ \\frac{18 + 11}{2}\\right) = (1;\\ \\frac{29}{2})",
-        "AC = \\sqrt{(-18 - 20)^2 + (18 - 11)^2} = \\sqrt{1493} = \\sqrt{1493}",
+        "AC = \\sqrt{(-18 - 20)^2 + (18 - 11)^2} = \\sqrt{1493}",
         "(x - 1)^2 + (y - \\frac{29}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{1493}{4}",
         "x^2 - 2x + y^2 - 29y - 162 = 0",
         "x^2 - 2x + y^2 - 29y - 162 = x^2 - 12x + y^2 - 8y - 573",
@@ -35319,7 +35319,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{16 + 6}{2};\\ \\frac{7 + 16}{2}\\right) = (11;\\ \\frac{23}{2})",
-        "AC = \\sqrt{(16 - 6)^2 + (7 - 16)^2} = \\sqrt{181} = \\sqrt{181}",
+        "AC = \\sqrt{(16 - 6)^2 + (7 - 16)^2} = \\sqrt{181}",
         "(x - 11)^2 + (y - \\frac{23}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{181}{4}",
         "x^2 - 22x + y^2 - 23y + 208 = 0",
         "x^2 - 22x + y^2 - 23y + 208 = x^2 + 8x + y^2 + 4y - 605",
@@ -35921,7 +35921,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{19 + 8}{2};\\ \\frac{-8 + 8}{2}\\right) = (\\frac{27}{2};\\ 0)",
-        "AC = \\sqrt{(19 - 8)^2 + (-8 - 8)^2} = \\sqrt{377} = \\sqrt{377}",
+        "AC = \\sqrt{(19 - 8)^2 + (-8 - 8)^2} = \\sqrt{377}",
         "(x - \\frac{27}{2})^2 + y^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{377}{4}",
         "x^2 - 27x + y^2 + 88 = 0",
         "x^2 - 27x + y^2 + 88 = x^2 - 10x + y^2 - 12y - 164",
@@ -36824,7 +36824,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-1 + 1}{2};\\ \\frac{-9 + (-6)}{2}\\right) = (0;\\ - \\frac{15}{2})",
-        "AC = \\sqrt{(-1 - 1)^2 + (-9 - (-6))^2} = \\sqrt{13} = \\sqrt{13}",
+        "AC = \\sqrt{(-1 - 1)^2 + (-9 - (-6))^2} = \\sqrt{13}",
         "x^2 + (y + \\frac{15}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{13}{4}",
         "x^2 + y^2 + 15y + 53 = 0",
         "x^2 + y^2 + 15y + 53 = x^2 + y^2 + 8y - 9",
@@ -37125,7 +37125,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{5 + 6}{2};\\ \\frac{-4 + 5}{2}\\right) = (\\frac{11}{2};\\ \\frac{1}{2})",
-        "AC = \\sqrt{(5 - 6)^2 + (-4 - 5)^2} = \\sqrt{82} = \\sqrt{82}",
+        "AC = \\sqrt{(5 - 6)^2 + (-4 - 5)^2} = \\sqrt{82}",
         "(x - \\frac{11}{2})^2 + (y - \\frac{1}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{41}{2}",
         "x^2 - 11x + y^2 - y + 10 = 0",
         "x^2 - 11x + y^2 - y + 10 = x^2 - 12x + y^2 - 2y + 12",
@@ -37426,7 +37426,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-4 + 7}{2};\\ \\frac{9 + 5}{2}\\right) = (\\frac{3}{2};\\ 7)",
-        "AC = \\sqrt{(-4 - 7)^2 + (9 - 5)^2} = \\sqrt{137} = \\sqrt{137}",
+        "AC = \\sqrt{(-4 - 7)^2 + (9 - 5)^2} = \\sqrt{137}",
         "(x - \\frac{3}{2})^2 + (y - 7)^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{137}{4}",
         "x^2 - 3x + y^2 - 14y + 17 = 0",
         "x^2 - 3x + y^2 - 14y + 17 = x^2 + 2x + y^2 - 4y - 95",
@@ -38028,7 +38028,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-4 + 8}{2};\\ \\frac{-15 + 14}{2}\\right) = (2;\\ - \\frac{1}{2})",
-        "AC = \\sqrt{(-4 - 8)^2 + (-15 - 14)^2} = \\sqrt{985} = \\sqrt{985}",
+        "AC = \\sqrt{(-4 - 8)^2 + (-15 - 14)^2} = \\sqrt{985}",
         "(x - 2)^2 + (y + \\frac{1}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{985}{4}",
         "x^2 - 4x + y^2 + y - 242 = 0",
         "x^2 - 4x + y^2 + y - 242 = x^2 + 8x + y^2 + 2y - 208",
@@ -38329,7 +38329,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{20 + (-21)}{2};\\ \\frac{-12 + (-8)}{2}\\right) = (- \\frac{1}{2};\\ -10)",
-        "AC = \\sqrt{(20 - (-21))^2 + (-12 - (-8))^2} = \\sqrt{1697} = \\sqrt{1697}",
+        "AC = \\sqrt{(20 - (-21))^2 + (-12 - (-8))^2} = \\sqrt{1697}",
         "(x + \\frac{1}{2})^2 + (y + 10)^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{1697}{4}",
         "x^2 + x + y^2 + 20y - 324 = 0",
         "x^2 + x + y^2 + 20y - 324 = x^2 - 2x + y^2 - 2y - 623",
@@ -38931,7 +38931,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{7 + (-6)}{2};\\ \\frac{-2 + (-8)}{2}\\right) = (\\frac{1}{2};\\ -5)",
-        "AC = \\sqrt{(7 - (-6))^2 + (-2 - (-8))^2} = \\sqrt{205} = \\sqrt{205}",
+        "AC = \\sqrt{(7 - (-6))^2 + (-2 - (-8))^2} = \\sqrt{205}",
         "(x - \\frac{1}{2})^2 + (y + 5)^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{205}{4}",
         "x^2 - x + y^2 + 10y - 26 = 0",
         "x^2 - x + y^2 + 10y - 26 = x^2 + 4x + y^2 - 4y - 92",
@@ -39232,7 +39232,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-7 + 1}{2};\\ \\frac{-3 + 6}{2}\\right) = (-3;\\ \\frac{3}{2})",
-        "AC = \\sqrt{(-7 - 1)^2 + (-3 - 6)^2} = \\sqrt{145} = \\sqrt{145}",
+        "AC = \\sqrt{(-7 - 1)^2 + (-3 - 6)^2} = \\sqrt{145}",
         "(x + 3)^2 + (y - \\frac{3}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{145}{4}",
         "x^2 + 6x + y^2 - 3y - 25 = 0",
         "x^2 + 6x + y^2 - 3y - 25 = x^2 - 6x + y^2 - 2y - 90",
@@ -39834,7 +39834,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{-8 + (-23)}{2};\\ \\frac{-12 + 16}{2}\\right) = (- \\frac{31}{2};\\ 2)",
-        "AC = \\sqrt{(-8 - (-23))^2 + (-12 - 16)^2} = \\sqrt{1009} = \\sqrt{1009}",
+        "AC = \\sqrt{(-8 - (-23))^2 + (-12 - 16)^2} = \\sqrt{1009}",
         "(x + \\frac{31}{2})^2 + (y - 2)^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{1009}{4}",
         "x^2 + 31x + y^2 - 4y - 8 = 0",
         "x^2 + 31x + y^2 - 4y - 8 = x^2 - 2x + y^2 - 624",
@@ -40737,7 +40737,7 @@
        "marks": 6,
        "memo_steps": [
         "N = \\left(\\frac{2 + (-5)}{2};\\ \\frac{2 + 5}{2}\\right) = (- \\frac{3}{2};\\ \\frac{7}{2})",
-        "AC = \\sqrt{(2 - (-5))^2 + (2 - 5)^2} = \\sqrt{58} = \\sqrt{58}",
+        "AC = \\sqrt{(2 - (-5))^2 + (2 - 5)^2} = \\sqrt{58}",
         "(x + \\frac{3}{2})^2 + (y - \\frac{7}{2})^2 = \\left(\\frac{AC}{2}\\right)^2 = \\frac{29}{2}",
         "x^2 + 3x + y^2 - 7y = 0",
         "x^2 + 3x + y^2 - 7y = x^2 + 4x + y^2 - 4y - 17",
@@ -47216,7 +47216,7 @@
         "m_{RL} = \\frac{4 - 1}{-1 - 4} = - \\frac{3}{5}",
         "\\tan\\beta = m_{RL} = - \\frac{3}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{5}) = 180^\\circ - 30.96^\\circ = 149.04^\\circ",
-        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149.04^\\circ - 14.04^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149.04^\\circ - 14.04^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -47287,7 +47287,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149.04^\\circ - 14.04^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 149.04^\\circ - 14.04^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -47485,7 +47485,7 @@
         "m_{RL} = \\frac{1 - 11}{-8 - (-6)} = 5",
         "\\tan\\beta = m_{RL} = 5",
         "\\beta = \\tan^{-1}(5) = 78.69^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 123.69^\\circ - 78.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -47556,7 +47556,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 123.69^\\circ - 78.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -47754,7 +47754,7 @@
         "m_{RL} = \\frac{-1 - (-3)}{-3 - 7} = - \\frac{1}{5}",
         "\\tan\\beta = m_{RL} = - \\frac{1}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11.31^\\circ = 168.69^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -47825,7 +47825,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48023,7 +48023,7 @@
         "m_{RL} = \\frac{-7 - (-2)}{-1 - (-4)} = - \\frac{5}{3}",
         "\\tan\\beta = m_{RL} = - \\frac{5}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59.04^\\circ = 120.96^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 165.96^\\circ - 120.96^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 165.96^\\circ - 120.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48094,7 +48094,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 165.96^\\circ - 120.96^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 165.96^\\circ - 120.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48292,7 +48292,7 @@
         "m_{RL} = \\frac{-8 - 2}{7 - 5} = -5",
         "\\tan\\beta = m_{RL} = -5\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(-5) = 180^\\circ - 78.69^\\circ = 101.31^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 101.31^\\circ - 56.31^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 101.31^\\circ - 56.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48363,7 +48363,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 101.31^\\circ - 56.31^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 101.31^\\circ - 56.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48561,7 +48561,7 @@
         "m_{RL} = \\frac{-2 - (-5)}{1 - 0} = 3",
         "\\tan\\beta = m_{RL} = 3",
         "\\beta = \\tan^{-1}(3) = 71.57^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 116.57^\\circ - 71.57^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 116.57^\\circ - 71.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48632,7 +48632,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 116.57^\\circ - 71.57^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 116.57^\\circ - 71.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48830,7 +48830,7 @@
         "m_{RL} = \\frac{5 - 9}{-5 - (-3)} = 2",
         "\\tan\\beta = m_{RL} = 2",
         "\\beta = \\tan^{-1}(2) = 63.43^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -48901,7 +48901,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49099,7 +49099,7 @@
         "m_{RL} = \\frac{-2 - (-9)}{-6 - (-3)} = - \\frac{7}{3}",
         "\\tan\\beta = m_{RL} = - \\frac{7}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{7}{3}) = 180^\\circ - 66.8^\\circ = 113.2^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 113.2^\\circ - 68.2^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 113.2^\\circ - 68.2^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49170,7 +49170,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 113.2^\\circ - 68.2^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 113.2^\\circ - 68.2^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49368,7 +49368,7 @@
         "m_{RL} = \\frac{-2 - 5}{11 - 6} = - \\frac{7}{5}",
         "\\tan\\beta = m_{RL} = - \\frac{7}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{7}{5}) = 180^\\circ - 54.46^\\circ = 125.54^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 125.54^\\circ - 80.54^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 125.54^\\circ - 80.54^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49439,7 +49439,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 125.54^\\circ - 80.54^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 125.54^\\circ - 80.54^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49637,7 +49637,7 @@
         "m_{RL} = \\frac{-4 - 1}{-1 - 6} = \\frac{5}{7}",
         "\\tan\\beta = m_{RL} = \\frac{5}{7}",
         "\\beta = \\tan^{-1}(\\frac{5}{7}) = 35.54^\\circ",
-        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170.54^\\circ - 35.54^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170.54^\\circ - 35.54^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49708,7 +49708,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170.54^\\circ - 35.54^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 170.54^\\circ - 35.54^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49906,7 +49906,7 @@
         "m_{RL} = \\frac{-3 - 5}{-8 - (-4)} = 2",
         "\\tan\\beta = m_{RL} = 2",
         "\\beta = \\tan^{-1}(2) = 63.43^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -49977,7 +49977,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 108.43^\\circ - 63.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -50175,7 +50175,7 @@
         "m_{RL} = \\frac{7 - (-4)}{-3 - (-4)} = 11",
         "\\tan\\beta = m_{RL} = 11",
         "\\beta = \\tan^{-1}(11) = 84.81^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 84.81^\\circ - 39.81^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 84.81^\\circ - 39.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -50246,7 +50246,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 84.81^\\circ - 39.81^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 84.81^\\circ - 39.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -50444,7 +50444,7 @@
         "m_{RL} = \\frac{0 - 1}{-9 - 0} = \\frac{1}{9}",
         "\\tan\\beta = m_{RL} = \\frac{1}{9}",
         "\\beta = \\tan^{-1}(\\frac{1}{9}) = 6.34^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 51.34^\\circ - 6.34^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 51.34^\\circ - 6.34^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -50515,7 +50515,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 51.34^\\circ - 6.34^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 51.34^\\circ - 6.34^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -50713,7 +50713,7 @@
         "m_{RL} = \\frac{0 - (-3)}{-6 - (-1)} = - \\frac{3}{5}",
         "\\tan\\beta = m_{RL} = - \\frac{3}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{5}) = 180^\\circ - 30.96^\\circ = 149.04^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 149.04^\\circ - 104.04^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 149.04^\\circ - 104.04^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -50784,7 +50784,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 149.04^\\circ - 104.04^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 149.04^\\circ - 104.04^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -50982,7 +50982,7 @@
         "m_{RL} = \\frac{1 - 5}{-4 - 4} = \\frac{1}{2}",
         "\\tan\\beta = m_{RL} = \\frac{1}{2}",
         "\\beta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -51053,7 +51053,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -51251,7 +51251,7 @@
         "m_{RL} = \\frac{-2 - (-6)}{-2 - 6} = - \\frac{1}{2}",
         "\\tan\\beta = m_{RL} = - \\frac{1}{2}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{2}) = 180^\\circ - 26.57^\\circ = 153.43^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 153.43^\\circ - 108.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -51322,7 +51322,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 153.43^\\circ - 108.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -51520,7 +51520,7 @@
         "m_{RL} = \\frac{0 - 1}{-1 - 2} = \\frac{1}{3}",
         "\\tan\\beta = m_{RL} = \\frac{1}{3}",
         "\\beta = \\tan^{-1}(\\frac{1}{3}) = 18.43^\\circ",
-        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153.43^\\circ - 18.43^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153.43^\\circ - 18.43^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -51591,7 +51591,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153.43^\\circ - 18.43^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 153.43^\\circ - 18.43^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -51789,7 +51789,7 @@
         "m_{RL} = \\frac{1 - (-3)}{1 - (-7)} = \\frac{1}{2}",
         "\\tan\\beta = m_{RL} = \\frac{1}{2}",
         "\\beta = \\tan^{-1}(\\frac{1}{2}) = 26.57^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -51860,7 +51860,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 71.57^\\circ - 26.57^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52058,7 +52058,7 @@
         "m_{RL} = \\frac{-4 - 2}{-3 - (-5)} = -3",
         "\\tan\\beta = m_{RL} = -3\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52129,7 +52129,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52327,7 +52327,7 @@
         "m_{RL} = \\frac{3 - (-2)}{-2 - 1} = - \\frac{5}{3}",
         "\\tan\\beta = m_{RL} = - \\frac{5}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{5}{3}) = 180^\\circ - 59.04^\\circ = 120.96^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 120.96^\\circ - 75.96^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 120.96^\\circ - 75.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52398,7 +52398,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 120.96^\\circ - 75.96^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 120.96^\\circ - 75.96^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52596,7 +52596,7 @@
         "m_{RL} = \\frac{3 - 7}{-4 - 2} = \\frac{2}{3}",
         "\\tan\\beta = m_{RL} = \\frac{2}{3}",
         "\\beta = \\tan^{-1}(\\frac{2}{3}) = 33.69^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 78.69^\\circ - 33.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 78.69^\\circ - 33.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52667,7 +52667,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 78.69^\\circ - 33.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 78.69^\\circ - 33.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52865,7 +52865,7 @@
         "m_{RL} = \\frac{7 - 1}{-7 - (-3)} = - \\frac{3}{2}",
         "\\tan\\beta = m_{RL} = - \\frac{3}{2}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{3}{2}) = 180^\\circ - 56.31^\\circ = 123.69^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 123.69^\\circ - 78.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -52936,7 +52936,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 123.69^\\circ - 78.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 123.69^\\circ - 78.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -53134,7 +53134,7 @@
         "m_{RL} = \\frac{2 - 8}{-1 - (-3)} = -3",
         "\\tan\\beta = m_{RL} = -3\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -53205,7 +53205,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 153.43^\\circ - 108.43^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -53403,7 +53403,7 @@
         "m_{RL} = \\frac{-2 - (-1)}{5 - 0} = - \\frac{1}{5}",
         "\\tan\\beta = m_{RL} = - \\frac{1}{5}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{5}) = 180^\\circ - 11.31^\\circ = 168.69^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -53474,7 +53474,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 168.69^\\circ - 123.69^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -53672,7 +53672,7 @@
         "m_{RL} = \\frac{-1 - (-2)}{-1 - 2} = - \\frac{1}{3}",
         "\\tan\\beta = m_{RL} = - \\frac{1}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{1}{3}) = 180^\\circ - 18.43^\\circ = 161.57^\\circ",
-        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161.57^\\circ - 26.57^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161.57^\\circ - 26.57^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -53743,7 +53743,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161.57^\\circ - 26.57^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\beta - \\alpha = 161.57^\\circ - 26.57^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -53941,7 +53941,7 @@
         "m_{RL} = \\frac{-6 - 5}{8 - 7} = -11",
         "\\tan\\beta = m_{RL} = -11\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(-11) = 180^\\circ - 84.81^\\circ = 95.19^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 95.19^\\circ - 50.19^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 95.19^\\circ - 50.19^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -54012,7 +54012,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 95.19^\\circ - 50.19^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 95.19^\\circ - 50.19^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -54210,7 +54210,7 @@
         "m_{RL} = \\frac{2 - (-9)}{6 - 5} = 11",
         "\\tan\\beta = m_{RL} = 11",
         "\\beta = \\tan^{-1}(11) = 84.81^\\circ",
-        "\\hat{L} = \\alpha - \\beta = 129.81^\\circ - 84.81^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 129.81^\\circ - 84.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -54281,7 +54281,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\alpha - \\beta = 129.81^\\circ - 84.81^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\alpha - \\beta = 129.81^\\circ - 84.81^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -54479,7 +54479,7 @@
         "m_{RL} = \\frac{-4 - (-8)}{-9 - (-3)} = - \\frac{2}{3}",
         "\\tan\\beta = m_{RL} = - \\frac{2}{3}\\quad(m_{RL}<0 \\Rightarrow \\beta\\text{ obtuse})",
         "\\beta = 180^\\circ + \\tan^{-1}(- \\frac{2}{3}) = 180^\\circ - 33.69^\\circ = 146.31^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 146.31^\\circ - 101.31^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 146.31^\\circ - 101.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -54550,7 +54550,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 146.31^\\circ - 101.31^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 146.31^\\circ - 101.31^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -54748,7 +54748,7 @@
         "m_{RL} = \\frac{-5 - 4}{6 - 7} = 9",
         "\\tan\\beta = m_{RL} = 9",
         "\\beta = \\tan^{-1}(9) = 83.66^\\circ",
-        "\\hat{L} = \\beta - \\alpha = 83.66^\\circ - 38.66^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 83.66^\\circ - 38.66^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -54819,7 +54819,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = \\beta - \\alpha = 83.66^\\circ - 38.66^\\circ = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = \\beta - \\alpha = 83.66^\\circ - 38.66^\\circ = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -55017,7 +55017,7 @@
         "m_{RL} = \\frac{-2 - (-1)}{-5 - 2} = \\frac{1}{7}",
         "\\tan\\beta = m_{RL} = \\frac{1}{7}",
         "\\beta = \\tan^{-1}(\\frac{1}{7}) = 8.13^\\circ",
-        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143.13^\\circ - 8.13^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143.13^\\circ - 8.13^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -55088,7 +55088,7 @@
        "instruction": "Calculate the size of $\\hat{L}$.",
        "marks": 5,
        "memo_steps": [
-        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143.13^\\circ - 8.13^\\circ) = 45.0^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
+        "\\hat{L} = 180^\\circ - (\\alpha - \\beta = 143.13^\\circ - 8.13^\\circ) = 45^\\circ\\quad (\\text{ext } \\angle \\text{ of } \\triangle)"
        ],
        "suffix": "5"
       },
@@ -227110,7 +227110,7 @@
         "\\tan\\theta_{AE} = m_{AE} = - \\frac{16}{3}\\quad(m_{AE}<0 \\Rightarrow \\theta_{AE}\\text{ obtuse})",
         "\\theta_{AE} = 180^\\circ + \\tan^{-1}(- \\frac{16}{3}) = 180^\\circ - 79.38^\\circ = 100.62^\\circ",
         "\\tan\\theta_{LF} = m_{LF} = -1\\quad(m_{LF}<0 \\Rightarrow \\theta_{LF}\\text{ obtuse})",
-        "\\theta_{LF} = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45.0^\\circ = 135.0^\\circ",
+        "\\theta_{LF} = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
         "\\hat{AEG} = \\theta_{LF} - \\theta_{AE} = 135.0^\\circ - 100.62^\\circ = 34.38^\\circ"
        ],
        "suffix": "5"
@@ -227830,7 +227830,7 @@
         "\\tan\\theta_{AE} = m_{AE} = 6",
         "\\theta_{AE} = \\tan^{-1}(6) = 80.54^\\circ",
         "\\tan\\theta_{LF} = m_{LF} = 1",
-        "\\theta_{LF} = \\tan^{-1}(1) = 45.0^\\circ",
+        "\\theta_{LF} = \\tan^{-1}(1) = 45^\\circ",
         "\\hat{AEG} = \\theta_{AE} - \\theta_{LF} = 80.54^\\circ - 45.0^\\circ = 35.54^\\circ"
        ],
        "suffix": "5"
@@ -232870,7 +232870,7 @@
         "\\tan\\theta_{AE} = m_{AE} = \\frac{18}{7}",
         "\\theta_{AE} = \\tan^{-1}(\\frac{18}{7}) = 68.75^\\circ",
         "\\tan\\theta_{LF} = m_{LF} = 1",
-        "\\theta_{LF} = \\tan^{-1}(1) = 45.0^\\circ",
+        "\\theta_{LF} = \\tan^{-1}(1) = 45^\\circ",
         "\\hat{AEG} = \\theta_{AE} - \\theta_{LF} = 68.75^\\circ - 45.0^\\circ = 23.75^\\circ"
        ],
        "suffix": "5"
@@ -294700,7 +294700,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{2 - 5}{-2 - 1} = 1",
         "\\tan\\alpha = m_{LN} = 1",
-        "\\alpha = \\tan^{-1}(1) = 45.0^\\circ",
+        "\\alpha = \\tan^{-1}(1) = 45^\\circ",
         "L\\hat{N}S = \\theta - \\alpha = 98.13^\\circ - 45^\\circ = 53.13^\\circ"
        ],
        "suffix": "4"
@@ -296752,7 +296752,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{-4 - (-7)}{0 - (-3)} = 1",
         "\\tan\\alpha = m_{LN} = 1",
-        "\\alpha = \\tan^{-1}(1) = 45.0^\\circ",
+        "\\alpha = \\tan^{-1}(1) = 45^\\circ",
         "\\theta - \\alpha = 171.87^\\circ - 45^\\circ = 126.87^\\circ",
         "L\\hat{N}S = 180^\\circ - 126.87^\\circ = 53.13^\\circ\\quad(\\angle\\text{s on a straight line})"
        ],
@@ -299391,7 +299391,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{2 - 1}{9 - 8} = 1",
         "\\tan\\alpha = m_{LN} = 1",
-        "\\alpha = \\tan^{-1}(1) = 45.0^\\circ",
+        "\\alpha = \\tan^{-1}(1) = 45^\\circ",
         "L\\hat{N}S = \\theta - \\alpha = 120.96^\\circ - 45^\\circ = 75.96^\\circ"
        ],
        "suffix": "4"
@@ -299978,7 +299978,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{1 - 5}{-5 - (-1)} = 1",
         "\\tan\\alpha = m_{LN} = 1",
-        "\\alpha = \\tan^{-1}(1) = 45.0^\\circ",
+        "\\alpha = \\tan^{-1}(1) = 45^\\circ",
         "L\\hat{N}S = \\alpha - \\theta = 45^\\circ - 30.96^\\circ = 14.04^\\circ"
        ],
        "suffix": "4"
@@ -300564,7 +300564,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{7 - 4}{-7 - (-4)} = -1",
         "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45.0^\\circ = 135.0^\\circ",
+        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
         "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 116.57^\\circ = 18.43^\\circ"
        ],
        "suffix": "4"
@@ -300857,7 +300857,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{8 - 5}{1 - 4} = -1",
         "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45.0^\\circ = 135.0^\\circ",
+        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
         "L\\hat{N}S = \\theta - \\alpha = 153.43^\\circ - 135^\\circ = 18.43^\\circ"
        ],
        "suffix": "4"
@@ -301738,7 +301738,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{-7 - (-8)}{1 - 2} = -1",
         "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45.0^\\circ = 135.0^\\circ",
+        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
         "L\\hat{N}S = \\alpha - \\theta = 135^\\circ - 63.43^\\circ = 71.57^\\circ"
        ],
        "suffix": "4"
@@ -302031,7 +302031,7 @@
        "memo_steps": [
         "m_{LN} = \\frac{8 - 4}{-7 - (-3)} = -1",
         "\\tan\\alpha = m_{LN} = -1\\quad(m_{LN}<0 \\Rightarrow \\alpha\\text{ obtuse})",
-        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45.0^\\circ = 135.0^\\circ",
+        "\\alpha = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ",
         "L\\hat{N}S = \\theta - \\alpha = 161.57^\\circ - 135^\\circ = 26.57^\\circ"
        ],
        "suffix": "4"
@@ -302312,7 +302312,7 @@
        "marks": 2,
        "memo_steps": [
         "\\tan\\theta = m_{SN} = -1\\quad(m_{SN}<0 \\Rightarrow \\theta\\text{ obtuse})",
-        "\\theta = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45.0^\\circ = 135.0^\\circ"
+        "\\theta = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ"
        ],
        "suffix": "3"
       },
@@ -302411,7 +302411,7 @@
        "instruction": "Calculate the size of $\\theta$.",
        "marks": 2,
        "memo_steps": [
-        "\\theta = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45.0^\\circ = 135.0^\\circ"
+        "\\theta = 180^\\circ + \\tan^{-1}(-1) = 180^\\circ - 45^\\circ = 135^\\circ"
        ],
        "suffix": "3"
       },
