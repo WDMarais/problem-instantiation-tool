@@ -19,6 +19,11 @@ def _coef(m) -> str:
     return {1: "", -1: "-"}.get(m, sympy.latex(m))
 
 
+def _deg(x) -> str:
+    """An angle in degrees to two decimals, a whole one printed whole: '45', '53.13'."""
+    return f"{round(x, 2):g}"
+
+
 def gradient_memo(name: str, p, q) -> str:
     """m_PQ = (y_p − y_q)/(x_p − x_q) = m."""
     (x1, y1), (x2, y2) = p, q
@@ -29,12 +34,17 @@ def gradient_memo(name: str, p, q) -> str:
 
 
 def length_memo(name: str, p, q) -> str:
-    """PQ = √((x_p − x_q)² + (y_p − y_q)²) = √d² = PQ."""
+    """PQ = √((x_p − x_q)² + (y_p − y_q)²) = √d², then = PQ only when the surd
+    simplifies (√80 = 4√5, √25 = 5; √10 stays as it is)."""
     (x1, y1), (x2, y2) = p, q
-    return (
+    d2 = lines.distance_sq(p, q)
+    line = (
         rf"{name} = \sqrt{{({x1} - {_par(x2)})^2 + ({y1} - {_par(y2)})^2}} = "
-        rf"\sqrt{{{lines.distance_sq(p, q)}}} = {sympy.latex(lines.length(p, q))}"
+        rf"\sqrt{{{d2}}}"
     )
+    if lines.length(p, q) != sympy.sqrt(d2, evaluate=False):
+        line += rf" = {sympy.latex(lines.length(p, q))}"
+    return line
 
 
 def perpendicular_memo(name: str, of: str, m) -> str:
@@ -85,14 +95,14 @@ def inclination_memo(m, m_label: str = "m", angle: str = r"\theta") -> list[str]
     if m >= 0:
         return [
             rf"\tan{angle} = {m_label} = {m_tex}",
-            rf"{angle} = \tan^{{-1}}({m_tex}) = {theta}^\circ",
+            rf"{angle} = \tan^{{-1}}({m_tex}) = {_deg(theta)}^\circ",
         ]
     raw = round(theta - 180, 2)
     return [
         rf"\tan{angle} = {m_label} = {m_tex}\quad({m_label}<0 \Rightarrow "
         rf"{angle}\text{{ obtuse}})",
         rf"{angle} = 180^\circ + \tan^{{-1}}({m_tex}) = "
-        rf"180^\circ {_signed(raw)}^\circ = {theta}^\circ",
+        rf"180^\circ - {_deg(-raw)}^\circ = {_deg(theta)}^\circ",
     ]
 
 
@@ -101,10 +111,10 @@ def acute_between_memo(label: str, first: tuple, second: tuple) -> str:
     given as ``(symbol, degrees)`` pairs, the larger subtracted from."""
     (s1, t1), (s2, t2) = sorted((first, second), key=lambda st: -st[1])
     angle = round(lines.acute_between(t1, t2), 2)
-    diff = rf"{s1} - {s2} = {t1}^\circ - {t2}^\circ"
+    diff = rf"{s1} - {s2} = {_deg(t1)}^\circ - {_deg(t2)}^\circ"
     if t1 - t2 <= 90:
-        return rf"{label} = {diff} = {angle}^\circ"
-    return rf"{label} = 180^\circ - ({diff}) = {angle}^\circ"
+        return rf"{label} = {diff} = {_deg(angle)}^\circ"
+    return rf"{label} = 180^\circ - ({diff}) = {_deg(angle)}^\circ"
 
 
 def on_line_memo(label: str, m, c, x) -> str:

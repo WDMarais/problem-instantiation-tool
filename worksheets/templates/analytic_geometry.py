@@ -1869,7 +1869,7 @@ def template_right_triangle_circumcentre(
 
 def _rt_length(name: str, p, q) -> list[str]:
     """The substitution, then the surd: √d² simplified only when a square comes
-    out (the shared ``length_memo`` would print √10 = √10)."""
+    out. ``length_memo``'s rule, set out over two lines."""
     (x1, y1), (x2, y2) = p, q
     d2 = lines.distance_sq(p, q)
     result = rf"{name} = \sqrt{{{d2}}}"
