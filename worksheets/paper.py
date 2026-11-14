@@ -2585,22 +2585,19 @@ _NOV2023_P1 = PaperSpec(
             ),
         ),
         #
-        # Question 6 — finance. STAND-IN (given): the source's term is 6 months;
-        # finance_compound_periodic_rate's is whole years. The skill is the same
-        # root-taking, over m·n periods.
+        # Question 6.1 whole — monthly_growth_rate, built for it (2026-11-14): a
+        # deposit grown over some months, r to one decimal place, then the
+        # effective rate from that r. Both answers are engine-graded; the formula,
+        # the substitution and the root are hand-marked.
         PaperSlot(
-            "6.1.1",
-            3,
-            "compound interest — the nominal rate from growth",
-            problem_id="finance_compound_periodic_rate",
-            stand_in="given",
-        ),
-        # Flat: the source feeds 6.1.1's rate in; ours states its own.
-        PaperSlot(
-            "6.1.2",
-            2,
-            "effective rate from a nominal rate",
-            problem_id="finance_nominal_to_effective",
+            "6.1",
+            5,
+            "compound interest over months — the nominal rate, then the effective",
+            problem_id="monthly_growth_rate",
+            parts=(
+                PartPick("rate", 3, "1"),
+                PartPick("effective", 2, "2"),
+            ),
         ),
         PaperSlot(
             "6.2.1",

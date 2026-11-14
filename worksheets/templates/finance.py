@@ -6,7 +6,10 @@ rates, future- and present-value annuities, and depreciation.
 from __future__ import annotations
 
 import math
+from decimal import ROUND_DOWN, Decimal
 from fractions import Fraction
+
+import sympy
 
 from content.problems.compound_periodic import (
     appreciation,
@@ -27,6 +30,7 @@ from content.problems.future_value_annuity import (
     fv_annuity_n,
 )
 from content.problems.home_loan_term_total import home_loan_term_total
+from content.problems.monthly_growth_rate import monthly_growth_rate
 from content.problems.nominal_effective import (
     effective_to_nominal,
     nominal_to_effective,
@@ -618,3 +622,77 @@ def template_depreciation_to_zero(params: dict, detail: str = "full") -> Problem
         display_math="",
         worked_steps=full if detail == "full" else [full[-1]],
     )
+
+
+def _dots(x, places: int) -> str:
+    r"""A worked value cut (not rounded) to ``places`` decimals and trailed by
+    dots, as a memo carries a calculator value forward: ``1{,}04429\ldots``.
+    A value that ends within the places is printed whole."""
+    digits = Decimal(str(sympy.N(x, 40)))
+    cut = digits.quantize(Decimal(1).scaleb(-places), ROUND_DOWN)
+    body = f"{cut:f}".replace(".", "{,}")
+    return body if cut == digits else rf"{body}\ldots"
+
+
+def _rate1(rate) -> str:
+    """A rate to one decimal place: ``8{,}7``, ``10{,}0``."""
+    return _numtex(f"{float(rate):.1f}")
+
+
+@registers(monthly_growth_rate)
+def template_monthly_growth_rate(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2023 Nov P1 6.1: a deposit grown over some
+    months, then r and the effective rate (see
+    ``content/problems/monthly_growth_rate.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"A deposit of {_rand(p['principal'], 0)} grows to "
+            f"{_rand(float(p['amount']))} in {p['months']} months. Interest is "
+            r"earned at $r\%$ p.a., compounded monthly."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            MONTHLY_GROWTH_RATE_PARTS, monthly_growth_rate, params, detail
+        ),
+    )
+
+
+_PER_MONTH = r"\left(1 + \frac{r}{1200}\right)"
+
+
+def _monthly_growth_rate_rate(p: dict) -> PartText:
+    n, big_p, a = p["months"], p["principal"], float(p["amount"])
+    return PartText(
+        r"Calculate $r$, correct to one decimal place.",
+        [
+            rf"A = P{_PER_MONTH}^{{n}}",
+            rf"{_zar(a)} = {_zar(big_p, 0)}{_PER_MONTH}^{{{n}}}",
+            rf"{_PER_MONTH}^{{{n}}} = \frac{{{_zar(a)}}}{{{_zar(big_p, 0)}}} = "
+            rf"{_dots(p['factor'], 5)}",
+            rf"1 + \frac{{r}}{{1200}} = {_dots(1 + p['i'], 5)}",
+            rf"r = 1200 \times {_dots(p['i'], 5)} = {_dots(p['rate_exact'], 2)}",
+            rf"r = {_rate1(p['rate'])}\%",
+        ],
+    )
+
+
+def _monthly_growth_rate_effective(p: dict) -> PartText:
+    rate = _rate1(p["rate"])
+    return PartText(
+        "Use $r$, correct to one decimal place, to calculate the effective annual "
+        "interest rate, correct to two decimal places.",
+        [
+            rf"1 + i_{{\text{{eff}}}} = {_PER_MONTH}^{{12}}",
+            rf"1 + i_{{\text{{eff}}}} = \left(1 + \frac{{{rate}}}{{1200}}\right)^{{12}}"
+            rf" = {_dots(1 + p['effective'] / 100, 5)}",
+            rf"i_{{\text{{eff}}}} = {_rate2(p['effective'])}\%",
+        ],
+    )
+
+
+MONTHLY_GROWTH_RATE_PARTS = (
+    PartSpec("rate", _monthly_growth_rate_rate, default_marks=3),
+    PartSpec("effective", _monthly_growth_rate_effective, default_marks=2),
+)
