@@ -223578,6 +223578,3728 @@
     ]
    }
   },
+  "parabola_inverse": {
+   "0": {
+    "canonicals": [
+     "4*h + 8*x",
+     "8*x",
+     "sqrt(x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = 4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 4(x + h)^2 = 4x^2 + 8xh + 4h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{4x^2 + 8xh + 4h^2 - 4x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{8xh + 4h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(8x + 4h)}{h}",
+        "= \\lim_{h \\to 0} \\left(8x + 4h\\right) = 8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{4}",
+        "y = \\pm\\sqrt{\\dfrac{x}{4}}",
+        "y = \\sqrt{\\dfrac{x}{4}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(8x + 4h\\right) = 8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{\\dfrac{x}{4}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "branch": "ge",
+     "derivative": "8*x",
+     "f": "4*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(x)/2",
+     "quotient": "4*h + 8*x",
+     "roots": "frozenset({-sqrt(x)/2, sqrt(x)/2})",
+     "square": "x/4",
+     "swapped": "4*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "-5*h - 10*x",
+     "-10*x",
+     "-sqrt(5)*sqrt(-x)/5"
+    ],
+    "card": {
+     "display_math": "f(x) = -5x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -5(x + h)^2 = -5x^2 - 10xh - 5h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-5x^2 - 10xh - 5h^2 + 5x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-10xh - 5h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-10x - 5h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-10x - 5h\\right) = -10x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -5y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{5}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{5}}",
+        "y = -\\sqrt{-\\dfrac{x}{5}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -5x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-10x - 5h\\right) = -10x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{5}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -5,
+     "branch": "le",
+     "derivative": "-10*x",
+     "f": "-5*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(5)*sqrt(-x)/5",
+     "quotient": "-5*h - 10*x",
+     "roots": "frozenset({-sqrt(5)*sqrt(-x)/5, sqrt(5)*sqrt(-x)/5})",
+     "square": "-x/5",
+     "swapped": "-5*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "-8*h - 16*x",
+     "-16*x",
+     "sqrt(2)*sqrt(-x)/4"
+    ],
+    "card": {
+     "display_math": "f(x) = -8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -8(x + h)^2 = -8x^2 - 16xh - 8h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-8x^2 - 16xh - 8h^2 + 8x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-16xh - 8h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-16x - 8h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-16x - 8h\\right) = -16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -8y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{8}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{8}}",
+        "y = \\sqrt{-\\dfrac{x}{8}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-16x - 8h\\right) = -16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-\\dfrac{x}{8}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -8,
+     "branch": "ge",
+     "derivative": "-16*x",
+     "f": "-8*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(2)*sqrt(-x)/4",
+     "quotient": "-8*h - 16*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(-x)/4, sqrt(2)*sqrt(-x)/4})",
+     "square": "-x/8",
+     "swapped": "-8*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "6*h + 12*x",
+     "12*x",
+     "sqrt(6)*sqrt(x)/6"
+    ],
+    "card": {
+     "display_math": "f(x) = 6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 6(x + h)^2 = 6x^2 + 12xh + 6h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{6x^2 + 12xh + 6h^2 - 6x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{12xh + 6h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(12x + 6h)}{h}",
+        "= \\lim_{h \\to 0} \\left(12x + 6h\\right) = 12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 6y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{6}",
+        "y = \\pm\\sqrt{\\dfrac{x}{6}}",
+        "y = \\sqrt{\\dfrac{x}{6}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(12x + 6h\\right) = 12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{\\dfrac{x}{6}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 6,
+     "branch": "ge",
+     "derivative": "12*x",
+     "f": "6*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(6)*sqrt(x)/6",
+     "quotient": "6*h + 12*x",
+     "roots": "frozenset({-sqrt(6)*sqrt(x)/6, sqrt(6)*sqrt(x)/6})",
+     "square": "x/6",
+     "swapped": "6*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "7*h + 14*x",
+     "14*x",
+     "sqrt(7)*sqrt(x)/7"
+    ],
+    "card": {
+     "display_math": "f(x) = 7x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 7(x + h)^2 = 7x^2 + 14xh + 7h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{7x^2 + 14xh + 7h^2 - 7x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{14xh + 7h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(14x + 7h)}{h}",
+        "= \\lim_{h \\to 0} \\left(14x + 7h\\right) = 14x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 7y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{7}",
+        "y = \\pm\\sqrt{\\dfrac{x}{7}}",
+        "y = \\sqrt{\\dfrac{x}{7}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 7x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(14x + 7h\\right) = 14x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{\\dfrac{x}{7}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 7,
+     "branch": "ge",
+     "derivative": "14*x",
+     "f": "7*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(7)*sqrt(x)/7",
+     "quotient": "7*h + 14*x",
+     "roots": "frozenset({-sqrt(7)*sqrt(x)/7, sqrt(7)*sqrt(x)/7})",
+     "square": "x/7",
+     "swapped": "7*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "-h - 2*x",
+     "-2*x",
+     "sqrt(-x)"
+    ],
+    "card": {
+     "display_math": "f(x) = -x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -(x + h)^2 = -x^2 - 2xh - h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-x^2 - 2xh - h^2 + x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-2xh - h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-2x - h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-2x - h\\right) = -2x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -x",
+        "y = \\pm\\sqrt{-x}",
+        "y = \\sqrt{-x}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-2x - h\\right) = -2x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-x}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "branch": "ge",
+     "derivative": "-2*x",
+     "f": "-x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(-x)",
+     "quotient": "-h - 2*x",
+     "roots": "frozenset({-sqrt(-x), sqrt(-x)})",
+     "square": "-x",
+     "swapped": "-y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "-6*h - 12*x",
+     "-12*x",
+     "-sqrt(6)*sqrt(-x)/6"
+    ],
+    "card": {
+     "display_math": "f(x) = -6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -6(x + h)^2 = -6x^2 - 12xh - 6h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-6x^2 - 12xh - 6h^2 + 6x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-12xh - 6h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-12x - 6h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-12x - 6h\\right) = -12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -6y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{6}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{6}}",
+        "y = -\\sqrt{-\\dfrac{x}{6}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-12x - 6h\\right) = -12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{6}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -6,
+     "branch": "le",
+     "derivative": "-12*x",
+     "f": "-6*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(6)*sqrt(-x)/6",
+     "quotient": "-6*h - 12*x",
+     "roots": "frozenset({-sqrt(6)*sqrt(-x)/6, sqrt(6)*sqrt(-x)/6})",
+     "square": "-x/6",
+     "swapped": "-6*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "-3*h - 6*x",
+     "-6*x",
+     "-sqrt(3)*sqrt(-x)/3"
+    ],
+    "card": {
+     "display_math": "f(x) = -3x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -3(x + h)^2 = -3x^2 - 6xh - 3h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-3x^2 - 6xh - 3h^2 + 3x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-6xh - 3h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-6x - 3h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-6x - 3h\\right) = -6x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -3y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{3}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{3}}",
+        "y = -\\sqrt{-\\dfrac{x}{3}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -3x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-6x - 3h\\right) = -6x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{3}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "branch": "le",
+     "derivative": "-6*x",
+     "f": "-3*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(3)*sqrt(-x)/3",
+     "quotient": "-3*h - 6*x",
+     "roots": "frozenset({-sqrt(3)*sqrt(-x)/3, sqrt(3)*sqrt(-x)/3})",
+     "square": "-x/3",
+     "swapped": "-3*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "3*h + 6*x",
+     "6*x",
+     "sqrt(3)*sqrt(x)/3"
+    ],
+    "card": {
+     "display_math": "f(x) = 3x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 3(x + h)^2 = 3x^2 + 6xh + 3h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{3x^2 + 6xh + 3h^2 - 3x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{6xh + 3h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(6x + 3h)}{h}",
+        "= \\lim_{h \\to 0} \\left(6x + 3h\\right) = 6x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 3y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{3}",
+        "y = \\pm\\sqrt{\\dfrac{x}{3}}",
+        "y = \\sqrt{\\dfrac{x}{3}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 3x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(6x + 3h\\right) = 6x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{\\dfrac{x}{3}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "branch": "ge",
+     "derivative": "6*x",
+     "f": "3*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(3)*sqrt(x)/3",
+     "quotient": "3*h + 6*x",
+     "roots": "frozenset({-sqrt(3)*sqrt(x)/3, sqrt(3)*sqrt(x)/3})",
+     "square": "x/3",
+     "swapped": "3*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "8*h + 16*x",
+     "16*x",
+     "sqrt(2)*sqrt(x)/4"
+    ],
+    "card": {
+     "display_math": "f(x) = 8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 8(x + h)^2 = 8x^2 + 16xh + 8h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{8x^2 + 16xh + 8h^2 - 8x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{16xh + 8h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(16x + 8h)}{h}",
+        "= \\lim_{h \\to 0} \\left(16x + 8h\\right) = 16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 8y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{8}",
+        "y = \\pm\\sqrt{\\dfrac{x}{8}}",
+        "y = \\sqrt{\\dfrac{x}{8}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(16x + 8h\\right) = 16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{\\dfrac{x}{8}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 8,
+     "branch": "ge",
+     "derivative": "16*x",
+     "f": "8*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(2)*sqrt(x)/4",
+     "quotient": "8*h + 16*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(x)/4, sqrt(2)*sqrt(x)/4})",
+     "square": "x/8",
+     "swapped": "8*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "-4*h - 8*x",
+     "-8*x",
+     "-sqrt(-x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = -4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -4(x + h)^2 = -4x^2 - 8xh - 4h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-4x^2 - 8xh - 4h^2 + 4x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-8xh - 4h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-8x - 4h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-8x - 4h\\right) = -8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{4}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{4}}",
+        "y = -\\sqrt{-\\dfrac{x}{4}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-8x - 4h\\right) = -8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{4}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -4,
+     "branch": "le",
+     "derivative": "-8*x",
+     "f": "-4*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(-x)/2",
+     "quotient": "-4*h - 8*x",
+     "roots": "frozenset({-sqrt(-x)/2, sqrt(-x)/2})",
+     "square": "-x/4",
+     "swapped": "-4*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "-8*h - 16*x",
+     "-16*x",
+     "-sqrt(2)*sqrt(-x)/4"
+    ],
+    "card": {
+     "display_math": "f(x) = -8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -8(x + h)^2 = -8x^2 - 16xh - 8h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-8x^2 - 16xh - 8h^2 + 8x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-16xh - 8h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-16x - 8h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-16x - 8h\\right) = -16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -8y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{8}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{8}}",
+        "y = -\\sqrt{-\\dfrac{x}{8}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-16x - 8h\\right) = -16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{8}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -8,
+     "branch": "le",
+     "derivative": "-16*x",
+     "f": "-8*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(2)*sqrt(-x)/4",
+     "quotient": "-8*h - 16*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(-x)/4, sqrt(2)*sqrt(-x)/4})",
+     "square": "-x/8",
+     "swapped": "-8*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "-8*h - 16*x",
+     "-16*x",
+     "-sqrt(2)*sqrt(-x)/4"
+    ],
+    "card": {
+     "display_math": "f(x) = -8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -8(x + h)^2 = -8x^2 - 16xh - 8h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-8x^2 - 16xh - 8h^2 + 8x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-16xh - 8h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-16x - 8h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-16x - 8h\\right) = -16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -8y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{8}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{8}}",
+        "y = -\\sqrt{-\\dfrac{x}{8}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -8x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-16x - 8h\\right) = -16x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{8}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -8,
+     "branch": "le",
+     "derivative": "-16*x",
+     "f": "-8*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(2)*sqrt(-x)/4",
+     "quotient": "-8*h - 16*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(-x)/4, sqrt(2)*sqrt(-x)/4})",
+     "square": "-x/8",
+     "swapped": "-8*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "-5*h - 10*x",
+     "-10*x",
+     "sqrt(5)*sqrt(-x)/5"
+    ],
+    "card": {
+     "display_math": "f(x) = -5x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -5(x + h)^2 = -5x^2 - 10xh - 5h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-5x^2 - 10xh - 5h^2 + 5x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-10xh - 5h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-10x - 5h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-10x - 5h\\right) = -10x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -5y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{5}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{5}}",
+        "y = \\sqrt{-\\dfrac{x}{5}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -5x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-10x - 5h\\right) = -10x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-\\dfrac{x}{5}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -5,
+     "branch": "ge",
+     "derivative": "-10*x",
+     "f": "-5*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(5)*sqrt(-x)/5",
+     "quotient": "-5*h - 10*x",
+     "roots": "frozenset({-sqrt(5)*sqrt(-x)/5, sqrt(5)*sqrt(-x)/5})",
+     "square": "-x/5",
+     "swapped": "-5*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "-4*h - 8*x",
+     "-8*x",
+     "sqrt(-x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = -4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -4(x + h)^2 = -4x^2 - 8xh - 4h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-4x^2 - 8xh - 4h^2 + 4x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-8xh - 4h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-8x - 4h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-8x - 4h\\right) = -8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{4}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{4}}",
+        "y = \\sqrt{-\\dfrac{x}{4}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-8x - 4h\\right) = -8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-\\dfrac{x}{4}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -4,
+     "branch": "ge",
+     "derivative": "-8*x",
+     "f": "-4*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(-x)/2",
+     "quotient": "-4*h - 8*x",
+     "roots": "frozenset({-sqrt(-x)/2, sqrt(-x)/2})",
+     "square": "-x/4",
+     "swapped": "-4*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "-5*h - 10*x",
+     "-10*x",
+     "-sqrt(5)*sqrt(-x)/5"
+    ],
+    "card": {
+     "display_math": "f(x) = -5x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -5(x + h)^2 = -5x^2 - 10xh - 5h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-5x^2 - 10xh - 5h^2 + 5x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-10xh - 5h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-10x - 5h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-10x - 5h\\right) = -10x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -5y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{5}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{5}}",
+        "y = -\\sqrt{-\\dfrac{x}{5}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -5x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-10x - 5h\\right) = -10x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{5}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -5,
+     "branch": "le",
+     "derivative": "-10*x",
+     "f": "-5*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(5)*sqrt(-x)/5",
+     "quotient": "-5*h - 10*x",
+     "roots": "frozenset({-sqrt(5)*sqrt(-x)/5, sqrt(5)*sqrt(-x)/5})",
+     "square": "-x/5",
+     "swapped": "-5*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "h + 2*x",
+     "2*x",
+     "-sqrt(x)"
+    ],
+    "card": {
+     "display_math": "f(x) = x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = (x + h)^2 = x^2 + 2xh + h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{x^2 + 2xh + h^2 - x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{2xh + h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(2x + h)}{h}",
+        "= \\lim_{h \\to 0} \\left(2x + h\\right) = 2x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = x",
+        "y = \\pm\\sqrt{x}",
+        "y = -\\sqrt{x}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(2x + h\\right) = 2x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{x}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "branch": "le",
+     "derivative": "2*x",
+     "f": "x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(x)",
+     "quotient": "h + 2*x",
+     "roots": "frozenset({-sqrt(x), sqrt(x)})",
+     "square": "x",
+     "swapped": "y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "4*h + 8*x",
+     "8*x",
+     "-sqrt(x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = 4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 4(x + h)^2 = 4x^2 + 8xh + 4h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{4x^2 + 8xh + 4h^2 - 4x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{8xh + 4h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(8x + 4h)}{h}",
+        "= \\lim_{h \\to 0} \\left(8x + 4h\\right) = 8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{4}",
+        "y = \\pm\\sqrt{\\dfrac{x}{4}}",
+        "y = -\\sqrt{\\dfrac{x}{4}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(8x + 4h\\right) = 8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{\\dfrac{x}{4}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "branch": "le",
+     "derivative": "8*x",
+     "f": "4*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(x)/2",
+     "quotient": "4*h + 8*x",
+     "roots": "frozenset({-sqrt(x)/2, sqrt(x)/2})",
+     "square": "x/4",
+     "swapped": "4*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "4*h + 8*x",
+     "8*x",
+     "-sqrt(x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = 4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 4(x + h)^2 = 4x^2 + 8xh + 4h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{4x^2 + 8xh + 4h^2 - 4x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{8xh + 4h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(8x + 4h)}{h}",
+        "= \\lim_{h \\to 0} \\left(8x + 4h\\right) = 8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{4}",
+        "y = \\pm\\sqrt{\\dfrac{x}{4}}",
+        "y = -\\sqrt{\\dfrac{x}{4}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 4x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(8x + 4h\\right) = 8x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{\\dfrac{x}{4}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "branch": "le",
+     "derivative": "8*x",
+     "f": "4*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(x)/2",
+     "quotient": "4*h + 8*x",
+     "roots": "frozenset({-sqrt(x)/2, sqrt(x)/2})",
+     "square": "x/4",
+     "swapped": "4*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "-3*h - 6*x",
+     "-6*x",
+     "-sqrt(3)*sqrt(-x)/3"
+    ],
+    "card": {
+     "display_math": "f(x) = -3x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -3(x + h)^2 = -3x^2 - 6xh - 3h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-3x^2 - 6xh - 3h^2 + 3x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-6xh - 3h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-6x - 3h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-6x - 3h\\right) = -6x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -3y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{3}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{3}}",
+        "y = -\\sqrt{-\\dfrac{x}{3}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -3x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-6x - 3h\\right) = -6x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{3}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "branch": "le",
+     "derivative": "-6*x",
+     "f": "-3*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(3)*sqrt(-x)/3",
+     "quotient": "-3*h - 6*x",
+     "roots": "frozenset({-sqrt(3)*sqrt(-x)/3, sqrt(3)*sqrt(-x)/3})",
+     "square": "-x/3",
+     "swapped": "-3*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "7*h + 14*x",
+     "14*x",
+     "sqrt(7)*sqrt(x)/7"
+    ],
+    "card": {
+     "display_math": "f(x) = 7x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 7(x + h)^2 = 7x^2 + 14xh + 7h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{7x^2 + 14xh + 7h^2 - 7x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{14xh + 7h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(14x + 7h)}{h}",
+        "= \\lim_{h \\to 0} \\left(14x + 7h\\right) = 14x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 7y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{7}",
+        "y = \\pm\\sqrt{\\dfrac{x}{7}}",
+        "y = \\sqrt{\\dfrac{x}{7}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 7x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(14x + 7h\\right) = 14x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{\\dfrac{x}{7}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 7,
+     "branch": "ge",
+     "derivative": "14*x",
+     "f": "7*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(7)*sqrt(x)/7",
+     "quotient": "7*h + 14*x",
+     "roots": "frozenset({-sqrt(7)*sqrt(x)/7, sqrt(7)*sqrt(x)/7})",
+     "square": "x/7",
+     "swapped": "7*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "-6*h - 12*x",
+     "-12*x",
+     "-sqrt(6)*sqrt(-x)/6"
+    ],
+    "card": {
+     "display_math": "f(x) = -6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -6(x + h)^2 = -6x^2 - 12xh - 6h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-6x^2 - 12xh - 6h^2 + 6x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-12xh - 6h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-12x - 6h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-12x - 6h\\right) = -12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -6y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{6}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{6}}",
+        "y = -\\sqrt{-\\dfrac{x}{6}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-12x - 6h\\right) = -12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{6}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -6,
+     "branch": "le",
+     "derivative": "-12*x",
+     "f": "-6*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(6)*sqrt(-x)/6",
+     "quotient": "-6*h - 12*x",
+     "roots": "frozenset({-sqrt(6)*sqrt(-x)/6, sqrt(6)*sqrt(-x)/6})",
+     "square": "-x/6",
+     "swapped": "-6*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "9*h + 18*x",
+     "18*x",
+     "-sqrt(x)/3"
+    ],
+    "card": {
+     "display_math": "f(x) = 9x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 9(x + h)^2 = 9x^2 + 18xh + 9h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{9x^2 + 18xh + 9h^2 - 9x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{18xh + 9h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(18x + 9h)}{h}",
+        "= \\lim_{h \\to 0} \\left(18x + 9h\\right) = 18x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 9y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{9}",
+        "y = \\pm\\sqrt{\\dfrac{x}{9}}",
+        "y = -\\sqrt{\\dfrac{x}{9}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 9x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(18x + 9h\\right) = 18x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{\\dfrac{x}{9}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 9,
+     "branch": "le",
+     "derivative": "18*x",
+     "f": "9*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(x)/3",
+     "quotient": "9*h + 18*x",
+     "roots": "frozenset({-sqrt(x)/3, sqrt(x)/3})",
+     "square": "x/9",
+     "swapped": "9*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "-2*h - 4*x",
+     "-4*x",
+     "-sqrt(2)*sqrt(-x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = -2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -2(x + h)^2 = -2x^2 - 4xh - 2h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-2x^2 - 4xh - 2h^2 + 2x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-4xh - 2h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-4x - 2h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-4x - 2h\\right) = -4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{2}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{2}}",
+        "y = -\\sqrt{-\\dfrac{x}{2}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-4x - 2h\\right) = -4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{-\\dfrac{x}{2}}, \\quad x \\leq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "branch": "le",
+     "derivative": "-4*x",
+     "f": "-2*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(2)*sqrt(-x)/2",
+     "quotient": "-2*h - 4*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(-x)/2, sqrt(2)*sqrt(-x)/2})",
+     "square": "-x/2",
+     "swapped": "-2*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "-2*h - 4*x",
+     "-4*x",
+     "sqrt(2)*sqrt(-x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = -2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -2(x + h)^2 = -2x^2 - 4xh - 2h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-2x^2 - 4xh - 2h^2 + 2x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-4xh - 2h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-4x - 2h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-4x - 2h\\right) = -4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{2}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{2}}",
+        "y = \\sqrt{-\\dfrac{x}{2}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-4x - 2h\\right) = -4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-\\dfrac{x}{2}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "branch": "ge",
+     "derivative": "-4*x",
+     "f": "-2*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(2)*sqrt(-x)/2",
+     "quotient": "-2*h - 4*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(-x)/2, sqrt(2)*sqrt(-x)/2})",
+     "square": "-x/2",
+     "swapped": "-2*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "-h - 2*x",
+     "-2*x",
+     "sqrt(-x)"
+    ],
+    "card": {
+     "display_math": "f(x) = -x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -(x + h)^2 = -x^2 - 2xh - h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-x^2 - 2xh - h^2 + x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-2xh - h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-2x - h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-2x - h\\right) = -2x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -x",
+        "y = \\pm\\sqrt{-x}",
+        "y = \\sqrt{-x}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-2x - h\\right) = -2x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-x}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "branch": "ge",
+     "derivative": "-2*x",
+     "f": "-x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(-x)",
+     "quotient": "-h - 2*x",
+     "roots": "frozenset({-sqrt(-x), sqrt(-x)})",
+     "square": "-x",
+     "swapped": "-y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "-7*h - 14*x",
+     "-14*x",
+     "sqrt(7)*sqrt(-x)/7"
+    ],
+    "card": {
+     "display_math": "f(x) = -7x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -7(x + h)^2 = -7x^2 - 14xh - 7h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-7x^2 - 14xh - 7h^2 + 7x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-14xh - 7h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-14x - 7h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-14x - 7h\\right) = -14x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -7y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{7}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{7}}",
+        "y = \\sqrt{-\\dfrac{x}{7}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -7x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-14x - 7h\\right) = -14x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-\\dfrac{x}{7}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -7,
+     "branch": "ge",
+     "derivative": "-14*x",
+     "f": "-7*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(7)*sqrt(-x)/7",
+     "quotient": "-7*h - 14*x",
+     "roots": "frozenset({-sqrt(7)*sqrt(-x)/7, sqrt(7)*sqrt(-x)/7})",
+     "square": "-x/7",
+     "swapped": "-7*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "2*h + 4*x",
+     "4*x",
+     "-sqrt(2)*sqrt(x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = 2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 2(x + h)^2 = 2x^2 + 4xh + 2h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{2x^2 + 4xh + 2h^2 - 2x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{4xh + 2h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(4x + 2h)}{h}",
+        "= \\lim_{h \\to 0} \\left(4x + 2h\\right) = 4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{2}",
+        "y = \\pm\\sqrt{\\dfrac{x}{2}}",
+        "y = -\\sqrt{\\dfrac{x}{2}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(4x + 2h\\right) = 4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\leq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = -\\sqrt{\\dfrac{x}{2}}, \\quad x \\geq 0 \\quad \\text{(the negative root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "branch": "le",
+     "derivative": "4*x",
+     "f": "2*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "-sqrt(2)*sqrt(x)/2",
+     "quotient": "2*h + 4*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(x)/2, sqrt(2)*sqrt(x)/2})",
+     "square": "x/2",
+     "swapped": "2*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "-2*h - 4*x",
+     "-4*x",
+     "sqrt(2)*sqrt(-x)/2"
+    ],
+    "card": {
+     "display_math": "f(x) = -2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = -2(x + h)^2 = -2x^2 - 4xh - 2h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{-2x^2 - 4xh - 2h^2 + 2x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{-4xh - 2h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(-4x - 2h)}{h}",
+        "= \\lim_{h \\to 0} \\left(-4x - 2h\\right) = -4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = -2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = -\\dfrac{x}{2}",
+        "y = \\pm\\sqrt{-\\dfrac{x}{2}}",
+        "y = \\sqrt{-\\dfrac{x}{2}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = -2x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(-4x - 2h\\right) = -4x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{-\\dfrac{x}{2}}, \\quad x \\leq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "branch": "ge",
+     "derivative": "-4*x",
+     "f": "-2*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(2)*sqrt(-x)/2",
+     "quotient": "-2*h - 4*x",
+     "roots": "frozenset({-sqrt(2)*sqrt(-x)/2, sqrt(2)*sqrt(-x)/2})",
+     "square": "-x/2",
+     "swapped": "-2*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "6*h + 12*x",
+     "12*x",
+     "sqrt(6)*sqrt(x)/6"
+    ],
+    "card": {
+     "display_math": "f(x) = 6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+        "f(x+h) = 6(x + h)^2 = 6x^2 + 12xh + 6h^2",
+        "f'(x) = \\lim_{h \\to 0} \\dfrac{6x^2 + 12xh + 6h^2 - 6x^2}{h}",
+        "= \\lim_{h \\to 0} \\dfrac{12xh + 6h^2}{h} = \\lim_{h \\to 0} \\dfrac{h(12x + 6h)}{h}",
+        "= \\lim_{h \\to 0} \\left(12x + 6h\\right) = 12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "x = 6y^2 \\quad \\text{(swap } x \\text{ and } y)",
+        "y^2 = \\dfrac{x}{6}",
+        "y = \\pm\\sqrt{\\dfrac{x}{6}}",
+        "y = \\sqrt{\\dfrac{x}{6}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = 6x^2",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Determine $f'(x)$ from first principles.",
+       "marks": 5,
+       "memo_steps": [
+        "= \\lim_{h \\to 0} \\left(12x + 6h\\right) = 12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+       "marks": 1,
+       "memo_steps": [
+        "x \\geq 0 \\quad \\text{or} \\quad x \\leq 0 \\quad \\text{(one side of the turning point at } x = 0\\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Find $f^{-1}$ on the branch where $f^{-1}(x) \\geq 0$, as $y = \\ldots$",
+       "marks": 3,
+       "memo_steps": [
+        "y = \\sqrt{\\dfrac{x}{6}}, \\quad x \\geq 0 \\quad \\text{(the positive root)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 6,
+     "branch": "ge",
+     "derivative": "12*x",
+     "f": "6*x**2",
+     "halves": [
+      "Interval(-oo, 0)",
+      "Interval(0, oo)"
+     ],
+     "inverse": "sqrt(6)*sqrt(x)/6",
+     "quotient": "6*h + 12*x",
+     "roots": "frozenset({-sqrt(6)*sqrt(x)/6, sqrt(6)*sqrt(x)/6})",
+     "square": "x/6",
+     "swapped": "6*y**2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "quotient"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "derivative"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "inverse"
+     }
+    ]
+   }
+  },
   "parabola_properties": {
    "0": {
     "canonicals": [

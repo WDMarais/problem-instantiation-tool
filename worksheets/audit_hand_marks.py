@@ -85,6 +85,13 @@ _REVIEWED: dict[str, Verdict] = {
         work="plot eight points on the grid — a drawing, and the only kind of item "
         "where auto 0 is the honest ceiling rather than a gap",
     ),
+    "2024_nov_p1 8.3.2": Verdict(
+        hollow=False,
+        work="choose a side of the parabola's turning point and write it as a "
+        "domain; the memo accepts either, so the one line is the whole answer",
+        lever="a set_solution step with either half accepted would let the "
+        "engine grade it",
+    ),
     "2025_mj_p2 2.5": Verdict(
         hollow=False,
         work="explain why an intercept at x = 0 is meaningless in the context; "

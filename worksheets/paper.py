@@ -2380,13 +2380,20 @@ _NOV2024_P1 = PaperSpec(
             "tangent to a cubic at a given point",
             problem_id="tangent_line",
         ),
-        # 8.3.1 fits: the source's f = ax² bare is reachable (b = c = 0), just
-        # rare. 8.3.2/8.3.3 invert it, and the library's only inverse is of a line.
+        # Q8.3 — parabola_inverse (2026-11-14): one stem f(x) = ax², first
+        # principles (graded as derivative_first_principles grades it), the domain
+        # restricted (hand-marked: either side of x = 0), and f⁻¹ on a drawn branch
+        # (the equation graded; the swap and the ± root by hand).
         PaperSlot(
-            "8.3.1",
-            5,
-            "derivative from first principles",
-            problem_id="derivative_first_principles",
+            "8.3",
+            9,
+            "f = ax²: first principles, restrict the domain, the inverse on a branch",
+            problem_id="parabola_inverse",
+            parts=(
+                PartPick("first_principles", 5, "1"),
+                PartPick("restrict", 1, "2"),
+                PartPick("inverse", 3, "3"),
+            ),
         ),
         # Question 9 — cubic_graph_positive_roots, built for it (2026-11-04): the
         # whole question on one drawn cubic, the source's own asks (where f
