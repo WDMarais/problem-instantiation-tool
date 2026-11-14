@@ -44,6 +44,7 @@ from content.problems.derivative_surd_product import derivative_surd_product
 from content.problems.motion_calculus import model as motion_model
 from content.problems.motion_calculus import motion_calculus
 from content.problems.optimisation_solve import optimisation_solve
+from content.problems.parabola_inverse import parabola_inverse
 from content.problems.poster_margins import poster_margins
 from content.problems.speed_distance import model as speed_model
 from content.problems.speed_distance import speed_distance
@@ -1466,4 +1467,96 @@ def _poster_figure(p: dict) -> str:
 POSTER_MARGINS_PARTS = (
     PartSpec("show", _poster_margins_show, default_marks=3),
     PartSpec("minimise", _poster_margins_minimise, default_marks=3),
+)
+
+
+@registers(parabola_inverse)
+def template_parabola_inverse(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for f(x) = ax² (2024 Nov P1 8.3): f′ from first
+    principles, the domain restricted, and f⁻¹ on one branch (see
+    ``content/problems/parabola_inverse.py``)."""
+    return ProblemCard(
+        instruction="Given:",
+        display_math=rf"f(x) = {_pi_poly([(params['a'], 'x^2')])}",
+        worked_steps=[],
+        subparts=compose_parts(
+            PARABOLA_INVERSE_PARTS, parabola_inverse, params, detail
+        ),
+    )
+
+
+def _pi_poly(terms) -> str:
+    """Terms (coefficient, monomial) in the order given, as LaTeX: −6x² − 12xh."""
+    out = []
+    for c, mono in terms:
+        if c == 0:
+            continue
+        mag = "" if abs(c) == 1 and mono else str(abs(c))
+        sign = "-" if c < 0 else "+"
+        out.append(
+            f"{sign} {mag}{mono}" if out else f"{'-' if c < 0 else ''}{mag}{mono}"
+        )
+    return " ".join(out) if out else "0"
+
+
+def _pi_over(a: int) -> str:
+    """x/a as the memo writes it: -\\dfrac{x}{6}, \\dfrac{x}{3}, -x, x."""
+    inner = "x" if abs(a) == 1 else rf"\dfrac{{x}}{{{abs(a)}}}"
+    return f"{'-' if a < 0 else ''}{inner}"
+
+
+def _parabola_inverse_first_principles(p: dict) -> PartText:
+    a = p["a"]
+    lim = r"\lim_{h \to 0}"
+    fxh = _pi_poly([(a, "x^2"), (2 * a, "xh"), (a, "h^2")])
+    num = _pi_poly([(2 * a, "xh"), (a, "h^2")])
+    quo = _pi_poly([(2 * a, "x"), (a, "h")])
+    mag = "" if abs(a) == 1 else abs(a)
+    minus_f = f"{'-' if a > 0 else '+'} {mag}x^2"
+    lead = {1: "", -1: "-"}.get(a, a)
+    return PartText(
+        "Determine $f'(x)$ from first principles.",
+        [
+            rf"f'(x) = {lim} \dfrac{{f(x+h) - f(x)}}{{h}}",
+            rf"f(x+h) = {lead}(x + h)^2 = {fxh}",
+            rf"f'(x) = {lim} \dfrac{{{fxh} {minus_f}}}{{h}}",
+            rf"= {lim} \dfrac{{{num}}}{{h}} = {lim} \dfrac{{h({quo})}}{{h}}",
+            rf"= {lim} \left({quo}\right) = {_pi_poly([(2 * a, 'x')])}",
+        ],
+    )
+
+
+def _parabola_inverse_restrict(p: dict) -> PartText:
+    return PartText(
+        r"How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
+        [
+            r"x \geq 0 \quad \text{or} \quad x \leq 0 "
+            r"\quad \text{(one side of the turning point at } x = 0\text{)}",
+        ],
+    )
+
+
+def _parabola_inverse_inverse(p: dict) -> PartText:
+    a, le = p["a"], p["branch"] == "le"
+    rel = r"\leq" if le else r"\geq"
+    root = rf"\sqrt{{{_pi_over(a)}}}"
+    domain = r"x \leq 0" if a < 0 else r"x \geq 0"
+    which = "negative" if le else "positive"
+    return PartText(
+        rf"Find $f^{{-1}}$ on the branch where $f^{{-1}}(x) {rel} 0$, as "
+        r"$y = \ldots$",
+        [
+            rf"x = {_pi_poly([(a, 'y^2')])} \quad \text{{(swap }} x \text{{ and }} y)",
+            rf"y^2 = {_pi_over(a)}",
+            rf"y = \pm{root}",
+            rf"y = {'-' if le else ''}{root}, \quad {domain} "
+            rf"\quad \text{{(the {which} root)}}",
+        ],
+    )
+
+
+PARABOLA_INVERSE_PARTS = (
+    PartSpec("first_principles", _parabola_inverse_first_principles, default_marks=5),
+    PartSpec("restrict", _parabola_inverse_restrict, default_marks=1),
+    PartSpec("inverse", _parabola_inverse_inverse, default_marks=3),
 )
