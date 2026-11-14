@@ -543,8 +543,9 @@ def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
         ("5.5", 3, 1),
         ("5.6", 5, 1),
         ("5.7", 4, 1),
-        ("6.1.1", 3, 3),
-        ("6.1.2", 2, 2),
+        # Q6.1 whole (monthly_growth_rate, 2026-11-14)
+        ("6.1.1", 3, 1),
+        ("6.1.2", 2, 1),
         ("6.2.1", 2, 2),
         ("6.2.2", 4, 4),
         ("6.3", 5, 5),
@@ -595,8 +596,10 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # the tree's three complements engine-graded (2026-11-12): 150/98
     # Q1.2 (reciprocal_simultaneous, 2026-11-14): the conic stand-in's 4 engine
     # marks were its own shape's; the source's answers are 2: 150/96
+    # Q6.1 (monthly_growth_rate, 2026-11-14): the stand-ins paid every mark for
+    # the answer; the memo's answer marks are 2 of 5: 150/93
     assert sum(rs.slot.marks for rs in asked) == 150
-    assert sum(rs.auto_marks or 0 for rs in asked) == 96
+    assert sum(rs.auto_marks or 0 for rs in asked) == 93
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
