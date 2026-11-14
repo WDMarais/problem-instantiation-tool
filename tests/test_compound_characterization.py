@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import sympy
 
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
@@ -46,10 +47,31 @@ def _sha(s: str | None) -> str | None:
     return hashlib.sha256(s.encode()).hexdigest()[:16] if s else None
 
 
+def _numbers(e) -> bool:
+    """A whole number, a fraction, or a tuple of them: hashed by value, so a set
+    of them iterates in the same order in every process."""
+    if isinstance(e, tuple):
+        return all(_numbers(v) for v in e)
+    return isinstance(e, int) or (isinstance(e, sympy.Basic) and e.is_Rational)
+
+
+def _ordered(x):
+    """Sets of anything else (√5, −√5) print sorted: SymPy hashes those by their
+    strings, so their order moves with PYTHONHASHSEED from one run to the next."""
+    if isinstance(x, (set, frozenset)) and not all(_numbers(e) for e in x):
+        items = ", ".join(map(str, sorted(x, key=sympy.default_sort_key)))
+        return f"{type(x).__name__}({{{items}}})"
+    if isinstance(x, dict):
+        return {k: _ordered(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_ordered(v) for v in x]
+    return x
+
+
 def _jsonable(x):
     """Round-trip through JSON so the record compares equal to its stored form
-    (tuples → lists, non-JSON leaves → their str)."""
-    return json.loads(json.dumps(x, default=str, sort_keys=True))
+    (tuples → lists, non-JSON leaves → their str, unstable sets sorted)."""
+    return json.loads(json.dumps(_ordered(x), default=str, sort_keys=True))
 
 
 def _card_record(card) -> dict:
