@@ -8,6 +8,7 @@ from __future__ import annotations
 import dataclasses
 import math
 from dataclasses import dataclass
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 
 import sympy
 
@@ -1389,17 +1390,33 @@ def _poster_margins_show(p: dict) -> PartText:
     )
 
 
+def _pm_best(best: sympy.Expr) -> str:
+    """The least-area x as the memo's last line: whole as it is; otherwise its
+    root, cut at two places, then to one decimal place, as a length is measured."""
+    if best.is_Integer:
+        return rf"x = {best} \quad (x > 0)"
+    exact = Decimal(str(sympy.N(best, 30)))
+    cut = exact.quantize(Decimal("0.01"), ROUND_DOWN)
+    one = exact.quantize(Decimal("0.1"), ROUND_HALF_UP)
+    root = sympy.latex(best**2)
+    return (
+        rf"x = \sqrt{{{root}}} = {_numtex(cut)}\ldots \approx {_numtex(one)}"
+        r" \quad (x > 0)"
+    )
+
+
 def _poster_margins_minimise(p: dict) -> PartText:
     h, v = _pm_sides(p)
     k = 2 * h * p["area"]
     best = p["best_x"]
+    ask = "Determine the value of $x$ for which the total area of the page is a minimum"
     return PartText(
-        "Determine the value of $x$ for which the total area of the page is a minimum.",
+        ask + ("." if best.is_Integer else ", correct to one decimal place."),
         [
             rf"A(x) = {k}x^{{-1}} + {2 * v}x + {p['area'] + 4 * h * v}",
             rf"A'(x) = -{k}x^{{-2}} + {2 * v} = 0",
-            rf"{2 * v}x^2 = {k} \;\Rightarrow\; x^2 = {k // (2 * v)}",
-            rf"x = {best} \quad (x > 0)",
+            rf"{2 * v}x^2 = {k} \;\Rightarrow\; x^2 = {sympy.latex(best**2)}",
+            _pm_best(best),
         ],
     )
 
