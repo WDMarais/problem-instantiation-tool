@@ -30,6 +30,7 @@ from content.problems.nonlinear_simultaneous import (
 from content.problems.quadratic_formula import quadratic_formula
 from content.problems.quadratic_inequality import quadratic_inequality
 from content.problems.quadratic_roots import problem as quadratic_factor_problem
+from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
 from content.problems.zero_product_rule import (
@@ -38,6 +39,7 @@ from content.problems.zero_product_rule import (
     zero_product_extension,
     zero_product_standard,
 )
+from content.steps.simultaneous import letters
 from worksheets.cards import (
     ProblemCard,
 )
@@ -734,4 +736,70 @@ def template_surd_identity_coefficients(
         # two lines, "= rhs" under the left side: one overran an A5 print column
         display_math=rf"\begin{{aligned}}&{lhs}\\ &\quad= {rhs}\end{{aligned}}",
         worked_steps=steps,
+    )
+
+
+def _then(n: int, body: str) -> str:
+    """A later term: ``+ body``, ``- 2body``."""
+    return f"{'-' if n < 0 else '+'} {_term(abs(n), body)}"
+
+
+def _reciprocals(p: int, q: int, x: str = "x", y: str = "y") -> str:
+    """p/x + q/y, with x and y written as given."""
+    first = rf"\frac{{{abs(p)}}}{{{x}}}"
+    second = rf"\frac{{{abs(q)}}}{{{y}}}"
+    return f"{'-' if p < 0 else ''}{first} {'-' if q < 0 else '+'} {second}"
+
+
+@registers(reciprocal_simultaneous)
+def template_reciprocal_simultaneous(params: dict, detail: str = "full") -> ProblemCard:
+    """A line and p/x + q/y = k (2023 Nov P1 1.2): isolate the letter with
+    coefficient 1, substitute, multiply by xy, factorise, then each root's partner
+    (see ``content/problems/reciprocal_simultaneous.py``)."""
+    b, c, p, q, k = (params[key] for key in ("b", "c", "p", "q", "k"))
+    u, v = letters(params["isolate"])
+    sub = params["sub"]
+    sub_tex = sympy.latex(sub)
+    line = sympy.latex(sympy.Eq(u + b * v, c))
+    display = rf"{line} \quad \text{{and}} \quad {_reciprocals(p, q)} = {k}"
+    # x and y once u is replaced: bare in a denominator, bracketed in a product
+    if params["isolate"] == "x":
+        bare, bracketed = (sub_tex, "y"), (f"({sub_tex})", "y")
+    else:
+        bare, bracketed = ("x", sub_tex), ("x", f"({sub_tex})")
+    xs, ys = bracketed
+    product = f"({sub_tex}){v}"
+    quadratic = params["quadratic"]
+    values = sorted(params["values"])
+    if len(values) == 2:
+        v_line = r" \;\text{ or }\; ".join(
+            f"{v} = {sympy.latex(value)}" for value in values
+        )
+        u_line = r" \;\text{ or }\; ".join(
+            f"{u} = {sympy.latex(sub.subs(v, value))}" for value in values
+        )
+    else:
+        v_line = (
+            rf"{v} = {sympy.latex(values[0])}\quad \text{{(equal roots: the line "
+            r"touches the curve, one solution)}"
+        )
+        u_line = f"{u} = {sympy.latex(sub.subs(v, values[0]))}"
+    answer = r" \;\text{ and }\; ".join(
+        rf"({sympy.latex(x)};\ {sympy.latex(y)})"
+        for x, y in sorted(params["solution_pairs"])
+    )
+    steps = [
+        rf"{u} = {sub_tex}",
+        rf"{_reciprocals(p, q, *bare)} = {k}",
+        rf"\times xy:\quad {_term(p, ys)} {_then(q, xs)} = {_term(k, product)}",
+        rf"{sympy.latex(quadratic)} = 0",
+        rf"{sympy.latex(sympy.factor(quadratic))} = 0",
+        v_line,
+        u_line,
+        answer,
+    ]
+    return ProblemCard(
+        instruction="Solve for $x$ and $y$ simultaneously:",
+        display_math=display,
+        worked_steps=steps if detail == "full" else steps[-2:],
     )
