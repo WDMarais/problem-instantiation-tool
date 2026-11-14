@@ -2173,15 +2173,16 @@ _NOV2024_P1 = PaperSpec(
         # densest run of reuse in the paper: four solving skills we already have,
         # differing only in how the source prints the equation.
         #
-        # 1.1.1 is OUT, and the reason is worth keeping. The source prints
-        # x(x − r) = 0 — already factorised — and pays 2 marks for reading the
-        # roots off it. quadratic_factor prints ax² + bx + c = 0 and grades the
-        # factorisation as well, so it now covers 3 marks and cannot fill a 2-mark
-        # slot. The two papers' 1.1.1s are different skills, not the same one at
-        # different prices: 2025 M/J asks a student to factorise, 2024 Nov asks
-        # them to apply the zero-product rule to a factorisation they are given.
-        # Filling this wants a read-off generator, which is a small archetype we
-        # do not have rather than a variant of one we do.
+        # 1.1.1 prints x(x − r) = 0 already factorised and pays 2 marks for
+        # reading the roots off it: the zero-product rule applied to a
+        # factorisation the student is given, a different skill from 2025 M/J's
+        # 1.1.1 (factorise, then read off), so its own small generator.
+        PaperSlot(
+            "1.1.1",
+            2,
+            "quadratic — read the roots off a factorised equation",
+            problem_id="factorised_roots",
+        ),
         # Like the source, this prints the equation with terms on the right of the
         # equals sign, so collecting to standard form is the student's first move
         # and the first of the two hand marks. It used to print "= 0" and hand-mark

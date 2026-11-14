@@ -361,8 +361,7 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         if not rs.is_stem
     ]
     assert asked == [
-        # no 1.1.1: the source's is a read-off from a printed factorisation worth
-        # 2, and quadratic_factor now grades the factorisation too, so it covers 3
+        ("1.1.1", 2, 2),
         ("1.1.2", 4, 2),
         ("1.1.3", 4, 3),
         ("1.1.4", 5, 4),
@@ -417,9 +416,9 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # (quad_pattern_from_differences, 2026-11-02): 100/70 → 108/75. Q9 on its own
     # stem (cubic_graph_positive_roots, 2026-11-04): every mark an answer, → 108/78. Q10
     # whole (speed_distance, 2026-11-04): the 3-mark stand-in becomes the 8-mark
-    # question, → 113/80
-    assert sum(rs.slot.marks for rs in asked) == 113
-    assert sum(rs.auto_marks or 0 for rs in asked) == 80
+    # question, → 113/80. Q1.1.1 (factorised_roots, 2026-11-14): → 115/82
+    assert sum(rs.slot.marks for rs in asked) == 115
+    assert sum(rs.auto_marks or 0 for rs in asked) == 82
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
