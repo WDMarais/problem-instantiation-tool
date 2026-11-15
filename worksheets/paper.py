@@ -2441,8 +2441,20 @@ _NOV2024_P1 = PaperSpec(
                 PartPick("independence", 4, "3"),
             ),
         ),
-        # Question 12 (code counting, 8 marks) is a gap: counting_all arranges
-        # distinct objects and has no positional-slot mode.
+        # Question 12 — one stem: a letter-digit-letter-digit code. 12.1 counts
+        # with repeats, 12.2 under four rules slot by slot, 12.3 the percentage
+        # rise when one rule is dropped. Hand-marked: the slot-by-slot set-up.
+        PaperSlot(
+            "12",
+            8,
+            "codes counted slot by slot — free, under rules, one rule dropped",
+            problem_id="code_slot_counting",
+            parts=(
+                PartPick("free", 2, "1"),
+                PartPick("restricted", 4, "2"),
+                PartPick("relaxed", 2, "3"),
+            ),
+        ),
     ),
 )
 

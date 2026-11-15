@@ -405,6 +405,9 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("11.1", 3, 2),
         ("11.2", 2, 2),
         ("11.3", 4, 3),
+        ("12.1", 2, 1),
+        ("12.2", 4, 1),
+        ("12.3", 2, 2),
     ]
     assert not [w for rs in rendered for w in rs.warnings]
 
@@ -426,9 +429,10 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # (parabola_inverse, 2026-11-14): → 119/83. Q4 whole
     # (exponential_point_image, 2026-11-15): → 125/84. Q11 whole
     # (venn_totals_independence, 2026-11-15): the 4-mark stand-in becomes the
-    # 9-mark question, → 130/89
-    assert sum(rs.slot.marks for rs in asked) == 130
-    assert sum(rs.auto_marks or 0 for rs in asked) == 89
+    # 9-mark question, → 130/89. Q12 whole (code_slot_counting, 2026-11-15): the
+    # gap filled, → 138/93
+    assert sum(rs.slot.marks for rs in asked) == 138
+    assert sum(rs.auto_marks or 0 for rs in asked) == 93
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

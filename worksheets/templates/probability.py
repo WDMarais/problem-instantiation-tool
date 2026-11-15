@@ -10,6 +10,7 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.code_slot_counting import code_slot_counting
 from content.problems.conditional_tree import CONTEXTS as CONDITIONAL_TREE_CONTEXTS
 from content.problems.conditional_tree import conditional_tree
 from content.problems.conditional_tree import model as tree_model
@@ -45,6 +46,7 @@ from worksheets.cards import ProblemCard
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
+    _dp2tex,
     _half_up,
     _numtex,
     _rand,
@@ -1064,4 +1066,130 @@ VENN_TOTALS_PARTS = (
     PartSpec("diagram", _vt_diagram, default_marks=3),
     PartSpec("at_least_two", _vt_at_least_two, default_marks=2),
     PartSpec("independence", _vt_independence, default_marks=4),
+)
+
+
+# ── codes counted slot by slot (code_slot_counting) ───────────────────────────
+
+
+def _cc_int(n: int) -> str:
+    """A count as LaTeX with space-grouped thousands: ``67\\,600``."""
+    return f"{n:,}".replace(",", r"\,")
+
+
+def _cc_letters(letters, joiner: str = "or") -> str:
+    """'W', 'W or Z', 'D, F, I or Q' ('and' for a list of letters all meant)."""
+    letters = list(letters)
+    if len(letters) == 1:
+        return letters[0]
+    return ", ".join(letters[:-1]) + f" {joiner} " + letters[-1]
+
+
+def _cc_rule(p: dict) -> str:
+    """The last digit's rule as a phrase: 'an odd digit', 'a digit more than 4'."""
+    return {
+        "odd": "an odd digit",
+        "even": "an even digit",
+        "prime": "a prime digit",
+        "more_than": f"a digit more than {p['k']}",
+    }[p["rule"]]
+
+
+@registers(code_slot_counting)
+def template_code_slot_counting(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for codes counted slot by slot (see
+    ``content/problems/code_slot_counting.py``): free, restricted, then one rule
+    dropped and the percentage rise."""
+    return ProblemCard(
+        instruction=(
+            "A company gives each customer a four-character code of the form "
+            "letter, digit, letter, digit, using the 26 letters of the alphabet "
+            "and the digits 0 to 9."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(CODE_SLOT_PARTS, code_slot_counting, params, detail),
+    )
+
+
+def _cc_free(p: dict) -> PartText:
+    return PartText(
+        "How many codes are possible if letters and digits may be repeated?",
+        [rf"26 \times 10 \times 26 \times 10 = {_cc_int(p['n_free'])}"],
+    )
+
+
+def _cc_rules(p: dict) -> list[str]:
+    return [
+        f"The letters {_cc_letters(p['barred'], 'and')} may not be used.",
+        f"A code may not start with {_cc_letters(p['starts'])}.",
+        "No letter or digit may appear twice in a code.",
+        f"A code must end in {_cc_rule(p)}.",
+    ]
+
+
+def _cc_restricted(p: dict) -> PartText:
+    rules = "".join(f"<li>{r}</li>" for r in _cc_rules(p))
+    n_b, n_s = len(p["barred"]), len(p["starts"])
+    return PartText(
+        f'How many codes are possible under these rules?<ul class="clues">{rules}</ul>',
+        [
+            rf"\text{{letters allowed: }} 26 - {n_b} = {p['allowed']}",
+            rf"\text{{first letter: }} {p['allowed']} - {n_s} = {p['first']}",
+            rf"\text{{last digit: }} {p['last']}",
+            rf"\text{{first digit: }} 10 - 1 = {p['second']}",
+            rf"\text{{second letter: }} {p['allowed']} - 1 = {p['third']}",
+            rf"{p['first']} \times {p['second']} \times {p['third']} \times "
+            rf"{p['last']} = {_cc_int(p['n_restricted'])}",
+        ],
+    )
+
+
+def _cc_dropped(p: dict) -> str:
+    return {
+        "barred": f"now allows {_cc_letters(p['barred'], 'and')} to be used",
+        "repeats": "now allows letters and digits to be repeated",
+        "start": f"now allows a code to start with {_cc_letters(p['starts'])}",
+    }[p["drop"]]
+
+
+def _cc_changed(p: dict) -> list[str]:
+    """The slots whose options change once the rule is dropped."""
+    a, n_s = p["allowed"], len(p["starts"])
+    if p["drop"] == "barred":
+        return [
+            rf"\text{{first letter: }} 26 - {n_s} = {p['r_first']}",
+            rf"\text{{second letter: }} 26 - 1 = {p['r_third']}",
+        ]
+    if p["drop"] == "repeats":
+        return [
+            rf"\text{{first digit: }} {p['r_second']}",
+            rf"\text{{second letter: }} {p['r_third']}",
+        ]
+    return [
+        rf"\text{{first letter: }} {p['r_first']}",
+        rf"\text{{second letter: }} {a} - 1 = {p['r_third']}",
+    ]
+
+
+def _cc_relaxed(p: dict) -> PartText:
+    pct = _dp2tex(_half_up(p["pct"]))
+    return PartText(
+        f"The company {_cc_dropped(p)}; the other rules of the previous question "
+        "still hold. Calculate the percentage increase in the number of codes, "
+        "correct to two decimal places.",
+        [
+            *_cc_changed(p),
+            rf"{p['r_first']} \times {p['r_second']} \times {p['r_third']} \times "
+            rf"{p['last']} = {_cc_int(p['n_relaxed'])}",
+            rf"\dfrac{{{_cc_int(p['n_relaxed'])} - {_cc_int(p['n_restricted'])}}}"
+            rf"{{{_cc_int(p['n_restricted'])}}} \times 100 = {pct}\%",
+        ],
+    )
+
+
+CODE_SLOT_PARTS = (
+    PartSpec("free", _cc_free, default_marks=2),
+    PartSpec("restricted", _cc_restricted, default_marks=4),
+    PartSpec("relaxed", _cc_relaxed, default_marks=2),
 )

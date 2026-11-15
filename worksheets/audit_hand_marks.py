@@ -134,6 +134,12 @@ _REVIEWED: dict[str, Verdict] = {
         "the RHS is given and only the argument can be marked",
     ),
     # ── setup and substitution lines: real work, compressed into one memo line ───
+    "2024_nov_p1 12.1": Verdict(
+        hollow=False,
+        work="give each slot its pool, 26 for a letter and 10 for a digit; the memo "
+        "marks the letters and the digits apart, so a slip in one keeps the other's "
+        "mark, which the graded product alone cannot",
+    ),
     "2025_mj_p1 4.3": Verdict(
         hollow=False,
         work="recognise that an axis of symmetry passes through the centre M, read "
