@@ -39,7 +39,33 @@ def _to_sympy(val: Any) -> sympy.Basic:
     return sympy.sympify(val)
 
 
+def _as_point(val: Any) -> Any:
+    """``val`` through _to_sympy, with a point (a tuple, list or SymPy ``Tuple``,
+    typed "(19/8, -3)" or drawn) as a plain tuple of its coordinates."""
+    if isinstance(val, (tuple, list, sympy.Tuple)):
+        return tuple(val)
+    s = _to_sympy(val)
+    return tuple(s) if isinstance(s, (tuple, list, sympy.Tuple)) else s
+
+
+def _coordinatewise(a: Any, b: Any, same: Callable[[Any, Any], bool]) -> bool:
+    """Whether two points have the same length and ``same`` holds for each pair of
+    coordinates. A point never equals a lone number."""
+    return (
+        isinstance(a, tuple)
+        and isinstance(b, tuple)
+        and len(a) == len(b)
+        and all(same(x, y) for x, y in zip(a, b))
+    )
+
+
 def _sympy_equal(a: Any, b: Any) -> bool:
+    try:
+        pa, pb = _as_point(a), _as_point(b)
+    except Exception:
+        return a == b
+    if isinstance(pa, tuple) or isinstance(pb, tuple):
+        return _coordinatewise(pa, pb, _sympy_equal)
     try:
         diff = sympy.simplify(_to_sympy(a) - _to_sympy(b))
         return diff == 0
@@ -113,8 +139,20 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
     answer with a free symbol (e.g. a tangent line ``m·x + c``) is not float-able,
     so ``float(...)`` raises and this returns ``False``, leaving such graders
     strictly symbolic. This is how "√50 and 7.07 both score" without loosening
-    equation/expression grading.
+    equation/expression grading. A point is compared coordinate by coordinate,
+    each coordinate passing exactly or within tolerance, so (2.375; −3) scores for
+    (19/8; −3).
     """
+    try:
+        ps, pc = _as_point(student), _as_point(canonical)
+    except Exception:
+        return False
+    if isinstance(ps, tuple) or isinstance(pc, tuple):
+        return _coordinatewise(
+            ps,
+            pc,
+            lambda s, c: _sympy_equal(s, c) or _numeric_close(s, c, spec),
+        )
     try:
         s = float(_to_sympy(student))
         c = float(_to_sympy(canonical))

@@ -113,6 +113,38 @@ def test_require_exact_form_quirk_a_python_float_at_full_precision_passes():
     assert _rate(prob, 1 / 3).marks_awarded == 1
 
 
+# --- points: the fallback applies coordinate by coordinate ------------------
+
+_POINT = (sympy.Rational(19, 8), -3)
+
+
+def test_point_accepts_exact_and_decimal_coordinates():
+    prob = _problem("point_generous", _POINT)
+    for good in ("(19/8, -3)", "(2.375, -3)", "(2.38, -3)", "(2.375, -3.0)"):
+        assert _rate(prob, good).marks_awarded == 1, good
+
+
+def test_point_rejects_a_wrong_or_coarse_coordinate():
+    prob = _problem("point_wrong", _POINT)
+    for bad in ("(2.4, -3)", "(2.375, 3)", "(-3, 2.375)", "(2.375,)", "2.375"):
+        assert _rate(prob, bad).marks_awarded == 0, bad
+    assert _rate(prob, "(2.375, -3, 0)").marks_awarded == 0
+
+
+def test_point_with_require_exact_form_takes_only_exact_coordinates():
+    prob = _problem("point_strict", _POINT, {"require_exact_form": True})
+    assert _rate(prob, "(19/8, -3)").marks_awarded == 1
+    assert _rate(prob, "(2.38, -3)").marks_awarded == 0
+
+
+def test_a_symbolic_coordinate_stays_strict():
+    # each coordinate on its own terms: the number takes a decimal, the
+    # expression does not loosen
+    prob = _problem("point_symbolic", (2 * _x, sympy.Rational(1, 3)))
+    assert _rate(prob, "(2*x, 0.33)").marks_awarded == 1
+    assert _rate(prob, "(2.001*x, 1/3)").marks_awarded == 0
+
+
 # --- explicit tolerance overrides the generous default ----------------------
 
 
