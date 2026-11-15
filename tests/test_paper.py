@@ -402,7 +402,9 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("9.4", 2, 2),
         ("10.1", 3, 2),
         ("10.2", 5, 3),
-        ("11.3", 4, 2),
+        ("11.1", 3, 2),
+        ("11.2", 2, 2),
+        ("11.3", 4, 3),
     ]
     assert not [w for rs in rendered for w in rs.warnings]
 
@@ -422,9 +424,11 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # whole (speed_distance, 2026-11-04): the 3-mark stand-in becomes the 8-mark
     # question, → 113/80. Q1.1.1 (factorised_roots, 2026-11-14): → 115/82. Q8.3 whole
     # (parabola_inverse, 2026-11-14): → 119/83. Q4 whole
-    # (exponential_point_image, 2026-11-15): → 125/84
-    assert sum(rs.slot.marks for rs in asked) == 125
-    assert sum(rs.auto_marks or 0 for rs in asked) == 84
+    # (exponential_point_image, 2026-11-15): → 125/84. Q11 whole
+    # (venn_totals_independence, 2026-11-15): the 4-mark stand-in becomes the
+    # 9-mark question, → 130/89
+    assert sum(rs.slot.marks for rs in asked) == 130
+    assert sum(rs.auto_marks or 0 for rs in asked) == 89
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
