@@ -2278,21 +2278,22 @@ _NOV2024_P1 = PaperSpec(
                 PartPick("which_circle", suffix="3"),
             ),
         ),
-        # Question 4 — a COMPOUND reuse, and the most interesting slot in the
-        # draft: exponential_inverse was wired for 2025 M/J and fills another
-        # year's exponential question by picking a subset of its parts. Only 4.1
-        # and 4.2 are picked. 4.3 is a sketch (resistant) and 4.4 wants the image
-        # of a point in y = x, which the compound does not offer — its reflection
-        # sub-parts are about the line g. That leaves g and its x-intercept drawn
-        # on the stem and unasked, which is tolerable only because a sibling mode
-        # (the 2025 P1 slot) does ask about them; closing 4.4 means adding an
-        # "image of a point on f in y = x" sub-part, not a new archetype.
+        # Question 4 whole — exponential_point_image, built for it (2026-11-15):
+        # f = a^x + q with q printed, a found from B (4.1), the range, the sketch
+        # (hand-marked in full), and C at a given height found by a common base
+        # and reflected in y = x. It replaces the exponential_inverse pick, whose
+        # 4.1 found p and q both where the source prints q.
         PaperSlot(
             "4",
-            3,
-            "exponential — base and vertical shift from points, then the range",
-            problem_id="exponential_inverse",
-            parts=(PartPick("p_q", 2, "1"), PartPick("range", 1, "2")),
+            9,
+            "exponential through a point — base, range, sketch, image in y = x",
+            problem_id="exponential_point_image",
+            parts=(
+                PartPick("base", 2, "1"),
+                PartPick("range", 1, "2"),
+                PartPick("sketch", 3, "3"),
+                PartPick("image", 3, "4"),
+            ),
         ),
         # Question 5 — a hyperbola whose equation is unknown, worked back to p, q
         # and a from an excluded domain value, an axis of symmetry and the

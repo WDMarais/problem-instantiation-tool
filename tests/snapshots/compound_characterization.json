@@ -135073,6 +135073,4838 @@
     ]
    }
   },
+  "exponential_point_image": {
+   "0": {
+    "canonicals": [
+     "5/2",
+     "Interval.open(-1, oo)",
+     "-1",
+     "(-3/5, -1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{21}{4})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 1 = \\frac{21}{4}",
+        "a^{2} = \\frac{25}{4}",
+        "a = \\frac{5}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{5}{2}\\right)^x = 1 = \\left(\\frac{5}{2}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "1d56e9a24c1711d9",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{3}{5}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{5}{2}\\right)^x - 1 = - \\frac{3}{5}",
+        "\\left(\\frac{5}{2}\\right)^x = \\frac{2}{5} = \\left(\\frac{5}{2}\\right)^{-1}",
+        "x = -1, \\quad C(-1;\\ - \\frac{3}{5})",
+        "C'(- \\frac{3}{5};\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{21}{4})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{5}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "1d56e9a24c1711d9",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{3}{5}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{3}{5};\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "21/4"
+     ],
+     "a": "5/2",
+     "asymptote": "-1",
+     "f": "(5/2)**x - 1",
+     "image": [
+      "-3/5",
+      "-1"
+     ],
+     "level": "(5/2)**x - 2/5",
+     "minus_y_c": "3/5",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "5/2",
+     "true_x_c": -1,
+     "x_c": "-1",
+     "x_intercept": "0",
+     "y_c": "-3/5",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "4",
+     "Interval.open(-1, oo)",
+     "-3",
+     "(-63/64, -3)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 63)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 1 = 63",
+        "a^{3} = 64",
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } 4^x = 1 = 4^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "3bee270dad12c7e2",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{63}{64}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "4^x - 1 = - \\frac{63}{64}",
+        "4^x = \\frac{1}{64} = 4^{-3}",
+        "x = -3, \\quad C(-3;\\ - \\frac{63}{64})",
+        "C'(- \\frac{63}{64};\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 63)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "3bee270dad12c7e2",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{63}{64}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{63}{64};\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "63"
+     ],
+     "a": "4",
+     "asymptote": "-1",
+     "f": "4**x - 1",
+     "image": [
+      "-63/64",
+      "-3"
+     ],
+     "level": "4**x - 1/64",
+     "minus_y_c": "63/64",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "4",
+     "true_x_c": -3,
+     "x_c": "-3",
+     "x_intercept": "0",
+     "y_c": "-63/64",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "3/2",
+     "Interval.open(-1, oo)",
+     "-3",
+     "(-19/27, -3)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ - \\frac{5}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(-2) = a^{-2} - 1 = - \\frac{5}{9}",
+        "a^{-2} = \\frac{4}{9}",
+        "a^{2} = \\frac{9}{4}",
+        "a = \\frac{3}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{3}{2}\\right)^x = 1 = \\left(\\frac{3}{2}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9e3ed8e179beb5c3",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{19}{27}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{3}{2}\\right)^x - 1 = - \\frac{19}{27}",
+        "\\left(\\frac{3}{2}\\right)^x = \\frac{8}{27} = \\left(\\frac{3}{2}\\right)^{-3}",
+        "x = -3, \\quad C(-3;\\ - \\frac{19}{27})",
+        "C'(- \\frac{19}{27};\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ - \\frac{5}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{3}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9e3ed8e179beb5c3",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{19}{27}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{19}{27};\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      -2,
+      "-5/9"
+     ],
+     "a": "3/2",
+     "asymptote": "-1",
+     "f": "(3/2)**x - 1",
+     "image": [
+      "-19/27",
+      "-3"
+     ],
+     "level": "(3/2)**x - 8/27",
+     "minus_y_c": "19/27",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "3/2",
+     "true_x_c": -3,
+     "x_c": "-3",
+     "x_intercept": "0",
+     "y_c": "-19/27",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "1/5",
+     "Interval.open(2, oo)",
+     "1",
+     "(11/5, 1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x + 2",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ \\frac{251}{125})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} + 2 = \\frac{251}{125}",
+        "a^{3} = \\frac{1}{125}",
+        "a = \\frac{1}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 2 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 + 2 = 3:\\ (0;\\ 3)",
+        "\\text{asymptote: } y = 2",
+        "\\text{no x-intercept: } f(x) > 2 > 0",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "b641f13fa9b0bb61",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{11}{5}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{1}{5}\\right)^x + 2 = \\frac{11}{5}",
+        "\\left(\\frac{1}{5}\\right)^x = \\frac{1}{5} = \\left(\\frac{1}{5}\\right)^{1}",
+        "x = 1, \\quad C(1;\\ \\frac{11}{5})",
+        "C'(\\frac{11}{5};\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x + 2",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ \\frac{251}{125})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{1}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 2 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "b641f13fa9b0bb61",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{11}{5}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{11}{5};\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "251/125"
+     ],
+     "a": "1/5",
+     "asymptote": "2",
+     "f": "2 + (1/5)**x",
+     "image": [
+      "11/5",
+      "1"
+     ],
+     "level": "-1/5 + (1/5)**x",
+     "minus_y_c": "-11/5",
+     "q": 2,
+     "range": "Interval.open(2, oo)",
+     "true_a": "1/5",
+     "true_x_c": 1,
+     "x_c": "1",
+     "y_c": "11/5",
+     "y_intercept": "3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "1/5",
+     "Interval.open(-25, oo)",
+     "-1",
+     "(-20, -1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 25",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ 0)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(-2) = a^{-2} - 25 = 0",
+        "a^{-2} = 25",
+        "a^{2} = \\frac{1}{25}",
+        "a = \\frac{1}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -25 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 25 = -24:\\ (0;\\ -24)",
+        "\\text{asymptote: } y = -25",
+        "\\text{x-intercept: } \\left(\\frac{1}{5}\\right)^x = 25 = \\left(\\frac{1}{5}\\right)^{-2},\\ x = -2:\\ (-2;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "16654cab111be79f",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = -20$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{1}{5}\\right)^x - 25 = -20",
+        "\\left(\\frac{1}{5}\\right)^x = 5 = \\left(\\frac{1}{5}\\right)^{-1}",
+        "x = -1, \\quad C(-1;\\ -20)",
+        "C'(-20;\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 25",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ 0)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{1}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -25 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "16654cab111be79f",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = -20$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(-20;\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      -2,
+      "0"
+     ],
+     "a": "1/5",
+     "asymptote": "-25",
+     "f": "-25 + (1/5)**x",
+     "image": [
+      "-20",
+      "-1"
+     ],
+     "level": "-5 + (1/5)**x",
+     "minus_y_c": "20",
+     "q": -25,
+     "range": "Interval.open(-25, oo)",
+     "true_a": "1/5",
+     "true_x_c": -1,
+     "x_c": "-1",
+     "x_intercept": "-2",
+     "y_c": "-20",
+     "y_intercept": "-24"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "1/2",
+     "Interval.open(-32, oo)",
+     "2",
+     "(-127/4, 2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 32",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ - \\frac{127}{4})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 32 = - \\frac{127}{4}",
+        "a^{2} = \\frac{1}{4}",
+        "a = \\frac{1}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -32 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 32 = -31:\\ (0;\\ -31)",
+        "\\text{asymptote: } y = -32",
+        "\\text{x-intercept: } \\left(\\frac{1}{2}\\right)^x = 32 = \\left(\\frac{1}{2}\\right)^{-5},\\ x = -5:\\ (-5;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "c6302388c1b9b407",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{127}{4}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{1}{2}\\right)^x - 32 = - \\frac{127}{4}",
+        "\\left(\\frac{1}{2}\\right)^x = \\frac{1}{4} = \\left(\\frac{1}{2}\\right)^{2}",
+        "x = 2, \\quad C(2;\\ - \\frac{127}{4})",
+        "C'(- \\frac{127}{4};\\ 2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 32",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ - \\frac{127}{4})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{1}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -32 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "c6302388c1b9b407",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{127}{4}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{127}{4};\\ 2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "-127/4"
+     ],
+     "a": "1/2",
+     "asymptote": "-32",
+     "f": "-32 + (1/2)**x",
+     "image": [
+      "-127/4",
+      "2"
+     ],
+     "level": "-1/4 + (1/2)**x",
+     "minus_y_c": "127/4",
+     "q": -32,
+     "range": "Interval.open(-32, oo)",
+     "true_a": "1/2",
+     "true_x_c": 2,
+     "x_c": "2",
+     "x_intercept": "-5",
+     "y_c": "-127/4",
+     "y_intercept": "-31"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "3",
+     "Interval.open(-3, oo)",
+     "2",
+     "(6, 2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 3",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 24)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 3 = 24",
+        "a^{3} = 27",
+        "a = 3 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -3 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 3 = -2:\\ (0;\\ -2)",
+        "\\text{asymptote: } y = -3",
+        "\\text{x-intercept: } 3^x = 3 = 3^{1},\\ x = 1:\\ (1;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "4b07ead6febe2b51",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 6$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "3^x - 3 = 6",
+        "3^x = 9 = 3^{2}",
+        "x = 2, \\quad C(2;\\ 6)",
+        "C'(6;\\ 2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 3",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 24)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 3 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -3 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "4b07ead6febe2b51",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 6$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(6;\\ 2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "24"
+     ],
+     "a": "3",
+     "asymptote": "-3",
+     "f": "3**x - 3",
+     "image": [
+      "6",
+      "2"
+     ],
+     "level": "3**x - 9",
+     "minus_y_c": "-6",
+     "q": -3,
+     "range": "Interval.open(-3, oo)",
+     "true_a": "3",
+     "true_x_c": 2,
+     "x_c": "2",
+     "x_intercept": "1",
+     "y_c": "6",
+     "y_intercept": "-2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "5",
+     "Interval.open(-25, oo)",
+     "-2",
+     "(-624/25, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 25",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ 0)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 25 = 0",
+        "a^{2} = 25",
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -25 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 25 = -24:\\ (0;\\ -24)",
+        "\\text{asymptote: } y = -25",
+        "\\text{x-intercept: } 5^x = 25 = 5^{2},\\ x = 2:\\ (2;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9b34c1267c07c598",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{624}{25}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "5^x - 25 = - \\frac{624}{25}",
+        "5^x = \\frac{1}{25} = 5^{-2}",
+        "x = -2, \\quad C(-2;\\ - \\frac{624}{25})",
+        "C'(- \\frac{624}{25};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 25",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ 0)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -25 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9b34c1267c07c598",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{624}{25}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{624}{25};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "0"
+     ],
+     "a": "5",
+     "asymptote": "-25",
+     "f": "5**x - 25",
+     "image": [
+      "-624/25",
+      "-2"
+     ],
+     "level": "5**x - 1/25",
+     "minus_y_c": "624/25",
+     "q": -25,
+     "range": "Interval.open(-25, oo)",
+     "true_a": "5",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "2",
+     "y_c": "-624/25",
+     "y_intercept": "-24"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "1/3",
+     "Interval.open(-9, oo)",
+     "-2",
+     "(0, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 9",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{242}{27})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 9 = - \\frac{242}{27}",
+        "a^{3} = \\frac{1}{27}",
+        "a = \\frac{1}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -9 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 9 = -8:\\ (0;\\ -8)",
+        "\\text{asymptote: } y = -9",
+        "\\text{x-intercept: } \\left(\\frac{1}{3}\\right)^x = 9 = \\left(\\frac{1}{3}\\right)^{-2},\\ x = -2:\\ (-2;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "08e1e5c41252c25c",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 0$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{1}{3}\\right)^x - 9 = 0",
+        "\\left(\\frac{1}{3}\\right)^x = 9 = \\left(\\frac{1}{3}\\right)^{-2}",
+        "x = -2, \\quad C(-2;\\ 0)",
+        "C'(0;\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 9",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{242}{27})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{1}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -9 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "08e1e5c41252c25c",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 0$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(0;\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "-242/27"
+     ],
+     "a": "1/3",
+     "asymptote": "-9",
+     "f": "-9 + (1/3)**x",
+     "image": [
+      "0",
+      "-2"
+     ],
+     "level": "-9 + (1/3)**x",
+     "minus_y_c": "0",
+     "q": -9,
+     "range": "Interval.open(-9, oo)",
+     "true_a": "1/3",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "-2",
+     "y_c": "0",
+     "y_intercept": "-8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "2/3",
+     "Interval.open(-1, oo)",
+     "-1",
+     "(1/2, -1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{19}{27})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 1 = - \\frac{19}{27}",
+        "a^{3} = \\frac{8}{27}",
+        "a = \\frac{2}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{2}{3}\\right)^x = 1 = \\left(\\frac{2}{3}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0e6fee92fbbeb021",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{1}{2}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{2}{3}\\right)^x - 1 = \\frac{1}{2}",
+        "\\left(\\frac{2}{3}\\right)^x = \\frac{3}{2} = \\left(\\frac{2}{3}\\right)^{-1}",
+        "x = -1, \\quad C(-1;\\ \\frac{1}{2})",
+        "C'(\\frac{1}{2};\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{19}{27})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{2}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0e6fee92fbbeb021",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{1}{2}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{1}{2};\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "-19/27"
+     ],
+     "a": "2/3",
+     "asymptote": "-1",
+     "f": "(2/3)**x - 1",
+     "image": [
+      "1/2",
+      "-1"
+     ],
+     "level": "(2/3)**x - 3/2",
+     "minus_y_c": "-1/2",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "2/3",
+     "true_x_c": -1,
+     "x_c": "-1",
+     "x_intercept": "0",
+     "y_c": "1/2",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "4",
+     "Interval.open(-4, oo)",
+     "-2",
+     "(-63/16, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 4",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 60)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 4 = 60",
+        "a^{3} = 64",
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -4 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 4 = -3:\\ (0;\\ -3)",
+        "\\text{asymptote: } y = -4",
+        "\\text{x-intercept: } 4^x = 4 = 4^{1},\\ x = 1:\\ (1;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "02411a5e248e7221",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{63}{16}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "4^x - 4 = - \\frac{63}{16}",
+        "4^x = \\frac{1}{16} = 4^{-2}",
+        "x = -2, \\quad C(-2;\\ - \\frac{63}{16})",
+        "C'(- \\frac{63}{16};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 4",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 60)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -4 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "02411a5e248e7221",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{63}{16}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{63}{16};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "60"
+     ],
+     "a": "4",
+     "asymptote": "-4",
+     "f": "4**x - 4",
+     "image": [
+      "-63/16",
+      "-2"
+     ],
+     "level": "4**x - 1/16",
+     "minus_y_c": "63/16",
+     "q": -4,
+     "range": "Interval.open(-4, oo)",
+     "true_a": "4",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "1",
+     "y_c": "-63/16",
+     "y_intercept": "-3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "3/4",
+     "Interval.open(-1, oo)",
+     "-2",
+     "(7/9, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ \\frac{7}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(-2) = a^{-2} - 1 = \\frac{7}{9}",
+        "a^{-2} = \\frac{16}{9}",
+        "a^{2} = \\frac{9}{16}",
+        "a = \\frac{3}{4} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{3}{4}\\right)^x = 1 = \\left(\\frac{3}{4}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0743f94a315e8fe7",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{3}{4}\\right)^x - 1 = \\frac{7}{9}",
+        "\\left(\\frac{3}{4}\\right)^x = \\frac{16}{9} = \\left(\\frac{3}{4}\\right)^{-2}",
+        "x = -2, \\quad C(-2;\\ \\frac{7}{9})",
+        "C'(\\frac{7}{9};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ \\frac{7}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{3}{4} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0743f94a315e8fe7",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{7}{9};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      -2,
+      "7/9"
+     ],
+     "a": "3/4",
+     "asymptote": "-1",
+     "f": "(3/4)**x - 1",
+     "image": [
+      "7/9",
+      "-2"
+     ],
+     "level": "(3/4)**x - 16/9",
+     "minus_y_c": "-7/9",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "3/4",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "0",
+     "y_c": "7/9",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "5/2",
+     "Interval.open(1, oo)",
+     "-3",
+     "(133/125, -3)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x + 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{29}{4})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} + 1 = \\frac{29}{4}",
+        "a^{2} = \\frac{25}{4}",
+        "a = \\frac{5}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 + 1 = 2:\\ (0;\\ 2)",
+        "\\text{asymptote: } y = 1",
+        "\\text{no x-intercept: } f(x) > 1 > 0",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "3535024e3efccd62",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{133}{125}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{5}{2}\\right)^x + 1 = \\frac{133}{125}",
+        "\\left(\\frac{5}{2}\\right)^x = \\frac{8}{125} = \\left(\\frac{5}{2}\\right)^{-3}",
+        "x = -3, \\quad C(-3;\\ \\frac{133}{125})",
+        "C'(\\frac{133}{125};\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x + 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{29}{4})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{5}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "3535024e3efccd62",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{133}{125}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{133}{125};\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "29/4"
+     ],
+     "a": "5/2",
+     "asymptote": "1",
+     "f": "(5/2)**x + 1",
+     "image": [
+      "133/125",
+      "-3"
+     ],
+     "level": "(5/2)**x - 8/125",
+     "minus_y_c": "-133/125",
+     "q": 1,
+     "range": "Interval.open(1, oo)",
+     "true_a": "5/2",
+     "true_x_c": -3,
+     "x_c": "-3",
+     "y_c": "133/125",
+     "y_intercept": "2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "4/3",
+     "Interval.open(-1, oo)",
+     "2",
+     "(7/9, 2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ \\frac{37}{27})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 1 = \\frac{37}{27}",
+        "a^{3} = \\frac{64}{27}",
+        "a = \\frac{4}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{4}{3}\\right)^x = 1 = \\left(\\frac{4}{3}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "f83750703d5f08a8",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{4}{3}\\right)^x - 1 = \\frac{7}{9}",
+        "\\left(\\frac{4}{3}\\right)^x = \\frac{16}{9} = \\left(\\frac{4}{3}\\right)^{2}",
+        "x = 2, \\quad C(2;\\ \\frac{7}{9})",
+        "C'(\\frac{7}{9};\\ 2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ \\frac{37}{27})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{4}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "f83750703d5f08a8",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{7}{9};\\ 2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "37/27"
+     ],
+     "a": "4/3",
+     "asymptote": "-1",
+     "f": "(4/3)**x - 1",
+     "image": [
+      "7/9",
+      "2"
+     ],
+     "level": "(4/3)**x - 16/9",
+     "minus_y_c": "-7/9",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "4/3",
+     "true_x_c": 2,
+     "x_c": "2",
+     "x_intercept": "0",
+     "y_c": "7/9",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "4",
+     "Interval.open(-4, oo)",
+     "-1",
+     "(-15/4, -1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 4",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ - \\frac{63}{16})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(-2) = a^{-2} - 4 = - \\frac{63}{16}",
+        "a^{-2} = \\frac{1}{16}",
+        "a^{2} = 16",
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -4 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 4 = -3:\\ (0;\\ -3)",
+        "\\text{asymptote: } y = -4",
+        "\\text{x-intercept: } 4^x = 4 = 4^{1},\\ x = 1:\\ (1;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "02411a5e248e7221",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{15}{4}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "4^x - 4 = - \\frac{15}{4}",
+        "4^x = \\frac{1}{4} = 4^{-1}",
+        "x = -1, \\quad C(-1;\\ - \\frac{15}{4})",
+        "C'(- \\frac{15}{4};\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 4",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ - \\frac{63}{16})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -4 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "02411a5e248e7221",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{15}{4}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{15}{4};\\ -1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      -2,
+      "-63/16"
+     ],
+     "a": "4",
+     "asymptote": "-4",
+     "f": "4**x - 4",
+     "image": [
+      "-15/4",
+      "-1"
+     ],
+     "level": "4**x - 1/4",
+     "minus_y_c": "15/4",
+     "q": -4,
+     "range": "Interval.open(-4, oo)",
+     "true_a": "4",
+     "true_x_c": -1,
+     "x_c": "-1",
+     "x_intercept": "1",
+     "y_c": "-15/4",
+     "y_intercept": "-3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "4",
+     "Interval.open(-16, oo)",
+     "-2",
+     "(-255/16, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 16",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 48)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 16 = 48",
+        "a^{3} = 64",
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -16 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 16 = -15:\\ (0;\\ -15)",
+        "\\text{asymptote: } y = -16",
+        "\\text{x-intercept: } 4^x = 16 = 4^{2},\\ x = 2:\\ (2;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "259b43c2da5921dd",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{255}{16}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "4^x - 16 = - \\frac{255}{16}",
+        "4^x = \\frac{1}{16} = 4^{-2}",
+        "x = -2, \\quad C(-2;\\ - \\frac{255}{16})",
+        "C'(- \\frac{255}{16};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 16",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 48)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 4 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -16 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "259b43c2da5921dd",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{255}{16}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{255}{16};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "48"
+     ],
+     "a": "4",
+     "asymptote": "-16",
+     "f": "4**x - 16",
+     "image": [
+      "-255/16",
+      "-2"
+     ],
+     "level": "4**x - 1/16",
+     "minus_y_c": "255/16",
+     "q": -16,
+     "range": "Interval.open(-16, oo)",
+     "true_a": "4",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "2",
+     "y_c": "-255/16",
+     "y_intercept": "-15"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "2/5",
+     "Interval.open(1, oo)",
+     "1",
+     "(7/5, 1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x + 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{29}{25})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} + 1 = \\frac{29}{25}",
+        "a^{2} = \\frac{4}{25}",
+        "a = \\frac{2}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 + 1 = 2:\\ (0;\\ 2)",
+        "\\text{asymptote: } y = 1",
+        "\\text{no x-intercept: } f(x) > 1 > 0",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "6e9d91796fbdf01c",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{5}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{2}{5}\\right)^x + 1 = \\frac{7}{5}",
+        "\\left(\\frac{2}{5}\\right)^x = \\frac{2}{5} = \\left(\\frac{2}{5}\\right)^{1}",
+        "x = 1, \\quad C(1;\\ \\frac{7}{5})",
+        "C'(\\frac{7}{5};\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x + 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{29}{25})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{2}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "6e9d91796fbdf01c",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{5}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{7}{5};\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "29/25"
+     ],
+     "a": "2/5",
+     "asymptote": "1",
+     "f": "(2/5)**x + 1",
+     "image": [
+      "7/5",
+      "1"
+     ],
+     "level": "(2/5)**x - 2/5",
+     "minus_y_c": "-7/5",
+     "q": 1,
+     "range": "Interval.open(1, oo)",
+     "true_a": "2/5",
+     "true_x_c": 1,
+     "x_c": "1",
+     "y_c": "7/5",
+     "y_intercept": "2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "4/3",
+     "Interval.open(-1, oo)",
+     "-2",
+     "(-7/16, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{7}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 1 = \\frac{7}{9}",
+        "a^{2} = \\frac{16}{9}",
+        "a = \\frac{4}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{4}{3}\\right)^x = 1 = \\left(\\frac{4}{3}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "f83750703d5f08a8",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{7}{16}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{4}{3}\\right)^x - 1 = - \\frac{7}{16}",
+        "\\left(\\frac{4}{3}\\right)^x = \\frac{9}{16} = \\left(\\frac{4}{3}\\right)^{-2}",
+        "x = -2, \\quad C(-2;\\ - \\frac{7}{16})",
+        "C'(- \\frac{7}{16};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{7}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{4}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "f83750703d5f08a8",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{7}{16}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{7}{16};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "7/9"
+     ],
+     "a": "4/3",
+     "asymptote": "-1",
+     "f": "(4/3)**x - 1",
+     "image": [
+      "-7/16",
+      "-2"
+     ],
+     "level": "(4/3)**x - 9/16",
+     "minus_y_c": "7/16",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "4/3",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "0",
+     "y_c": "-7/16",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "1/4",
+     "Interval.open(1, oo)",
+     "3",
+     "(65/64, 3)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x + 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{17}{16})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} + 1 = \\frac{17}{16}",
+        "a^{2} = \\frac{1}{16}",
+        "a = \\frac{1}{4} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 + 1 = 2:\\ (0;\\ 2)",
+        "\\text{asymptote: } y = 1",
+        "\\text{no x-intercept: } f(x) > 1 > 0",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "519371776a4e414d",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{65}{64}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{1}{4}\\right)^x + 1 = \\frac{65}{64}",
+        "\\left(\\frac{1}{4}\\right)^x = \\frac{1}{64} = \\left(\\frac{1}{4}\\right)^{3}",
+        "x = 3, \\quad C(3;\\ \\frac{65}{64})",
+        "C'(\\frac{65}{64};\\ 3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x + 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{17}{16})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{1}{4} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "519371776a4e414d",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{65}{64}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{65}{64};\\ 3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "17/16"
+     ],
+     "a": "1/4",
+     "asymptote": "1",
+     "f": "1 + (1/4)**x",
+     "image": [
+      "65/64",
+      "3"
+     ],
+     "level": "-1/64 + (1/4)**x",
+     "minus_y_c": "-65/64",
+     "q": 1,
+     "range": "Interval.open(1, oo)",
+     "true_a": "1/4",
+     "true_x_c": 3,
+     "x_c": "3",
+     "y_c": "65/64",
+     "y_intercept": "2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "4/3",
+     "Interval.open(3, oo)",
+     "0",
+     "(4, 0)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x + 3",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{43}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} + 3 = \\frac{43}{9}",
+        "a^{2} = \\frac{16}{9}",
+        "a = \\frac{4}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 3 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 + 3 = 4:\\ (0;\\ 4)",
+        "\\text{asymptote: } y = 3",
+        "\\text{no x-intercept: } f(x) > 3 > 0",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "cd9e1265dda9ae21",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 4$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{4}{3}\\right)^x + 3 = 4",
+        "\\left(\\frac{4}{3}\\right)^x = 1 = \\left(\\frac{4}{3}\\right)^{0}",
+        "x = 0, \\quad C(0;\\ 4)",
+        "C'(4;\\ 0)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x + 3",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ \\frac{43}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{4}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 3 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "cd9e1265dda9ae21",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 4$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(4;\\ 0)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "43/9"
+     ],
+     "a": "4/3",
+     "asymptote": "3",
+     "f": "(4/3)**x + 3",
+     "image": [
+      "4",
+      "0"
+     ],
+     "level": "(4/3)**x - 1",
+     "minus_y_c": "-4",
+     "q": 3,
+     "range": "Interval.open(3, oo)",
+     "true_a": "4/3",
+     "true_x_c": 0,
+     "x_c": "0",
+     "y_c": "4",
+     "y_intercept": "4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "3/4",
+     "Interval.open(-1, oo)",
+     "-2",
+     "(7/9, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{37}{64})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 1 = - \\frac{37}{64}",
+        "a^{3} = \\frac{27}{64}",
+        "a = \\frac{3}{4} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{3}{4}\\right)^x = 1 = \\left(\\frac{3}{4}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0743f94a315e8fe7",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{3}{4}\\right)^x - 1 = \\frac{7}{9}",
+        "\\left(\\frac{3}{4}\\right)^x = \\frac{16}{9} = \\left(\\frac{3}{4}\\right)^{-2}",
+        "x = -2, \\quad C(-2;\\ \\frac{7}{9})",
+        "C'(\\frac{7}{9};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{37}{64})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{3}{4} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0743f94a315e8fe7",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{7}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{7}{9};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "-37/64"
+     ],
+     "a": "3/4",
+     "asymptote": "-1",
+     "f": "(3/4)**x - 1",
+     "image": [
+      "7/9",
+      "-2"
+     ],
+     "level": "(3/4)**x - 16/9",
+     "minus_y_c": "-7/9",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "3/4",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "0",
+     "y_c": "7/9",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "3",
+     "Interval.open(-3, oo)",
+     "-2",
+     "(-26/9, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 3",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ 6)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 3 = 6",
+        "a^{2} = 9",
+        "a = 3 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -3 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 3 = -2:\\ (0;\\ -2)",
+        "\\text{asymptote: } y = -3",
+        "\\text{x-intercept: } 3^x = 3 = 3^{1},\\ x = 1:\\ (1;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "4b07ead6febe2b51",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{26}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "3^x - 3 = - \\frac{26}{9}",
+        "3^x = \\frac{1}{9} = 3^{-2}",
+        "x = -2, \\quad C(-2;\\ - \\frac{26}{9})",
+        "C'(- \\frac{26}{9};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 3",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ 6)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 3 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -3 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "4b07ead6febe2b51",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{26}{9}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{26}{9};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "6"
+     ],
+     "a": "3",
+     "asymptote": "-3",
+     "f": "3**x - 3",
+     "image": [
+      "-26/9",
+      "-2"
+     ],
+     "level": "3**x - 1/9",
+     "minus_y_c": "26/9",
+     "q": -3,
+     "range": "Interval.open(-3, oo)",
+     "true_a": "3",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "1",
+     "y_c": "-26/9",
+     "y_intercept": "-2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "2/3",
+     "Interval.open(-1, oo)",
+     "1",
+     "(-1/3, 1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ - \\frac{5}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 1 = - \\frac{5}{9}",
+        "a^{2} = \\frac{4}{9}",
+        "a = \\frac{2}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{2}{3}\\right)^x = 1 = \\left(\\frac{2}{3}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0e6fee92fbbeb021",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{1}{3}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{2}{3}\\right)^x - 1 = - \\frac{1}{3}",
+        "\\left(\\frac{2}{3}\\right)^x = \\frac{2}{3} = \\left(\\frac{2}{3}\\right)^{1}",
+        "x = 1, \\quad C(1;\\ - \\frac{1}{3})",
+        "C'(- \\frac{1}{3};\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ - \\frac{5}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{2}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "0e6fee92fbbeb021",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{1}{3}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{1}{3};\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "-5/9"
+     ],
+     "a": "2/3",
+     "asymptote": "-1",
+     "f": "(2/3)**x - 1",
+     "image": [
+      "-1/3",
+      "1"
+     ],
+     "level": "(2/3)**x - 2/3",
+     "minus_y_c": "1/3",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "2/3",
+     "true_x_c": 1,
+     "x_c": "1",
+     "x_intercept": "0",
+     "y_c": "-1/3",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "5",
+     "Interval.open(-1, oo)",
+     "1",
+     "(4, 1)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 124)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 1 = 124",
+        "a^{3} = 125",
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } 5^x = 1 = 5^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "3bacd69efa50261e",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 4$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "5^x - 1 = 4",
+        "5^x = 5 = 5^{1}",
+        "x = 1, \\quad C(1;\\ 4)",
+        "C'(4;\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 124)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "3bacd69efa50261e",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 4$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(4;\\ 1)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "124"
+     ],
+     "a": "5",
+     "asymptote": "-1",
+     "f": "5**x - 1",
+     "image": [
+      "4",
+      "1"
+     ],
+     "level": "5**x - 5",
+     "minus_y_c": "-4",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "5",
+     "true_x_c": 1,
+     "x_c": "1",
+     "x_intercept": "0",
+     "y_c": "4",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "5",
+     "Interval.open(-25, oo)",
+     "0",
+     "(-24, 0)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 25",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 100)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 25 = 100",
+        "a^{3} = 125",
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -25 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 25 = -24:\\ (0;\\ -24)",
+        "\\text{asymptote: } y = -25",
+        "\\text{x-intercept: } 5^x = 25 = 5^{2},\\ x = 2:\\ (2;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9b34c1267c07c598",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = -24$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "5^x - 25 = -24",
+        "5^x = 1 = 5^{0}",
+        "x = 0, \\quad C(0;\\ -24)",
+        "C'(-24;\\ 0)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 25",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ 100)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -25 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9b34c1267c07c598",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = -24$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(-24;\\ 0)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "100"
+     ],
+     "a": "5",
+     "asymptote": "-25",
+     "f": "5**x - 25",
+     "image": [
+      "-24",
+      "0"
+     ],
+     "level": "5**x - 1",
+     "minus_y_c": "24",
+     "q": -25,
+     "range": "Interval.open(-25, oo)",
+     "true_a": "5",
+     "true_x_c": 0,
+     "x_c": "0",
+     "x_intercept": "2",
+     "y_c": "-24",
+     "y_intercept": "-24"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "3/2",
+     "Interval.open(-1, oo)",
+     "3",
+     "(19/8, 3)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ - \\frac{5}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(-2) = a^{-2} - 1 = - \\frac{5}{9}",
+        "a^{-2} = \\frac{4}{9}",
+        "a^{2} = \\frac{9}{4}",
+        "a = \\frac{3}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{3}{2}\\right)^x = 1 = \\left(\\frac{3}{2}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9e3ed8e179beb5c3",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{19}{8}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{3}{2}\\right)^x - 1 = \\frac{19}{8}",
+        "\\left(\\frac{3}{2}\\right)^x = \\frac{27}{8} = \\left(\\frac{3}{2}\\right)^{3}",
+        "x = 3, \\quad C(3;\\ \\frac{19}{8})",
+        "C'(\\frac{19}{8};\\ 3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ - \\frac{5}{9})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{3}{2} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "9e3ed8e179beb5c3",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = \\frac{19}{8}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(\\frac{19}{8};\\ 3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      -2,
+      "-5/9"
+     ],
+     "a": "3/2",
+     "asymptote": "-1",
+     "f": "(3/2)**x - 1",
+     "image": [
+      "19/8",
+      "3"
+     ],
+     "level": "(3/2)**x - 27/8",
+     "minus_y_c": "-19/8",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "3/2",
+     "true_x_c": 3,
+     "x_c": "3",
+     "x_intercept": "0",
+     "y_c": "19/8",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "2/5",
+     "Interval.open(-1, oo)",
+     "3",
+     "(-117/125, 3)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{117}{125})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(3) = a^{3} - 1 = - \\frac{117}{125}",
+        "a^{3} = \\frac{8}{125}",
+        "a = \\frac{2}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 1 = 0:\\ (0;\\ 0)",
+        "\\text{asymptote: } y = -1",
+        "\\text{x-intercept: } \\left(\\frac{2}{5}\\right)^x = 1 = \\left(\\frac{2}{5}\\right)^{0},\\ x = 0:\\ (0;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "72c184b46f12b45c",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{117}{125}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{2}{5}\\right)^x - 1 = - \\frac{117}{125}",
+        "\\left(\\frac{2}{5}\\right)^x = \\frac{8}{125} = \\left(\\frac{2}{5}\\right)^{3}",
+        "x = 3, \\quad C(3;\\ - \\frac{117}{125})",
+        "C'(- \\frac{117}{125};\\ 3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 1",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(3;\\ - \\frac{117}{125})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{2}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -1 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "72c184b46f12b45c",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{117}{125}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{117}{125};\\ 3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      3,
+      "-117/125"
+     ],
+     "a": "2/5",
+     "asymptote": "-1",
+     "f": "(2/5)**x - 1",
+     "image": [
+      "-117/125",
+      "3"
+     ],
+     "level": "(2/5)**x - 8/125",
+     "minus_y_c": "117/125",
+     "q": -1,
+     "range": "Interval.open(-1, oo)",
+     "true_a": "2/5",
+     "true_x_c": 3,
+     "x_c": "3",
+     "x_intercept": "0",
+     "y_c": "-117/125",
+     "y_intercept": "0"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "1/3",
+     "Interval.open(2, oo)",
+     "-3",
+     "(29, -3)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x + 2",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ 11)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(-2) = a^{-2} + 2 = 11",
+        "a^{-2} = 9",
+        "a^{2} = \\frac{1}{9}",
+        "a = \\frac{1}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 2 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 + 2 = 3:\\ (0;\\ 3)",
+        "\\text{asymptote: } y = 2",
+        "\\text{no x-intercept: } f(x) > 2 > 0",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "542f9aea3b4aa7b7",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 29$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{1}{3}\\right)^x + 2 = 29",
+        "\\left(\\frac{1}{3}\\right)^x = 27 = \\left(\\frac{1}{3}\\right)^{-3}",
+        "x = -3, \\quad C(-3;\\ 29)",
+        "C'(29;\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x + 2",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(-2;\\ 11)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{1}{3} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > 2 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "542f9aea3b4aa7b7",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 29$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(29;\\ -3)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      -2,
+      "11"
+     ],
+     "a": "1/3",
+     "asymptote": "2",
+     "f": "2 + (1/3)**x",
+     "image": [
+      "29",
+      "-3"
+     ],
+     "level": "-27 + (1/3)**x",
+     "minus_y_c": "-29",
+     "q": 2,
+     "range": "Interval.open(2, oo)",
+     "true_a": "1/3",
+     "true_x_c": -3,
+     "x_c": "-3",
+     "y_c": "29",
+     "y_intercept": "3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "5",
+     "Interval.open(-5, oo)",
+     "-2",
+     "(-124/25, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 5",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ 20)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 5 = 20",
+        "a^{2} = 25",
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -5 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 5 = -4:\\ (0;\\ -4)",
+        "\\text{asymptote: } y = -5",
+        "\\text{x-intercept: } 5^x = 5 = 5^{1},\\ x = 1:\\ (1;\\ 0)",
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "15bdc97313ab4902",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{124}{25}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "5^x - 5 = - \\frac{124}{25}",
+        "5^x = \\frac{1}{25} = 5^{-2}",
+        "x = -2, \\quad C(-2;\\ - \\frac{124}{25})",
+        "C'(- \\frac{124}{25};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 5",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ 20)$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = 5 \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -5 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: rising } (a > 1)"
+       ],
+       "memo_svg": "15bdc97313ab4902",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = - \\frac{124}{25}$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(- \\frac{124}{25};\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "20"
+     ],
+     "a": "5",
+     "asymptote": "-5",
+     "f": "5**x - 5",
+     "image": [
+      "-124/25",
+      "-2"
+     ],
+     "level": "5**x - 1/25",
+     "minus_y_c": "124/25",
+     "q": -5,
+     "range": "Interval.open(-5, oo)",
+     "true_a": "5",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "1",
+     "y_c": "-124/25",
+     "y_intercept": "-4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "1/5",
+     "Interval.open(-5, oo)",
+     "-2",
+     "(20, -2)"
+    ],
+    "card": {
+     "display_math": "f(x) = a^x - 5",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ - \\frac{124}{25})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "f(2) = a^{2} - 5 = - \\frac{124}{25}",
+        "a^{2} = \\frac{1}{25}",
+        "a = \\frac{1}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -5 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{y-intercept: } f(0) = 1 - 5 = -4:\\ (0;\\ -4)",
+        "\\text{asymptote: } y = -5",
+        "\\text{x-intercept: } \\left(\\frac{1}{5}\\right)^x = 5 = \\left(\\frac{1}{5}\\right)^{-1},\\ x = -1:\\ (-1;\\ 0)",
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "df6214da6e817d5a",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 20$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\left(\\frac{1}{5}\\right)^x - 5 = 20",
+        "\\left(\\frac{1}{5}\\right)^x = 25 = \\left(\\frac{1}{5}\\right)^{-2}",
+        "x = -2, \\quad C(-2;\\ 20)",
+        "C'(20;\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "f(x) = a^x - 5",
+     "graph_svg": null,
+     "instruction": "For some $a > 0$, $f$ is given below, and the point $B(2;\\ - \\frac{124}{25})$ lies on its graph.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate $a$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\frac{1}{5} \\quad (a > 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "y > -5 \\quad \\text{(} a^x > 0 \\text{)}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{shape: falling } (0 < a < 1)"
+       ],
+       "memo_svg": "df6214da6e817d5a",
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "$C$ is the point on $f$ where $y = 20$. Reflect $C$ in the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+       "marks": 3,
+       "memo_steps": [
+        "C'(20;\\ -2)"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "B": [
+      2,
+      "-124/25"
+     ],
+     "a": "1/5",
+     "asymptote": "-5",
+     "f": "-5 + (1/5)**x",
+     "image": [
+      "20",
+      "-2"
+     ],
+     "level": "-25 + (1/5)**x",
+     "minus_y_c": "-20",
+     "q": -5,
+     "range": "Interval.open(-5, oo)",
+     "true_a": "1/5",
+     "true_x_c": -2,
+     "x_c": "-2",
+     "x_intercept": "-1",
+     "y_c": "20",
+     "y_intercept": "-4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "range"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_c"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "image"
+     }
+    ]
+   }
+  },
   "flagpole_sine_rule_show": {
    "0": {
     "canonicals": [],
