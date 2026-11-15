@@ -62767,6 +62767,4329 @@
     ]
    }
   },
+  "code_slot_counting": {
+   "0": {
+    "canonicals": [
+     "67600",
+     "11475",
+     "13770",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, I, M, N, P, Q, Y and Z may not be used.</li><li>A code may not start with J, L or T.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 8 = 18",
+        "\\text{first letter: } 18 - 3 = 15",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 18 - 1 = 17",
+        "15 \\times 9 \\times 17 \\times 5 = 11\\,475"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with J, L or T; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 18",
+        "\\text{second letter: } 18 - 1 = 17",
+        "18 \\times 9 \\times 17 \\times 5 = 13\\,770",
+        "\\dfrac{13\\,770 - 11\\,475}{11\\,475} \\times 100 = 20{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, I, M, N, P, Q, Y and Z may not be used.</li><li>A code may not start with J, L or T.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "15 \\times 9 \\times 17 \\times 5 = 11\\,475"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with J, L or T; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{13\\,770 - 11\\,475}{11\\,475} \\times 100 = 20{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 18,
+     "barred": [
+      "B",
+      "I",
+      "M",
+      "N",
+      "P",
+      "Q",
+      "Y",
+      "Z"
+     ],
+     "drop": "start",
+     "first": 15,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 13770,
+     "n_restricted": 11475,
+     "pct": "20",
+     "r_first": 18,
+     "r_second": 9,
+     "r_third": 17,
+     "rule": "even",
+     "second": 9,
+     "starts": [
+      "J",
+      "L",
+      "T"
+     ],
+     "third": 17
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "67600",
+     "16632",
+     "21600",
+     "2300/77"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters C, S and Y may not be used.</li><li>A code may not start with D or I.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 5.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 2 = 21",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "21 \\times 9 \\times 22 \\times 4 = 16\\,632"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows C, S and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 2 = 24",
+        "\\text{second letter: } 26 - 1 = 25",
+        "24 \\times 9 \\times 25 \\times 4 = 21\\,600",
+        "\\dfrac{21\\,600 - 16\\,632}{16\\,632} \\times 100 = 29{,}87\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters C, S and Y may not be used.</li><li>A code may not start with D or I.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 5.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "21 \\times 9 \\times 22 \\times 4 = 16\\,632"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows C, S and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{21\\,600 - 16\\,632}{16\\,632} \\times 100 = 29{,}87\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "C",
+      "S",
+      "Y"
+     ],
+     "drop": "barred",
+     "first": 21,
+     "k": 5,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 21600,
+     "n_restricted": 16632,
+     "pct": "2300/77",
+     "r_first": 24,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "D",
+      "I"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "67600",
+     "14535",
+     "25875",
+     "25200/323"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, B, G, N, P and S may not be used.</li><li>A code may not start with I, O or X.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 6 = 20",
+        "\\text{first letter: } 20 - 3 = 17",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 20 - 1 = 19",
+        "17 \\times 9 \\times 19 \\times 5 = 14\\,535"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows A, B, G, N, P and S to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 3 = 23",
+        "\\text{second letter: } 26 - 1 = 25",
+        "23 \\times 9 \\times 25 \\times 5 = 25\\,875",
+        "\\dfrac{25\\,875 - 14\\,535}{14\\,535} \\times 100 = 78{,}02\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, B, G, N, P and S may not be used.</li><li>A code may not start with I, O or X.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "17 \\times 9 \\times 19 \\times 5 = 14\\,535"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows A, B, G, N, P and S to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{25\\,875 - 14\\,535}{14\\,535} \\times 100 = 78{,}02\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 20,
+     "barred": [
+      "A",
+      "B",
+      "G",
+      "N",
+      "P",
+      "S"
+     ],
+     "drop": "barred",
+     "first": 17,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 25875,
+     "n_restricted": 14535,
+     "pct": "25200/323",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "even",
+     "second": 9,
+     "starts": [
+      "I",
+      "O",
+      "X"
+     ],
+     "third": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "67600",
+     "9720",
+     "15525",
+     "1075/18"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters O, Q, R, X and Y may not be used.</li><li>A code may not start with F, G or S.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 6.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 5 = 21",
+        "\\text{first letter: } 21 - 3 = 18",
+        "\\text{last digit: } 3",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 21 - 1 = 20",
+        "18 \\times 9 \\times 20 \\times 3 = 9\\,720"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows O, Q, R, X and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 3 = 23",
+        "\\text{second letter: } 26 - 1 = 25",
+        "23 \\times 9 \\times 25 \\times 3 = 15\\,525",
+        "\\dfrac{15\\,525 - 9\\,720}{9\\,720} \\times 100 = 59{,}72\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters O, Q, R, X and Y may not be used.</li><li>A code may not start with F, G or S.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 6.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "18 \\times 9 \\times 20 \\times 3 = 9\\,720"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows O, Q, R, X and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{15\\,525 - 9\\,720}{9\\,720} \\times 100 = 59{,}72\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 21,
+     "barred": [
+      "O",
+      "Q",
+      "R",
+      "X",
+      "Y"
+     ],
+     "drop": "barred",
+     "first": 18,
+     "k": 6,
+     "last": 3,
+     "n_free": 67600,
+     "n_relaxed": 15525,
+     "n_restricted": 9720,
+     "pct": "1075/18",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "F",
+      "G",
+      "S"
+     ],
+     "third": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "67600",
+     "17100",
+     "18900",
+     "200/19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters I, L, Q, V and Y may not be used.</li><li>A code may not start with E or M.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 4.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 5 = 21",
+        "\\text{first letter: } 21 - 2 = 19",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 21 - 1 = 20",
+        "19 \\times 9 \\times 20 \\times 5 = 17\\,100"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with E or M; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 21",
+        "\\text{second letter: } 21 - 1 = 20",
+        "21 \\times 9 \\times 20 \\times 5 = 18\\,900",
+        "\\dfrac{18\\,900 - 17\\,100}{17\\,100} \\times 100 = 10{,}53\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters I, L, Q, V and Y may not be used.</li><li>A code may not start with E or M.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 4.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "19 \\times 9 \\times 20 \\times 5 = 17\\,100"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with E or M; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{18\\,900 - 17\\,100}{17\\,100} \\times 100 = 10{,}53\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 21,
+     "barred": [
+      "I",
+      "L",
+      "Q",
+      "V",
+      "Y"
+     ],
+     "drop": "start",
+     "first": 19,
+     "k": 4,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 18900,
+     "n_restricted": 17100,
+     "pct": "200/19",
+     "r_first": 21,
+     "r_second": 9,
+     "r_third": 20,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "E",
+      "M"
+     ],
+     "third": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "67600",
+     "19845",
+     "28125",
+     "18400/441"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters F, J, V and Y may not be used.</li><li>A code may not start with U.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 4 = 22",
+        "\\text{first letter: } 22 - 1 = 21",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 22 - 1 = 21",
+        "21 \\times 9 \\times 21 \\times 5 = 19\\,845"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows F, J, V and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 1 = 25",
+        "\\text{second letter: } 26 - 1 = 25",
+        "25 \\times 9 \\times 25 \\times 5 = 28\\,125",
+        "\\dfrac{28\\,125 - 19\\,845}{19\\,845} \\times 100 = 41{,}72\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters F, J, V and Y may not be used.</li><li>A code may not start with U.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "21 \\times 9 \\times 21 \\times 5 = 19\\,845"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows F, J, V and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{28\\,125 - 19\\,845}{19\\,845} \\times 100 = 41{,}72\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 22,
+     "barred": [
+      "F",
+      "J",
+      "V",
+      "Y"
+     ],
+     "drop": "barred",
+     "first": 21,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 28125,
+     "n_restricted": 19845,
+     "pct": "18400/441",
+     "r_first": 25,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "even",
+     "second": 9,
+     "starts": [
+      "U"
+     ],
+     "third": 21
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "67600",
+     "19044",
+     "19872",
+     "100/23"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters T and W may not be used.</li><li>A code may not start with Y.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 2 = 24",
+        "\\text{first letter: } 24 - 1 = 23",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 24 - 1 = 23",
+        "23 \\times 9 \\times 23 \\times 4 = 19\\,044"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with Y; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 24",
+        "\\text{second letter: } 24 - 1 = 23",
+        "24 \\times 9 \\times 23 \\times 4 = 19\\,872",
+        "\\dfrac{19\\,872 - 19\\,044}{19\\,044} \\times 100 = 4{,}35\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters T and W may not be used.</li><li>A code may not start with Y.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "23 \\times 9 \\times 23 \\times 4 = 19\\,044"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with Y; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{19\\,872 - 19\\,044}{19\\,044} \\times 100 = 4{,}35\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 24,
+     "barred": [
+      "T",
+      "W"
+     ],
+     "drop": "start",
+     "first": 23,
+     "k": 0,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 19872,
+     "n_restricted": 19044,
+     "pct": "100/23",
+     "r_first": 24,
+     "r_second": 9,
+     "r_third": 23,
+     "rule": "prime",
+     "second": 9,
+     "starts": [
+      "Y"
+     ],
+     "third": 23
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "67600",
+     "21780",
+     "22770",
+     "50/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, Q and X may not be used.</li><li>A code may not start with B.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 1 = 22",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "22 \\times 9 \\times 22 \\times 5 = 21\\,780"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with B; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 23",
+        "\\text{second letter: } 23 - 1 = 22",
+        "23 \\times 9 \\times 22 \\times 5 = 22\\,770",
+        "\\dfrac{22\\,770 - 21\\,780}{21\\,780} \\times 100 = 4{,}55\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, Q and X may not be used.</li><li>A code may not start with B.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "22 \\times 9 \\times 22 \\times 5 = 21\\,780"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with B; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{22\\,770 - 21\\,780}{21\\,780} \\times 100 = 4{,}55\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "A",
+      "Q",
+      "X"
+     ],
+     "drop": "start",
+     "first": 22,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 22770,
+     "n_restricted": 21780,
+     "pct": "50/11",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 22,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "B"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "67600",
+     "15120",
+     "21600",
+     "300/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters J, N, P and Z may not be used.</li><li>A code may not start with H or O.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 4 = 22",
+        "\\text{first letter: } 22 - 2 = 20",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 22 - 1 = 21",
+        "20 \\times 9 \\times 21 \\times 4 = 15\\,120"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows J, N, P and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 2 = 24",
+        "\\text{second letter: } 26 - 1 = 25",
+        "24 \\times 9 \\times 25 \\times 4 = 21\\,600",
+        "\\dfrac{21\\,600 - 15\\,120}{15\\,120} \\times 100 = 42{,}86\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters J, N, P and Z may not be used.</li><li>A code may not start with H or O.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "20 \\times 9 \\times 21 \\times 4 = 15\\,120"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows J, N, P and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{21\\,600 - 15\\,120}{15\\,120} \\times 100 = 42{,}86\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 22,
+     "barred": [
+      "J",
+      "N",
+      "P",
+      "Z"
+     ],
+     "drop": "barred",
+     "first": 20,
+     "k": 0,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 21600,
+     "n_restricted": 15120,
+     "pct": "300/7",
+     "r_first": 24,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "prime",
+     "second": 9,
+     "starts": [
+      "H",
+      "O"
+     ],
+     "third": 21
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "67600",
+     "12996",
+     "15200",
+     "2900/171"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters F, J, L, N, R and Y may not be used.</li><li>A code may not start with I.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 5.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 6 = 20",
+        "\\text{first letter: } 20 - 1 = 19",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 20 - 1 = 19",
+        "19 \\times 9 \\times 19 \\times 4 = 12\\,996"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first digit: } 10",
+        "\\text{second letter: } 20",
+        "19 \\times 10 \\times 20 \\times 4 = 15\\,200",
+        "\\dfrac{15\\,200 - 12\\,996}{12\\,996} \\times 100 = 16{,}96\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters F, J, L, N, R and Y may not be used.</li><li>A code may not start with I.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 5.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "19 \\times 9 \\times 19 \\times 4 = 12\\,996"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{15\\,200 - 12\\,996}{12\\,996} \\times 100 = 16{,}96\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 20,
+     "barred": [
+      "F",
+      "J",
+      "L",
+      "N",
+      "R",
+      "Y"
+     ],
+     "drop": "repeats",
+     "first": 19,
+     "k": 5,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 15200,
+     "n_restricted": 12996,
+     "pct": "2900/171",
+     "r_first": 19,
+     "r_second": 10,
+     "r_third": 20,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "I"
+     ],
+     "third": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "67600",
+     "24948",
+     "28980",
+     "1600/99"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters D, O and V may not be used.</li><li>A code may not start with H or K.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 3.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 2 = 21",
+        "\\text{last digit: } 6",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "21 \\times 9 \\times 22 \\times 6 = 24\\,948"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first digit: } 10",
+        "\\text{second letter: } 23",
+        "21 \\times 10 \\times 23 \\times 6 = 28\\,980",
+        "\\dfrac{28\\,980 - 24\\,948}{24\\,948} \\times 100 = 16{,}16\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters D, O and V may not be used.</li><li>A code may not start with H or K.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 3.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "21 \\times 9 \\times 22 \\times 6 = 24\\,948"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{28\\,980 - 24\\,948}{24\\,948} \\times 100 = 16{,}16\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "D",
+      "O",
+      "V"
+     ],
+     "drop": "repeats",
+     "first": 21,
+     "k": 3,
+     "last": 6,
+     "n_free": 67600,
+     "n_relaxed": 28980,
+     "n_restricted": 24948,
+     "pct": "1600/99",
+     "r_first": 21,
+     "r_second": 10,
+     "r_third": 23,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "H",
+      "K"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "67600",
+     "10368",
+     "20700",
+     "7175/72"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, D, G, L, M, Q and Y may not be used.</li><li>A code may not start with E, J or W.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 7 = 19",
+        "\\text{first letter: } 19 - 3 = 16",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 19 - 1 = 18",
+        "16 \\times 9 \\times 18 \\times 4 = 10\\,368"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows B, D, G, L, M, Q and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 3 = 23",
+        "\\text{second letter: } 26 - 1 = 25",
+        "23 \\times 9 \\times 25 \\times 4 = 20\\,700",
+        "\\dfrac{20\\,700 - 10\\,368}{10\\,368} \\times 100 = 99{,}65\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, D, G, L, M, Q and Y may not be used.</li><li>A code may not start with E, J or W.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "16 \\times 9 \\times 18 \\times 4 = 10\\,368"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows B, D, G, L, M, Q and Y to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{20\\,700 - 10\\,368}{10\\,368} \\times 100 = 99{,}65\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 19,
+     "barred": [
+      "B",
+      "D",
+      "G",
+      "L",
+      "M",
+      "Q",
+      "Y"
+     ],
+     "drop": "barred",
+     "first": 16,
+     "k": 0,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 20700,
+     "n_restricted": 10368,
+     "pct": "7175/72",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "prime",
+     "second": 9,
+     "starts": [
+      "E",
+      "J",
+      "W"
+     ],
+     "third": 18
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "67600",
+     "6885",
+     "8100",
+     "300/17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, C, F, G, I, J, L and Y may not be used.</li><li>A code may not start with N, V or Z.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 6.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 8 = 18",
+        "\\text{first letter: } 18 - 3 = 15",
+        "\\text{last digit: } 3",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 18 - 1 = 17",
+        "15 \\times 9 \\times 17 \\times 3 = 6\\,885"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first digit: } 10",
+        "\\text{second letter: } 18",
+        "15 \\times 10 \\times 18 \\times 3 = 8\\,100",
+        "\\dfrac{8\\,100 - 6\\,885}{6\\,885} \\times 100 = 17{,}65\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, C, F, G, I, J, L and Y may not be used.</li><li>A code may not start with N, V or Z.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 6.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "15 \\times 9 \\times 17 \\times 3 = 6\\,885"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{8\\,100 - 6\\,885}{6\\,885} \\times 100 = 17{,}65\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 18,
+     "barred": [
+      "B",
+      "C",
+      "F",
+      "G",
+      "I",
+      "J",
+      "L",
+      "Y"
+     ],
+     "drop": "repeats",
+     "first": 15,
+     "k": 6,
+     "last": 3,
+     "n_free": 67600,
+     "n_relaxed": 8100,
+     "n_restricted": 6885,
+     "pct": "300/17",
+     "r_first": 15,
+     "r_second": 10,
+     "r_third": 18,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "N",
+      "V",
+      "Z"
+     ],
+     "third": 17
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "67600",
+     "19278",
+     "37800",
+     "4900/51"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters D, E, I, U, V, Y and Z may not be used.</li><li>A code may not start with F or K.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 2.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 7 = 19",
+        "\\text{first letter: } 19 - 2 = 17",
+        "\\text{last digit: } 7",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 19 - 1 = 18",
+        "17 \\times 9 \\times 18 \\times 7 = 19\\,278"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows D, E, I, U, V, Y and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 2 = 24",
+        "\\text{second letter: } 26 - 1 = 25",
+        "24 \\times 9 \\times 25 \\times 7 = 37\\,800",
+        "\\dfrac{37\\,800 - 19\\,278}{19\\,278} \\times 100 = 96{,}08\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters D, E, I, U, V, Y and Z may not be used.</li><li>A code may not start with F or K.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 2.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "17 \\times 9 \\times 18 \\times 7 = 19\\,278"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows D, E, I, U, V, Y and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{37\\,800 - 19\\,278}{19\\,278} \\times 100 = 96{,}08\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 19,
+     "barred": [
+      "D",
+      "E",
+      "I",
+      "U",
+      "V",
+      "Y",
+      "Z"
+     ],
+     "drop": "barred",
+     "first": 17,
+     "k": 2,
+     "last": 7,
+     "n_free": 67600,
+     "n_relaxed": 37800,
+     "n_restricted": 19278,
+     "pct": "4900/51",
+     "r_first": 24,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "F",
+      "K"
+     ],
+     "third": 18
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "67600",
+     "13068",
+     "16875",
+     "3525/121"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters N, W and Z may not be used.</li><li>A code may not start with U.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 6.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 1 = 22",
+        "\\text{last digit: } 3",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "22 \\times 9 \\times 22 \\times 3 = 13\\,068"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows N, W and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 1 = 25",
+        "\\text{second letter: } 26 - 1 = 25",
+        "25 \\times 9 \\times 25 \\times 3 = 16\\,875",
+        "\\dfrac{16\\,875 - 13\\,068}{13\\,068} \\times 100 = 29{,}13\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters N, W and Z may not be used.</li><li>A code may not start with U.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 6.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "22 \\times 9 \\times 22 \\times 3 = 13\\,068"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows N, W and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{16\\,875 - 13\\,068}{13\\,068} \\times 100 = 29{,}13\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "N",
+      "W",
+      "Z"
+     ],
+     "drop": "barred",
+     "first": 22,
+     "k": 6,
+     "last": 3,
+     "n_free": 67600,
+     "n_relaxed": 16875,
+     "n_restricted": 13068,
+     "pct": "3525/121",
+     "r_first": 25,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "U"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "67600",
+     "15840",
+     "20700",
+     "675/22"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, H and T may not be used.</li><li>A code may not start with D, F or O.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 3 = 20",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "20 \\times 9 \\times 22 \\times 4 = 15\\,840"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows A, H and T to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 3 = 23",
+        "\\text{second letter: } 26 - 1 = 25",
+        "23 \\times 9 \\times 25 \\times 4 = 20\\,700",
+        "\\dfrac{20\\,700 - 15\\,840}{15\\,840} \\times 100 = 30{,}68\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, H and T may not be used.</li><li>A code may not start with D, F or O.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "20 \\times 9 \\times 22 \\times 4 = 15\\,840"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows A, H and T to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{20\\,700 - 15\\,840}{15\\,840} \\times 100 = 30{,}68\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "A",
+      "H",
+      "T"
+     ],
+     "drop": "barred",
+     "first": 20,
+     "k": 0,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 20700,
+     "n_restricted": 15840,
+     "pct": "675/22",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "prime",
+     "second": 9,
+     "starts": [
+      "D",
+      "F",
+      "O"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "67600",
+     "17136",
+     "37800",
+     "2050/17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, C, J, M, N, Q, S and Z may not be used.</li><li>A code may not start with E or L.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 2.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 8 = 18",
+        "\\text{first letter: } 18 - 2 = 16",
+        "\\text{last digit: } 7",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 18 - 1 = 17",
+        "16 \\times 9 \\times 17 \\times 7 = 17\\,136"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows A, C, J, M, N, Q, S and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 2 = 24",
+        "\\text{second letter: } 26 - 1 = 25",
+        "24 \\times 9 \\times 25 \\times 7 = 37\\,800",
+        "\\dfrac{37\\,800 - 17\\,136}{17\\,136} \\times 100 = 120{,}59\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, C, J, M, N, Q, S and Z may not be used.</li><li>A code may not start with E or L.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a digit more than 2.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "16 \\times 9 \\times 17 \\times 7 = 17\\,136"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows A, C, J, M, N, Q, S and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{37\\,800 - 17\\,136}{17\\,136} \\times 100 = 120{,}59\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 18,
+     "barred": [
+      "A",
+      "C",
+      "J",
+      "M",
+      "N",
+      "Q",
+      "S",
+      "Z"
+     ],
+     "drop": "barred",
+     "first": 16,
+     "k": 2,
+     "last": 7,
+     "n_free": 67600,
+     "n_relaxed": 37800,
+     "n_restricted": 17136,
+     "pct": "2050/17",
+     "r_first": 24,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "more_than",
+     "second": 9,
+     "starts": [
+      "E",
+      "L"
+     ],
+     "third": 17
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "67600",
+     "12960",
+     "15200",
+     "1400/81"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters F, G, M, S, V, W and X may not be used.</li><li>A code may not start with C, E or J.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 7 = 19",
+        "\\text{first letter: } 19 - 3 = 16",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 19 - 1 = 18",
+        "16 \\times 9 \\times 18 \\times 5 = 12\\,960"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first digit: } 10",
+        "\\text{second letter: } 19",
+        "16 \\times 10 \\times 19 \\times 5 = 15\\,200",
+        "\\dfrac{15\\,200 - 12\\,960}{12\\,960} \\times 100 = 17{,}28\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters F, G, M, S, V, W and X may not be used.</li><li>A code may not start with C, E or J.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "16 \\times 9 \\times 18 \\times 5 = 12\\,960"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{15\\,200 - 12\\,960}{12\\,960} \\times 100 = 17{,}28\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 19,
+     "barred": [
+      "F",
+      "G",
+      "M",
+      "S",
+      "V",
+      "W",
+      "X"
+     ],
+     "drop": "repeats",
+     "first": 16,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 15200,
+     "n_restricted": 12960,
+     "pct": "1400/81",
+     "r_first": 16,
+     "r_second": 10,
+     "r_third": 19,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "C",
+      "E",
+      "J"
+     ],
+     "third": 18
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "67600",
+     "14400",
+     "15120",
+     "5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, G, J, U and Y may not be used.</li><li>A code may not start with P.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 5 = 21",
+        "\\text{first letter: } 21 - 1 = 20",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 21 - 1 = 20",
+        "20 \\times 9 \\times 20 \\times 4 = 14\\,400"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with P; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 21",
+        "\\text{second letter: } 21 - 1 = 20",
+        "21 \\times 9 \\times 20 \\times 4 = 15\\,120",
+        "\\dfrac{15\\,120 - 14\\,400}{14\\,400} \\times 100 = 5{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, G, J, U and Y may not be used.</li><li>A code may not start with P.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "20 \\times 9 \\times 20 \\times 4 = 14\\,400"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with P; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{15\\,120 - 14\\,400}{14\\,400} \\times 100 = 5{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 21,
+     "barred": [
+      "A",
+      "G",
+      "J",
+      "U",
+      "Y"
+     ],
+     "drop": "start",
+     "first": 20,
+     "k": 0,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 15120,
+     "n_restricted": 14400,
+     "pct": "5",
+     "r_first": 21,
+     "r_second": 9,
+     "r_third": 20,
+     "rule": "prime",
+     "second": 9,
+     "starts": [
+      "P"
+     ],
+     "third": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "67600",
+     "12960",
+     "15390",
+     "75/4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, G, N, R, T, V and Z may not be used.</li><li>A code may not start with E, P or Y.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 7 = 19",
+        "\\text{first letter: } 19 - 3 = 16",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 19 - 1 = 18",
+        "16 \\times 9 \\times 18 \\times 5 = 12\\,960"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with E, P or Y; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 19",
+        "\\text{second letter: } 19 - 1 = 18",
+        "19 \\times 9 \\times 18 \\times 5 = 15\\,390",
+        "\\dfrac{15\\,390 - 12\\,960}{12\\,960} \\times 100 = 18{,}75\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, G, N, R, T, V and Z may not be used.</li><li>A code may not start with E, P or Y.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "16 \\times 9 \\times 18 \\times 5 = 12\\,960"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with E, P or Y; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{15\\,390 - 12\\,960}{12\\,960} \\times 100 = 18{,}75\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 19,
+     "barred": [
+      "B",
+      "G",
+      "N",
+      "R",
+      "T",
+      "V",
+      "Z"
+     ],
+     "drop": "start",
+     "first": 16,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 15390,
+     "n_restricted": 12960,
+     "pct": "75/4",
+     "r_first": 19,
+     "r_second": 9,
+     "r_third": 18,
+     "rule": "even",
+     "second": 9,
+     "starts": [
+      "E",
+      "P",
+      "Y"
+     ],
+     "third": 18
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "67600",
+     "11016",
+     "12920",
+     "1400/81"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters C, G, I, J, P, U and W may not be used.</li><li>A code may not start with R or X.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 7 = 19",
+        "\\text{first letter: } 19 - 2 = 17",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 19 - 1 = 18",
+        "17 \\times 9 \\times 18 \\times 4 = 11\\,016"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first digit: } 10",
+        "\\text{second letter: } 19",
+        "17 \\times 10 \\times 19 \\times 4 = 12\\,920",
+        "\\dfrac{12\\,920 - 11\\,016}{11\\,016} \\times 100 = 17{,}28\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters C, G, I, J, P, U and W may not be used.</li><li>A code may not start with R or X.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "17 \\times 9 \\times 18 \\times 4 = 11\\,016"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{12\\,920 - 11\\,016}{11\\,016} \\times 100 = 17{,}28\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 19,
+     "barred": [
+      "C",
+      "G",
+      "I",
+      "J",
+      "P",
+      "U",
+      "W"
+     ],
+     "drop": "repeats",
+     "first": 17,
+     "k": 0,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 12920,
+     "n_restricted": 11016,
+     "pct": "1400/81",
+     "r_first": 17,
+     "r_second": 10,
+     "r_third": 19,
+     "rule": "prime",
+     "second": 9,
+     "starts": [
+      "R",
+      "X"
+     ],
+     "third": 18
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "67600",
+     "23805",
+     "28125",
+     "9600/529"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E and X may not be used.</li><li>A code may not start with R.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 2 = 24",
+        "\\text{first letter: } 24 - 1 = 23",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 24 - 1 = 23",
+        "23 \\times 9 \\times 23 \\times 5 = 23\\,805"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows E and X to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 1 = 25",
+        "\\text{second letter: } 26 - 1 = 25",
+        "25 \\times 9 \\times 25 \\times 5 = 28\\,125",
+        "\\dfrac{28\\,125 - 23\\,805}{23\\,805} \\times 100 = 18{,}15\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E and X may not be used.</li><li>A code may not start with R.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "23 \\times 9 \\times 23 \\times 5 = 23\\,805"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows E and X to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{28\\,125 - 23\\,805}{23\\,805} \\times 100 = 18{,}15\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 24,
+     "barred": [
+      "E",
+      "X"
+     ],
+     "drop": "barred",
+     "first": 23,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 28125,
+     "n_restricted": 23805,
+     "pct": "9600/529",
+     "r_first": 25,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "even",
+     "second": 9,
+     "starts": [
+      "R"
+     ],
+     "third": 23
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "67600",
+     "15390",
+     "27000",
+     "4300/57"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters C, J, L, T, X and Z may not be used.</li><li>A code may not start with Q or Y.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 6 = 20",
+        "\\text{first letter: } 20 - 2 = 18",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 20 - 1 = 19",
+        "18 \\times 9 \\times 19 \\times 5 = 15\\,390"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows C, J, L, T, X and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 2 = 24",
+        "\\text{second letter: } 26 - 1 = 25",
+        "24 \\times 9 \\times 25 \\times 5 = 27\\,000",
+        "\\dfrac{27\\,000 - 15\\,390}{15\\,390} \\times 100 = 75{,}44\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters C, J, L, T, X and Z may not be used.</li><li>A code may not start with Q or Y.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "18 \\times 9 \\times 19 \\times 5 = 15\\,390"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows C, J, L, T, X and Z to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{27\\,000 - 15\\,390}{15\\,390} \\times 100 = 75{,}44\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 20,
+     "barred": [
+      "C",
+      "J",
+      "L",
+      "T",
+      "X",
+      "Z"
+     ],
+     "drop": "barred",
+     "first": 18,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 27000,
+     "n_restricted": 15390,
+     "pct": "4300/57",
+     "r_first": 24,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "Q",
+      "Y"
+     ],
+     "third": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "67600",
+     "19800",
+     "22770",
+     "15"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E, R and S may not be used.</li><li>A code may not start with L, P or T.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 3 = 20",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "20 \\times 9 \\times 22 \\times 5 = 19\\,800"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with L, P or T; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 23",
+        "\\text{second letter: } 23 - 1 = 22",
+        "23 \\times 9 \\times 22 \\times 5 = 22\\,770",
+        "\\dfrac{22\\,770 - 19\\,800}{19\\,800} \\times 100 = 15{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E, R and S may not be used.</li><li>A code may not start with L, P or T.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "20 \\times 9 \\times 22 \\times 5 = 19\\,800"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with L, P or T; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{22\\,770 - 19\\,800}{19\\,800} \\times 100 = 15{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "E",
+      "R",
+      "S"
+     ],
+     "drop": "start",
+     "first": 20,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 22770,
+     "n_restricted": 19800,
+     "pct": "15",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 22,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "L",
+      "P",
+      "T"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "67600",
+     "21780",
+     "28125",
+     "3525/121"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters D, J and X may not be used.</li><li>A code may not start with M.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 1 = 22",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "22 \\times 9 \\times 22 \\times 5 = 21\\,780"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows D, J and X to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 1 = 25",
+        "\\text{second letter: } 26 - 1 = 25",
+        "25 \\times 9 \\times 25 \\times 5 = 28\\,125",
+        "\\dfrac{28\\,125 - 21\\,780}{21\\,780} \\times 100 = 29{,}13\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters D, J and X may not be used.</li><li>A code may not start with M.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "22 \\times 9 \\times 22 \\times 5 = 21\\,780"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows D, J and X to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{28\\,125 - 21\\,780}{21\\,780} \\times 100 = 29{,}13\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "D",
+      "J",
+      "X"
+     ],
+     "drop": "barred",
+     "first": 22,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 28125,
+     "n_restricted": 21780,
+     "pct": "3525/121",
+     "r_first": 25,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "M"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "67600",
+     "14535",
+     "25875",
+     "25200/323"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters I, L, Q, U, W and X may not be used.</li><li>A code may not start with A, H or O.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 6 = 20",
+        "\\text{first letter: } 20 - 3 = 17",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 20 - 1 = 19",
+        "17 \\times 9 \\times 19 \\times 5 = 14\\,535"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows I, L, Q, U, W and X to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 26 - 3 = 23",
+        "\\text{second letter: } 26 - 1 = 25",
+        "23 \\times 9 \\times 25 \\times 5 = 25\\,875",
+        "\\dfrac{25\\,875 - 14\\,535}{14\\,535} \\times 100 = 78{,}02\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters I, L, Q, U, W and X may not be used.</li><li>A code may not start with A, H or O.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "17 \\times 9 \\times 19 \\times 5 = 14\\,535"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows I, L, Q, U, W and X to be used; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{25\\,875 - 14\\,535}{14\\,535} \\times 100 = 78{,}02\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 20,
+     "barred": [
+      "I",
+      "L",
+      "Q",
+      "U",
+      "W",
+      "X"
+     ],
+     "drop": "barred",
+     "first": 17,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 25875,
+     "n_restricted": 14535,
+     "pct": "25200/323",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 25,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "A",
+      "H",
+      "O"
+     ],
+     "third": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "67600",
+     "10404",
+     "12240",
+     "300/17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, B, C, E, I, P, S and Z may not be used.</li><li>A code may not start with X.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 8 = 18",
+        "\\text{first letter: } 18 - 1 = 17",
+        "\\text{last digit: } 4",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 18 - 1 = 17",
+        "17 \\times 9 \\times 17 \\times 4 = 10\\,404"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first digit: } 10",
+        "\\text{second letter: } 18",
+        "17 \\times 10 \\times 18 \\times 4 = 12\\,240",
+        "\\dfrac{12\\,240 - 10\\,404}{10\\,404} \\times 100 = 17{,}65\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters A, B, C, E, I, P, S and Z may not be used.</li><li>A code may not start with X.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in a prime digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "17 \\times 9 \\times 17 \\times 4 = 10\\,404"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{12\\,240 - 10\\,404}{10\\,404} \\times 100 = 17{,}65\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 18,
+     "barred": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "I",
+      "P",
+      "S",
+      "Z"
+     ],
+     "drop": "repeats",
+     "first": 17,
+     "k": 0,
+     "last": 4,
+     "n_free": 67600,
+     "n_relaxed": 12240,
+     "n_restricted": 10404,
+     "pct": "300/17",
+     "r_first": 17,
+     "r_second": 10,
+     "r_third": 18,
+     "rule": "prime",
+     "second": 9,
+     "starts": [
+      "X"
+     ],
+     "third": 17
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "67600",
+     "18900",
+     "20790",
+     "10"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, E, M and U may not be used.</li><li>A code may not start with C or R.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 4 = 22",
+        "\\text{first letter: } 22 - 2 = 20",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 22 - 1 = 21",
+        "20 \\times 9 \\times 21 \\times 5 = 18\\,900"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with C or R; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 22",
+        "\\text{second letter: } 22 - 1 = 21",
+        "22 \\times 9 \\times 21 \\times 5 = 20\\,790",
+        "\\dfrac{20\\,790 - 18\\,900}{18\\,900} \\times 100 = 10{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters B, E, M and U may not be used.</li><li>A code may not start with C or R.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "20 \\times 9 \\times 21 \\times 5 = 18\\,900"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with C or R; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{20\\,790 - 18\\,900}{18\\,900} \\times 100 = 10{,}00\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 22,
+     "barred": [
+      "B",
+      "E",
+      "M",
+      "U"
+     ],
+     "drop": "start",
+     "first": 20,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 20790,
+     "n_restricted": 18900,
+     "pct": "10",
+     "r_first": 22,
+     "r_second": 9,
+     "r_third": 21,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "C",
+      "R"
+     ],
+     "third": 21
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "67600",
+     "21780",
+     "22770",
+     "50/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E, L and M may not be used.</li><li>A code may not start with G.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 3 = 23",
+        "\\text{first letter: } 23 - 1 = 22",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 23 - 1 = 22",
+        "22 \\times 9 \\times 22 \\times 5 = 21\\,780"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with G; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first letter: } 23",
+        "\\text{second letter: } 23 - 1 = 22",
+        "23 \\times 9 \\times 22 \\times 5 = 22\\,770",
+        "\\dfrac{22\\,770 - 21\\,780}{21\\,780} \\times 100 = 4{,}55\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E, L and M may not be used.</li><li>A code may not start with G.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an even digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "22 \\times 9 \\times 22 \\times 5 = 21\\,780"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows a code to start with G; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{22\\,770 - 21\\,780}{21\\,780} \\times 100 = 4{,}55\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 23,
+     "barred": [
+      "E",
+      "L",
+      "M"
+     ],
+     "drop": "start",
+     "first": 22,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 22770,
+     "n_restricted": 21780,
+     "pct": "50/11",
+     "r_first": 23,
+     "r_second": 9,
+     "r_third": 22,
+     "rule": "even",
+     "second": 9,
+     "starts": [
+      "G"
+     ],
+     "third": 22
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "67600",
+     "17100",
+     "19950",
+     "50/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E, F, I, L and T may not be used.</li><li>A code may not start with A or K.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "\\text{letters allowed: } 26 - 5 = 21",
+        "\\text{first letter: } 21 - 2 = 19",
+        "\\text{last digit: } 5",
+        "\\text{first digit: } 10 - 1 = 9",
+        "\\text{second letter: } 21 - 1 = 20",
+        "19 \\times 9 \\times 20 \\times 5 = 17\\,100"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{first digit: } 10",
+        "\\text{second letter: } 21",
+        "19 \\times 10 \\times 21 \\times 5 = 19\\,950",
+        "\\dfrac{19\\,950 - 17\\,100}{17\\,100} \\times 100 = 16{,}67\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A company gives each customer a four-character code of the form letter, digit, letter, digit, using the 26 letters of the alphabet and the digits 0 to 9.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible if letters and digits may be repeated?",
+       "marks": 2,
+       "memo_steps": [
+        "26 \\times 10 \\times 26 \\times 10 = 67\\,600"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "How many codes are possible under these rules?<ul class=\"clues\"><li>The letters E, F, I, L and T may not be used.</li><li>A code may not start with A or K.</li><li>No letter or digit may appear twice in a code.</li><li>A code must end in an odd digit.</li></ul>",
+       "marks": 4,
+       "memo_steps": [
+        "19 \\times 9 \\times 20 \\times 5 = 17\\,100"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The company now allows letters and digits to be repeated; the other rules of the previous question still hold. Calculate the percentage increase in the number of codes, correct to two decimal places.",
+       "marks": 2,
+       "memo_steps": [
+        "\\dfrac{19\\,950 - 17\\,100}{17\\,100} \\times 100 = 16{,}67\\%"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "allowed": 21,
+     "barred": [
+      "E",
+      "F",
+      "I",
+      "L",
+      "T"
+     ],
+     "drop": "repeats",
+     "first": 19,
+     "k": 0,
+     "last": 5,
+     "n_free": 67600,
+     "n_relaxed": 19950,
+     "n_restricted": 17100,
+     "pct": "50/3",
+     "r_first": 19,
+     "r_second": 10,
+     "r_third": 21,
+     "rule": "odd",
+     "second": 9,
+     "starts": [
+      "A",
+      "K"
+     ],
+     "third": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_free"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_restricted"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_relaxed"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "pct"
+     }
+    ]
+   }
+  },
   "compound_angle_collapse": {
    "0": {
     "canonicals": [
