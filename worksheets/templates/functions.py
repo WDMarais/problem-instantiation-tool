@@ -16,6 +16,7 @@ from content.problems.circle_from_graph import model as circle_from_graph_model
 from content.problems.exponential_and_line import exponential_and_line
 from content.problems.exponential_from_graph import exponential_from_graph
 from content.problems.exponential_inverse import exponential_inverse
+from content.problems.exponential_point_image import exponential_point_image
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_and_line import model as and_line_model
 from content.problems.hyperbola_from_features import hyperbola_from_features
@@ -2019,4 +2020,111 @@ EL_PARTS = (
     PartSpec("shifted", _el_shifted, default_marks=1),
     PartSpec("inverse_domain", _el_inverse_domain, default_marks=2),
     PartSpec("inverse_equation", _el_inverse_equation, default_marks=2),
+)
+
+
+@registers(exponential_point_image)
+def template_exponential_point_image(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for f(x) = a^x + q through B (2024 Nov P1 Q4):
+    a, the range, the sketch, and a point's image in y = x (see
+    ``content/problems/exponential_point_image.py``)."""
+    k, y_b = params["B"]
+    return ProblemCard(
+        instruction=(
+            rf"For some $a > 0$, $f$ is given below, and the point "
+            rf"$B({k};\ {sympy.latex(y_b)})$ lies on its graph."
+        ),
+        display_math=rf"f(x) = a^x {_epi_q(params['q'])}",
+        worked_steps=[],
+        subparts=compose_parts(
+            EXPONENTIAL_POINT_IMAGE_PARTS, exponential_point_image, params, detail
+        ),
+    )
+
+
+def _epi_q(q: int) -> str:
+    """'- 1', '+ 3': the shift as f prints it (q is never 0)."""
+    return f"- {-q}" if q < 0 else f"+ {q}"
+
+
+def _epi_base(a) -> str:
+    """a as a base: 2, or (2/3) bracketed."""
+    return str(a) if a.is_Integer else rf"\left({sympy.latex(a)}\right)"
+
+
+def _exponential_point_image_base(p: dict) -> PartText:
+    k, y_b = p["B"]
+    q, a = p["q"], p["a"]
+    power = y_b - q
+    steps = [
+        rf"f({k}) = a^{{{k}}} {_epi_q(q)} = {sympy.latex(y_b)}",
+        rf"a^{{{k}}} = {sympy.latex(power)}",
+    ]
+    if k < 0:  # a^{-k} = 1/power
+        steps.append(rf"a^{{{-k}}} = {sympy.latex(1 / power)}")
+    steps.append(rf"a = {sympy.latex(a)} \quad (a > 0)")
+    return PartText("Calculate $a$.", steps)
+
+
+def _exponential_point_image_range(p: dict) -> PartText:
+    return PartText(
+        "Write down the range of $f$.",
+        [rf"y > {p['q']} \quad \text{{(}} a^x > 0 \text{{)}}"],
+    )
+
+
+def _exponential_point_image_sketch(p: dict) -> PartText:
+    a, q = p["a"], p["q"]
+    y0 = p["y_intercept"]
+    steps = [
+        rf"\text{{y-intercept: }} f(0) = 1 {_epi_q(q)} = {y0}:\ (0;\ {y0})",
+        rf"\text{{asymptote: }} y = {q}",
+    ]
+    points = [(0, int(y0))]
+    if q < 0:
+        n = p["x_intercept"]
+        steps.append(
+            rf"\text{{x-intercept: }} {_epi_base(a)}^x = {-q} = "
+            rf"{_epi_base(a)}^{{{n}}},\ x = {n}:\ ({n};\ 0)"
+        )
+        if n != 0:
+            points.append((int(n), 0))
+    else:
+        steps.append(rf"\text{{no x-intercept: }} f(x) > {q} > 0")
+    rising = a > 1
+    steps.append(
+        r"\text{shape: rising } (a > 1)"
+        if rising
+        else r"\text{shape: falling } (0 < a < 1)"
+    )
+    scene = exponential_scene(1, float(a), q, points=tuple(points))
+    return PartText(
+        "Draw a sketch of $f$, labelling where it cuts the axes and its asymptote.",
+        steps,
+        memo_svg=render_scene(scene),
+    )
+
+
+def _exponential_point_image_image(p: dict) -> PartText:
+    a, q, y_c, x_c = p["a"], p["q"], p["y_c"], p["x_c"]
+    base = _epi_base(a)
+    level = y_c - q
+    image = p["image"]
+    return PartText(
+        rf"$C$ is the point on $f$ where $y = {sympy.latex(y_c)}$. Reflect $C$ in "
+        r"the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
+        [
+            rf"{base}^x {_epi_q(q)} = {sympy.latex(y_c)}",
+            rf"{base}^x = {sympy.latex(level)} = {base}^{{{x_c}}}",
+            rf"x = {x_c}, \quad C({x_c};\ {sympy.latex(y_c)})",
+            rf"C'({sympy.latex(image[0])};\ {sympy.latex(image[1])})",
+        ],
+    )
+
+
+EXPONENTIAL_POINT_IMAGE_PARTS = (
+    PartSpec("base", _exponential_point_image_base, default_marks=2),
+    PartSpec("range", _exponential_point_image_range, default_marks=1),
+    PartSpec("sketch", _exponential_point_image_sketch, default_marks=3),
+    PartSpec("image", _exponential_point_image_image, default_marks=3),
 )

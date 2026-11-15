@@ -375,8 +375,10 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("3.1", 2, 2),
         ("3.2", 4, 3),
         ("3.3", 4, 3),
-        ("4.1", 2, 2),
+        ("4.1", 2, 1),
         ("4.2", 1, 1),
+        ("4.3", 3, 0),
+        ("4.4", 3, 2),
         ("5.1", 1, 1),
         ("5.2", 2, 1),
         ("5.3", 2, 1),
@@ -419,9 +421,10 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # stem (cubic_graph_positive_roots, 2026-11-04): every mark an answer, → 108/78. Q10
     # whole (speed_distance, 2026-11-04): the 3-mark stand-in becomes the 8-mark
     # question, → 113/80. Q1.1.1 (factorised_roots, 2026-11-14): → 115/82. Q8.3 whole
-    # (parabola_inverse, 2026-11-14): → 119/83
-    assert sum(rs.slot.marks for rs in asked) == 119
-    assert sum(rs.auto_marks or 0 for rs in asked) == 83
+    # (parabola_inverse, 2026-11-14): → 119/83. Q4 whole
+    # (exponential_point_image, 2026-11-15): → 125/84
+    assert sum(rs.slot.marks for rs in asked) == 125
+    assert sum(rs.auto_marks or 0 for rs in asked) == 84
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
