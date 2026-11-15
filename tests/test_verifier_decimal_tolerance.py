@@ -67,6 +67,23 @@ def test_rational_accepts_fraction_and_two_dp_decimal():
     assert _rate(prob, "0.3").marks_awarded == 0  # 1-dp too coarse
 
 
+def test_two_places_of_an_exact_half_hundredth_score():
+    # 7/40 = 0.175 rounds to 0.18, off by exactly 0.005; in floats the difference
+    # is 0.0050000000000000044, which the bound must not refuse
+    prob = _problem("rat_half", sympy.Rational(7, 40))
+    for good in ("7/40", "0.175", "0.18"):
+        assert _rate(prob, good).marks_awarded == 1, good
+    assert _rate(prob, "0.19").marks_awarded == 0
+    assert _rate(prob, "0.1801").marks_awarded == 0  # just past the bound
+    # a point's coordinate gets the same room
+    assert (
+        _rate(
+            _problem("pt_half", (sympy.Rational(7, 40), 1)), "(0.18, 1)"
+        ).marks_awarded
+        == 1
+    )
+
+
 # --- expression answers stay strict ----------------------------------------
 
 

@@ -127,14 +127,13 @@ def test_all_correct_scores_full_and_each_slip_loses_its_mark():
 
 
 def test_two_decimal_probabilities_score():
-    # the source's 0,22 and 0,175: a probability typed as a decimal to three
-    # places earns its mark like the fraction. (Two places of an exact …5, 0.18
-    # for 0.175, misses the tolerance by a float's hair: a grader edge, not this
-    # problem's.)
+    # the source's 0,22 and 0,175: a probability typed as a decimal to two places
+    # earns its mark like the fraction, an exact …5 (0.18 for 0.175) included
     for seed, inst in _all(30):
         p = inst.params
-        typed = {k: f"{float(p[k]):.3f}" for k in ("product", "p_xy")}
-        assert _rate(inst, **typed).marks_awarded == 7, seed
+        for dp in (2, 3):
+            typed = {k: f"{float(p[k]):.{dp}f}" for k in ("product", "p_xy")}
+            assert _rate(inst, **typed).marks_awarded == 7, (seed, dp)
 
 
 def test_replaying_the_ops_gives_every_stored_result():
