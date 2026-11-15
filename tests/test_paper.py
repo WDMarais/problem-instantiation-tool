@@ -367,6 +367,7 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("1.1.4", 5, 4),
         ("1.1.5", 4, 3),
         ("1.2", 5, 4),
+        ("1.3", 3, 1),
         ("2.1.1", 2, 1),
         # the Σ equation: its value graded, the Σ itself by hand
         ("2.1.2", 4, 1),
@@ -434,9 +435,10 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # 9-mark question, → 130/89. Q12 whole (code_slot_counting, 2026-11-15): the
     # gap filled, → 138/93. Q7.3 whole (loan_extra_payment, 2026-11-15): the flat
     # 7.3.1 card becomes the loan stem with 7.3.2, → 145/96
-    # Q5.5 (hand-marked transformation, 2026-11-15): → 147/96
-    assert sum(rs.slot.marks for rs in asked) == 147
-    assert sum(rs.auto_marks or 0 for rs in asked) == 96
+    # Q5.5 (hand-marked transformation, 2026-11-15): → 147/96. Q1.3
+    # (telescoping_product, 2026-11-15): the last gap filled, → 150/97
+    assert sum(rs.slot.marks for rs in asked) == 150
+    assert sum(rs.auto_marks or 0 for rs in asked) == 97
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])

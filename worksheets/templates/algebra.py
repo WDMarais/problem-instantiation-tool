@@ -34,6 +34,7 @@ from content.problems.quadratic_roots import problem as quadratic_factor_problem
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
+from content.problems.telescoping_product import telescoping_product
 from content.problems.zero_product_rule import (
     atomic_shuffled_n,
     zero_product_atomic,
@@ -845,5 +846,63 @@ def template_factorised_roots(params: dict, detail: str = "full") -> ProblemCard
     return ProblemCard(
         instruction="Solve for $x$:",
         display_math=f"{lead}{product} = 0",
+        worked_steps=steps if detail == "full" else steps[-1:],
+    )
+
+
+@registers(telescoping_product)
+def template_telescoping_product(params: dict, detail: str = "full") -> ProblemCard:
+    """(1 + d/s)(1 + d/(s + d))···(1 + d/N) and the N that make it an integer
+    (2024 Nov P1 1.3): each factor as (j + d)/j, the cancelling to (N + d)/s, then
+    s dividing N + d with N on the list s, s + d, … (see
+    ``content/problems/telescoping_product.py``)."""
+    s, d, big = params["start"], params["step"], params["letter"]
+
+    def plus(k) -> str:
+        return rf"\left(1 + \frac{{{d}}}{{{k}}}\right)"
+
+    def frac(top, bottom) -> str:
+        return rf"\frac{{{top}}}{{{bottom}}}"
+
+    def listed(values) -> str:
+        return r";\ ".join(str(v) for v in values) + r";\ \ldots"
+
+    top = f"{big} + {d}"
+    on_list = (
+        ""
+        if d == 1
+        else rf"\text{{, with }} {big} \in \{{{listed(range(s, s + 3 * d, d))}\}}"
+    )
+    if params["every"]:
+        last = (
+            rf"{s} \text{{ divides }} {d}\text{{, so it divides }} {top} \text{{ for "
+            rf"every }} {big}\text{{: always an integer, }} {big} \in "
+            rf"\{{{listed(params['members'])}\}}"
+        )
+    else:
+        odd = (
+            rf"\text{{ (}}{big}\text{{ odd, }} {big} \ge 3\text{{)}}"
+            if (s, d) == (2, 1)
+            else ""
+        )
+        last = (
+            rf"{big} \in \{{{listed(params['members'])}\}}{odd}\text{{: }} "
+            rf"{big} = {params['first']} + {params['period']}j,\ j \ge 0"
+        )
+    steps = [
+        rf"= {frac(s + d, s)} \times {frac(s + 2 * d, s + d)} \times "
+        rf"{frac(s + 3 * d, s + 2 * d)} \times \cdots \times "
+        rf"{frac(big, f'{big} - {d}')} \times {frac(top, big)} = {frac(top, s)}",
+        rf"{frac(top, s)} \text{{ is an integer when {s} divides }} {top}{on_list}",
+        last,
+    ]
+    return ProblemCard(
+        instruction=(
+            rf"Consider the product below. Its factors run from ${plus(s)}$ to "
+            rf"${plus(big)}$, the denominators going up by {d} each time, with "
+            rf"${big} \ge {s}$. Determine all the values of ${big}$ for which the "
+            "product is an integer."
+        ),
+        display_math=(rf"{plus(s)}{plus(s + d)}{plus(s + 2 * d)} \cdots {plus(big)}"),
         worked_steps=steps if detail == "full" else steps[-1:],
     )

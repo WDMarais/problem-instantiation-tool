@@ -2237,7 +2237,17 @@ _NOV2024_P1 = PaperSpec(
             problem_id="nonlinear_simultaneous_conic",
             auto_marks=4,
         ),
-        # 1.3 (telescoping product, 3) is a gap — no archetype.
+        # 1.3 — telescoping_product, built for it (2026-11-15): the factors
+        # (1 + 1/k) from k = s to n telescope to (n + 1)/s, whole when s divides
+        # n + 1. The product is graded; the divisibility line and the described
+        # (infinite) set of n are hand-marked.
+        PaperSlot(
+            "1.3",
+            3,
+            "a telescoping product, and the n that make it an integer",
+            problem_id="telescoping_product",
+            auto_marks=1,
+        ),
         # Question 2.1 — one arithmetic series, a and d stated in words: its sum,
         # then the terms added when it is extended, as a Σ equation (the value
         # graded, the Σ hand-marked: it has more than one right form).

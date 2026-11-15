@@ -150,6 +150,7 @@ from content.problems.slow_clock_series import slow_clock_series
 from content.problems.speed_distance import speed_distance
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
+from content.problems.telescoping_product import telescoping_product
 from content.problems.three_event_venn import three_event_venn
 from content.problems.touching_circles_similar import touching_circles_similar
 from content.problems.trig import trig_special_angles
@@ -4074,4 +4075,40 @@ def loan_extra_payment_in_scope(inst) -> list[str]:
     for key, value in want.items():
         if abs(Fraction(str(p[key])) - value) > Fraction(1, 1000):
             out.append(f"{key} stored as {p[key]}, expected {float(value)}")
+    return out
+
+
+@in_scope_of(telescoping_product)
+def telescoping_product_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: (1 + d/s)(1 + d/(s + d))···(1 + d/N), N ≥ s, in a drawn letter.
+    The tutee telescopes it to (N + d)/s and names every N that makes it whole. In
+    scope when s ≥ 2 and d ≥ 1 are integers, the stored product agrees with the
+    factors multiplied out with Fractions, and the listed members (and the
+    first/period form) are exactly the first N on the list that give an integer —
+    checked independently of the generator."""
+    p = instance.params
+    s, d = p["start"], p["step"]
+    if not (isinstance(s, int) and s >= 2 and isinstance(d, int) and d >= 1):
+        return [f"s = {s!r}, d = {d!r}: want integers, s ≥ 2 and d ≥ 1"]
+    out = []
+    big = sympy.Symbol(p["letter"])
+    if p["product"].free_symbols != {big}:
+        out.append(f"product {p['product']} is not in the letter {p['letter']}")
+        return out
+    prod, whole = Fraction(1), []
+    for last in range(s, 400, d):
+        prod *= 1 + Fraction(d, last)
+        if sympy.Rational(p["product"].subs(big, last)) != prod:
+            out.append(f"stored product is not the factors' product at {last}")
+            break
+        if prod.denominator == 1:
+            whole.append(last)
+    k = len(p["members"])
+    if whole[:k] != list(p["members"]):
+        out.append(f"members {p['members']}, but it is whole at {whole[:k]}")
+    form = [p["first"] + i * p["period"] for i in range(len(whole))]
+    if whole != form:
+        out.append(f"{p['first']} + {p['period']}j is not the whole list")
+    if p["every"] != (whole == list(range(s, 400, d))):
+        out.append(f"every = {p['every']} disagrees with the list")
     return out
