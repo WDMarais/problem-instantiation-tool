@@ -129,6 +129,10 @@ def _answer_form_ok(value: Any, form: str | None) -> bool:
 # problem that tests exact/surd form sets ``require_exact_form`` to opt out.
 _DECIMAL_ABS_TOL = 5e-3
 _DECIMAL_REL_TOL = 1e-3
+# Room for the float error in a difference, so a bound is met when it is met
+# exactly: 0.18 for 7/40 is off by exactly 0.005, but 0.18 - 0.175 in floats is
+# 0.0050000000000000044.
+_FLOAT_SLACK = 1e-9
 
 
 def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -162,7 +166,7 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
         return False
     abs_tol = spec.tolerance or _DECIMAL_ABS_TOL
     rel_tol = spec.rel_tol or _DECIMAL_REL_TOL
-    diff = abs(s - c)
+    diff = abs(s - c) - _FLOAT_SLACK * max(1.0, abs(c))
     return diff <= abs_tol or diff <= rel_tol * abs(c)
 
 
