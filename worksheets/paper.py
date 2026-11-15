@@ -2425,19 +2425,21 @@ _NOV2024_P1 = PaperSpec(
             problem_id="speed_distance",
             parts=(PartPick("max_speed", 3, "1"), PartPick("distance", 5, "2")),
         ),
-        # Question 11 — the source builds a three-set Venn (11.1 draw, 11.2 count)
-        # and then tests independence on probabilities read off it. Only the
-        # independence test fills, as a STAND-IN (given): ours is handed P(A), P(B)
-        # and P(A ∩ B) directly rather than deriving them from counts. The two
-        # hand-marked marks are the source's comparison and conclusion lines.
-        # 11.3's counts-fed mode and the three-set Venn are one gap, not two.
+        # Question 11 — one stem: a three-set Venn from each set's total, the
+        # "these two only" counts and one set's "only" count. 11.1 fills the
+        # diagram, 11.2 is P(at least two), 11.3 tests a pair for independence on
+        # the diagram's counts. Hand-marked: the placed pair counts and the
+        # product's set-up.
         PaperSlot(
-            "11.3",
-            4,
-            "independence — compare P(A)·P(B) with P(A ∩ B)",
-            problem_id="independent_decide",
-            auto_marks=2,
-            stand_in="given",
+            "11",
+            9,
+            "three-set Venn from the totals — the diagram, at least two, independence",
+            problem_id="venn_totals_independence",
+            parts=(
+                PartPick("diagram", 3, "1"),
+                PartPick("at_least_two", 2, "2"),
+                PartPick("independence", 4, "3"),
+            ),
         ),
         # Question 12 (code counting, 8 marks) is a gap: counting_all arranges
         # distinct objects and has no positional-slot mode.

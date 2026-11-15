@@ -38,6 +38,7 @@ from content.problems.tree_probability import (
     tree_draw_one_each,
     tree_total_probability,
 )
+from content.problems.venn_totals_independence import venn_totals_independence
 from render.geometry import GeometryFigure, Point, Segment, render_figure
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
 from worksheets.cards import ProblemCard
@@ -938,4 +939,129 @@ def _conditional_tree_total(p: dict) -> PartText:
 CONDITIONAL_TREE_PARTS = (
     PartSpec("tree", _conditional_tree_tree, default_marks=3),
     PartSpec("total", _conditional_tree_total, default_marks=3),
+)
+
+
+# ── a three-set Venn from its totals (venn_totals_independence) ───────────────
+
+
+def _vt_set(s: str) -> str:
+    return s.upper()
+
+
+def _vt_both(pair: str) -> str:
+    return f"{_vt_set(pair[0])} and {_vt_set(pair[1])}"
+
+
+def _vt_members(k: int, what: str) -> str:
+    """A clue line: "7 members play A and B only"."""
+    if k == 0:
+        return f"No member plays {what}."
+    if k == 1:
+        return f"1 member plays {what}."
+    return f"{k} members play {what}."
+
+
+@registers(venn_totals_independence)
+def template_venn_totals_independence(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a three-set Venn built from each set's total
+    (see ``content/problems/venn_totals_independence.py``): the diagram, the chance
+    of at least two, and whether a pair of sets is independent. The student draws
+    the diagram; the memo shows it filled."""
+    p = params
+    key = p["key"]
+    clues = [
+        *(_vt_members(p[f"n_{s}"], _vt_set(s)) for s in "abc"),
+        *(
+            _vt_members(p[f"{q}_only"], f"{_vt_both(q)} only")
+            for q in ("ab", "ac", "bc")
+        ),
+        _vt_members(p[f"{key}_only"], f"{_vt_set(key)} only"),
+    ]
+    return ProblemCard(
+        instruction=(
+            "Every member of a club plays at least one of three sports, A, B and C."
+            '<ul class="clues">' + "".join(f"<li>{c}</li>" for c in clues) + "</ul>"
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(VENN_TOTALS_PARTS, venn_totals_independence, p, detail),
+    )
+
+
+def _vt_pairs_of(s: str) -> list[str]:
+    return [q for q in ("ab", "ac", "bc") if s in q]
+
+
+def _vt_diagram(p: dict) -> PartText:
+    key = p["key"]
+    k1, k2 = _vt_pairs_of(key)
+    lines = [
+        rf"\text{{{_vt_both(q)} only: }} {p[q + '_only']}" for q in ("ab", "ac", "bc")
+    ]
+    lines.append(
+        rf"\text{{all three: }} {p['n_' + key]} - {p[key + '_only']} - "
+        rf"{p[k1 + '_only']} - {p[k2 + '_only']} = {p['abc']}"
+    )
+    for s in "abc":
+        if s == key:
+            continue
+        q1, q2 = _vt_pairs_of(s)
+        lines.append(
+            rf"\text{{{_vt_set(s)} only: }} {p['n_' + s]} - {p[q1 + '_only']} - "
+            rf"{p[q2 + '_only']} - {p['abc']} = {p[s + '_only']}"
+        )
+    counts = {r: p[r] for r in REGION_SPOTS if r != "none"} | {"none": 0}
+    return PartText(
+        "Draw a Venn diagram showing how many members are in each region.",
+        lines,
+        memo_svg=filled_venn3(counts),
+    )
+
+
+def _vt_regions_sum(p: dict, names) -> str:
+    return " + ".join(str(p[r]) for r in names)
+
+
+def _vt_at_least_two(p: dict) -> PartText:
+    two = ("ab_only", "ac_only", "bc_only", "abc")
+    every = ("a_only", "b_only", "c_only", *two)
+    return PartText(
+        "A member is chosen at random. Calculate the probability that they play "
+        "at least two of the sports.",
+        [
+            rf"n(S) = {_vt_regions_sum(p, every)} = {p['n_total']}",
+            rf"P(\text{{at least two}}) = \dfrac{{{_vt_regions_sum(p, two)}}}"
+            rf"{{{p['n_total']}}} = \dfrac{{{p['n_two']}}}{{{p['n_total']}}}"
+            rf" = {_dfrac(p['p_two'])}",
+        ],
+    )
+
+
+def _vt_independence(p: dict) -> PartText:
+    x, y = p["pair"]
+    n = p["n_total"]
+    X, Y = _vt_set(x), _vt_set(y)
+    rel = "=" if p["verdict"] == "independent" else r"\neq"
+    concl = "independent" if p["verdict"] == "independent" else "not independent"
+    return PartText(
+        f"Are playing {X} and playing {Y} independent? Show calculations to "
+        "support your answer.",
+        [
+            rf"P({X}) \times P({Y}) = \dfrac{{{p['n_' + x]}}}{{{n}}} \times "
+            rf"\dfrac{{{p['n_' + y]}}}{{{n}}} = {_dfrac(p['product'])}",
+            rf"P({X} \text{{ and }} {Y}) = \dfrac{{{p[p['pair'] + '_only']} + "
+            rf"{p['abc']}}}{{{n}}} = {_dfrac(p['p_xy'])}",
+            rf"P({X} \text{{ and }} {Y}) {rel} P({X}) \times P({Y})",
+            rf"\therefore\ {X} \text{{ and }} {Y} \text{{ are {concl}}}",
+        ],
+    )
+
+
+VENN_TOTALS_PARTS = (
+    PartSpec("diagram", _vt_diagram, default_marks=3),
+    PartSpec("at_least_two", _vt_at_least_two, default_marks=2),
+    PartSpec("independence", _vt_independence, default_marks=4),
 )
