@@ -171,7 +171,7 @@ hyperbola_from_features = Problem(
     ],
     corpus_anchor=CorpusAnchor(
         paper="2024 Nov P1",
-        question="5.1–5.4",
-        marks=8,
+        question="5",
+        marks=10,
     ),
 )

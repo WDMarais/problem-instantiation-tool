@@ -487,11 +487,51 @@ def _features_sign(v: _FeaturesValues) -> PartText:
     )
 
 
+def _shift(d: int, pos: str, neg: str) -> str:
+    """A translation by ``d`` along one axis, in words: '4 units down'."""
+    unit = "unit" if abs(d) == 1 else "units"
+    return f"{abs(d)} {unit} {pos if d > 0 else neg}"
+
+
+def _features_transform(v: _FeaturesValues) -> PartText:
+    """f′ = −a/(x + p)² has the sign of −a; h keeps both asymptotes (so the domain
+    and range) and turns the other way. Each of the four accepted moves gives the
+    same h(x) = −a/(x + p) + q; the memo lists them all, as the NSC memo does."""
+    rising = v.a < 0  # f′ > 0
+    want = "negative" if rising else "positive"
+    f_rel, h_rel = (">", "<") if rising else ("<", ">")
+    h_tex = rf"\dfrac{{{-v.a}}}{{{v.denom}}} {_signed(v.q)}"
+    ways = [
+        rf"\text{{reflect }} f \text{{ in the line }} x = {v.mx}",
+        rf"\text{{reflect }} f \text{{ in the line }} y = {v.q}",
+        rf"\text{{reflect }} f \text{{ in the }} y\text{{-axis, then translate it "
+        rf"{_shift(2 * v.mx, 'right', 'left')}}}",
+        rf"\text{{reflect }} f \text{{ in the }} x\text{{-axis, then translate it "
+        rf"{_shift(2 * v.q, 'up', 'down')}}}",
+    ]
+    return PartText(
+        "The graph of $f$ is transformed to the graph of $h$. The domain and "
+        "range of $h$ are those of $f$, and $h'(x)$ is "
+        f"{want} for every $x$ in its domain. Describe one transformation of $f$ "
+        "that gives $h$.",
+        [
+            rf"f'(x) = \dfrac{{{-v.a}}}{{({v.denom})^2}} {f_rel} 0 \text{{, so }} "
+            rf"h'(x) {h_rel} 0 \text{{ turns }} f \text{{ the other way}}",
+            rf"\text{{keep the asymptotes }} x = {v.mx} \text{{ and }} y = {v.q}"
+            rf":\quad h(x) = {h_tex}",
+            r"\text{any one of:}\quad\begin{array}{l}"
+            + r" \\ \text{or } ".join(ways)
+            + r"\end{array}",
+        ],
+    )
+
+
 FEATURES_PARTS = (
     PartSpec("p", _features_p, default_marks=1),
     PartSpec("q", _features_q, default_marks=2),
     PartSpec("a", _features_a, default_marks=2),
     PartSpec("sign", _features_sign, default_marks=3),
+    PartSpec("transform", _features_transform, default_marks=2),
 )
 
 
