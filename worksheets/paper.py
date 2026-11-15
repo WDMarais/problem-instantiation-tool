@@ -2348,15 +2348,18 @@ _NOV2024_P1 = PaperSpec(
             "straight-line depreciation — the annual rate",
             problem_id="finance_depreciation_rate_ratio",
         ),
-        # 7.3.1 fits as a flat card. In the source it shares a loan stem with
-        # 7.3.2, which needs an outstanding-balance chain the library does not
-        # have; filling it flat follows the precedent the 2025 M/J skeleton set for
-        # shared-stem sequence parts, and is recorded as such in the coverage doc.
+        # 7.3 — one loan stem. 7.3.1 is the total interest; 7.3.2 an extra payment
+        # with one instalment, the balance then, and how many months sooner the
+        # loan is cleared. Hand-marked: n, i and the two substitutions.
         PaperSlot(
-            "7.3.1",
-            2,
-            "amortised loan — total interest paid",
-            problem_id="finance_pv_annuity_total_interest",
+            "7.3",
+            9,
+            "a loan — total interest, then an extra payment and the months saved",
+            problem_id="loan_extra_payment",
+            parts=(
+                PartPick("total_interest", 2, "1"),
+                PartPick("months_earlier", 7, "2"),
+            ),
         ),
         # Question 8 — calculus. 8.1.1 and 8.2 fit as-is.
         PaperSlot(

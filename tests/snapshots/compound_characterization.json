@@ -187351,6 +187351,3818 @@
     ]
    }
   },
+  "loan_extra_payment": {
+   "0": {
+    "canonicals": [
+     "354284.28",
+     "64284.28",
+     "228055.8",
+     "124055.8",
+     "13"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R290\u00a0000 is granted on 1 September 2021 at 13,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R9\u00a0841,23, the first on 1 October 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,9\\,841{,}23 \\times 36 = \\text{R}\\,354\\,284{,}28",
+        "\\text{Interest} = \\text{R}\\,354\\,284{,}28 - \\text{R}\\,290\\,000 = \\text{R}\\,64\\,284{,}28"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 June 2022 the borrower pays R113\u00a0841,23: the instalment due plus an extra R104\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 June 2022: } 9, \\text{ so } 36 - 9 = 27 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,9\\,841{,}23\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-27}\\right]}{\\frac{0{,}135}{12}} = \\text{R}\\,228\\,055{,}80",
+        "\\text{R}\\,228\\,055{,}80 - \\text{R}\\,104\\,000 = \\text{R}\\,124\\,055{,}80",
+        "\\text{R}\\,124\\,055{,}80 = \\dfrac{\\text{R}\\,9\\,841{,}23\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-n}\\right]}{\\frac{0{,}135}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,124\\,055{,}80 \\times \\frac{0{,}135}{12}}{\\text{R}\\,9\\,841{,}23}\\right)}{\\log\\left(1 + \\frac{0{,}135}{12}\\right)} = 13{,}67",
+        "\\text{14 more payments, the last a smaller one: } 27 - 14 = 13 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R290\u00a0000 is granted on 1 September 2021 at 13,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R9\u00a0841,23, the first on 1 October 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,354\\,284{,}28 - \\text{R}\\,290\\,000 = \\text{R}\\,64\\,284{,}28"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 June 2022 the borrower pays R113\u00a0841,23: the instalment due plus an extra R104\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{14 more payments, the last a smaller one: } 27 - 14 = 13 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 13,
+     "extra": 104000,
+     "instalment": 9841.23,
+     "interest": 64284.28,
+     "k": 9,
+     "left": 27,
+     "loan": 290000,
+     "months": 36,
+     "n": 13.670532947004393,
+     "owed": 228055.8,
+     "paid": 354284.28,
+     "payments": 14,
+     "rate": 13.5,
+     "reduced": 124055.8,
+     "start_month": 9,
+     "start_year": 2021,
+     "years": 3
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "167652.6",
+     "37652.6",
+     "116333.39",
+     "58333.39",
+     "28"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R130\u00a0000 is granted on 1 August 2024 at 10,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R2\u00a0794,21, the first on 1 September 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,794{,}21 \\times 60 = \\text{R}\\,167\\,652{,}60",
+        "\\text{Interest} = \\text{R}\\,167\\,652{,}60 - \\text{R}\\,130\\,000 = \\text{R}\\,37\\,652{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2025 the borrower pays R60\u00a0794,21: the instalment due plus an extra R58\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 April 2025: } 8, \\text{ so } 60 - 8 = 52 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,794{,}21\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-52}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,116\\,333{,}39",
+        "\\text{R}\\,116\\,333{,}39 - \\text{R}\\,58\\,000 = \\text{R}\\,58\\,333{,}39",
+        "\\text{R}\\,58\\,333{,}39 = \\dfrac{\\text{R}\\,2\\,794{,}21\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,58\\,333{,}39 \\times \\frac{0{,}105}{12}}{\\text{R}\\,2\\,794{,}21}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 23{,}15",
+        "\\text{24 more payments, the last a smaller one: } 52 - 24 = 28 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R130\u00a0000 is granted on 1 August 2024 at 10,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R2\u00a0794,21, the first on 1 September 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,167\\,652{,}60 - \\text{R}\\,130\\,000 = \\text{R}\\,37\\,652{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2025 the borrower pays R60\u00a0794,21: the instalment due plus an extra R58\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{24 more payments, the last a smaller one: } 52 - 24 = 28 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 28,
+     "extra": 58000,
+     "instalment": 2794.21,
+     "interest": 37652.6,
+     "k": 8,
+     "left": 52,
+     "loan": 130000,
+     "months": 60,
+     "n": 23.153490390277508,
+     "owed": 116333.39,
+     "paid": 167652.6,
+     "payments": 24,
+     "rate": 10.5,
+     "reduced": 58333.39,
+     "start_month": 8,
+     "start_year": 2024,
+     "years": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "102508.56",
+     "32508.56",
+     "41002.52",
+     "26002.52",
+     "14"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R70\u00a0000 is granted on 1 January 2019 at 13,5% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R1\u00a0423,73, the first on 1 February 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,1\\,423{,}73 \\times 72 = \\text{R}\\,102\\,508{,}56",
+        "\\text{Interest} = \\text{R}\\,102\\,508{,}56 - \\text{R}\\,70\\,000 = \\text{R}\\,32\\,508{,}56"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 February 2022 the borrower pays R16\u00a0423,73: the instalment due plus an extra R15\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 February 2022: } 37, \\text{ so } 72 - 37 = 35 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,1\\,423{,}73\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-35}\\right]}{\\frac{0{,}135}{12}} = \\text{R}\\,41\\,002{,}52",
+        "\\text{R}\\,41\\,002{,}52 - \\text{R}\\,15\\,000 = \\text{R}\\,26\\,002{,}52",
+        "\\text{R}\\,26\\,002{,}52 = \\dfrac{\\text{R}\\,1\\,423{,}73\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-n}\\right]}{\\frac{0{,}135}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,26\\,002{,}52 \\times \\frac{0{,}135}{12}}{\\text{R}\\,1\\,423{,}73}\\right)}{\\log\\left(1 + \\frac{0{,}135}{12}\\right)} = 20{,}56",
+        "\\text{21 more payments, the last a smaller one: } 35 - 21 = 14 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R70\u00a0000 is granted on 1 January 2019 at 13,5% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R1\u00a0423,73, the first on 1 February 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,102\\,508{,}56 - \\text{R}\\,70\\,000 = \\text{R}\\,32\\,508{,}56"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 February 2022 the borrower pays R16\u00a0423,73: the instalment due plus an extra R15\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{21 more payments, the last a smaller one: } 35 - 21 = 14 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 14,
+     "extra": 15000,
+     "instalment": 1423.73,
+     "interest": 32508.56,
+     "k": 37,
+     "left": 35,
+     "loan": 70000,
+     "months": 72,
+     "n": 20.55920441263433,
+     "owed": 41002.52,
+     "paid": 102508.56,
+     "payments": 21,
+     "rate": 13.5,
+     "reduced": 26002.52,
+     "start_month": 1,
+     "start_year": 2019,
+     "years": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "502405.2",
+     "172405.2",
+     "231019.0",
+     "182019.0",
+     "11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R330\u00a0000 is granted on 1 September 2024 at 15% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R6\u00a0977,85, the first on 1 October 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,6\\,977{,}85 \\times 72 = \\text{R}\\,502\\,405{,}20",
+        "\\text{Interest} = \\text{R}\\,502\\,405{,}20 - \\text{R}\\,330\\,000 = \\text{R}\\,172\\,405{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 February 2027 the borrower pays R55\u00a0977,85: the instalment due plus an extra R49\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 February 2027: } 29, \\text{ so } 72 - 29 = 43 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,6\\,977{,}85\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-43}\\right]}{\\frac{0{,}15}{12}} = \\text{R}\\,231\\,019{,}00",
+        "\\text{R}\\,231\\,019{,}00 - \\text{R}\\,49\\,000 = \\text{R}\\,182\\,019{,}00",
+        "\\text{R}\\,182\\,019{,}00 = \\dfrac{\\text{R}\\,6\\,977{,}85\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-n}\\right]}{\\frac{0{,}15}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,182\\,019{,}00 \\times \\frac{0{,}15}{12}}{\\text{R}\\,6\\,977{,}85}\\right)}{\\log\\left(1 + \\frac{0{,}15}{12}\\right)} = 31{,}77",
+        "\\text{32 more payments, the last a smaller one: } 43 - 32 = 11 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R330\u00a0000 is granted on 1 September 2024 at 15% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R6\u00a0977,85, the first on 1 October 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,502\\,405{,}20 - \\text{R}\\,330\\,000 = \\text{R}\\,172\\,405{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 February 2027 the borrower pays R55\u00a0977,85: the instalment due plus an extra R49\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{32 more payments, the last a smaller one: } 43 - 32 = 11 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 11,
+     "extra": 49000,
+     "instalment": 6977.85,
+     "interest": 172405.2,
+     "k": 29,
+     "left": 43,
+     "loan": 330000,
+     "months": 72,
+     "n": 31.76671408835028,
+     "owed": 231019.0,
+     "paid": 502405.2,
+     "payments": 32,
+     "rate": 15,
+     "reduced": 182019.0,
+     "start_month": 9,
+     "start_year": 2024,
+     "years": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "546095.04",
+     "196095.04",
+     "138323.84",
+     "119323.84",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R350\u00a0000 is granted on 1 November 2020 at 12% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R5\u00a0688,49, the first on 1 December 2020.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,5\\,688{,}49 \\times 96 = \\text{R}\\,546\\,095{,}04",
+        "\\text{Interest} = \\text{R}\\,546\\,095{,}04 - \\text{R}\\,350\\,000 = \\text{R}\\,196\\,095{,}04"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 July 2026 the borrower pays R24\u00a0688,49: the instalment due plus an extra R19\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 July 2026: } 68, \\text{ so } 96 - 68 = 28 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,5\\,688{,}49\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-28}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,138\\,323{,}84",
+        "\\text{R}\\,138\\,323{,}84 - \\text{R}\\,19\\,000 = \\text{R}\\,119\\,323{,}84",
+        "\\text{R}\\,119\\,323{,}84 = \\dfrac{\\text{R}\\,5\\,688{,}49\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,119\\,323{,}84 \\times \\frac{0{,}12}{12}}{\\text{R}\\,5\\,688{,}49}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 23{,}66",
+        "\\text{24 more payments, the last a smaller one: } 28 - 24 = 4 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R350\u00a0000 is granted on 1 November 2020 at 12% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R5\u00a0688,49, the first on 1 December 2020.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,546\\,095{,}04 - \\text{R}\\,350\\,000 = \\text{R}\\,196\\,095{,}04"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 July 2026 the borrower pays R24\u00a0688,49: the instalment due plus an extra R19\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{24 more payments, the last a smaller one: } 28 - 24 = 4 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 4,
+     "extra": 19000,
+     "instalment": 5688.49,
+     "interest": 196095.04,
+     "k": 68,
+     "left": 28,
+     "loan": 350000,
+     "months": 96,
+     "n": 23.659835926727382,
+     "owed": 138323.84,
+     "paid": 546095.04,
+     "payments": 24,
+     "rate": 12,
+     "reduced": 119323.84,
+     "start_month": 11,
+     "start_year": 2020,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "327657.6",
+     "117657.6",
+     "174581.4",
+     "88581.4",
+     "41"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R210\u00a0000 is granted on 1 November 2019 at 12% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R3\u00a0413,10, the first on 1 December 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,3\\,413{,}10 \\times 96 = \\text{R}\\,327\\,657{,}60",
+        "\\text{Interest} = \\text{R}\\,327\\,657{,}60 - \\text{R}\\,210\\,000 = \\text{R}\\,117\\,657{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 November 2021 the borrower pays R89\u00a0413,10: the instalment due plus an extra R86\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 November 2021: } 24, \\text{ so } 96 - 24 = 72 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,3\\,413{,}10\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-72}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,174\\,581{,}40",
+        "\\text{R}\\,174\\,581{,}40 - \\text{R}\\,86\\,000 = \\text{R}\\,88\\,581{,}40",
+        "\\text{R}\\,88\\,581{,}40 = \\dfrac{\\text{R}\\,3\\,413{,}10\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,88\\,581{,}40 \\times \\frac{0{,}12}{12}}{\\text{R}\\,3\\,413{,}10}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 30{,}20",
+        "\\text{31 more payments, the last a smaller one: } 72 - 31 = 41 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R210\u00a0000 is granted on 1 November 2019 at 12% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R3\u00a0413,10, the first on 1 December 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,327\\,657{,}60 - \\text{R}\\,210\\,000 = \\text{R}\\,117\\,657{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 November 2021 the borrower pays R89\u00a0413,10: the instalment due plus an extra R86\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{31 more payments, the last a smaller one: } 72 - 31 = 41 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 41,
+     "extra": 86000,
+     "instalment": 3413.1,
+     "interest": 117657.6,
+     "k": 24,
+     "left": 72,
+     "loan": 210000,
+     "months": 96,
+     "n": 30.197485287937315,
+     "owed": 174581.4,
+     "paid": 327657.6,
+     "payments": 31,
+     "rate": 12,
+     "reduced": 88581.4,
+     "start_month": 11,
+     "start_year": 2019,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "146946.24",
+     "36946.24",
+     "76194.4",
+     "57194.4",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R110\u00a0000 is granted on 1 December 2020 at 15% p.a. compounded monthly. It is to be repaid over 4 years in monthly instalments of R3\u00a0061,38, the first on 1 January 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,3\\,061{,}38 \\times 48 = \\text{R}\\,146\\,946{,}24",
+        "\\text{Interest} = \\text{R}\\,146\\,946{,}24 - \\text{R}\\,110\\,000 = \\text{R}\\,36\\,946{,}24"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 June 2022 the borrower pays R22\u00a0061,38: the instalment due plus an extra R19\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 June 2022: } 18, \\text{ so } 48 - 18 = 30 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,3\\,061{,}38\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-30}\\right]}{\\frac{0{,}15}{12}} = \\text{R}\\,76\\,194{,}40",
+        "\\text{R}\\,76\\,194{,}40 - \\text{R}\\,19\\,000 = \\text{R}\\,57\\,194{,}40",
+        "\\text{R}\\,57\\,194{,}40 = \\dfrac{\\text{R}\\,3\\,061{,}38\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-n}\\right]}{\\frac{0{,}15}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,57\\,194{,}40 \\times \\frac{0{,}15}{12}}{\\text{R}\\,3\\,061{,}38}\\right)}{\\log\\left(1 + \\frac{0{,}15}{12}\\right)} = 21{,}41",
+        "\\text{22 more payments, the last a smaller one: } 30 - 22 = 8 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R110\u00a0000 is granted on 1 December 2020 at 15% p.a. compounded monthly. It is to be repaid over 4 years in monthly instalments of R3\u00a0061,38, the first on 1 January 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,146\\,946{,}24 - \\text{R}\\,110\\,000 = \\text{R}\\,36\\,946{,}24"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 June 2022 the borrower pays R22\u00a0061,38: the instalment due plus an extra R19\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{22 more payments, the last a smaller one: } 30 - 22 = 8 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 8,
+     "extra": 19000,
+     "instalment": 3061.38,
+     "interest": 36946.24,
+     "k": 18,
+     "left": 30,
+     "loan": 110000,
+     "months": 48,
+     "n": 21.409685557559392,
+     "owed": 76194.4,
+     "paid": 146946.24,
+     "payments": 22,
+     "rate": 15,
+     "reduced": 57194.4,
+     "start_month": 12,
+     "start_year": 2020,
+     "years": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "243266.52",
+     "63266.52",
+     "172152.76",
+     "169152.76",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R180\u00a0000 is granted on 1 March 2019 at 9% p.a. compounded monthly. It is to be repaid over 7 years in monthly instalments of R2\u00a0896,03, the first on 1 April 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,896{,}03 \\times 84 = \\text{R}\\,243\\,266{,}52",
+        "\\text{Interest} = \\text{R}\\,243\\,266{,}52 - \\text{R}\\,180\\,000 = \\text{R}\\,63\\,266{,}52"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 August 2019 the borrower pays R5\u00a0896,03: the instalment due plus an extra R3\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 August 2019: } 5, \\text{ so } 84 - 5 = 79 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,896{,}03\\left[1 - \\left(1 + \\frac{0{,}09}{12}\\right)^{-79}\\right]}{\\frac{0{,}09}{12}} = \\text{R}\\,172\\,152{,}76",
+        "\\text{R}\\,172\\,152{,}76 - \\text{R}\\,3\\,000 = \\text{R}\\,169\\,152{,}76",
+        "\\text{R}\\,169\\,152{,}76 = \\dfrac{\\text{R}\\,2\\,896{,}03\\left[1 - \\left(1 + \\frac{0{,}09}{12}\\right)^{-n}\\right]}{\\frac{0{,}09}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,169\\,152{,}76 \\times \\frac{0{,}09}{12}}{\\text{R}\\,2\\,896{,}03}\\right)}{\\log\\left(1 + \\frac{0{,}09}{12}\\right)} = 77{,}14",
+        "\\text{78 more payments, the last a smaller one: } 79 - 78 = 1 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R180\u00a0000 is granted on 1 March 2019 at 9% p.a. compounded monthly. It is to be repaid over 7 years in monthly instalments of R2\u00a0896,03, the first on 1 April 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,243\\,266{,}52 - \\text{R}\\,180\\,000 = \\text{R}\\,63\\,266{,}52"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 August 2019 the borrower pays R5\u00a0896,03: the instalment due plus an extra R3\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{78 more payments, the last a smaller one: } 79 - 78 = 1 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 1,
+     "extra": 3000,
+     "instalment": 2896.03,
+     "interest": 63266.52,
+     "k": 5,
+     "left": 79,
+     "loan": 180000,
+     "months": 84,
+     "n": 77.13673541664228,
+     "owed": 172152.76,
+     "paid": 243266.52,
+     "payments": 78,
+     "rate": 9,
+     "reduced": 169152.76,
+     "start_month": 3,
+     "start_year": 2019,
+     "years": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "415411.92",
+     "135411.92",
+     "227104.81",
+     "112104.81",
+     "30"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R280\u00a0000 is granted on 1 July 2019 at 14% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R5\u00a0769,61, the first on 1 August 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,5\\,769{,}61 \\times 72 = \\text{R}\\,415\\,411{,}92",
+        "\\text{Interest} = \\text{R}\\,415\\,411{,}92 - \\text{R}\\,280\\,000 = \\text{R}\\,135\\,411{,}92"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 February 2021 the borrower pays R120\u00a0769,61: the instalment due plus an extra R115\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 February 2021: } 19, \\text{ so } 72 - 19 = 53 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,5\\,769{,}61\\left[1 - \\left(1 + \\frac{0{,}14}{12}\\right)^{-53}\\right]}{\\frac{0{,}14}{12}} = \\text{R}\\,227\\,104{,}81",
+        "\\text{R}\\,227\\,104{,}81 - \\text{R}\\,115\\,000 = \\text{R}\\,112\\,104{,}81",
+        "\\text{R}\\,112\\,104{,}81 = \\dfrac{\\text{R}\\,5\\,769{,}61\\left[1 - \\left(1 + \\frac{0{,}14}{12}\\right)^{-n}\\right]}{\\frac{0{,}14}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,112\\,104{,}81 \\times \\frac{0{,}14}{12}}{\\text{R}\\,5\\,769{,}61}\\right)}{\\log\\left(1 + \\frac{0{,}14}{12}\\right)} = 22{,}16",
+        "\\text{23 more payments, the last a smaller one: } 53 - 23 = 30 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R280\u00a0000 is granted on 1 July 2019 at 14% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R5\u00a0769,61, the first on 1 August 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,415\\,411{,}92 - \\text{R}\\,280\\,000 = \\text{R}\\,135\\,411{,}92"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 February 2021 the borrower pays R120\u00a0769,61: the instalment due plus an extra R115\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{23 more payments, the last a smaller one: } 53 - 23 = 30 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 30,
+     "extra": 115000,
+     "instalment": 5769.61,
+     "interest": 135411.92,
+     "k": 19,
+     "left": 53,
+     "loan": 280000,
+     "months": 72,
+     "n": 22.162859848909704,
+     "owed": 227104.81,
+     "paid": 415411.92,
+     "payments": 23,
+     "rate": 14,
+     "reduced": 112104.81,
+     "start_month": 7,
+     "start_year": 2019,
+     "years": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "524624.4",
+     "144624.4",
+     "257659.23",
+     "118659.23",
+     "21"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R380\u00a0000 is granted on 1 May 2019 at 13,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R8\u00a0743,74, the first on 1 June 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,8\\,743{,}74 \\times 60 = \\text{R}\\,524\\,624{,}40",
+        "\\text{Interest} = \\text{R}\\,524\\,624{,}40 - \\text{R}\\,380\\,000 = \\text{R}\\,144\\,624{,}40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 May 2021 the borrower pays R147\u00a0743,74: the instalment due plus an extra R139\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 May 2021: } 24, \\text{ so } 60 - 24 = 36 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,8\\,743{,}74\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-36}\\right]}{\\frac{0{,}135}{12}} = \\text{R}\\,257\\,659{,}23",
+        "\\text{R}\\,257\\,659{,}23 - \\text{R}\\,139\\,000 = \\text{R}\\,118\\,659{,}23",
+        "\\text{R}\\,118\\,659{,}23 = \\dfrac{\\text{R}\\,8\\,743{,}74\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-n}\\right]}{\\frac{0{,}135}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,118\\,659{,}23 \\times \\frac{0{,}135}{12}}{\\text{R}\\,8\\,743{,}74}\\right)}{\\log\\left(1 + \\frac{0{,}135}{12}\\right)} = 14{,}81",
+        "\\text{15 more payments, the last a smaller one: } 36 - 15 = 21 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R380\u00a0000 is granted on 1 May 2019 at 13,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R8\u00a0743,74, the first on 1 June 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,524\\,624{,}40 - \\text{R}\\,380\\,000 = \\text{R}\\,144\\,624{,}40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 May 2021 the borrower pays R147\u00a0743,74: the instalment due plus an extra R139\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{15 more payments, the last a smaller one: } 36 - 15 = 21 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 21,
+     "extra": 139000,
+     "instalment": 8743.74,
+     "interest": 144624.4,
+     "k": 24,
+     "left": 36,
+     "loan": 380000,
+     "months": 60,
+     "n": 14.808575529327767,
+     "owed": 257659.23,
+     "paid": 524624.4,
+     "payments": 15,
+     "rate": 13.5,
+     "reduced": 118659.23,
+     "start_month": 5,
+     "start_year": 2019,
+     "years": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "237158.4",
+     "77158.4",
+     "79570.43",
+     "66570.43",
+     "7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R160\u00a0000 is granted on 1 June 2019 at 10,5% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R2\u00a0470,40, the first on 1 July 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,470{,}40 \\times 96 = \\text{R}\\,237\\,158{,}40",
+        "\\text{Interest} = \\text{R}\\,237\\,158{,}40 - \\text{R}\\,160\\,000 = \\text{R}\\,77\\,158{,}40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2024 the borrower pays R15\u00a0470,40: the instalment due plus an extra R13\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 April 2024: } 58, \\text{ so } 96 - 58 = 38 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,470{,}40\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-38}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,79\\,570{,}43",
+        "\\text{R}\\,79\\,570{,}43 - \\text{R}\\,13\\,000 = \\text{R}\\,66\\,570{,}43",
+        "\\text{R}\\,66\\,570{,}43 = \\dfrac{\\text{R}\\,2\\,470{,}40\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,66\\,570{,}43 \\times \\frac{0{,}105}{12}}{\\text{R}\\,2\\,470{,}40}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 30{,}87",
+        "\\text{31 more payments, the last a smaller one: } 38 - 31 = 7 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R160\u00a0000 is granted on 1 June 2019 at 10,5% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R2\u00a0470,40, the first on 1 July 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,237\\,158{,}40 - \\text{R}\\,160\\,000 = \\text{R}\\,77\\,158{,}40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2024 the borrower pays R15\u00a0470,40: the instalment due plus an extra R13\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{31 more payments, the last a smaller one: } 38 - 31 = 7 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 7,
+     "extra": 13000,
+     "instalment": 2470.4,
+     "interest": 77158.4,
+     "k": 58,
+     "left": 38,
+     "loan": 160000,
+     "months": 96,
+     "n": 30.866871661119877,
+     "owed": 79570.43,
+     "paid": 237158.4,
+     "payments": 31,
+     "rate": 10.5,
+     "reduced": 66570.43,
+     "start_month": 6,
+     "start_year": 2019,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "87356.52",
+     "17356.52",
+     "40813.23",
+     "28813.23",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R70\u00a0000 is granted on 1 April 2021 at 15% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R2\u00a0426,57, the first on 1 May 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,426{,}57 \\times 36 = \\text{R}\\,87\\,356{,}52",
+        "\\text{Interest} = \\text{R}\\,87\\,356{,}52 - \\text{R}\\,70\\,000 = \\text{R}\\,17\\,356{,}52"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 September 2022 the borrower pays R14\u00a0426,57: the instalment due plus an extra R12\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 September 2022: } 17, \\text{ so } 36 - 17 = 19 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,426{,}57\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-19}\\right]}{\\frac{0{,}15}{12}} = \\text{R}\\,40\\,813{,}23",
+        "\\text{R}\\,40\\,813{,}23 - \\text{R}\\,12\\,000 = \\text{R}\\,28\\,813{,}23",
+        "\\text{R}\\,28\\,813{,}23 = \\dfrac{\\text{R}\\,2\\,426{,}57\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-n}\\right]}{\\frac{0{,}15}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,28\\,813{,}23 \\times \\frac{0{,}15}{12}}{\\text{R}\\,2\\,426{,}57}\\right)}{\\log\\left(1 + \\frac{0{,}15}{12}\\right)} = 12{,}93",
+        "\\text{13 more payments, the last a smaller one: } 19 - 13 = 6 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R70\u00a0000 is granted on 1 April 2021 at 15% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R2\u00a0426,57, the first on 1 May 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,87\\,356{,}52 - \\text{R}\\,70\\,000 = \\text{R}\\,17\\,356{,}52"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 September 2022 the borrower pays R14\u00a0426,57: the instalment due plus an extra R12\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{13 more payments, the last a smaller one: } 19 - 13 = 6 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 6,
+     "extra": 12000,
+     "instalment": 2426.57,
+     "interest": 17356.52,
+     "k": 17,
+     "left": 19,
+     "loan": 70000,
+     "months": 36,
+     "n": 12.933650870504263,
+     "owed": 40813.23,
+     "paid": 87356.52,
+     "payments": 13,
+     "rate": 15,
+     "reduced": 28813.23,
+     "start_month": 4,
+     "start_year": 2021,
+     "years": 3
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "93607.2",
+     "13607.2",
+     "56067.74",
+     "36067.74",
+     "9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R80\u00a0000 is granted on 1 March 2023 at 10,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R2\u00a0600,20, the first on 1 April 2023.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,600{,}20 \\times 36 = \\text{R}\\,93\\,607{,}20",
+        "\\text{Interest} = \\text{R}\\,93\\,607{,}20 - \\text{R}\\,80\\,000 = \\text{R}\\,13\\,607{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2024 the borrower pays R22\u00a0600,20: the instalment due plus an extra R20\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 March 2024: } 12, \\text{ so } 36 - 12 = 24 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,600{,}20\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-24}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,56\\,067{,}74",
+        "\\text{R}\\,56\\,067{,}74 - \\text{R}\\,20\\,000 = \\text{R}\\,36\\,067{,}74",
+        "\\text{R}\\,36\\,067{,}74 = \\dfrac{\\text{R}\\,2\\,600{,}20\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,36\\,067{,}74 \\times \\frac{0{,}105}{12}}{\\text{R}\\,2\\,600{,}20}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 14{,}85",
+        "\\text{15 more payments, the last a smaller one: } 24 - 15 = 9 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R80\u00a0000 is granted on 1 March 2023 at 10,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R2\u00a0600,20, the first on 1 April 2023.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,93\\,607{,}20 - \\text{R}\\,80\\,000 = \\text{R}\\,13\\,607{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2024 the borrower pays R22\u00a0600,20: the instalment due plus an extra R20\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{15 more payments, the last a smaller one: } 24 - 15 = 9 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 9,
+     "extra": 20000,
+     "instalment": 2600.2,
+     "interest": 13607.2,
+     "k": 12,
+     "left": 24,
+     "loan": 80000,
+     "months": 36,
+     "n": 14.852514770175196,
+     "owed": 56067.74,
+     "paid": 93607.2,
+     "payments": 15,
+     "rate": 10.5,
+     "reduced": 36067.74,
+     "start_month": 3,
+     "start_year": 2023,
+     "years": 3
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "218438.4",
+     "78438.4",
+     "29588.63",
+     "18588.63",
+     "5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R140\u00a0000 is granted on 1 February 2024 at 12% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R2\u00a0275,40, the first on 1 March 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,275{,}40 \\times 96 = \\text{R}\\,218\\,438{,}40",
+        "\\text{Interest} = \\text{R}\\,218\\,438{,}40 - \\text{R}\\,140\\,000 = \\text{R}\\,78\\,438{,}40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2030 the borrower pays R13\u00a0275,40: the instalment due plus an extra R11\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 December 2030: } 82, \\text{ so } 96 - 82 = 14 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,275{,}40\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-14}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,29\\,588{,}63",
+        "\\text{R}\\,29\\,588{,}63 - \\text{R}\\,11\\,000 = \\text{R}\\,18\\,588{,}63",
+        "\\text{R}\\,18\\,588{,}63 = \\dfrac{\\text{R}\\,2\\,275{,}40\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,18\\,588{,}63 \\times \\frac{0{,}12}{12}}{\\text{R}\\,2\\,275{,}40}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 8{,}56",
+        "\\text{9 more payments, the last a smaller one: } 14 - 9 = 5 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R140\u00a0000 is granted on 1 February 2024 at 12% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R2\u00a0275,40, the first on 1 March 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,218\\,438{,}40 - \\text{R}\\,140\\,000 = \\text{R}\\,78\\,438{,}40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2030 the borrower pays R13\u00a0275,40: the instalment due plus an extra R11\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{9 more payments, the last a smaller one: } 14 - 9 = 5 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 5,
+     "extra": 11000,
+     "instalment": 2275.4,
+     "interest": 78438.4,
+     "k": 82,
+     "left": 14,
+     "loan": 140000,
+     "months": 96,
+     "n": 8.564991747939663,
+     "owed": 29588.63,
+     "paid": 218438.4,
+     "payments": 9,
+     "rate": 12,
+     "reduced": 18588.63,
+     "start_month": 2,
+     "start_year": 2024,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "246069.12",
+     "96069.12",
+     "85420.49",
+     "54420.49",
+     "17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R150\u00a0000 is granted on 1 November 2020 at 13,5% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R2\u00a0563,22, the first on 1 December 2020.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,563{,}22 \\times 96 = \\text{R}\\,246\\,069{,}12",
+        "\\text{Interest} = \\text{R}\\,246\\,069{,}12 - \\text{R}\\,150\\,000 = \\text{R}\\,96\\,069{,}12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 May 2025 the borrower pays R33\u00a0563,22: the instalment due plus an extra R31\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 May 2025: } 54, \\text{ so } 96 - 54 = 42 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,563{,}22\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-42}\\right]}{\\frac{0{,}135}{12}} = \\text{R}\\,85\\,420{,}49",
+        "\\text{R}\\,85\\,420{,}49 - \\text{R}\\,31\\,000 = \\text{R}\\,54\\,420{,}49",
+        "\\text{R}\\,54\\,420{,}49 = \\dfrac{\\text{R}\\,2\\,563{,}22\\left[1 - \\left(1 + \\frac{0{,}135}{12}\\right)^{-n}\\right]}{\\frac{0{,}135}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,54\\,420{,}49 \\times \\frac{0{,}135}{12}}{\\text{R}\\,2\\,563{,}22}\\right)}{\\log\\left(1 + \\frac{0{,}135}{12}\\right)} = 24{,}40",
+        "\\text{25 more payments, the last a smaller one: } 42 - 25 = 17 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R150\u00a0000 is granted on 1 November 2020 at 13,5% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R2\u00a0563,22, the first on 1 December 2020.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,246\\,069{,}12 - \\text{R}\\,150\\,000 = \\text{R}\\,96\\,069{,}12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 May 2025 the borrower pays R33\u00a0563,22: the instalment due plus an extra R31\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{25 more payments, the last a smaller one: } 42 - 25 = 17 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 17,
+     "extra": 31000,
+     "instalment": 2563.22,
+     "interest": 96069.12,
+     "k": 54,
+     "left": 42,
+     "loan": 150000,
+     "months": 96,
+     "n": 24.396441118105706,
+     "owed": 85420.49,
+     "paid": 246069.12,
+     "payments": 25,
+     "rate": 13.5,
+     "reduced": 54420.49,
+     "start_month": 11,
+     "start_year": 2020,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "154327.68",
+     "24327.68",
+     "63310.03",
+     "55310.03",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R130\u00a0000 is granted on 1 August 2019 at 11,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R4\u00a0286,88, the first on 1 September 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,4\\,286{,}88 \\times 36 = \\text{R}\\,154\\,327{,}68",
+        "\\text{Interest} = \\text{R}\\,154\\,327{,}68 - \\text{R}\\,130\\,000 = \\text{R}\\,24\\,327{,}68"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2021 the borrower pays R12\u00a0286,88: the instalment due plus an extra R8\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 April 2021: } 20, \\text{ so } 36 - 20 = 16 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,4\\,286{,}88\\left[1 - \\left(1 + \\frac{0{,}115}{12}\\right)^{-16}\\right]}{\\frac{0{,}115}{12}} = \\text{R}\\,63\\,310{,}03",
+        "\\text{R}\\,63\\,310{,}03 - \\text{R}\\,8\\,000 = \\text{R}\\,55\\,310{,}03",
+        "\\text{R}\\,55\\,310{,}03 = \\dfrac{\\text{R}\\,4\\,286{,}88\\left[1 - \\left(1 + \\frac{0{,}115}{12}\\right)^{-n}\\right]}{\\frac{0{,}115}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,55\\,310{,}03 \\times \\frac{0{,}115}{12}}{\\text{R}\\,4\\,286{,}88}\\right)}{\\log\\left(1 + \\frac{0{,}115}{12}\\right)} = 13{,}84",
+        "\\text{14 more payments, the last a smaller one: } 16 - 14 = 2 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R130\u00a0000 is granted on 1 August 2019 at 11,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R4\u00a0286,88, the first on 1 September 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,154\\,327{,}68 - \\text{R}\\,130\\,000 = \\text{R}\\,24\\,327{,}68"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2021 the borrower pays R12\u00a0286,88: the instalment due plus an extra R8\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{14 more payments, the last a smaller one: } 16 - 14 = 2 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 2,
+     "extra": 8000,
+     "instalment": 4286.88,
+     "interest": 24327.68,
+     "k": 20,
+     "left": 16,
+     "loan": 130000,
+     "months": 36,
+     "n": 13.838221220979552,
+     "owed": 63310.03,
+     "paid": 154327.68,
+     "payments": 14,
+     "rate": 11.5,
+     "reduced": 55310.03,
+     "start_month": 8,
+     "start_year": 2019,
+     "years": 3
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "269120.16",
+     "39120.16",
+     "117607.82",
+     "68607.82",
+     "7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R230\u00a0000 is granted on 1 May 2021 at 10,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R7\u00a0475,56, the first on 1 June 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,7\\,475{,}56 \\times 36 = \\text{R}\\,269\\,120{,}16",
+        "\\text{Interest} = \\text{R}\\,269\\,120{,}16 - \\text{R}\\,230\\,000 = \\text{R}\\,39\\,120{,}16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2022 the borrower pays R56\u00a0475,56: the instalment due plus an extra R49\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 December 2022: } 19, \\text{ so } 36 - 19 = 17 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,7\\,475{,}56\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-17}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,117\\,607{,}82",
+        "\\text{R}\\,117\\,607{,}82 - \\text{R}\\,49\\,000 = \\text{R}\\,68\\,607{,}82",
+        "\\text{R}\\,68\\,607{,}82 = \\dfrac{\\text{R}\\,7\\,475{,}56\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,68\\,607{,}82 \\times \\frac{0{,}105}{12}}{\\text{R}\\,7\\,475{,}56}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 9{,}61",
+        "\\text{10 more payments, the last a smaller one: } 17 - 10 = 7 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R230\u00a0000 is granted on 1 May 2021 at 10,5% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R7\u00a0475,56, the first on 1 June 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,269\\,120{,}16 - \\text{R}\\,230\\,000 = \\text{R}\\,39\\,120{,}16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2022 the borrower pays R56\u00a0475,56: the instalment due plus an extra R49\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{10 more payments, the last a smaller one: } 17 - 10 = 7 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 7,
+     "extra": 49000,
+     "instalment": 7475.56,
+     "interest": 39120.16,
+     "k": 19,
+     "left": 17,
+     "loan": 230000,
+     "months": 36,
+     "n": 9.608909836009571,
+     "owed": 117607.82,
+     "paid": 269120.16,
+     "payments": 10,
+     "rate": 10.5,
+     "reduced": 68607.82,
+     "start_month": 5,
+     "start_year": 2021,
+     "years": 3
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "359769.6",
+     "69769.6",
+     "234287.51",
+     "210287.51",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R290\u00a0000 is granted on 1 April 2019 at 11% p.a. compounded monthly. It is to be repaid over 4 years in monthly instalments of R7\u00a0495,20, the first on 1 May 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,7\\,495{,}20 \\times 48 = \\text{R}\\,359\\,769{,}60",
+        "\\text{Interest} = \\text{R}\\,359\\,769{,}60 - \\text{R}\\,290\\,000 = \\text{R}\\,69\\,769{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2020 the borrower pays R31\u00a0495,20: the instalment due plus an extra R24\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 March 2020: } 11, \\text{ so } 48 - 11 = 37 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,7\\,495{,}20\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-37}\\right]}{\\frac{0{,}11}{12}} = \\text{R}\\,234\\,287{,}51",
+        "\\text{R}\\,234\\,287{,}51 - \\text{R}\\,24\\,000 = \\text{R}\\,210\\,287{,}51",
+        "\\text{R}\\,210\\,287{,}51 = \\dfrac{\\text{R}\\,7\\,495{,}20\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,210\\,287{,}51 \\times \\frac{0{,}11}{12}}{\\text{R}\\,7\\,495{,}20}\\right)}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 32{,}58",
+        "\\text{33 more payments, the last a smaller one: } 37 - 33 = 4 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R290\u00a0000 is granted on 1 April 2019 at 11% p.a. compounded monthly. It is to be repaid over 4 years in monthly instalments of R7\u00a0495,20, the first on 1 May 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,359\\,769{,}60 - \\text{R}\\,290\\,000 = \\text{R}\\,69\\,769{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2020 the borrower pays R31\u00a0495,20: the instalment due plus an extra R24\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{33 more payments, the last a smaller one: } 37 - 33 = 4 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 4,
+     "extra": 24000,
+     "instalment": 7495.2,
+     "interest": 69769.6,
+     "k": 11,
+     "left": 37,
+     "loan": 290000,
+     "months": 48,
+     "n": 32.58171142580009,
+     "owed": 234287.51,
+     "paid": 359769.6,
+     "payments": 33,
+     "rate": 11,
+     "reduced": 210287.51,
+     "start_month": 4,
+     "start_year": 2019,
+     "years": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "175255.92",
+     "55255.92",
+     "73243.96",
+     "50243.96",
+     "15"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R120\u00a0000 is granted on 1 March 2022 at 11,5% p.a. compounded monthly. It is to be repaid over 7 years in monthly instalments of R2\u00a0086,38, the first on 1 April 2022.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,086{,}38 \\times 84 = \\text{R}\\,175\\,255{,}92",
+        "\\text{Interest} = \\text{R}\\,175\\,255{,}92 - \\text{R}\\,120\\,000 = \\text{R}\\,55\\,255{,}92"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 August 2025 the borrower pays R25\u00a0086,38: the instalment due plus an extra R23\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 August 2025: } 41, \\text{ so } 84 - 41 = 43 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,086{,}38\\left[1 - \\left(1 + \\frac{0{,}115}{12}\\right)^{-43}\\right]}{\\frac{0{,}115}{12}} = \\text{R}\\,73\\,243{,}96",
+        "\\text{R}\\,73\\,243{,}96 - \\text{R}\\,23\\,000 = \\text{R}\\,50\\,243{,}96",
+        "\\text{R}\\,50\\,243{,}96 = \\dfrac{\\text{R}\\,2\\,086{,}38\\left[1 - \\left(1 + \\frac{0{,}115}{12}\\right)^{-n}\\right]}{\\frac{0{,}115}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,50\\,243{,}96 \\times \\frac{0{,}115}{12}}{\\text{R}\\,2\\,086{,}38}\\right)}{\\log\\left(1 + \\frac{0{,}115}{12}\\right)} = 27{,}51",
+        "\\text{28 more payments, the last a smaller one: } 43 - 28 = 15 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R120\u00a0000 is granted on 1 March 2022 at 11,5% p.a. compounded monthly. It is to be repaid over 7 years in monthly instalments of R2\u00a0086,38, the first on 1 April 2022.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,175\\,255{,}92 - \\text{R}\\,120\\,000 = \\text{R}\\,55\\,255{,}92"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 August 2025 the borrower pays R25\u00a0086,38: the instalment due plus an extra R23\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{28 more payments, the last a smaller one: } 43 - 28 = 15 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 15,
+     "extra": 23000,
+     "instalment": 2086.38,
+     "interest": 55255.92,
+     "k": 41,
+     "left": 43,
+     "loan": 120000,
+     "months": 84,
+     "n": 27.510224977801467,
+     "owed": 73243.96,
+     "paid": 175255.92,
+     "payments": 28,
+     "rate": 11.5,
+     "reduced": 50243.96,
+     "start_month": 3,
+     "start_year": 2022,
+     "years": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "236124.0",
+     "66124.0",
+     "92404.72",
+     "83404.72",
+     "3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R170\u00a0000 is granted on 1 September 2018 at 11,5% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R3\u00a0279,50, the first on 1 October 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,3\\,279{,}50 \\times 72 = \\text{R}\\,236\\,124{,}00",
+        "\\text{Interest} = \\text{R}\\,236\\,124{,}00 - \\text{R}\\,170\\,000 = \\text{R}\\,66\\,124{,}00"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2021 the borrower pays R12\u00a0279,50: the instalment due plus an extra R9\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 December 2021: } 39, \\text{ so } 72 - 39 = 33 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,3\\,279{,}50\\left[1 - \\left(1 + \\frac{0{,}115}{12}\\right)^{-33}\\right]}{\\frac{0{,}115}{12}} = \\text{R}\\,92\\,404{,}72",
+        "\\text{R}\\,92\\,404{,}72 - \\text{R}\\,9\\,000 = \\text{R}\\,83\\,404{,}72",
+        "\\text{R}\\,83\\,404{,}72 = \\dfrac{\\text{R}\\,3\\,279{,}50\\left[1 - \\left(1 + \\frac{0{,}115}{12}\\right)^{-n}\\right]}{\\frac{0{,}115}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,83\\,404{,}72 \\times \\frac{0{,}115}{12}}{\\text{R}\\,3\\,279{,}50}\\right)}{\\log\\left(1 + \\frac{0{,}115}{12}\\right)} = 29{,}29",
+        "\\text{30 more payments, the last a smaller one: } 33 - 30 = 3 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R170\u00a0000 is granted on 1 September 2018 at 11,5% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R3\u00a0279,50, the first on 1 October 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,236\\,124{,}00 - \\text{R}\\,170\\,000 = \\text{R}\\,66\\,124{,}00"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2021 the borrower pays R12\u00a0279,50: the instalment due plus an extra R9\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{30 more payments, the last a smaller one: } 33 - 30 = 3 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 3,
+     "extra": 9000,
+     "instalment": 3279.5,
+     "interest": 66124.0,
+     "k": 39,
+     "left": 33,
+     "loan": 170000,
+     "months": 72,
+     "n": 29.28900222799019,
+     "owed": 92404.72,
+     "paid": 236124.0,
+     "payments": 30,
+     "rate": 11.5,
+     "reduced": 83404.72,
+     "start_month": 9,
+     "start_year": 2018,
+     "years": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "467133.6",
+     "117133.6",
+     "290819.47",
+     "224819.47",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R350\u00a0000 is granted on 1 February 2018 at 12% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R7\u00a0785,56, the first on 1 March 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,7\\,785{,}56 \\times 60 = \\text{R}\\,467\\,133{,}60",
+        "\\text{Interest} = \\text{R}\\,467\\,133{,}60 - \\text{R}\\,350\\,000 = \\text{R}\\,117\\,133{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2019 the borrower pays R73\u00a0785,56: the instalment due plus an extra R66\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 March 2019: } 13, \\text{ so } 60 - 13 = 47 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,7\\,785{,}56\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-47}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,290\\,819{,}47",
+        "\\text{R}\\,290\\,819{,}47 - \\text{R}\\,66\\,000 = \\text{R}\\,224\\,819{,}47",
+        "\\text{R}\\,224\\,819{,}47 = \\dfrac{\\text{R}\\,7\\,785{,}56\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,224\\,819{,}47 \\times \\frac{0{,}12}{12}}{\\text{R}\\,7\\,785{,}56}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 34{,}25",
+        "\\text{35 more payments, the last a smaller one: } 47 - 35 = 12 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R350\u00a0000 is granted on 1 February 2018 at 12% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R7\u00a0785,56, the first on 1 March 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,467\\,133{,}60 - \\text{R}\\,350\\,000 = \\text{R}\\,117\\,133{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2019 the borrower pays R73\u00a0785,56: the instalment due plus an extra R66\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{35 more payments, the last a smaller one: } 47 - 35 = 12 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 12,
+     "extra": 66000,
+     "instalment": 7785.56,
+     "interest": 117133.6,
+     "k": 13,
+     "left": 47,
+     "loan": 350000,
+     "months": 60,
+     "n": 34.245286002356394,
+     "owed": 290819.47,
+     "paid": 467133.6,
+     "payments": 35,
+     "rate": 12,
+     "reduced": 224819.47,
+     "start_month": 2,
+     "start_year": 2018,
+     "years": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "172593.96",
+     "52593.96",
+     "95679.06",
+     "54679.06",
+     "30"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R120\u00a0000 is granted on 1 April 2019 at 11% p.a. compounded monthly. It is to be repaid over 7 years in monthly instalments of R2\u00a0054,69, the first on 1 May 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,054{,}69 \\times 84 = \\text{R}\\,172\\,593{,}96",
+        "\\text{Interest} = \\text{R}\\,172\\,593{,}96 - \\text{R}\\,120\\,000 = \\text{R}\\,52\\,593{,}96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2021 the borrower pays R43\u00a0054,69: the instalment due plus an extra R41\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 March 2021: } 23, \\text{ so } 84 - 23 = 61 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,054{,}69\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-61}\\right]}{\\frac{0{,}11}{12}} = \\text{R}\\,95\\,679{,}06",
+        "\\text{R}\\,95\\,679{,}06 - \\text{R}\\,41\\,000 = \\text{R}\\,54\\,679{,}06",
+        "\\text{R}\\,54\\,679{,}06 = \\dfrac{\\text{R}\\,2\\,054{,}69\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,54\\,679{,}06 \\times \\frac{0{,}11}{12}}{\\text{R}\\,2\\,054{,}69}\\right)}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 30{,}65",
+        "\\text{31 more payments, the last a smaller one: } 61 - 31 = 30 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R120\u00a0000 is granted on 1 April 2019 at 11% p.a. compounded monthly. It is to be repaid over 7 years in monthly instalments of R2\u00a0054,69, the first on 1 May 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,172\\,593{,}96 - \\text{R}\\,120\\,000 = \\text{R}\\,52\\,593{,}96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 March 2021 the borrower pays R43\u00a0054,69: the instalment due plus an extra R41\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{31 more payments, the last a smaller one: } 61 - 31 = 30 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 30,
+     "extra": 41000,
+     "instalment": 2054.69,
+     "interest": 52593.96,
+     "k": 23,
+     "left": 61,
+     "loan": 120000,
+     "months": 84,
+     "n": 30.64544756042694,
+     "owed": 95679.06,
+     "paid": 172593.96,
+     "payments": 31,
+     "rate": 11,
+     "reduced": 54679.06,
+     "start_month": 4,
+     "start_year": 2019,
+     "years": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "515853.6",
+     "115853.6",
+     "164278.08",
+     "152278.08",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R400\u00a0000 is granted on 1 October 2020 at 10,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R8\u00a0597,56, the first on 1 November 2020.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,8\\,597{,}56 \\times 60 = \\text{R}\\,515\\,853{,}60",
+        "\\text{Interest} = \\text{R}\\,515\\,853{,}60 - \\text{R}\\,400\\,000 = \\text{R}\\,115\\,853{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 January 2024 the borrower pays R20\u00a0597,56: the instalment due plus an extra R12\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 January 2024: } 39, \\text{ so } 60 - 39 = 21 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,8\\,597{,}56\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-21}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,164\\,278{,}08",
+        "\\text{R}\\,164\\,278{,}08 - \\text{R}\\,12\\,000 = \\text{R}\\,152\\,278{,}08",
+        "\\text{R}\\,152\\,278{,}08 = \\dfrac{\\text{R}\\,8\\,597{,}56\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,152\\,278{,}08 \\times \\frac{0{,}105}{12}}{\\text{R}\\,8\\,597{,}56}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 19{,}33",
+        "\\text{20 more payments, the last a smaller one: } 21 - 20 = 1 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R400\u00a0000 is granted on 1 October 2020 at 10,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R8\u00a0597,56, the first on 1 November 2020.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,515\\,853{,}60 - \\text{R}\\,400\\,000 = \\text{R}\\,115\\,853{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 January 2024 the borrower pays R20\u00a0597,56: the instalment due plus an extra R12\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{20 more payments, the last a smaller one: } 21 - 20 = 1 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 1,
+     "extra": 12000,
+     "instalment": 8597.56,
+     "interest": 115853.6,
+     "k": 39,
+     "left": 21,
+     "loan": 400000,
+     "months": 60,
+     "n": 19.32895314040958,
+     "owed": 164278.08,
+     "paid": 515853.6,
+     "payments": 20,
+     "rate": 10.5,
+     "reduced": 152278.08,
+     "start_month": 10,
+     "start_year": 2020,
+     "years": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "267175.2",
+     "67175.2",
+     "114797.58",
+     "105797.58",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R200\u00a0000 is granted on 1 October 2021 at 15% p.a. compounded monthly. It is to be repaid over 4 years in monthly instalments of R5\u00a0566,15, the first on 1 November 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,5\\,566{,}15 \\times 48 = \\text{R}\\,267\\,175{,}20",
+        "\\text{Interest} = \\text{R}\\,267\\,175{,}20 - \\text{R}\\,200\\,000 = \\text{R}\\,67\\,175{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 October 2023 the borrower pays R14\u00a0566,15: the instalment due plus an extra R9\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 October 2023: } 24, \\text{ so } 48 - 24 = 24 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,5\\,566{,}15\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-24}\\right]}{\\frac{0{,}15}{12}} = \\text{R}\\,114\\,797{,}58",
+        "\\text{R}\\,114\\,797{,}58 - \\text{R}\\,9\\,000 = \\text{R}\\,105\\,797{,}58",
+        "\\text{R}\\,105\\,797{,}58 = \\dfrac{\\text{R}\\,5\\,566{,}15\\left[1 - \\left(1 + \\frac{0{,}15}{12}\\right)^{-n}\\right]}{\\frac{0{,}15}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,105\\,797{,}58 \\times \\frac{0{,}15}{12}}{\\text{R}\\,5\\,566{,}15}\\right)}{\\log\\left(1 + \\frac{0{,}15}{12}\\right)} = 21{,}84",
+        "\\text{22 more payments, the last a smaller one: } 24 - 22 = 2 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R200\u00a0000 is granted on 1 October 2021 at 15% p.a. compounded monthly. It is to be repaid over 4 years in monthly instalments of R5\u00a0566,15, the first on 1 November 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,267\\,175{,}20 - \\text{R}\\,200\\,000 = \\text{R}\\,67\\,175{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 October 2023 the borrower pays R14\u00a0566,15: the instalment due plus an extra R9\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{22 more payments, the last a smaller one: } 24 - 22 = 2 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 2,
+     "extra": 9000,
+     "instalment": 5566.15,
+     "interest": 67175.2,
+     "k": 24,
+     "left": 24,
+     "loan": 200000,
+     "months": 48,
+     "n": 21.837174410081985,
+     "owed": 114797.58,
+     "paid": 267175.2,
+     "payments": 22,
+     "rate": 15,
+     "reduced": 105797.58,
+     "start_month": 10,
+     "start_year": 2021,
+     "years": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "239142.96",
+     "39142.96",
+     "74765.9",
+     "64765.9",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R200\u00a0000 is granted on 1 July 2021 at 12% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R6\u00a0642,86, the first on 1 August 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,6\\,642{,}86 \\times 36 = \\text{R}\\,239\\,142{,}96",
+        "\\text{Interest} = \\text{R}\\,239\\,142{,}96 - \\text{R}\\,200\\,000 = \\text{R}\\,39\\,142{,}96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 July 2023 the borrower pays R16\u00a0642,86: the instalment due plus an extra R10\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 July 2023: } 24, \\text{ so } 36 - 24 = 12 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,6\\,642{,}86\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-12}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,74\\,765{,}90",
+        "\\text{R}\\,74\\,765{,}90 - \\text{R}\\,10\\,000 = \\text{R}\\,64\\,765{,}90",
+        "\\text{R}\\,64\\,765{,}90 = \\dfrac{\\text{R}\\,6\\,642{,}86\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,64\\,765{,}90 \\times \\frac{0{,}12}{12}}{\\text{R}\\,6\\,642{,}86}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 10{,}31",
+        "\\text{11 more payments, the last a smaller one: } 12 - 11 = 1 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R200\u00a0000 is granted on 1 July 2021 at 12% p.a. compounded monthly. It is to be repaid over 3 years in monthly instalments of R6\u00a0642,86, the first on 1 August 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 3 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,239\\,142{,}96 - \\text{R}\\,200\\,000 = \\text{R}\\,39\\,142{,}96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 July 2023 the borrower pays R16\u00a0642,86: the instalment due plus an extra R10\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{11 more payments, the last a smaller one: } 12 - 11 = 1 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 1,
+     "extra": 10000,
+     "instalment": 6642.86,
+     "interest": 39142.96,
+     "k": 24,
+     "left": 12,
+     "loan": 200000,
+     "months": 36,
+     "n": 10.309534356376846,
+     "owed": 74765.9,
+     "paid": 239142.96,
+     "payments": 11,
+     "rate": 12,
+     "reduced": 64765.9,
+     "start_month": 7,
+     "start_year": 2021,
+     "years": 3
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "333220.8",
+     "123220.8",
+     "38964.28",
+     "23964.28",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R210\u00a0000 is granted on 1 September 2018 at 12,5% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R3\u00a0471,05, the first on 1 October 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,3\\,471{,}05 \\times 96 = \\text{R}\\,333\\,220{,}80",
+        "\\text{Interest} = \\text{R}\\,333\\,220{,}80 - \\text{R}\\,210\\,000 = \\text{R}\\,123\\,220{,}80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 September 2025 the borrower pays R18\u00a0471,05: the instalment due plus an extra R15\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 September 2025: } 84, \\text{ so } 96 - 84 = 12 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,3\\,471{,}05\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-12}\\right]}{\\frac{0{,}125}{12}} = \\text{R}\\,38\\,964{,}28",
+        "\\text{R}\\,38\\,964{,}28 - \\text{R}\\,15\\,000 = \\text{R}\\,23\\,964{,}28",
+        "\\text{R}\\,23\\,964{,}28 = \\dfrac{\\text{R}\\,3\\,471{,}05\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-n}\\right]}{\\frac{0{,}125}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,23\\,964{,}28 \\times \\frac{0{,}125}{12}}{\\text{R}\\,3\\,471{,}05}\\right)}{\\log\\left(1 + \\frac{0{,}125}{12}\\right)} = 7{,}20",
+        "\\text{8 more payments, the last a smaller one: } 12 - 8 = 4 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R210\u00a0000 is granted on 1 September 2018 at 12,5% p.a. compounded monthly. It is to be repaid over 8 years in monthly instalments of R3\u00a0471,05, the first on 1 October 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,333\\,220{,}80 - \\text{R}\\,210\\,000 = \\text{R}\\,123\\,220{,}80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 September 2025 the borrower pays R18\u00a0471,05: the instalment due plus an extra R15\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{8 more payments, the last a smaller one: } 12 - 8 = 4 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 4,
+     "extra": 15000,
+     "instalment": 3471.05,
+     "interest": 123220.8,
+     "k": 84,
+     "left": 12,
+     "loan": 210000,
+     "months": 96,
+     "n": 7.202139611862313,
+     "owed": 38964.28,
+     "paid": 333220.8,
+     "payments": 8,
+     "rate": 12.5,
+     "reduced": 23964.28,
+     "start_month": 9,
+     "start_year": 2018,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "139609.8",
+     "39609.8",
+     "96478.97",
+     "53478.97",
+     "30"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R100\u00a0000 is granted on 1 January 2019 at 14% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R2\u00a0326,83, the first on 1 February 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,2\\,326{,}83 \\times 60 = \\text{R}\\,139\\,609{,}80",
+        "\\text{Interest} = \\text{R}\\,139\\,609{,}80 - \\text{R}\\,100\\,000 = \\text{R}\\,39\\,609{,}80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2019 the borrower pays R45\u00a0326,83: the instalment due plus an extra R43\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 April 2019: } 3, \\text{ so } 60 - 3 = 57 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,2\\,326{,}83\\left[1 - \\left(1 + \\frac{0{,}14}{12}\\right)^{-57}\\right]}{\\frac{0{,}14}{12}} = \\text{R}\\,96\\,478{,}97",
+        "\\text{R}\\,96\\,478{,}97 - \\text{R}\\,43\\,000 = \\text{R}\\,53\\,478{,}97",
+        "\\text{R}\\,53\\,478{,}97 = \\dfrac{\\text{R}\\,2\\,326{,}83\\left[1 - \\left(1 + \\frac{0{,}14}{12}\\right)^{-n}\\right]}{\\frac{0{,}14}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,53\\,478{,}97 \\times \\frac{0{,}14}{12}}{\\text{R}\\,2\\,326{,}83}\\right)}{\\log\\left(1 + \\frac{0{,}14}{12}\\right)} = 26{,}91",
+        "\\text{27 more payments, the last a smaller one: } 57 - 27 = 30 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R100\u00a0000 is granted on 1 January 2019 at 14% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R2\u00a0326,83, the first on 1 February 2019.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,139\\,609{,}80 - \\text{R}\\,100\\,000 = \\text{R}\\,39\\,609{,}80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 April 2019 the borrower pays R45\u00a0326,83: the instalment due plus an extra R43\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{27 more payments, the last a smaller one: } 57 - 27 = 30 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 30,
+     "extra": 43000,
+     "instalment": 2326.83,
+     "interest": 39609.8,
+     "k": 3,
+     "left": 57,
+     "loan": 100000,
+     "months": 60,
+     "n": 26.913129671827647,
+     "owed": 96478.97,
+     "paid": 139609.8,
+     "payments": 27,
+     "rate": 14,
+     "reduced": 53478.97,
+     "start_month": 1,
+     "start_year": 2019,
+     "years": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "342613.44",
+     "92613.44",
+     "124314.54",
+     "55314.54",
+     "17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R250\u00a0000 is granted on 1 January 2018 at 11% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R4\u00a0758,52, the first on 1 February 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,4\\,758{,}52 \\times 72 = \\text{R}\\,342\\,613{,}44",
+        "\\text{Interest} = \\text{R}\\,342\\,613{,}44 - \\text{R}\\,250\\,000 = \\text{R}\\,92\\,613{,}44"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 July 2021 the borrower pays R73\u00a0758,52: the instalment due plus an extra R69\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 July 2021: } 42, \\text{ so } 72 - 42 = 30 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,4\\,758{,}52\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-30}\\right]}{\\frac{0{,}11}{12}} = \\text{R}\\,124\\,314{,}54",
+        "\\text{R}\\,124\\,314{,}54 - \\text{R}\\,69\\,000 = \\text{R}\\,55\\,314{,}54",
+        "\\text{R}\\,55\\,314{,}54 = \\dfrac{\\text{R}\\,4\\,758{,}52\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,55\\,314{,}54 \\times \\frac{0{,}11}{12}}{\\text{R}\\,4\\,758{,}52}\\right)}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 12{,}35",
+        "\\text{13 more payments, the last a smaller one: } 30 - 13 = 17 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R250\u00a0000 is granted on 1 January 2018 at 11% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R4\u00a0758,52, the first on 1 February 2018.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,342\\,613{,}44 - \\text{R}\\,250\\,000 = \\text{R}\\,92\\,613{,}44"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 July 2021 the borrower pays R73\u00a0758,52: the instalment due plus an extra R69\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{13 more payments, the last a smaller one: } 30 - 13 = 17 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 17,
+     "extra": 69000,
+     "instalment": 4758.52,
+     "interest": 92613.44,
+     "k": 42,
+     "left": 30,
+     "loan": 250000,
+     "months": 72,
+     "n": 12.347727893116168,
+     "owed": 124314.54,
+     "paid": 342613.44,
+     "payments": 13,
+     "rate": 11,
+     "reduced": 55314.54,
+     "start_month": 1,
+     "start_year": 2018,
+     "years": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "89016.48",
+     "29016.48",
+     "40866.36",
+     "21866.36",
+     "22"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R60\u00a0000 is granted on 1 July 2021 at 14% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R1\u00a0236,34, the first on 1 August 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,1\\,236{,}34 \\times 72 = \\text{R}\\,89\\,016{,}48",
+        "\\text{Interest} = \\text{R}\\,89\\,016{,}48 - \\text{R}\\,60\\,000 = \\text{R}\\,29\\,016{,}48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 January 2024 the borrower pays R20\u00a0236,34: the instalment due plus an extra R19\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 January 2024: } 30, \\text{ so } 72 - 30 = 42 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,1\\,236{,}34\\left[1 - \\left(1 + \\frac{0{,}14}{12}\\right)^{-42}\\right]}{\\frac{0{,}14}{12}} = \\text{R}\\,40\\,866{,}36",
+        "\\text{R}\\,40\\,866{,}36 - \\text{R}\\,19\\,000 = \\text{R}\\,21\\,866{,}36",
+        "\\text{R}\\,21\\,866{,}36 = \\dfrac{\\text{R}\\,1\\,236{,}34\\left[1 - \\left(1 + \\frac{0{,}14}{12}\\right)^{-n}\\right]}{\\frac{0{,}14}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,21\\,866{,}36 \\times \\frac{0{,}14}{12}}{\\text{R}\\,1\\,236{,}34}\\right)}{\\log\\left(1 + \\frac{0{,}14}{12}\\right)} = 19{,}92",
+        "\\text{20 more payments, the last a smaller one: } 42 - 20 = 22 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R60\u00a0000 is granted on 1 July 2021 at 14% p.a. compounded monthly. It is to be repaid over 6 years in monthly instalments of R1\u00a0236,34, the first on 1 August 2021.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,89\\,016{,}48 - \\text{R}\\,60\\,000 = \\text{R}\\,29\\,016{,}48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 January 2024 the borrower pays R20\u00a0236,34: the instalment due plus an extra R19\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{20 more payments, the last a smaller one: } 42 - 20 = 22 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 22,
+     "extra": 19000,
+     "instalment": 1236.34,
+     "interest": 29016.48,
+     "k": 30,
+     "left": 42,
+     "loan": 60000,
+     "months": 72,
+     "n": 19.924008447286944,
+     "owed": 40866.36,
+     "paid": 89016.48,
+     "payments": 20,
+     "rate": 14,
+     "reduced": 21866.36,
+     "start_month": 7,
+     "start_year": 2021,
+     "years": 6
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "458958.0",
+     "118958.0",
+     "301452.96",
+     "127452.96",
+     "32"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R340\u00a0000 is granted on 1 March 2024 at 12,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R7\u00a0649,30, the first on 1 April 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Total paid} = \\text{R}\\,7\\,649{,}30 \\times 60 = \\text{R}\\,458\\,958{,}00",
+        "\\text{Interest} = \\text{R}\\,458\\,958{,}00 - \\text{R}\\,340\\,000 = \\text{R}\\,118\\,958{,}00"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2024 the borrower pays R181\u00a0649,30: the instalment due plus an extra R174\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{Instalments paid by 1 December 2024: } 9, \\text{ so } 60 - 9 = 51 \\text{ remain}",
+        "\\text{Balance} = \\dfrac{\\text{R}\\,7\\,649{,}30\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-51}\\right]}{\\frac{0{,}125}{12}} = \\text{R}\\,301\\,452{,}96",
+        "\\text{R}\\,301\\,452{,}96 - \\text{R}\\,174\\,000 = \\text{R}\\,127\\,452{,}96",
+        "\\text{R}\\,127\\,452{,}96 = \\dfrac{\\text{R}\\,7\\,649{,}30\\left[1 - \\left(1 + \\frac{0{,}125}{12}\\right)^{-n}\\right]}{\\frac{0{,}125}{12}}",
+        "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,127\\,452{,}96 \\times \\frac{0{,}125}{12}}{\\text{R}\\,7\\,649{,}30}\\right)}{\\log\\left(1 + \\frac{0{,}125}{12}\\right)} = 18{,}40",
+        "\\text{19 more payments, the last a smaller one: } 51 - 19 = 32 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "A loan of R340\u00a0000 is granted on 1 March 2024 at 12,5% p.a. compounded monthly. It is to be repaid over 5 years in monthly instalments of R7\u00a0649,30, the first on 1 April 2024.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate the total interest paid over the 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{Interest} = \\text{R}\\,458\\,958{,}00 - \\text{R}\\,340\\,000 = \\text{R}\\,118\\,958{,}00"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "On 1 December 2024 the borrower pays R181\u00a0649,30: the instalment due plus an extra R174\u00a0000. After that the instalments carry on as before. How many months earlier will the loan be paid off?",
+       "marks": 7,
+       "memo_steps": [
+        "\\text{19 more payments, the last a smaller one: } 51 - 19 = 32 \\text{ months earlier}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "earlier": 32,
+     "extra": 174000,
+     "instalment": 7649.3,
+     "interest": 118958.0,
+     "k": 9,
+     "left": 51,
+     "loan": 340000,
+     "months": 60,
+     "n": 18.39577682149782,
+     "owed": 301452.96,
+     "paid": 458958.0,
+     "payments": 19,
+     "rate": 12.5,
+     "reduced": 127452.96,
+     "start_month": 3,
+     "start_year": 2024,
+     "years": 5
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "paid",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "interest",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "owed",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "reduced",
+      "rel_tol": 0.0001,
+      "tolerance": 0.01
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "earlier"
+     }
+    ]
+   }
+  },
   "mast_area_angle": {
    "0": {
     "canonicals": [

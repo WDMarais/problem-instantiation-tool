@@ -30,6 +30,7 @@ from content.problems.future_value_annuity import (
     fv_annuity_n,
 )
 from content.problems.home_loan_term_total import home_loan_term_total
+from content.problems.loan_extra_payment import loan_extra_payment
 from content.problems.monthly_growth_rate import monthly_growth_rate
 from content.problems.nominal_effective import (
     effective_to_nominal,
@@ -695,4 +696,90 @@ def _monthly_growth_rate_effective(p: dict) -> PartText:
 MONTHLY_GROWTH_RATE_PARTS = (
     PartSpec("rate", _monthly_growth_rate_rate, default_marks=3),
     PartSpec("effective", _monthly_growth_rate_effective, default_marks=2),
+)
+
+
+_MONTH_NAMES = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+
+
+def _lx_date(p: dict, after: int) -> str:
+    """The 1st of the month ``after`` months past the loan's start."""
+    m = p["start_month"] - 1 + after
+    return f"1 {_MONTH_NAMES[m % 12]} {p['start_year'] + m // 12}"
+
+
+@registers(loan_extra_payment)
+def template_loan_extra_payment(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for a loan, its interest, and an extra payment
+    that clears it sooner (see ``content/problems/loan_extra_payment.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"A loan of {_rand(p['loan'], 0)} is granted on {_lx_date(p, 0)} at "
+            f"{_num(p['rate'])}% p.a. compounded monthly. It is to be repaid over "
+            f"{p['years']} years in monthly instalments of {_rand(p['instalment'])}, "
+            f"the first on {_lx_date(p, 1)}."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(LOAN_EXTRA_PAYMENT_PARTS, loan_extra_payment, p, detail),
+    )
+
+
+def _lx_total_interest(p: dict) -> PartText:
+    return PartText(
+        f"Calculate the total interest paid over the {p['years']} years.",
+        [
+            rf"\text{{Total paid}} = {_zar(p['instalment'])} \times {p['months']} = "
+            rf"{_zar(p['paid'])}",
+            rf"\text{{Interest}} = {_zar(p['paid'])} - {_zar(p['loan'], 0)} = "
+            rf"{_zar(p['interest'])}",
+        ],
+    )
+
+
+def _lx_annuity(x: str, i: str, n) -> str:
+    return rf"\dfrac{{{x}\left[1 - \left(1 + {i}\right)^{{-{n}}}\right]}}{{{i}}}"
+
+
+def _lx_months_earlier(p: dict) -> PartText:
+    x = _zar(p["instalment"])
+    i = rf"\frac{{{_dec(p['rate'] / 100)}}}{{12}}"
+    k, left = p["k"], p["left"]
+    paid_with = _rand(p["instalment"] + p["extra"])
+    n = _numtex(f"{_half_up(p['n']):.2f}")
+    return PartText(
+        f"On {_lx_date(p, k)} the borrower pays {paid_with}: the instalment due "
+        f"plus an extra {_rand(p['extra'], 0)}. After that the instalments carry "
+        "on as before. How many months earlier will the loan be paid off?",
+        [
+            rf"\text{{Instalments paid by {_lx_date(p, k)}: }} {k}, \text{{ so }} "
+            rf"{p['months']} - {k} = {left} \text{{ remain}}",
+            rf"\text{{Balance}} = {_lx_annuity(x, i, left)} = {_zar(p['owed'])}",
+            rf"{_zar(p['owed'])} - {_zar(p['extra'], 0)} = {_zar(p['reduced'])}",
+            rf"{_zar(p['reduced'])} = {_lx_annuity(x, i, 'n')}",
+            rf"n = -\dfrac{{\log\left(1 - \dfrac{{{_zar(p['reduced'])} \times {i}}}"
+            rf"{{{x}}}\right)}}{{\log\left(1 + {i}\right)}} = {n}",
+            rf"\text{{{p['payments']} more payments, the last a smaller one: }} "
+            rf"{left} - {p['payments']} = {p['earlier']} \text{{ months earlier}}",
+        ],
+    )
+
+
+LOAN_EXTRA_PAYMENT_PARTS = (
+    PartSpec("total_interest", _lx_total_interest, default_marks=2),
+    PartSpec("months_earlier", _lx_months_earlier, default_marks=7),
 )
