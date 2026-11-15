@@ -5,10 +5,13 @@ The stem gives an excluded x, an axis of symmetry and a y-intercept; the student
 finds p, q and a, then where f has the sign opposite to q. Nothing the generator
 stores is trusted: the stem facts are checked against the f built from a, p, q, and
 the stored interval is checked by sampling f's sign on either side of each end.
-The F1 predicate is exercised both ways — every draw is in scope, and each tampered
+Each transformation the 5.5 memo accepts is read off the card and applied to f:
+it must keep both asymptotes and give h′ the sign the card asks for. The F1
+predicate is exercised both ways — every draw is in scope, and each tampered
 instance is rejected.
 """
 
+import re
 import types
 from fractions import Fraction
 
@@ -154,7 +157,7 @@ def test_a_closed_asymptote_end_loses_the_set_marks():
     assert _rate(inst, *ans).marks_awarded == 3
 
 
-def test_the_card_has_four_parts_priced_as_the_paper():
+def test_the_card_has_five_parts_priced_as_the_paper():
     from worksheets.generate import PROBLEMS
     from worksheets.templates.functions import template_hyperbola_from_features
 
@@ -162,9 +165,9 @@ def test_the_card_has_four_parts_priced_as_the_paper():
     for detail in ("full", "short"):
         card = template_hyperbola_from_features(p, detail=detail)
         assert card.subparts is not None and not card.graph_svg
-        assert [sp.suffix for sp in card.subparts] == ["1", "2", "3", "4"]
-        assert [sp.marks for sp in card.subparts] == [1, 2, 2, 3]
-        assert [sp.auto_marks for sp in card.subparts] == [1, 1, 1, 2]
+        assert [sp.suffix for sp in card.subparts] == ["1", "2", "3", "4", "5"]
+        assert [sp.marks for sp in card.subparts] == [1, 2, 2, 3, 2]
+        assert [sp.auto_marks for sp in card.subparts] == [1, 1, 1, 2, 0]
         assert all(sp.memo_steps for sp in card.subparts)
     assert _ID in PROBLEMS
 
@@ -257,3 +260,42 @@ def test_a_wrong_q_is_followed_through_to_a_and_the_region():
     for name in ("a", "c_x", "solution_set"):
         assert status[name] == "follow_through", name
     assert status["f"] == "missing"  # written in the memo, not asked for
+
+
+# --- 5.5: a transformation that turns f the other way -----------------------------
+
+
+def _moves(memo: str):
+    """The memo's accepted moves, read off its text, as maps on f."""
+    num = r"(-?\d+)"
+    x_line = re.search(r"in the line \} x = " + num, memo)
+    y_line = re.search(r"in the line \} y = " + num, memo)
+    y_axis = re.search(r"y\\text\{-axis, then translate it (\d+) units? (\w+)", memo)
+    x_axis = re.search(r"x\\text\{-axis, then translate it (\d+) units? (\w+)", memo)
+    k, c = int(x_line[1]), int(y_line[1])
+    dx = int(y_axis[1]) * (1 if y_axis[2] == "right" else -1)
+    dy = int(x_axis[1]) * (1 if x_axis[2] == "up" else -1)
+    return [
+        lambda f: f.subs(_x, 2 * k - _x),
+        lambda f: 2 * c - f,
+        lambda f: f.subs(_x, -(_x - dx)),
+        lambda f: -f + dy,
+    ]
+
+
+def test_every_accepted_transformation_keeps_the_asymptotes_and_turns_f():
+    from worksheets.templates.functions import template_hyperbola_from_features
+
+    for p in _draws(range(150)):
+        part = template_hyperbola_from_features(p).subparts[4]
+        memo = " ".join(part.memo_steps)
+        negative = "is negative" in part.instruction
+        assert negative != ("is positive" in part.instruction)
+        f = _f(p)
+        k, q = -p["p"], p["q"]
+        for move in _moves(memo):
+            h = sympy.simplify(move(f))
+            assert sympy.simplify(sympy.limit(h, _x, sympy.oo) - q) == 0, memo
+            assert sympy.denom(sympy.together(h)).subs(_x, k) == 0, memo
+            dh = sympy.diff(h, _x).subs(_x, k + sympy.Rational(1, 2))
+            assert (dh < 0) == negative and dh != 0, (p["variant"], memo)

@@ -173872,6 +173872,18 @@
         "\\therefore\\; 1 < x \\le \\frac{5}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-3}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = -2:\\quad h(x) = \\dfrac{-3}{x - 1} - 2",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -173921,6 +173933,16 @@
         "\\therefore\\; 1 < x \\le \\frac{5}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174017,6 +174039,18 @@
         "\\therefore\\; -4 < x \\le -3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-4}{(x + 4)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -4 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-4}{x + 4} - 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174066,6 +174100,16 @@
         "\\therefore\\; -4 < x \\le -3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174162,6 +174206,18 @@
         "\\therefore\\; - \\frac{1}{2} \\le x < 2"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{10}{(x - 2)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 2 \\text{ and } y = -4:\\quad h(x) = \\dfrac{10}{x - 2} - 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174211,6 +174267,16 @@
         "\\therefore\\; - \\frac{1}{2} \\le x < 2"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174307,6 +174373,18 @@
         "\\therefore\\; -7 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{8}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = -1:\\quad h(x) = \\dfrac{8}{x - 1} - 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174356,6 +174434,16 @@
         "\\therefore\\; -7 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174452,6 +174540,18 @@
         "\\therefore\\; -2 < x \\le -1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-2}{(x + 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -2 \\text{ and } y = -2:\\quad h(x) = \\dfrac{-2}{x + 2} - 2",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174501,6 +174601,16 @@
         "\\therefore\\; -2 < x \\le -1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174597,6 +174707,18 @@
         "\\therefore\\; -11 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-12}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = 1:\\quad h(x) = \\dfrac{-12}{x - 1} + 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174646,6 +174768,16 @@
         "\\therefore\\; -11 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174742,6 +174874,18 @@
         "\\therefore\\; 1 < x \\le 13"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{12}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = 1:\\quad h(x) = \\dfrac{12}{x - 1} + 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174791,6 +174935,16 @@
         "\\therefore\\; 1 < x \\le 13"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174887,6 +175041,18 @@
         "\\therefore\\; 1 < x \\le \\frac{15}{4}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-11}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-11}{x - 1} - 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -174936,6 +175102,16 @@
         "\\therefore\\; 1 < x \\le \\frac{15}{4}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175032,6 +175208,18 @@
         "\\therefore\\; -12 \\le x < -4"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-8}{(x + 4)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -4 \\text{ and } y = 1:\\quad h(x) = \\dfrac{-8}{x + 4} + 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175081,6 +175269,16 @@
         "\\therefore\\; -12 \\le x < -4"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175177,6 +175375,18 @@
         "\\therefore\\; -1 < x \\le \\frac{1}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{3}{(x + 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -1 \\text{ and } y = 2:\\quad h(x) = \\dfrac{3}{x + 1} + 2",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175226,6 +175436,16 @@
         "\\therefore\\; -1 < x \\le \\frac{1}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175322,6 +175542,18 @@
         "\\therefore\\; 1 < x \\le 12"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{11}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = 1:\\quad h(x) = \\dfrac{11}{x - 1} + 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175371,6 +175603,16 @@
         "\\therefore\\; 1 < x \\le 12"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175467,6 +175709,18 @@
         "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{2}{(x + 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -1 \\text{ and } y = 3:\\quad h(x) = \\dfrac{2}{x + 1} + 3",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175516,6 +175770,16 @@
         "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175612,6 +175876,18 @@
         "\\therefore\\; - \\frac{3}{4} \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{7}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = -4:\\quad h(x) = \\dfrac{7}{x - 1} - 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175661,6 +175937,16 @@
         "\\therefore\\; - \\frac{3}{4} \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175757,6 +176043,18 @@
         "\\therefore\\; 1 < x \\le \\frac{11}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{9}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = 2:\\quad h(x) = \\dfrac{9}{x - 1} + 2",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175806,6 +176104,16 @@
         "\\therefore\\; 1 < x \\le \\frac{11}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175902,6 +176210,18 @@
         "\\therefore\\; -15 \\le x < -3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-12}{(x + 3)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -3 \\text{ and } y = 1:\\quad h(x) = \\dfrac{-12}{x + 3} + 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -175951,6 +176271,16 @@
         "\\therefore\\; -15 \\le x < -3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176047,6 +176377,18 @@
         "\\therefore\\; \\frac{9}{4} \\le x < 3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-3}{(x - 3)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 3 \\text{ and } y = 4:\\quad h(x) = \\dfrac{-3}{x - 3} + 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176096,6 +176438,16 @@
         "\\therefore\\; \\frac{9}{4} \\le x < 3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176192,6 +176544,18 @@
         "\\therefore\\; - \\frac{4}{3} \\le x < -1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-1}{(x + 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -1 \\text{ and } y = 3:\\quad h(x) = \\dfrac{-1}{x + 1} + 3",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176241,6 +176605,16 @@
         "\\therefore\\; - \\frac{4}{3} \\le x < -1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176337,6 +176711,18 @@
         "\\therefore\\; -1 < x \\le - \\frac{1}{4}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-3}{(x + 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -1 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-3}{x + 1} - 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176386,6 +176772,16 @@
         "\\therefore\\; -1 < x \\le - \\frac{1}{4}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176482,6 +176878,18 @@
         "\\therefore\\; 4 < x \\le 16"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-12}{(x - 4)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 4 \\text{ and } y = -1:\\quad h(x) = \\dfrac{-12}{x - 4} - 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176531,6 +176939,16 @@
         "\\therefore\\; 4 < x \\le 16"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176627,6 +177045,18 @@
         "\\therefore\\; -4 < x \\le - \\frac{8}{3}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{4}{(x + 4)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -4 \\text{ and } y = 3:\\quad h(x) = \\dfrac{4}{x + 4} + 3",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176676,6 +177106,16 @@
         "\\therefore\\; -4 < x \\le - \\frac{8}{3}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176772,6 +177212,18 @@
         "\\therefore\\; - \\frac{3}{2} \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-10}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = 4:\\quad h(x) = \\dfrac{-10}{x - 1} + 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176821,6 +177273,16 @@
         "\\therefore\\; - \\frac{3}{2} \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176917,6 +177379,18 @@
         "\\therefore\\; 2 < x \\le 7"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-10}{(x - 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 2 \\text{ and } y = -2:\\quad h(x) = \\dfrac{-10}{x - 2} - 2",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -176966,6 +177440,16 @@
         "\\therefore\\; 2 < x \\le 7"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177062,6 +177546,18 @@
         "\\therefore\\; - \\frac{10}{3} \\le x < -2"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-4}{(x + 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -2 \\text{ and } y = 3:\\quad h(x) = \\dfrac{-4}{x + 2} + 3",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177111,6 +177607,16 @@
         "\\therefore\\; - \\frac{10}{3} \\le x < -2"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177207,6 +177713,18 @@
         "\\therefore\\; -10 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{11}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = -1:\\quad h(x) = \\dfrac{11}{x - 1} - 1",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177256,6 +177774,16 @@
         "\\therefore\\; -10 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177352,6 +177880,18 @@
         "\\therefore\\; 3 < x \\le 7"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{12}{(x - 3)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 3 \\text{ and } y = 3:\\quad h(x) = \\dfrac{12}{x - 3} + 3",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177401,6 +177941,16 @@
         "\\therefore\\; 3 < x \\le 7"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177497,6 +178047,18 @@
         "\\therefore\\; -2 < x \\le - \\frac{1}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-6}{(x + 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -2 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-6}{x + 2} - 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177546,6 +178108,16 @@
         "\\therefore\\; -2 < x \\le - \\frac{1}{2}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177642,6 +178214,18 @@
         "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-2}{(x + 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = -1 \\text{ and } y = -3:\\quad h(x) = \\dfrac{-2}{x + 1} - 3",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177691,6 +178275,16 @@
         "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177787,6 +178381,18 @@
         "\\therefore\\; 3 < x \\le 5"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{6}{(x - 3)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 3 \\text{ and } y = 3:\\quad h(x) = \\dfrac{6}{x - 3} + 3",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177836,6 +178442,16 @@
         "\\therefore\\; 3 < x \\le 5"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177932,6 +178548,18 @@
         "\\therefore\\; -3 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{8}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 1 \\text{ and } y = -2:\\quad h(x) = \\dfrac{8}{x - 1} - 2",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -177981,6 +178609,16 @@
         "\\therefore\\; -3 \\le x < 1"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -178077,6 +178715,18 @@
         "\\therefore\\; 2 < x \\le 3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "f'(x) = \\dfrac{-4}{(x - 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+        "\\text{keep the asymptotes } x = 2 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-4}{x - 2} - 4",
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []
@@ -178126,6 +178776,16 @@
         "\\therefore\\; 2 < x \\le 3"
        ],
        "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+       ],
+       "suffix": "5"
       }
      ],
      "worked_steps": []

@@ -2300,18 +2300,21 @@ _NOV2024_P1 = PaperSpec(
         # y-intercept, then where f has the sign opposite to q. That is
         # hyperbola_from_features, built for this slot (2026-09-27); it draws both
         # signs of a and q, so the source's f(x) ≥ 0 with both negative is one of
-        # its modes, and a fractional x-intercept half the time. 5.5, describing a
-        # transformation, is open-ended and stays out.
+        # its modes, and a fractional x-intercept half the time. 5.5 (2026-11-15)
+        # describes a transformation keeping the asymptotes that turns f the other
+        # way; hand-marked, its memo lists the four accepted moves as the NSC's does.
         PaperSlot(
             "5",
-            8,
-            "hyperbola — p, q and a from its features, then where f has a sign",
+            10,
+            "hyperbola — p, q and a from its features, where f has a sign, and a "
+            "transformation that turns it",
             problem_id="hyperbola_from_features",
             parts=(
                 PartPick("p", 1, "1"),
                 PartPick("q", 2, "2"),
                 PartPick("a", 2, "3"),
                 PartPick("sign", 3, "4"),
+                PartPick("transform", 2, "5"),
             ),
         ),
         # Question 6 — parabola_and_line, built for the corpus's most-set function

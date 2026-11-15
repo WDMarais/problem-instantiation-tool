@@ -383,6 +383,7 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("5.2", 2, 1),
         ("5.3", 2, 1),
         ("5.4", 3, 2),
+        ("5.5", 2, 0),
         ("6.1", 3, 2),
         ("6.2", 3, 2),
         ("6.3", 4, 1),
@@ -433,7 +434,8 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # 9-mark question, → 130/89. Q12 whole (code_slot_counting, 2026-11-15): the
     # gap filled, → 138/93. Q7.3 whole (loan_extra_payment, 2026-11-15): the flat
     # 7.3.1 card becomes the loan stem with 7.3.2, → 145/96
-    assert sum(rs.slot.marks for rs in asked) == 145
+    # Q5.5 (hand-marked transformation, 2026-11-15): → 147/96
+    assert sum(rs.slot.marks for rs in asked) == 147
     assert sum(rs.auto_marks or 0 for rs in asked) == 96
 
 
