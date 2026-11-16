@@ -381,6 +381,23 @@ def test_every_menu_section_shows_its_tier():
         assert re.search(r'<span class="tier tier-[a-z]+">', heading), heading
 
 
+def test_a_paper_is_named_by_its_sitting_and_number():
+    assert app_module._paper_label("2026 May/June P1") == "May/June 2026 · Paper 1"
+    assert app_module._paper_label("2024 November P2 (partial)") == (
+        "November 2024 · Paper 2"
+    )
+    with pytest.raises(app_module.UnlabelledPaper, match="Grade 11"):
+        app_module._paper_label("2024 November Grade 11")
+
+
+@needs_deno
+def test_the_menu_names_no_paper_in_house_jargon():
+    menu = _menu_html()
+    for spec in PAPERS.values():
+        assert app_module._paper_label(spec.source) in menu
+    assert "Variable instantiation" not in menu and "—" not in menu
+
+
 def test_a_section_with_an_unknown_tier_raises():
     with pytest.raises(UnknownTier, match="tier 'gratis' is not one of"):
         _section("Somewhere", "gratis", [])
@@ -877,7 +894,8 @@ def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch):
     monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
     _menu_html.cache_clear()
     try:
-        assert "Draft — 2024 November P2 (partial)" in _menu_html()
+        menu = _menu_html()
+        assert "November 2024 · Paper 2" in menu and "Draft · " in menu
         assert client.get("/paper/2024_nov_p2?seed=1").status_code == 200
         assert set(DRAFT_PAPERS) <= set(app_module.SITE_PAPERS)
     finally:

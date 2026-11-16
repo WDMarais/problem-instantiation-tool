@@ -3448,11 +3448,13 @@ _MJ2026_P2 = PaperSpec(
     ),
 )
 
+# newest first: the site's menu lists them in this order, and a bare link opens the
+# first
 PAPERS: dict[str, PaperSpec] = {
-    "2025_mj_p1": _MJ2025_P1,
-    "2025_mj_p2": _MJ2025_P2,
     "2026_mj_p1": _MJ2026_P1,
     "2026_mj_p2": _MJ2026_P2,
+    "2025_mj_p1": _MJ2025_P1,
+    "2025_mj_p2": _MJ2025_P2,
     "2024_nov_p1": _NOV2024_P1,
     "2023_nov_p1": _NOV2023_P1,
 }

@@ -22,6 +22,7 @@ import json
 import logging
 import os
 import random
+import re
 import urllib.request
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -897,33 +898,55 @@ def _section(heading: str, tier: str, buttons: list[str]) -> str:
     )
 
 
+class UnlabelledPaper(ValueError):
+    """A paper's source doesn't read as "<year> <May/June|November> P<n>"."""
+
+
+_SOURCE = re.compile(r"^(\d{4}) (May/June|November) P([12])$")
+
+
+def _paper_label(source: str) -> str:
+    """The menu's name for a paper: "May/June 2026 · Paper 1", from its source."""
+    m = _SOURCE.match(source.removesuffix(" (partial)"))
+    if m is None:
+        raise UnlabelledPaper(f"can't name the paper from its source {source!r}")
+    return f"{m[2]} {m[1]} · Paper {m[3]}"
+
+
 @lru_cache(maxsize=1)
 def _menu_html() -> str:
-    # the papers lead: they are what most visitors came for, and the first document
-    # in the menu is the one a bare / opens
+    # the papers lead, on the left: they are what most visitors came for, and the
+    # first document in the menu is the one a bare / opens; the sheets stack on the
+    # right (one column on a phone), so the menu only ever scrolls down
     papers = [
         _button(
             f"paper/{pid}",
-            spec.title,
-            f"Variable instantiation of {spec.source} · {spec.total_marks} marks",
+            _paper_label(spec.source),
+            f"{spec.total_marks} marks",
             short=spec.source,
         )
         for pid, spec in PAPERS.items()
     ] + [
         _button(
             f"paper/{pid}",
-            f"Draft — {spec.source}",
-            f"{spec.total_marks} of 150 marks drafted",
+            _paper_label(spec.source),
+            f"Draft · {spec.total_marks} of 150 marks",
             short=f"Draft {spec.source}",
         )
         for pid, spec in SITE_PAPERS.items()
         if pid not in PAPERS
     ]
-    parts = [_section("Exam papers", _PAPER_TIER, papers)]
+    sheets = []
     for heading, prefix, tier in _SHEET_SECTIONS:
         buttons = []
         for name in (n for n in SHEETS if n.startswith(prefix)):
             data = _make_sheet(name)(seed=1)  # only its labels are used
             buttons.append(_button(f"sheet/{name}", f"${data.form}$", data.title))
-        parts.append(_section(heading, tier, buttons))
-    return prerender_body("".join(parts))
+        sheets.append(_section(heading, tier, buttons))
+    return prerender_body(
+        '<div class="menu-col">'
+        + _section("Exam papers", _PAPER_TIER, papers)
+        + '</div><div class="menu-col">'
+        + "".join(sheets)
+        + "</div>"
+    )
