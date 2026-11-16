@@ -2145,6 +2145,24 @@ _NOV2024_P2 = PaperSpec(
             "(hand-marked — outside the variable set)",
             static=_BPT_PROOF,
         ),
+        # Question 11 whole — touching_circles_tangent, built for it (2026-11-16):
+        # two circles touching at A, a tangent to the smaller cutting the larger.
+        # The angle named x is EÂG (the source's), D̂₁ or Ĉ₄; 11.2 and 11.4 are
+        # asked as a product or a quotient. All 20 marks are by hand: the four
+        # angles with their reasons, and the three riders.
+        PaperSlot(
+            "11",
+            20,
+            "two circles touching — four angles equal to x, a product, a "
+            "similarity, a square",
+            problem_id="touching_circles_tangent",
+            parts=(
+                PartPick("four_angles", 6, "1"),
+                PartPick("product", 4, "2"),
+                PartPick("similar", 4, "3"),
+                PartPick("square", 6, "4"),
+            ),
+        ),
     ),
 )
 
