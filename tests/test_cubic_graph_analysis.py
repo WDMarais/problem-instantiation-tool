@@ -205,7 +205,7 @@ def test_template_builds_seven_parts_and_is_registered():
 
 
 def test_the_one_mark_part_is_on_papers_only():
-    from worksheets.paper import DRAFT_PAPERS, PAPERS, build_paper
+    from worksheets.paper import PAPERS, build_paper
     from worksheets.templates.calculus import template_cubic_graph_analysis
 
     p = _eng().instantiate(cubic_graph_analysis.id, seed=2).params
@@ -223,6 +223,6 @@ def test_the_one_mark_part_is_on_papers_only():
         ("7.3.3", 2),
     ]
     assert not any(rs.warnings or rs.mark_warning for rs in q73)
-    rows = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=4)
+    rows = build_paper(PAPERS["2024_nov_p1"], seed=4)
     (q92,) = [rs for rs in rows if rs.slot.number == "9.2"]
     assert (q92.slot.marks, q92.auto_marks) == (2, 2)

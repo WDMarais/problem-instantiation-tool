@@ -100,7 +100,7 @@ def test_nothing_is_hollow_because_the_three_were_fixed_not_annotated():
     assert not any(v.hollow for v in _REVIEWED.values())
     printed = {}
     for seed in _SEEDS:
-        for rs in build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=seed):
+        for rs in build_paper(PAPERS["2024_nov_p1"], seed=seed):
             if rs.slot.number in ("1.1.2", "1.1.4", "1.1.5"):
                 printed.setdefault(rs.slot.number, []).append((rs.display_math, rs))
     # 1.1.2 arrives with terms on the right of the equals sign …
