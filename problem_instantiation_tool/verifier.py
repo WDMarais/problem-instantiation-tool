@@ -32,6 +32,10 @@ def _to_sympy(val: Any) -> sympy.Basic:
     if isinstance(val, (int, float)):
         return sympy.sympify(val)
     if isinstance(val, str):
+        if ";" in val:
+            # the SA way of writing a point, (2,375; −3): the semicolon separates
+            # the coordinates, so a comma is a decimal comma
+            val = val.replace(",", ".").replace(";", ",")
         try:
             return sympy.sympify(val)
         except Exception:
