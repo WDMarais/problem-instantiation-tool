@@ -1410,9 +1410,11 @@ def _poster_margins_minimise(p: dict) -> PartText:
     h, v = _pm_sides(p)
     k = 2 * h * p["area"]
     best = p["best_x"]
-    ask = "Determine the value of $x$ for which the total area of the page is a minimum"
+    # asked to one place every time: leaving it off when x is whole would tell the
+    # student so, and would move the paper's page count with the seed
     return PartText(
-        ask + ("." if best.is_Integer else ", correct to one decimal place."),
+        "Determine the value of $x$ for which the total area of the page is a "
+        "minimum, correct to one decimal place.",
         [
             rf"A(x) = {k}x^{{-1}} + {2 * v}x + {p['area'] + 4 * h * v}",
             rf"A'(x) = -{k}x^{{-2}} + {2 * v} = 0",

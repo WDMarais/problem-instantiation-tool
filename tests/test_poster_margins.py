@@ -112,10 +112,9 @@ def test_the_memo_gives_x_to_one_place_when_it_is_not_whole():
         card = template(inst.params)
         minimise = card.subparts[1]
         want = _one_place(card)
-        whole = "{,}" not in want
         assert minimise.memo_steps[-1].endswith(rf"{want} \quad (x > 0)"), seed
-        asked = "correct to one decimal place" in minimise.instruction
-        assert asked is not whole, seed
+        # asked every time, whole or not: its absence would give a whole x away
+        assert "correct to one decimal place" in minimise.instruction, seed
 
 
 def _results(**d):
