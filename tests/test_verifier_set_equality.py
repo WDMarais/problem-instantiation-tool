@@ -155,3 +155,18 @@ def test_a_wrong_decimal_scores_nothing():
 def test_a_truncated_recurring_decimal_scores_nothing():
     p = _problem("rat_recurring", frozenset({sympy.Rational(1, 3)}), marks=1)
     assert _rate(p, frozenset({0.33})).marks_awarded == 0
+
+
+# --- wrong extras: each one costs a mark --------------------------------------
+
+
+def test_a_wrong_extra_root_costs_a_mark():
+    p = _problem("extra_root", frozenset({0, 3}))
+    assert _rate(p, frozenset({0, 3, 5})).marks_awarded == 1
+    assert _rate(p, frozenset({0, 3, 5, 6})).marks_awarded == 0
+
+
+def test_extras_never_take_the_marks_below_zero():
+    p = _problem("extra_floor", frozenset({0, 3}))
+    assert _rate(p, frozenset({0, 4, 5, 6})).marks_awarded == 0
+    assert _rate(p, frozenset({0, 3})).marks_awarded == 2
