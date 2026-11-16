@@ -526,11 +526,12 @@ def _rate_submitted_step(
         if student_set == canonical_set:
             return MistakeType.correct, spec.marks_possible
         if spec.partial_credit and spec.marks_possible > 1:
-            # a mark per right element, less one per wrong one listed, never below
-            # 0: {0; 3; 5} for {0; 3} is 1 of 2, not the 2 its two right roots
-            # would give
+            # a mark per right element, less one per element listed beyond the
+            # answer's count, never below 0: {0; 3; 5} for {0; 3} is 1 of 2, not
+            # the 2 its two right roots would give. A wrong root in place of a
+            # right one ({5; 8} for {5; -8}) costs only its own mark
             matched = len(student_set & canonical_set)
-            extras = len(student_set - canonical_set)
+            extras = max(0, len(student_set) - len(canonical_set))
             marks = max(0, min(matched, spec.marks_possible) - extras)
             return MistakeType.computation_error, marks
         return MistakeType.computation_error, 0
