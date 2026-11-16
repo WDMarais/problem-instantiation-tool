@@ -183,3 +183,12 @@ def test_zero_never_scores_for_an_answer_that_is_not_zero():
         assert _rate(prob, bad).marks_awarded == 0, bad
     assert _rate(prob, "0.004").marks_awarded == 1
     assert _rate(_problem("real_zero", sympy.Integer(0)), "0.00").marks_awarded == 1
+
+
+def test_a_point_written_the_sa_way_scores():
+    # (19/8; -3), and with a decimal comma (2,375; -3)
+    prob = _problem("point_semicolon", _POINT)
+    for good in ("(19/8; -3)", "(2,375; -3)", "(2.375; -3)", "(2,38; -3)"):
+        assert _rate(prob, good).marks_awarded == 1, good
+    for bad in ("(2,4; -3)", "(-3; 2,375)"):
+        assert _rate(prob, bad).marks_awarded == 0, bad
