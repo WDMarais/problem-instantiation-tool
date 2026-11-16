@@ -8,6 +8,7 @@ per Playwright upgrade).
         --tab memo --height 900
     uv run python tools/dev/shot.py memo /paper/2026_mj_p2?seed=4 7 out.png
     uv run python tools/dev/shot.py svg parallel_lines_circle out.png --seeds 0 1 2
+    uv run python tools/dev/shot.py menu / out.png --width 390 --height 844
 
 - **question**: the question tab ``QID`` of a paper page (clicked in its nav), at
   the sheet's full width;
@@ -17,6 +18,8 @@ per Playwright upgrade).
   together from the memo tab;
 - **svg**: the template diagrams (``card.graph_svg``) of a problem for a few
   seeds, side by side; no server needed.
+- **menu**: the page with its chooser clicked open, the viewport as it is (a phone
+  at ``--width 390``).
 
 A URL starting with "/" goes to the local dev server (tools/dev/server.sh).
 """
@@ -111,6 +114,15 @@ def memo(page, url: str, qnum: str, out: str) -> None:
     page.screenshot(path=out, full_page=True, clip=clip)
 
 
+def menu(page, url: str, out: str, width: int, height: int) -> None:
+    page.set_viewport_size({"width": width, "height": height})
+    page.goto(_url(url))
+    page.wait_for_timeout(600)
+    page.click("#choose")
+    page.wait_for_timeout(300)
+    page.screenshot(path=out)
+
+
 def svg(page, problem_id: str, out: str, seeds: list[int]) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from problem_instantiation_tool.engine import Engine
@@ -152,6 +164,11 @@ def main() -> None:
     sv.add_argument("problem_id")
     sv.add_argument("out")
     sv.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 5, 8])
+    mn = sub.add_parser("menu")
+    mn.add_argument("url")
+    mn.add_argument("out")
+    mn.add_argument("--width", type=int, default=1280)
+    mn.add_argument("--height", type=int, default=800)
     a = ap.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -163,6 +180,8 @@ def main() -> None:
                 memo(page, a.url, a.qnum, a.out)
             elif a.cmd == "label":
                 label(page, a.url, a.label, a.out, a.tab, a.height)
+            elif a.cmd == "menu":
+                menu(page, a.url, a.out, a.width, a.height)
             else:
                 svg(page, a.problem_id, a.out, a.seeds)
         finally:
