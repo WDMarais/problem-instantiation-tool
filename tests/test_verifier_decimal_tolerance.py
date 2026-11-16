@@ -174,3 +174,12 @@ def test_far_wrong_number_still_zero():
     prob = _problem("surd_far", sympy.sqrt(50))
     assert _rate(prob, "8").marks_awarded == 0
     assert _rate(prob, "6.9").marks_awarded == 0
+
+
+def test_zero_never_scores_for_an_answer_that_is_not_zero():
+    # 0.00 is two places of 0.004, but it says the event can't happen
+    prob = _problem("tiny_probability", sympy.Rational(1, 250))
+    for bad in ("0", "0.00", "0.0"):
+        assert _rate(prob, bad).marks_awarded == 0, bad
+    assert _rate(prob, "0.004").marks_awarded == 1
+    assert _rate(_problem("real_zero", sympy.Integer(0)), "0.00").marks_awarded == 1

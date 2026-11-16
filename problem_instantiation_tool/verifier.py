@@ -164,6 +164,10 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
         return False
     if s != s or c != c or s in (float("inf"), float("-inf")):  # NaN / inf guard
         return False
+    if s == 0 and c != 0:
+        # 0,00 is a two-place rounding of 0,004, but an answer that isn't zero
+        # never scores as zero: it says the event can't happen
+        return False
     abs_tol = spec.tolerance or _DECIMAL_ABS_TOL
     rel_tol = spec.rel_tol or _DECIMAL_REL_TOL
     diff = abs(s - c) - _FLOAT_SLACK * max(1.0, abs(c))
