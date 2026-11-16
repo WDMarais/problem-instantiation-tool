@@ -166,6 +166,12 @@ def test_a_wrong_extra_root_costs_a_mark():
     assert _rate(p, frozenset({0, 3, 5, 6})).marks_awarded == 0
 
 
+def test_a_wrong_root_in_place_of_a_right_one_costs_only_its_own_mark():
+    p = _problem("swapped_root", frozenset({5, -8}))
+    assert _rate(p, frozenset({5, 8})).marks_awarded == 1
+    assert _rate(p, frozenset({5, 8, 9})).marks_awarded == 0
+
+
 def test_extras_never_take_the_marks_below_zero():
     p = _problem("extra_floor", frozenset({0, 3}))
     assert _rate(p, frozenset({0, 4, 5, 6})).marks_awarded == 0
