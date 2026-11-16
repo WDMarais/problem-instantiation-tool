@@ -71,6 +71,35 @@ def test_to_zero_is_the_year_value_first_passes_zero(seed):
     assert p["book_price"] * (1 - i * n) <= 1e-9
 
 
+def test_to_zero_memo_carries_100_over_r_and_rounds_only_a_fraction():
+    from fractions import Fraction
+
+    from worksheets.templates.finance import template_depreciation_to_zero
+
+    whole = cut = 0
+    for seed in range(400):
+        p = _eng().instantiate(depreciation_to_zero.id, seed=seed).params
+        steps = template_depreciation_to_zero(p).worked_steps
+        printed = steps[1].rsplit("= ", 1)[1]
+        n = Fraction(100) / Fraction(str(p["rate"]))
+        if n.denominator == 1:
+            whole += 1
+            assert printed == str(n.numerator), (seed, printed)
+            assert "round up" not in steps[2], seed
+            continue
+        assert "round up" in steps[2], seed
+        if printed.endswith(r"\ldots"):
+            # cut, not rounded, to two places: 100/15 → 6,66…
+            cut += 1
+            digits = printed.removesuffix(r"\ldots").replace("{,}", ".")
+            assert Fraction(digits) == Fraction(math.floor(n * 100), 100), seed
+            assert Fraction(digits) != n, seed
+        else:
+            assert Fraction(printed.replace("{,}", ".")) == n, (seed, printed)
+        assert "666667" not in printed, seed
+    assert whole and cut
+
+
 # --- verifier round-trips ---------------------------------------------------
 
 
