@@ -32,6 +32,13 @@ from content.problems.touching_circles_similar import (
     layout as touching_circles_layout,
 )
 from content.problems.touching_circles_similar import touching_circles_similar
+from content.problems.touching_circles_tangent import (
+    NUMBERED as TANGENT_CIRCLES_NUMBERED,
+)
+from content.problems.touching_circles_tangent import (
+    layout as tangent_circles_layout,
+)
+from content.problems.touching_circles_tangent import touching_circles_tangent
 from content.problems.triangle_angles import (
     triangle_angle_sum,
     triangle_exterior,
@@ -1442,4 +1449,239 @@ TOUCHING_CIRCLES_PARTS = (
     PartSpec("length", _touching_length, default_marks=4),
     PartSpec("ratio", _touching_ratio, default_marks=4),
     PartSpec("product", _touching_product, default_marks=5),
+)
+
+
+def _tangent_circles_scene(params: dict) -> str:
+    """The two touching circles: the larger the unit circle with A at its foot, the
+    smaller its image under the scaling about A by k. EA is the tangent at A
+    (drawn a little past A), EF the tangent at C, and AG, AF, AB, CD and GF the
+    chords. The angles are numbered at each vertex."""
+    lab = params["labels"]
+    k = params["k"]
+    at = tangent_circles_layout(k, params["phi"])
+    small = (0.0, -1.0 + k)
+    (ax, ay), (ex, ey) = at["A"], at["E"]
+    run = math.dist(at["A"], at["E"])
+    past = (ax + 0.35 * (ax - ex) / run, ay + 0.35 * (ay - ey) / run)
+
+    def _away(role: str, centre: tuple[float, float]) -> tuple[float, float]:
+        x, y = at[role]
+        return (x - centre[0], y - centre[1])
+
+    dirs = {
+        "A": (0.0, -1.0),
+        "B": _away("B", (0.0, 0.0)),
+        "C": _away("C", small),
+        "D": _away("D", small),
+        "E": _away("E", (0.0, 0.0)),
+        "F": _away("F", (0.0, 0.0)),
+        "G": _away("G", (0.0, 0.0)),
+    }
+    pts = {
+        role: Point(role, x, y, label=lab[role], label_dir=dirs[role])
+        for role, (x, y) in at.items()
+    }
+    angles = [
+        Angle(v, r1, r2, label=num, arcs=0, radius=_number_radius(pts, v, r1, r2))
+        for v, num, r1, r2 in TANGENT_CIRCLES_NUMBERED
+    ]
+    fig = GeometryFigure(
+        points=[
+            Point("O1", 0.0, 0.0, dot=False, label=""),
+            Point("O2", *small, dot=False, label=""),
+            Point("T", *past, dot=False, label=""),
+            *pts.values(),
+        ],
+        circles=[EuclidCircle("O1", 1.0), EuclidCircle("O2", k)],
+        segments=[
+            Segment("E", "T"),  # the tangent at A, a little past A
+            Segment("E", "F"),  # the tangent at C, through B
+            Segment("A", "G"),
+            Segment("A", "F"),
+            Segment("A", "B"),
+            Segment("C", "D"),
+            Segment("G", "F"),
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=420,
+        height=320,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _TangentCirclesValues:
+    """The letters and the forms the stem shares with its parts."""
+
+    a: str
+    b: str
+    c: str
+    d: str
+    e: str
+    f: str
+    g: str
+    x: str  # the letter for the named angle
+    given: str  # "EAG", "D1" or "C4": the angle named x
+    product_form: str  # "product" or "quotient"
+    square_form: str  # "quotient" or "product"
+
+    def eag(self) -> str:
+        return rf"{self.e}\hat{{{self.a}}}{self.g}"
+
+    def afg(self) -> str:
+        return rf"{self.a}\hat{{{self.f}}}{self.g}"
+
+    def named(self) -> str:
+        """The angle the stem names x, as printed."""
+        return {
+            "EAG": self.eag(),
+            "D1": _hat(self.d, "1"),
+            "C4": _hat(self.c, "4"),
+        }[self.given]
+
+
+def _tangent_circles_values(params: dict) -> _TangentCirclesValues:
+    lab = params["labels"]
+    return _TangentCirclesValues(
+        **{role.lower(): lab[role] for role in "ABCDEFG"},
+        x=params["letter"],
+        given=params["given"],
+        product_form=params["product_form"],
+        square_form=params["square_form"],
+    )
+
+
+@registers(touching_circles_tangent)
+def template_touching_circles_tangent(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2024 November P2 11: two circles touching
+    at A with a common tangent there, a tangent to the smaller circle cutting the
+    larger; four angles equal to x, then three riders."""
+    v = _tangent_circles_values(params)
+    a, b, c, d, e, f, g = v.a, v.b, v.c, v.d, v.e, v.f, v.g
+    return ProblemCard(
+        instruction=(
+            rf"Two circles touch internally at ${a}$, where ${e}{a}$ is a tangent "
+            rf"to both. The straight line ${e}{b}{c}{f}$ touches the smaller circle "
+            rf"at ${c}$ and cuts the larger circle at ${b}$ and ${f}$. ${a}{c}$ "
+            rf"produced meets the larger circle at ${g}$, and ${a}{f}$ cuts the "
+            rf"smaller circle at ${d}$. The chords ${a}{b}$, ${c}{d}$ and "
+            rf"${g}{f}$ are drawn. Let ${v.named()} = {v.x}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            TOUCHING_CIRCLES_TANGENT_PARTS, touching_circles_tangent, v, detail
+        ),
+        graph_svg=_tangent_circles_scene(params),
+    )
+
+
+def _tangent_four_angles(v: _TangentCirclesValues) -> PartText:
+    c, d, x = v.c, v.d, v.x
+    d1, c1, c4 = _hat(d, "1"), _hat(c, "1"), _hat(c, "4")
+    tan_chord = r"\quad(\text{tan-chord theorem})"
+    vert = r"\quad(\text{vert opp }\angle\text{s})"
+    # the chain from the named angle: each line equates one new angle with one
+    # already known to be x
+    chains = {
+        "EAG": [
+            (d1, v.eag(), tan_chord),
+            (c1, d1, tan_chord),
+            (c4, c1, vert),
+            (v.afg(), v.eag(), tan_chord),
+        ],
+        "D1": [
+            (v.eag(), d1, tan_chord),
+            (c1, d1, tan_chord),
+            (c4, c1, vert),
+            (v.afg(), v.eag(), tan_chord),
+        ],
+        "C4": [
+            (c1, c4, vert),
+            (d1, c1, tan_chord),
+            (v.eag(), d1, tan_chord),
+            (v.afg(), v.eag(), tan_chord),
+        ],
+    }[v.given]
+    return PartText(
+        rf"Determine, with reasons, FOUR other angles equal to ${x}$.",
+        [rf"{new} = {known} = {x}{why}" for new, known, why in chains],
+    )
+
+
+def _tangent_product(v: _TangentCirclesValues) -> PartText:
+    a, c, d, f, g = v.a, v.c, v.d, v.f, v.g
+    ratio = rf"{_frac(f'{a}{g}', f'{a}{c}')} = {_frac(f'{a}{f}', f'{a}{d}')}"
+    why = rf"\quad(\text{{prop theorem; }}{d}{c} \parallel {f}{g})"
+    steps = [
+        rf"{_hat(d, '1')} = {v.afg()} = {v.x}\quad(\text{{proved}})",
+        rf"\therefore {d}{c} \parallel {f}{g}"
+        r"\quad(\text{corresp }\angle\text{s equal})",
+    ]
+    if v.product_form == "product":
+        claim = rf"{a}{g} \cdot {a}{d} = {a}{c} \cdot {a}{f}"
+        steps += [ratio + why, rf"\therefore {claim}"]
+    else:
+        claim = ratio
+        steps.append(rf"\therefore {ratio}{why}")
+    return PartText(f"Prove that ${claim}$.", steps)
+
+
+def _tangent_similar(v: _TangentCirclesValues) -> PartText:
+    a, b, c, f, g = v.a, v.b, v.c, v.f, v.g
+    return PartText(
+        rf"Prove that $\triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c}$.",
+        [
+            rf"\text{{In }}\triangle {a}{g}{f}\text{{ and }}\triangle {a}{b}{c}:",
+            rf"\hat{{{g}}} = {_hat(b, '2')}"
+            r"\quad(\angle\text{s in the same segment})",
+            rf"{v.afg()} = {_hat(c, '1')} = {v.x}\quad(\text{{proved}})",
+            rf"\therefore {_hat(a, '3')} = {_hat(a, '2')}"
+            r"\quad(\angle\text{s of }\triangle)",
+            rf"\therefore \triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c}"
+            r"\quad(\angle\angle\angle)",
+        ],
+    )
+
+
+def _tangent_square(v: _TangentCirclesValues) -> PartText:
+    a, b, c, d, f, g = v.a, v.b, v.c, v.d, v.f, v.g
+    top = rf"{b}{c} \cdot {f}{c} \cdot {a}{f}"
+    if v.square_form == "quotient":
+        claim = rf"{g}{f}^2 = {_frac(top, f'{a}{d}')}"
+    else:
+        claim = rf"{a}{d} \cdot {g}{f}^2 = {top}"
+    bc_af = rf"{b}{c} \cdot {a}{f}"
+    ad_gf = rf"{a}{d} \cdot {g}{f}"
+    return PartText(
+        f"Prove that ${claim}$.",
+        [
+            rf"{_frac(f'{g}{f}', f'{b}{c}')} = {_frac(f'{a}{f}', f'{a}{c}')}"
+            rf"\quad(\triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c})",
+            rf"\therefore {g}{f} = {_frac(bc_af, f'{a}{c}')}",
+            rf"\text{{In }}\triangle {a}{c}{d}\text{{ and }}\triangle {f}{g}{c}:",
+            rf"{_hat(d, '1')} = {_hat(c, '4')} = {v.x}\quad(\text{{proved}})",
+            rf"{_hat(a, '3')} = {_hat(a, '2')} = {_hat(f, '2')}"
+            r"\quad(\text{proved; }\angle\text{s in the same segment})",
+            rf"\therefore \triangle {a}{c}{d}\ |||\ \triangle {f}{g}{c}"
+            r"\quad(\angle\angle\angle)",
+            rf"\therefore {_frac(f'{a}{c}', f'{g}{f}')} = "
+            rf"{_frac(f'{a}{d}', f'{f}{c}')},\ \text{{so }}{a}{c} = "
+            rf"{_frac(ad_gf, f'{f}{c}')}",
+            rf"\therefore {g}{f} = {_frac(bc_af, ad_gf)} \cdot {f}{c}",
+            rf"\therefore {claim}",
+        ],
+    )
+
+
+TOUCHING_CIRCLES_TANGENT_PARTS = (
+    PartSpec("four_angles", _tangent_four_angles, default_marks=6),
+    PartSpec("product", _tangent_product, default_marks=4),
+    PartSpec("similar", _tangent_similar, default_marks=4),
+    PartSpec("square", _tangent_square, default_marks=6),
 )

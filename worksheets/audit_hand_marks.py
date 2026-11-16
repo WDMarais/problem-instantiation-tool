@@ -109,6 +109,18 @@ _REVIEWED: dict[str, Verdict] = {
         work="draw k·tan x on f's axes: asymptotes at ±90°, intercepts at 0° and "
         "±180°, through (±45°; ±k); the memo draws both graphs to mark against",
     ),
+    "2024_nov_p2 11.1": Verdict(
+        hollow=False,
+        work="name four angles equal to x with a reason each; the memo's four lines "
+        "carry a statement and a reason apiece, which is where the 6 marks sit",
+        lever="the four names are a closed set, so set_equality over angle names "
+        "could grade the statements; the reasons would stay by hand",
+    ),
+    "2024_nov_p2 11.2": Verdict(
+        hollow=False,
+        work="a rider: D̂₁ = AF̂G gives DC ∥ GF, then the proportion theorem; the "
+        "marks are each statement and its reason, with no value to grade",
+    ),
     # ── show-thats: the result is printed in the question, so it is never graded ──
     "2025_mj_p1 9.1": Verdict(
         hollow=False,
