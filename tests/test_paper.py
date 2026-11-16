@@ -12,6 +12,8 @@ the ``verifier_spec`` sums — the answer-value marks a verifier step covers —
 the paper's headline part-marks.
 """
 
+import re
+
 import pytest
 
 from worksheets.cards import ProblemCard, SubPart
@@ -25,6 +27,7 @@ from worksheets.paper import (
     RenderedSlot,
     StaticContent,
     _expand_compound,
+    _masthead_html,
     _slot_html,
     build_paper,
 )
@@ -698,6 +701,20 @@ def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
 def test_draft_papers_stay_off_the_demo_site():
     # the demo lists PAPERS only, so a draft id there would put it on the site
     assert not set(DRAFT_PAPERS) & set(PAPERS)
+
+
+@pytest.mark.parametrize("pid", sorted({**PAPERS, **DRAFT_PAPERS}))
+def test_a_paper_heading_names_its_sitting_in_plain_words(pid):
+    # "Mathematics P1 · May/June 2026", from the paper's own source; no em dashes
+    # and no "variable instantiation" in what prints at the top
+    spec = {**PAPERS, **DRAFT_PAPERS}[pid]
+    year, sitting, n = re.match(
+        r"(\d{4}) (May/June|November) P(\d)", spec.source
+    ).groups()
+    assert spec.title.startswith(f"Mathematics P{n} · {sitting} {year}")
+    head = _masthead_html(spec, seed=7)
+    assert "—" not in head and "instantiation" not in head.lower()
+    assert f"{spec.total_marks} marks" in head
 
 
 def test_shipped_q4_is_one_shared_hyperbola_across_subparts():
