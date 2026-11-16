@@ -610,10 +610,17 @@ def template_depreciation_rate_ratio(params: dict, detail: str = "full") -> Prob
 @registers(depreciation_to_zero)
 def template_depreciation_to_zero(params: dict, detail: str = "full") -> ProblemCard:
     p, r, ans = params["book_price"], params["rate"], params["answer"]
+    # 100/r exactly when it ends (8, 12,5); a repeating one is cut and dotted
+    # (6,66…), as the other finance memos carry a calculator value. Only a
+    # fraction of a year is rounded up: 100/10 is 10 years, nothing to round
+    years = sympy.Rational(100) / sympy.Rational(str(r))
+    ends = set(sympy.factorint(years.q)) <= {2, 5}
+    shown = _numtex(Decimal(years.p) / years.q) if ends else _dots(years, 2)
+    rounding = "" if years.is_integer else " (round up)"
     full = [
         r"A = P(1 - i\cdot n) = 0",
-        rf"n = \frac{{1}}{{i}} = \frac{{100}}{{{_numtex(r)}}} = {_dec(100 / r)}",
-        rf"n = {ans}\ \text{{years (round up)}}",
+        rf"n = \frac{{1}}{{i}} = \frac{{100}}{{{_numtex(r)}}} = {shown}",
+        rf"n = {ans}\ \text{{years{rounding}}}",
     ]
     return ProblemCard(
         instruction=(
