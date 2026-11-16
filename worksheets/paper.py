@@ -56,7 +56,7 @@ from worksheets.generate import (
 )
 
 _DISCLAIMER = (
-    "Practice worksheet — not an official DBE/NSC paper. Question numbers and mark "
+    "Practice worksheet, not an official DBE/NSC paper. Question numbers and mark "
     "allocations mirror the structure of a past paper for revision only; all wording "
     "and numeric values are independently generated."
 )
@@ -211,7 +211,7 @@ class PaperSlot:
 class PaperSpec:
     """An ordered manifest mirroring a real paper's skeleton."""
 
-    title: str  # what the page prints, e.g. "Mathematics P1 — Practice"
+    title: str  # what the page prints, e.g. "Mathematics P1 · May/June 2026"
     source: str  # citation, provenance only, e.g. "2025 May/June P1"
     slots: tuple[PaperSlot, ...]
     disclaimer: str = _DISCLAIMER
@@ -807,7 +807,7 @@ def _masthead_html(
             f'<span class="paper-id">{_paper_id(seed)}</span></div>'
         )
     if sub is None:
-        sub = f"Variable instantiation of {spec.source} · {spec.total_marks} marks"
+        sub = f"Practice paper · {spec.total_marks} marks"
     return (
         '<div class="paper-header">'
         f'<div class="paper-title">{spec.title}</div>'
@@ -977,7 +977,7 @@ def render_class_print_html(
     pad = '<div class="sheet-pad"></div>' * (pages % 2)
     body = "".join(make(spec, rendered, seed=seed) + pad for seed, rendered in built)
     first, last = built[0][0], built[-1][0]
-    title = f"{spec.title} — {copy}s, {_paper_id(first)} to {_paper_id(last)}"
+    title = f"{spec.title} · {copy}s, {_paper_id(first)} to {_paper_id(last)}"
     return _html_document(title, body, extra_css=_CLASS_PRINT_CSS)
 
 
@@ -1052,7 +1052,7 @@ def export_class_set(
             html_path = tmp_dir / f"{kind}-{seed:04d}.html"
             html_path.write_text(
                 _html_document(
-                    f"{spec.title} — {_paper_id(seed)}", body, extra_css=css
+                    f"{spec.title} · {_paper_id(seed)}", body, extra_css=css
                 ),
                 encoding="utf-8",
             )
@@ -1121,7 +1121,7 @@ def _print_warnings(warnings: list[str]) -> None:
 # passthrough at 1.3). Q2 — Sequences & Series, fully addressable (class a/b),
 # no plotter needed.
 _MJ2025_P1 = PaperSpec(
-    title="Mathematics P1 — Practice",
+    title="Mathematics P1 · May/June 2025",
     source="2025 May/June P1",
     slots=(
         # Question 1 — equations & inequalities
@@ -1716,7 +1716,7 @@ _Q11_SIMILARITY_PROOFS = StaticPool(
 # analytical-geometry (cartesian renderer) and Euclidean-geometry (figure IS the
 # problem — a true render gate) questions follow as those surfaces are built.
 _MJ2025_P2 = PaperSpec(
-    title="Mathematics P2 — Practice",
+    title="Mathematics P2 · May/June 2025",
     source="2025 May/June P2",
     slots=(
         # Question 1 — statistics. A COMPOUND (shared-stem) slot: one dataset of 15
@@ -1937,7 +1937,7 @@ _MJ2025_P2 = PaperSpec(
 # graph) and riders with no calculate-version, where P1's remainder was mostly
 # composition. The per-item blame is in the coverage doc.
 _NOV2024_P2 = PaperSpec(
-    title="Mathematics P2 — Practice (draft)",
+    title="Mathematics P2 · November 2024 (draft)",
     source="2024 November P2 (partial)",
     slots=(
         # Question 1 whole — regression_target: a negative association whose line is
@@ -2168,7 +2168,7 @@ _NOV2024_P2 = PaperSpec(
 #   (the no-presentation-accidents rule), so the stand-ins keep our integers and
 #   the note records what the lift would be.
 _NOV2024_P1 = PaperSpec(
-    title="Mathematics P1 — Practice",
+    title="Mathematics P1 · November 2024",
     source="2024 November P1",
     slots=(
         # Question 1 — equations & inequalities. Most of 1.1 fills, which is the
@@ -2482,7 +2482,7 @@ _NOV2024_P1 = PaperSpec(
 # left out says why. The number to compare is the 2026-09-13 triage
 # (docs/past-paper-coverage/2023_nov_p1.md), not 2024's.
 _NOV2023_P1 = PaperSpec(
-    title="Mathematics P1 — Practice",
+    title="Mathematics P1 · November 2023",
     source="2023 November P1",
     slots=(
         # Question 1. The source's 1.1.1 is monic and asks for the factors and the
@@ -2772,7 +2772,7 @@ _NOV2023_P1 = PaperSpec(
 # flat stand-ins on 2024 P2's pattern, plus the hand-marked static pools where the
 # source asks a proof the pools already hold.
 _NOV2023_P2 = PaperSpec(
-    title="Mathematics P2 — Practice (draft)",
+    title="Mathematics P2 · November 2023 (draft)",
     source="2023 November P2 (partial)",
     slots=(
         # Question 1 whole — regression_spread: the line, a prediction, r and the
@@ -2963,7 +2963,7 @@ _NOV2023_P2 = PaperSpec(
 # (docs/corpus-tags/2026_may_p1.yaml), which carry each part's object, what it asks
 # and the memo's per-op marks; there is no separate coverage triage for it.
 _MJ2026_P1 = PaperSpec(
-    title="Mathematics P1 — Practice",
+    title="Mathematics P1 · May/June 2026",
     source="2026 May/June P1",
     slots=(
         # Question 1. The source's 1.1.1 is a difference of squares; ours factorises
@@ -3226,7 +3226,7 @@ _MJ2026_P1 = PaperSpec(
 # 2026 May/June P2 — built cold (2026-10-15) from the corpus tags
 # (docs/corpus-tags/2026_may_p2.yaml), as its P1 above.
 _MJ2026_P2 = PaperSpec(
-    title="Mathematics P2 — Practice",
+    title="Mathematics P2 · May/June 2026",
     source="2026 May/June P2",
     slots=(
         # Question 1 whole — a COMPOUND from regression_outlier, all four parts on
