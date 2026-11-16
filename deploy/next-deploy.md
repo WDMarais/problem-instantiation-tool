@@ -29,6 +29,12 @@ and `demo.` redirects to `beta.`. Do these first, or nginx has no site for `beta
   ends up at the same path on `beta.`. Paste `chunkingtools.com` into WhatsApp: the card
   shows.
 
+- **November P1s** (not yet deployed): the menu lists November 2024 and
+  November 2023 Paper 1 after the May/June papers, with no "Draft" label;
+  `/paper/2024_nov_p1?seed=77` and `/paper/2023_nov_p1?seed=11` open, with their
+  memos and self-marking. On `/home`, both have a tab. In Hand out a class, a
+  printed set of either starts each student on a fresh sheet (22 + 7 pages).
+
 - **Question dropdown** (7edb1b3): a paper's tabs are one "Question N" dropdown, and
   picking "Memo" jumps to the memo.
 - **Print in Facebook's browser** (e402b31): open a link from Messenger and tap Print; it

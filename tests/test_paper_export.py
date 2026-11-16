@@ -127,10 +127,10 @@ def test_every_paper_on_the_site_has_a_printed_page_count():
 
 
 def test_a_class_print_of_a_paper_with_no_page_count_raises():
-    spec = DRAFT_PAPERS["2024_nov_p1"]
-    with pytest.raises(PageCountUnknown, match="2024_nov_p1"):
+    spec = DRAFT_PAPERS["2024_nov_p2"]
+    with pytest.raises(PageCountUnknown, match="2024_nov_p2"):
         render_class_print_html(
-            "2024_nov_p1", spec, [(1, build_paper(spec, seed=1))], "paper"
+            "2024_nov_p2", spec, [(1, build_paper(spec, seed=1))], "paper"
         )
 
 

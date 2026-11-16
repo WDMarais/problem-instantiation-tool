@@ -933,6 +933,8 @@ PRINTED_PAGES: dict[str, dict[str, int]] = {
     "2025_mj_p2": {"paper": 24, "memo": 4},
     "2026_mj_p1": {"paper": 23, "memo": 7},
     "2026_mj_p2": {"paper": 25, "memo": 7},
+    "2024_nov_p1": {"paper": 22, "memo": 7},
+    "2023_nov_p1": {"paper": 22, "memo": 7},
 }
 
 
@@ -2166,8 +2168,8 @@ _NOV2024_P2 = PaperSpec(
 #   (the no-presentation-accidents rule), so the stand-ins keep our integers and
 #   the note records what the lift would be.
 _NOV2024_P1 = PaperSpec(
-    title="Mathematics P1 — Practice (draft)",
-    source="2024 November P1 (partial)",
+    title="Mathematics P1 — Practice",
+    source="2024 November P1",
     slots=(
         # Question 1 — equations & inequalities. Most of 1.1 fills, which is the
         # densest run of reuse in the paper: four solving skills we already have,
@@ -2480,8 +2482,8 @@ _NOV2024_P1 = PaperSpec(
 # left out says why. The number to compare is the 2026-09-13 triage
 # (docs/past-paper-coverage/2023_nov_p1.md), not 2024's.
 _NOV2023_P1 = PaperSpec(
-    title="Mathematics P1 — Practice (draft)",
-    source="2023 November P1 (partial)",
+    title="Mathematics P1 — Practice",
+    source="2023 November P1",
     slots=(
         # Question 1. The source's 1.1.1 is monic and asks for the factors and the
         # roots — both graded.
@@ -3451,13 +3453,13 @@ PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p2": _MJ2025_P2,
     "2026_mj_p1": _MJ2026_P1,
     "2026_mj_p2": _MJ2026_P2,
+    "2024_nov_p1": _NOV2024_P1,
+    "2023_nov_p1": _NOV2023_P1,
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
 DRAFT_PAPERS: dict[str, PaperSpec] = {
-    "2024_nov_p1": _NOV2024_P1,
     "2024_nov_p2": _NOV2024_P2,
-    "2023_nov_p1": _NOV2023_P1,
     "2023_nov_p2": _NOV2023_P2,
 }
 

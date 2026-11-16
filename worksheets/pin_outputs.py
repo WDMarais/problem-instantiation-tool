@@ -18,9 +18,9 @@ and hash seeds (checked 2026-10-28), so an unchanged generator always pins the s
     uv run python -m worksheets.pin_outputs check --only 2025_mj_p2 --last 200
     uv run python -m worksheets.pin_outputs check --accept
 
-About 25 minutes for everything at 4 workers; not part of the test suite (which
-checks a few seeds against the pins). The exit status of ``check`` is 1 if anything
-moved and was not accepted.
+About 50 minutes for everything at 4 workers (six papers); not part of the test
+suite (which checks a few seeds against the pins). The exit status of ``check`` is 1
+if anything moved and was not accepted.
 """
 
 from __future__ import annotations

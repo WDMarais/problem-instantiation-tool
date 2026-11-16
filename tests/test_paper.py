@@ -354,7 +354,7 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
     # or composing a compound must not quietly change which of another year's
     # questions we reach, and a slot appearing here for free is a result worth
     # having to notice rather than a diff worth ignoring.
-    rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=seed)
+    rendered = build_paper(PAPERS["2024_nov_p1"], seed=seed)
     asked = [
         (rs.slot.number, rs.slot.marks, rs.auto_marks)
         for rs in rendered
@@ -421,7 +421,7 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # the coverage doc classed only 14 of those marks as fitting as-is, so most of
     # the 96 comes from stand-ins whose cost is written next to each slot. When the
     # generalising pass lands after 2023, this is the number that has to move.
-    rendered = build_paper(DRAFT_PAPERS["2024_nov_p1"], seed=0)
+    rendered = build_paper(PAPERS["2024_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
     # Q2.1 whole (arithmetic_series, 2026-11-02): 96/70 → 100/70; 2.1.2 adds a
     # graded value, and 2.1.1's substitution is now marked by hand. Q2.2
@@ -519,7 +519,7 @@ def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
 def test_the_2023_nov_p1_draft_asks_what_the_library_fills(seed):
     # Built cold after axes A–D, with nothing added to the library for it: the
     # list is the measurement, so a slot appearing or vanishing must be noticed.
-    rendered = build_paper(DRAFT_PAPERS["2023_nov_p1"], seed=seed)
+    rendered = build_paper(PAPERS["2023_nov_p1"], seed=seed)
     asked = [
         (rs.slot.number, rs.slot.marks, rs.auto_marks)
         for rs in rendered
@@ -597,7 +597,7 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
     # The generalisation test: the 2026-09-13 triage classed 22 of 150 as fitting
     # as-is. 2024 P1 reached 66 from its triage's 14 before any axis work. Cold,
     # it was 68/56; 1.1.4's display option (after the measurement) adds 4/3.
-    rendered = build_paper(DRAFT_PAPERS["2023_nov_p1"], seed=0)
+    rendered = build_paper(PAPERS["2023_nov_p1"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
     # Q2.1 on one stem (arithmetic_series, 2026-11-02): 2.1.2's substitution is
     # now hand-marked, 59 → 58. Q2.2 (quad_pattern_show, 2026-11-02): 72/58 → 80/61.

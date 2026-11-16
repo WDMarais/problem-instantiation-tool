@@ -347,7 +347,7 @@ def test_an_unseeded_class_print_keeps_its_size_and_copy():
 
 
 def test_a_class_print_of_an_unlisted_paper_is_404():
-    page = client.get("/print/paper/2024_nov_p1", params={"seed": 1})
+    page = client.get("/print/paper/2024_nov_p2", params={"seed": 1})
     assert page.status_code == 404
 
 
@@ -877,8 +877,8 @@ def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch):
     monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
     _menu_html.cache_clear()
     try:
-        assert "Draft — 2024 November P1 (partial)" in _menu_html()
-        assert client.get("/paper/2024_nov_p1?seed=1").status_code == 200
+        assert "Draft — 2024 November P2 (partial)" in _menu_html()
+        assert client.get("/paper/2024_nov_p2?seed=1").status_code == 200
         assert set(DRAFT_PAPERS) <= set(app_module.SITE_PAPERS)
     finally:
         _menu_html.cache_clear()
