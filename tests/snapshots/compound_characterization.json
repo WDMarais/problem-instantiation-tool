@@ -251712,7 +251712,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 1350x^{-1} + 6x + 687",
@@ -251744,7 +251744,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 15 \\quad (x > 0)"
@@ -251916,7 +251916,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 14440x^{-1} + 10x + 1544",
@@ -251948,7 +251948,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 38 \\quad (x > 0)"
@@ -252018,7 +252018,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 9408x^{-1} + 12x + 928",
@@ -252050,7 +252050,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 28 \\quad (x > 0)"
@@ -252120,7 +252120,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 2312x^{-1} + 8x + 610",
@@ -252152,7 +252152,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 17 \\quad (x > 0)"
@@ -252222,7 +252222,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 8112x^{-1} + 12x + 820",
@@ -252254,7 +252254,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 26 \\quad (x > 0)"
@@ -252426,7 +252426,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 3600x^{-1} + 4x + 348",
@@ -252458,7 +252458,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 30 \\quad (x > 0)"
@@ -252630,7 +252630,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 4410x^{-1} + 10x + 541",
@@ -252662,7 +252662,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 21 \\quad (x > 0)"
@@ -253038,7 +253038,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 1800x^{-1} + 2x + 200",
@@ -253070,7 +253070,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 30 \\quad (x > 0)"
@@ -253446,7 +253446,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 1250x^{-1} + 2x + 629",
@@ -253478,7 +253478,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 25 \\quad (x > 0)"
@@ -253752,7 +253752,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 2592x^{-1} + 2x + 656",
@@ -253784,7 +253784,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 36 \\quad (x > 0)"
@@ -253956,7 +253956,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 2592x^{-1} + 2x + 656",
@@ -253988,7 +253988,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 36 \\quad (x > 0)"
@@ -254058,7 +254058,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 2890x^{-1} + 10x + 1465",
@@ -254090,7 +254090,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 17 \\quad (x > 0)"
@@ -254364,7 +254364,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 3136x^{-1} + 4x + 800",
@@ -254396,7 +254396,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 28 \\quad (x > 0)"
@@ -254466,7 +254466,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 6272x^{-1} + 8x + 848",
@@ -254498,7 +254498,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 28 \\quad (x > 0)"
@@ -254568,7 +254568,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "A(x) = 5408x^{-1} + 8x + 740",
@@ -254600,7 +254600,7 @@
       {
        "auto_marks": 2,
        "display_math": "",
-       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum.",
+       "instruction": "Determine the value of $x$ for which the total area of the page is a minimum, correct to one decimal place.",
        "marks": 3,
        "memo_steps": [
         "x = 26 \\quad (x > 0)"
