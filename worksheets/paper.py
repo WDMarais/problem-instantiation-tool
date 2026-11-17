@@ -2116,26 +2116,19 @@ _NOV2024_P2 = PaperSpec(
                 PartPick("below", 7, "2"),
             ),
         ),
-        # Question 9.1 — a COMPOUND pick from the cyclic-quad chase, one of its two
-        # parts, both value_and_reason and both fully engine-graded.
-        #
-        # STAND-IN (direction): the source gives the exterior angle at C and asks
-        # for the part of  the angle at A that the diagonal AC cuts off; ours gives
-        # the interior angle at A and asks for the exterior angle at C. Same
-        # theorem, same two marks (1 value + 1 reason), read the other way — and
-        # our figure has no diagonal, so the splitting is not asked at all. The
-        # reverse direction is what 9.2 would need as well, so this is one variant
-        # serving two slots when it lands, not two.
-        #
-        # The card's other part (the opposite interior angle) is drawn and unasked
-        # here. That is tolerable on the same terms as P1's Q4: a sibling mode —
-        # the shipped 2025 M/J P2 Q11 — does ask it.
+        # Question 9 whole — cyclic_quad_half_angle, built for it (2026-11-17): the
+        # cyclic quad with its diagonal, the exterior angle at C given, Â₁ = ½B̂
+        # (or B̂ = 2Â₁). 9.1 is value_and_reason (engine-graded); 9.2's proof that
+        # AD = DC is marked by hand.
         PaperSlot(
             "9",
-            2,
-            "cyclic quad — the exterior angle, with its reason",
-            problem_id="cyclic_quad_opposite_angles",
-            parts=(PartPick("exterior", 2, "1", stand_in="direction"),),
+            6,
+            "cyclic quad with a diagonal — a split angle, then two equal sides",
+            problem_id="cyclic_quad_half_angle",
+            parts=(
+                PartPick("exterior", 2, "1"),
+                PartPick("isosceles", 4, "2"),
+            ),
         ),
         # Question 10.1 — the proportionality-theorem proof (hand-marked, static).
         PaperSlot(
