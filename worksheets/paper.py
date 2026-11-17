@@ -2978,8 +2978,17 @@ _NOV2023_P2 = PaperSpec(
             "prove a circle theorem (hand-marked — outside the variable set)",
             static=_Q9_CIRCLE_PROOFS,
         ),
-        # 8.2 is out: it chains the angle at the centre into a cyclic quad with the
-        # angles as expressions in x, and our two chases each stop at one theorem.
+        #
+        # 8.2 — the angle at the centre and the angle at C as expressions in x;
+        # Â by the centre, opposite angles, solve. Engine-graded: the value (1).
+        # Hand-marked (4): the two statements with their reasons.
+        PaperSlot(
+            "8.2",
+            5,
+            "circle — the centre and a cyclic quad in x, solve for x",
+            problem_id="centre_cyclic_quad_in_x",
+            auto_marks=1,
+        ),
         # 8.3 (a chord through two circles) and Question 9 (a proportion rider) are
         # gaps; 9.2 and Question 10 are rider proofs with no calculate version.
     ),

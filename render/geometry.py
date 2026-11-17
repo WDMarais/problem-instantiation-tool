@@ -82,6 +82,9 @@ class Angle:
     # y→up) added to the bisector-placed label — frees a label from a thin wedge.
     label_outside: bool = False  # place the label on the *far* side of the vertex
     # (reverse bisector), i.e. outside the shape, instead of inside the wedge.
+    through: str | None = None  # a point the arc's side faces: the arc sweeps the
+    # side of the two rays this point lies on, so a reflex angle (or a straight
+    # one) draws on the side meant. None = the minor angle, as before.
 
 
 @dataclass(frozen=True)
@@ -217,7 +220,8 @@ def render_figure(fig: GeometryFigure) -> str:
         vx, vy = S(ang.vertex)
         ax, ay = S(ang.a)
         bx, by = S(ang.b)
-        out += _angle_mark(vx, vy, ax, ay, bx, by, ang)
+        through = S(ang.through) if ang.through is not None else None
+        out += _angle_mark(vx, vy, ax, ay, bx, by, ang, through)
 
     # ── vertices + labels ─────────────────────────────────────────────────────
     for p in fig.points:
@@ -348,8 +352,11 @@ def _angle_mark(
     bx: float,
     by: float,
     ang: Angle,
+    through: tuple[float, float] | None = None,
 ) -> list[str]:
-    """Arc (or right-angle square) at vertex V between rays V->A and V->B."""
+    """Arc (or right-angle square) at vertex V between rays V->A and V->B. With
+    ``through`` (screen coordinates), the arc sweeps the side that point lies on,
+    the reflex side if need be."""
     ua = _unit(ax - vx, ay - vy)
     ub = _unit(bx - vx, by - vy)
     out: list[str] = []
@@ -373,10 +380,19 @@ def _angle_mark(
     t1 = math.atan2(ua[1], ua[0])
     t2 = math.atan2(ub[1], ub[0])
     delta = math.atan2(math.sin(t2 - t1), math.cos(t2 - t1))  # minor signed sweep
+    steps = 14
+    if through is not None:
+        # Measure the through-point's direction from ray A, in the arc's sense;
+        # if the minor sweep does not reach it, take the other way round.
+        tt = math.atan2(through[1] - vy, through[0] - vx)
+        off = (tt - t1) % (2 * math.pi)  # counter-clockwise from ray A
+        inside = off < delta if delta >= 0 else off > 2 * math.pi + delta
+        if not inside:
+            delta = delta - math.copysign(2 * math.pi, delta)
+        steps = max(14, round(14 * abs(delta) / math.pi * 1.5))
     base_r = ang.radius if ang.radius is not None else 17.0
     for i in range(ang.arcs):
         r = base_r + i * 4.0
-        steps = 14
         pts = [
             f"{vx + r * math.cos(t1 + delta * k / steps):.1f},"
             f"{vy + r * math.sin(t1 + delta * k / steps):.1f}"
@@ -388,7 +404,11 @@ def _angle_mark(
         )
 
     if ang.label:
-        bis = _unit(ua[0] + ub[0], ua[1] + ub[1])
+        if through is not None:
+            mid = t1 + delta / 2  # the bisector of the arc drawn, reflex or not
+            bis = (math.cos(mid), math.sin(mid))
+        else:
+            bis = _unit(ua[0] + ub[0], ua[1] + ub[1])
         lr = base_r + (ang.arcs - 1) * 4.0 + 12.0
         sign = -1.0 if ang.label_outside else 1.0
         lx, ly = vx + sign * bis[0] * lr, vy + sign * bis[1] * lr

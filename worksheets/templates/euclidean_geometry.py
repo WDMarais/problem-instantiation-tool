@@ -9,6 +9,7 @@ import math
 from dataclasses import dataclass
 from fractions import Fraction
 
+from content.problems.centre_cyclic_quad_in_x import centre_cyclic_quad_in_x
 from content.problems.circle_geometry_angle_chase import (
     problem as circle_geometry_angle_chase,
 )
@@ -2032,3 +2033,93 @@ DIAMETER_CHORD_PROPORTION_PARTS = (
     PartSpec("ratio", _diameter_chord_proportion_ratio, default_marks=5),
     PartSpec("length", _diameter_chord_proportion_length, default_marks=4),
 )
+
+
+def _linear_deg(coef: int, const: int, var: str) -> str:
+    """``coef·var + const`` in degrees, as a paper prints it: 4x + 100°, x − 12°, 2x."""
+    head = var if coef == 1 else f"{coef}{var}"
+    if const == 0:
+        return head
+    sign = "+" if const > 0 else "-"
+    return rf"{head} {sign} {abs(const)}^\circ"
+
+
+def _quad_name(lab: dict) -> str:
+    """The quadrilateral's name in its order round the circle, from its first letter
+    alphabetically and towards the nearer one: ABCD, not CDAB or ADCB."""
+    ring = [lab[r] for r in ("A", "B", "C", "D")]
+    i = ring.index(min(ring))
+    fwd = ring[i:] + ring[:i]
+    back = [fwd[0]] + fwd[1:][::-1]
+    return "".join(min(fwd, back))
+
+
+def _centre_cyclic_quad_scene(params: dict) -> str:
+    """The circle about O, the quadrilateral round it, the radii OB and OD, and Ô₁
+    marked on C's side (reflex when it is), at the drawn positions."""
+    lab, pts = params["labels"], params["pts"]
+    ax, ay = pts["A"]
+    points = [
+        Point(
+            role,
+            x,
+            y,
+            label="O" if role == "O" else lab[role],
+            # vertices: outward from the centre; O: towards A, clear of Ô₁'s arc
+            label_dir=(ax, ay) if role == "O" else (x, y),
+        )
+        for role, (x, y) in pts.items()
+    ]
+    fig = GeometryFigure(
+        points=points,
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("A", "B"),
+            Segment("B", "C"),
+            Segment("C", "D"),
+            Segment("D", "A"),
+            Segment("O", "B"),
+            Segment("O", "D"),
+        ],
+        angles=[Angle("O", "B", "D", label="1", through="C", radius=15.0)],
+        pose=Pose(**params["pose"]),
+        width=340,
+        height=300,
+        pad=30,
+    )
+    return render_figure(fig)
+
+
+@registers(centre_cyclic_quad_in_x)
+def template_centre_cyclic_quad_in_x(params: dict, **_) -> ProblemCard:
+    """The card for 2023 November P2 8.2: the angle at the centre and the angle at C
+    in a letter; the angle at A by the centre, then opposite angles, then solve."""
+    lab, v = params["labels"], params["var"]
+    a, c = lab["A"], lab["C"]
+    p, q, r, s = params["p"], params["q"], params["r"], params["s"]
+    half_p, half_q = p // 2, q // 2
+    k, rhs = half_p + r, 180 - half_q - s
+    centre = _linear_deg(p, q, v)
+    at_a = _linear_deg(half_p, half_q, v)
+    at_c = _linear_deg(r, s, v)
+    hat_a, hat_c = rf"\hat{{{a}}}", rf"\hat{{{c}}}"
+    return ProblemCard(
+        instruction=(
+            rf"$O$ is the centre of the circle and ${_quad_name(lab)}$ is a cyclic "
+            rf"quadrilateral. $O{lab['B']}$ and $O{lab['D']}$ are drawn. "
+            rf"If $\hat{{O}}_1 = {centre}$ and ${hat_c} = {at_c}$, calculate, giving "
+            rf"reasons, the value of ${v}$."
+        ),
+        display_math="",
+        worked_steps=[
+            rf"{hat_a} = \tfrac{{1}}{{2}}\hat{{O}}_1 = \tfrac{{1}}{{2}}({centre}) = "
+            rf"{at_a}\quad(\angle\text{{ at centre}} = 2 \times \angle"
+            r"\text{ at circumference})",
+            rf"{hat_a} + {hat_c} = 180^\circ\quad(\text{{opp }}\angle\text{{s of "
+            r"cyclic quad})",
+            rf"({at_a}) + ({at_c}) = 180^\circ",
+            rf"{_linear_deg(k, 0, v)} = {rhs}^\circ",
+            rf"{v} = {params['x']}^\circ",
+        ],
+        graph_svg=_centre_cyclic_quad_scene(params),
+    )

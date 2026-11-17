@@ -689,6 +689,7 @@ def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
         ("7.2", 2, 0),
         ("7.3", 3, 1),
         ("8.1", 5, None),
+        ("8.2", 5, 1),
     ]
     assert not [w for rs in rendered for w in rs.warnings]
 
@@ -703,11 +704,12 @@ def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
     # (sine_compound_equation, 2026-11-08, hand-marked) to 93/56, and Q5.4 whole
     # (triple_angle_quotient, 2026-11-08) to 99/57, and Q7 whole
     # (mast_area_angle, 2026-11-08) to 106/59, and Q3 whole
-    # (right_triangle_circumcentre, 2026-11-09) to 115/60.
+    # (right_triangle_circumcentre, 2026-11-09) to 115/60, and Q8.2
+    # (centre_cyclic_quad_in_x, 2026-11-18) to 120/61.
     rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 115
-    assert sum(rs.auto_marks or 0 for rs in asked) == 60
+    assert sum(rs.slot.marks for rs in asked) == 120
+    assert sum(rs.auto_marks or 0 for rs in asked) == 61
 
 
 def test_draft_papers_stay_off_the_demo_site():
