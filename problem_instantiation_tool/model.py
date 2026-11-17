@@ -130,6 +130,17 @@ def _givens(model: ProblemModel) -> dict[str, Any]:
     return env
 
 
+def givens_of(model: ProblemModel) -> dict[str, Any]:
+    """The values a student starts from: the shared givens and every ask's own."""
+    return _givens(model)
+
+
+def run_move(move: Move, ops: dict[str, Op], env: dict[str, Any]) -> dict[str, Any]:
+    """One move's results as its op computes them from the values in ``env`` (a
+    student's own, say), by result name. ``env`` is not changed."""
+    return _run(move, ops, env)
+
+
 def replay(model: ProblemModel, ops: dict[str, Op]) -> dict[str, Any]:
     """Every move's results as its op computes them from the givens, in order. A
     problem whose replay disagrees with its stored results has an op and a
