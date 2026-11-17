@@ -17,6 +17,7 @@ from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
 from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
+from content.problems.diameter_chord_proportion import diameter_chord_proportion
 from content.problems.parallelogram_angles import (
     parallelogram_alternate,
     parallelogram_cointerior,
@@ -1859,4 +1860,175 @@ def _cyclic_quad_half_angle_isosceles(v: _HalfAngleValues) -> PartText:
 CYCLIC_QUAD_HALF_ANGLE_PARTS = (
     PartSpec("exterior", _cyclic_quad_half_angle_exterior, default_marks=2),
     PartSpec("isosceles", _cyclic_quad_half_angle_isosceles, default_marks=4),
+)
+
+
+# Where each letter is pushed from its point, in layout space (the chord PS along
+# the bottom, W above S): away from the lines that meet there.
+_DCP_LABEL_DIRS = {
+    "O": (-1.0, 0.45),
+    "P": (-1.0, -0.5),
+    "W": (0.5, 1.0),
+    "S": (0.35, -1.0),
+    "R": (0.0, -1.0),
+    "T": (1.0, -0.4),
+    "V": (1.0, 0.3),
+}
+
+
+def _diameter_chord_scene(params: dict) -> str:
+    """The circle with its diameter PW, the chord PS produced to T, OR ⊥ PS (its
+    right angle marked), SW and OT meeting at V — at the drawn positions, which hold
+    ST : RS and OV : OT to the printed numbers."""
+    lab, pts = params["labels"], params["pts"]
+    points = [
+        Point(
+            role,
+            x,
+            y,
+            label="O" if role == "O" else lab[role],
+            label_dir=_DCP_LABEL_DIRS[role],
+        )
+        for role, (x, y) in pts.items()
+    ]
+    fig = GeometryFigure(
+        points=points,
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("P", "W"),  # the diameter
+            Segment("P", "T"),  # PS produced to T
+            Segment("S", "W"),
+            Segment("O", "R"),
+            Segment("O", "T"),
+        ],
+        angles=[Angle("R", "O", "S", right=True)],
+        pose=Pose(**params["pose"]),
+        width=420,
+        height=300,
+        pad=30,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _DiameterChordValues:
+    """The letters and lengths the stem shares with its parts."""
+
+    pp: str
+    ww: str
+    ss: str
+    rr: str
+    tt: str
+    vv: str
+    n: int  # OV : OT = 1 : n
+    rs: int  # RS = PR = ST/(n − 1)
+    st: int  # given
+    ask: str  # "PT" or "RT"
+    ratio_form: str  # "OT" (OV : OT = 1 : n) or "VT" (OV : VT = 1 : n − 1)
+
+
+def _diameter_chord_values(params: dict) -> _DiameterChordValues:
+    lab = params["labels"]
+    return _DiameterChordValues(
+        pp=lab["P"],
+        ww=lab["W"],
+        ss=lab["S"],
+        rr=lab["R"],
+        tt=lab["T"],
+        vv=lab["V"],
+        n=params["n"],
+        rs=params["rs"],
+        st=params["st"],
+        ask=params["ask"],
+        ratio_form=params["ratio_form"],
+    )
+
+
+def _diameter_chord_given_ratio(v: _DiameterChordValues) -> str:
+    if v.ratio_form == "OT":
+        return rf"O{v.vv} : O{v.tt} = 1 : {v.n}"
+    return rf"O{v.vv} : {v.vv}{v.tt} = 1 : {v.n - 1}"
+
+
+@registers(diameter_chord_proportion)
+def template_diameter_chord_proportion(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2024 November P2 10.2: the diameter, the
+    perpendicular from the centre to a chord produced, the ratio on OT and ST;
+    two parts off the one figure."""
+    v = _diameter_chord_values(params)
+    pp, ww, ss, rr, tt, vv = v.pp, v.ww, v.ss, v.rr, v.tt, v.vv
+    return ProblemCard(
+        instruction=(
+            rf"$O$ is the centre of the circle, and ${pp}$, ${ww}$ and ${ss}$ lie "
+            rf"on it with ${pp}{ww}$ a diameter. ${rr}$ is the point on ${pp}{ss}$ "
+            rf"with $O{rr} \perp {pp}{ss}$. ${pp}{ss}$ is produced to ${tt}$, and "
+            rf"${ss}{ww}$ meets $O{tt}$ at ${vv}$. "
+            rf"${_diameter_chord_given_ratio(v)}$ and ${ss}{tt} = {v.st}$ units."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            DIAMETER_CHORD_PROPORTION_PARTS, diameter_chord_proportion, v, detail
+        ),
+        graph_svg=_diameter_chord_scene(params),
+    )
+
+
+def _diameter_chord_proportion_ratio(v: _DiameterChordValues) -> PartText:
+    pp, ww, ss, rr = v.pp, v.ww, v.ss, v.rr
+    return PartText(
+        rf"Prove that $O{rr} : {ww}{ss} = 1 : 2$, giving reasons.",
+        [
+            rf"{pp}{rr} = {rr}{ss}\quad(\text{{line from centre}} \perp "
+            r"\text{chord})",
+            rf"{pp}O = O{ww}\quad(\text{{radii}})",
+            rf"O{rr} \parallel {ww}{ss}\ \text{{and}}\ O{rr} = \tfrac{{1}}{{2}}"
+            rf"{ww}{ss}\quad(\text{{midpoint theorem in }}\triangle {pp}{ww}{ss})",
+            rf"O{rr} : {ww}{ss} = 1 : 2",
+        ],
+    )
+
+
+def _diameter_chord_proportion_length(v: _DiameterChordValues) -> PartText:
+    pp, ss, rr, tt, vv = v.pp, v.ss, v.rr, v.tt, v.vv
+    k = v.n - 1
+    steps = [
+        rf"\text{{In }}\triangle {tt}{rr}O:\ {ss}{vv} \parallel {rr}O"
+        r"\quad(\text{shown in the first part})",
+    ]
+    if v.ratio_form == "OT":
+        steps.append(
+            rf"O{vv} : {vv}{tt} = 1 : ({v.n} - 1) = 1 : {k}"
+            rf"\quad(O{vv} : O{tt} = 1 : {v.n})"
+        )
+    steps.append(
+        rf"\frac{{{rr}{ss}}}{{{ss}{tt}}} = \frac{{O{vv}}}{{{vv}{tt}}} = "
+        rf"\frac{{1}}{{{k}}}\quad(\text{{prop theorem; }}{ss}{vv} \parallel {rr}O)"
+    )
+    if k == 1:
+        steps.append(rf"{rr}{ss} = {ss}{tt} = {v.rs}")
+    else:
+        steps.append(rf"{rr}{ss} = \frac{{{v.st}}}{{{k}}} = {v.rs}")
+    if v.ask == "PT":
+        steps += [
+            rf"{pp}{rr} = {rr}{ss} = {v.rs}\quad(\text{{line from centre}} \perp "
+            r"\text{chord})",
+            rf"{pp}{tt} = {pp}{rr} + {rr}{ss} + {ss}{tt} = {v.rs} + {v.rs} + {v.st}"
+            rf" = {2 * v.rs + v.st}\text{{ units}}",
+        ]
+        asked = f"{pp}{tt}"
+    else:
+        steps.append(
+            rf"{rr}{tt} = {rr}{ss} + {ss}{tt} = {v.rs} + {v.st} = "
+            rf"{v.rs + v.st}\text{{ units}}"
+        )
+        asked = f"{rr}{tt}"
+    return PartText(rf"Calculate the length of ${asked}$.", steps)
+
+
+DIAMETER_CHORD_PROPORTION_PARTS = (
+    PartSpec("ratio", _diameter_chord_proportion_ratio, default_marks=5),
+    PartSpec("length", _diameter_chord_proportion_length, default_marks=4),
 )

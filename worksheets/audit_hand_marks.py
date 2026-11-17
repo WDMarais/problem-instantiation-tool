@@ -122,6 +122,12 @@ _REVIEWED: dict[str, Verdict] = {
         "triangle ACD, then the sides opposite the equal angles; each mark is a "
         "statement with its reason, and the claim is printed",
     ),
+    "2024_nov_p2 10.2.1": Verdict(
+        hollow=False,
+        work="a rider: PR = RS from the perpendicular from the centre, PO = OW as "
+        "radii, then the midpoint theorem in the triangle PWS; each mark is a "
+        "statement with its reason, and the ratio is printed",
+    ),
     "2024_nov_p2 11.2": Verdict(
         hollow=False,
         work="a rider: D̂₁ = AF̂G gives DC ∥ GF, then the proportion theorem; the "
