@@ -2138,6 +2138,22 @@ _NOV2024_P2 = PaperSpec(
             "(hand-marked — outside the variable set)",
             static=_BPT_PROOF,
         ),
+        # Question 10.2 whole — diameter_chord_proportion, built for it
+        # (2026-11-18): a diameter, the perpendicular from the centre to a chord
+        # produced, and a ratio on OT. The ratio is printed as OV : OT (the
+        # source's) or OV : VT, and the length asked is PT (the source's) or RT.
+        # 10.2.1's proof is by hand; 10.2.2's length is engine-graded (1 of 4).
+        PaperSlot(
+            "10.2",
+            9,
+            "a diameter and the perpendicular to a chord — a half, then a length "
+            "by proportion",
+            problem_id="diameter_chord_proportion",
+            parts=(
+                PartPick("ratio", 5, "1"),
+                PartPick("length", 4, "2"),
+            ),
+        ),
         # Question 11 whole — touching_circles_tangent, built for it (2026-11-16):
         # two circles touching at A, a tangent to the smaller cutting the larger.
         # The angle named x is EÂG (the source's), D̂₁ or Ĉ₄; 11.2 and 11.4 are

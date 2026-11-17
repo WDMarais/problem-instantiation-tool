@@ -497,6 +497,8 @@ def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
         ("9.1", 2, 2),
         ("9.2", 4, 0),
         ("10.1", 6, None),
+        ("10.2.1", 5, 0),
+        ("10.2.2", 4, 1),
         ("11.1", 6, 0),
         ("11.2", 4, 0),
         ("11.3", 4, 0),
@@ -519,11 +521,13 @@ def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
     # 2026-11-08) to 108/60, and Q8 whole (building_worker, 2026-11-08) to 117/62,
     # and Q11 whole (touching_circles_tangent, 2026-11-17, all hand-marked) to
     # 137/62, and Q9 whole (cyclic_quad_half_angle, 2026-11-17, replacing a
-    # 2-mark stand-in; 9.2 by hand) to 141/62.
+    # 2-mark stand-in; 9.2 by hand) to 141/62, and Q10.2 whole
+    # (diameter_chord_proportion, 2026-11-18; the length engine-graded) to 150/63:
+    # the whole paper.
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 141
-    assert sum(rs.auto_marks or 0 for rs in asked) == 62
+    assert sum(rs.slot.marks for rs in asked) == 150
+    assert sum(rs.auto_marks or 0 for rs in asked) == 63
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
