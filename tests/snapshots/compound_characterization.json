@@ -116297,6 +116297,4448 @@
     ]
    }
   },
+  "cyclic_quad_half_angle": {
+   "0": {
+    "canonicals": [
+     "{'value': 69, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f8892f6f4fc9c63d",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{B} = 2\\hat{A}_1$, $\\hat{A}_2 = 21^\\circ$ and $\\hat{C}_1 = 90^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{C}_1 = D\\hat{A}B = \\hat{A}_1 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }ABCD)",
+        "\\hat{A}_1 = 90^\\circ - 21^\\circ = 69^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{B} = 2\\hat{A}_1 = 2 \\times 69^\\circ = 138^\\circ\\quad(\\text{given})",
+        "\\hat{D} = 180^\\circ - 138^\\circ = 42^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }ABCD)",
+        "\\hat{C}_2 = 180^\\circ - 42^\\circ - 69^\\circ = 69^\\circ\\quad(\\angle\\text{s of }\\triangle ACD)",
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f8892f6f4fc9c63d",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{B} = 2\\hat{A}_1$, $\\hat{A}_2 = 21^\\circ$ and $\\hat{C}_1 = 90^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{A}_1 = 90^\\circ - 21^\\circ = 69^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 21,
+     "answer_exterior": "69",
+     "arcs": {
+      "AB": 42,
+      "BC": 42,
+      "CD": 138,
+      "DA": 138
+     },
+     "c1": 90,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 132.0,
+      "C": 174.0,
+      "D": 312.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 93.2,
+      "scale": 0.927
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 69,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "{'value': 23, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "b2e0ecd86f78300b",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 87^\\circ$ and $\\hat{M}_1 = 110^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 110^\\circ - 87^\\circ = 23^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 23^\\circ = 46^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 46^\\circ = 134^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 134^\\circ - 23^\\circ = 23^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "b2e0ecd86f78300b",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 87^\\circ$ and $\\hat{M}_1 = 110^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 110^\\circ - 87^\\circ = 23^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 87,
+     "answer_exterior": "23",
+     "arcs": {
+      "AB": 94,
+      "BC": 174,
+      "CD": 46,
+      "DA": 46
+     },
+     "c1": 110,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 184.0,
+      "C": 358.0,
+      "D": 44.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 42.5,
+      "scale": 0.964
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 23,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "{'value': 51, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3f9de95230e56ae6",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{E} = 2\\hat{D}_1$, $\\hat{D}_2 = 17^\\circ$ and $\\hat{F}_1 = 68^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{F}_1 = G\\hat{D}E = \\hat{D}_1 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }DEFG)",
+        "\\hat{D}_1 = 68^\\circ - 17^\\circ = 51^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{E} = 2\\hat{D}_1 = 2 \\times 51^\\circ = 102^\\circ\\quad(\\text{given})",
+        "\\hat{G} = 180^\\circ - 102^\\circ = 78^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }DEFG)",
+        "\\hat{F}_2 = 180^\\circ - 78^\\circ - 51^\\circ = 51^\\circ\\quad(\\angle\\text{s of }\\triangle DFG)",
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3f9de95230e56ae6",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{E} = 2\\hat{D}_1$, $\\hat{D}_2 = 17^\\circ$ and $\\hat{F}_1 = 68^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{D}_1 = 68^\\circ - 17^\\circ = 51^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 17,
+     "answer_exterior": "51",
+     "arcs": {
+      "AB": 122,
+      "BC": 34,
+      "CD": 102,
+      "DA": 102
+     },
+     "c1": 68,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 212.0,
+      "C": 246.0,
+      "D": 348.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 208.1,
+      "scale": 0.881
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 51,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "{'value': 43, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "b4f6098919736190",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{X} = 2\\hat{W}_1$, $\\hat{W}_2 = 74^\\circ$ and $\\hat{Y}_1 = 117^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Y}_1 = Z\\hat{W}X = \\hat{W}_1 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }WXYZ)",
+        "\\hat{W}_1 = 117^\\circ - 74^\\circ = 43^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{X} = 2\\hat{W}_1 = 2 \\times 43^\\circ = 86^\\circ\\quad(\\text{given})",
+        "\\hat{Z} = 180^\\circ - 86^\\circ = 94^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }WXYZ)",
+        "\\hat{Y}_2 = 180^\\circ - 94^\\circ - 43^\\circ = 43^\\circ\\quad(\\angle\\text{s of }\\triangle WYZ)",
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "b4f6098919736190",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{X} = 2\\hat{W}_1$, $\\hat{W}_2 = 74^\\circ$ and $\\hat{Y}_1 = 117^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{W}_1 = 117^\\circ - 74^\\circ = 43^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 74,
+     "answer_exterior": "43",
+     "arcs": {
+      "AB": 40,
+      "BC": 148,
+      "CD": 86,
+      "DA": 86
+     },
+     "c1": 117,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "V"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 130.0,
+      "C": 278.0,
+      "D": 4.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 307.8,
+      "scale": 0.878
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 43,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "{'value': 45, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3b972ea71137ff60",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{Q} = 2\\hat{P}_1$, $\\hat{P}_2 = 32^\\circ$ and $\\hat{R}_1 = 77^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{R}_1 = S\\hat{P}Q = \\hat{P}_1 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }PQRS)",
+        "\\hat{P}_1 = 77^\\circ - 32^\\circ = 45^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Q} = 2\\hat{P}_1 = 2 \\times 45^\\circ = 90^\\circ\\quad(\\text{given})",
+        "\\hat{S} = 180^\\circ - 90^\\circ = 90^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }PQRS)",
+        "\\hat{R}_2 = 180^\\circ - 90^\\circ - 45^\\circ = 45^\\circ\\quad(\\angle\\text{s of }\\triangle PRS)",
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3b972ea71137ff60",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{Q} = 2\\hat{P}_1$, $\\hat{P}_2 = 32^\\circ$ and $\\hat{R}_1 = 77^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{P}_1 = 77^\\circ - 32^\\circ = 45^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 32,
+     "answer_exterior": "45",
+     "arcs": {
+      "AB": 116,
+      "BC": 64,
+      "CD": 90,
+      "DA": 90
+     },
+     "c1": 77,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 206.0,
+      "C": 270.0,
+      "D": 0.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 137.4,
+      "scale": 0.999
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 45,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "{'value': 31, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "89d2d5b459bc61db",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{P}_1 = \\tfrac{1}{2}\\hat{Q}$, $\\hat{P}_2 = 52^\\circ$ and $\\hat{R}_1 = 83^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{R}_1 = S\\hat{P}Q = \\hat{P}_1 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }PQRS)",
+        "\\hat{P}_1 = 83^\\circ - 52^\\circ = 31^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Q} = 2\\hat{P}_1 = 2 \\times 31^\\circ = 62^\\circ\\quad(\\text{given})",
+        "\\hat{S} = 180^\\circ - 62^\\circ = 118^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }PQRS)",
+        "\\hat{R}_2 = 180^\\circ - 118^\\circ - 31^\\circ = 31^\\circ\\quad(\\angle\\text{s of }\\triangle PRS)",
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "89d2d5b459bc61db",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{P}_1 = \\tfrac{1}{2}\\hat{Q}$, $\\hat{P}_2 = 52^\\circ$ and $\\hat{R}_1 = 83^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{P}_1 = 83^\\circ - 52^\\circ = 31^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 52,
+     "answer_exterior": "31",
+     "arcs": {
+      "AB": 132,
+      "BC": 104,
+      "CD": 62,
+      "DA": 62
+     },
+     "c1": 83,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 222.0,
+      "C": 326.0,
+      "D": 28.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 239.8,
+      "scale": 0.98
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 31,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "{'value': 21, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "148fd88c91ad1861",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 93^\\circ$ and $\\hat{M}_1 = 114^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 114^\\circ - 93^\\circ = 21^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 21^\\circ = 42^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 42^\\circ = 138^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 138^\\circ - 21^\\circ = 21^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "148fd88c91ad1861",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 93^\\circ$ and $\\hat{M}_1 = 114^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 114^\\circ - 93^\\circ = 21^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 93,
+     "answer_exterior": "21",
+     "arcs": {
+      "AB": 90,
+      "BC": 186,
+      "CD": 42,
+      "DA": 42
+     },
+     "c1": 114,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 180.0,
+      "C": 6.0,
+      "D": 48.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 264.6,
+      "scale": 0.894
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 21,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "{'value': 28, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "317b80dcb0e30c20",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{P}_1 = \\tfrac{1}{2}\\hat{Q}$, $\\hat{P}_2 = 16^\\circ$ and $\\hat{R}_1 = 44^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{R}_1 = S\\hat{P}Q = \\hat{P}_1 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }PQRS)",
+        "\\hat{P}_1 = 44^\\circ - 16^\\circ = 28^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Q} = 2\\hat{P}_1 = 2 \\times 28^\\circ = 56^\\circ\\quad(\\text{given})",
+        "\\hat{S} = 180^\\circ - 56^\\circ = 124^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }PQRS)",
+        "\\hat{R}_2 = 180^\\circ - 124^\\circ - 28^\\circ = 28^\\circ\\quad(\\angle\\text{s of }\\triangle PRS)",
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "317b80dcb0e30c20",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{P}_1 = \\tfrac{1}{2}\\hat{Q}$, $\\hat{P}_2 = 16^\\circ$ and $\\hat{R}_1 = 44^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{P}_1 = 44^\\circ - 16^\\circ = 28^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 16,
+     "answer_exterior": "28",
+     "arcs": {
+      "AB": 216,
+      "BC": 32,
+      "CD": 56,
+      "DA": 56
+     },
+     "c1": 44,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 306.0,
+      "C": 338.0,
+      "D": 34.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 328.7,
+      "scale": 0.886
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 28,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "{'value': 38, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "409149557e1671cf",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 75^\\circ$ and $\\hat{M}_1 = 113^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 113^\\circ - 75^\\circ = 38^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 38^\\circ = 76^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 76^\\circ = 104^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 104^\\circ - 38^\\circ = 38^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "409149557e1671cf",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 75^\\circ$ and $\\hat{M}_1 = 113^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 113^\\circ - 75^\\circ = 38^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 75,
+     "answer_exterior": "38",
+     "arcs": {
+      "AB": 58,
+      "BC": 150,
+      "CD": 76,
+      "DA": 76
+     },
+     "c1": 113,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 148.0,
+      "C": 298.0,
+      "D": 14.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 150.1,
+      "scale": 0.917
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 38,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "{'value': 48, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "22b90e1c2eea9ba4",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 41^\\circ$ and $\\hat{M}_1 = 89^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 89^\\circ - 41^\\circ = 48^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 48^\\circ = 96^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 96^\\circ = 84^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 84^\\circ - 48^\\circ = 48^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "22b90e1c2eea9ba4",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 41^\\circ$ and $\\hat{M}_1 = 89^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 89^\\circ - 41^\\circ = 48^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 41,
+     "answer_exterior": "48",
+     "arcs": {
+      "AB": 86,
+      "BC": 82,
+      "CD": 96,
+      "DA": 96
+     },
+     "c1": 89,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 176.0,
+      "C": 258.0,
+      "D": 354.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 104.3,
+      "scale": 0.965
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 48,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "{'value': 26, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7ff2da3e84047b98",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 30^\\circ$ and $\\hat{M}_1 = 56^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 56^\\circ - 30^\\circ = 26^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 26^\\circ = 52^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 52^\\circ = 128^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 128^\\circ - 26^\\circ = 26^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7ff2da3e84047b98",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 30^\\circ$ and $\\hat{M}_1 = 56^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 56^\\circ - 30^\\circ = 26^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 30,
+     "answer_exterior": "26",
+     "arcs": {
+      "AB": 196,
+      "BC": 60,
+      "CD": 52,
+      "DA": 52
+     },
+     "c1": 56,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 286.0,
+      "C": 346.0,
+      "D": 38.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 86.2,
+      "scale": 0.993
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 26,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "{'value': 58, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9d902d27a2f5646f",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{W}_1 = \\tfrac{1}{2}\\hat{X}$, $\\hat{W}_2 = 17^\\circ$ and $\\hat{Y}_1 = 75^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Y}_1 = Z\\hat{W}X = \\hat{W}_1 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }WXYZ)",
+        "\\hat{W}_1 = 75^\\circ - 17^\\circ = 58^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{X} = 2\\hat{W}_1 = 2 \\times 58^\\circ = 116^\\circ\\quad(\\text{given})",
+        "\\hat{Z} = 180^\\circ - 116^\\circ = 64^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }WXYZ)",
+        "\\hat{Y}_2 = 180^\\circ - 64^\\circ - 58^\\circ = 58^\\circ\\quad(\\angle\\text{s of }\\triangle WYZ)",
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9d902d27a2f5646f",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{W}_1 = \\tfrac{1}{2}\\hat{X}$, $\\hat{W}_2 = 17^\\circ$ and $\\hat{Y}_1 = 75^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{W}_1 = 75^\\circ - 17^\\circ = 58^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 17,
+     "answer_exterior": "58",
+     "arcs": {
+      "AB": 94,
+      "BC": 34,
+      "CD": 116,
+      "DA": 116
+     },
+     "c1": 75,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "V"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 184.0,
+      "C": 218.0,
+      "D": 334.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 71.8,
+      "scale": 0.902
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 58,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "{'value': 70, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "0ca216df5cd35707",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{A}_1 = \\tfrac{1}{2}\\hat{B}$, $\\hat{A}_2 = 15^\\circ$ and $\\hat{C}_1 = 85^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{C}_1 = D\\hat{A}B = \\hat{A}_1 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }ABCD)",
+        "\\hat{A}_1 = 85^\\circ - 15^\\circ = 70^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{B} = 2\\hat{A}_1 = 2 \\times 70^\\circ = 140^\\circ\\quad(\\text{given})",
+        "\\hat{D} = 180^\\circ - 140^\\circ = 40^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }ABCD)",
+        "\\hat{C}_2 = 180^\\circ - 40^\\circ - 70^\\circ = 70^\\circ\\quad(\\angle\\text{s of }\\triangle ACD)",
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "0ca216df5cd35707",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{A}_1 = \\tfrac{1}{2}\\hat{B}$, $\\hat{A}_2 = 15^\\circ$ and $\\hat{C}_1 = 85^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{A}_1 = 85^\\circ - 15^\\circ = 70^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 15,
+     "answer_exterior": "70",
+     "arcs": {
+      "AB": 50,
+      "BC": 30,
+      "CD": 140,
+      "DA": 140
+     },
+     "c1": 85,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 140.0,
+      "C": 170.0,
+      "D": 310.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 130.0,
+      "scale": 0.875
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 70,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "{'value': 72, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "0ea504dd344c4e00",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 20^\\circ$ and $\\hat{M}_1 = 92^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 92^\\circ - 20^\\circ = 72^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 72^\\circ = 144^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 144^\\circ = 36^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 36^\\circ - 72^\\circ = 72^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "0ea504dd344c4e00",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 20^\\circ$ and $\\hat{M}_1 = 92^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 92^\\circ - 20^\\circ = 72^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 20,
+     "answer_exterior": "72",
+     "arcs": {
+      "AB": 32,
+      "BC": 40,
+      "CD": 144,
+      "DA": 144
+     },
+     "c1": 92,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 122.0,
+      "C": 162.0,
+      "D": 306.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 242.6,
+      "scale": 0.977
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 72,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "{'value': 25, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6b7df5b20651df19",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 68^\\circ$ and $\\hat{M}_1 = 93^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 93^\\circ - 68^\\circ = 25^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 25^\\circ = 50^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 50^\\circ = 130^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 130^\\circ - 25^\\circ = 25^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6b7df5b20651df19",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 68^\\circ$ and $\\hat{M}_1 = 93^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 93^\\circ - 68^\\circ = 25^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 68,
+     "answer_exterior": "25",
+     "arcs": {
+      "AB": 124,
+      "BC": 136,
+      "CD": 50,
+      "DA": 50
+     },
+     "c1": 93,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 214.0,
+      "C": 350.0,
+      "D": 40.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 172.5,
+      "scale": 0.882
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 25,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "{'value': 73, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6925e45db9e4e786",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{A}_1 = \\tfrac{1}{2}\\hat{B}$, $\\hat{A}_2 = 16^\\circ$ and $\\hat{C}_1 = 89^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{C}_1 = D\\hat{A}B = \\hat{A}_1 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }ABCD)",
+        "\\hat{A}_1 = 89^\\circ - 16^\\circ = 73^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{B} = 2\\hat{A}_1 = 2 \\times 73^\\circ = 146^\\circ\\quad(\\text{given})",
+        "\\hat{D} = 180^\\circ - 146^\\circ = 34^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }ABCD)",
+        "\\hat{C}_2 = 180^\\circ - 34^\\circ - 73^\\circ = 73^\\circ\\quad(\\angle\\text{s of }\\triangle ACD)",
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6925e45db9e4e786",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{A}_1 = \\tfrac{1}{2}\\hat{B}$, $\\hat{A}_2 = 16^\\circ$ and $\\hat{C}_1 = 89^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{A}_1 = 89^\\circ - 16^\\circ = 73^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 16,
+     "answer_exterior": "73",
+     "arcs": {
+      "AB": 36,
+      "BC": 32,
+      "CD": 146,
+      "DA": 146
+     },
+     "c1": 89,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 126.0,
+      "C": 158.0,
+      "D": 304.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 220.7,
+      "scale": 0.917
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 73,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "{'value': 74, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9bdad0ff55d30af3",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{A}_1 = \\tfrac{1}{2}\\hat{B}$, $\\hat{A}_2 = 16^\\circ$ and $\\hat{C}_1 = 90^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{C}_1 = D\\hat{A}B = \\hat{A}_1 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }ABCD)",
+        "\\hat{A}_1 = 90^\\circ - 16^\\circ = 74^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{B} = 2\\hat{A}_1 = 2 \\times 74^\\circ = 148^\\circ\\quad(\\text{given})",
+        "\\hat{D} = 180^\\circ - 148^\\circ = 32^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }ABCD)",
+        "\\hat{C}_2 = 180^\\circ - 32^\\circ - 74^\\circ = 74^\\circ\\quad(\\angle\\text{s of }\\triangle ACD)",
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9bdad0ff55d30af3",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{A}_1 = \\tfrac{1}{2}\\hat{B}$, $\\hat{A}_2 = 16^\\circ$ and $\\hat{C}_1 = 90^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{A}_1 = 90^\\circ - 16^\\circ = 74^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 16,
+     "answer_exterior": "74",
+     "arcs": {
+      "AB": 32,
+      "BC": 32,
+      "CD": 148,
+      "DA": 148
+     },
+     "c1": 90,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 122.0,
+      "C": 154.0,
+      "D": 302.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 213.1,
+      "scale": 0.914
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 74,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "{'value': 60, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9471462420430710",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{P}_1 = \\tfrac{1}{2}\\hat{Q}$, $\\hat{P}_2 = 27^\\circ$ and $\\hat{R}_1 = 87^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{R}_1 = S\\hat{P}Q = \\hat{P}_1 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }PQRS)",
+        "\\hat{P}_1 = 87^\\circ - 27^\\circ = 60^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Q} = 2\\hat{P}_1 = 2 \\times 60^\\circ = 120^\\circ\\quad(\\text{given})",
+        "\\hat{S} = 180^\\circ - 120^\\circ = 60^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }PQRS)",
+        "\\hat{R}_2 = 180^\\circ - 60^\\circ - 60^\\circ = 60^\\circ\\quad(\\angle\\text{s of }\\triangle PRS)",
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9471462420430710",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{P}_1 = \\tfrac{1}{2}\\hat{Q}$, $\\hat{P}_2 = 27^\\circ$ and $\\hat{R}_1 = 87^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{P}_1 = 87^\\circ - 27^\\circ = 60^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 27,
+     "answer_exterior": "60",
+     "arcs": {
+      "AB": 66,
+      "BC": 54,
+      "CD": 120,
+      "DA": 120
+     },
+     "c1": 87,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 156.0,
+      "C": 210.0,
+      "D": 330.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 359.4,
+      "scale": 0.879
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 60,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "{'value': 39, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6eaf511769dad47a",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 16^\\circ$ and $\\hat{M}_1 = 55^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 55^\\circ - 16^\\circ = 39^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 39^\\circ = 78^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 78^\\circ = 102^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 102^\\circ - 39^\\circ = 39^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6eaf511769dad47a",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 16^\\circ$ and $\\hat{M}_1 = 55^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 55^\\circ - 16^\\circ = 39^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 16,
+     "answer_exterior": "39",
+     "arcs": {
+      "AB": 172,
+      "BC": 32,
+      "CD": 78,
+      "DA": 78
+     },
+     "c1": 55,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 262.0,
+      "C": 294.0,
+      "D": 12.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 229.1,
+      "scale": 0.856
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 39,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "{'value': 62, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "12289cf3b8a0ed02",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{D}_1 = \\tfrac{1}{2}\\hat{E}$, $\\hat{D}_2 = 21^\\circ$ and $\\hat{F}_1 = 83^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{F}_1 = G\\hat{D}E = \\hat{D}_1 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }DEFG)",
+        "\\hat{D}_1 = 83^\\circ - 21^\\circ = 62^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{E} = 2\\hat{D}_1 = 2 \\times 62^\\circ = 124^\\circ\\quad(\\text{given})",
+        "\\hat{G} = 180^\\circ - 124^\\circ = 56^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }DEFG)",
+        "\\hat{F}_2 = 180^\\circ - 56^\\circ - 62^\\circ = 62^\\circ\\quad(\\angle\\text{s of }\\triangle DFG)",
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "12289cf3b8a0ed02",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{D}_1 = \\tfrac{1}{2}\\hat{E}$, $\\hat{D}_2 = 21^\\circ$ and $\\hat{F}_1 = 83^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{D}_1 = 83^\\circ - 21^\\circ = 62^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 21,
+     "answer_exterior": "62",
+     "arcs": {
+      "AB": 70,
+      "BC": 42,
+      "CD": 124,
+      "DA": 124
+     },
+     "c1": 83,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 160.0,
+      "C": 202.0,
+      "D": 326.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 216.3,
+      "scale": 0.859
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 62,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "{'value': 56, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3cec955afd8fadb6",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 45^\\circ$ and $\\hat{M}_1 = 101^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 101^\\circ - 45^\\circ = 56^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 56^\\circ = 112^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 112^\\circ = 68^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 68^\\circ - 56^\\circ = 56^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3cec955afd8fadb6",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 45^\\circ$ and $\\hat{M}_1 = 101^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 101^\\circ - 45^\\circ = 56^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 45,
+     "answer_exterior": "56",
+     "arcs": {
+      "AB": 46,
+      "BC": 90,
+      "CD": 112,
+      "DA": 112
+     },
+     "c1": 101,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 136.0,
+      "C": 226.0,
+      "D": 338.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 70.7,
+      "scale": 0.86
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 56,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "{'value': 22, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ba52476b2395fac8",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{W}_1 = \\tfrac{1}{2}\\hat{X}$, $\\hat{W}_2 = 110^\\circ$ and $\\hat{Y}_1 = 132^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Y}_1 = Z\\hat{W}X = \\hat{W}_1 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }WXYZ)",
+        "\\hat{W}_1 = 132^\\circ - 110^\\circ = 22^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{X} = 2\\hat{W}_1 = 2 \\times 22^\\circ = 44^\\circ\\quad(\\text{given})",
+        "\\hat{Z} = 180^\\circ - 44^\\circ = 136^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }WXYZ)",
+        "\\hat{Y}_2 = 180^\\circ - 136^\\circ - 22^\\circ = 22^\\circ\\quad(\\angle\\text{s of }\\triangle WYZ)",
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ba52476b2395fac8",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{W}_1 = \\tfrac{1}{2}\\hat{X}$, $\\hat{W}_2 = 110^\\circ$ and $\\hat{Y}_1 = 132^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{W}_1 = 132^\\circ - 110^\\circ = 22^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 110,
+     "answer_exterior": "22",
+     "arcs": {
+      "AB": 52,
+      "BC": 220,
+      "CD": 44,
+      "DA": 44
+     },
+     "c1": 132,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "V"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 142.0,
+      "C": 2.0,
+      "D": 46.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 215.0,
+      "scale": 0.877
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 22,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "{'value': 50, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "b3eb5bf7da4e92e3",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{X} = 2\\hat{W}_1$, $\\hat{W}_2 = 19^\\circ$ and $\\hat{Y}_1 = 69^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Y}_1 = Z\\hat{W}X = \\hat{W}_1 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }WXYZ)",
+        "\\hat{W}_1 = 69^\\circ - 19^\\circ = 50^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{X} = 2\\hat{W}_1 = 2 \\times 50^\\circ = 100^\\circ\\quad(\\text{given})",
+        "\\hat{Z} = 180^\\circ - 100^\\circ = 80^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }WXYZ)",
+        "\\hat{Y}_2 = 180^\\circ - 80^\\circ - 50^\\circ = 50^\\circ\\quad(\\angle\\text{s of }\\triangle WYZ)",
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "b3eb5bf7da4e92e3",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{X} = 2\\hat{W}_1$, $\\hat{W}_2 = 19^\\circ$ and $\\hat{Y}_1 = 69^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{W}_1 = 69^\\circ - 19^\\circ = 50^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 19,
+     "answer_exterior": "50",
+     "arcs": {
+      "AB": 122,
+      "BC": 38,
+      "CD": 100,
+      "DA": 100
+     },
+     "c1": 69,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "V"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 212.0,
+      "C": 250.0,
+      "D": 350.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 304.1,
+      "scale": 0.893
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 50,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "{'value': 30, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fbc7f545902b57a2",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 90^\\circ$ and $\\hat{M}_1 = 120^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 120^\\circ - 90^\\circ = 30^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 30^\\circ = 60^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 60^\\circ = 120^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 120^\\circ - 30^\\circ = 30^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fbc7f545902b57a2",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{K}_1 = \\tfrac{1}{2}\\hat{L}$, $\\hat{K}_2 = 90^\\circ$ and $\\hat{M}_1 = 120^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 120^\\circ - 90^\\circ = 30^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 90,
+     "answer_exterior": "30",
+     "arcs": {
+      "AB": 60,
+      "BC": 180,
+      "CD": 60,
+      "DA": 60
+     },
+     "c1": 120,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 150.0,
+      "C": 330.0,
+      "D": 30.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 329.7,
+      "scale": 0.921
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 30,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "{'value': 30, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a13c24d8d2759291",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{D}_1 = \\tfrac{1}{2}\\hat{E}$, $\\hat{D}_2 = 53^\\circ$ and $\\hat{F}_1 = 83^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{F}_1 = G\\hat{D}E = \\hat{D}_1 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }DEFG)",
+        "\\hat{D}_1 = 83^\\circ - 53^\\circ = 30^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{E} = 2\\hat{D}_1 = 2 \\times 30^\\circ = 60^\\circ\\quad(\\text{given})",
+        "\\hat{G} = 180^\\circ - 60^\\circ = 120^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }DEFG)",
+        "\\hat{F}_2 = 180^\\circ - 120^\\circ - 30^\\circ = 30^\\circ\\quad(\\angle\\text{s of }\\triangle DFG)",
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a13c24d8d2759291",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{D}_1 = \\tfrac{1}{2}\\hat{E}$, $\\hat{D}_2 = 53^\\circ$ and $\\hat{F}_1 = 83^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{D}_1 = 83^\\circ - 53^\\circ = 30^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 53,
+     "answer_exterior": "30",
+     "arcs": {
+      "AB": 134,
+      "BC": 106,
+      "CD": 60,
+      "DA": 60
+     },
+     "c1": 83,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 224.0,
+      "C": 330.0,
+      "D": 30.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 172.4,
+      "scale": 0.864
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 30,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "{'value': 54, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "709b9fd0fea8038a",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{X} = 2\\hat{W}_1$, $\\hat{W}_2 = 31^\\circ$ and $\\hat{Y}_1 = 85^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Y}_1 = Z\\hat{W}X = \\hat{W}_1 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }WXYZ)",
+        "\\hat{W}_1 = 85^\\circ - 31^\\circ = 54^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{X} = 2\\hat{W}_1 = 2 \\times 54^\\circ = 108^\\circ\\quad(\\text{given})",
+        "\\hat{Z} = 180^\\circ - 108^\\circ = 72^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }WXYZ)",
+        "\\hat{Y}_2 = 180^\\circ - 72^\\circ - 54^\\circ = 54^\\circ\\quad(\\angle\\text{s of }\\triangle WYZ)",
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "709b9fd0fea8038a",
+     "instruction": "$W$, $X$, $Y$ and $Z$ lie on a circle in that order. $XY$ is produced to $V$ and the diagonal $WY$ is drawn. $\\hat{X} = 2\\hat{W}_1$, $\\hat{W}_2 = 31^\\circ$ and $\\hat{Y}_1 = 85^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{W}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{W}_1 = 85^\\circ - 31^\\circ = 54^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $WZ = ZY$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Y}_2 = \\hat{W}_1,\\ \\text{so }WZ = ZY\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 31,
+     "answer_exterior": "54",
+     "arcs": {
+      "AB": 82,
+      "BC": 62,
+      "CD": 108,
+      "DA": 108
+     },
+     "c1": 85,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "V"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 172.0,
+      "C": 234.0,
+      "D": 342.0
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 10.4,
+      "scale": 0.92
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 54,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "{'value': 65, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "242f9e0fbc02ea21",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{D}_1 = \\tfrac{1}{2}\\hat{E}$, $\\hat{D}_2 = 33^\\circ$ and $\\hat{F}_1 = 98^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{F}_1 = G\\hat{D}E = \\hat{D}_1 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }DEFG)",
+        "\\hat{D}_1 = 98^\\circ - 33^\\circ = 65^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{E} = 2\\hat{D}_1 = 2 \\times 65^\\circ = 130^\\circ\\quad(\\text{given})",
+        "\\hat{G} = 180^\\circ - 130^\\circ = 50^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }DEFG)",
+        "\\hat{F}_2 = 180^\\circ - 50^\\circ - 65^\\circ = 65^\\circ\\quad(\\angle\\text{s of }\\triangle DFG)",
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "242f9e0fbc02ea21",
+     "instruction": "$D$, $E$, $F$ and $G$ lie on a circle in that order. $EF$ is produced to $H$ and the diagonal $DF$ is drawn. $\\hat{D}_1 = \\tfrac{1}{2}\\hat{E}$, $\\hat{D}_2 = 33^\\circ$ and $\\hat{F}_1 = 98^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{D}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{D}_1 = 98^\\circ - 33^\\circ = 65^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $DG = GF$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{F}_2 = \\hat{D}_1,\\ \\text{so }DG = GF\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 33,
+     "answer_exterior": "65",
+     "arcs": {
+      "AB": 34,
+      "BC": 66,
+      "CD": 130,
+      "DA": 130
+     },
+     "c1": 98,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 124.0,
+      "C": 190.0,
+      "D": 320.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 274.4,
+      "scale": 0.856
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "half",
+     "t": 65,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "{'value': 35, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f2bb0c5b6ad6dda8",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{B} = 2\\hat{A}_1$, $\\hat{A}_2 = 34^\\circ$ and $\\hat{C}_1 = 69^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{C}_1 = D\\hat{A}B = \\hat{A}_1 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }ABCD)",
+        "\\hat{A}_1 = 69^\\circ - 34^\\circ = 35^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{B} = 2\\hat{A}_1 = 2 \\times 35^\\circ = 70^\\circ\\quad(\\text{given})",
+        "\\hat{D} = 180^\\circ - 70^\\circ = 110^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }ABCD)",
+        "\\hat{C}_2 = 180^\\circ - 110^\\circ - 35^\\circ = 35^\\circ\\quad(\\angle\\text{s of }\\triangle ACD)",
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f2bb0c5b6ad6dda8",
+     "instruction": "$A$, $B$, $C$ and $D$ lie on a circle in that order. $BC$ is produced to $E$ and the diagonal $AC$ is drawn. $\\hat{B} = 2\\hat{A}_1$, $\\hat{A}_2 = 34^\\circ$ and $\\hat{C}_1 = 69^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{A}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{A}_1 = 69^\\circ - 34^\\circ = 35^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $AD = DC$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{C}_2 = \\hat{A}_1,\\ \\text{so }AD = DC\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 34,
+     "answer_exterior": "35",
+     "arcs": {
+      "AB": 152,
+      "BC": 68,
+      "CD": 70,
+      "DA": 70
+     },
+     "c1": 69,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 242.0,
+      "C": 310.0,
+      "D": 20.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 26.1,
+      "scale": 0.93
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 35,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "{'value': 29, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e0e90f661a4a06cd",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{Q} = 2\\hat{P}_1$, $\\hat{P}_2 = 62^\\circ$ and $\\hat{R}_1 = 91^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{R}_1 = S\\hat{P}Q = \\hat{P}_1 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }PQRS)",
+        "\\hat{P}_1 = 91^\\circ - 62^\\circ = 29^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{Q} = 2\\hat{P}_1 = 2 \\times 29^\\circ = 58^\\circ\\quad(\\text{given})",
+        "\\hat{S} = 180^\\circ - 58^\\circ = 122^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }PQRS)",
+        "\\hat{R}_2 = 180^\\circ - 122^\\circ - 29^\\circ = 29^\\circ\\quad(\\angle\\text{s of }\\triangle PRS)",
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e0e90f661a4a06cd",
+     "instruction": "$P$, $Q$, $R$ and $S$ lie on a circle in that order. $QR$ is produced to $T$ and the diagonal $PR$ is drawn. $\\hat{Q} = 2\\hat{P}_1$, $\\hat{P}_2 = 62^\\circ$ and $\\hat{R}_1 = 91^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{P}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{P}_1 = 91^\\circ - 62^\\circ = 29^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $PS = SR$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{R}_2 = \\hat{P}_1,\\ \\text{so }PS = SR\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 62,
+     "answer_exterior": "29",
+     "arcs": {
+      "AB": 120,
+      "BC": 124,
+      "CD": 58,
+      "DA": 58
+     },
+     "c1": 91,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 210.0,
+      "C": 334.0,
+      "D": 32.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 69.5,
+      "scale": 0.857
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 29,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "{'value': 44, 'reason': 'ext_angle_cyclic_quad'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "5e0b75989cddb0d9",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 54^\\circ$ and $\\hat{M}_1 = 98^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{M}_1 = N\\hat{K}L = \\hat{K}_1 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of cyclic quad }KLMN)",
+        "\\hat{K}_1 = 98^\\circ - 54^\\circ = 44^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{L} = 2\\hat{K}_1 = 2 \\times 44^\\circ = 88^\\circ\\quad(\\text{given})",
+        "\\hat{N} = 180^\\circ - 88^\\circ = 92^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad }KLMN)",
+        "\\hat{M}_2 = 180^\\circ - 92^\\circ - 44^\\circ = 44^\\circ\\quad(\\angle\\text{s of }\\triangle KMN)",
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "5e0b75989cddb0d9",
+     "instruction": "$K$, $L$, $M$ and $N$ lie on a circle in that order. $LM$ is produced to $P$ and the diagonal $KM$ is drawn. $\\hat{L} = 2\\hat{K}_1$, $\\hat{K}_2 = 54^\\circ$ and $\\hat{M}_1 = 98^\\circ$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, giving a reason, the size of $\\hat{K}_1$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{K}_1 = 98^\\circ - 54^\\circ = 44^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Hence prove that $KN = NM$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\hat{M}_2 = \\hat{K}_1,\\ \\text{so }KN = NM\\quad(\\text{sides opp equal }\\angle\\text{s})"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a2": 54,
+     "answer_exterior": "44",
+     "arcs": {
+      "AB": 76,
+      "BC": 108,
+      "CD": 88,
+      "DA": 88
+     },
+     "c1": 98,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P"
+     },
+     "pos": {
+      "A": 90.0,
+      "B": 166.0,
+      "C": 274.0,
+      "D": 2.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 49.9,
+      "scale": 0.98
+     },
+     "reason_exterior": "ext_angle_cyclic_quad",
+     "relation": "double",
+     "t": 44,
+     "variant": "cqha"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_exterior",
+      "reason_set": {
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "angle at centre"
+       ],
+       "ext_angle_cyclic_quad": [
+        "exterior angle of a cyclic quadrilateral",
+        "exterior angle of a cyclic quad",
+        "exterior angle of cyclic quad",
+        "ext angle of cyclic quad",
+        "ext \u2220 of cyclic quad",
+        "ext \u2220 of a cyclic quad",
+        "exterior angle of a cyclic quad = interior opposite angle",
+        "ext \u2220 cyclic quad"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opposite angles of a cyclic quad",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad",
+        "opp \u2220s of a cyclic quad",
+        "opposite angles of cyclic quad",
+        "opp \u2220s cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "same segment"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord"
+       ]
+      },
+      "value_key": "answer_exterior",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   }
+  },
   "cyclic_quad_opposite_angles": {
    "0": {
     "canonicals": [

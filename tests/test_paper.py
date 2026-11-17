@@ -495,6 +495,7 @@ def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
         ("8.1", 2, 1),
         ("8.2", 7, 1),
         ("9.1", 2, 2),
+        ("9.2", 4, 0),
         ("10.1", 6, None),
         ("11.1", 6, 0),
         ("11.2", 4, 0),
@@ -517,10 +518,11 @@ def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
     # (double_angle_in_p) to 102/58, and Q6.2 whole (root_trig_quadratic,
     # 2026-11-08) to 108/60, and Q8 whole (building_worker, 2026-11-08) to 117/62,
     # and Q11 whole (touching_circles_tangent, 2026-11-17, all hand-marked) to
-    # 137/62.
+    # 137/62, and Q9 whole (cyclic_quad_half_angle, 2026-11-17, replacing a
+    # 2-mark stand-in; 9.2 by hand) to 141/62.
     rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 137
+    assert sum(rs.slot.marks for rs in asked) == 141
     assert sum(rs.auto_marks or 0 for rs in asked) == 62
 
 

@@ -116,6 +116,12 @@ _REVIEWED: dict[str, Verdict] = {
         lever="the four names are a closed set, so set_equality over angle names "
         "could grade the statements; the reasons would stay by hand",
     ),
+    "2024_nov_p2 9.2": Verdict(
+        hollow=False,
+        work="a rider: B̂ from the given relation, D̂ by opposite angles, Ĉ₂ by the "
+        "triangle ACD, then the sides opposite the equal angles; each mark is a "
+        "statement with its reason, and the claim is printed",
+    ),
     "2024_nov_p2 11.2": Verdict(
         hollow=False,
         work="a rider: D̂₁ = AF̂G gives DC ∥ GF, then the proportion theorem; the "

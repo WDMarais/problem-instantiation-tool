@@ -13,6 +13,7 @@ from content.problems.circle_geometry_angle_chase import (
     problem as circle_geometry_angle_chase,
 )
 from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
+from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
 from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
@@ -1684,4 +1685,178 @@ TOUCHING_CIRCLES_TANGENT_PARTS = (
     PartSpec("product", _tangent_product, default_marks=4),
     PartSpec("similar", _tangent_similar, default_marks=4),
     PartSpec("square", _tangent_square, default_marks=6),
+)
+
+
+# Each numbered angle on the cyclic quad with its diagonal: (vertex role, number,
+# its two rays), as the source numbers them. B̂ and D̂ carry no number.
+HALF_ANGLE_NUMBERS = (
+    ("A", "1", "C", "D"),
+    ("A", "2", "B", "C"),
+    ("C", "1", "D", "E"),
+    ("C", "2", "A", "D"),
+    ("C", "3", "B", "A"),
+)
+
+
+def _half_angle_scene(params: dict) -> str:
+    """The cyclic quad ABCD at its drawn positions (the arcs make every printed
+    angle the drawn one), BC produced to E, the diagonal AC, and the angles at A
+    and C numbered as the source numbers them; the two givens carry their values."""
+    lab, pos = params["labels"], params["pos"]
+    pts = {
+        role: circle_point(
+            role,
+            0.0,
+            0.0,
+            1.0,
+            pos[role],
+            label=lab[role],
+            label_dir=(
+                math.cos(math.radians(pos[role])),
+                math.sin(math.radians(pos[role])),
+            ),
+        )
+        for role in "ABCD"
+    }
+    b_pt, c_pt = pts["B"], pts["C"]
+    ux, uy = c_pt.x - b_pt.x, c_pt.y - b_pt.y
+    norm = math.hypot(ux, uy)
+    pts["E"] = Point(
+        "E",
+        c_pt.x + ux / norm * 0.55,
+        c_pt.y + uy / norm * 0.55,
+        label=lab["E"],
+        label_dir=(ux / norm, uy / norm),
+    )
+    givens = {("A", "2"): params["a2"], ("C", "1"): params["c1"]}
+    angles = []
+    for vertex, number, r1, r2 in HALF_ANGLE_NUMBERS:
+        rad = _number_radius(pts, vertex, r1, r2)
+        angles.append(Angle(vertex, r1, r2, label=number, arcs=0, radius=rad))
+        if (vertex, number) in givens:  # the given sits beyond its numeral
+            angles.append(
+                Angle(
+                    vertex,
+                    r1,
+                    r2,
+                    label=f"{givens[vertex, number]}°",
+                    arcs=0,
+                    radius=rad + 24,
+                )
+            )
+    fig = GeometryFigure(
+        points=[Point("O", 0.0, 0.0, dot=False, label=""), *pts.values()],
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("A", "B"),
+            Segment("B", "C"),
+            Segment("C", "E"),  # BC produced to E
+            Segment("C", "D"),
+            Segment("D", "A"),
+            Segment("A", "C"),  # the diagonal
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=360,
+        height=320,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _HalfAngleValues:
+    """The letters and angles the stem shares with its parts."""
+
+    aa: str
+    bb: str
+    cc: str
+    dd: str
+    ee: str  # on BC produced
+    a2: int  # Â₂, given
+    c1: int  # Ĉ₁, given
+    t: int  # Â₁ = Ĉ₂ = Ĉ₁ − Â₂
+    relation: str  # "half" (Â₁ = ½B̂) or "double" (B̂ = 2Â₁)
+
+
+def _half_angle_values(params: dict) -> _HalfAngleValues:
+    lab = params["labels"]
+    return _HalfAngleValues(
+        aa=lab["A"],
+        bb=lab["B"],
+        cc=lab["C"],
+        dd=lab["D"],
+        ee=lab["E"],
+        a2=params["a2"],
+        c1=params["c1"],
+        t=params["c1"] - params["a2"],
+        relation=params["relation"],
+    )
+
+
+def _half_angle_relation(v: _HalfAngleValues) -> str:
+    if v.relation == "half":
+        return rf"\hat{{{v.aa}}}_1 = \tfrac{{1}}{{2}}\hat{{{v.bb}}}"
+    return rf"\hat{{{v.bb}}} = 2\hat{{{v.aa}}}_1"
+
+
+@registers(cyclic_quad_half_angle)
+def template_cyclic_quad_half_angle(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2024 November P2 9: the cyclic quad, BC
+    produced, the diagonal AC and three givens; two parts off the one figure."""
+    v = _half_angle_values(params)
+    aa, bb, cc, dd, ee = v.aa, v.bb, v.cc, v.dd, v.ee
+    return ProblemCard(
+        instruction=(
+            rf"${aa}$, ${bb}$, ${cc}$ and ${dd}$ lie on a circle in that order. "
+            rf"${bb}{cc}$ is produced to ${ee}$ and the diagonal ${aa}{cc}$ is "
+            rf"drawn. ${_half_angle_relation(v)}$, "
+            rf"$\hat{{{aa}}}_2 = {v.a2}^\circ$ and "
+            rf"$\hat{{{cc}}}_1 = {v.c1}^\circ$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CYCLIC_QUAD_HALF_ANGLE_PARTS, cyclic_quad_half_angle, v, detail
+        ),
+        graph_svg=_half_angle_scene(params),
+    )
+
+
+def _cyclic_quad_half_angle_exterior(v: _HalfAngleValues) -> PartText:
+    aa, cc = v.aa, v.cc
+    quad = f"{v.aa}{v.bb}{v.cc}{v.dd}"
+    return PartText(
+        rf"Calculate, giving a reason, the size of $\hat{{{aa}}}_1$.",
+        [
+            rf"\hat{{{cc}}}_1 = {v.dd}\hat{{{aa}}}{v.bb} = \hat{{{aa}}}_1 + "
+            rf"\hat{{{aa}}}_2\quad(\text{{ext }}\angle\text{{ of cyclic quad }}"
+            rf"{quad})",
+            rf"\hat{{{aa}}}_1 = {v.c1}^\circ - {v.a2}^\circ = {v.t}^\circ",
+        ],
+    )
+
+
+def _cyclic_quad_half_angle_isosceles(v: _HalfAngleValues) -> PartText:
+    aa, bb, cc, dd = v.aa, v.bb, v.cc, v.dd
+    quad = f"{aa}{bb}{cc}{dd}"
+    return PartText(
+        rf"Hence prove that ${aa}{dd} = {dd}{cc}$.",
+        [
+            rf"\hat{{{bb}}} = 2\hat{{{aa}}}_1 = 2 \times {v.t}^\circ = {2 * v.t}^\circ"
+            r"\quad(\text{given})",
+            rf"\hat{{{dd}}} = 180^\circ - {2 * v.t}^\circ = {180 - 2 * v.t}^\circ"
+            rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad }}{quad})",
+            rf"\hat{{{cc}}}_2 = 180^\circ - {180 - 2 * v.t}^\circ - {v.t}^\circ "
+            rf"= {v.t}^\circ\quad(\angle\text{{s of }}\triangle {aa}{cc}{dd})",
+            rf"\hat{{{cc}}}_2 = \hat{{{aa}}}_1,\ \text{{so }}{aa}{dd} = {dd}{cc}"
+            r"\quad(\text{sides opp equal }\angle\text{s})",
+        ],
+    )
+
+
+CYCLIC_QUAD_HALF_ANGLE_PARTS = (
+    PartSpec("exterior", _cyclic_quad_half_angle_exterior, default_marks=2),
+    PartSpec("isosceles", _cyclic_quad_half_angle_isosceles, default_marks=4),
 )
