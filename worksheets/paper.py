@@ -2989,8 +2989,22 @@ _NOV2023_P2 = PaperSpec(
             problem_id="centre_cyclic_quad_in_x",
             auto_marks=1,
         ),
-        # 8.3 (a chord through two circles) and Question 9 (a proportion rider) are
-        # gaps; 9.2 and Question 10 are rider proofs with no calculate version.
+        #
+        # 8.3 — chord_through_small_circle: OM̂B in the smaller circle's semicircle,
+        # then MB = ½AB and Pythagoras for OB (the source's) or OM. Engine-graded:
+        # 90° with its reason (2) and the length (1); the working by hand (3).
+        PaperSlot(
+            "8.3",
+            6,
+            "circle — a chord through a smaller circle: the right angle, a length",
+            problem_id="chord_through_small_circle",
+            parts=(
+                PartPick("right", 2, "1"),
+                PartPick("length", 4, "2"),
+            ),
+        ),
+        # Question 9 (a proportion rider) is a gap; 9.2 and Question 10 are rider
+        # proofs with no calculate version.
     ),
 )
 

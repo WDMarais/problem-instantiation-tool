@@ -25347,6 +25347,5554 @@
     ]
    }
   },
+  "chord_through_small_circle": {
+   "0": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "14"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "47d2bba1c8816c39",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{660}$ units and $OE = 19$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "DE = \\sqrt{660} = 2\\sqrt{165}",
+        "FE = \\tfrac{1}{2}DE = \\sqrt{165}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OF^2 = OE^2 - FE^2\\quad(\\text{Pythagoras})",
+        "OF^2 = 19^2 - (\\sqrt{165})^2 = 361 - 165 = 196",
+        "OF = 14\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "47d2bba1c8816c39",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{660}$ units and $OE = 19$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "OF = 14\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 19,
+     "a": 14,
+     "ab_sq": 660,
+     "answer_length": "14",
+     "answer_right": "90",
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "M": "F",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 14.6,
+      "scale": 0.995
+     },
+     "pts": {
+      "A": [
+       0.08587257617728515,
+       0.996306127985107
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.5429362880886426,
+       0.4981530639925535
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "23d7bb7508577f9e",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{60}$ units and $ON = 7$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "KL = \\sqrt{60} = 2\\sqrt{15}",
+        "NL = \\tfrac{1}{2}KL = \\sqrt{15}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OL^2 = ON^2 + NL^2\\quad(\\text{Pythagoras})",
+        "OL^2 = 7^2 + (\\sqrt{15})^2 = 49 + 15 = 64",
+        "OL = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "23d7bb7508577f9e",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{60}$ units and $ON = 7$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "OL = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 8,
+     "a": 7,
+     "ab_sq": 60,
+     "answer_length": "8",
+     "answer_right": "90",
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "M": "N",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 42.5,
+      "scale": 0.964
+     },
+     "pts": {
+      "A": [
+       0.53125,
+       0.8472151069828724
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.765625,
+       0.4236075534914362
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "16"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f274fd07bab22086",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{700}$ units and $OF = 9$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "DE = \\sqrt{700} = 10\\sqrt{7}",
+        "FE = \\tfrac{1}{2}DE = 5\\sqrt{7}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OF^2 + FE^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 9^2 + (5\\sqrt{7})^2 = 81 + 175 = 256",
+        "OE = 16\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f274fd07bab22086",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{700}$ units and $OF = 9$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 16\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 16,
+     "a": 9,
+     "ab_sq": 700,
+     "answer_length": "16",
+     "answer_right": "90",
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "M": "F",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 173.7,
+      "scale": 0.852
+     },
+     "pts": {
+      "A": [
+       -0.3671875000000001,
+       0.9301469452961451
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.31640625,
+       0.46507347264807253
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "10"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "578524ae80862f24",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{384}$ units and $OE = 14$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "DE = \\sqrt{384} = 8\\sqrt{6}",
+        "FE = \\tfrac{1}{2}DE = 4\\sqrt{6}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OF^2 = OE^2 - FE^2\\quad(\\text{Pythagoras})",
+        "OF^2 = 14^2 - (4\\sqrt{6})^2 = 196 - 96 = 100",
+        "OF = 10\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "578524ae80862f24",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{384}$ units and $OE = 14$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "OF = 10\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 14,
+     "a": 10,
+     "ab_sq": 384,
+     "answer_length": "10",
+     "answer_right": "90",
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "M": "F",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 182.8,
+      "scale": 0.938
+     },
+     "pts": {
+      "A": [
+       0.020408163265306114,
+       0.999791731748236
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.5102040816326531,
+       0.499895865874118
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6cefcb5bc2ec8128",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{800}$ units and $OD = 15$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "CD = \\sqrt{800} = 20\\sqrt{2}",
+        "ED = \\tfrac{1}{2}CD = 10\\sqrt{2}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OD^2 - ED^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 15^2 - (10\\sqrt{2})^2 = 225 - 200 = 25",
+        "OE = 5\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6cefcb5bc2ec8128",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{800}$ units and $OD = 15$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 5\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 15,
+     "a": 5,
+     "ab_sq": 800,
+     "answer_length": "5",
+     "answer_right": "90",
+     "labels": {
+      "A": "C",
+      "B": "D",
+      "M": "E",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 190.5,
+      "scale": 0.902
+     },
+     "pts": {
+      "A": [
+       -0.7777777777777779,
+       0.6285393610547089
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.11111111111111108,
+       0.31426968052735443
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3b1c5f365f56211b",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{340}$ units and $OD = 11$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "CD = \\sqrt{340} = 2\\sqrt{85}",
+        "ED = \\tfrac{1}{2}CD = \\sqrt{85}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OD^2 - ED^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 11^2 - (\\sqrt{85})^2 = 121 - 85 = 36",
+        "OE = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3b1c5f365f56211b",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{340}$ units and $OD = 11$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 11,
+     "a": 6,
+     "ab_sq": 340,
+     "answer_length": "6",
+     "answer_right": "90",
+     "labels": {
+      "A": "C",
+      "B": "D",
+      "M": "E",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 327.4,
+      "scale": 0.97
+     },
+     "pts": {
+      "A": [
+       -0.4049586776859504,
+       0.9143349875001211
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.29752066115702475,
+       0.4571674937500605
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "14b3fb6c0b0a3cc1",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{220}$ units and $ON = 3$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "KL = \\sqrt{220} = 2\\sqrt{55}",
+        "NL = \\tfrac{1}{2}KL = \\sqrt{55}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OL^2 = ON^2 + NL^2\\quad(\\text{Pythagoras})",
+        "OL^2 = 3^2 + (\\sqrt{55})^2 = 9 + 55 = 64",
+        "OL = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "14b3fb6c0b0a3cc1",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{220}$ units and $ON = 3$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "OL = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 8,
+     "a": 3,
+     "ab_sq": 220,
+     "answer_length": "8",
+     "answer_right": "90",
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "M": "N",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 264.6,
+      "scale": 0.894
+     },
+     "pts": {
+      "A": [
+       -0.7187500000000001,
+       0.6952686081652183
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.14062499999999994,
+       0.3476343040826092
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "0bbbd75a77929de8",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = \\sqrt{444}$ units and $OM = 17$ units, calculate, with reasons, the length of $OB$.",
+       "marks": 4,
+       "memo_steps": [
+        "AB = \\sqrt{444} = 2\\sqrt{111}",
+        "MB = \\tfrac{1}{2}AB = \\sqrt{111}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OB^2 = OM^2 + MB^2\\quad(\\text{Pythagoras})",
+        "OB^2 = 17^2 + (\\sqrt{111})^2 = 289 + 111 = 400",
+        "OB = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "0bbbd75a77929de8",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = \\sqrt{444}$ units and $OM = 17$ units, calculate, with reasons, the length of $OB$.",
+       "marks": 4,
+       "memo_steps": [
+        "OB = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 20,
+     "a": 17,
+     "ab_sq": 444,
+     "answer_length": "20",
+     "answer_right": "90",
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "M": "M",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 187.7,
+      "scale": 0.855
+     },
+     "pts": {
+      "A": [
+       0.44499999999999995,
+       0.8955305689924828
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.7224999999999999,
+       0.44776528449624137
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "2f4a041b61bfe3c6",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{532}$ units and $OE = 13$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "DE = \\sqrt{532} = 2\\sqrt{133}",
+        "FE = \\tfrac{1}{2}DE = \\sqrt{133}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OF^2 = OE^2 - FE^2\\quad(\\text{Pythagoras})",
+        "OF^2 = 13^2 - (\\sqrt{133})^2 = 169 - 133 = 36",
+        "OF = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "2f4a041b61bfe3c6",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{532}$ units and $OE = 13$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "OF = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 13,
+     "a": 6,
+     "ab_sq": 532,
+     "answer_length": "6",
+     "answer_right": "90",
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "M": "F",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 102.6,
+      "scale": 0.884
+     },
+     "pts": {
+      "A": [
+       -0.5739644970414202,
+       0.8188801842369795
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.21301775147928995,
+       0.40944009211848986
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "195cc11828c9f7ee",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{416}$ units and $OL = 15$ units, calculate, with reasons, the length of $ON$.",
+       "marks": 4,
+       "memo_steps": [
+        "KL = \\sqrt{416} = 4\\sqrt{26}",
+        "NL = \\tfrac{1}{2}KL = 2\\sqrt{26}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "ON^2 = OL^2 - NL^2\\quad(\\text{Pythagoras})",
+        "ON^2 = 15^2 - (2\\sqrt{26})^2 = 225 - 104 = 121",
+        "ON = 11\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "195cc11828c9f7ee",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{416}$ units and $OL = 15$ units, calculate, with reasons, the length of $ON$.",
+       "marks": 4,
+       "memo_steps": [
+        "ON = 11\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 15,
+     "a": 11,
+     "ab_sq": 416,
+     "answer_length": "11",
+     "answer_right": "90",
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "M": "N",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 345.8,
+      "scale": 0.893
+     },
+     "pts": {
+      "A": [
+       0.0755555555555554,
+       0.9971415937692557
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.5377777777777777,
+       0.49857079688462785
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c6f7796eef8de585",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{68}$ units and $OE = 8$ units, calculate, with reasons, the length of $OD$.",
+       "marks": 4,
+       "memo_steps": [
+        "CD = \\sqrt{68} = 2\\sqrt{17}",
+        "ED = \\tfrac{1}{2}CD = \\sqrt{17}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OD^2 = OE^2 + ED^2\\quad(\\text{Pythagoras})",
+        "OD^2 = 8^2 + (\\sqrt{17})^2 = 64 + 17 = 81",
+        "OD = 9\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c6f7796eef8de585",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{68}$ units and $OE = 8$ units, calculate, with reasons, the length of $OD$.",
+       "marks": 4,
+       "memo_steps": [
+        "OD = 9\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 9,
+     "a": 8,
+     "ab_sq": 68,
+     "answer_length": "9",
+     "answer_right": "90",
+     "labels": {
+      "A": "C",
+      "B": "D",
+      "M": "E",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 161.6,
+      "scale": 0.886
+     },
+     "pts": {
+      "A": [
+       0.5802469135802467,
+       0.8144406174059577
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.7901234567901234,
+       0.4072203087029789
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "be03a05968c1155d",
+     "instruction": "The larger circle has centre $O$, and $OT$ is a diameter of the smaller circle. $ST$ is a chord of the larger circle, and it cuts the smaller circle again at $U$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{U}T$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{U}T = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OT\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $ST = \\sqrt{480}$ units and $OU = 13$ units, calculate, with reasons, the length of $OT$.",
+       "marks": 4,
+       "memo_steps": [
+        "ST = \\sqrt{480} = 4\\sqrt{30}",
+        "UT = \\tfrac{1}{2}ST = 2\\sqrt{30}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OT^2 = OU^2 + UT^2\\quad(\\text{Pythagoras})",
+        "OT^2 = 13^2 + (2\\sqrt{30})^2 = 169 + 120 = 289",
+        "OT = 17\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "be03a05968c1155d",
+     "instruction": "The larger circle has centre $O$, and $OT$ is a diameter of the smaller circle. $ST$ is a chord of the larger circle, and it cuts the smaller circle again at $U$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{U}T$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{U}T = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OT\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $ST = \\sqrt{480}$ units and $OU = 13$ units, calculate, with reasons, the length of $OT$.",
+       "marks": 4,
+       "memo_steps": [
+        "OT = 17\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 17,
+     "a": 13,
+     "ab_sq": 480,
+     "answer_length": "17",
+     "answer_right": "90",
+     "labels": {
+      "A": "S",
+      "B": "T",
+      "M": "U",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 43.4,
+      "scale": 0.88
+     },
+     "pts": {
+      "A": [
+       0.16955017301038044,
+       0.9855215567567003
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.5847750865051903,
+       0.4927607783783502
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "cd1c53a261330473",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = 24$ units and $OM = 16$ units, calculate, with reasons, the length of $OB$.",
+       "marks": 4,
+       "memo_steps": [
+        "MB = \\tfrac{1}{2}AB = 12\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OB^2 = OM^2 + MB^2\\quad(\\text{Pythagoras})",
+        "OB^2 = 16^2 + 12^2 = 256 + 144 = 400",
+        "OB = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "cd1c53a261330473",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = 24$ units and $OM = 16$ units, calculate, with reasons, the length of $OB$.",
+       "marks": 4,
+       "memo_steps": [
+        "OB = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 20,
+     "a": 16,
+     "ab_sq": 576,
+     "answer_length": "20",
+     "answer_right": "90",
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "M": "M",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 30.6,
+      "scale": 0.975
+     },
+     "pts": {
+      "A": [
+       0.28000000000000025,
+       0.96
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.6400000000000001,
+       0.4799999999999999
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a5888f2c28388fb9",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{1276}$ units and $ON = 9$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "KL = \\sqrt{1276} = 2\\sqrt{319}",
+        "NL = \\tfrac{1}{2}KL = \\sqrt{319}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OL^2 = ON^2 + NL^2\\quad(\\text{Pythagoras})",
+        "OL^2 = 9^2 + (\\sqrt{319})^2 = 81 + 319 = 400",
+        "OL = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a5888f2c28388fb9",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{1276}$ units and $ON = 9$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "OL = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 20,
+     "a": 9,
+     "ab_sq": 1276,
+     "answer_length": "20",
+     "answer_right": "90",
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "M": "N",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 242.6,
+      "scale": 0.977
+     },
+     "pts": {
+      "A": [
+       -0.595,
+       0.8037256994771289
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.2025,
+       0.4018628497385644
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "df117d6616977fc1",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{180}$ units and $OD = 9$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "CD = \\sqrt{180} = 6\\sqrt{5}",
+        "ED = \\tfrac{1}{2}CD = 3\\sqrt{5}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OD^2 - ED^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 9^2 - (3\\sqrt{5})^2 = 81 - 45 = 36",
+        "OE = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "df117d6616977fc1",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{180}$ units and $OD = 9$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 9,
+     "a": 6,
+     "ab_sq": 180,
+     "answer_length": "6",
+     "answer_right": "90",
+     "labels": {
+      "A": "C",
+      "B": "D",
+      "M": "E",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 150.5,
+      "scale": 0.892
+     },
+     "pts": {
+      "A": [
+       -0.11111111111111126,
+       0.9938079899999065
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.4444444444444444,
+       0.49690399499995325
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "008efd7a30ff3f4e",
+     "instruction": "The larger circle has centre $O$, and $OQ$ is a diameter of the smaller circle. $PQ$ is a chord of the larger circle, and it cuts the smaller circle again at $R$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{R}Q$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{R}Q = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OQ\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $PQ = 24$ units and $OR = 16$ units, calculate, with reasons, the length of $OQ$.",
+       "marks": 4,
+       "memo_steps": [
+        "RQ = \\tfrac{1}{2}PQ = 12\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OQ^2 = OR^2 + RQ^2\\quad(\\text{Pythagoras})",
+        "OQ^2 = 16^2 + 12^2 = 256 + 144 = 400",
+        "OQ = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "008efd7a30ff3f4e",
+     "instruction": "The larger circle has centre $O$, and $OQ$ is a diameter of the smaller circle. $PQ$ is a chord of the larger circle, and it cuts the smaller circle again at $R$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{R}Q$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{R}Q = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OQ\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $PQ = 24$ units and $OR = 16$ units, calculate, with reasons, the length of $OQ$.",
+       "marks": 4,
+       "memo_steps": [
+        "OQ = 20\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 20,
+     "a": 16,
+     "ab_sq": 576,
+     "answer_length": "20",
+     "answer_right": "90",
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "M": "R",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 8.5,
+      "scale": 1.0
+     },
+     "pts": {
+      "A": [
+       0.28000000000000025,
+       0.96
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.6400000000000001,
+       0.4799999999999999
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "67a3f8d7b459210a",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = 32$ units and $OB = 20$ units, calculate, with reasons, the length of $OM$.",
+       "marks": 4,
+       "memo_steps": [
+        "MB = \\tfrac{1}{2}AB = 16\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OM^2 = OB^2 - MB^2\\quad(\\text{Pythagoras})",
+        "OM^2 = 20^2 - 16^2 = 400 - 256 = 144",
+        "OM = 12\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "67a3f8d7b459210a",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = 32$ units and $OB = 20$ units, calculate, with reasons, the length of $OM$.",
+       "marks": 4,
+       "memo_steps": [
+        "OM = 12\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 20,
+     "a": 12,
+     "ab_sq": 1024,
+     "answer_length": "12",
+     "answer_right": "90",
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "M": "M",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 6.1,
+      "scale": 0.896
+     },
+     "pts": {
+      "A": [
+       -0.28000000000000014,
+       0.96
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.36,
+       0.48
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "74032e06827d9955",
+     "instruction": "The larger circle has centre $O$, and $OT$ is a diameter of the smaller circle. $ST$ is a chord of the larger circle, and it cuts the smaller circle again at $U$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{U}T$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{U}T = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OT\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $ST = \\sqrt{1040}$ units and $OT = 18$ units, calculate, with reasons, the length of $OU$.",
+       "marks": 4,
+       "memo_steps": [
+        "ST = \\sqrt{1040} = 4\\sqrt{65}",
+        "UT = \\tfrac{1}{2}ST = 2\\sqrt{65}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OU^2 = OT^2 - UT^2\\quad(\\text{Pythagoras})",
+        "OU^2 = 18^2 - (2\\sqrt{65})^2 = 324 - 260 = 64",
+        "OU = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "74032e06827d9955",
+     "instruction": "The larger circle has centre $O$, and $OT$ is a diameter of the smaller circle. $ST$ is a chord of the larger circle, and it cuts the smaller circle again at $U$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{U}T$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{U}T = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OT\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $ST = \\sqrt{1040}$ units and $OT = 18$ units, calculate, with reasons, the length of $OU$.",
+       "marks": 4,
+       "memo_steps": [
+        "OU = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 18,
+     "a": 8,
+     "ab_sq": 1040,
+     "answer_length": "8",
+     "answer_right": "90",
+     "labels": {
+      "A": "S",
+      "B": "T",
+      "M": "U",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 65.7,
+      "scale": 1.0
+     },
+     "pts": {
+      "A": [
+       -0.6049382716049382,
+       0.796272370202326
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.19753086419753085,
+       0.3981361851011629
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "13"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a55e82a529ca12b8",
+     "instruction": "The larger circle has centre $O$, and $OQ$ is a diameter of the smaller circle. $PQ$ is a chord of the larger circle, and it cuts the smaller circle again at $R$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{R}Q$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{R}Q = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OQ\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $PQ = \\sqrt{420}$ units and $OR = 8$ units, calculate, with reasons, the length of $OQ$.",
+       "marks": 4,
+       "memo_steps": [
+        "PQ = \\sqrt{420} = 2\\sqrt{105}",
+        "RQ = \\tfrac{1}{2}PQ = \\sqrt{105}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OQ^2 = OR^2 + RQ^2\\quad(\\text{Pythagoras})",
+        "OQ^2 = 8^2 + (\\sqrt{105})^2 = 64 + 105 = 169",
+        "OQ = 13\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a55e82a529ca12b8",
+     "instruction": "The larger circle has centre $O$, and $OQ$ is a diameter of the smaller circle. $PQ$ is a chord of the larger circle, and it cuts the smaller circle again at $R$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{R}Q$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{R}Q = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OQ\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $PQ = \\sqrt{420}$ units and $OR = 8$ units, calculate, with reasons, the length of $OQ$.",
+       "marks": 4,
+       "memo_steps": [
+        "OQ = 13\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 13,
+     "a": 8,
+     "ab_sq": 420,
+     "answer_length": "13",
+     "answer_right": "90",
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "M": "R",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 335.2,
+      "scale": 0.896
+     },
+     "pts": {
+      "A": [
+       -0.24260355029585798,
+       0.9701255163038673
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.37869822485207105,
+       0.4850627581519337
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "18"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "b04ec1bbf835701b",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{720}$ units and $OE = 12$ units, calculate, with reasons, the length of $OD$.",
+       "marks": 4,
+       "memo_steps": [
+        "CD = \\sqrt{720} = 12\\sqrt{5}",
+        "ED = \\tfrac{1}{2}CD = 6\\sqrt{5}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OD^2 = OE^2 + ED^2\\quad(\\text{Pythagoras})",
+        "OD^2 = 12^2 + (6\\sqrt{5})^2 = 144 + 180 = 324",
+        "OD = 18\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "b04ec1bbf835701b",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{720}$ units and $OE = 12$ units, calculate, with reasons, the length of $OD$.",
+       "marks": 4,
+       "memo_steps": [
+        "OD = 18\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 18,
+     "a": 12,
+     "ab_sq": 720,
+     "answer_length": "18",
+     "answer_right": "90",
+     "labels": {
+      "A": "C",
+      "B": "D",
+      "M": "E",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 73.9,
+      "scale": 0.94
+     },
+     "pts": {
+      "A": [
+       -0.11111111111111126,
+       0.9938079899999065
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.4444444444444444,
+       0.49690399499995325
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "10"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "cda2da7de17d45c2",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{756}$ units and $OD = 17$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "CD = \\sqrt{756} = 6\\sqrt{21}",
+        "ED = \\tfrac{1}{2}CD = 3\\sqrt{21}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OD^2 - ED^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 17^2 - (3\\sqrt{21})^2 = 289 - 189 = 100",
+        "OE = 10\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "cda2da7de17d45c2",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{756}$ units and $OD = 17$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 10\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 17,
+     "a": 10,
+     "ab_sq": 756,
+     "answer_length": "10",
+     "answer_right": "90",
+     "labels": {
+      "A": "C",
+      "B": "D",
+      "M": "E",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 99.8,
+      "scale": 0.893
+     },
+     "pts": {
+      "A": [
+       -0.30795847750865046,
+       0.9513997982607281
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.34602076124567477,
+       0.475699899130364
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "19e271f1800dcf75",
+     "instruction": "The larger circle has centre $O$, and $OT$ is a diameter of the smaller circle. $ST$ is a chord of the larger circle, and it cuts the smaller circle again at $U$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{U}T$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{U}T = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OT\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $ST = \\sqrt{192}$ units and $OU = 4$ units, calculate, with reasons, the length of $OT$.",
+       "marks": 4,
+       "memo_steps": [
+        "ST = \\sqrt{192} = 8\\sqrt{3}",
+        "UT = \\tfrac{1}{2}ST = 4\\sqrt{3}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OT^2 = OU^2 + UT^2\\quad(\\text{Pythagoras})",
+        "OT^2 = 4^2 + (4\\sqrt{3})^2 = 16 + 48 = 64",
+        "OT = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "19e271f1800dcf75",
+     "instruction": "The larger circle has centre $O$, and $OT$ is a diameter of the smaller circle. $ST$ is a chord of the larger circle, and it cuts the smaller circle again at $U$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{U}T$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{U}T = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OT\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $ST = \\sqrt{192}$ units and $OU = 4$ units, calculate, with reasons, the length of $OT$.",
+       "marks": 4,
+       "memo_steps": [
+        "OT = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 8,
+     "a": 4,
+     "ab_sq": 192,
+     "answer_length": "8",
+     "answer_right": "90",
+     "labels": {
+      "A": "S",
+      "B": "T",
+      "M": "U",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 215.0,
+      "scale": 0.877
+     },
+     "pts": {
+      "A": [
+       -0.5000000000000002,
+       0.8660254037844385
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.24999999999999994,
+       0.43301270189221935
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "16"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1ab85dd6f49579eb",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{880}$ units and $ON = 6$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "KL = \\sqrt{880} = 4\\sqrt{55}",
+        "NL = \\tfrac{1}{2}KL = 2\\sqrt{55}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OL^2 = ON^2 + NL^2\\quad(\\text{Pythagoras})",
+        "OL^2 = 6^2 + (2\\sqrt{55})^2 = 36 + 220 = 256",
+        "OL = 16\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1ab85dd6f49579eb",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{880}$ units and $ON = 6$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "OL = 16\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 16,
+     "a": 6,
+     "ab_sq": 880,
+     "answer_length": "16",
+     "answer_right": "90",
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "M": "N",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 215.5,
+      "scale": 0.941
+     },
+     "pts": {
+      "A": [
+       -0.7187500000000001,
+       0.6952686081652183
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.14062499999999994,
+       0.3476343040826092
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "10"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e03ecdafff977966",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{76}$ units and $ON = 9$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "KL = \\sqrt{76} = 2\\sqrt{19}",
+        "NL = \\tfrac{1}{2}KL = \\sqrt{19}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OL^2 = ON^2 + NL^2\\quad(\\text{Pythagoras})",
+        "OL^2 = 9^2 + (\\sqrt{19})^2 = 81 + 19 = 100",
+        "OL = 10\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e03ecdafff977966",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{76}$ units and $ON = 9$ units, calculate, with reasons, the length of $OL$.",
+       "marks": 4,
+       "memo_steps": [
+        "OL = 10\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 10,
+     "a": 9,
+     "ab_sq": 76,
+     "answer_length": "10",
+     "answer_right": "90",
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "M": "N",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 329.7,
+      "scale": 0.921
+     },
+     "pts": {
+      "A": [
+       0.6200000000000001,
+       0.7846018098373212
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.81,
+       0.39230090491866054
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e2944134fd5688bb",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = \\sqrt{76}$ units and $OB = 10$ units, calculate, with reasons, the length of $OM$.",
+       "marks": 4,
+       "memo_steps": [
+        "AB = \\sqrt{76} = 2\\sqrt{19}",
+        "MB = \\tfrac{1}{2}AB = \\sqrt{19}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OM^2 = OB^2 - MB^2\\quad(\\text{Pythagoras})",
+        "OM^2 = 10^2 - (\\sqrt{19})^2 = 100 - 19 = 81",
+        "OM = 9\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e2944134fd5688bb",
+     "instruction": "The larger circle has centre $O$, and $OB$ is a diameter of the smaller circle. $AB$ is a chord of the larger circle, and it cuts the smaller circle again at $M$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{M}B$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{M}B = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OB\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $AB = \\sqrt{76}$ units and $OB = 10$ units, calculate, with reasons, the length of $OM$.",
+       "marks": 4,
+       "memo_steps": [
+        "OM = 9\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 10,
+     "a": 9,
+     "ab_sq": 76,
+     "answer_length": "9",
+     "answer_right": "90",
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "M": "M",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 259.6,
+      "scale": 0.922
+     },
+     "pts": {
+      "A": [
+       0.6200000000000001,
+       0.7846018098373212
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.81,
+       0.39230090491866054
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "892a03c64d04dbd5",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{1012}$ units and $OD = 17$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "CD = \\sqrt{1012} = 2\\sqrt{253}",
+        "ED = \\tfrac{1}{2}CD = \\sqrt{253}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OD^2 - ED^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 17^2 - (\\sqrt{253})^2 = 289 - 253 = 36",
+        "OE = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "892a03c64d04dbd5",
+     "instruction": "The larger circle has centre $O$, and $OD$ is a diameter of the smaller circle. $CD$ is a chord of the larger circle, and it cuts the smaller circle again at $E$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{E}D$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{E}D = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OD\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $CD = \\sqrt{1012}$ units and $OD = 17$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 6\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 17,
+     "a": 6,
+     "ab_sq": 1012,
+     "answer_length": "6",
+     "answer_right": "90",
+     "labels": {
+      "A": "C",
+      "B": "D",
+      "M": "E",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 129.1,
+      "scale": 0.954
+     },
+     "pts": {
+      "A": [
+       -0.7508650519031143,
+       0.6604556562181397
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.1245674740484429,
+       0.3302278281090699
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c83f5c3a50f16099",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{1248}$ units and $OF = 7$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "DE = \\sqrt{1248} = 4\\sqrt{78}",
+        "FE = \\tfrac{1}{2}DE = 2\\sqrt{78}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OF^2 + FE^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 7^2 + (2\\sqrt{78})^2 = 49 + 312 = 361",
+        "OE = 19\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c83f5c3a50f16099",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{1248}$ units and $OF = 7$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 19\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 19,
+     "a": 7,
+     "ab_sq": 1248,
+     "answer_length": "19",
+     "answer_right": "90",
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "M": "F",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 274.4,
+      "scale": 0.856
+     },
+     "pts": {
+      "A": [
+       -0.7285318559556787,
+       0.6850119231500822
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.13573407202216062,
+       0.34250596157504115
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9c854d7a63218284",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{320}$ units and $OF = 8$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "DE = \\sqrt{320} = 8\\sqrt{5}",
+        "FE = \\tfrac{1}{2}DE = 4\\sqrt{5}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OE^2 = OF^2 + FE^2\\quad(\\text{Pythagoras})",
+        "OE^2 = 8^2 + (4\\sqrt{5})^2 = 64 + 80 = 144",
+        "OE = 12\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9c854d7a63218284",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = \\sqrt{320}$ units and $OF = 8$ units, calculate, with reasons, the length of $OE$.",
+       "marks": 4,
+       "memo_steps": [
+        "OE = 12\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 12,
+     "a": 8,
+     "ab_sq": 320,
+     "answer_length": "12",
+     "answer_right": "90",
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "M": "F",
+      "O": "O"
+     },
+     "mode": "OB",
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 234.3,
+      "scale": 0.861
+     },
+     "pts": {
+      "A": [
+       -0.11111111111111126,
+       0.9938079899999065
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.4444444444444444,
+       0.49690399499995325
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OB"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "0e848005ce85e24e",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = 12$ units and $OE = 10$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "FE = \\tfrac{1}{2}DE = 6\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "OF^2 = OE^2 - FE^2\\quad(\\text{Pythagoras})",
+        "OF^2 = 10^2 - 6^2 = 100 - 36 = 64",
+        "OF = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "0e848005ce85e24e",
+     "instruction": "The larger circle has centre $O$, and $OE$ is a diameter of the smaller circle. $DE$ is a chord of the larger circle, and it cuts the smaller circle again at $F$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{F}E$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{F}E = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OE\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $DE = 12$ units and $OE = 10$ units, calculate, with reasons, the length of $OF$.",
+       "marks": 4,
+       "memo_steps": [
+        "OF = 8\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 10,
+     "a": 8,
+     "ab_sq": 144,
+     "answer_length": "8",
+     "answer_right": "90",
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "M": "F",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 45.5,
+      "scale": 0.956
+     },
+     "pts": {
+      "A": [
+       0.28000000000000025,
+       0.96
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.6400000000000001,
+       0.4799999999999999
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "{'value': 90, 'reason': 'angle_in_semicircle'}",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7d2711a73ce94b89",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{208}$ units and $OL = 14$ units, calculate, with reasons, the length of $ON$.",
+       "marks": 4,
+       "memo_steps": [
+        "KL = \\sqrt{208} = 4\\sqrt{13}",
+        "NL = \\tfrac{1}{2}KL = 2\\sqrt{13}\\quad(\\text{line from centre }\\perp\\text{ chord bisects chord})",
+        "ON^2 = OL^2 - NL^2\\quad(\\text{Pythagoras})",
+        "ON^2 = 14^2 - (2\\sqrt{13})^2 = 196 - 52 = 144",
+        "ON = 12\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7d2711a73ce94b89",
+     "instruction": "The larger circle has centre $O$, and $OL$ is a diameter of the smaller circle. $KL$ is a chord of the larger circle, and it cuts the smaller circle again at $N$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the size of $O\\hat{N}L$, with a reason.",
+       "marks": 2,
+       "memo_steps": [
+        "O\\hat{N}L = 90^\\circ\\quad(\\angle\\text{ in semi-circle; }OL\\text{ a diameter})"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Given that $KL = \\sqrt{208}$ units and $OL = 14$ units, calculate, with reasons, the length of $ON$.",
+       "marks": 4,
+       "memo_steps": [
+        "ON = 12\\text{ units}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "R": 14,
+     "a": 12,
+     "ab_sq": 208,
+     "answer_length": "12",
+     "answer_right": "90",
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "M": "N",
+      "O": "O"
+     },
+     "mode": "OM",
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 49.9,
+      "scale": 0.98
+     },
+     "pts": {
+      "A": [
+       0.4693877551020407,
+       0.8829921490932219
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5,
+       0.0
+      ],
+      "M": [
+       0.7346938775510203,
+       0.441496074546611
+      ],
+      "O": [
+       0.0,
+       0.0
+      ]
+     },
+     "reason_right": "angle_in_semicircle",
+     "variant": "ctsc-OM"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_right",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in a semicircle",
+        "angle in semicircle",
+        "angle in semi-circle",
+        "\u2220 in semi-circle",
+        "\u2220 in semicircle",
+        "\u2220 in a semi-circle",
+        "\u2220s in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ]
+      },
+      "value_key": "answer_right",
+      "value_kind": "symbolic_equality"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   }
+  },
   "circle_common_tangent": {
    "0": {
     "canonicals": [
