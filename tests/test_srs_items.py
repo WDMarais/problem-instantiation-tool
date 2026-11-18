@@ -7,8 +7,8 @@ import pytest
 
 from content.steps import hyperbola, parabola
 from problem_instantiation_tool.model import replay, same
-from route import items
-from route.items import (
+from srs import items
+from srs.items import (
     AmbiguousSkillError,
     UnknownItemError,
     attempt_asks,

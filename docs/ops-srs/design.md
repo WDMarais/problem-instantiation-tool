@@ -37,7 +37,7 @@ The brief expected the model to stop at the hyperbola. On main it does not:
 4. **No problem→model registry exists.** Templates call their module's `model()`
    directly; seven hyperbola/parabola/circle modules don't expose `OPS` at all (the
    tests import the catalogue). The prototype needs `problem_id → (model, ops)`; it
-   lives in the route package (below), not in the engine.
+   lives in the `srs` package (below), not in the engine.
 
 ## What carries over from earlier SRS work
 
@@ -173,15 +173,15 @@ The questions as asked:
 ## As built
 
 - `problem_instantiation_tool/evidence.py`: `Evidence`, `from_check`, `from_self_mark`.
-- `route/items.py`: eleven families (sequences, lines, hyperbola, parabola, stats) as
+- `srs/items.py`: eleven families (sequences, lines, hyperbola, parabola, stats) as
   28 items; `qualify` (op → skill by function identity); `attempt_asks`, since a
   later part of a compound reads earlier parts (A needs M), so an attempt at A
   works through M too. `circle_tangent` and the right-triangle family share the
   `lines` skills, so a review of one counts for the other.
-- `route/schedule.py`: `fold` (FSRS state from the ledger, one review per skill per
+- `srs/schedule.py`: `fold` (FSRS state from the ledger, one review per skill per
   day, fail wins), `plan_day`. FSRS runs with its minute-scale learning steps and its
   fuzz off, so a ledger always gives the same route.
-- `route/simulate.py`: the simulated student and the week; `week.md` is its output.
+- `srs/simulate.py`: the simulated student and the week; `week.md` is its output.
 
 Found on the way: `hyperbola.distance` and `lines.length` are the same maths in two
 catalogues. Skills that should count as one need an explicit "same skill" mapping

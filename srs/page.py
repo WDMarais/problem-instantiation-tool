@@ -14,9 +14,9 @@ from __future__ import annotations
 import html
 
 from problem_instantiation_tool.evidence import Evidence
-from route.items import attempt_asks, item, params_at
-from route.schedule import fold
-from route.simulate import run
+from srs.items import attempt_asks, item, params_at
+from srs.schedule import fold
+from srs.simulate import run
 from worksheets.cards import ProblemCard
 from worksheets.generate import PROBLEMS
 from worksheets.paper import _html_document

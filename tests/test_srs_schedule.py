@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from problem_instantiation_tool.evidence import Evidence
-from route.items import BOOKKEEPING, item_skills, programme
-from route.schedule import DayConfig, fold, plan_day
+from srs.items import BOOKKEEPING, item_skills, programme
+from srs.schedule import DayConfig, fold, plan_day
 
 
 def _ev(skill: str, day: int, outcome: str = "pass") -> Evidence:

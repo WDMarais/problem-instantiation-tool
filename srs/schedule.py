@@ -22,7 +22,7 @@ from typing import Iterable
 from fsrs import Card, Rating, Scheduler
 
 from problem_instantiation_tool.evidence import Evidence
-from route.items import BOOKKEEPING, item_skills, programme
+from srs.items import BOOKKEEPING, item_skills, programme
 
 EPOCH = datetime(2026, 1, 1, 12, tzinfo=timezone.utc)  # day 0; only gaps matter
 SCHEDULER = Scheduler(learning_steps=(), relearning_steps=(), enable_fuzzing=False)

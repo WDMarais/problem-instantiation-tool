@@ -6,8 +6,8 @@ from fastapi.testclient import TestClient
 
 import demo.app as app_module
 from content.renderers.katex_static import _deno_bin
-from route.page import MAX_DAY, RouteDayError, render_route_html
-from route.simulate import run
+from srs.page import MAX_DAY, RouteDayError, render_route_html
+from srs.simulate import run
 
 
 def _have_deno() -> bool:
