@@ -150,9 +150,15 @@ move a wrong value, so `check`'s follow-through is exercised for real: the simul
 produces a `submitted` dict, not verdicts. Run over a week at fixed seeds, the output
 is a table per day: due skills, the items picked, the evidence, and what moved.
 
-## Questions
+## Questions, and what was decided
 
-On the card's log (Q1–Q6), with the recommendation first:
+Put on the card's log (Q1–Q6). **All six were agreed as recommended (2026-11-17),
+FSRS with the `fsrs` package.** The user also set a direction for later: dogfood
+it (the user practising the matric work themselves), and take other skill sources
+in as add-on graphs (lang-pages' Chinese, Math Academy). So skill ids stay plain
+strings and the scheduler knows nothing about where a skill comes from.
+
+The questions as asked:
 
 - **Q1** review item: schedule skills (qualified ops), serve (problem, ask) items.
 - **Q2** a `missing` move is no evidence (not a fail).
@@ -163,6 +169,23 @@ On the card's log (Q1–Q6), with the recommendation first:
 - **Q5** the scheduler: FSRS (the `fsrs` package, a new dependency) or srs-tool's SM-2
   copied in (no dependency).
 - **Q6** new skills in programme order (a hand list) until the skill graph exists.
+
+## As built
+
+- `problem_instantiation_tool/evidence.py`: `Evidence`, `from_check`, `from_self_mark`.
+- `route/items.py`: eleven families (sequences, lines, hyperbola, parabola, stats) as
+  28 items; `qualify` (op → skill by function identity); `attempt_asks`, since a
+  later part of a compound reads earlier parts (A needs M), so an attempt at A
+  works through M too. `circle_tangent` and the right-triangle family share the
+  `lines` skills, so a review of one counts for the other.
+- `route/schedule.py`: `fold` (FSRS state from the ledger, one review per skill per
+  day, fail wins), `plan_day`. FSRS runs with its minute-scale learning steps and its
+  fuzz off, so a ledger always gives the same route.
+- `route/simulate.py`: the simulated student and the week; `week.md` is its output.
+
+Found on the way: `hyperbola.distance` and `lines.length` are the same maths in two
+catalogues. Skills that should count as one need an explicit "same skill" mapping
+later; the scheduler shouldn't guess from names.
 
 ## Not in this prototype
 
