@@ -265475,6 +265475,4740 @@
     ]
    }
   },
+  "parallelogram_produced_side": {
+   "0": {
+    "canonicals": [
+     "9",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "32e1e2b6a6eb5629",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 3 : 7$. $HE$ crosses $GF$ at $J$. $DE = 21$ units and $HE = 21$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{JE}{HE} = \\frac{DG}{DH}\\quad(\\text{prop theorem; }GJ \\parallel DE)",
+        "DG = 3p,\\ DH = 7p,\\ \\text{so }GH = 4p",
+        "\\frac{JE}{21} = \\frac{3p}{7p}",
+        "JE = \\frac{3}{7} \\times 21 = 9\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle HGJ\\text{ and }\\triangle HDE:",
+        "\\hat{H}\\text{ is common}",
+        "H\\hat{G}J = H\\hat{D}E\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "H\\hat{J}G = H\\hat{E}D\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $GJ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{GJ}{DE} = \\frac{HG}{HD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{GJ}{21} = \\frac{4p}{7p}",
+        "GJ = \\frac{4}{7} \\times 21 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "32e1e2b6a6eb5629",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 3 : 7$. $HE$ crosses $GF$ at $J$. $DE = 21$ units and $HE = 21$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JE$.",
+       "marks": 3,
+       "memo_steps": [
+        "JE = \\frac{3}{7} \\times 21 = 9\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $GJ$.",
+       "marks": 3,
+       "memo_steps": [
+        "GJ = \\frac{4}{7} \\times 21 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 21,
+     "alpha": 63,
+     "answer_length": "12",
+     "answer_prop": "9",
+     "eb": 21,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H",
+      "F": "J"
+     },
+     "length_ask": "DF",
+     "m": 3,
+     "n": 4,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 16.7,
+      "scale": 0.974
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.1766634633032258,
+       0.34672156901783463
+      ],
+      "D": [
+       0.17666346330322583,
+       0.34672156901783463
+      ],
+      "E": [
+       0.4122147477075269,
+       0.8090169943749475
+      ],
+      "F": [
+       0.7480920347317972,
+       0.34672156901783463
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "5",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "96c6e24fd1956377",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 2 : 3$. $HE$ crosses $GF$ at $J$. $DE = 12$ units and $HE = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $HJ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{HJ}{HE} = \\frac{GH}{DH}\\quad(\\text{prop theorem; }GJ \\parallel DE)",
+        "DG = 2p,\\ DH = 3p,\\ \\text{so }GH = 1p",
+        "\\frac{HJ}{15} = \\frac{1p}{3p}",
+        "HJ = \\frac{1}{3} \\times 15 = 5\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle HGJ\\text{ and }\\triangle HDE:",
+        "\\hat{H}\\text{ is common}",
+        "H\\hat{G}J = H\\hat{D}E\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "H\\hat{J}G = H\\hat{E}D\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{GJ}{DE} = \\frac{HG}{HD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{GJ}{12} = \\frac{1p}{3p}",
+        "GJ = \\frac{1}{3} \\times 12 = 4",
+        "GF = DE = 12\\quad(\\text{opp sides of parallelogram})",
+        "JF = GF - GJ = 12 - 4 = 8\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "96c6e24fd1956377",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 2 : 3$. $HE$ crosses $GF$ at $J$. $DE = 12$ units and $HE = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $HJ$.",
+       "marks": 3,
+       "memo_steps": [
+        "HJ = \\frac{1}{3} \\times 15 = 5\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JF$.",
+       "marks": 3,
+       "memo_steps": [
+        "JF = GF - GJ = 12 - 4 = 8\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 12,
+     "alpha": 54,
+     "answer_length": "8",
+     "answer_prop": "5",
+     "eb": 15,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H",
+      "F": "J"
+     },
+     "length_ask": "FC",
+     "m": 2,
+     "n": 1,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -1.1,
+      "scale": 0.907
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.6037225139787625,
+       0.8309527532217739
+      ],
+      "D": [
+       0.6037225139787624,
+       0.8309527532217739
+      ],
+      "E": [
+       0.9055837709681437,
+       1.2464291298326609
+      ],
+      "F": [
+       0.9370558473120958,
+       0.8309527532217739
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-EF-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "20",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "92fa2bd642d60935",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 4 : 5$. $TQ$ crosses $SR$ at $U$. $PQ = 36$ units and $TQ = 36$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 4p,\\ ST = 5p,\\ \\text{so }PT = 9p",
+        "\\frac{TU}{36} = \\frac{5p}{9p}",
+        "TU = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{36} = \\frac{5p}{9p}",
+        "SU = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "92fa2bd642d60935",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 4 : 5$. $TQ$ crosses $SR$ at $U$. $PQ = 36$ units and $TQ = 36$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 36,
+     "alpha": 51,
+     "answer_length": "20",
+     "answer_prop": "20",
+     "eb": 36,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 4,
+     "n": 5,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -1.5,
+      "scale": 0.924
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.3520392485254404,
+       0.43473226699280254
+      ],
+      "D": [
+       0.3520392485254404,
+       0.43473226699280254
+      ],
+      "E": [
+       0.7920883091822408,
+       0.9781476007338057
+      ],
+      "F": [
+       0.907594804080996,
+       0.43473226699280254
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "25",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "88d88a52b09ee973",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 3 : 5$. $TQ$ crosses $SR$ at $U$. $PQ = 32$ units and $TQ = 40$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 3p,\\ ST = 5p,\\ \\text{so }PT = 8p",
+        "\\frac{TU}{40} = \\frac{5p}{8p}",
+        "TU = \\frac{5}{8} \\times 40 = 25\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{32} = \\frac{5p}{8p}",
+        "SU = \\frac{5}{8} \\times 32 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "88d88a52b09ee973",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 3 : 5$. $TQ$ crosses $SR$ at $U$. $PQ = 32$ units and $TQ = 40$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{5}{8} \\times 40 = 25\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{5}{8} \\times 32 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 32,
+     "alpha": 77,
+     "answer_length": "20",
+     "answer_prop": "25",
+     "eb": 40,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 3,
+     "n": 5,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 12.2,
+      "scale": 0.921
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.0850281225455753,
+       0.36829726144183594
+      ],
+      "D": [
+       0.08502812254557524,
+       0.36829726144183594
+      ],
+      "E": [
+       0.22674166012153396,
+       0.9821260305115624
+      ],
+      "F": [
+       0.7100281225455752,
+       0.36829726144183594
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "4",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d1fb9c2f68555d14",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : AE = 4 : 5$. $EB$ crosses $DC$ at $F$. $AB = 15$ units and $EB = 20$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{EF}{EB} = \\frac{DE}{AE}\\quad(\\text{prop theorem; }DF \\parallel AB)",
+        "AD = 4p,\\ AE = 5p,\\ \\text{so }DE = 1p",
+        "\\frac{EF}{20} = \\frac{1p}{5p}",
+        "EF = \\frac{1}{5} \\times 20 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle EDF\\text{ and }\\triangle EAB:",
+        "\\hat{E}\\text{ is common}",
+        "E\\hat{D}F = E\\hat{A}B\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "E\\hat{F}D = E\\hat{B}A\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FC$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{DF}{AB} = \\frac{ED}{EA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{DF}{15} = \\frac{1p}{5p}",
+        "DF = \\frac{1}{5} \\times 15 = 3",
+        "DC = AB = 15\\quad(\\text{opp sides of parallelogram})",
+        "FC = DC - DF = 15 - 3 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d1fb9c2f68555d14",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : AE = 4 : 5$. $EB$ crosses $DC$ at $F$. $AB = 15$ units and $EB = 20$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "EF = \\frac{1}{5} \\times 20 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FC$.",
+       "marks": 3,
+       "memo_steps": [
+        "FC = DC - DF = 15 - 3 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 15,
+     "alpha": 54,
+     "answer_length": "12",
+     "answer_prop": "4",
+     "eb": 20,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F"
+     },
+     "length_ask": "FC",
+     "m": 4,
+     "n": 1,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 19.9,
+      "scale": 0.922
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.7747617353268448,
+       1.0663680451767417
+      ],
+      "D": [
+       0.7747617353268448,
+       1.0663680451767417
+      ],
+      "E": [
+       0.968452169158556,
+       1.3329600564709272
+      ],
+      "F": [
+       0.9747617353268447,
+       1.0663680451767417
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-EF-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "10",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "9c2c7b61110d24be",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 2 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 36$ units and $TQ = 45$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{UQ}{TQ} = \\frac{PS}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 2p,\\ ST = 7p,\\ \\text{so }PT = 9p",
+        "\\frac{UQ}{45} = \\frac{2p}{9p}",
+        "UQ = \\frac{2}{9} \\times 45 = 10\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{36} = \\frac{7p}{9p}",
+        "SU = \\frac{7}{9} \\times 36 = 28",
+        "SR = PQ = 36\\quad(\\text{opp sides of parallelogram})",
+        "UR = SR - SU = 36 - 28 = 8\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "9c2c7b61110d24be",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 2 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 36$ units and $TQ = 45$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "UQ = \\frac{2}{9} \\times 45 = 10\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "UR = SR - SU = 36 - 28 = 8\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 36,
+     "alpha": 51,
+     "answer_length": "8",
+     "answer_prop": "10",
+     "eb": 45,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "FC",
+     "m": 2,
+     "n": 7,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 5.6,
+      "scale": 0.878
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.2249293269852235,
+       0.2777645863153952
+      ],
+      "D": [
+       0.22492932698522342,
+       0.2777645863153952
+      ],
+      "E": [
+       1.0121819714335054,
+       1.2499406384192784
+      ],
+      "F": [
+       1.0027071047630012,
+       0.2777645863153952
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "6",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "981ef73abe4470e1",
+     "instruction": "$KLMN$ is a parallelogram, and $P$ is a point on $KN$ produced with $KN : KP = 2 : 3$. $PL$ crosses $NM$ at $Q$. $KL = 6$ units and $PL = 9$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QL}{PL} = \\frac{KN}{KP}\\quad(\\text{prop theorem; }NQ \\parallel KL)",
+        "KN = 2p,\\ KP = 3p,\\ \\text{so }NP = 1p",
+        "\\frac{QL}{9} = \\frac{2p}{3p}",
+        "QL = \\frac{2}{3} \\times 9 = 6\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle PNQ\\ |||\\ \\triangle PKL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle PNQ\\text{ and }\\triangle PKL:",
+        "\\hat{P}\\text{ is common}",
+        "P\\hat{N}Q = P\\hat{K}L\\quad(\\text{corresp }\\angle\\text{s; }NQ \\parallel KL)",
+        "P\\hat{Q}N = P\\hat{L}K\\quad(\\text{corresp }\\angle\\text{s; }NQ \\parallel KL)",
+        "\\therefore \\triangle PNQ\\ |||\\ \\triangle PKL\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $NQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{NQ}{KL} = \\frac{PN}{PK}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{NQ}{6} = \\frac{1p}{3p}",
+        "NQ = \\frac{1}{3} \\times 6 = 2\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "981ef73abe4470e1",
+     "instruction": "$KLMN$ is a parallelogram, and $P$ is a point on $KN$ produced with $KN : KP = 2 : 3$. $PL$ crosses $NM$ at $Q$. $KL = 6$ units and $PL = 9$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QL$.",
+       "marks": 3,
+       "memo_steps": [
+        "QL = \\frac{2}{3} \\times 9 = 6\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle PNQ\\ |||\\ \\triangle PKL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle PNQ\\ |||\\ \\triangle PKL\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $NQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "NQ = \\frac{1}{3} \\times 6 = 2\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 6,
+     "alpha": 89,
+     "answer_length": "2",
+     "answer_prop": "6",
+     "eb": 9,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P",
+      "F": "Q"
+     },
+     "length_ask": "DF",
+     "m": 2,
+     "n": 1,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 9.4,
+      "scale": 0.949
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.0132128981409245,
+       0.7569664275246993
+      ],
+      "D": [
+       0.013212898140924604,
+       0.7569664275246993
+      ],
+      "E": [
+       0.019819347211386906,
+       1.135449641287049
+      ],
+      "F": [
+       0.3465462314742579,
+       0.7569664275246993
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "10",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "8a62134f6f243c1a",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 2 : 5$. $EB$ crosses $DC$ at $F$. $AB = 14$ units and $EB = 35$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{FB}{EB} = \\frac{AD}{AE}\\quad(\\text{prop theorem; }DF \\parallel AB)",
+        "AD = 2p,\\ DE = 5p,\\ \\text{so }AE = 7p",
+        "\\frac{FB}{35} = \\frac{2p}{7p}",
+        "FB = \\frac{2}{7} \\times 35 = 10\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle EDF\\text{ and }\\triangle EAB:",
+        "\\hat{E}\\text{ is common}",
+        "E\\hat{D}F = E\\hat{A}B\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "E\\hat{F}D = E\\hat{B}A\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FC$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{DF}{AB} = \\frac{ED}{EA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{DF}{14} = \\frac{5p}{7p}",
+        "DF = \\frac{5}{7} \\times 14 = 10",
+        "DC = AB = 14\\quad(\\text{opp sides of parallelogram})",
+        "FC = DC - DF = 14 - 10 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "8a62134f6f243c1a",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 2 : 5$. $EB$ crosses $DC$ at $F$. $AB = 14$ units and $EB = 35$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FB$.",
+       "marks": 3,
+       "memo_steps": [
+        "FB = \\frac{2}{7} \\times 35 = 10\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FC$.",
+       "marks": 3,
+       "memo_steps": [
+        "FC = DC - DF = 14 - 10 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 14,
+     "alpha": 109,
+     "answer_length": "4",
+     "answer_prop": "10",
+     "eb": 35,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F"
+     },
+     "length_ask": "FC",
+     "m": 2,
+     "n": 5,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -17.8,
+      "scale": 0.971
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.815009008738371,
+       0.537252849094056
+      ],
+      "D": [
+       -0.18499099126162896,
+       0.537252849094056
+      ],
+      "E": [
+       -0.6474684694157014,
+       1.880384971829196
+      ],
+      "F": [
+       0.5292947230240853,
+       0.537252849094056
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "4",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "8eabcc291e00d7d4",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 3 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 7$ units and $TQ = 7$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 3p,\\ PT = 7p,\\ \\text{so }ST = 4p",
+        "\\frac{TU}{7} = \\frac{4p}{7p}",
+        "TU = \\frac{4}{7} \\times 7 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{7} = \\frac{4p}{7p}",
+        "SU = \\frac{4}{7} \\times 7 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "8eabcc291e00d7d4",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 3 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 7$ units and $TQ = 7$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{4}{7} \\times 7 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{4}{7} \\times 7 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 7,
+     "alpha": 65,
+     "answer_length": "4",
+     "answer_prop": "4",
+     "eb": 7,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 3,
+     "n": 4,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -2.1,
+      "scale": 0.911
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.1530910244200545,
+       0.32830476133670494
+      ],
+      "D": [
+       0.1530910244200546,
+       0.32830476133670494
+      ],
+      "E": [
+       0.35721239031346075,
+       0.7660444431189781
+      ],
+      "F": [
+       0.724519595848626,
+       0.32830476133670494
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "12",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "2d2c36184b142a90",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 4 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 28$ units and $TQ = 28$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 4p,\\ PT = 7p,\\ \\text{so }ST = 3p",
+        "\\frac{TU}{28} = \\frac{3p}{7p}",
+        "TU = \\frac{3}{7} \\times 28 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{28} = \\frac{3p}{7p}",
+        "SU = \\frac{3}{7} \\times 28 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "2d2c36184b142a90",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 4 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 28$ units and $TQ = 28$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{3}{7} \\times 28 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{3}{7} \\times 28 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 28,
+     "alpha": 63,
+     "answer_length": "12",
+     "answer_prop": "12",
+     "eb": 28,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 4,
+     "n": 3,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 10.6,
+      "scale": 0.956
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.235551284404301,
+       0.4622954253571128
+      ],
+      "D": [
+       0.2355512844043011,
+       0.4622954253571128
+      ],
+      "E": [
+       0.4122147477075269,
+       0.8090169943749475
+      ],
+      "F": [
+       0.6641227129757297,
+       0.4622954253571128
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "15",
+     "12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f0462b5286d67515",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 2 : 3$. $TQ$ crosses $SR$ at $U$. $PQ = 20$ units and $TQ = 25$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 2p,\\ ST = 3p,\\ \\text{so }PT = 5p",
+        "\\frac{TU}{25} = \\frac{3p}{5p}",
+        "TU = \\frac{3}{5} \\times 25 = 15\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{20} = \\frac{3p}{5p}",
+        "SU = \\frac{3}{5} \\times 20 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f0462b5286d67515",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 2 : 3$. $TQ$ crosses $SR$ at $U$. $PQ = 20$ units and $TQ = 25$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{3}{5} \\times 25 = 15\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{3}{5} \\times 20 = 12\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 20,
+     "alpha": 57,
+     "answer_length": "12",
+     "answer_prop": "15",
+     "eb": 25,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 2,
+     "n": 3,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 18.1,
+      "scale": 0.944
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.3205816378268733,
+       0.49365243213189797
+      ],
+      "D": [
+       0.32058163782687327,
+       0.49365243213189797
+      ],
+      "E": [
+       0.8014540945671832,
+       1.234131080329745
+      ],
+      "F": [
+       0.9205816378268732,
+       0.49365243213189797
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "20",
+     "25"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "80440cfe4440dac4",
+     "instruction": "$KLMN$ is a parallelogram, and $P$ is a point on $KN$ produced with $KN : KP = 5 : 8$. $PL$ crosses $NM$ at $Q$. $KL = 40$ units and $PL = 32$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QL}{PL} = \\frac{KN}{KP}\\quad(\\text{prop theorem; }NQ \\parallel KL)",
+        "KN = 5p,\\ KP = 8p,\\ \\text{so }NP = 3p",
+        "\\frac{QL}{32} = \\frac{5p}{8p}",
+        "QL = \\frac{5}{8} \\times 32 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle PNQ\\ |||\\ \\triangle PKL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle PNQ\\text{ and }\\triangle PKL:",
+        "\\hat{P}\\text{ is common}",
+        "P\\hat{N}Q = P\\hat{K}L\\quad(\\text{corresp }\\angle\\text{s; }NQ \\parallel KL)",
+        "P\\hat{Q}N = P\\hat{L}K\\quad(\\text{corresp }\\angle\\text{s; }NQ \\parallel KL)",
+        "\\therefore \\triangle PNQ\\ |||\\ \\triangle PKL\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QM$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{NQ}{KL} = \\frac{PN}{PK}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{NQ}{40} = \\frac{3p}{8p}",
+        "NQ = \\frac{3}{8} \\times 40 = 15",
+        "NM = KL = 40\\quad(\\text{opp sides of parallelogram})",
+        "QM = NM - NQ = 40 - 15 = 25\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "80440cfe4440dac4",
+     "instruction": "$KLMN$ is a parallelogram, and $P$ is a point on $KN$ produced with $KN : KP = 5 : 8$. $PL$ crosses $NM$ at $Q$. $KL = 40$ units and $PL = 32$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QL$.",
+       "marks": 3,
+       "memo_steps": [
+        "QL = \\frac{5}{8} \\times 32 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle PNQ\\ |||\\ \\triangle PKL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle PNQ\\ |||\\ \\triangle PKL\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QM$.",
+       "marks": 3,
+       "memo_steps": [
+        "QM = NM - NQ = 40 - 15 = 25\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 40,
+     "alpha": 50,
+     "answer_length": "25",
+     "answer_prop": "20",
+     "eb": 32,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P",
+      "F": "Q"
+     },
+     "length_ask": "FC",
+     "m": 5,
+     "n": 3,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 19.9,
+      "scale": 0.893
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.3508763177543213,
+       0.41815811223994
+      ],
+      "D": [
+       0.35087631775432127,
+       0.41815811223994
+      ],
+      "E": [
+       0.5614021084069141,
+       0.669052979583904
+      ],
+      "F": [
+       0.7258763177543213,
+       0.41815811223994
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-FB-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "4",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "60190458e473e680",
+     "instruction": "$KLMN$ is a parallelogram, and $P$ is a point on $KN$ produced with $KN : NP = 1 : 3$. $PL$ crosses $NM$ at $Q$. $KL = 8$ units and $PL = 16$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QL}{PL} = \\frac{KN}{KP}\\quad(\\text{prop theorem; }NQ \\parallel KL)",
+        "KN = 1p,\\ NP = 3p,\\ \\text{so }KP = 4p",
+        "\\frac{QL}{16} = \\frac{1p}{4p}",
+        "QL = \\frac{1}{4} \\times 16 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle PNQ\\ |||\\ \\triangle PKL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle PNQ\\text{ and }\\triangle PKL:",
+        "\\hat{P}\\text{ is common}",
+        "P\\hat{N}Q = P\\hat{K}L\\quad(\\text{corresp }\\angle\\text{s; }NQ \\parallel KL)",
+        "P\\hat{Q}N = P\\hat{L}K\\quad(\\text{corresp }\\angle\\text{s; }NQ \\parallel KL)",
+        "\\therefore \\triangle PNQ\\ |||\\ \\triangle PKL\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $NQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{NQ}{KL} = \\frac{PN}{PK}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{NQ}{8} = \\frac{3p}{4p}",
+        "NQ = \\frac{3}{4} \\times 8 = 6\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "60190458e473e680",
+     "instruction": "$KLMN$ is a parallelogram, and $P$ is a point on $KN$ produced with $KN : NP = 1 : 3$. $PL$ crosses $NM$ at $Q$. $KL = 8$ units and $PL = 16$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $QL$.",
+       "marks": 3,
+       "memo_steps": [
+        "QL = \\frac{1}{4} \\times 16 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle PNQ\\ |||\\ \\triangle PKL$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle PNQ\\ |||\\ \\triangle PKL\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $NQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "NQ = \\frac{3}{4} \\times 8 = 6\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 8,
+     "alpha": 81,
+     "answer_length": "6",
+     "answer_prop": "4",
+     "eb": 16,
+     "labels": {
+      "A": "K",
+      "B": "L",
+      "C": "M",
+      "D": "N",
+      "E": "P",
+      "F": "Q"
+     },
+     "length_ask": "DF",
+     "m": 1,
+     "n": 3,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -9.9,
+      "scale": 0.882
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.07413176296649,
+       0.46804953071520655
+      ],
+      "D": [
+       0.07413176296648988,
+       0.46804953071520655
+      ],
+      "E": [
+       0.2965270518659595,
+       1.8721981228608262
+      ],
+      "F": [
+       0.8241317629664899,
+       0.46804953071520655
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "20",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "5982af95924b9858",
+     "instruction": "$WXYZ$ is a parallelogram, and $T$ is a point on $WZ$ produced with $WZ : WT = 5 : 9$. $TX$ crosses $ZY$ at $V$. $WX = 36$ units and $TX = 45$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TV$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TV}{TX} = \\frac{ZT}{WT}\\quad(\\text{prop theorem; }ZV \\parallel WX)",
+        "WZ = 5p,\\ WT = 9p,\\ \\text{so }ZT = 4p",
+        "\\frac{TV}{45} = \\frac{4p}{9p}",
+        "TV = \\frac{4}{9} \\times 45 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TZV\\ |||\\ \\triangle TWX$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TZV\\text{ and }\\triangle TWX:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{Z}V = T\\hat{W}X\\quad(\\text{corresp }\\angle\\text{s; }ZV \\parallel WX)",
+        "T\\hat{V}Z = T\\hat{X}W\\quad(\\text{corresp }\\angle\\text{s; }ZV \\parallel WX)",
+        "\\therefore \\triangle TZV\\ |||\\ \\triangle TWX\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $VY$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{ZV}{WX} = \\frac{TZ}{TW}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{ZV}{36} = \\frac{4p}{9p}",
+        "ZV = \\frac{4}{9} \\times 36 = 16",
+        "ZY = WX = 36\\quad(\\text{opp sides of parallelogram})",
+        "VY = ZY - ZV = 36 - 16 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "5982af95924b9858",
+     "instruction": "$WXYZ$ is a parallelogram, and $T$ is a point on $WZ$ produced with $WZ : WT = 5 : 9$. $TX$ crosses $ZY$ at $V$. $WX = 36$ units and $TX = 45$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TV$.",
+       "marks": 3,
+       "memo_steps": [
+        "TV = \\frac{4}{9} \\times 45 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TZV\\ |||\\ \\triangle TWX$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TZV\\ |||\\ \\triangle TWX\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $VY$.",
+       "marks": 3,
+       "memo_steps": [
+        "VY = ZY - ZV = 36 - 16 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 36,
+     "alpha": 59,
+     "answer_length": "20",
+     "answer_prop": "20",
+     "eb": 45,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "T",
+      "F": "V"
+     },
+     "length_ask": "FC",
+     "m": 5,
+     "n": 4,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 16.2,
+      "scale": 0.854
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.4076965750286865,
+       0.6785210448448215
+      ],
+      "D": [
+       0.4076965750286864,
+       0.6785210448448215
+      ],
+      "E": [
+       0.7338538350516355,
+       1.2213378807206785
+      ],
+      "F": [
+       0.8521410194731308,
+       0.6785210448448215
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-EF-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "9",
+     "9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ac69086770956852",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 2 : 5$. $TQ$ crosses $SR$ at $U$. $PQ = 15$ units and $TQ = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 2p,\\ PT = 5p,\\ \\text{so }ST = 3p",
+        "\\frac{TU}{15} = \\frac{3p}{5p}",
+        "TU = \\frac{3}{5} \\times 15 = 9\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{15} = \\frac{3p}{5p}",
+        "SU = \\frac{3}{5} \\times 15 = 9\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ac69086770956852",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 2 : 5$. $TQ$ crosses $SR$ at $U$. $PQ = 15$ units and $TQ = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{3}{5} \\times 15 = 9\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{3}{5} \\times 15 = 9\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 15,
+     "alpha": 56,
+     "answer_length": "9",
+     "answer_prop": "9",
+     "eb": 15,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 2,
+     "n": 3,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 19.6,
+      "scale": 0.921
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.2501573626336353,
+       0.37087354182671495
+      ],
+      "D": [
+       0.2501573626336352,
+       0.37087354182671495
+      ],
+      "E": [
+       0.6253934065840879,
+       0.9271838545667874
+      ],
+      "F": [
+       0.8501573626336352,
+       0.37087354182671495
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "10",
+     "5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "bbc2b83b12860b6b",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 2 : 1$. $EB$ crosses $DC$ at $F$. $AB = 15$ units and $EB = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{FB}{EB} = \\frac{AD}{AE}\\quad(\\text{prop theorem; }DF \\parallel AB)",
+        "AD = 2p,\\ DE = 1p,\\ \\text{so }AE = 3p",
+        "\\frac{FB}{15} = \\frac{2p}{3p}",
+        "FB = \\frac{2}{3} \\times 15 = 10\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle EDF\\text{ and }\\triangle EAB:",
+        "\\hat{E}\\text{ is common}",
+        "E\\hat{D}F = E\\hat{A}B\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "E\\hat{F}D = E\\hat{B}A\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{DF}{AB} = \\frac{ED}{EA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{DF}{15} = \\frac{1p}{3p}",
+        "DF = \\frac{1}{3} \\times 15 = 5\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "bbc2b83b12860b6b",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 2 : 1$. $EB$ crosses $DC$ at $F$. $AB = 15$ units and $EB = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FB$.",
+       "marks": 3,
+       "memo_steps": [
+        "FB = \\frac{2}{3} \\times 15 = 10\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "DF = \\frac{1}{3} \\times 15 = 5\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 15,
+     "alpha": 53,
+     "answer_length": "5",
+     "answer_prop": "10",
+     "eb": 15,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F"
+     },
+     "length_ask": "DF",
+     "m": 2,
+     "n": 1,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 9.6,
+      "scale": 0.982
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.4829084294553339,
+       0.6408411306255458
+      ],
+      "D": [
+       0.4829084294553339,
+       0.6408411306255458
+      ],
+      "E": [
+       0.7243626441830009,
+       0.9612616959383188
+      ],
+      "F": [
+       0.8162417627886672,
+       0.6408411306255458
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "12",
+     "3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3464f48d21b5b4af",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 3 : 4$. $HE$ crosses $GF$ at $J$. $DE = 12$ units and $HE = 16$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{JE}{HE} = \\frac{DG}{DH}\\quad(\\text{prop theorem; }GJ \\parallel DE)",
+        "DG = 3p,\\ DH = 4p,\\ \\text{so }GH = 1p",
+        "\\frac{JE}{16} = \\frac{3p}{4p}",
+        "JE = \\frac{3}{4} \\times 16 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle HGJ\\text{ and }\\triangle HDE:",
+        "\\hat{H}\\text{ is common}",
+        "H\\hat{G}J = H\\hat{D}E\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "H\\hat{J}G = H\\hat{E}D\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $GJ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{GJ}{DE} = \\frac{HG}{HD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{GJ}{12} = \\frac{1p}{4p}",
+        "GJ = \\frac{1}{4} \\times 12 = 3\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3464f48d21b5b4af",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 3 : 4$. $HE$ crosses $GF$ at $J$. $DE = 12$ units and $HE = 16$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JE$.",
+       "marks": 3,
+       "memo_steps": [
+        "JE = \\frac{3}{4} \\times 16 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $GJ$.",
+       "marks": 3,
+       "memo_steps": [
+        "GJ = \\frac{1}{4} \\times 12 = 3\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 12,
+     "alpha": 52,
+     "answer_length": "3",
+     "answer_prop": "12",
+     "eb": 16,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H",
+      "F": "J"
+     },
+     "length_ask": "DF",
+     "m": 3,
+     "n": 1,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 1.2,
+      "scale": 0.87
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.7809122517867912,
+       0.9995221021515583
+      ],
+      "D": [
+       0.7809122517867914,
+       0.9995221021515583
+      ],
+      "E": [
+       1.0412163357157218,
+       1.3326961362020777
+      ],
+      "F": [
+       1.0309122517867912,
+       0.9995221021515583
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "20",
+     "15"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "b0f9f31a21782386",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 5 : 4$. $TQ$ crosses $SR$ at $U$. $PQ = 27$ units and $TQ = 36$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{UQ}{TQ} = \\frac{PS}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 5p,\\ ST = 4p,\\ \\text{so }PT = 9p",
+        "\\frac{UQ}{36} = \\frac{5p}{9p}",
+        "UQ = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{27} = \\frac{4p}{9p}",
+        "SU = \\frac{4}{9} \\times 27 = 12",
+        "SR = PQ = 27\\quad(\\text{opp sides of parallelogram})",
+        "UR = SR - SU = 27 - 12 = 15\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "b0f9f31a21782386",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 5 : 4$. $TQ$ crosses $SR$ at $U$. $PQ = 27$ units and $TQ = 36$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "UQ = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "UR = SR - SU = 27 - 12 = 15\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 27,
+     "alpha": 74,
+     "answer_length": "15",
+     "answer_prop": "20",
+     "eb": 36,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "FC",
+     "m": 5,
+     "n": 4,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -13.2,
+      "scale": 0.952
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.1837008594230203,
+       0.6406410304978297
+      ],
+      "D": [
+       0.1837008594230204,
+       0.6406410304978297
+      ],
+      "E": [
+       0.33066154696143674,
+       1.1531538548960936
+      ],
+      "F": [
+       0.6281453038674648,
+       0.6406410304978297
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "12",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3189d843884bef18",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 3 : 7$. $HE$ crosses $GF$ at $J$. $DE = 14$ units and $HE = 28$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{JE}{HE} = \\frac{DG}{DH}\\quad(\\text{prop theorem; }GJ \\parallel DE)",
+        "DG = 3p,\\ DH = 7p,\\ \\text{so }GH = 4p",
+        "\\frac{JE}{28} = \\frac{3p}{7p}",
+        "JE = \\frac{3}{7} \\times 28 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle HGJ\\text{ and }\\triangle HDE:",
+        "\\hat{H}\\text{ is common}",
+        "H\\hat{G}J = H\\hat{D}E\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "H\\hat{J}G = H\\hat{E}D\\quad(\\text{corresp }\\angle\\text{s; }GJ \\parallel DE)",
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{GJ}{DE} = \\frac{HG}{HD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{GJ}{14} = \\frac{4p}{7p}",
+        "GJ = \\frac{4}{7} \\times 14 = 8",
+        "GF = DE = 14\\quad(\\text{opp sides of parallelogram})",
+        "JF = GF - GJ = 14 - 8 = 6\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3189d843884bef18",
+     "instruction": "$DEFG$ is a parallelogram, and $H$ is a point on $DG$ produced with $DG : DH = 3 : 7$. $HE$ crosses $GF$ at $J$. $DE = 14$ units and $HE = 28$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JE$.",
+       "marks": 3,
+       "memo_steps": [
+        "JE = \\frac{3}{7} \\times 28 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle HGJ\\ |||\\ \\triangle HDE$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle HGJ\\ |||\\ \\triangle HDE\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $JF$.",
+       "marks": 3,
+       "memo_steps": [
+        "JF = GF - GJ = 14 - 8 = 6\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 14,
+     "alpha": 125,
+     "answer_length": "6",
+     "answer_prop": "12",
+     "eb": 28,
+     "labels": {
+      "A": "D",
+      "B": "E",
+      "C": "F",
+      "D": "G",
+      "E": "H",
+      "F": "J"
+     },
+     "length_ask": "FC",
+     "m": 3,
+     "n": 4,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -18.3,
+      "scale": 0.993
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.692487102406349,
+       0.4391739317458646
+      ],
+      "D": [
+       -0.30751289759365097,
+       0.4391739317458646
+      ],
+      "E": [
+       -0.7175300943851857,
+       1.024739174073684
+      ],
+      "F": [
+       0.26391567383492043,
+       0.4391739317458646
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-FB-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "35",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "5fed06b498ac8f97",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 7 : 2$. $TQ$ crosses $SR$ at $U$. $PQ = 18$ units and $TQ = 45$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{UQ}{TQ} = \\frac{PS}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 7p,\\ ST = 2p,\\ \\text{so }PT = 9p",
+        "\\frac{UQ}{45} = \\frac{7p}{9p}",
+        "UQ = \\frac{7}{9} \\times 45 = 35\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{18} = \\frac{2p}{9p}",
+        "SU = \\frac{2}{9} \\times 18 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "5fed06b498ac8f97",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 7 : 2$. $TQ$ crosses $SR$ at $U$. $PQ = 18$ units and $TQ = 45$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "UQ = \\frac{7}{9} \\times 45 = 35\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{2}{9} \\times 18 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 18,
+     "alpha": 115,
+     "answer_length": "4",
+     "answer_prop": "35",
+     "eb": 45,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 7,
+     "n": 2,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 11.1,
+      "scale": 0.965
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.3730584485579489,
+       1.3444804958224785
+      ],
+      "D": [
+       -0.6269415514420511,
+       1.3444804958224785
+      ],
+      "E": [
+       -0.8060677089969229,
+       1.7286177803431868
+      ],
+      "F": [
+       -0.4047193292198289,
+       1.3444804958224785
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "12",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "78574faf37b2c1ba",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 5 : 3$. $EB$ crosses $DC$ at $F$. $AB = 16$ units and $EB = 32$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{EF}{EB} = \\frac{DE}{AE}\\quad(\\text{prop theorem; }DF \\parallel AB)",
+        "AD = 5p,\\ DE = 3p,\\ \\text{so }AE = 8p",
+        "\\frac{EF}{32} = \\frac{3p}{8p}",
+        "EF = \\frac{3}{8} \\times 32 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle EDF\\text{ and }\\triangle EAB:",
+        "\\hat{E}\\text{ is common}",
+        "E\\hat{D}F = E\\hat{A}B\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "E\\hat{F}D = E\\hat{B}A\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{DF}{AB} = \\frac{ED}{EA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{DF}{16} = \\frac{3p}{8p}",
+        "DF = \\frac{3}{8} \\times 16 = 6\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "78574faf37b2c1ba",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 5 : 3$. $EB$ crosses $DC$ at $F$. $AB = 16$ units and $EB = 32$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "EF = \\frac{3}{8} \\times 32 = 12\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "DF = \\frac{3}{8} \\times 16 = 6\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 16,
+     "alpha": 106,
+     "answer_length": "6",
+     "answer_prop": "12",
+     "eb": 32,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F"
+     },
+     "length_ask": "DF",
+     "m": 5,
+     "n": 3,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -17.4,
+      "scale": 0.974
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.745344040864039,
+       0.8880908701009107
+      ],
+      "D": [
+       -0.2546559591359609,
+       0.8880908701009107
+      ],
+      "E": [
+       -0.4074495346175374,
+       1.4209453921614572
+      ],
+      "F": [
+       0.1203440408640391,
+       0.8880908701009107
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "8",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "5714d63a3dece4e4",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 2 : 1$. $TQ$ crosses $SR$ at $U$. $PQ = 6$ units and $TQ = 12$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{UQ}{TQ} = \\frac{PS}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 2p,\\ ST = 1p,\\ \\text{so }PT = 3p",
+        "\\frac{UQ}{12} = \\frac{2p}{3p}",
+        "UQ = \\frac{2}{3} \\times 12 = 8\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{6} = \\frac{1p}{3p}",
+        "SU = \\frac{1}{3} \\times 6 = 2",
+        "SR = PQ = 6\\quad(\\text{opp sides of parallelogram})",
+        "UR = SR - SU = 6 - 2 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "5714d63a3dece4e4",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 2 : 1$. $TQ$ crosses $SR$ at $U$. $PQ = 6$ units and $TQ = 12$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "UQ = \\frac{2}{3} \\times 12 = 8\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "UR = SR - SU = 6 - 2 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 6,
+     "alpha": 123,
+     "answer_length": "4",
+     "answer_prop": "8",
+     "eb": 12,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "FC",
+     "m": 2,
+     "n": 1,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 5.5,
+      "scale": 0.965
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.5385005345921408,
+       0.7106468576007222
+      ],
+      "D": [
+       -0.4614994654078592,
+       0.7106468576007222
+      ],
+      "E": [
+       -0.6922491981117888,
+       1.0659702864010834
+      ],
+      "F": [
+       -0.12816613207452587,
+       0.7106468576007222
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "15",
+     "10"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fcaa3fb99380f7e8",
+     "instruction": "$WXYZ$ is a parallelogram, and $T$ is a point on $WZ$ produced with $WZ : ZT = 4 : 5$. $TX$ crosses $ZY$ at $V$. $WX = 18$ units and $TX = 27$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TV$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TV}{TX} = \\frac{ZT}{WT}\\quad(\\text{prop theorem; }ZV \\parallel WX)",
+        "WZ = 4p,\\ ZT = 5p,\\ \\text{so }WT = 9p",
+        "\\frac{TV}{27} = \\frac{5p}{9p}",
+        "TV = \\frac{5}{9} \\times 27 = 15\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TZV\\ |||\\ \\triangle TWX$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TZV\\text{ and }\\triangle TWX:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{Z}V = T\\hat{W}X\\quad(\\text{corresp }\\angle\\text{s; }ZV \\parallel WX)",
+        "T\\hat{V}Z = T\\hat{X}W\\quad(\\text{corresp }\\angle\\text{s; }ZV \\parallel WX)",
+        "\\therefore \\triangle TZV\\ |||\\ \\triangle TWX\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $ZV$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{ZV}{WX} = \\frac{TZ}{TW}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{ZV}{18} = \\frac{5p}{9p}",
+        "ZV = \\frac{5}{9} \\times 18 = 10\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fcaa3fb99380f7e8",
+     "instruction": "$WXYZ$ is a parallelogram, and $T$ is a point on $WZ$ produced with $WZ : ZT = 4 : 5$. $TX$ crosses $ZY$ at $V$. $WX = 18$ units and $TX = 27$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TV$.",
+       "marks": 3,
+       "memo_steps": [
+        "TV = \\frac{5}{9} \\times 27 = 15\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TZV\\ |||\\ \\triangle TWX$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TZV\\ |||\\ \\triangle TWX\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $ZV$.",
+       "marks": 3,
+       "memo_steps": [
+        "ZV = \\frac{5}{9} \\times 18 = 10\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 18,
+     "alpha": 54,
+     "answer_length": "10",
+     "answer_prop": "15",
+     "eb": 27,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "T",
+      "F": "V"
+     },
+     "length_ask": "DF",
+     "m": 4,
+     "n": 5,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 17.1,
+      "scale": 0.909
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.4835285854050355,
+       0.6655200029824928
+      ],
+      "D": [
+       0.48352858540503557,
+       0.6655200029824928
+      ],
+      "E": [
+       1.08793931716133,
+       1.4974200067106087
+      ],
+      "F": [
+       1.039084140960591,
+       0.6655200029824928
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "4",
+     "7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3b4a6745ed805412",
+     "instruction": "$WXYZ$ is a parallelogram, and $T$ is a point on $WZ$ produced with $WZ : WT = 2 : 9$. $TX$ crosses $ZY$ at $V$. $WX = 9$ units and $TX = 18$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $VX$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{VX}{TX} = \\frac{WZ}{WT}\\quad(\\text{prop theorem; }ZV \\parallel WX)",
+        "WZ = 2p,\\ WT = 9p,\\ \\text{so }ZT = 7p",
+        "\\frac{VX}{18} = \\frac{2p}{9p}",
+        "VX = \\frac{2}{9} \\times 18 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TZV\\ |||\\ \\triangle TWX$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TZV\\text{ and }\\triangle TWX:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{Z}V = T\\hat{W}X\\quad(\\text{corresp }\\angle\\text{s; }ZV \\parallel WX)",
+        "T\\hat{V}Z = T\\hat{X}W\\quad(\\text{corresp }\\angle\\text{s; }ZV \\parallel WX)",
+        "\\therefore \\triangle TZV\\ |||\\ \\triangle TWX\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $ZV$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{ZV}{WX} = \\frac{TZ}{TW}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{ZV}{9} = \\frac{7p}{9p}",
+        "ZV = \\frac{7}{9} \\times 9 = 7\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3b4a6745ed805412",
+     "instruction": "$WXYZ$ is a parallelogram, and $T$ is a point on $WZ$ produced with $WZ : WT = 2 : 9$. $TX$ crosses $ZY$ at $V$. $WX = 9$ units and $TX = 18$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $VX$.",
+       "marks": 3,
+       "memo_steps": [
+        "VX = \\frac{2}{9} \\times 18 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TZV\\ |||\\ \\triangle TWX$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TZV\\ |||\\ \\triangle TWX\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $ZV$.",
+       "marks": 3,
+       "memo_steps": [
+        "ZV = \\frac{7}{9} \\times 9 = 7\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 9,
+     "alpha": 94,
+     "answer_length": "7",
+     "answer_prop": "4",
+     "eb": 18,
+     "labels": {
+      "A": "W",
+      "B": "X",
+      "C": "Y",
+      "D": "Z",
+      "E": "T",
+      "F": "V"
+     },
+     "length_ask": "DF",
+     "m": 2,
+     "n": 7,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -17.4,
+      "scale": 0.852
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.9742102806435002,
+       0.3688101693715663
+      ],
+      "D": [
+       -0.025789719356499752,
+       0.3688101693715663
+      ],
+      "E": [
+       -0.11605373710424889,
+       1.6596457621720484
+      ],
+      "F": [
+       0.751988058421278,
+       0.3688101693715663
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "4",
+     "7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6a9422e7e6dcbf95",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 2 : 9$. $TQ$ crosses $SR$ at $U$. $PQ = 9$ units and $TQ = 18$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{UQ}{TQ} = \\frac{PS}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 2p,\\ PT = 9p,\\ \\text{so }ST = 7p",
+        "\\frac{UQ}{18} = \\frac{2p}{9p}",
+        "UQ = \\frac{2}{9} \\times 18 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{9} = \\frac{7p}{9p}",
+        "SU = \\frac{7}{9} \\times 9 = 7\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6a9422e7e6dcbf95",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 2 : 9$. $TQ$ crosses $SR$ at $U$. $PQ = 9$ units and $TQ = 18$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "UQ = \\frac{2}{9} \\times 18 = 4\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{7}{9} \\times 9 = 7\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 9,
+     "alpha": 85,
+     "answer_length": "7",
+     "answer_prop": "4",
+     "eb": 18,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 2,
+     "n": 7,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -16.4,
+      "scale": 0.853
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.0352767318743987,
+       0.4032148903948646
+      ],
+      "D": [
+       0.03527673187439862,
+       0.4032148903948646
+      ],
+      "E": [
+       0.1587452934347938,
+       1.8144670067768907
+      ],
+      "F": [
+       0.8130545096521764,
+       0.4032148903948646
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "8",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4e528d0748bce428",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 5 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 28$ units and $TQ = 28$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 5p,\\ PT = 7p,\\ \\text{so }ST = 2p",
+        "\\frac{TU}{28} = \\frac{2p}{7p}",
+        "TU = \\frac{2}{7} \\times 28 = 8\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{28} = \\frac{2p}{7p}",
+        "SU = \\frac{2}{7} \\times 28 = 8",
+        "SR = PQ = 28\\quad(\\text{opp sides of parallelogram})",
+        "UR = SR - SU = 28 - 8 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4e528d0748bce428",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : PT = 5 : 7$. $TQ$ crosses $SR$ at $U$. $PQ = 28$ units and $TQ = 28$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{2}{7} \\times 28 = 8\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $UR$.",
+       "marks": 3,
+       "memo_steps": [
+        "UR = SR - SU = 28 - 8 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 28,
+     "alpha": 54,
+     "answer_length": "20",
+     "answer_prop": "8",
+     "eb": 28,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "FC",
+     "m": 5,
+     "n": 2,
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 6.0,
+      "scale": 0.985
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.4935592897321803,
+       0.6793260830679669
+      ],
+      "D": [
+       0.4935592897321804,
+       0.6793260830679669
+      ],
+      "E": [
+       0.6909830056250525,
+       0.9510565162951536
+      ],
+      "F": [
+       0.7792735754464661,
+       0.6793260830679669
+      ]
+     },
+     "ratio_form": "AE",
+     "variant": "pps-EF-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "20",
+     "20"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "bf9c7bfd2ce521b1",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 4 : 5$. $EB$ crosses $DC$ at $F$. $AB = 36$ units and $EB = 36$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{EF}{EB} = \\frac{DE}{AE}\\quad(\\text{prop theorem; }DF \\parallel AB)",
+        "AD = 4p,\\ DE = 5p,\\ \\text{so }AE = 9p",
+        "\\frac{EF}{36} = \\frac{5p}{9p}",
+        "EF = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle EDF\\text{ and }\\triangle EAB:",
+        "\\hat{E}\\text{ is common}",
+        "E\\hat{D}F = E\\hat{A}B\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "E\\hat{F}D = E\\hat{B}A\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{DF}{AB} = \\frac{ED}{EA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{DF}{36} = \\frac{5p}{9p}",
+        "DF = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "bf9c7bfd2ce521b1",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 4 : 5$. $EB$ crosses $DC$ at $F$. $AB = 36$ units and $EB = 36$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "EF = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "DF = \\frac{5}{9} \\times 36 = 20\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 36,
+     "alpha": 52,
+     "answer_length": "20",
+     "answer_prop": "20",
+     "eb": 36,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F"
+     },
+     "length_ask": "DF",
+     "m": 4,
+     "n": 5,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -14.2,
+      "scale": 0.938
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.3369236019557031,
+       0.431242545011554
+      ],
+      "D": [
+       0.33692360195570326,
+       0.431242545011554
+      ],
+      "E": [
+       0.7580781044003323,
+       0.9702957262759966
+      ],
+      "F": [
+       0.8924791575112588,
+       0.431242545011554
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "9",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "21f544623f120317",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 3 : 2$. $EB$ crosses $DC$ at $F$. $AB = 10$ units and $EB = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{FB}{EB} = \\frac{AD}{AE}\\quad(\\text{prop theorem; }DF \\parallel AB)",
+        "AD = 3p,\\ DE = 2p,\\ \\text{so }AE = 5p",
+        "\\frac{FB}{15} = \\frac{3p}{5p}",
+        "FB = \\frac{3}{5} \\times 15 = 9\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle EDF\\text{ and }\\triangle EAB:",
+        "\\hat{E}\\text{ is common}",
+        "E\\hat{D}F = E\\hat{A}B\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "E\\hat{F}D = E\\hat{B}A\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{DF}{AB} = \\frac{ED}{EA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{DF}{10} = \\frac{2p}{5p}",
+        "DF = \\frac{2}{5} \\times 10 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "21f544623f120317",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 3 : 2$. $EB$ crosses $DC$ at $F$. $AB = 10$ units and $EB = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FB$.",
+       "marks": 3,
+       "memo_steps": [
+        "FB = \\frac{3}{5} \\times 15 = 9\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $DF$.",
+       "marks": 3,
+       "memo_steps": [
+        "DF = \\frac{2}{5} \\times 10 = 4\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 10,
+     "alpha": 110,
+     "answer_length": "4",
+     "answer_prop": "9",
+     "eb": 15,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F"
+     },
+     "length_ask": "DF",
+     "m": 3,
+     "n": 2,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 12.9,
+      "scale": 0.864
+     },
+     "prop_ask": "FB",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       0.830257159642177,
+       0.46636462099720966
+      ],
+      "D": [
+       -0.16974284035782303,
+       0.46636462099720966
+      ],
+      "E": [
+       -0.28290473392970505,
+       0.7772743683286827
+      ],
+      "F": [
+       0.230257159642177,
+       0.46636462099720966
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-FB-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "25",
+     "8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "91779878d1cf03c4",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 2 : 5$. $EB$ crosses $DC$ at $F$. $AB = 28$ units and $EB = 35$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{EF}{EB} = \\frac{DE}{AE}\\quad(\\text{prop theorem; }DF \\parallel AB)",
+        "AD = 2p,\\ DE = 5p,\\ \\text{so }AE = 7p",
+        "\\frac{EF}{35} = \\frac{5p}{7p}",
+        "EF = \\frac{5}{7} \\times 35 = 25\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle EDF\\text{ and }\\triangle EAB:",
+        "\\hat{E}\\text{ is common}",
+        "E\\hat{D}F = E\\hat{A}B\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "E\\hat{F}D = E\\hat{B}A\\quad(\\text{corresp }\\angle\\text{s; }DF \\parallel AB)",
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FC$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{DF}{AB} = \\frac{ED}{EA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{DF}{28} = \\frac{5p}{7p}",
+        "DF = \\frac{5}{7} \\times 28 = 20",
+        "DC = AB = 28\\quad(\\text{opp sides of parallelogram})",
+        "FC = DC - DF = 28 - 20 = 8\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "91779878d1cf03c4",
+     "instruction": "$ABCD$ is a parallelogram, and $E$ is a point on $AD$ produced with $AD : DE = 2 : 5$. $EB$ crosses $DC$ at $F$. $AB = 28$ units and $EB = 35$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $EF$.",
+       "marks": 3,
+       "memo_steps": [
+        "EF = \\frac{5}{7} \\times 35 = 25\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle EDF\\ |||\\ \\triangle EAB$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle EDF\\ |||\\ \\triangle EAB\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $FC$.",
+       "marks": 3,
+       "memo_steps": [
+        "FC = DC - DF = 28 - 20 = 8\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 28,
+     "alpha": 61,
+     "answer_length": "8",
+     "answer_prop": "25",
+     "eb": 35,
+     "labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F"
+     },
+     "length_ask": "FC",
+     "m": 2,
+     "n": 5,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -16.6,
+      "scale": 0.887
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.1908571885316765,
+       0.34431548254798583
+      ],
+      "D": [
+       0.19085718853167646,
+       0.34431548254798583
+      ],
+      "E": [
+       0.6680001598608676,
+       1.2051041889179503
+      ],
+      "F": [
+       0.9051429028173907,
+       0.34431548254798583
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-FC"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "3",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a45d4908bcb7cacb",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 4 : 1$. $TQ$ crosses $SR$ at $U$. $PQ = 10$ units and $TQ = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{TU}{TQ} = \\frac{ST}{PT}\\quad(\\text{prop theorem; }SU \\parallel PQ)",
+        "PS = 4p,\\ ST = 1p,\\ \\text{so }PT = 5p",
+        "\\frac{TU}{15} = \\frac{1p}{5p}",
+        "TU = \\frac{1}{5} \\times 15 = 3\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle TSU\\text{ and }\\triangle TPQ:",
+        "\\hat{T}\\text{ is common}",
+        "T\\hat{S}U = T\\hat{P}Q\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "T\\hat{U}S = T\\hat{Q}P\\quad(\\text{corresp }\\angle\\text{s; }SU \\parallel PQ)",
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{SU}{PQ} = \\frac{TS}{TP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\frac{SU}{10} = \\frac{1p}{5p}",
+        "SU = \\frac{1}{5} \\times 10 = 2\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a45d4908bcb7cacb",
+     "instruction": "$PQRS$ is a parallelogram, and $T$ is a point on $PS$ produced with $PS : ST = 4 : 1$. $TQ$ crosses $SR$ at $U$. $PQ = 10$ units and $TQ = 15$ units.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $TU$.",
+       "marks": 3,
+       "memo_steps": [
+        "TU = \\frac{1}{5} \\times 15 = 3\\text{ units}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle TSU\\ |||\\ \\triangle TPQ$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle TSU\\ |||\\ \\triangle TPQ\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the length of $SU$.",
+       "marks": 3,
+       "memo_steps": [
+        "SU = \\frac{1}{5} \\times 10 = 2\\text{ units}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "ab": 10,
+     "alpha": 69,
+     "answer_length": "2",
+     "answer_prop": "3",
+     "eb": 15,
+     "labels": {
+      "A": "P",
+      "B": "Q",
+      "C": "R",
+      "D": "S",
+      "E": "T",
+      "F": "U"
+     },
+     "length_ask": "DF",
+     "m": 4,
+     "n": 1,
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 14.7,
+      "scale": 0.851
+     },
+     "prop_ask": "EF",
+     "pts": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       1.0,
+       0.0
+      ],
+      "C": [
+       1.4393397565475112,
+       1.1445191954671583
+      ],
+      "D": [
+       0.43933975654751134,
+       1.1445191954671583
+      ],
+      "E": [
+       0.5491746956843891,
+       1.430648994333948
+      ],
+      "F": [
+       0.6393397565475114,
+       1.1445191954671583
+      ]
+     },
+     "ratio_form": "DE",
+     "variant": "pps-EF-DF"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_prop"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_length"
+     }
+    ]
+   }
+  },
   "poster_margins": {
    "0": {
     "canonicals": [

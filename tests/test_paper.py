@@ -692,6 +692,9 @@ def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
         ("8.2", 5, 1),
         ("8.3.1", 2, 2),
         ("8.3.2", 4, 1),
+        ("9.1", 3, 1),
+        ("9.2", 3, 0),
+        ("9.3", 3, 1),
     ]
     assert not [w for rs in rendered for w in rs.warnings]
 
@@ -708,11 +711,12 @@ def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
     # (mast_area_angle, 2026-11-08) to 106/59, and Q3 whole
     # (right_triangle_circumcentre, 2026-11-09) to 115/60, and Q8.2
     # (centre_cyclic_quad_in_x, 2026-11-18) to 120/61, and Q8.3
-    # (chord_through_small_circle, 2026-11-18) to 126/64.
+    # (chord_through_small_circle, 2026-11-18) to 126/64, and Q9 whole
+    # (parallelogram_produced_side, 2026-11-18) to 135/66.
     rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
-    assert sum(rs.slot.marks for rs in asked) == 126
-    assert sum(rs.auto_marks or 0 for rs in asked) == 64
+    assert sum(rs.slot.marks for rs in asked) == 135
+    assert sum(rs.auto_marks or 0 for rs in asked) == 66
 
 
 def test_draft_papers_stay_off_the_demo_site():

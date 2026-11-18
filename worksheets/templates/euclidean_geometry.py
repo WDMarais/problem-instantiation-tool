@@ -25,6 +25,7 @@ from content.problems.parallelogram_angles import (
     parallelogram_cointerior,
     parallelogram_opposite,
 )
+from content.problems.parallelogram_produced_side import parallelogram_produced_side
 from content.problems.semicircle_perp_chord import semicircle_perp_chord
 from content.problems.tangent_chord_angle_chase import (
     problem as tangent_chord_angle_chase,
@@ -2267,4 +2268,199 @@ def _chord_through_small_circle_length(v: _ChordSmallValues) -> PartText:
 CHORD_THROUGH_SMALL_CIRCLE_PARTS = (
     PartSpec("right", _chord_through_small_circle_right, default_marks=2),
     PartSpec("length", _chord_through_small_circle_length, default_marks=4),
+)
+
+
+def _unit(x: float, y: float) -> tuple[float, float]:
+    r = math.hypot(x, y)
+    return (x / r, y / r)
+
+
+def _parallelogram_produced_scene(params: dict) -> str:
+    """The parallelogram ABCD, AD produced to E, and EB crossing DC at F — at the
+    drawn positions, which hold EB : AB, AD : DE and DF : FC to the printed
+    numbers."""
+    lab, pts = params["labels"], params["pts"]
+    (dx, dy), (ex, ey) = pts["D"], pts["E"]
+    (fx, fy), (cx, cy) = pts["F"], pts["C"]
+    mid = ((dx + 1.0) / 2, dy / 2)  # the parallelogram's centre
+    fc, fe = _unit(cx - fx, cy - fy), _unit(ex - fx, ey - fy)
+    dirs = {
+        "A": (-mid[0], -mid[1]),
+        "B": (1.0 - mid[0], -mid[1]),
+        "C": (cx - mid[0], cy - mid[1]),
+        "D": (-ey, ex),  # left of AE, away from B
+        "E": (ex, ey),  # along AE produced
+        "F": (fc[0] + fe[0], fc[1] + fe[1]),  # between FC and FE
+    }
+    points = [
+        Point(role, x, y, label=lab[role], label_dir=dirs[role])
+        for role, (x, y) in pts.items()
+    ]
+    fig = GeometryFigure(
+        points=points,
+        segments=[
+            Segment("A", "B"),
+            Segment("B", "C"),
+            Segment("C", "D"),
+            Segment("A", "E"),  # AD produced
+            Segment("E", "B"),
+        ],
+        pose=Pose(**params["pose"]),
+        width=360,
+        height=320,
+        pad=30,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _ParallelogramProducedValues:
+    """The letters and numbers the stem shares with its parts."""
+
+    a: str
+    b: str
+    c: str
+    d: str
+    e: str
+    f: str
+    m: int  # AD : DE = m : n
+    n: int
+    ab: int
+    eb: int
+    ratio_form: str  # "DE": AD : DE = m : n; "AE": AD : AE = m : m + n
+    prop_ask: str  # "FB" or "EF"
+    length_ask: str  # "FC" or "DF"
+
+
+def _parallelogram_produced_values(params: dict) -> _ParallelogramProducedValues:
+    lab = params["labels"]
+    return _ParallelogramProducedValues(
+        a=lab["A"],
+        b=lab["B"],
+        c=lab["C"],
+        d=lab["D"],
+        e=lab["E"],
+        f=lab["F"],
+        m=params["m"],
+        n=params["n"],
+        ab=params["ab"],
+        eb=params["eb"],
+        ratio_form=params["ratio_form"],
+        prop_ask=params["prop_ask"],
+        length_ask=params["length_ask"],
+    )
+
+
+def _pps_given_ratio(v: _ParallelogramProducedValues) -> str:
+    if v.ratio_form == "DE":
+        return rf"{v.a}{v.d} : {v.d}{v.e} = {v.m} : {v.n}"
+    return rf"{v.a}{v.d} : {v.a}{v.e} = {v.m} : {v.m + v.n}"
+
+
+def _pps_in_p(v: _ParallelogramProducedValues) -> str:
+    """The ratio as lengths in p, the third one the sum or the difference."""
+    k = v.m + v.n
+    ad, de, ae = f"{v.a}{v.d}", f"{v.d}{v.e}", f"{v.a}{v.e}"
+    if v.ratio_form == "DE":
+        return rf"{ad} = {v.m}p,\ {de} = {v.n}p,\ \text{{so }}{ae} = {k}p"
+    return rf"{ad} = {v.m}p,\ {ae} = {k}p,\ \text{{so }}{de} = {v.n}p"
+
+
+@registers(parallelogram_produced_side)
+def template_parallelogram_produced_side(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2023 November P2 9: a parallelogram with a
+    side produced and a line from its end cutting the opposite side; a length by
+    proportion, a similarity proof, then a length from it."""
+    v = _parallelogram_produced_values(params)
+    a, b, c, d, e, f = v.a, v.b, v.c, v.d, v.e, v.f
+    return ProblemCard(
+        instruction=(
+            rf"${a}{b}{c}{d}$ is a parallelogram, and ${e}$ is a point on ${a}{d}$ "
+            rf"produced with ${_pps_given_ratio(v)}$. ${e}{b}$ crosses ${d}{c}$ at "
+            rf"${f}$. ${a}{b} = {v.ab}$ units and ${e}{b} = {v.eb}$ units."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            PARALLELOGRAM_PRODUCED_SIDE_PARTS, parallelogram_produced_side, v, detail
+        ),
+        graph_svg=_parallelogram_produced_scene(params),
+    )
+
+
+def _parallelogram_produced_side_prop(v: _ParallelogramProducedValues) -> PartText:
+    a, b, d, e, f = v.a, v.b, v.d, v.e, v.f
+    k = v.m + v.n
+    if v.prop_ask == "FB":
+        asked, top, num = f"{f}{b}", f"{a}{d}", v.m
+    else:
+        asked, top, num = f"{e}{f}", f"{d}{e}", v.n
+    return PartText(
+        rf"Calculate, with reasons, the length of ${asked}$.",
+        [
+            rf"\frac{{{asked}}}{{{e}{b}}} = \frac{{{top}}}{{{a}{e}}}\quad"
+            rf"(\text{{prop theorem; }}{d}{f} \parallel {a}{b})",
+            _pps_in_p(v),
+            rf"\frac{{{asked}}}{{{v.eb}}} = \frac{{{num}p}}{{{k}p}}",
+            rf"{asked} = \frac{{{num}}}{{{k}}} \times {v.eb} = {num * v.eb // k}"
+            r"\text{ units}",
+        ],
+    )
+
+
+def _parallelogram_produced_side_similar(
+    v: _ParallelogramProducedValues,
+) -> PartText:
+    a, b, d, e, f = v.a, v.b, v.d, v.e, v.f
+    small, big = f"{e}{d}{f}", f"{e}{a}{b}"
+    par = rf"{d}{f} \parallel {a}{b}"
+    return PartText(
+        rf"Prove that $\triangle {small}\ |||\ \triangle {big}$.",
+        [
+            rf"\text{{In }}\triangle {small}\text{{ and }}\triangle {big}:",
+            rf"\hat{{{e}}}\text{{ is common}}",
+            rf"{e}\hat{{{d}}}{f} = {e}\hat{{{a}}}{b}\quad(\text{{corresp }}"
+            rf"\angle\text{{s; }}{par})",
+            rf"{e}\hat{{{f}}}{d} = {e}\hat{{{b}}}{a}\quad(\text{{corresp }}"
+            rf"\angle\text{{s; }}{par})",
+            rf"\therefore \triangle {small}\ |||\ \triangle {big}"
+            r"\quad(\angle\angle\angle)",
+        ],
+    )
+
+
+def _parallelogram_produced_side_length(
+    v: _ParallelogramProducedValues,
+) -> PartText:
+    a, b, c, d, e, f = v.a, v.b, v.c, v.d, v.e, v.f
+    k = v.m + v.n
+    df = v.n * v.ab // k
+    steps = [
+        rf"\frac{{{d}{f}}}{{{a}{b}}} = \frac{{{e}{d}}}{{{e}{a}}}\quad"
+        r"(|||\ \triangle\text{s})",
+        rf"\frac{{{d}{f}}}{{{v.ab}}} = \frac{{{v.n}p}}{{{k}p}}",
+    ]
+    if v.length_ask == "DF":
+        steps.append(
+            rf"{d}{f} = \frac{{{v.n}}}{{{k}}} \times {v.ab} = {df}\text{{ units}}"
+        )
+        asked = f"{d}{f}"
+    else:
+        steps += [
+            rf"{d}{f} = \frac{{{v.n}}}{{{k}}} \times {v.ab} = {df}",
+            rf"{d}{c} = {a}{b} = {v.ab}\quad(\text{{opp sides of parallelogram}})",
+            rf"{f}{c} = {d}{c} - {d}{f} = {v.ab} - {df} = {v.ab - df}"
+            r"\text{ units}",
+        ]
+        asked = f"{f}{c}"
+    return PartText(rf"Calculate, with reasons, the length of ${asked}$.", steps)
+
+
+PARALLELOGRAM_PRODUCED_SIDE_PARTS = (
+    PartSpec("prop", _parallelogram_produced_side_prop, default_marks=3),
+    PartSpec("similar", _parallelogram_produced_side_similar, default_marks=3),
+    PartSpec("length", _parallelogram_produced_side_length, default_marks=3),
 )
