@@ -23,6 +23,15 @@ from .schemas import (
     ValidationMode,
 )
 
+_DEGREE_SIGNS = str.maketrans({"°": " ", "º": " "})
+
+
+def _without_degrees(text: str) -> str:
+    """``text`` with each degree sign (and the look-alike ordinal º) made a space,
+    so "40°" and "90° - x" parse. A space rather than nothing, so "4°0" stays
+    unparseable instead of becoming 40."""
+    return text.translate(_DEGREE_SIGNS)
+
 
 def _to_sympy(val: Any) -> sympy.Basic:
     if isinstance(val, sympy.Basic):
@@ -32,14 +41,15 @@ def _to_sympy(val: Any) -> sympy.Basic:
     if isinstance(val, (int, float)):
         return sympy.sympify(val)
     if isinstance(val, str):
-        if ";" in val:
+        text = val
+        if ";" in text:
             # the SA way of writing a point, (2,375; −3): the semicolon separates
             # the coordinates, so a comma is a decimal comma
-            val = val.replace(",", ".").replace(";", ",")
+            text = text.replace(",", ".").replace(";", ",")
         try:
-            return sympy.sympify(val)
+            return sympy.sympify(_without_degrees(text))
         except Exception:
-            return sympy.Symbol(val)
+            return sympy.Symbol(text)
     return sympy.sympify(val)
 
 
@@ -343,7 +353,7 @@ def _exact_rational(value: Any) -> sympy.Rational | None:
         return sympy.Rational(value.numerator, value.denominator)
     if isinstance(value, str):
         try:
-            parsed = sympy.sympify(value.strip())
+            parsed = sympy.sympify(_without_degrees(value).strip())
         except (sympy.SympifyError, SyntaxError, TypeError, ValueError):
             return None
         if isinstance(parsed, sympy.Float):
@@ -380,7 +390,7 @@ def _as_solution_set(value: Any) -> sympy.Set:
     if isinstance(value, sympy.Set):
         return value
     if isinstance(value, str):
-        parsed = sympy.sympify(value)
+        parsed = sympy.sympify(_without_degrees(value))
         if isinstance(parsed, sympy.Set):
             return parsed
         return sympy.FiniteSet(parsed)
