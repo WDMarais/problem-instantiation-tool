@@ -3003,8 +3003,25 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("length", 4, "2"),
             ),
         ),
-        # Question 9 (a proportion rider) is a gap; 9.2 and Question 10 are rider
-        # proofs with no calculate version.
+        #
+        # 9 — parallelogram_produced_side: AD produced to E, EB crossing DC at F.
+        # FB (the source's) or EF by the prop theorem, △EDF ||| △EAB, then FC
+        # (the source's) or DF from it; the ratio is printed as AD : DE (the
+        # source's) or AD : AE. Engine-graded: the two lengths (1 each); the
+        # statements, reasons and the proof by hand (7).
+        PaperSlot(
+            "9",
+            9,
+            "a parallelogram with a side produced — proportion, similar triangles, "
+            "a length",
+            problem_id="parallelogram_produced_side",
+            parts=(
+                PartPick("prop", 3, "1"),
+                PartPick("similar", 3, "2"),
+                PartPick("length", 3, "3"),
+            ),
+        ),
+        # Question 10 is rider proofs with no calculate version.
     ),
 )
 
