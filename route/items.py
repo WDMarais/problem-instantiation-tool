@@ -161,9 +161,14 @@ BOOKKEEPING = frozenset({"hyperbola.intersect", "hyperbola.write_f"})
 _ENGINE = Engine(InMemoryRegistry({f.problem.id: f.problem for f in _FAMILIES}))
 
 
+def params_at(family: Family, seed: int) -> dict:
+    """The family's params at a seed, drawn as the paper draws them."""
+    return _ENGINE.instantiate(family.problem.id, seed=seed).params
+
+
 def draw(family: Family, seed: int) -> ProblemModel:
-    """The family's model at a seed, drawn as the paper draws it."""
-    return family.model(_ENGINE.instantiate(family.problem.id, seed=seed).params)
+    """The family's model at a seed."""
+    return family.model(params_at(family, seed))
 
 
 def _asks(family: Family) -> tuple[str, ...]:
