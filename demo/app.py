@@ -50,7 +50,6 @@ from content.sheet import CollapsedEx
 from demo.api import router as api_router
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
-from route.page import RouteDayError, render_route_html
 from worksheets.entry import FORMS as ENTRY_FORMS
 from worksheets.entry import EntryActionError, render_entry_html
 from worksheets.paper import (
@@ -422,6 +421,9 @@ async def route_day(
     """One day of a simulated student's route (a draft: the SRS prototype)."""
     if not DRAFTS:
         raise HTTPException(404, "no route page")
+    # imported here, so a draft can't stop the live site from starting
+    from route.page import RouteDayError, render_route_html
+
     try:
         page = await run_in_threadpool(GUARD.run, render_route_html, student, day)
     except RouteDayError as e:
