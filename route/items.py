@@ -32,6 +32,7 @@ from content.problems import (
     right_triangle_circumcentre,
     statistics_one_var,
 )
+from content.scope_predicates import PREDICATES
 from content.steps import hyperbola, lines, parabola
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.exceptions import ProblemEngineError
@@ -43,6 +44,11 @@ from problem_instantiation_tool.schemas import Problem
 class AmbiguousSkillError(ProblemEngineError):
     """An op's function sits in more than one catalogue under its name, so which
     skill it is would be a guess."""
+
+
+class NoSeedInScopeError(ProblemEngineError):
+    """Every seed tried for an item drew out of scope, so the route has nothing
+    well-posed to serve for it."""
 
 
 class UnknownItemError(ProblemEngineError):
@@ -220,5 +226,13 @@ def item(key: str) -> Item:
 
 def fresh_seed(student: str, key: str, day: int) -> int:
     """A seed for this student, item and day: deterministic, and different from
-    day to day, so a review is new numbers, not a repeat."""
-    return random.Random(f"{student}|{key}|{day}").randrange(1, 10_000)
+    day to day, so a review is new numbers, not a repeat. Never a draw the
+    problem's F1 predicate puts out of scope."""
+    pid = item(key).problem_id
+    predicate = PREDICATES.get(pid)
+    rng = random.Random(f"{student}|{key}|{day}")
+    for _ in range(50):
+        seed = rng.randrange(1, 10_000)
+        if predicate is None or not predicate(_ENGINE.instantiate(pid, seed=seed)):
+            return seed
+    raise NoSeedInScopeError(f"{key}: 50 seeds drawn, none in scope")
