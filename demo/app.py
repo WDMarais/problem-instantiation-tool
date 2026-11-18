@@ -413,6 +413,24 @@ async def entry(problem_id: str, request: Request, seed: Seed = None) -> Respons
     return HTMLResponse(_linked_fonts(page))
 
 
+@app.get("/srs/simulated")
+async def srs_simulated(
+    student: Annotated[str, Query(max_length=40)] = "sim-1",
+    day: Annotated[int, Query()] = 0,
+) -> Response:
+    """One day of a simulated student's route (a draft: the SRS prototype)."""
+    if not DRAFTS:
+        raise HTTPException(404, "no simulated route page")
+    # imported here, so a draft can't stop the live site from starting
+    from srs.page import RouteDayError, render_route_html
+
+    try:
+        page = await run_in_threadpool(GUARD.run, render_route_html, student, day)
+    except RouteDayError as e:
+        raise HTTPException(400, str(e)) from e
+    return HTMLResponse(_linked_fonts(page))
+
+
 def _with_self_marking(page: str, doc: str, seed: int) -> str:
     """Let a student mark their own paper against the memo on the page.
 
