@@ -9,6 +9,14 @@ a redirect to another name drops the `Authorization` header.
 
 ## Look at, on the phone
 
+- **Depreciation to zero** (237dbd1, not yet deployed): November 2023 Paper 1's memo
+  for 6.2.1 shows 100/r as a step and rounds up only when the years come out as a
+  fraction. Its served links moved on purpose (pins accepted in the same commit).
+- **Draft simulated route** (08c2318, not yet deployed): `/srs/simulated` opens a
+  day of a simulated student's route; it isn't linked from any menu.
+- **The two November P2s stay drafts**: the menu still doesn't list them. Moving
+  them to served is a separate decision.
+
 - **Landing page**: `https://chunkingtools.com/` is the front page, What's new at the
   bottom; every link into the tool opens on `beta.`. Paste `chunkingtools.com` into
   WhatsApp: the card shows. (The redirects from `www.`, `http://` and `demo.` were
@@ -61,6 +69,14 @@ a redirect to another name drops the `Authorization` header.
   `/home` (top bar and under Open the papers), and from the self-marking box on a memo.
 
 ## Check on the box
+
+- **New dependency `fsrs`** (not yet deployed): `box.py update` runs `uv sync
+  --frozen`, which installs it from uv.lock; afterwards
+  `ssh pit 'cd ~/problem-instantiation-tool && .venv/bin/python -c "from importlib.metadata import version; print(version(\"fsrs\"))"'`
+  prints 6.3.3.
+- **Grading fixes** (6f901ca, a3e6c2e, f0f711f, eefeb72, 2656f8f; not yet deployed):
+  through the API, "40°" scores like "40", "(2,375; -3)" reads as a point, 0,00 no
+  longer scores for a nonzero answer, and {5; 8} for {5; -8} scores 1 of 2.
 
 - **Sandbox** (pit-demo.service): `ssh pit 'systemd-analyze security pit-demo | tail -1'`
   scores lower (better) than the ~9.6 "UNSAFE" of an unsandboxed unit.
