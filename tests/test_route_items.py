@@ -81,6 +81,26 @@ def test_lines_skills_are_shared_across_families():
 
 
 def test_fresh_seeds_are_fixed_per_day_and_change_across_days():
-    a = fresh_seed("s", "k", 1)
-    assert a == fresh_seed("s", "k", 1)
-    assert len({fresh_seed("s", "k", d) for d in range(10)}) > 1
+    a = fresh_seed("s", "arith_seq_find_term/term", 1)
+    assert a == fresh_seed("s", "arith_seq_find_term/term", 1)
+    assert len({fresh_seed("s", "arith_seq_find_term/term", d) for d in range(10)}) > 1
+
+
+def test_a_fresh_seed_skips_draws_out_of_scope(monkeypatch):
+    calls = []
+
+    def reject_first(instance):
+        calls.append(instance)
+        return ["out of scope"] if len(calls) == 1 else []
+
+    monkeypatch.setitem(items.PREDICATES, "arith_seq_find_n", reject_first)
+    key = "arith_seq_find_n/which_term"
+    seed = fresh_seed("s", key, 1)
+    monkeypatch.setitem(items.PREDICATES, "arith_seq_find_n", lambda i: [])
+    assert seed != fresh_seed("s", key, 1)
+
+
+def test_no_seed_in_scope_is_loud(monkeypatch):
+    monkeypatch.setitem(items.PREDICATES, "arith_seq_find_n", lambda i: ["no"])
+    with pytest.raises(items.NoSeedInScopeError):
+        fresh_seed("s", "arith_seq_find_n/which_term", 1)
