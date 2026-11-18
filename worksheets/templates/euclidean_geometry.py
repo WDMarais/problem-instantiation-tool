@@ -20,6 +20,13 @@ from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
 from content.problems.diameter_chord_proportion import diameter_chord_proportion
+from content.problems.isosceles_cyclic_two_tangents import (
+    NUMBERED as ISOSCELES_TANGENTS_NUMBERED,
+)
+from content.problems.isosceles_cyclic_two_tangents import (
+    ROLES as ISOSCELES_TANGENTS_ROLES,
+)
+from content.problems.isosceles_cyclic_two_tangents import isosceles_cyclic_two_tangents
 from content.problems.parallelogram_angles import (
     parallelogram_alternate,
     parallelogram_cointerior,
@@ -2463,4 +2470,171 @@ PARALLELOGRAM_PRODUCED_SIDE_PARTS = (
     PartSpec("prop", _parallelogram_produced_side_prop, default_marks=3),
     PartSpec("similar", _parallelogram_produced_side_similar, default_marks=3),
     PartSpec("length", _parallelogram_produced_side_length, default_marks=3),
+)
+
+
+def _isosceles_tangents_scene(params: dict) -> str:
+    """The circle with the cyclic quad PQRS (PQ = PR), the tangents at P and R
+    meeting at A (each drawn a little past its point of contact), QS produced to A,
+    RS produced to B, PS produced to C, and PR. The angles are numbered at S, R, P
+    and A."""
+    lab, at = params["labels"], params["pts"]
+
+    def _past(role: str) -> tuple[float, float]:
+        (x, y), (ax, ay) = at[role], at["A"]
+        run = math.dist((x, y), (ax, ay))
+        return (x + 0.3 * (x - ax) / run, y + 0.3 * (y - ay) / run)
+
+    (mx, my) = at["M"]
+    to_q = _unit(at["Q"][0] - mx, at["Q"][1] - my)
+    to_r = _unit(at["R"][0] - mx, at["R"][1] - my)
+    dirs = {role: at[role] for role in ("P", "Q", "R", "A", "B", "C")}
+    dirs["M"] = (to_q[0] + to_r[0], to_q[1] + to_r[1])  # between MQ and MR
+    # Ŝ₁–Ŝ₃ fill the half-turn from SA round to SQ; the letter goes in Q̂SR
+    (sx, sy) = at["S"]
+    sq = _unit(at["Q"][0] - sx, at["Q"][1] - sy)
+    sr = _unit(at["R"][0] - sx, at["R"][1] - sy)
+    dirs["S"] = (sq[0] + sr[0], sq[1] + sr[1])
+    pts = {
+        role: Point(role, x, y, label=lab[role], label_dir=dirs[role])
+        for role, (x, y) in at.items()
+    }
+    angles = [
+        Angle(v, r1, r2, label=num, arcs=0, radius=_number_radius(pts, v, r1, r2))
+        for v, num, r1, r2 in ISOSCELES_TANGENTS_NUMBERED
+    ]
+    fig = GeometryFigure(
+        points=[
+            Point("O", 0.0, 0.0, dot=False, label=""),
+            Point("TP", *_past("P"), dot=False, label=""),
+            Point("TR", *_past("R"), dot=False, label=""),
+            *pts.values(),
+        ],
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("A", "TP"),  # the tangent at P, through B
+            Segment("A", "TR"),  # the tangent at R, through C
+            Segment("P", "Q"),
+            Segment("Q", "R"),
+            Segment("R", "B"),  # RS produced
+            Segment("P", "C"),  # PS produced
+            Segment("Q", "A"),  # QS produced, through M
+            Segment("P", "R"),
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=420,
+        height=340,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _IsoscelesTangentsValues:
+    """The letters the stem shares with its parts."""
+
+    p: str
+    q: str
+    r: str
+    s: str
+    a: str
+    b: str
+    c: str
+    m: str
+
+
+def _isosceles_tangents_values(params: dict) -> _IsoscelesTangentsValues:
+    lab = params["labels"]
+    return _IsoscelesTangentsValues(*(lab[k] for k in ISOSCELES_TANGENTS_ROLES))
+
+
+@registers(isosceles_cyclic_two_tangents)
+def template_isosceles_cyclic_two_tangents(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2023 November P2 10: an isosceles cyclic
+    quad, the tangents at two of its vertices meeting on a diagonal produced; three
+    riders."""
+    v = _isosceles_tangents_values(params)
+    p, q, r, s, a, b, c, m = v.p, v.q, v.r, v.s, v.a, v.b, v.c, v.m
+    return ProblemCard(
+        instruction=(
+            rf"${p}{q}{r}{s}$ is a cyclic quadrilateral with ${p}{q} = {p}{r}$. "
+            rf"The tangents to the circle at ${p}$ and ${r}$ meet at ${a}$, a point "
+            rf"on ${q}{s}$ produced. ${r}{s}$ produced meets ${a}{p}$ at ${b}$, "
+            rf"${p}{s}$ produced meets ${a}{r}$ at ${c}$, and ${p}{r}$ cuts "
+            rf"${q}{s}$ at ${m}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            ISOSCELES_CYCLIC_TWO_TANGENTS_PARTS,
+            isosceles_cyclic_two_tangents,
+            v,
+            detail,
+        ),
+        graph_svg=_isosceles_tangents_scene(params),
+    )
+
+
+def _isosceles_tangents_equal(v: _IsoscelesTangentsValues) -> PartText:
+    p, q, r, s = v.p, v.q, v.r, v.s
+    s2, s3, r3 = _hat(s, "2"), _hat(s, "3"), _hat(r, "3")
+    pqr = rf"{p}\hat{{{q}}}{r}"
+    return PartText(
+        rf"Prove that ${s2} = {s3}$.",
+        [
+            rf"{s2} = {pqr}\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
+            rf"{r3} = {pqr}\quad(\angle\text{{s opp equal sides; }}{p}{q} = {p}{r})",
+            rf"\therefore {s2} = {r3}",
+            rf"{s3} = {r3}\quad(\angle\text{{s in the same segment}})",
+            rf"\therefore {s2} = {s3}",
+        ],
+    )
+
+
+def _isosceles_tangents_cyclic(v: _IsoscelesTangentsValues) -> PartText:
+    p, q, r, s, c, m = v.p, v.q, v.r, v.s, v.c, v.m
+    r12 = rf"{_hat(r, '1')} + {_hat(r, '2')}"
+    s3 = _hat(s, "3")
+    pqr = rf"{p}\hat{{{q}}}{r}"
+    return PartText(
+        rf"Prove that ${s}{m}{r}{c}$ is a cyclic quadrilateral.",
+        [
+            rf"{r12} = {pqr}\quad(\text{{tan-chord theorem}})",
+            rf"{s3} = {pqr}\quad(\text{{proved in the first part}})",
+            rf"\therefore {s3} = {r12}",
+            rf"\therefore {s}{m}{r}{c}\text{{ is a cyclic quad}}\quad"
+            r"(\text{converse ext }\angle\text{ of cyclic quad})",
+        ],
+    )
+
+
+def _isosceles_tangents_tangent(v: _IsoscelesTangentsValues) -> PartText:
+    p, r, s, a = v.p, v.r, v.s, v.a
+    s2, s3 = _hat(s, "2"), _hat(s, "3")
+    p1, p2, r2, a1 = _hat(p, "1"), _hat(p, "2"), _hat(r, "2"), _hat(a, "1")
+    return PartText(
+        rf"Prove that ${r}{p}$ is a tangent at ${p}$ to the circle through ${p}$, "
+        rf"${s}$ and ${a}$.",
+        [
+            rf"{s2} = {r2} + {p2}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
+            rf"{p}{s}{r})",
+            rf"{s3} = {p1} + {a1}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
+            rf"{p}{s}{a})",
+            rf"{s2} = {s3}\quad(\text{{proved in the first part}})",
+            rf"\therefore {r2} + {p2} = {p1} + {a1}",
+            rf"{p1} = {r2}\quad(\text{{tan-chord theorem}})",
+            rf"\therefore {p2} = {a1}",
+            rf"\therefore {r}{p}\text{{ is a tangent to circle }}{p}{s}{a}"
+            rf"\text{{ at }}{p}\quad(\text{{converse tan-chord theorem}})",
+        ],
+    )
+
+
+ISOSCELES_CYCLIC_TWO_TANGENTS_PARTS = (
+    PartSpec("equal", _isosceles_tangents_equal, default_marks=5),
+    PartSpec("cyclic", _isosceles_tangents_cyclic, default_marks=4),
+    PartSpec("tangent", _isosceles_tangents_tangent, default_marks=6),
 )
