@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from content.problems.centre_cyclic_quad_in_x import centre_cyclic_quad_in_x
+from content.problems.chord_through_small_circle import chord_through_small_circle
 from content.problems.circle_geometry_angle_chase import (
     problem as circle_geometry_angle_chase,
 )
@@ -2123,3 +2124,147 @@ def template_centre_cyclic_quad_in_x(params: dict, **_) -> ProblemCard:
         ],
         graph_svg=_centre_cyclic_quad_scene(params),
     )
+
+
+def _chord_small_circle_scene(params: dict) -> str:
+    """The two circles: the larger the unit circle about O, the smaller on the
+    radius OB as diameter (its centre the midpoint of OB, not drawn), the chord AB,
+    OM, and the right angle at M."""
+    lab, pts = params["labels"], params["pts"]
+    (ax, ay), (mx, my) = pts["A"], pts["M"]
+    points = [
+        Point("O", 0.0, 0.0, label=lab["O"], label_dir=(-mx, -my)),
+        Point("B", 1.0, 0.0, label=lab["B"], label_dir=(1.0, 0.0)),
+        Point("A", ax, ay, label=lab["A"], label_dir=(ax, ay)),
+        # M's label along OM produced: across the chord from O and the right angle
+        Point("M", mx, my, label=lab["M"], label_dir=(mx, my)),
+        Point("C", 0.5, 0.0, dot=False, label=""),
+    ]
+    fig = GeometryFigure(
+        points=points,
+        circles=[EuclidCircle("O", 1.0), EuclidCircle("C", 0.5)],
+        segments=[Segment("A", "B"), Segment("O", "B"), Segment("O", "M")],
+        angles=[Angle("M", "O", "B", right=True)],
+        pose=Pose(**params["pose"]),
+        width=320,
+        height=300,
+        pad=30,
+    )
+    return render_figure(fig)
+
+
+def _surd_tex(n: int) -> str:
+    """√n in simplest form: ``6``, ``\\sqrt{7}`` or ``5\\sqrt{3}``."""
+    out = 1
+    for f in range(math.isqrt(n), 1, -1):
+        if n % (f * f) == 0:
+            out = f
+            break
+    rest = n // (out * out)
+    if rest == 1:
+        return str(out)
+    return rf"\sqrt{{{rest}}}" if out == 1 else rf"{out}\sqrt{{{rest}}}"
+
+
+@dataclass(frozen=True)
+class _ChordSmallValues:
+    """The letters and numbers the stem shares with its parts."""
+
+    a: str
+    b: str
+    m: str
+    o: str
+    mode: str  # "OB": OM given, OB asked; "OM": OB given, OM asked
+    ob: int
+    om: int
+    ab_sq: int  # AB²
+
+
+def _chord_small_values(params: dict) -> _ChordSmallValues:
+    lab = params["labels"]
+    return _ChordSmallValues(
+        a=lab["A"],
+        b=lab["B"],
+        m=lab["M"],
+        o=lab["O"],
+        mode=params["mode"],
+        ob=params["R"],
+        om=params["a"],
+        ab_sq=params["ab_sq"],
+    )
+
+
+@registers(chord_through_small_circle)
+def template_chord_through_small_circle(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2023 November P2 8.3: the right angle in the
+    smaller circle's semicircle, then a length by the bisected chord and
+    Pythagoras."""
+    v = _chord_small_values(params)
+    return ProblemCard(
+        instruction=(
+            rf"The larger circle has centre ${v.o}$, and ${v.o}{v.b}$ is a diameter "
+            rf"of the smaller circle. ${v.a}{v.b}$ is a chord of the larger circle, "
+            rf"and it cuts the smaller circle again at ${v.m}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CHORD_THROUGH_SMALL_CIRCLE_PARTS, chord_through_small_circle, v, detail
+        ),
+        graph_svg=_chord_small_circle_scene(params),
+    )
+
+
+def _chord_through_small_circle_right(v: _ChordSmallValues) -> PartText:
+    angle = rf"{v.o}\hat{{{v.m}}}{v.b}"
+    return PartText(
+        f"Write down the size of ${angle}$, with a reason.",
+        [
+            rf"{angle} = 90^\circ\quad(\angle\text{{ in semi-circle; }}{v.o}{v.b}"
+            r"\text{ a diameter})"
+        ],
+    )
+
+
+def _chord_through_small_circle_length(v: _ChordSmallValues) -> PartText:
+    ab, mb, om, ob = f"{v.a}{v.b}", f"{v.m}{v.b}", f"{v.o}{v.m}", f"{v.o}{v.b}"
+    mb_sq = v.ab_sq // 4
+    whole_ab = math.isqrt(v.ab_sq) ** 2 == v.ab_sq
+    printed_ab = str(math.isqrt(v.ab_sq)) if whole_ab else rf"\sqrt{{{v.ab_sq}}}"
+    mb_val = _surd_tex(mb_sq)
+    mb_term = mb_val if math.isqrt(mb_sq) ** 2 == mb_sq else f"({mb_val})"
+    if v.mode == "OB":
+        given, asked = rf"{om} = {v.om}", ob
+        last = [
+            rf"{ob}^2 = {om}^2 + {mb}^2\quad(\text{{Pythagoras}})",
+            rf"{ob}^2 = {v.om}^2 + {mb_term}^2 = {v.om * v.om} + {mb_sq} "
+            rf"= {v.ob * v.ob}",
+            rf"{ob} = {v.ob}\text{{ units}}",
+        ]
+    else:
+        given, asked = rf"{ob} = {v.ob}", om
+        last = [
+            rf"{om}^2 = {ob}^2 - {mb}^2\quad(\text{{Pythagoras}})",
+            rf"{om}^2 = {v.ob}^2 - {mb_term}^2 = {v.ob * v.ob} - {mb_sq} "
+            rf"= {v.om * v.om}",
+            rf"{om} = {v.om}\text{{ units}}",
+        ]
+    steps = [] if whole_ab else [rf"{ab} = {printed_ab} = {_surd_tex(v.ab_sq)}"]
+    return PartText(
+        rf"Given that ${ab} = {printed_ab}$ units and ${given}$ units, calculate, "
+        rf"with reasons, the length of ${asked}$.",
+        [
+            *steps,
+            rf"{mb} = \tfrac{{1}}{{2}}{ab} = {mb_val}\quad(\text{{line from centre }}"
+            r"\perp\text{ chord bisects chord})",
+            *last,
+        ],
+    )
+
+
+CHORD_THROUGH_SMALL_CIRCLE_PARTS = (
+    PartSpec("right", _chord_through_small_circle_right, default_marks=2),
+    PartSpec("length", _chord_through_small_circle_length, default_marks=4),
+)
