@@ -41,11 +41,13 @@ def test_a_day_out_of_range_is_loud(day):
 
 def test_the_route_is_not_served_without_the_drafts():
     assert not app_module.DRAFTS
-    assert client.get("/route?day=0").status_code == 404
+    assert client.get("/srs/simulated?day=0").status_code == 404
 
 
 @needs_deno
 def test_with_the_drafts_the_route_is_served(monkeypatch):
     monkeypatch.setattr(app_module, "DRAFTS", True)
-    assert client.get("/route?student=t&day=1").status_code == 200
-    assert client.get(f"/route?day={MAX_DAY + 1}").status_code == 400
+    page = client.get("/srs/simulated?student=t&day=1")
+    assert page.status_code == 200
+    assert 'href="/srs/simulated?student=t&amp;day=2"' in page.text
+    assert client.get(f"/srs/simulated?day={MAX_DAY + 1}").status_code == 400

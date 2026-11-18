@@ -1,6 +1,7 @@
 """
-A draft page: one day of a simulated student's route (``/route``, served only with
-PIT_DRAFTS=1, like ``/entry``).
+A draft page: one day of a simulated student's route (``/srs/simulated``, served
+only with PIT_DRAFTS=1, like ``/entry``). ``/route`` is left for a real student's
+day, once marks are stored.
 
 Each item shows what the student would be given: the stem, the parts the attempt
 works through (an attempt at A on a compound works M first), with the memo folded
@@ -111,7 +112,7 @@ def render_route_html(student: str, day: int) -> str:
     known = len(fold(ledger))
     q = html.escape(student, quote=True)
     nav = "".join(
-        f'<a href="/route?student={q}&amp;day={d}">{label}</a>'
+        f'<a href="/srs/simulated?student={q}&amp;day={d}">{label}</a>'
         for d, label in ((day - 1, "← day before"), (day + 1, "day after →"))
         if 0 <= d <= MAX_DAY
     )
