@@ -413,14 +413,14 @@ async def entry(problem_id: str, request: Request, seed: Seed = None) -> Respons
     return HTMLResponse(_linked_fonts(page))
 
 
-@app.get("/route")
-async def route_day(
+@app.get("/srs/simulated")
+async def srs_simulated(
     student: Annotated[str, Query(max_length=40)] = "sim-1",
     day: Annotated[int, Query()] = 0,
 ) -> Response:
     """One day of a simulated student's route (a draft: the SRS prototype)."""
     if not DRAFTS:
-        raise HTTPException(404, "no route page")
+        raise HTTPException(404, "no simulated route page")
     # imported here, so a draft can't stop the live site from starting
     from srs.page import RouteDayError, render_route_html
 
