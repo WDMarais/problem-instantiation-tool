@@ -4,7 +4,7 @@ Evidence: what one attempt at a problem says about each skill it exercised.
 A skill is a qualified op, ``"hyperbola.solve_zero"``: the op catalogue (the kind of
 object) and the op. The op name alone is not enough, since catalogues reuse names
 for different maths (``solve_zero`` on a hyperbola and on a parabola). Which skill
-each op of a problem is, is the caller's mapping (``route.items`` derives it).
+each op of a problem is, is the caller's mapping (``srs.items`` derives it).
 
 Two sources:
 

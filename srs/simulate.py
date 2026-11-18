@@ -12,7 +12,7 @@ a wrong one is follow-through), a move done wrong is that value knocked off. The
 result is a ``submitted`` dict, and ``check`` marks it, so the route sees exactly
 the evidence real typed answers would give.
 
-``uv run python -m route.simulate [--days 7] [--student NAME]`` prints the run.
+``uv run python -m srs.simulate [--days 7] [--student NAME]`` prints the run.
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ import sympy
 from problem_instantiation_tool.evidence import Evidence, from_check
 from problem_instantiation_tool.exceptions import ProblemEngineError
 from problem_instantiation_tool.model import check, givens_of, run_move, same
-from route.items import attempt_asks, draw, fresh_seed, item, qualify
-from route.schedule import DayConfig, Route, fold, plan_day
+from srs.items import attempt_asks, draw, fresh_seed, item, qualify
+from srs.schedule import DayConfig, Route, fold, plan_day
 
 
 class CannotPerturbError(ProblemEngineError):

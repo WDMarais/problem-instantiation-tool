@@ -6,10 +6,10 @@ import pytest
 import sympy
 
 from problem_instantiation_tool.model import same
-from route import simulate
-from route.items import item_skills
-from route.schedule import DayConfig
-from route.simulate import Student, attempt, report, run, wrong
+from srs import simulate
+from srs.items import item_skills
+from srs.schedule import DayConfig
+from srs.simulate import Student, attempt, report, run, wrong
 
 
 @pytest.mark.parametrize(

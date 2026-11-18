@@ -422,7 +422,7 @@ async def route_day(
     if not DRAFTS:
         raise HTTPException(404, "no route page")
     # imported here, so a draft can't stop the live site from starting
-    from route.page import RouteDayError, render_route_html
+    from srs.page import RouteDayError, render_route_html
 
     try:
         page = await run_in_threadpool(GUARD.run, render_route_html, student, day)
