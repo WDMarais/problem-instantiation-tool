@@ -3021,7 +3021,23 @@ _NOV2023_P2 = PaperSpec(
                 PartPick("length", 3, "3"),
             ),
         ),
-        # Question 10 is rider proofs with no calculate version.
+        #
+        # 10 — isosceles_cyclic_two_tangents: PQRS cyclic with PQ = PR, the
+        # tangents at P and R meeting at A on QS produced. Prove Ŝ₂ = Ŝ₃ (our
+        # numbering; the source's Ŝ₃ = Ŝ₄), SMRC cyclic, and RP tangent to the
+        # circle PSA. One shape setting (t), the letters and the pose vary.
+        # All 15 marks by hand.
+        PaperSlot(
+            "10",
+            15,
+            "an isosceles cyclic quad and two tangents — three riders",
+            problem_id="isosceles_cyclic_two_tangents",
+            parts=(
+                PartPick("equal", 5, "1"),
+                PartPick("cyclic", 4, "2"),
+                PartPick("tangent", 6, "3"),
+            ),
+        ),
     ),
 )
 

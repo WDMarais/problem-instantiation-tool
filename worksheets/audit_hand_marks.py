@@ -280,6 +280,17 @@ _REVIEWED: dict[str, Verdict] = {
         work="substitute y_D into the circle for p = ±…, then reject one root by "
         "D's quadrant",
     ),
+    "2023_nov_p2 10.1": Verdict(
+        hollow=False,
+        work="a rider proof: Ŝ₂ by the ext ∠ of the cyclic quad, R̂₃ by the "
+        "isosceles triangle, Ŝ₃ in the same segment; each line a statement with "
+        "its reason, which is what the marks pay for",
+    ),
+    "2023_nov_p2 10.2": Verdict(
+        hollow=False,
+        work="a rider proof: R̂₁ + R̂₂ by the tan-chord theorem, Ŝ₃ from 10.1, then "
+        "the converse of the ext ∠ of a cyclic quad; statements with reasons",
+    ),
 }
 
 
