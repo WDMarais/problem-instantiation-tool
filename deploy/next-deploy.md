@@ -1,6 +1,6 @@
 # Next deploy: what to check
 
-What still needs a look now that it is live (deployed 2026-11-16, fd92477); lines
+What still needs a look now that it is live (deployed 2026-11-19, dae09e0); lines
 marked "not yet deployed" wait for the next deploy. Delete the lines as they are
 checked, and the file when it's empty.
 
@@ -9,10 +9,10 @@ a redirect to another name drops the `Authorization` header.
 
 ## Look at, on the phone
 
-- **Depreciation to zero** (237dbd1, not yet deployed): November 2023 Paper 1's memo
+- **Depreciation to zero** (237dbd1): November 2023 Paper 1's memo
   for 6.2.1 shows 100/r as a step and rounds up only when the years come out as a
   fraction. Its served links moved on purpose (pins accepted in the same commit).
-- **Draft simulated route** (08c2318, not yet deployed): `/srs/simulated` opens a
+- **Draft simulated route** (08c2318): `/srs/simulated` opens a
   day of a simulated student's route; it isn't linked from any menu.
 - **The two November P2s stay drafts**: the menu still doesn't list them. Moving
   them to served is a separate decision.
@@ -70,11 +70,7 @@ a redirect to another name drops the `Authorization` header.
 
 ## Check on the box
 
-- **New dependency `fsrs`** (not yet deployed): `box.py update` runs `uv sync
-  --frozen`, which installs it from uv.lock; afterwards
-  `ssh pit 'cd ~/problem-instantiation-tool && .venv/bin/python -c "from importlib.metadata import version; print(version(\"fsrs\"))"'`
-  prints 6.3.3.
-- **Grading fixes** (6f901ca, a3e6c2e, f0f711f, eefeb72, 2656f8f; not yet deployed):
+- **Grading fixes** (6f901ca, a3e6c2e, f0f711f, eefeb72, 2656f8f):
   through the API, "40°" scores like "40", "(2,375; -3)" reads as a point, 0,00 no
   longer scores for a nonzero answer, and {5; 8} for {5; -8} scores 1 of 2.
 
