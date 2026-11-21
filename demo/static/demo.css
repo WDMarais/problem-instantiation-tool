@@ -35,6 +35,9 @@ body {
 .guide ol { margin: 6px 0 4px 1.4em; }
 .guide li + li { margin-top: 3px; }
 .guide p { font-size: 13px; }
+.news ul { margin: 6px 0 4px; padding: 0; list-style: none; }
+.news li + li { margin-top: 6px; }
+.news time { color: var(--muted, #666); margin-right: 0.5em; }
 .masthead .contact { font: 13px var(--ui); }
 .masthead a { color: var(--accent); }
 

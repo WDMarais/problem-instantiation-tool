@@ -23,6 +23,10 @@ a redirect to another name drops the `Authorization` header.
   the equiangular theorem with its construction at A, B or C): flick through a few
   seeds and check each figure matches its memo.
 
+- **What's new in the tool** (not yet deployed): on `beta.`, the header has a
+  "What's new" fold-out under "How to use this" with the newest three entries;
+  "All updates →" opens the landing page's full list. Fits the phone's width.
+
 - **Landing page**: `https://chunkingtools.com/` is the front page, What's new at the
   bottom; every link into the tool opens on `beta.`. Paste `chunkingtools.com` into
   WhatsApp: the card shows. (The redirects from `www.`, `http://` and `demo.` were
