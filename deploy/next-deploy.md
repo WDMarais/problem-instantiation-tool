@@ -14,8 +14,14 @@ a redirect to another name drops the `Authorization` header.
   fraction. Its served links moved on purpose (pins accepted in the same commit).
 - **Draft simulated route** (08c2318): `/srs/simulated` opens a
   day of a simulated student's route; it isn't linked from any menu.
-- **The two November P2s stay drafts**: the menu still doesn't list them. Moving
-  them to served is a separate decision.
+- **November P2s** (not yet deployed): the menu lists November 2024 and 2023
+  Paper 2, each after its Paper 1, with no "Draft" label; both open with memos and
+  self-marking, and What's new on the landing page names them. In Hand out a
+  class, a printed set starts each student on a fresh sheet: 2024 P2 is 23 + 7
+  pages (its memo starts Q10 and Q11 on fresh pages), 2023 P2 24 + 6. 2024 P2's
+  10.1 rotates five proofs by seed (the proportionality theorem in two ratio forms,
+  the equiangular theorem with its construction at A, B or C): flick through a few
+  seeds and check each figure matches its memo.
 
 - **Landing page**: `https://chunkingtools.com/` is the front page, What's new at the
   bottom; every link into the tool opens on `beta.`. Paste `chunkingtools.com` into

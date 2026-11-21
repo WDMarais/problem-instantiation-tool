@@ -207,6 +207,10 @@ class PaperSlot:
                 )
 
 
+class UnknownMemoBreak(ValueError):
+    """A PaperSpec's memo_page_breaks names a question the paper does not have."""
+
+
 @dataclass(frozen=True)
 class PaperSpec:
     """An ordered manifest mirroring a real paper's skeleton."""
@@ -215,6 +219,20 @@ class PaperSpec:
     source: str  # citation, provenance only, e.g. "2025 May/June P1"
     slots: tuple[PaperSlot, ...]
     disclaimer: str = _DISCLAIMER
+    # Questions whose memo starts a fresh printed page. A class print pads every
+    # copy from one page count (PRINTED_PAGES), so a memo whose length straddles a
+    # page boundary across seeds needs a break that fixes where its last pages
+    # start. Named by question ("11"), not part.
+    memo_page_breaks: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        heads = {s.number.split(".")[0] for s in self.slots}
+        unknown = [q for q in self.memo_page_breaks if q not in heads]
+        if unknown:
+            raise UnknownMemoBreak(
+                f"{self.source}: memo_page_breaks names {unknown}, "
+                "which are not questions of this paper"
+            )
 
     @property
     def total_marks(self) -> int:
@@ -594,6 +612,7 @@ body.tabbed .qsection.active { display: block; }
     .qsection { margin-bottom: 0; break-before: page; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
+    .memo-row.memo-break { break-before: page; }
     @page { size: A4; margin: 18mm 16mm; }
 }
 """
@@ -718,7 +737,7 @@ def _slot_html(rs: RenderedSlot) -> str:
     )
 
 
-def _memo_row_html(rs: RenderedSlot) -> str:
+def _memo_row_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
     steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
     if rs.memo_svg:
         steps += f'<div class="memo-figure">{rs.memo_svg}</div>'
@@ -735,7 +754,7 @@ def _memo_row_html(rs: RenderedSlot) -> str:
     # question is the same on every paper — not a claim about the engine.
     badges = "" if rs.generated else '<span class="memo-badge static">static</span>'
     return (
-        f'<div class="memo-row">'
+        f'<div class="memo-row{" memo-break" if page_break else ""}">'
         f'<span class="memo-num">{rs.slot.number}</span>'
         f'<div class="memo-steps">{steps}</div>'
         f'<span class="memo-meta">'
@@ -841,8 +860,22 @@ def _question_sections(rendered: list[RenderedSlot]) -> list[tuple[str, str]]:
     return sections
 
 
-def _memo_section_html(rendered: list[RenderedSlot], *, seed: int | None = None) -> str:
-    memo_rows = "".join(_memo_row_html(rs) for rs in rendered if not rs.is_stem)
+def _memo_section_html(
+    rendered: list[RenderedSlot],
+    *,
+    seed: int | None = None,
+    page_breaks: tuple[str, ...] = (),
+) -> str:
+    # the first row of each question in *page_breaks* starts a printed page
+    rows, broken = [], set()
+    for rs in rendered:
+        if rs.is_stem:
+            continue
+        head = rs.slot.number.split(".")[0]
+        first = head in page_breaks and head not in broken
+        broken.add(head)
+        rows.append(_memo_row_html(rs, page_break=first))
+    memo_rows = "".join(rows)
     heading = "Marking Memorandum"
     if seed is not None:
         heading += f" — {_paper_id(seed)}"
@@ -890,10 +923,15 @@ def render_paper_html(
     if memo:
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
     nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
+    memo_html = (
+        _memo_section_html(rendered, seed=seed, page_breaks=spec.memo_page_breaks)
+        if memo
+        else ""
+    )
     doc = (
         f'<div class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
         f"{''.join(html for _, html in sections)}"
-        f"{_memo_section_html(rendered, seed=seed) if memo else ''}</div>"
+        f"{memo_html}</div>"
     )
     return _html_document(spec.title, nav + doc, script=_TABS_JS)
 
@@ -915,7 +953,8 @@ def _memo_body(
     """The marker copy: masthead (no name line) + memo — no questions."""
     return (
         f'<div class="doc">{_masthead_html(spec, seed=seed, name_line=False)}'
-        f"{_memo_section_html(rendered, seed=seed)}</div>"
+        f"{_memo_section_html(rendered, seed=seed, page_breaks=spec.memo_page_breaks)}"
+        "</div>"
     )
 
 
@@ -935,6 +974,8 @@ PRINTED_PAGES: dict[str, dict[str, int]] = {
     "2026_mj_p2": {"paper": 25, "memo": 7},
     "2024_nov_p1": {"paper": 22, "memo": 7},
     "2023_nov_p1": {"paper": 22, "memo": 7},
+    "2024_nov_p2": {"paper": 23, "memo": 7},
+    "2023_nov_p2": {"paper": 24, "memo": 6},
 }
 
 
@@ -1687,26 +1728,95 @@ _BPT_PROOF = StaticContent(
     ),
 )
 
-_Q11_SIMILARITY_PROOFS = StaticPool(
-    (
-        StaticContent(
-            instruction=(
-                "Prove the theorem which states that if two triangles are "
-                "equiangular, their corresponding sides are in proportion."
-            ),
-            figure_svg=_theorem_svg("equiangular_triangles"),
-            memo_steps=(
-                r"Given: $\triangle ABC$ and $\triangle DEF$ with $\hat{A}=\hat{D}$, "
-                r"$\hat{B}=\hat{E}$, $\hat{C}=\hat{F}$.",
-                r"Construction: mark $P$ on $AB$ and $Q$ on $AC$ with $AP=DE$, "
-                r"$AQ=DF$; join $PQ$.",
-                r"$\triangle APQ\equiv\triangle DEF$ (SAS), so $A\hat{P}Q=\hat{E}"
-                r"=\hat{B}$, giving $PQ\parallel BC$.",
-                r"Then $\dfrac{AB}{AP}=\dfrac{AC}{AQ}$ (line parallel to a side), so "
-                r"$\dfrac{AB}{DE}=\dfrac{AC}{DF}=\dfrac{BC}{EF}$.",
-            ),
+_EQUIANGULAR_INSTRUCTION = (
+    "Prove the theorem which states that if two triangles are "
+    "equiangular, their corresponding sides are in proportion."
+)
+_EQUIANGULAR_GIVEN = (
+    r"Given: $\triangle ABC$ and $\triangle DEF$ with $\hat{A}=\hat{D}$, "
+    r"$\hat{B}=\hat{E}$, $\hat{C}=\hat{F}$."
+)
+
+# The equiangular-triangles proof with the construction at A (as served on 2025
+# May/June P2 Q11; its last line names all three ratios from one construction).
+_EQUIANGULAR_PROOF = StaticContent(
+    instruction=_EQUIANGULAR_INSTRUCTION,
+    figure_svg=_theorem_svg("equiangular_triangles"),
+    memo_steps=(
+        _EQUIANGULAR_GIVEN,
+        r"Construction: mark $P$ on $AB$ and $Q$ on $AC$ with $AP=DE$, "
+        r"$AQ=DF$; join $PQ$.",
+        r"$\triangle APQ\equiv\triangle DEF$ (SAS), so $A\hat{P}Q=\hat{E}"
+        r"=\hat{B}$, giving $PQ\parallel BC$.",
+        r"Then $\dfrac{AB}{AP}=\dfrac{AC}{AQ}$ (line parallel to a side), so "
+        r"$\dfrac{AB}{DE}=\dfrac{AC}{DF}=\dfrac{BC}{EF}$.",
+    ),
+)
+
+_Q11_SIMILARITY_PROOFS = StaticPool((_EQUIANGULAR_PROOF, _BPT_PROOF))
+
+# The proportionality theorem proved in its other ratio form, AD/AB = AE/AC, by
+# the same areas taken over the whole sides.
+_BPT_PROOF_WHOLE_SIDES = StaticContent(
+    instruction=(
+        "Prove the theorem which states that a line drawn parallel to one "
+        "side of a triangle divides the other two sides in proportion. Use "
+        r"the figure to prove that $\dfrac{AD}{AB}=\dfrac{AE}{AC}$."
+    ),
+    figure_svg=_theorem_svg("basic_proportionality"),
+    memo_steps=(
+        r"Given: $\triangle ABC$ with $DE\parallel BC$, $D$ on $AB$ and $E$ "
+        r"on $AC$.",
+        r"Construction: join $BE$ and $CD$.",
+        r"$\dfrac{\text{area }\triangle ADE}{\text{area }\triangle ABE}"
+        r"=\dfrac{AD}{AB}$ and $\dfrac{\text{area }\triangle ADE}"
+        r"{\text{area }\triangle ACD}=\dfrac{AE}{AC}$ (equal heights).",
+        r"$\triangle BDE$ and $\triangle CED$ have equal areas (same base "
+        r"$DE$, $DE\parallel BC$), so area $\triangle ABE$ = area "
+        r"$\triangle ADE$ + area $\triangle BDE$ = area $\triangle ADE$ + area "
+        r"$\triangle CED$ = area $\triangle ACD$, and "
+        r"$\dfrac{AD}{AB}=\dfrac{AE}{AC}$.",
+    ),
+)
+
+
+def _equiangular_at(v: str, u: str, w: str) -> StaticContent:
+    """The equiangular-triangles proof with the construction at vertex *v* of
+    △ABC: P on vu, Q on vw, PQ parallel to uw. The matching vertices of △DEF
+    are found by the correspondence A↔D, B↔E, C↔F."""
+    m = dict(zip("ABC", "DEF"))
+    V, U, W = m[v], m[u], m[w]
+    return StaticContent(
+        instruction=_EQUIANGULAR_INSTRUCTION,
+        figure_svg=_theorem_svg(f"equiangular_triangles_at_{v.lower()}"),
+        memo_steps=(
+            _EQUIANGULAR_GIVEN,
+            rf"Construction: mark $P$ on ${v}{u}$ and $Q$ on ${v}{w}$ with "
+            rf"${v}P={V}{U}$, ${v}Q={V}{W}$; join $PQ$.",
+            rf"$\triangle P{v}Q\equiv\triangle {U}{V}{W}$ (SAS), so "
+            rf"${v}\hat{{P}}Q=\hat{{{U}}}=\hat{{{u}}}$, giving "
+            rf"$PQ\parallel {u}{w}$ (corresponding angles equal).",
+            rf"Then $\dfrac{{{v}{u}}}{{{v}P}}=\dfrac{{{v}{w}}}{{{v}Q}}$ (line "
+            rf"parallel to one side of a triangle), so "
+            rf"$\dfrac{{{v}{u}}}{{{V}{U}}}=\dfrac{{{v}{w}}}{{{V}{W}}}$.",
+            rf"Similarly, with the construction at another vertex, "
+            rf"$\dfrac{{{u}{w}}}{{{U}{W}}}$ equals both, so "
+            rf"$\dfrac{{{v}{u}}}{{{V}{U}}}=\dfrac{{{v}{w}}}{{{V}{W}}}"
+            rf"=\dfrac{{{u}{w}}}{{{U}{W}}}$.",
         ),
+    )
+
+
+# 2024 Nov P2 10.1: the two Gr 12 proofs of this block, in five versions: the
+# proportionality theorem in both ratio forms, and the equiangular theorem with
+# its construction at each vertex of the larger triangle.
+_Q10_PROPORTION_PROOFS = StaticPool(
+    (
         _BPT_PROOF,
+        _BPT_PROOF_WHOLE_SIDES,
+        _EQUIANGULAR_PROOF,
+        _equiangular_at("B", "A", "C"),
+        _equiangular_at("C", "A", "B"),
     )
 )
 
@@ -1937,8 +2047,13 @@ _MJ2025_P2 = PaperSpec(
 # graph) and riders with no calculate-version, where P1's remainder was mostly
 # composition. The per-item blame is in the coverage doc.
 _NOV2024_P2 = PaperSpec(
-    title="Mathematics P2 · November 2024 (draft)",
-    source="2024 November P2 (partial)",
+    title="Mathematics P2 · November 2024",
+    source="2024 November P2",
+    # The memo ran 6 or 7 pages by seed (Q10.2's longer draws add a ratio step and
+    # a fraction line, pushing 11.4 over). Breaking before Q11 alone still gave 6 or
+    # 7, as Q1-Q10 straddle five pages; with Q10 and Q11 each starting a page it
+    # printed 7 on all 311 seeds measured (2026-11-20).
+    memo_page_breaks=("10", "11"),
     slots=(
         # Question 1 whole — regression_target: a negative association whose line is
         # a minimum target, in the source's order (the line, r, a target, ȳ, the
@@ -2130,13 +2245,15 @@ _NOV2024_P2 = PaperSpec(
                 PartPick("isosceles", 4, "2"),
             ),
         ),
-        # Question 10.1 — the proportionality-theorem proof (hand-marked, static).
+        # Question 10.1 — a Gr 12 proportion proof, hand-marked: the source asks
+        # the proportionality theorem; the pool also rotates its other ratio form
+        # and the equiangular theorem (construction at each vertex), so the proof
+        # is learnt as a method, not one figure's letters.
         PaperSlot(
             "10.1",
             6,
-            "prove the proportionality theorem "
-            "(hand-marked — outside the variable set)",
-            static=_BPT_PROOF,
+            "prove a proportion theorem (hand-marked — outside the variable set)",
+            static=_Q10_PROPORTION_PROOFS,
         ),
         # Question 10.2 whole — diameter_chord_proportion, built for it
         # (2026-11-18): a diameter, the perpendicular from the centre to a chord
@@ -2799,8 +2916,8 @@ _NOV2023_P1 = PaperSpec(
 # flat stand-ins on 2024 P2's pattern, plus the hand-marked static pools where the
 # source asks a proof the pools already hold.
 _NOV2023_P2 = PaperSpec(
-    title="Mathematics P2 · November 2023 (draft)",
-    source="2023 November P2 (partial)",
+    title="Mathematics P2 · November 2023",
+    source="2023 November P2",
     slots=(
         # Question 1 whole — regression_spread: the line, a prediction, r and the
         # band it names, then a second data set's mean, σ and a count below x̄ − σ,
@@ -3539,14 +3656,13 @@ PAPERS: dict[str, PaperSpec] = {
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
     "2024_nov_p1": _NOV2024_P1,
+    "2024_nov_p2": _NOV2024_P2,
     "2023_nov_p1": _NOV2023_P1,
+    "2023_nov_p2": _NOV2023_P2,
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
-DRAFT_PAPERS: dict[str, PaperSpec] = {
-    "2024_nov_p2": _NOV2024_P2,
-    "2023_nov_p2": _NOV2023_P2,
-}
+DRAFT_PAPERS: dict[str, PaperSpec] = {}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────

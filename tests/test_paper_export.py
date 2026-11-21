@@ -24,7 +24,6 @@ import pytest
 from content.renderers.katex_static import _deno_bin
 from worksheets.generate import _find_chrome, html_to_pdf
 from worksheets.paper import (
-    DRAFT_PAPERS,
     PAPERS,
     PRINTED_PAGES,
     PageCountUnknown,
@@ -127,10 +126,11 @@ def test_every_paper_on_the_site_has_a_printed_page_count():
 
 
 def test_a_class_print_of_a_paper_with_no_page_count_raises():
-    spec = DRAFT_PAPERS["2024_nov_p2"]
-    with pytest.raises(PageCountUnknown, match="2024_nov_p2"):
+    # an id PRINTED_PAGES has never measured, as a draft's would be
+    spec = PAPERS["2023_nov_p2"]
+    with pytest.raises(PageCountUnknown, match="unmeasured"):
         render_class_print_html(
-            "2024_nov_p2", spec, [(1, build_paper(spec, seed=1))], "paper"
+            "unmeasured", spec, [(1, build_paper(spec, seed=1))], "paper"
         )
 
 

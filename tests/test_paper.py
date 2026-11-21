@@ -446,7 +446,7 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
 def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
-    rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=seed)
+    rendered = build_paper(PAPERS["2024_nov_p2"], seed=seed)
     asked = [
         (rs.slot.number, rs.slot.marks, rs.auto_marks)
         for rs in rendered
@@ -524,7 +524,7 @@ def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
     # 2-mark stand-in; 9.2 by hand) to 141/62, and Q10.2 whole
     # (diameter_chord_proportion, 2026-11-18; the length engine-graded) to 150/63:
     # the whole paper.
-    rendered = build_paper(DRAFT_PAPERS["2024_nov_p2"], seed=0)
+    rendered = build_paper(PAPERS["2024_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
     assert sum(rs.slot.marks for rs in asked) == 150
     assert sum(rs.auto_marks or 0 for rs in asked) == 63
@@ -638,7 +638,7 @@ def test_the_2023_nov_p1_draft_reaches_this_much_of_the_source():
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
 def test_the_2023_nov_p2_draft_asks_what_the_library_fills(seed):
-    rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=seed)
+    rendered = build_paper(PAPERS["2023_nov_p2"], seed=seed)
     asked = [
         (rs.slot.number, rs.slot.marks, rs.auto_marks)
         for rs in rendered
@@ -717,7 +717,7 @@ def test_the_2023_nov_p2_draft_reaches_this_much_of_the_source():
     # (chord_through_small_circle, 2026-11-18) to 126/64, and Q9 whole
     # (parallelogram_produced_side, 2026-11-18) to 135/66, and Q10 whole
     # (isosceles_cyclic_two_tangents, 2026-11-18, hand-marked) to 150/66.
-    rendered = build_paper(DRAFT_PAPERS["2023_nov_p2"], seed=0)
+    rendered = build_paper(PAPERS["2023_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
     assert sum(rs.slot.marks for rs in asked) == 150
     assert sum(rs.auto_marks or 0 for rs in asked) == 66
@@ -903,3 +903,32 @@ def test_a_sub_question_stem_prints_its_number_and_a_question_stem_does_not(
     )
     html = _slot_html(stem)
     assert (f'<span class="slot-num">{number}</span>' in html) is shown
+
+
+def test_a_memo_page_break_starts_its_question_once_and_nowhere_else():
+    # the class print pads every copy from one page count, so a paper whose memo
+    # straddles a page boundary across seeds fixes where its last questions start
+    from worksheets.paper import _memo_section_html
+
+    spec = PAPERS["2024_nov_p2"]
+    html = _memo_section_html(
+        build_paper(spec, seed=1), page_breaks=spec.memo_page_breaks
+    )
+    broken = re.findall(
+        r'<div class="memo-row memo-break"><span class="memo-num">([\d.]+)<', html
+    )
+    assert broken == [
+        min(n for n in nums if n.split(".")[0] == q)
+        for q in spec.memo_page_breaks
+        for nums in [re.findall(r'class="memo-num">([\d.]+)<', html)]
+    ]
+    assert "memo-break" not in _memo_section_html(build_paper(spec, seed=1))
+
+
+def test_a_memo_page_break_must_name_a_question_of_the_paper():
+    from dataclasses import replace
+
+    from worksheets.paper import UnknownMemoBreak
+
+    with pytest.raises(UnknownMemoBreak, match="12"):
+        replace(PAPERS["2024_nov_p2"], memo_page_breaks=("12",))

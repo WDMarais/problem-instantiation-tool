@@ -201,12 +201,14 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     memo = page.partition('<section class="qsection" id="memo">')[2]
     assert '<div class="memo"><h2>' in memo and '<nav class="qnav">' in page
     rows = re.findall(
-        rf'<div class="memo-row"><span class="memo-num">({NUM})</span>.*?'
-        r'<span class="memo-marks">\[(\d+)\]</span>',
+        rf'<div class="memo-row(?: memo-break)?"><span class="memo-num">({NUM})</span>'
+        r'.*?<span class="memo-marks">\[(\d+)\]</span>',
         memo,
         re.S,
     )
-    assert len(rows) == memo.count('class="memo-row"')
+    # a row that starts a printed page carries memo-break too (selfmark.js reads
+    # .memo-row, so it still counts)
+    assert len(rows) == len(re.findall(r'class="memo-row[ "]', memo))
     assert sum(int(m) for _, m in rows) == PAPERS[pid].total_marks
 
 
@@ -347,7 +349,7 @@ def test_an_unseeded_class_print_keeps_its_size_and_copy():
 
 
 def test_a_class_print_of_an_unlisted_paper_is_404():
-    page = client.get("/print/paper/2024_nov_p2", params={"seed": 1})
+    page = client.get("/print/paper/1999_nov_p2", params={"seed": 1})
     assert page.status_code == 404
 
 
@@ -874,7 +876,24 @@ def test_head_on_the_landing_host():
 # --- drafts, behind PIT_DRAFTS ---------------------------------------------
 
 
-def test_drafts_stay_off_the_site_unless_the_flag_is_set():
+@pytest.fixture
+def a_draft(monkeypatch):
+    """A draft to test with when none is being filled in: a served spec under a
+    sitting of its own, added to DRAFT_PAPERS for the one test."""
+    from dataclasses import replace
+
+    from worksheets.paper import DRAFT_PAPERS, PAPERS
+
+    spec = replace(
+        PAPERS["2023_nov_p2"],
+        title="Mathematics P2 · November 2022 (draft)",
+        source="2022 November P2 (partial)",
+    )
+    monkeypatch.setitem(DRAFT_PAPERS, "2022_nov_p2", spec)
+    return "2022_nov_p2"
+
+
+def test_drafts_stay_off_the_site_unless_the_flag_is_set(a_draft):
     from worksheets.paper import DRAFT_PAPERS, PAPERS
 
     assert app_module._site_papers("") == PAPERS
@@ -882,21 +901,20 @@ def test_drafts_stay_off_the_site_unless_the_flag_is_set():
     with pytest.raises(app_module.BadDraftsFlag):
         app_module._site_papers("yes")
     # the suite runs without the flag, so a draft is a 404 like any unknown paper
-    draft = next(iter(DRAFT_PAPERS))
     assert app_module.SITE_PAPERS == PAPERS
-    assert client.get(f"/paper/{draft}?seed=1").status_code == 404
+    assert client.get(f"/paper/{a_draft}?seed=1").status_code == 404
     assert "Draft" not in _menu_html()
 
 
-def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch):
+def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch, a_draft):
     from worksheets.paper import DRAFT_PAPERS
 
     monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
     _menu_html.cache_clear()
     try:
         menu = _menu_html()
-        assert "November 2024 · Paper 2" in menu and "Draft · " in menu
-        assert client.get("/paper/2024_nov_p2?seed=1").status_code == 200
+        assert "November 2022 · Paper 2" in menu and "Draft · " in menu
+        assert client.get(f"/paper/{a_draft}?seed=1").status_code == 200
         assert set(DRAFT_PAPERS) <= set(app_module.SITE_PAPERS)
     finally:
         _menu_html.cache_clear()
