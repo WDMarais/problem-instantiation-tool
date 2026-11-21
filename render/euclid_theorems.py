@@ -132,15 +132,29 @@ def cyclic_quad_exterior() -> GeometryFigure:
     )
 
 
-def equiangular_triangles() -> GeometryFigure:
+# Where the construction's P and Q go when it is made at each vertex of △ABC: the
+# two sides from that vertex, and which way each label points off its side.
+_EQUIANGULAR_CORNER = {
+    "A": (("B", (-1, 0.2)), ("C", (1, 0.2))),  # P on AB, Q on AC: PQ ∥ BC
+    "B": (("A", (-1, 0.2)), ("C", (0, -1))),  # P on BA, Q on BC: PQ ∥ AC
+    "C": (("A", (1, 0.2)), ("B", (0, -1))),  # P on CA, Q on CB: PQ ∥ AB
+}
+
+
+def equiangular_triangles(at: str = "A") -> GeometryFigure:
     """Equiangular triangles have proportional sides. △ABC (with the construction
-    P on AB, Q on AC, PQ ∥ BC) alongside the smaller equiangular △DEF."""
+    at vertex *at*: P and Q on its two sides, PQ parallel to the third) alongside
+    the smaller equiangular △DEF."""
     a = Point("A", 0.0, 1.6, label_dir=(0, 1))
     b = Point("B", -1.05, 0.0, label_dir=(-1, -0.4))
     c = Point("C", 1.2, 0.0, label_dir=(1, -0.4))
-    f = 0.55  # AP:AB = AQ:AC, so PQ ∥ BC
-    p = Point("P", a.x + f * (b.x - a.x), a.y + f * (b.y - a.y), label_dir=(-1, 0.2))
-    q = Point("Q", a.x + f * (c.x - a.x), a.y + f * (c.y - a.y), label_dir=(1, 0.2))
+    corner = {"A": a, "B": b, "C": c}
+    v = corner[at]
+    (u_name, p_dir), (w_name, q_dir) = _EQUIANGULAR_CORNER[at]
+    u, w = corner[u_name], corner[w_name]
+    f = 0.55  # VP:VU = VQ:VW, so PQ ∥ UW
+    p = Point("P", v.x + f * (u.x - v.x), v.y + f * (u.y - v.y), label_dir=p_dir)
+    q = Point("Q", v.x + f * (w.x - v.x), v.y + f * (w.y - v.y), label_dir=q_dir)
     # smaller equiangular triangle DEF, to the right (similar to ABC, scale 0.6)
     ox, s = 3.1, 0.6
     d = Point("D", ox + s * a.x, s * a.y, label_dir=(0, 1))
@@ -152,7 +166,7 @@ def equiangular_triangles() -> GeometryFigure:
             Segment("A", "B"),
             Segment("B", "C"),
             Segment("C", "A"),
-            Segment("P", "Q", dashed=True),  # construction PQ ∥ BC
+            Segment("P", "Q", dashed=True),  # the construction's PQ
             Segment("D", "E"),
             Segment("E", "F"),
             Segment("F", "D"),
@@ -308,6 +322,8 @@ _FIGURES = {
     "tangent_chord": tangent_chord,
     "cyclic_quad_exterior": cyclic_quad_exterior,
     "equiangular_triangles": equiangular_triangles,
+    "equiangular_triangles_at_b": lambda: equiangular_triangles(at="B"),
+    "equiangular_triangles_at_c": lambda: equiangular_triangles(at="C"),
     "basic_proportionality": basic_proportionality,
     "perp_from_centre_bisects_chord": perp_from_centre_bisects_chord,
     "two_tangents_equal": two_tangents_equal,
