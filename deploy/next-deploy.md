@@ -1,6 +1,6 @@
 # Next deploy: what to check
 
-What still needs a look now that it is live (deployed 2026-11-19, dae09e0); lines
+What still needs a look now that it is live (deployed 2026-11-21, 4d2b4e8); lines
 marked "not yet deployed" wait for the next deploy. Delete the lines as they are
 checked, and the file when it's empty.
 
@@ -14,7 +14,7 @@ a redirect to another name drops the `Authorization` header.
   fraction. Its served links moved on purpose (pins accepted in the same commit).
 - **Draft simulated route** (08c2318): `/srs/simulated` opens a
   day of a simulated student's route; it isn't linked from any menu.
-- **November P2s** (not yet deployed): the menu lists November 2024 and 2023
+- **November P2s** (6256b68): the menu lists November 2024 and 2023
   Paper 2, each after its Paper 1, with no "Draft" label; both open with memos and
   self-marking, and What's new on the landing page names them. In Hand out a
   class, a printed set starts each student on a fresh sheet: 2024 P2 is 23 + 7
@@ -23,7 +23,7 @@ a redirect to another name drops the `Authorization` header.
   the equiangular theorem with its construction at A, B or C): flick through a few
   seeds and check each figure matches its memo.
 
-- **What's new in the tool** (not yet deployed): on `beta.`, the header has a
+- **What's new in the tool** (4d2b4e8): on `beta.`, the header has a
   "What's new" fold-out under "How to use this" with the newest three entries;
   "All updates →" opens the landing page's full list. Fits the phone's width.
 
