@@ -843,6 +843,24 @@ def home() -> HTMLResponse:
     return _landing_page(tool="", url=f"{PUBLIC_URL}/home")
 
 
+NEWS_IN_TOOL = 3  # the tool's header shows the newest few; /home#news-h has them all
+
+
+class NewsFileError(ValueError):
+    """demo/news.html is not a list of <li> entries."""
+
+
+def _news_items() -> list[str]:
+    """The What's new entries in demo/news.html, newest first, each one <li>
+    with its indentation as written."""
+    text = (_HERE / "news.html").read_text(encoding="utf-8")
+    body = text[text.index("-->") + 4 :] if text.startswith("<!--") else text
+    items = ["      <li>" + i for i in body.split("      <li>")[1:]]
+    if not items or not all(i.rstrip().endswith("</li>") for i in items):
+        raise NewsFileError(f"{_HERE / 'news.html'}: no <li> entries, or one unclosed")
+    return items
+
+
 def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     """The front page, its links into the tool prefixed with *tool*: nothing on the
     tool's own host, the tool's address on the landing host."""
@@ -855,6 +873,7 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     return HTMLResponse(
         page.replace("<!--katex-style-->", KATEX_LINK)
         .replace("<!--tabs-->", tabs)
+        .replace("<!--news-->\n", "".join(_news_items()))
         .replace(
             "<!--preview-->",
             _preview_tags(
@@ -885,6 +904,7 @@ def index() -> HTMLResponse:
     return HTMLResponse(
         page.replace("<!--katex-style-->", KATEX_LINK)
         .replace("<!--menu-->", _menu_html())
+        .replace("<!--news-->\n", "".join(_news_items()[:NEWS_IN_TOOL]))
         .replace(
             "<!--preview-->",
             _preview_tags(

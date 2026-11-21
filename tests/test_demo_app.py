@@ -32,6 +32,7 @@ from demo.app import (
     _SHEET_SECTIONS,
     KATEX_LINK,
     MAX_SEED,
+    NEWS_IN_TOOL,
     PRINT_MAX,
     UnknownTier,
     _menu_html,
@@ -918,3 +919,17 @@ def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch, a_draft):
         assert set(DRAFT_PAPERS) <= set(app_module.SITE_PAPERS)
     finally:
         _menu_html.cache_clear()
+
+
+def test_whats_new_lists_every_entry_on_the_landing_page_and_the_newest_in_the_tool():
+    # one list, demo/news.html, feeds both: the landing page shows it all, the
+    # tool's header fold-out the newest few with a link to the rest
+    def dates(page: str) -> list[str]:
+        return re.findall(r'<li><time datetime="([^"]+)"', page)
+
+    everything = dates(client.get("/home").text)
+    in_tool = dates(client.get("/").text)
+    assert len(everything) > NEWS_IN_TOOL
+    assert everything == sorted(everything, reverse=True)  # newest first
+    assert in_tool == everything[:NEWS_IN_TOOL]
+    assert 'href="/home#news-h"' in client.get("/").text
