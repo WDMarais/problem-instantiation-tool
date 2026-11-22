@@ -2620,6 +2620,59 @@ _NOV2024_P1 = PaperSpec(
     ),
 )
 
+# 2025 November P1 — a draft, built a whole question per family as the 2026-11-19
+# re-triage plans (docs/past-paper-coverage/2025_nov_p1.md). Numbers and marks are
+# held to tests/skeletons/2025_nov_p1.json; the build order is on the board card
+# nov2025-p1-build. Questions not here yet are still being built.
+_NOV2025_P1 = PaperSpec(
+    title="Mathematics P1 · November 2025",
+    source="2025 November P1",
+    slots=(
+        # Question 1 — equations. 1.1.1 is the read-off-the-factors skill 2024 Nov
+        # P1 1.1.1 was built for: the source's two binomials are one of its shapes.
+        PaperSlot(
+            "1.1.1",
+            2,
+            "quadratic — read the roots off a factorised equation",
+            problem_id="factorised_roots",
+        ),
+        # Printed with terms on both sides, as the source prints it: collecting to
+        # standard form and the substitution are the two hand marks.
+        PaperSlot(
+            "1.1.2",
+            4,
+            "quadratic — collect to standard form, then the formula",
+            problem_id="quadratic_formula",
+            auto_marks=2,
+            display="rearrange",
+        ),
+        # The p/q sibling (7790115): the source's 8x² > 2x has the critical value
+        # 1/4, so a non-monic factorising before the sign analysis. Printed
+        # unrearranged; collecting is the hand mark.
+        PaperSlot(
+            "1.1.3",
+            4,
+            "quadratic inequality — collect, factorise, then the sign analysis",
+            problem_id="quadratic_inequality_rational",
+            auto_marks=3,
+            display="rearrange",
+        ),
+        # Question 7 — finance. 7.1 and 7.2 fit as-is; 7.2 is the id's own anchor.
+        PaperSlot(
+            "7.1",
+            2,
+            "compound growth of a price",
+            problem_id="finance_appreciation",
+        ),
+        PaperSlot(
+            "7.2",
+            4,
+            "future value of an annuity, quarterly deposits",
+            problem_id="finance_fv_annuity_amount",
+        ),
+    ),
+)
+
 # 2023 November P1 — built cold, after axes A–D (2026-09-27), as the test of whether
 # they generalise: nothing was added to the library for it. Same conventions as the
 # 2024 drafts above — a STAND-IN names what differs from the source, and a question
@@ -3662,7 +3715,9 @@ PAPERS: dict[str, PaperSpec] = {
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
-DRAFT_PAPERS: dict[str, PaperSpec] = {}
+DRAFT_PAPERS: dict[str, PaperSpec] = {
+    "2025_nov_p1": _NOV2025_P1,
+}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
