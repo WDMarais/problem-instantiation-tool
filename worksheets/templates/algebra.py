@@ -28,6 +28,7 @@ from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous,
     nonlinear_simultaneous_conic,
 )
+from content.problems.nonlinear_simultaneous_words import nonlinear_simultaneous_words
 from content.problems.quadratic_formula import quadratic_formula
 from content.problems.quadratic_inequality import (
     quadratic_inequality,
@@ -912,4 +913,32 @@ def template_telescoping_product(params: dict, detail: str = "full") -> ProblemC
         ),
         display_math=(rf"{plus(s)}{plus(s + d)}{plus(s + 2 * d)} \cdots {plus(big)}"),
         worked_steps=steps if detail == "full" else steps[-1:],
+    )
+
+
+@registers(nonlinear_simultaneous_words)
+def template_nonlinear_simultaneous_words(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Each sentence to an equation, substitute, collect, solve for y, then x
+    from the line (2025 November P1 1.2)."""
+    (xa, ya), (xb, yb) = sorted(params["solution_pairs"], key=lambda p: p[1])
+    t = sympy.latex
+    full = [
+        rf"{params['line_latex']} \quad \ldots (1)",
+        rf"{params['product_latex']} \quad \ldots (2)",
+        rf"\text{{(1) in (2): }} {params['substituted_latex']}",
+        params["quadratic_latex"],
+    ]
+    if params["reduced_latex"] != params["quadratic_latex"]:
+        full.append(params["reduced_latex"])
+    full += [
+        rf"y = {t(ya)} \;\text{{ or }}\; y = {t(yb)}",
+        rf"x = {t(xa)} \;\text{{ or }}\; x = {t(xb)}",
+        rf"({t(xa)};\ {t(ya)}) \;\text{{ and }}\; ({t(xb)};\ {t(yb)})",
+    ]
+    return ProblemCard(
+        instruction=(f"Calculate the values of $x$ and $y$ if {params['statement']}."),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-3:],
     )
