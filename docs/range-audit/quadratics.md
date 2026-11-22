@@ -39,6 +39,8 @@ reason, its consumer); see "Next" below.
 1. A p/q-roots option, built from (px − q)(rx − s) with p, r > 1 allowed, shared by
    `quadratic_factor` and `quadratic_inequality`. New variant option first; the 2025
    Nov 1.1.3 slot uses it, the served slots keep their draws.
+   **Built 2026-11-22 for the inequality** as the sibling `quadratic_inequality_rational`
+   (roots n/d, d ≤ 5, |n| ≤ 8, content k ∈ {±1, ±2}); `quadratic_factor` still to share it.
 2. Then decide per served slot whether to widen it (pins move, accepted once meant).
 3. A "the formula earns its keep" inequality: surd critical values, factoring hard on
    purpose, the memo saying why it switches to the formula. Probably a problem of its

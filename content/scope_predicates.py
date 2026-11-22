@@ -143,7 +143,10 @@ from content.problems.probability_venn import (
 from content.problems.quad_pattern_from_differences import quad_pattern_from_differences
 from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.quad_pattern_show import quad_pattern_show
-from content.problems.quadratic_inequality import quadratic_inequality
+from content.problems.quadratic_inequality import (
+    quadratic_inequality,
+    quadratic_inequality_rational,
+)
 from content.problems.quadratic_roots import problem as quadratic_factor
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
@@ -1884,6 +1887,45 @@ def quadratic_inequality_in_scope(instance: ProblemInstance) -> list[str]:
         if abs(r) > _QUAD_INEQ_ROOT_BOUND:
             reasons.append(f"critical value {r} exceeds band {_QUAD_INEQ_ROOT_BOUND}")
     # Independent sign analysis: positive OUTSIDE the roots iff the parabola opens up.
+    wants_positive = p["direction"] in (">", ">=")
+    expected = "outside" if (wants_positive == (a > 0)) else "between"
+    if p["region"] != expected:
+        reasons.append(
+            f"stored region '{p['region']}' ≠ sign-analysis result '{expected}'"
+        )
+    return reasons
+
+
+_QUAD_INEQ_RAT_DENOM = 5  # the p/q variant: each critical value's denominator ≤ 5
+
+
+@in_scope_of(quadratic_inequality_rational)
+def quadratic_inequality_rational_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: ax²+bx+c ⧠ 0 with rational, not both integer, critical values.
+    Re-derive the roots from the discriminant and the region from a's sign and the
+    direction, independent of construction."""
+    p = instance.params
+    a, b, c = p["a"], p["b"], p["c"]
+    reasons: list[str] = []
+    disc = b * b - 4 * a * c
+    if a == 0 or disc <= 0:
+        return [f"a={a}, Δ={disc}: not two distinct real roots"]
+    sq = math.isqrt(disc)
+    if sq * sq != disc:
+        return [f"Δ={disc} is not a perfect square: irrational critical values"]
+    roots = sorted({Fraction(-b - sq, 2 * a), Fraction(-b + sq, 2 * a)})
+    if all(r.denominator == 1 for r in roots):
+        reasons.append(f"critical values {roots} are both integers: the sibling's job")
+    for r in roots:
+        if abs(r) > _QUAD_INEQ_ROOT_BOUND:
+            reasons.append(f"critical value {r} exceeds band {_QUAD_INEQ_ROOT_BOUND}")
+        if r.denominator > _QUAD_INEQ_RAT_DENOM:
+            reasons.append(f"critical value {r}: denominator > {_QUAD_INEQ_RAT_DENOM}")
+    if {Fraction(int(v.p), int(v.q)) for v in p["critical_values"]} != set(roots):
+        reasons.append(f"stored critical values ≠ {roots}")
+    content = math.gcd(math.gcd(a, b), c)
+    if content > _QUAD_AB_COEFF:
+        reasons.append(f"common factor {content} outside {{1, 2}}")
     wants_positive = p["direction"] in (">", ">=")
     expected = "outside" if (wants_positive == (a > 0)) else "between"
     if p["region"] != expected:
