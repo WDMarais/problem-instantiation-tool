@@ -35,11 +35,15 @@ from content.problems.cubic_shared_analysis import model as shared_model
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.cubic_stationary_points import model as stationary_model
 from content.problems.derivative_first_principles import derivative_first_principles
+from content.problems.derivative_first_principles_linear import (
+    derivative_first_principles_linear,
+)
 from content.problems.derivative_polynomial import derivative_polynomial
 from content.problems.derivative_rules import (
     derivative_rules,
     derivative_rules_rational_power,
 )
+from content.problems.derivative_split_quotient import derivative_split_quotient
 from content.problems.derivative_surd_product import derivative_surd_product
 from content.problems.motion_calculus import model as motion_model
 from content.problems.motion_calculus import motion_calculus
@@ -1562,3 +1566,49 @@ PARABOLA_INVERSE_PARTS = (
     PartSpec("restrict", _parabola_inverse_restrict, default_marks=1),
     PartSpec("inverse", _parabola_inverse_inverse, default_marks=3),
 )
+
+
+@registers(derivative_first_principles_linear)
+def template_derivative_first_principles_linear(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """The definition written out, the line substituted into it, the numerator
+    simplified to bh, then the limit of a constant (2025 November P1 8.1)."""
+    b, c = params["b"], params["c"]
+    lead = {1: "", -1: "-"}.get(b, str(b))
+    const = "" if c == 0 else (f" + {c}" if c > 0 else f" - {-c}")
+    fx = params["function_latex"].removeprefix("f(x) = ")
+    fxh = rf"{lead}(x + h){const}"
+    bh = f"{lead}h"
+    lim = r"\lim_{h \to 0}"
+    full = [
+        rf"f'(x) = {lim} \dfrac{{f(x+h) - f(x)}}{{h}}",
+        rf"f(x+h) = {fxh}",
+        rf"f'(x) = {lim} \dfrac{{{fxh} - ({fx})}}{{h}}",
+        rf"= {lim} \dfrac{{{bh}}}{{h}}",
+        rf"= {lim} ({b}) = {b}",
+    ]
+    return ProblemCard(
+        instruction=r"Determine $f'(x)$ from first principles.",
+        display_math=params["function_latex"],
+        worked_steps=full if detail == "full" else full[2:],
+    )
+
+
+@registers(derivative_split_quotient)
+def template_derivative_split_quotient(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Split over the denominator into powers of x, then the power rule term by
+    term (2025 November P1 8.2.2)."""
+    full = [
+        params["split_latex"],
+        rf"\dfrac{{dy}}{{dx}} = {params['derivative_latex']}",
+    ]
+    if params["constant_term"]:
+        full.insert(1, r"\text{(a constant term differentiates to } 0\text{)}")
+    return ProblemCard(
+        instruction=r"Determine $\dfrac{dy}{dx}$.",
+        display_math=params["function_latex"],
+        worked_steps=full if detail == "full" else full[-1:],
+    )

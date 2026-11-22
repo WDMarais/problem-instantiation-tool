@@ -60,6 +60,10 @@ from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
 from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
+from content.problems.derivative_first_principles_linear import (
+    derivative_first_principles_linear,
+)
+from content.problems.derivative_split_quotient import derivative_split_quotient
 from content.problems.diameter_chord_proportion import diameter_chord_proportion
 from content.problems.discriminant_nature import discriminant_nature
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
@@ -1500,6 +1504,52 @@ def optimisation_solve_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(
             f"recovered optimal x={x_star} disagrees with stored {p['optimal_x']}"
         )
+    return reasons
+
+
+@in_scope_of(derivative_first_principles_linear)
+def derivative_first_principles_linear_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a line f(x) = bx + c, asked for f′(x) from first principles. In
+    scope when f is a genuine line (b ≠ 0: a constant function makes the
+    difference quotient 0/h, a different ask) and the graded numerator and
+    derivative are what the definition gives — the limit taken fresh with sympy
+    from the printed coefficients, not read from the draw."""
+    p = instance.params
+    b, c = p["b"], p["c"]
+    reasons: list[str] = []
+    if b == 0:
+        reasons.append("b = 0: f is constant, not a line")
+        return reasons
+    x, h = sympy.symbols("x h")
+    f = sympy.Lambda(x, b * x + c)
+    numerator = sympy.expand(f(x + h) - f(x))
+    if sympy.simplify(numerator - p["difference"]) != 0:
+        reasons.append(f"f(x+h) − f(x) = {numerator}, stored {p['difference']}")
+    limit = sympy.limit(numerator / h, h, 0)
+    if sympy.simplify(limit - p["derivative"]) != 0:
+        reasons.append(f"the limit is {limit}, stored {p['derivative']}")
+    return reasons
+
+
+@in_scope_of(derivative_split_quotient)
+def derivative_split_quotient_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: y = (a·x^p + b·x^q)/x^m, asked for dy/dx. In scope when the
+    numerator has two distinct nonzero terms (else there is nothing to split) over
+    a genuine power of x (m ≥ 1), and the stored derivative is the quotient's
+    derivative — differentiated fresh, as a quotient, with sympy."""
+    p = instance.params
+    a, b, m = p["a"], p["b"], p["m"]
+    reasons: list[str] = []
+    if a == 0 or b == 0 or p["p"] == p["q"]:
+        reasons.append("the numerator is a single term: nothing to split")
+    if m < 1:
+        reasons.append(f"m = {m}: the denominator is not a power of x")
+    if reasons:
+        return reasons
+    x = sympy.Symbol("x")
+    y = (a * x ** p["p"] + b * x ** p["q"]) / x**m
+    if sympy.simplify(sympy.diff(y, x) - p["derivative"]) != 0:
+        reasons.append(f"dy/dx is {sympy.diff(y, x)}, stored {p['derivative']}")
     return reasons
 
 
