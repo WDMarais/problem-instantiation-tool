@@ -26,6 +26,10 @@ from content.problems.ogive_reading import model as ogive_reading_model
 from content.problems.ogive_reading import ogive_reading
 from content.problems.premium_increase_analysis import model as premium_model
 from content.problems.premium_increase_analysis import premium_increase_analysis
+from content.problems.regression_depreciation import (
+    model as regression_depreciation_model,
+)
+from content.problems.regression_depreciation import regression_depreciation
 from content.problems.regression_line import model as line_model
 from content.problems.regression_line import regression_line
 from content.problems.regression_outlier import (
@@ -1495,4 +1499,132 @@ REGRESSION_SPREAD_PARTS = (
     PartSpec("mean", _regression_spread_mean, default_marks=2),
     PartSpec("sd", _regression_spread_sd, default_marks=1),
     PartSpec("below", _regression_spread_below, default_marks=2),
+)
+
+
+@registers(regression_depreciation)
+def template_regression_depreciation(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 1: n second-hand vehicles of one
+    model, each one's age against its asking price; the line, a prediction, r and
+    whether that prediction is valid, and the average yearly decrease in price.
+    Engine-graded 2 + 1 + 2 + 1 = 6."""
+    return ProblemCard(
+        instruction=(
+            rf"A website lists {params['n']} second-hand {params['vehicle']} of the "
+            r"same model. The table gives the age $x$ of each one (in years) and "
+            r"its asking price $y$ (in rand)."
+        ),
+        display_math=_age_price_table(params["xs"], params["ys"]),
+        worked_steps=[],
+        subparts=compose_parts(
+            REGRESSION_DEPRECIATION_PARTS, regression_depreciation, params, detail
+        ),
+    )
+
+
+def _thousands(y: int) -> str:
+    return f"{y:,}".replace(",", r"\,")
+
+
+def _age_price_table(xs: list[int], ys: list[int]) -> str:
+    """Age against price as two column pairs side by side in one array (12 → 6 +
+    6, 11 → 6 + 5), so the rows stay few, line up, and a six-figure price fits a
+    cell."""
+    half = -(-len(xs) // 2)
+    cells = [f"{x} & {_thousands(y)}" for x, y in zip(xs, ys)]
+    left, right = cells[:half], cells[half:] + ["&"] * (2 * half - len(cells))
+    head = r"\text{age } x & \text{price } y\text{ (R)}"
+    body = r" \\ ".join(f"{a} & & {b}" for a, b in zip(left, right))
+    return (
+        r"\begin{array}{c|rcc|r}"
+        + head
+        + r" & \qquad & "
+        + head
+        + r" \\ \hline "
+        + body
+        + r"\end{array}"
+    )
+
+
+def _rd_res(p: dict) -> dict:
+    return regression_depreciation_model(p).results()
+
+
+def _rd_line(p: dict) -> tuple[float, float]:
+    """The 2-dp line the memo writes, (A, B)."""
+    res = _rd_res(p)
+    return _half_up(res["intercept"]), _half_up(res["gradient"])
+
+
+def _money(x: float) -> str:
+    """A 2-dp amount in rand as the memo writes it inside a sum: 331\,397{,}20."""
+    return f"{x:,.2f}".replace(",", r"\,").replace(".", "{,}")
+
+
+def _regression_depreciation_line(p: dict) -> PartText:
+    a, b = _rd_line(p)
+    return PartText(
+        r"Determine the equation of the least-squares regression line.",
+        [
+            r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
+            rf"A = {_money(a)},\quad B = -{_money(-b)}",
+            rf"\hat{{y}} = {_money(a)} - {_money(-b)}x",
+        ],
+    )
+
+
+def _regression_depreciation_predict(p: dict) -> PartText:
+    a, b = _rd_line(p)
+    x = p["x_pred"]
+    pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
+    return PartText(
+        rf"Predict the asking price of one of these {p['vehicle']} that is {x} years "
+        "old.",
+        [
+            rf"\hat{{y}} = {_money(a)} - {_money(-b)}({x})",
+            rf"\hat{{y}} = \text{{R}}\,{_money(pred)}",
+        ],
+    )
+
+
+def _regression_depreciation_valid(p: dict) -> PartText:
+    res = _rd_res(p)
+    r, verdict = res["correlation"], res["validity"]
+    size = _numtex(f"{abs(r):.4f}")
+    if verdict == "valid":
+        why = [
+            rf"|r| = {size} \ge 0{{,}}7:\ \text{{a strong correlation}}",
+            r"\text{the points lie close to the line, so the prediction is valid}",
+        ]
+    else:
+        why = [
+            rf"|r| = {size} < 0{{,}}5:\ \text{{a weak correlation}}",
+            r"\text{the points are scattered far from the line, so the prediction "
+            r"is not valid}",
+        ]
+    return PartText(
+        "Write down the correlation coefficient, and use it to decide whether the "
+        "prediction above is valid. (Answer valid or not valid.)",
+        [rf"r = {_numtex(f'{r:.4f}')}", *why],
+    )
+
+
+def _regression_depreciation_decrease(p: dict) -> PartText:
+    _, b = _rd_line(p)
+    return PartText(
+        "Use the regression line to write down the average yearly decrease in the "
+        f"asking price of these {p['vehicle']}.",
+        [
+            rf"B = -{_money(-b)}:\ \text{{each year of age lowers }}\hat{{y}}"
+            rf"\text{{ by }}{_money(-b)}",
+            rf"\text{{average yearly decrease}} = \text{{R}}\,{_money(-b)}",
+        ],
+    )
+
+
+REGRESSION_DEPRECIATION_PARTS = (
+    PartSpec("line", _regression_depreciation_line, default_marks=3),
+    PartSpec("predict", _regression_depreciation_predict, default_marks=2),
+    PartSpec("valid", _regression_depreciation_valid, default_marks=2),
+    PartSpec("decrease", _regression_depreciation_decrease, default_marks=1),
 )

@@ -3648,6 +3648,32 @@ _MJ2026_P2 = PaperSpec(
     ),
 )
 
+_NOV2025_P2 = PaperSpec(
+    title="Mathematics P2 · November 2025",
+    source="2025 November P2",
+    slots=(
+        # Question 1 whole — regression_depreciation, a COMPOUND built for it
+        # (2026-11-22): second-hand vehicles' ages against their asking prices,
+        # ages repeating; the line, a prediction at an age no vehicle has, r and
+        # whether the prediction is valid, then the yearly decrease, in the
+        # source's order. Our own context (vehicles listed on a website). The 8
+        # headline marks split 6 engine-graded (A, B, the prediction, r, the
+        # verdict, the decrease) + 2 hand-marked (the equation, the substitution).
+        PaperSlot(
+            "1",
+            8,
+            "regression — line, prediction, r and its validity, yearly decrease",
+            problem_id="regression_depreciation",
+            parts=(
+                PartPick("line", 3, "1"),
+                PartPick("predict", 2, "2"),
+                PartPick("valid", 2, "3"),
+                PartPick("decrease", 1, "4"),
+            ),
+        ),
+    ),
+)
+
 # newest first: the site's menu lists them in this order, and a bare link opens the
 # first
 PAPERS: dict[str, PaperSpec] = {
@@ -3662,7 +3688,9 @@ PAPERS: dict[str, PaperSpec] = {
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
-DRAFT_PAPERS: dict[str, PaperSpec] = {}
+DRAFT_PAPERS: dict[str, PaperSpec] = {
+    "2025_nov_p2": _NOV2025_P2,
+}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────

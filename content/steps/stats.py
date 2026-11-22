@@ -152,6 +152,26 @@ def describe_r(r) -> str:
     return f"{strength} {'positive' if r > 0 else 'negative'}"
 
 
+VALID_FROM, INVALID_BELOW = 0.7, 0.5
+
+
+class UnclearValidityError(ValueError):
+    """``prediction_validity`` was given a moderate r (0,5 ≤ |r| < 0,7), which
+    neither clearly supports nor clearly undermines a prediction."""
+
+
+def prediction_validity(r) -> str:
+    """Whether a prediction inside the data's range can be trusted, read off r: a
+    strong correlation (|r| ≥ 0,7) puts the points close to the line, so "valid";
+    a weak one (|r| < 0,5) does not, so "not valid". Raises UnclearValidityError
+    between the two."""
+    if abs(r) >= VALID_FROM:
+        return "valid"
+    if abs(r) < INVALID_BELOW:
+        return "not valid"
+    raise UnclearValidityError(f"r = {r} is moderate: the verdict is unclear")
+
+
 def to_2dp(value) -> sympy.Rational:
     """A value as the memo writes it, to 2 dp, a half rounded away from zero (as
     the calculator does: −0,585 → −0,59)."""
@@ -425,6 +445,8 @@ OPS: dict[str, Op] = {
     "predict": lambda a, b, at: (predict(a, b, at),),
     "sd_effect": lambda kind: (sd_effect(kind),),
     "describe_r": lambda r: (describe_r(r),),
+    "prediction_validity": lambda r: (prediction_validity(r),),
+    "decrease_per_unit": lambda b: (to_2dp(-b),),
     "to_2dp": lambda value: (to_2dp(value),),
     "round_up": lambda value: (round_up(value),),
     "furthest_below": lambda xs, ys, a, b: furthest_below(xs, ys, a, b),
