@@ -40,6 +40,8 @@ from content.problems.tree_probability import (
     tree_draw_one_each,
     tree_total_probability,
 )
+from content.problems.tree_total_backwards import CONTEXTS as TREE_BACKWARDS_CONTEXTS
+from content.problems.tree_total_backwards import tree_total_backwards
 from content.problems.venn_totals_independence import venn_totals_independence
 from render.geometry import GeometryFigure, Point, Segment, render_figure
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
@@ -256,6 +258,51 @@ def template_tree_total_probability(params: dict, detail: str = "full") -> Probl
             rf"q_1 = {sympy.latex(q1)},\quad q_2 = {sympy.latex(q2)}"
         ),
         worked_steps=full if detail == "full" else full[-2:],
+    )
+
+
+_TIMES = {2: "twice", 3: "three times", 4: "four times"}
+
+
+@registers(tree_total_backwards)
+def template_tree_total_backwards(params: dict, detail: str = "full") -> ProblemCard:
+    """2025 November P1 11.2: the total probability over a two-branch tree is
+    given; one conditional is t times the other. Let the smaller be x, sum the two
+    branch products to the total, solve for x, then scale to a count (see
+    ``content/problems/tree_total_backwards.py``)."""
+    p = params
+    c = TREE_BACKWARDS_CONTEXTS[p["context"]]
+    r, t, q, x, n = p["r"], p["t"], p["q"], p["x"], p["n_people"]
+    pct = int(r * 100)
+    ev = c["event"]
+    coef = r * t + 1 - r
+    tex = sympy.latex
+    full = [
+        rf"\text{{Let }} P(\text{{{ev}}} \mid \text{{{c['no']}}}) = x"
+        rf"\text{{, so }} P(\text{{{ev}}} \mid \text{{{c['yes']}}}) = {t}x",
+        rf"{tex(r)}({t}x) + {tex(1 - r)}x = {tex(q)}",
+        rf"{tex(r * t)}x + {tex(1 - r)}x = {tex(q)}",
+        rf"{tex(coef)}x = {tex(q)} \quad\Rightarrow\quad x = {tex(x)}",
+    ]
+    if p["day"] == "no":
+        full.append(rf"{tex(x)} \times {n} = {tex(p['count'])} \text{{ {c['units']}}}")
+    else:
+        full.append(
+            rf"{t} \times {tex(x)} \times {n} = {tex(p['count'])} "
+            rf"\text{{ {c['units']}}}"
+        )
+    day = c["yes"] if p["day"] == "yes" else c["no"]
+    return ProblemCard(
+        instruction=(
+            f"At {c['place']}, {n} people each buy either {c['either']}. The "
+            f"chance of {c['stage']} is {pct}%. The chance of a person {c['buy']} "
+            f"on {c['yes']} is {_TIMES[t]} the chance of the person {c['buy']} "
+            f"on {c['no']}. The probability of a person {c['buy']} on any given "
+            f"day is ${tex(q)}$. Calculate the number of {c['units']} that will "
+            f"be sold on {day}."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
     )
 
 

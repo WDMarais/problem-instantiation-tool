@@ -2710,6 +2710,16 @@ _NOV2025_P1 = PaperSpec(
             problem_id="derivative_split_quotient",
             auto_marks=2,
         ),
+        # Question 11.2 — tree_total_backwards: the forward tree read from its far
+        # end. The two branch products and "= q" are hand-marked; the count is
+        # engine-graded.
+        PaperSlot(
+            "11.2",
+            4,
+            "total probability solved backwards — a conditional ratio, to a count",
+            problem_id="tree_total_backwards",
+            auto_marks=1,
+        ),
         # Question 11.3 whole — line_order_gap_arrangement, a sibling of the served
         # line_gap_arrangement with the pair's order fixed: (n − 1)!, then m or
         # more between, a row per place of the first. The n! in the denominator is
