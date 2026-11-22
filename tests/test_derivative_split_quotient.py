@@ -68,7 +68,9 @@ def test_the_memo_lines_are_the_split_and_its_derivative():
         for term in sympy.Add.make_args(split):
             coef, _ = term.as_coeff_exponent(_x)
             assert not coef.has(_x), (seed, term)
-        der = _expr(card.worked_steps[-1].removeprefix(r"\dfrac{dy}{dx} = "))
+        assert len(card.worked_steps) == 3, seed  # the same shape on every draw
+        assert card.worked_steps[1].startswith(r"\dfrac{dy}{dx} = "), seed
+        der = _expr(card.worked_steps[-1].removeprefix("= "))
         assert sympy.simplify(der - sympy.diff(y, _x)) == 0, seed
 
 
@@ -78,7 +80,8 @@ def test_the_source_numbers_reproduce_its_answers():
     card = template(p)
     assert card.display_math == r"y = \dfrac{2x^{4} + 1}{x^{2}}"
     assert card.worked_steps[0] == "y = 2x^{2} + x^{-2}"
-    assert card.worked_steps[-1] == r"\dfrac{dy}{dx} = 4x - 2x^{-3}"
+    assert card.worked_steps[1] == r"\dfrac{dy}{dx} = 2(2)x^{1} + 1(-2)x^{-3}"
+    assert card.worked_steps[-1] == "= 4x - 2x^{-3}"
 
 
 class _Picker(random.Random):
@@ -96,11 +99,12 @@ class _Picker(random.Random):
         return list(self._exponents)
 
 
-def test_a_constant_term_is_named_in_the_memo():
-    for _, inst in _all():
+def test_a_constant_term_differentiates_to_zero_in_the_power_rule_line():
+    for seed, inst in _all():
         p = inst.params
-        named = any("constant" in s for s in template(p).worked_steps)
-        assert named == (p["m"] in (p["p"], p["q"]))
+        rule = template(p).worked_steps[1].removeprefix(r"\dfrac{dy}{dx} = ")
+        has_zero = "0" in rule.split(" + ")
+        assert has_zero == (p["m"] in (p["p"], p["q"])), seed
 
 
 def test_draws_reach_negative_powers_and_plain_polynomials():
