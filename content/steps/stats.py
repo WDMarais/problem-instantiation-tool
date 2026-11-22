@@ -108,6 +108,8 @@ def count_beyond(data, centre, var, direction) -> sympy.Integer:
         k = sum(1 for x in data if x < centre and (x - centre) ** 2 > var)
     elif direction == "within":
         k = count_within(data, centre, var)
+    elif direction == "outside":
+        k = sum(1 for x in data if (x - centre) ** 2 > var)
     else:
         raise UnknownDirectionError(f"no count in the direction {direction!r}")
     return sympy.Integer(k)
@@ -370,6 +372,53 @@ def count_below(uppers, cum, at) -> int:
     return cum[list(uppers).index(at)]
 
 
+def frequencies(cum) -> list[int]:
+    """The class frequencies back out of a cumulative column: the differences of
+    the running totals."""
+    return [c - b for b, c in zip([0, *cum[:-1]], cum)]
+
+
+def count_between(uppers, cum, lo, hi) -> int:
+    """How many lie above the boundary ``lo`` and up to ``hi``: the running total
+    at ``hi`` less the one at ``lo``."""
+    uppers = list(uppers)
+    return cum[uppers.index(hi)] - cum[uppers.index(lo)]
+
+
+def grouped_mean(bounds, freqs) -> sympy.Rational:
+    """The estimated mean Σf·x / Σf, x each class's midpoint, exact."""
+    mids = [sympy.Rational(a + b, 2) for a, b in zip(bounds, bounds[1:])]
+    return sum(f * m for f, m in zip(freqs, mids)) / sum(freqs)
+
+
+def grouped_median(bounds, freqs) -> sympy.Rational:
+    """The estimated median, by linear interpolation inside the class holding the
+    (n/2)-th value, exact."""
+    half = sympy.Rational(sum(freqs), 2)
+    below = 0
+    for (lo, hi), f in zip(zip(bounds, bounds[1:]), freqs):
+        if below + f >= half:
+            return lo + (half - below) / f * (hi - lo)
+        below += f
+    raise NotOneSolutionError(f"no class holds the median of {list(freqs)}")
+
+
+SKEWS = ("positively skewed", "negatively skewed", "symmetric")
+
+
+def grouped_skew(bounds, freqs) -> str:
+    """The skewness the grouped data show, from where the mean sits against the
+    median: pulled above it by a tail to the right, "positively skewed"; below it,
+    "negatively skewed"; on it, "symmetric"."""
+    gap = grouped_mean(bounds, freqs) - grouped_median(bounds, freqs)
+    return SKEWS[0] if gap > 0 else SKEWS[1] if gap < 0 else SKEWS[2]
+
+
+def missing_value(known, n, mean) -> sympy.Integer:
+    """The one value left out of a list of n with the stated mean: n·x̄ − Σ(rest)."""
+    return sympy.Integer(n * mean - sum(known))
+
+
 # ── a split at a threshold, and a percentage increase on each side ─────────────
 
 
@@ -472,6 +521,11 @@ OPS: dict[str, Op] = {
     ),
     "split_midpoint": lambda mid_a, mid_b: (split_midpoint(mid_a, mid_b),),
     "count_below": lambda uppers, cum, at: (count_below(uppers, cum, at),),
+    "frequencies": lambda cum: (frequencies(cum),),
+    "count_between": lambda uppers, cum, lo, hi: (count_between(uppers, cum, lo, hi),),
+    "grouped_skew": lambda bounds, freqs: (grouped_skew(bounds, freqs),),
+    "missing_value": lambda known, n, mean: (missing_value(known, n, mean),),
+    "include": lambda values, value: ([*values, value],),
     "below": lambda data, threshold: (below(data, threshold),),
     "at_or_above": lambda data, threshold: (at_or_above(data, threshold),),
     "count": lambda values: (len(values),),

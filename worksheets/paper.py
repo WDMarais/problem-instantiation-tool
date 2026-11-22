@@ -3671,6 +3671,28 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("decrease", 1, "4"),
             ),
         ),
+        # Question 2 whole — cumulative_skew_missing, a COMPOUND built for it
+        # (2026-11-22): a cumulative frequency table of times (the total, a count
+        # between two boundaries, the histogram, the skew by mean against median),
+        # then quiz scores with one withheld (the missing score, σ, the count
+        # outside one σ). Our own contexts. The 12 headline marks split 6
+        # engine-graded (the total, the count, the skew, the missing score, σ, the
+        # count outside) + 6 hand-marked (the subtraction, the histogram's three,
+        # the mean equation, the interval).
+        PaperSlot(
+            "2",
+            12,
+            "cumulative table — total, count between, histogram, skew; missing "
+            "score, σ, scores outside one σ",
+            problem_id="cumulative_skew_missing",
+            parts=(
+                PartPick("total", 1, "1.1"),
+                PartPick("between", 2, "1.2"),
+                PartPick("histogram", 3, "1.3"),
+                PartPick("skew", 1, "1.4"),
+                PartPick("outside", 5, "2"),
+            ),
+        ),
     ),
 )
 

@@ -14,6 +14,10 @@ import sympy
 from content.problems.box_whisker_in_x import POSITIONS, as_expr, box_whisker_in_x
 from content.problems.box_whisker_in_x import model as box_model
 from content.problems.box_whisker_in_x import x as box_x
+from content.problems.cumulative_skew_missing import cumulative_skew_missing
+from content.problems.cumulative_skew_missing import (
+    model as cumulative_skew_missing_model,
+)
 from content.problems.grouped_absent import grouped_absent
 from content.problems.grouped_absent import model as absent_model
 from content.problems.grouped_mean_solve import grouped_mean_solve
@@ -1557,7 +1561,7 @@ def _rd_line(p: dict) -> tuple[float, float]:
 
 
 def _money(x: float) -> str:
-    """A 2-dp amount in rand as the memo writes it inside a sum: 331\,397{,}20."""
+    r"""A 2-dp amount in rand as the memo writes it inside a sum: 331\,397{,}20."""
     return f"{x:,.2f}".replace(",", r"\,").replace(".", "{,}")
 
 
@@ -1627,4 +1631,174 @@ REGRESSION_DEPRECIATION_PARTS = (
     PartSpec("predict", _regression_depreciation_predict, default_marks=2),
     PartSpec("valid", _regression_depreciation_valid, default_marks=2),
     PartSpec("decrease", _regression_depreciation_decrease, default_marks=1),
+)
+
+
+@registers(cumulative_skew_missing)
+def template_cumulative_skew_missing(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 2: a cumulative frequency table
+    of times, then n quiz scores with one withheld; the total, a count between two
+    boundaries, the histogram (hand-marked; the memo draws it), the skew, and the
+    scores outside one σ. Engine-graded 1 + 1 + 0 + 1 + 3 = 6."""
+    return ProblemCard(
+        instruction=(
+            "The cumulative frequency table below shows the time (in minutes) that "
+            f"a group of {params['context'].split(' ', 1)[0]} "
+            f"{params['context'].split(' ', 1)[1]}."
+        ),
+        display_math=_cum_table_latex(params),
+        worked_steps=[],
+        subparts=compose_parts(
+            CUMULATIVE_SKEW_MISSING_PARTS, cumulative_skew_missing, params, detail
+        ),
+    )
+
+
+def _cum_label(lo: int, hi: int) -> str:
+    return rf"{lo} < t \le {hi}"
+
+
+def _cum_table_latex(p: dict) -> str:
+    rows = [rf"{_cum_label(0, hi)} & {c}" for hi, c in zip(p["uppers"], p["cum"])]
+    return (
+        r"\begin{array}{c|c}\text{time } t\text{ (minutes)} & "
+        r"\text{cumulative frequency} \\ \hline " + r" \\ ".join(rows) + r"\end{array}"
+    )
+
+
+def _csm_res(p: dict) -> dict:
+    return cumulative_skew_missing_model(p).results()
+
+
+def _csm_total(p: dict) -> PartText:
+    return PartText(
+        "How many people are represented in the table?",
+        [
+            rf"\text{{the last running total: }} n = {p['total']}",
+        ],
+    )
+
+
+def _csm_between(p: dict) -> PartText:
+    lo, hi = p["between_lo"], p["between_hi"]
+    cum = dict(zip(p["uppers"], p["cum"]))
+    return PartText(
+        f"How many of them took more than {lo} minutes and up to {hi} minutes?",
+        [
+            rf"\text{{number}} = {cum[hi]} - {cum[lo]}",
+            rf"= {_csm_res(p)['between']}",
+        ],
+    )
+
+
+def _histogram_svg(bounds: list[int], freqs: list[int]) -> str:
+    """The memo's histogram: one bar per class at its frequency, no gaps."""
+    top = max(freqs)
+    step = 5 if top <= 40 else 10
+    y_max = (top // step + 1) * step
+    items = [
+        Polyline(((lo, 0), (lo, f), (hi, f), (hi, 0)), width=1.6)
+        for (lo, hi), f in zip(zip(bounds, bounds[1:]), freqs)
+    ]
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=bounds[-1] + bounds[1] // 2,
+            y_min=0,
+            y_max=y_max,
+            items=tuple(items),
+            x_ticks=tuple(bounds),
+            y_ticks=tuple(range(0, y_max + 1, step)),
+            x_label="t (minutes)",
+            y_label="frequency",
+        ),
+        width=380,
+        height=260,
+    )
+
+
+def _csm_histogram(p: dict) -> PartText:
+    freqs = _csm_res(p)["freqs"]
+    b = p["bounds"]
+    diffs = [
+        rf"{c} - {prev} = {f}" if prev else rf"{c}"
+        for prev, c, f in zip([0, *p["cum"][:-1]], p["cum"], freqs)
+    ]
+    cut = 3
+    return PartText(
+        "Draw a histogram to represent the information in the table.",
+        [
+            r"\text{frequencies: differences of the running totals}",
+            r";\ ".join(diffs[:cut]),
+            r";\ ".join(diffs[cut:]),
+            r"\text{bars on }"
+            + r",\ ".join(_cum_label(lo, hi) for lo, hi in zip(b[:3], b[1:4]))
+            + r",\ \ldots",
+            r"\text{heights }" + r";\ ".join(map(str, freqs)) + r"\text{, no gaps}",
+        ],
+        memo_svg=_histogram_svg(b, freqs),
+    )
+
+
+def _csm_skew(p: dict) -> PartText:
+    b, f = p["bounds"], _csm_res(p)["freqs"]
+    skew = _csm_res(p)["skew"]
+    mean = stats.grouped_mean(b, f)
+    median = stats.grouped_median(b, f)
+    if skew == "symmetric":
+        steps = [
+            r"\text{the frequencies mirror about the middle class: }"
+            + r";\ ".join(map(str, f)),
+            # the middle class's midpoint: whole, or a half when w is odd
+            r"\text{mean} = \text{median} = "
+            + (str(int(mean)) if mean == int(mean) else f"{float(mean):.1f}").replace(
+                ".", "{,}"
+            ),
+        ]
+    else:
+        side = "right" if skew.startswith("positively") else "left"
+        rel = ">" if side == "right" else "<"
+        steps = [
+            rf"\text{{the bars tail off to the {side}}}",
+            rf"\text{{mean}} \approx {_dp2tex(_half_up(mean))} {rel} "
+            rf"\text{{median}} \approx {_dp2tex(_half_up(median))}",
+        ]
+    return PartText(
+        "Comment on the skewness of the data. (Answer positively skewed, "
+        "negatively skewed or symmetric.)",
+        [*steps, rf"\text{{{skew}}}"],
+    )
+
+
+def _csm_outside(p: dict) -> PartText:
+    res = _csm_res(p)
+    n, m = p["n_scores"], p["mean_given"]
+    shown, x = p["shown"], int(res["missing"])
+    sd = _half_up(res["sd"])
+    lo, hi = _half_up(m - sd), _half_up(m + sd)
+    hits = sorted(v for v in res["scores"] if (v - m) ** 2 > res["variance"])
+    listed = r";\ ".join(map(str, hits)) if hits else r"\text{none}"
+    return PartText(
+        f"A team of {n} learners took part in a quiz. On average, each learner "
+        f"scored {m} points. The scores of {n - 1} of the learners are: "
+        f"{'; '.join(map(str, shown))}. How many of the learners' scores lie "
+        "outside one standard deviation of the mean?",
+        [
+            rf"\dfrac{{{' + '.join(map(str, shown))} + x}}{{{n}}} = {m}",
+            rf"x + {sum(shown)} = {n * m}\;\Rightarrow\; x = {x}",
+            rf"\sigma = {_dp2tex(sd)}",
+            rf"(\bar{{x}} - \sigma;\ \bar{{x}} + \sigma) = ({_dp2tex(lo)};\ "
+            rf"{_dp2tex(hi)})",
+            rf"\text{{outside: }}{listed}",
+            rf"\text{{number of scores}} = {int(res['outside'])}",
+        ],
+    )
+
+
+CUMULATIVE_SKEW_MISSING_PARTS = (
+    PartSpec("total", _csm_total, default_marks=1, suffix="1.1"),
+    PartSpec("between", _csm_between, default_marks=2, suffix="1.2"),
+    PartSpec("histogram", _csm_histogram, default_marks=3, suffix="1.3"),
+    PartSpec("skew", _csm_skew, default_marks=1, suffix="1.4"),
+    PartSpec("outside", _csm_outside, default_marks=5, suffix="2"),
 )
