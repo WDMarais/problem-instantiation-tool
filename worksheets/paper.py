@@ -2670,6 +2670,31 @@ _NOV2025_P1 = PaperSpec(
             "future value of an annuity, quarterly deposits",
             problem_id="finance_fv_annuity_amount",
         ),
+        # Question 8 — calculus. 8.1 is a line, so its own small generator: the
+        # numerator bh and f′ graded, f(x + h) and the substitution by hand.
+        PaperSlot(
+            "8.1",
+            4,
+            "differentiate a line from first principles",
+            problem_id="derivative_first_principles_linear",
+            auto_marks=2,
+        ),
+        # The source's is a two-term quartic with no constant; ours is degree 2 or
+        # 3 with one. Same move, power rule term by term, at the same 2 marks.
+        PaperSlot(
+            "8.2.1",
+            2,
+            "differentiate a polynomial",
+            problem_id="derivative_polynomial",
+        ),
+        # Split over the monomial first (the two hand marks), then the power rule.
+        PaperSlot(
+            "8.2.2",
+            4,
+            "differentiate a polynomial over a power of x, split first",
+            problem_id="derivative_split_quotient",
+            auto_marks=2,
+        ),
     ),
 )
 
