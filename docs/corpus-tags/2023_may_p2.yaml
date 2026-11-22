@@ -309,6 +309,8 @@
   methods:
     - ops: [trig.reduction, trig.co_ratio, substitute.value]
       marks: [1, 0, 1]                     # −sin 70° = −cos 20°
+    - ops: [trig.reduction, trig.reference_triangle]
+      marks: [1, 1]                        # sin 70° read off a sketched triangle with 20° and adjacent side p
 
 - paper: 2023_may_p2
   q: "5.2.3"
@@ -317,8 +319,8 @@
   object: ratio_from_equation
   asks: expression_in_terms
   methods:
-    - ops: [trig.double_angle, rearrange.make_subject, substitute.value, solve.power]
-      marks: [1, 1, 1, 0]                  # cos 20° = 1 − 2sin²10°
+    - ops: [trig.double_angle, rearrange.make_subject, solve.power, substitute.value]
+      marks: [1, 0, 1, 1]                  # cos 20° = 1 − 2sin²10°; the tick is on taking the root, then p in
     - ops: [trig.angle_split, trig.compound_angle, trig.special_angles, trig.identity.square, substitute.value]
       marks: [1, 1, 0, 0, 1]               # 30° − 20°, 70° − 60° or 90° − 80°, sin 20° = √(1 − p²)
 
@@ -330,7 +332,7 @@
   asks: value
   methods:
     - ops: [trig.compound_angle, rearrange.simplify, trig.special_angles]
-      marks: [1, 1, 1]                     # cos((A + 55°) − (A + 10°)), cos 45°, √2/2
+      marks: [2, 0, 1]                     # ✓✓ cos((A + 55°) − (A + 10°)); cos 45° unticked; √2/2
 
 - paper: 2023_may_p2
   q: "5.4.1"
@@ -512,7 +514,7 @@
     - ops: [euclid.angle_sum_triangle, euclid.centre_perp_chord]
       marks: [2, 1]                        # KM̂O = 180° − 18° − 72° = 90° (S, S), the perpendicular from the centre R
     - ops: [euclid.isosceles, euclid.angle_sum_triangle, euclid.centre_perp_chord]
-      marks: [1, 1, 1]
+      marks: [1, 1, 1]                     # OK̂T = 54° itself is unticked; its tick is on K̂₁ = 54° − 18° = 36°
 
 - paper: 2023_may_p2
   q: "8.2.1"
