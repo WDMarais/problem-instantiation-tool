@@ -2657,6 +2657,14 @@ _NOV2025_P1 = PaperSpec(
             auto_marks=3,
             display="rearrange",
         ),
+        # A non-monic quadratic in k^x, so a fractional u and a negative x: the
+        # sibling built for it. All four marks are graded decisions.
+        PaperSlot(
+            "1.1.4",
+            4,
+            "exponential equation — non-monic in k^x, a fractional u",
+            problem_id="exponential_equation_lead",
+        ),
         # Question 7 — finance. 7.1 and 7.2 fit as-is; 7.2 is the id's own anchor.
         PaperSlot(
             "7.1",
