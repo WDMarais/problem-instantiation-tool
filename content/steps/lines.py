@@ -92,6 +92,14 @@ def acute_between(theta1: float, theta2: float) -> float:
     return raw if raw <= 90 else 180 - raw
 
 
+def meet(m1, c1, m2, c2) -> tuple[sympy.Rational, sympy.Rational]:
+    """Where y = m1·x + c1 meets y = m2·x + c2: equate the right-hand sides."""
+    if m1 == m2:
+        raise DegenerateLineError(f"gradients {m1} and {m2}: the lines never meet")
+    x = sympy.Rational(c2 - c1) / (m1 - m2)
+    return x, m1 * x + c1
+
+
 _x = sympy.Symbol("x")
 
 # The same steps as an op catalogue (``OPS``) the problem models' moves name
@@ -135,4 +143,10 @@ OPS: dict[str, Op] = {
     # the angle at the centre, twice the angle at the circumference on the same
     # arc, from that angle as printed (2 dp)
     "angle_at_centre": lambda inscribed: (round(2 * inscribed, 2),),
+    # where two lines y = mx + c meet, as its two coordinates
+    "meet_coords": lambda m1, c1, m2, c2: meet(m1, c1, m2, c2),
+    # two coordinates as one point
+    "point": lambda x, y: ((x, y),),
+    # a parallelogram's area: a side times the perpendicular height onto it
+    "base_times_height": lambda base, height: (sympy.expand(base * height),),
 }

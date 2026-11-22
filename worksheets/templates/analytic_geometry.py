@@ -36,6 +36,7 @@ from content.problems.circumcentre import circumcentre
 from content.problems.inclination_angle import inclination_angle
 from content.problems.line_equation import line_equation
 from content.problems.parallel_lines_circle import parallel_lines_circle
+from content.problems.parallelogram_foot_area import parallelogram_foot_area
 from content.problems.perpendicular_foot import perpendicular_foot
 from content.problems.right_triangle_circumcentre import right_triangle_circumcentre
 from content.steps import lines
@@ -1995,4 +1996,141 @@ RIGHT_TRIANGLE_CIRCUMCENTRE_PARTS = (
     PartSpec("area", _rt_area, default_marks=3),
     PartSpec("centre", _rt_centre, default_marks=3),
     PartSpec("angle_p", _rt_angle_p, default_marks=2),
+)
+
+
+@registers(parallelogram_foot_area)
+def template_parallelogram_foot_area(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 3. The triangle PQR by its
+    vertices; θ the inclination of QR. Seven parts: QR, m_QR, θ, QR's equation, S
+    making PQRS a parallelogram, the foot T of the perpendicular from P, and
+    PQRS's area."""
+    P, Q, R = (_pt(params[k]) for k in ("P", "Q", "R"))
+    return ProblemCard(
+        instruction=(
+            rf"The triangle $PQR$ has vertices $P{P}$, $Q{Q}$ and $R{R}$. "
+            r"$\theta$ is the angle of inclination of $QR$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            PARALLELOGRAM_FOOT_AREA_PARTS, parallelogram_foot_area, params, detail
+        ),
+        graph_svg=_labelled_triangle_scene(params, ("P", "Q", "R")),
+    )
+
+
+def _labelled_triangle_scene(params: dict, keys: tuple[str, str, str]) -> str:
+    """A triangle at its true vertices, labelled by letter only (the parts work
+    from the printed coordinates); O is in view so the axes show."""
+    pts = {k: (float(params[k][0]), float(params[k][1])) for k in keys}
+    xs = [0.0] + [x for x, _ in pts.values()]
+    ys = [0.0] + [y for _, y in pts.values()]
+    padx = max((max(xs) - min(xs)) * 0.12, 1.0)
+    pady = max((max(ys) - min(ys)) * 0.12, 1.0)
+    a, b, c = (pts[k] for k in keys)
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Polyline(points=(a, b, c, a), color=_AG_TRI_COLOR),
+            *(ScenePoint(x, y, label=k) for k, (x, y) in pts.items()),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=440, height=352)
+
+
+def _pfa_side(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the length of $QR$. Leave your answer in simplified surd form.",
+        _rt_length("QR", p["Q"], p["R"]),
+    )
+
+
+def _pfa_gradient(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the gradient of $QR$.",
+        [
+            r"m_{QR} = \frac{y_Q - y_R}{x_Q - x_R}",
+            gradient_memo("QR", p["Q"], p["R"]),
+        ],
+    )
+
+
+def _pfa_inclination(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the size of $\theta$.",
+        inclination_memo(p["m_QR"], "m_{QR}", r"\theta"),
+    )
+
+
+def _pfa_line(p: dict) -> PartText:
+    return PartText(
+        r"Determine the equation of $QR$ in the form $y = mx + c$.",
+        [
+            rf"y = {sympy.latex(p['m_QR'])}x + c\ \text{{through }} Q{_pt(p['Q'])}",
+            intercept_memo(p["m_QR"], p["Q"]),
+            line_memo("QR", p["m_QR"], p["c_QR"]),
+        ],
+    )
+
+
+def _pfa_fourth(p: dict) -> PartText:
+    (qx, qy), (rx, ry), (px, py) = p["Q"], p["R"], p["P"]
+    dx, dy = rx - qx, ry - qy
+    return PartText(
+        r"$S$ is the point that makes $PQRS$ (in that order) a parallelogram. "
+        r"Write down the coordinates of $S$.",
+        [
+            r"PS \parallel QR \text{ and } PS = QR\text{: } P \to S \text{ is the "
+            r"same shift as } Q \to R",
+            rf"Q \to R:\ (x;y) \to (x {_signed(dx)};\ y {_signed(dy)})",
+            rf"S = ({px} {_signed(dx)};\ {py} {_signed(dy)}) = "
+            rf"({p['S_x']};\ {p['S_y']})",
+        ],
+    )
+
+
+def _pfa_foot(p: dict) -> PartText:
+    m, c, mp, cp = p["m_QR"], p["c_QR"], p["m_PT"], p["c_PT"]
+    return PartText(
+        r"$T$ is the point on $QR$ such that $PT \perp QR$. Calculate the "
+        r"coordinates of $T$.",
+        [
+            perpendicular_memo("PT", "QR", m),
+            intercept_memo(mp, p["P"]),
+            line_memo("PT", mp, cp),
+            rf"{line_rhs(mp, cp)} = {line_rhs(m, c)}"
+            r"\quad(\text{equate } PT \text{ and } QR)",
+            rf"x = {sympy.latex(p['T_x'])}",
+            on_line_memo("y", m, c, p["T_x"]),
+            rf"T({sympy.latex(p['T_x'])};\ {sympy.latex(p['T_y'])})",
+        ],
+    )
+
+
+def _pfa_area(p: dict) -> PartText:
+    qr, pt = sympy.latex(p["QR"]), sympy.latex(p["PT"])
+    return PartText(
+        r"Calculate the area of parallelogram $PQRS$.",
+        [
+            r"PT \perp QR\text{: } PT \text{ is the height on the base } QR",
+            *_rt_length("PT", p["P"], p["T"]),
+            rf"\text{{area}} = QR \cdot PT = ({qr})({pt}) = "
+            rf"{sympy.latex(p['area'])}\text{{ units}}^2",
+        ],
+    )
+
+
+PARALLELOGRAM_FOOT_AREA_PARTS = (
+    PartSpec("side", _pfa_side, default_marks=2),
+    PartSpec("gradient", _pfa_gradient, default_marks=2),
+    PartSpec("inclination", _pfa_inclination, default_marks=2),
+    PartSpec("line", _pfa_line, default_marks=2),
+    PartSpec("fourth", _pfa_fourth, default_marks=2),
+    PartSpec("foot", _pfa_foot, default_marks=5),
+    PartSpec("area", _pfa_area, default_marks=3),
 )

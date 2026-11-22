@@ -3693,6 +3693,28 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("outside", 5, "2"),
             ),
         ),
+        # Question 3 whole — parallelogram_foot_area, a COMPOUND built for it
+        # (2026-11-22) on right_triangle_circumcentre's line steps: a lattice
+        # triangle PQR; QR's length, gradient, inclination and equation, the S that
+        # makes PQRS a parallelogram, the foot T of the perpendicular from P, and
+        # the area as QR · PT. The 18 headline marks split 12 engine-graded + 6
+        # hand-marked (the substitutions, equating the lines).
+        PaperSlot(
+            "3",
+            18,
+            "lattice triangle — side, gradient, inclination, line, fourth vertex, "
+            "foot of the perpendicular, parallelogram area",
+            problem_id="parallelogram_foot_area",
+            parts=(
+                PartPick("side", 2, "1"),
+                PartPick("gradient", 2, "2"),
+                PartPick("inclination", 2, "3"),
+                PartPick("line", 2, "4"),
+                PartPick("fourth", 2, "5"),
+                PartPick("foot", 5, "6"),
+                PartPick("area", 3, "7"),
+            ),
+        ),
     ),
 )
 
