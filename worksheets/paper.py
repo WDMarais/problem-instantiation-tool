@@ -2665,6 +2665,13 @@ _NOV2025_P1 = PaperSpec(
             "exponential equation — non-monic in k^x, a fractional u",
             problem_id="exponential_equation_lead",
         ),
+        PaperSlot(
+            "1.2",
+            6,
+            "simultaneous equations stated in words — a line and a product",
+            problem_id="nonlinear_simultaneous_words",
+            auto_marks=2,
+        ),
         # Question 7 — finance. 7.1 and 7.2 fit as-is; 7.2 is the id's own anchor.
         PaperSlot(
             "7.1",

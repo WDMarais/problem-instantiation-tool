@@ -125,6 +125,7 @@ from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous,
     nonlinear_simultaneous_conic,
 )
+from content.problems.nonlinear_simultaneous_words import nonlinear_simultaneous_words
 from content.problems.ogive_reading import ogive_reading
 from content.problems.optimisation_solve import optimisation_solve
 from content.problems.parabola_and_exponential import DT_LIMIT as _PE_DT_LIMIT
@@ -2179,6 +2180,78 @@ def nonlinear_simultaneous_conic_in_scope(instance: ProblemInstance) -> list[str
     return reasons
 
 
+_NLS_WORDS_FIRST = re.compile(
+    r"^\$x\$ is (?:the sum of (\d+) and \$y\$|(\d+) (more|less) than \$y\$), and "
+)
+_NLS_WORDS_SECOND = re.compile(
+    r"(two|three|four|five|six) times the product of \$x\$ and \$y\$ is "
+    r"(?:equal to|(\d+) (more|less) than) the square of \$([xy])\$$"
+)
+_NLS_WORDS_N = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+_NLS_WORDS_MAX_Y = 8
+
+
+@in_scope_of(nonlinear_simultaneous_words)
+def nonlinear_simultaneous_words_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: two sentences — x is k more (less) than y; n times xy is d more
+    (less) than the square of x or of y. Read k, n, d and the squared variable back
+    out of the printed words, substitute x = y + k, collect the quadratic in y by
+    hand-expanded coefficients, solve it by its discriminant in exact integers, and
+    cross-check the stored y-values and (x, y) pairs.
+
+    Independent of the generator, which draws one root and backs out the other."""
+    p = instance.params
+    text = p["statement"]
+    reasons: list[str] = []
+    first = _NLS_WORDS_FIRST.match(text)
+    second = _NLS_WORDS_SECOND.search(text)
+    if not first or not second:
+        return [f"statement does not read as the two sentences: {text!r}"]
+    if first.group(1):
+        k = int(first.group(1))
+    else:
+        k = int(first.group(2)) * (1 if first.group(3) == "more" else -1)
+    n = _NLS_WORDS_N[second.group(1)]
+    d = (
+        int(second.group(2)) * (1 if second.group(3) == "more" else -1)
+        if (second.group(2))
+        else 0
+    )
+    square = second.group(4)
+    if k == 0:
+        reasons.append("x = y: the line is the identity, not a translation")
+
+    # n·y(y + k) = S² + d with S = y + k or y, collected to qa·y² + qb·y + qc = 0.
+    qa = n - 1
+    if square == "x":
+        qb, qc = n * k - 2 * k, -(k * k + d)
+    else:
+        qb, qc = n * k, -d
+    if qa == 0:
+        reasons.append("n = 1: the y² terms cancel, a linear equation")
+        return reasons
+    disc = qb * qb - 4 * qa * qc
+    if disc <= 0:
+        reasons.append(f"discriminant {disc} ≤ 0: fewer than two pairs")
+        return reasons
+    root = math.isqrt(disc)
+    if root * root != disc:
+        reasons.append(f"discriminant {disc} is not a perfect square: surd pairs")
+        return reasons
+    ys = frozenset(sympy.Rational(-qb + sg * root, 2 * qa) for sg in (1, -1))
+    if not any(v.q == 1 for v in ys):
+        reasons.append(f"no integer y in {set(ys)}: the quadratic will not factorise")
+    for v in ys:
+        if abs(v) > _NLS_WORDS_MAX_Y:
+            reasons.append(f"y = {v} exceeds band {_NLS_WORDS_MAX_Y}")
+    pairs = frozenset((v + k, v) for v in ys)
+    if ys != p["y_values"]:
+        reasons.append(f"stored y-values {set(p['y_values'])} ≠ {set(ys)}")
+    if pairs != p["solution_pairs"]:
+        reasons.append(f"stored pairs {set(p['solution_pairs'])} ≠ {set(pairs)}")
+    return reasons
+
+
 # ── exponents & surds family (ladder 10) ─────────────────────────────────────────
 #
 # Of the three archetypes only exponential_equation carries F1 surface. The two
@@ -2234,6 +2307,44 @@ def exponential_equation_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"stored valid {set(p['valid_u'])} ≠ {set(valid)}")
     if frozenset(x_roots) != p["x_roots"]:
         reasons.append(f"stored x-roots {set(p['x_roots'])} ≠ {x_roots}")
+    return reasons
+
+
+@in_scope_of(exponential_equation_lead)
+def exponential_equation_lead_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a·k^(2x) + b·k^x + c = 0 with a ≠ 1. Re-solve a·u² + b·u + c = 0
+    from the shown coefficients with sympy; it must have two distinct rational
+    roots (factorisable), at least one positive (else no solution), and every
+    positive one an integer power of k (x = log_k u an integer, negative or
+    not). Cross-check the stored candidate / valid / x-root sets."""
+    p = instance.params
+    k, a, b, c = p["base"], p["a_coef"], p["b_coef"], p["c_coef"]
+    reasons: list[str] = []
+    if a in (0, 1):
+        reasons.append(f"a = {a}: not the non-monic equation this item asks")
+    u = sympy.Symbol("u")
+    roots = sympy.solve(a * u**2 + b * u + c, u)
+    if len(set(roots)) != 2 or not all(r.is_rational for r in roots):
+        reasons.append(f"a·u² + b·u + c has roots {roots}: not two distinct rationals")
+        return reasons
+    cands = frozenset(roots)
+    valid = frozenset(r for r in cands if r > 0)
+    if not valid:
+        reasons.append("no candidate u is positive: k^x > 0 leaves no solution")
+    x_roots = set()
+    for r in valid:
+        x = sympy.nsimplify(sympy.log(r, k))
+        if not x.is_integer:
+            reasons.append(f"u = {r} is not an integer power of {k}")
+        else:
+            x_roots.add(int(x))
+    for key, mine in (
+        ("candidate_u", cands),
+        ("valid_u", valid),
+        ("x_roots", frozenset(x_roots)),
+    ):
+        if mine != p[key]:
+            reasons.append(f"stored {key} {set(p[key])} ≠ {set(mine)}")
     return reasons
 
 
@@ -2310,44 +2421,6 @@ def hyperbola_properties_in_scope(instance: ProblemInstance) -> list[str]:
     r = int(math.isqrt(a))
     if r * r != a:
         reasons.append(f"a = {a} is not a perfect square: A is not a lattice point")
-@in_scope_of(exponential_equation_lead)
-def exponential_equation_lead_in_scope(instance: ProblemInstance) -> list[str]:
-    """Presented: a·k^(2x) + b·k^x + c = 0 with a ≠ 1. Re-solve a·u² + b·u + c = 0
-    from the shown coefficients with sympy; it must have two distinct rational
-    roots (factorisable), at least one positive (else no solution), and every
-    positive one an integer power of k (x = log_k u an integer, negative or
-    not). Cross-check the stored candidate / valid / x-root sets."""
-    p = instance.params
-    k, a, b, c = p["base"], p["a_coef"], p["b_coef"], p["c_coef"]
-    reasons: list[str] = []
-    if a in (0, 1):
-        reasons.append(f"a = {a}: not the non-monic equation this item asks")
-    u = sympy.Symbol("u")
-    roots = sympy.solve(a * u**2 + b * u + c, u)
-    if len(set(roots)) != 2 or not all(r.is_rational for r in roots):
-        reasons.append(f"a·u² + b·u + c has roots {roots}: not two distinct rationals")
-        return reasons
-    cands = frozenset(roots)
-    valid = frozenset(r for r in cands if r > 0)
-    if not valid:
-        reasons.append("no candidate u is positive: k^x > 0 leaves no solution")
-    x_roots = set()
-    for r in valid:
-        x = sympy.nsimplify(sympy.log(r, k))
-        if not x.is_integer:
-            reasons.append(f"u = {r} is not an integer power of {k}")
-        else:
-            x_roots.add(int(x))
-    for key, mine in (
-        ("candidate_u", cands),
-        ("valid_u", valid),
-        ("x_roots", frozenset(x_roots)),
-    ):
-        if mine != p[key]:
-            reasons.append(f"stored {key} {set(p[key])} ≠ {set(mine)}")
-    return reasons
-
-
     if q == 0:
         reasons.append("q = 0: the x-axis is an asymptote, so f has no x-intercept C")
     elif a % q != 0:
