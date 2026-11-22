@@ -3738,6 +3738,40 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("angle", 4, "8"),
             ),
         ),
+        # Question 5.1 — tan_given_in_k, a COMPOUND built for it (2026-11-22):
+        # tan θ = k for an even, non-special θ; a co-function of 90° − θ, a
+        # double-angle quotient over a disguised ±2 cos θ, and sin |2θ − 90°|, in
+        # terms of k. The 11 headline marks split 2 engine-graded (the co-function
+        # and the quotient) + 9 hand-marked; the compound angle is hand-marked
+        # whole, as other routes to it agree only at k = tan θ.
+        PaperSlot(
+            "5.1",
+            11,
+            "tan θ = k — a co-function, a double-angle quotient and a compound "
+            "angle in terms of k",
+            problem_id="tan_given_in_k",
+            parts=(
+                PartPick("cofunction", 2, "1"),
+                PartPick("quotient", 5, "2"),
+                PartPick("compound", 4, "3"),
+            ),
+        ),
+        # Question 5.2 — reduce_sqrt_real, a COMPOUND built for it (2026-11-22) on
+        # the reduction step: three factors, one past a whole turn, to ± sin x or
+        # ± cos x, then where √E is real on [0°; 360°]. The 6 headline marks
+        # split 3 engine-graded (the ratio, the set) + 3 hand-marked (the
+        # reductions).
+        PaperSlot(
+            "5.2",
+            6,
+            "three reductions past a whole turn to one ratio, then where its "
+            "square root is real",
+            problem_id="reduce_sqrt_real",
+            parts=(
+                PartPick("simplify", 4, "1"),
+                PartPick("real", 2, "2"),
+            ),
+        ),
     ),
 )
 

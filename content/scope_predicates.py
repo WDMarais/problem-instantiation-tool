@@ -153,6 +153,7 @@ from content.problems.quadratic_inequality import (
 from content.problems.quadratic_roots import problem as quadratic_factor
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
+from content.problems.reduce_sqrt_real import reduce_sqrt_real
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
 from content.problems.regression_depreciation import regression_depreciation
 from content.problems.regression_outlier import regression_outlier
@@ -169,6 +170,8 @@ from content.problems.slow_clock_series import slow_clock_series
 from content.problems.speed_distance import speed_distance
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
+from content.problems.tan_given_in_k import DENOMINATORS as _TGK_DENOMINATORS
+from content.problems.tan_given_in_k import tan_given_in_k
 from content.problems.telescoping_product import telescoping_product
 from content.problems.three_event_venn import three_event_venn
 from content.problems.touching_circles_similar import touching_circles_similar
@@ -2601,6 +2604,125 @@ def reduce_to_compound_ratio_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"the expression is {total:.6f}, not {p['f']} {theta}°")
     if p["target_latex"] != rf"\{p['target']} {2 * theta}^\circ":
         reasons.append(f"6.1.2 asks {p['target_latex']}, not a ratio of 2θ")
+    return reasons
+
+
+def _tgk_denominator(latex: str, half: float) -> float:
+    """The quotient's printed denominator, evaluated at the half angle (degrees)
+    from its LaTeX."""
+    text = latex.replace(r"\sin^2 {a}", "*sin(a)**2").replace(
+        r"\cos^2 {a}", "*cos(a)**2"
+    )
+    a = sympy.Symbol("a")
+    return float(sympy.sympify(text).subs(a, sympy.rad(half)))
+
+
+@in_scope_of(tan_given_in_k)
+def tan_given_in_k_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: tan θ = k for a whole θ, then a co-function of 90° − θ, a
+    quotient 2 sin a cos a over a disguised ±2 cos θ (a = θ/2), and sin |2θ − 90°|,
+    each in terms of k. The tutee builds the k-1 triangle and uses the
+    co-function, double-angle and compound-angle rules. In scope when θ is acute
+    and not special (k would be known), a is whole, the three printed angles
+    differ and none is 0°, and each answer, at k = tan θ, equals its ratio
+    computed in floats from the printed angles — independently of the generator."""
+    p = instance.params
+    reasons = []
+    theta, half = p["theta"], p["half"]
+    if not 0 < theta < 90 or theta % 15 == 0:
+        reasons.append(f"θ = {theta}° is not acute, or tan θ is a known value")
+    if 2 * half != theta:
+        reasons.append(f"the half angle {half}° is not θ/2")
+    angles = {theta, p["cof_angle"], p["comp_angle"]}
+    if len(angles) < 3 or 0 in angles:
+        reasons.append(f"the printed angles {sorted(angles)} repeat or include 0°")
+    k = math.tan(math.radians(theta))
+    den = _tgk_denominator(_TGK_DENOMINATORS[p["den_form"]][0], half)
+    h = math.radians(half)
+    want = {
+        "ans_cof": _CAC_FN[p["cof_fn"]](math.radians(p["cof_angle"])),
+        "ans_quot": 2 * math.sin(h) * math.cos(h) / den,
+        "ans_comp": math.sin(math.radians(p["comp_angle"])),
+    }
+    for key, value in want.items():
+        got = float(sympy.sympify(p[key]).subs(sympy.Symbol("k"), k))
+        if not math.isclose(got, value, abs_tol=1e-12):
+            reasons.append(f"{key} is {got:.9f} at k = tan θ, not {value:.9f}")
+        if sympy.sympify(p[key]).free_symbols != {sympy.Symbol("k")}:
+            reasons.append(f"{key} is not written in terms of k")
+    return reasons
+
+
+def _rsr_value(fn: str, base: int, sign: int, x: float) -> float:
+    """A printed factor fn(base° + sign·x) in floats, rounded off near 0."""
+    v = _CAC_FN[fn](math.radians(base + sign * x))
+    return 0.0 if abs(v) < 1e-9 else v
+
+
+@in_scope_of(reduce_sqrt_real)
+def reduce_sqrt_real_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: E, a quotient of three factors sin or cos of (base° ± x) or −x,
+    two over one; E as one ratio, then where √E is real on [0°; 360°]. The tutee
+    reduces each factor, cancels, and reads the sign of the ratio off the circle,
+    leaving out where E is undefined. In scope when every base is a whole number
+    of quarter turns, at least one is past 360°, none is a bare + x, the
+    simplified ratio is ± sin x or ± cos x and agrees with E wherever E is
+    defined, and the set holds exactly the half-degrees where E is defined and
+    ≥ 0 — checked in floats from the printed factors, independently of the
+    generator."""
+    p = instance.params
+    reasons = []
+    factors = [
+        (p[f"{f}_fn"], p[f"{f}_base"], p[f"{f}_sign"]) for f in ("f1", "f2", "f3")
+    ]
+    for fn, base, sign in factors:
+        if base % 90 or base < 0:
+            reasons.append(f"{fn}({base}° ± x) is not a quarter-turn reduction")
+        if base == 0 and sign > 0:
+            reasons.append(f"{fn} x is printed as it is, no reduction")
+    if max(base for _, base, _ in factors) <= 360:
+        reasons.append("no base is past 360°: no whole turn to take off")
+    x = sympy.Symbol("x")
+    ratio = sympy.sympify(p["answer_simplify"])
+    if ratio not in (
+        sympy.sin(x),
+        -sympy.sin(x),
+        sympy.cos(x),
+        -sympy.cos(x),
+    ):
+        reasons.append(f"E simplifies to {ratio}, not a single ratio")
+        return reasons
+    real_set = p["answer_real"]
+    pieces = real_set.args if isinstance(real_set, sympy.Union) else (real_set,)
+    spans = []
+    for i in pieces:  # an isolated point is a closed span of no width
+        if isinstance(i, sympy.FiniteSet):
+            spans += [(float(v), float(v), False, False) for v in i]
+        else:
+            spans.append((float(i.start), float(i.end), i.left_open, i.right_open))
+
+    def in_set(deg: float) -> bool:
+        return any(
+            (lo < deg if l_open else lo <= deg) and (deg < hi if r_open else deg <= hi)
+            for lo, hi, l_open, r_open in spans
+        )
+
+    fn = math.sin if ratio.has(sympy.sin) else math.cos
+    sign = -1 if ratio.could_extract_minus_sign() else 1
+    for step in range(721):
+        deg = step / 2
+        a, b, c = (_rsr_value(*f, deg) for f in factors)
+        if c == 0:
+            if in_set(deg):
+                reasons.append(f"x = {deg}° is in the set but E is undefined there")
+            continue
+        e = a * b / c
+        if not math.isclose(e, sign * fn(math.radians(deg)), abs_tol=1e-9):
+            reasons.append(f"E = {e:.6f} at x = {deg}°, not {ratio}")
+            break
+        if in_set(deg) != (e >= -1e-12):
+            reasons.append(f"x = {deg}°: E = {e:.6f}, but the set says otherwise")
+            break
     return reasons
 
 

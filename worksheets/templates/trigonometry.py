@@ -23,6 +23,7 @@ from content.problems.mast_area_angle import mast_area_angle
 from content.problems.quotient_identity import quotient_identity
 from content.problems.ratio_double_reduction import model as rdr_model
 from content.problems.ratio_double_reduction import ratio_double_reduction
+from content.problems.reduce_sqrt_real import reduce_sqrt_real
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
 from content.problems.rform_skills import (
     rform_find_phi,
@@ -40,6 +41,8 @@ from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.tan_and_double_angle import HALVES as TAD_HALVES
 from content.problems.tan_and_double_angle import model as tad_model
 from content.problems.tan_and_double_angle import tan_and_double_angle
+from content.problems.tan_given_in_k import DENOMINATORS as TGK_DENOMINATORS
+from content.problems.tan_given_in_k import tan_given_in_k
 from content.problems.terminal_arm_compound import model as tac_model
 from content.problems.terminal_arm_compound import terminal_arm_compound
 from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
@@ -64,6 +67,7 @@ from content.problems.triple_angle_quotient import triple_angle_quotient
 from content.steps.trig_ratios import C2 as _TAQ_C2
 from content.steps.trig_ratios import S2 as _TAQ_S2
 from content.steps.trig_ratios import C as _TAQ_C
+from content.steps.trig_ratios import S as RSR_S
 from content.steps.trig_ratios import S as _TAQ_S
 from content.steps.trig_ratios import X as _SCE_X
 from content.steps.trig_ratios import reduce_quarter
@@ -3059,3 +3063,195 @@ def template_root_trig_quadratic(params: dict, detail: str = "full") -> ProblemC
         display_math="",
         worked_steps=steps if detail == "full" else steps[-1:],
     )
+
+
+# ── tan θ = k: a co-function, a double-angle quotient, a compound angle (2025 Nov
+# P2 Q5.1)
+
+
+def _tgk_fraction(p: dict) -> str:
+    a = _deg(p["half"])
+    den = TGK_DENOMINATORS[p["den_form"]][0].format(a=a)
+    return rf"\dfrac{{2\sin {a}\cos {a}}}{{{den}}}"
+
+
+@registers(tan_given_in_k)
+def template_tan_given_in_k(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 5.1: tan θ = k for a whole θ;
+    three ratios in terms of k, without a calculator. The co-function and the
+    quotient are engine-graded; the compound angle is hand-marked."""
+    return ProblemCard(
+        instruction=(
+            rf"It is given that $\tan {_deg(params['theta'])} = k$. Without using a "
+            r"calculator, write each of the following in terms of $k$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(TAN_GIVEN_IN_K_PARTS, tan_given_in_k, params, detail),
+    )
+
+
+def _tgk_triangle(p: dict) -> list[str]:
+    t, L = _deg(p["theta"]), sympy.latex
+    return [
+        rf"\tan {t} = \frac{{k}}{{1}}:\ \text{{opposite }} k,\ \text{{adjacent }} 1",
+        rf"\text{{hypotenuse}} = \sqrt{{k^2 + 1^2}} = {L(p['hyp'])}",
+    ]
+
+
+def _tan_given_in_k_cofunction(p: dict) -> PartText:
+    t, c, L = _deg(p["theta"]), _deg(p["cof_angle"]), sympy.latex
+    fn = p["cof_fn"]
+    co = "cos" if fn == "sin" else "sin"
+    return PartText(
+        rf"$\{fn} {c}$",
+        [
+            *_tgk_triangle(p),
+            rf"\{fn} {c} = \{fn}(90^\circ - {t}) = \{co} {t}",
+            rf"= {L(p['ans_cof'])}",
+        ],
+    )
+
+
+def _tan_given_in_k_quotient(p: dict) -> PartText:
+    t, a, L = _deg(p["theta"]), _deg(p["half"]), sympy.latex
+    m = p["multiple"]
+    form = p["den_form"]
+    inner = r"1 - 2\sin^2" if form < 2 else r"2\cos^2"
+    tail = "" if form < 2 else " - 1"
+    pulled = {0: "-2", 1: "2", 2: "2", 3: "-2"}[form]
+    return PartText(
+        rf"${_tgk_fraction(p)}$",
+        [
+            rf"2\sin {a}\cos {a} = \sin(2 \times {a}) = \sin {t}",
+            rf"{TGK_DENOMINATORS[form][0].format(a=a)} = "
+            rf"{pulled}({inner} {a}{tail}) = {m}\cos {t}",
+            rf"{_tgk_fraction(p)} = \frac{{\sin {t}}}{{{m}\cos {t}}} = "
+            rf"\frac{{\tan {t}}}{{{m}}}",
+            rf"= {L(p['ans_quot'])}",
+        ],
+    )
+
+
+def _tan_given_in_k_compound(p: dict) -> PartText:
+    th, L = p["theta"], sympy.latex
+    t, c, angle = _deg(th), _deg(90 - th), _deg(p["comp_angle"])
+    big, small = (t, c) if th > 45 else (c, t)
+    # sin(big − small) = sin big cos small − cos big sin small; cos(90° − θ) = sin θ
+    sq = r"\sin^2" if th > 45 else r"\cos^2"
+    other = r"\cos^2" if th > 45 else r"\sin^2"
+    sin2 = L(p["sin"] ** 2)
+    cos2 = L(p["cos"] ** 2)
+    first, second = (sin2, cos2) if th > 45 else (cos2, sin2)
+    return PartText(
+        rf"$\sin {angle}$",
+        [
+            *_tgk_triangle(p),
+            rf"\sin {angle} = \sin({big} - {small})",
+            rf"= \sin {big}\cos {small} - \cos {big}\sin {small}",
+            rf"= {sq} {t} - {other} {t}",
+            rf"= {first} - {second}",
+            rf"= {L(p['ans_comp'])}",
+        ],
+    )
+
+
+TAN_GIVEN_IN_K_PARTS = (
+    PartSpec("cofunction", _tan_given_in_k_cofunction, default_marks=2),
+    PartSpec("quotient", _tan_given_in_k_quotient, default_marks=5),
+    PartSpec("compound", _tan_given_in_k_compound, default_marks=4),
+)
+
+
+# ── reductions past a whole turn, then where the root is real (2025 Nov P2 Q5.2)
+
+
+def _rsr_arg(base: int, sign: int) -> str:
+    x = "x" if sign > 0 else "-x"
+    return x if base == 0 else rf"{base}^\circ {'+' if sign > 0 else '-'} x"
+
+
+def _rsr_factor(p: dict, f: str) -> str:
+    return rf"\{p[f + '_fn']}({_rsr_arg(p[f + '_base'], p[f + '_sign'])})"
+
+
+def _rsr_quotient(p: dict) -> str:
+    top = _rsr_factor(p, "f1") + _rsr_factor(p, "f2")
+    return rf"\dfrac{{{top}}}{{{_rsr_factor(p, 'f3')}}}"
+
+
+def _rsr_ratio(r) -> str:
+    """±S or ±C as ±sin x or ±cos x."""
+    name = r"\sin x" if r.has(RSR_S) else r"\cos x"
+    return ("-" if r.could_extract_minus_sign() else "") + name
+
+
+def _rsr_reduction(p: dict, f: str) -> str:
+    fn, base, sign = p[f + "_fn"], p[f + "_base"], p[f + "_sign"]
+    line = _rsr_factor(p, f)
+    rest = base % 360
+    if base >= 360 and (rest or sign < 0):  # a whole turn (or two) off first
+        line += rf" = \{fn}({_rsr_arg(rest, sign)})"
+    return line + rf" = {_rsr_ratio(p['r_' + f])}"
+
+
+def _rsr_set(s) -> str:
+    """A union of intervals and points in degrees, as {0°} ∪ (a°; b°] ∪ ..."""
+    parts = []
+    for piece in s.args if isinstance(s, sympy.Union) else (s,):
+        if isinstance(piece, sympy.FiniteSet):
+            parts += [(float(v), rf"\{{{_deg(v)}\}}") for v in piece]
+        else:
+            left = "(" if piece.left_open else "["
+            right = ")" if piece.right_open else "]"
+            text = rf"{left}{_deg(piece.start)};\ {_deg(piece.end)}{right}"
+            parts.append((float(piece.start), text))
+    return r" \cup ".join(text for _, text in sorted(parts))
+
+
+@registers(reduce_sqrt_real)
+def template_reduce_sqrt_real(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 5.2: a quotient of three
+    reduction factors; simplify it to one ratio, then where its square root is
+    real on [0°; 360°]. The ratio (1 of 4) and the set (2) are engine-graded."""
+    return ProblemCard(
+        instruction=(rf"Given: $E = {_rsr_quotient(params)}$."),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            REDUCE_SQRT_REAL_PARTS, reduce_sqrt_real, params, detail
+        ),
+    )
+
+
+def _reduce_sqrt_real_simplify(p: dict) -> PartText:
+    rs = [_rsr_ratio(p["r_" + f]) for f in ("f1", "f2", "f3")]
+    rs = [rf"({r})" if r.startswith("-") else r for r in rs]
+    return PartText(
+        "Without using a calculator, simplify $E$ to a single trigonometric ratio "
+        "of $x$.",
+        [
+            *(_rsr_reduction(p, f) for f in ("f1", "f2", "f3")),
+            rf"E = \dfrac{{{rs[0]}{rs[1]}}}{{{rs[2]}}} = {_rsr_ratio(p['ratio'])}",
+        ],
+    )
+
+
+def _reduce_sqrt_real_real(p: dict) -> PartText:
+    ratio, den = _rsr_ratio(p["ratio"]), _rsr_ratio(p["r_f3"])
+    zeros = r",\ ".join(_deg(z) for z in sorted(p["undefined"]))
+    return PartText(
+        r"For which values of $x \in [0^\circ;\ 360^\circ]$ is $\sqrt{E}$ real?",
+        [
+            rf"\sqrt{{E}} \text{{ is real where }} E = {ratio} \ge 0",
+            rf"{ratio} \ge 0:\ x \in {_rsr_set(p['region'])}",
+            rf"E \text{{ is undefined where }} {den} = 0:\ x = {zeros}",
+            rf"x \in {_rsr_set(p['answer_real'])}",
+        ],
+    )
+
+
+REDUCE_SQRT_REAL_PARTS = (
+    PartSpec("simplify", _reduce_sqrt_real_simplify, default_marks=4),
+    PartSpec("real", _reduce_sqrt_real_real, default_marks=2),
+)

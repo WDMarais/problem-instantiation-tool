@@ -291,6 +291,12 @@ _REVIEWED: dict[str, Verdict] = {
         work="a rider proof: R̂₁ + R̂₂ by the tan-chord theorem, Ŝ₃ from 10.1, then "
         "the converse of the ext ∠ of a cyclic quad; statements with reasons",
     ),
+    "2025_nov_p2 5.1.2": Verdict(
+        hollow=False,
+        work="the numerator as sin 2a = sin θ, the denominator factored to "
+        "±2(1 − 2sin²a) or ±2(2cos²a − 1) and read as ±2cos θ, then sin/cos as "
+        "tan θ; the memo's lines carry each of those moves",
+    ),
 }
 
 
