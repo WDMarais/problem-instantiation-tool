@@ -305486,6 +305486,5704 @@
     ]
    }
   },
+  "regression_depreciation": {
+   "0": {
+    "canonicals": [
+     "50650500/113",
+     "-3171000/113",
+     "25282500/113",
+     "-0.9929",
+     "valid",
+     "561239/20"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 391\\,000 & & 5 & 310\\,000 \\\\ 2 & 400\\,000 & & 5 & 303\\,000 \\\\ 3 & 376\\,000 & & 9 & 206\\,000 \\\\ 3 & 347\\,000 & & 10 & 178\\,000 \\\\ 5 & 305\\,000 & & 10 & 151\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 448\\,234{,}51,\\quad B = -28\\,061{,}95",
+        "\\hat{y} = 448\\,234{,}51 - 28\\,061{,}95x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 448\\,234{,}51 - 28\\,061{,}95(8)",
+        "\\hat{y} = \\text{R}\\,223\\,738{,}91"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9929",
+        "|r| = 0{,}9929 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -28\\,061{,}95:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }28\\,061{,}95",
+        "\\text{average yearly decrease} = \\text{R}\\,28\\,061{,}95"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 391\\,000 & & 5 & 310\\,000 \\\\ 2 & 400\\,000 & & 5 & 303\\,000 \\\\ 3 & 376\\,000 & & 9 & 206\\,000 \\\\ 3 & 347\\,000 & & 10 & 178\\,000 \\\\ 5 & 305\\,000 & & 10 & 151\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 448\\,234{,}51 - 28\\,061{,}95x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,223\\,738{,}91"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,28\\,061{,}95"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9929,
+     "decrease": "561239/20",
+     "gradient": "-3171000/113",
+     "intercept": "50650500/113",
+     "n": 10,
+     "prediction": "25282500/113",
+     "validity": "valid",
+     "vehicle": "bakkies",
+     "x_pred": 8,
+     "xs": [
+      2,
+      2,
+      3,
+      3,
+      5,
+      5,
+      5,
+      9,
+      10,
+      10
+     ],
+     "ys": [
+      391000,
+      400000,
+      376000,
+      347000,
+      305000,
+      310000,
+      303000,
+      206000,
+      178000,
+      151000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "35887000/241",
+     "-1831500/241",
+     "30392500/241",
+     "-0.8851",
+     "valid",
+     "759959/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 142\\,000 & & 8 & 85\\,000 \\\\ 2 & 115\\,000 & & 8 & 99\\,000 \\\\ 4 & 131\\,000 & & 8 & 80\\,000 \\\\ 5 & 114\\,000 & & 8 & 80\\,000 \\\\ 7 & 99\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 148\\,908{,}71,\\quad B = -7\\,599{,}59",
+        "\\hat{y} = 148\\,908{,}71 - 7\\,599{,}59x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 148\\,908{,}71 - 7\\,599{,}59(3)",
+        "\\hat{y} = \\text{R}\\,126\\,109{,}94"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}8851",
+        "|r| = 0{,}8851 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -7\\,599{,}59:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }7\\,599{,}59",
+        "\\text{average yearly decrease} = \\text{R}\\,7\\,599{,}59"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 142\\,000 & & 8 & 85\\,000 \\\\ 2 & 115\\,000 & & 8 & 99\\,000 \\\\ 4 & 131\\,000 & & 8 & 80\\,000 \\\\ 5 & 114\\,000 & & 8 & 80\\,000 \\\\ 7 & 99\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 148\\,908{,}71 - 7\\,599{,}59x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,126\\,109{,}94"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,7\\,599{,}59"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.8851,
+     "decrease": "759959/100",
+     "gradient": "-1831500/241",
+     "intercept": "35887000/241",
+     "n": 9,
+     "prediction": "30392500/241",
+     "validity": "valid",
+     "vehicle": "minibuses",
+     "x_pred": 3,
+     "xs": [
+      2,
+      2,
+      4,
+      5,
+      7,
+      8,
+      8,
+      8,
+      8
+     ],
+     "ys": [
+      142000,
+      115000,
+      131000,
+      114000,
+      99000,
+      85000,
+      99000,
+      80000,
+      80000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "23997250/71",
+     "-765750/71",
+     "18637000/71",
+     "-0.2953",
+     "not valid",
+     "1078521/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 216\\,000 & & 6 & 271\\,000 \\\\ 3 & 363\\,000 & & 6 & 366\\,000 \\\\ 3 & 357\\,000 & & 8 & 306\\,000 \\\\ 5 & 280\\,000 & & 8 & 180\\,000 \\\\ 5 & 196\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 337\\,989{,}44,\\quad B = -10\\,785{,}21",
+        "\\hat{y} = 337\\,989{,}44 - 10\\,785{,}21x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 337\\,989{,}44 - 10\\,785{,}21(7)",
+        "\\hat{y} = \\text{R}\\,262\\,492{,}97"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}2953",
+        "|r| = 0{,}2953 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -10\\,785{,}21:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }10\\,785{,}21",
+        "\\text{average yearly decrease} = \\text{R}\\,10\\,785{,}21"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 216\\,000 & & 6 & 271\\,000 \\\\ 3 & 363\\,000 & & 6 & 366\\,000 \\\\ 3 & 357\\,000 & & 8 & 306\\,000 \\\\ 5 & 280\\,000 & & 8 & 180\\,000 \\\\ 5 & 196\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 337\\,989{,}44 - 10\\,785{,}21x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,262\\,492{,}97"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,10\\,785{,}21"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.2953,
+     "decrease": "1078521/100",
+     "gradient": "-765750/71",
+     "intercept": "23997250/71",
+     "n": 9,
+     "prediction": "18637000/71",
+     "validity": "not valid",
+     "vehicle": "motorbikes",
+     "x_pred": 7,
+     "xs": [
+      3,
+      3,
+      3,
+      5,
+      5,
+      6,
+      6,
+      8,
+      8
+     ],
+     "ys": [
+      216000,
+      363000,
+      357000,
+      280000,
+      196000,
+      271000,
+      366000,
+      306000,
+      180000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "283082000/1163",
+     "-12011000/1163",
+     "211016000/1163",
+     "-0.9923",
+     "valid",
+     "51638/5"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 227\\,000 & & 8 & 160\\,000 \\\\ 3 & 214\\,000 & & 8 & 163\\,000 \\\\ 3 & 213\\,000 & & 9 & 154\\,000 \\\\ 4 & 193\\,000 & & 9 & 152\\,000 \\\\ 5 & 192\\,000 & & 10 & 143\\,000 \\\\ 8 & 159\\,000 & & 10 & 135\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 243\\,406{,}71,\\quad B = -10\\,327{,}60",
+        "\\hat{y} = 243\\,406{,}71 - 10\\,327{,}60x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 243\\,406{,}71 - 10\\,327{,}60(6)",
+        "\\hat{y} = \\text{R}\\,181\\,441{,}11"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9923",
+        "|r| = 0{,}9923 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -10\\,327{,}60:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }10\\,327{,}60",
+        "\\text{average yearly decrease} = \\text{R}\\,10\\,327{,}60"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 227\\,000 & & 8 & 160\\,000 \\\\ 3 & 214\\,000 & & 8 & 163\\,000 \\\\ 3 & 213\\,000 & & 9 & 154\\,000 \\\\ 4 & 193\\,000 & & 9 & 152\\,000 \\\\ 5 & 192\\,000 & & 10 & 143\\,000 \\\\ 8 & 159\\,000 & & 10 & 135\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 243\\,406{,}71 - 10\\,327{,}60x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,181\\,441{,}11"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,10\\,327{,}60"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9923,
+     "decrease": "51638/5",
+     "gradient": "-12011000/1163",
+     "intercept": "283082000/1163",
+     "n": 12,
+     "prediction": "211016000/1163",
+     "validity": "valid",
+     "vehicle": "minibuses",
+     "x_pred": 6,
+     "xs": [
+      2,
+      3,
+      3,
+      4,
+      5,
+      8,
+      8,
+      8,
+      9,
+      9,
+      10,
+      10
+     ],
+     "ys": [
+      227000,
+      214000,
+      213000,
+      193000,
+      192000,
+      159000,
+      160000,
+      163000,
+      154000,
+      152000,
+      143000,
+      135000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "201806000/531",
+     "-12269000/531",
+     "177268000/531",
+     "-0.922",
+     "valid",
+     "1155273/50"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 376\\,000 & & 7 & 271\\,000 \\\\ 1 & 349\\,000 & & 8 & 165\\,000 \\\\ 3 & 318\\,000 & & 8 & 149\\,000 \\\\ 4 & 274\\,000 & & 9 & 178\\,000 \\\\ 5 & 228\\,000 & & 10 & 173\\,000 \\\\ 6 & 267\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 380\\,048{,}96,\\quad B = -23\\,105{,}46",
+        "\\hat{y} = 380\\,048{,}96 - 23\\,105{,}46x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 2 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 380\\,048{,}96 - 23\\,105{,}46(2)",
+        "\\hat{y} = \\text{R}\\,333\\,838{,}04"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9220",
+        "|r| = 0{,}9220 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -23\\,105{,}46:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }23\\,105{,}46",
+        "\\text{average yearly decrease} = \\text{R}\\,23\\,105{,}46"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 376\\,000 & & 7 & 271\\,000 \\\\ 1 & 349\\,000 & & 8 & 165\\,000 \\\\ 3 & 318\\,000 & & 8 & 149\\,000 \\\\ 4 & 274\\,000 & & 9 & 178\\,000 \\\\ 5 & 228\\,000 & & 10 & 173\\,000 \\\\ 6 & 267\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 380\\,048{,}96 - 23\\,105{,}46x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 2 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,333\\,838{,}04"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,23\\,105{,}46"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.922,
+     "decrease": "1155273/50",
+     "gradient": "-12269000/531",
+     "intercept": "201806000/531",
+     "n": 11,
+     "prediction": "177268000/531",
+     "validity": "valid",
+     "vehicle": "bakkies",
+     "x_pred": 2,
+     "xs": [
+      1,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      8,
+      9,
+      10
+     ],
+     "ys": [
+      376000,
+      349000,
+      318000,
+      274000,
+      228000,
+      267000,
+      271000,
+      165000,
+      149000,
+      178000,
+      173000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "3835125/13",
+     "-214875/13",
+     "2331000/13",
+     "-0.961",
+     "valid",
+     "330577/20"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 288\\,000 & & 4 & 214\\,000 \\\\ 2 & 250\\,000 & & 4 & 239\\,000 \\\\ 3 & 239\\,000 & & 4 & 237\\,000 \\\\ 3 & 257\\,000 & & 5 & 218\\,000 \\\\ 3 & 235\\,000 & & 9 & 145\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 295\\,009{,}62,\\quad B = -16\\,528{,}85",
+        "\\hat{y} = 295\\,009{,}62 - 16\\,528{,}85x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 295\\,009{,}62 - 16\\,528{,}85(7)",
+        "\\hat{y} = \\text{R}\\,179\\,307{,}67"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9610",
+        "|r| = 0{,}9610 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -16\\,528{,}85:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }16\\,528{,}85",
+        "\\text{average yearly decrease} = \\text{R}\\,16\\,528{,}85"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 288\\,000 & & 4 & 214\\,000 \\\\ 2 & 250\\,000 & & 4 & 239\\,000 \\\\ 3 & 239\\,000 & & 4 & 237\\,000 \\\\ 3 & 257\\,000 & & 5 & 218\\,000 \\\\ 3 & 235\\,000 & & 9 & 145\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 295\\,009{,}62 - 16\\,528{,}85x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,179\\,307{,}67"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,16\\,528{,}85"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.961,
+     "decrease": "330577/20",
+     "gradient": "-214875/13",
+     "intercept": "3835125/13",
+     "n": 10,
+     "prediction": "2331000/13",
+     "validity": "valid",
+     "vehicle": "bakkies",
+     "x_pred": 7,
+     "xs": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      9
+     ],
+     "ys": [
+      288000,
+      250000,
+      239000,
+      257000,
+      235000,
+      214000,
+      239000,
+      237000,
+      218000,
+      145000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "14301250/53",
+     "-720750/53",
+     "12139000/53",
+     "-0.9712",
+     "valid",
+     "679953/50"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 239\\,000 & & 5 & 212\\,000 \\\\ 2 & 240\\,000 & & 7 & 179\\,000 \\\\ 5 & 212\\,000 & & 7 & 179\\,000 \\\\ 5 & 195\\,000 & & 8 & 161\\,000 \\\\ 5 & 198\\,000 & & 8 & 149\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 269\\,834{,}91,\\quad B = -13\\,599{,}06",
+        "\\hat{y} = 269\\,834{,}91 - 13\\,599{,}06x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 269\\,834{,}91 - 13\\,599{,}06(3)",
+        "\\hat{y} = \\text{R}\\,229\\,037{,}73"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9712",
+        "|r| = 0{,}9712 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -13\\,599{,}06:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }13\\,599{,}06",
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,599{,}06"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 239\\,000 & & 5 & 212\\,000 \\\\ 2 & 240\\,000 & & 7 & 179\\,000 \\\\ 5 & 212\\,000 & & 7 & 179\\,000 \\\\ 5 & 195\\,000 & & 8 & 161\\,000 \\\\ 5 & 198\\,000 & & 8 & 149\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 269\\,834{,}91 - 13\\,599{,}06x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,229\\,037{,}73"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,599{,}06"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9712,
+     "decrease": "679953/50",
+     "gradient": "-720750/53",
+     "intercept": "14301250/53",
+     "n": 10,
+     "prediction": "12139000/53",
+     "validity": "valid",
+     "vehicle": "minibuses",
+     "x_pred": 3,
+     "xs": [
+      2,
+      2,
+      5,
+      5,
+      5,
+      5,
+      7,
+      7,
+      8,
+      8
+     ],
+     "ys": [
+      239000,
+      240000,
+      212000,
+      195000,
+      198000,
+      212000,
+      179000,
+      179000,
+      161000,
+      149000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "14258000/63",
+     "-446500/21",
+     "7560500/63",
+     "-0.9796",
+     "valid",
+     "212619/10"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 215\\,000 & & 4 & 150\\,000 \\\\ 1 & 198\\,000 & & 4 & 145\\,000 \\\\ 2 & 189\\,000 & & 6 & 93\\,000 \\\\ 3 & 154\\,000 & & 6 & 104\\,000 \\\\ 3 & 151\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 226\\,317{,}46,\\quad B = -21\\,261{,}90",
+        "\\hat{y} = 226\\,317{,}46 - 21\\,261{,}90x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 5 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 226\\,317{,}46 - 21\\,261{,}90(5)",
+        "\\hat{y} = \\text{R}\\,120\\,007{,}96"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9796",
+        "|r| = 0{,}9796 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -21\\,261{,}90:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }21\\,261{,}90",
+        "\\text{average yearly decrease} = \\text{R}\\,21\\,261{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 215\\,000 & & 4 & 150\\,000 \\\\ 1 & 198\\,000 & & 4 & 145\\,000 \\\\ 2 & 189\\,000 & & 6 & 93\\,000 \\\\ 3 & 154\\,000 & & 6 & 104\\,000 \\\\ 3 & 151\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 226\\,317{,}46 - 21\\,261{,}90x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 5 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,120\\,007{,}96"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,21\\,261{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9796,
+     "decrease": "212619/10",
+     "gradient": "-446500/21",
+     "intercept": "14258000/63",
+     "n": 9,
+     "prediction": "7560500/63",
+     "validity": "valid",
+     "vehicle": "motorbikes",
+     "x_pred": 5,
+     "xs": [
+      1,
+      1,
+      2,
+      3,
+      3,
+      4,
+      4,
+      6,
+      6
+     ],
+     "ys": [
+      215000,
+      198000,
+      189000,
+      154000,
+      151000,
+      150000,
+      145000,
+      93000,
+      104000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "5116250/19",
+     "-252875/19",
+     "4357625/19",
+     "-0.8355",
+     "valid",
+     "1330921/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 276\\,000 & & 5 & 176\\,000 \\\\ 1 & 239\\,000 & & 5 & 232\\,000 \\\\ 4 & 217\\,000 & & 5 & 231\\,000 \\\\ 4 & 221\\,000 & & 7 & 178\\,000 \\\\ 4 & 191\\,000 & & 7 & 169\\,000 \\\\ 5 & 192\\,000 & & 8 & 164\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 269\\,276{,}32,\\quad B = -13\\,309{,}21",
+        "\\hat{y} = 269\\,276{,}32 - 13\\,309{,}21x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 269\\,276{,}32 - 13\\,309{,}21(3)",
+        "\\hat{y} = \\text{R}\\,229\\,348{,}69"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}8355",
+        "|r| = 0{,}8355 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -13\\,309{,}21:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }13\\,309{,}21",
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,309{,}21"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 276\\,000 & & 5 & 176\\,000 \\\\ 1 & 239\\,000 & & 5 & 232\\,000 \\\\ 4 & 217\\,000 & & 5 & 231\\,000 \\\\ 4 & 221\\,000 & & 7 & 178\\,000 \\\\ 4 & 191\\,000 & & 7 & 169\\,000 \\\\ 5 & 192\\,000 & & 8 & 164\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 269\\,276{,}32 - 13\\,309{,}21x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,229\\,348{,}69"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,309{,}21"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.8355,
+     "decrease": "1330921/100",
+     "gradient": "-252875/19",
+     "intercept": "5116250/19",
+     "n": 12,
+     "prediction": "4357625/19",
+     "validity": "valid",
+     "vehicle": "bakkies",
+     "x_pred": 3,
+     "xs": [
+      1,
+      1,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      7,
+      7,
+      8
+     ],
+     "ys": [
+      276000,
+      239000,
+      217000,
+      221000,
+      191000,
+      192000,
+      176000,
+      232000,
+      231000,
+      178000,
+      169000,
+      164000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "58244625/124",
+     "-2093375/124",
+     "49871125/124",
+     "-0.4485",
+     "not valid",
+     "844103/50"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 478\\,000 & & 7 & 402\\,000 \\\\ 2 & 305\\,000 & & 8 & 300\\,000 \\\\ 3 & 507\\,000 & & 9 & 220\\,000 \\\\ 6 & 403\\,000 & & 9 & 446\\,000 \\\\ 7 & 491\\,000 & & 10 & 253\\,000 \\\\ 7 & 197\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 469\\,714{,}72,\\quad B = -16\\,882{,}06",
+        "\\hat{y} = 469\\,714{,}72 - 16\\,882{,}06x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 4 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 469\\,714{,}72 - 16\\,882{,}06(4)",
+        "\\hat{y} = \\text{R}\\,402\\,186{,}48"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}4485",
+        "|r| = 0{,}4485 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -16\\,882{,}06:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }16\\,882{,}06",
+        "\\text{average yearly decrease} = \\text{R}\\,16\\,882{,}06"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 478\\,000 & & 7 & 402\\,000 \\\\ 2 & 305\\,000 & & 8 & 300\\,000 \\\\ 3 & 507\\,000 & & 9 & 220\\,000 \\\\ 6 & 403\\,000 & & 9 & 446\\,000 \\\\ 7 & 491\\,000 & & 10 & 253\\,000 \\\\ 7 & 197\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 469\\,714{,}72 - 16\\,882{,}06x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 4 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,402\\,186{,}48"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,16\\,882{,}06"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.4485,
+     "decrease": "844103/50",
+     "gradient": "-2093375/124",
+     "intercept": "58244625/124",
+     "n": 11,
+     "prediction": "49871125/124",
+     "validity": "not valid",
+     "vehicle": "bakkies",
+     "x_pred": 4,
+     "xs": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      7,
+      7,
+      8,
+      9,
+      9,
+      10
+     ],
+     "ys": [
+      478000,
+      305000,
+      507000,
+      403000,
+      491000,
+      197000,
+      402000,
+      300000,
+      220000,
+      446000,
+      253000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "9626750/29",
+     "-752500/29",
+     "4359250/29",
+     "-0.9701",
+     "valid",
+     "648707/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 279\\,000 & & 5 & 203\\,000 \\\\ 4 & 219\\,000 & & 6 & 188\\,000 \\\\ 4 & 223\\,000 & & 8 & 128\\,000 \\\\ 4 & 218\\,000 & & 8 & 108\\,000 \\\\ 5 & 195\\,000 & & 8 & 139\\,000 \\\\ 5 & 192\\,000 & & 8 & 127\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 331\\,956{,}90,\\quad B = -25\\,948{,}28",
+        "\\hat{y} = 331\\,956{,}90 - 25\\,948{,}28x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 331\\,956{,}90 - 25\\,948{,}28(7)",
+        "\\hat{y} = \\text{R}\\,150\\,318{,}94"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9701",
+        "|r| = 0{,}9701 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -25\\,948{,}28:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }25\\,948{,}28",
+        "\\text{average yearly decrease} = \\text{R}\\,25\\,948{,}28"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 279\\,000 & & 5 & 203\\,000 \\\\ 4 & 219\\,000 & & 6 & 188\\,000 \\\\ 4 & 223\\,000 & & 8 & 128\\,000 \\\\ 4 & 218\\,000 & & 8 & 108\\,000 \\\\ 5 & 195\\,000 & & 8 & 139\\,000 \\\\ 5 & 192\\,000 & & 8 & 127\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 331\\,956{,}90 - 25\\,948{,}28x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,150\\,318{,}94"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,25\\,948{,}28"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9701,
+     "decrease": "648707/25",
+     "gradient": "-752500/29",
+     "intercept": "9626750/29",
+     "n": 12,
+     "prediction": "4359250/29",
+     "validity": "valid",
+     "vehicle": "motorbikes",
+     "x_pred": 7,
+     "xs": [
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      6,
+      8,
+      8,
+      8,
+      8
+     ],
+     "ys": [
+      279000,
+      219000,
+      223000,
+      218000,
+      195000,
+      192000,
+      203000,
+      188000,
+      128000,
+      108000,
+      139000,
+      127000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "803750/3",
+     "-66250/7",
+     "4036250/21",
+     "-0.4614",
+     "not valid",
+     "946429/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 263\\,000 & & 9 & 101\\,000 \\\\ 4 & 234\\,000 & & 9 & 241\\,000 \\\\ 5 & 179\\,000 & & 10 & 240\\,000 \\\\ 6 & 221\\,000 & & 10 & 133\\,000 \\\\ 7 & 203\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 267\\,916{,}67,\\quad B = -9\\,464{,}29",
+        "\\hat{y} = 267\\,916{,}67 - 9\\,464{,}29x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 267\\,916{,}67 - 9\\,464{,}29(8)",
+        "\\hat{y} = \\text{R}\\,192\\,202{,}35"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}4614",
+        "|r| = 0{,}4614 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -9\\,464{,}29:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }9\\,464{,}29",
+        "\\text{average yearly decrease} = \\text{R}\\,9\\,464{,}29"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 263\\,000 & & 9 & 101\\,000 \\\\ 4 & 234\\,000 & & 9 & 241\\,000 \\\\ 5 & 179\\,000 & & 10 & 240\\,000 \\\\ 6 & 221\\,000 & & 10 & 133\\,000 \\\\ 7 & 203\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 267\\,916{,}67 - 9\\,464{,}29x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,192\\,202{,}35"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,9\\,464{,}29"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.4614,
+     "decrease": "946429/100",
+     "gradient": "-66250/7",
+     "intercept": "803750/3",
+     "n": 9,
+     "prediction": "4036250/21",
+     "validity": "not valid",
+     "vehicle": "motorbikes",
+     "x_pred": 8,
+     "xs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      9,
+      10,
+      10
+     ],
+     "ys": [
+      263000,
+      234000,
+      179000,
+      221000,
+      203000,
+      101000,
+      241000,
+      240000,
+      133000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "38961500/99",
+     "-311250/11",
+     "33359000/99",
+     "-0.9967",
+     "valid",
+     "565909/20"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 368\\,000 & & 6 & 227\\,000 \\\\ 3 & 299\\,000 & & 10 & 113\\,000 \\\\ 4 & 293\\,000 & & 10 & 117\\,000 \\\\ 5 & 252\\,000 & & 10 & 102\\,000 \\\\ 5 & 243\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 393\\,550{,}51,\\quad B = -28\\,295{,}45",
+        "\\hat{y} = 393\\,550{,}51 - 28\\,295{,}45x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 2 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 393\\,550{,}51 - 28\\,295{,}45(2)",
+        "\\hat{y} = \\text{R}\\,336\\,959{,}61"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9967",
+        "|r| = 0{,}9967 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -28\\,295{,}45:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }28\\,295{,}45",
+        "\\text{average yearly decrease} = \\text{R}\\,28\\,295{,}45"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 368\\,000 & & 6 & 227\\,000 \\\\ 3 & 299\\,000 & & 10 & 113\\,000 \\\\ 4 & 293\\,000 & & 10 & 117\\,000 \\\\ 5 & 252\\,000 & & 10 & 102\\,000 \\\\ 5 & 243\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 393\\,550{,}51 - 28\\,295{,}45x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 2 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,336\\,959{,}61"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,28\\,295{,}45"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9967,
+     "decrease": "565909/20",
+     "gradient": "-311250/11",
+     "intercept": "38961500/99",
+     "n": 9,
+     "prediction": "33359000/99",
+     "validity": "valid",
+     "vehicle": "motorbikes",
+     "x_pred": 2,
+     "xs": [
+      1,
+      3,
+      4,
+      5,
+      5,
+      6,
+      10,
+      10,
+      10
+     ],
+     "ys": [
+      368000,
+      299000,
+      293000,
+      252000,
+      243000,
+      227000,
+      113000,
+      117000,
+      102000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "30190500/61",
+     "-514750/61",
+     "28131500/61",
+     "-0.1502",
+     "not valid",
+     "210963/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 327\\,000 & & 6 & 388\\,000 \\\\ 3 & 619\\,000 & & 7 & 308\\,000 \\\\ 3 & 330\\,000 & & 8 & 235\\,000 \\\\ 3 & 665\\,000 & & 9 & 622\\,000 \\\\ 5 & 527\\,000 & & 10 & 451\\,000 \\\\ 5 & 449\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 494\\,926{,}23,\\quad B = -8\\,438{,}52",
+        "\\hat{y} = 494\\,926{,}23 - 8\\,438{,}52x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 4 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 494\\,926{,}23 - 8\\,438{,}52(4)",
+        "\\hat{y} = \\text{R}\\,461\\,172{,}15"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}1502",
+        "|r| = 0{,}1502 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -8\\,438{,}52:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }8\\,438{,}52",
+        "\\text{average yearly decrease} = \\text{R}\\,8\\,438{,}52"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 327\\,000 & & 6 & 388\\,000 \\\\ 3 & 619\\,000 & & 7 & 308\\,000 \\\\ 3 & 330\\,000 & & 8 & 235\\,000 \\\\ 3 & 665\\,000 & & 9 & 622\\,000 \\\\ 5 & 527\\,000 & & 10 & 451\\,000 \\\\ 5 & 449\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 494\\,926{,}23 - 8\\,438{,}52x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 4 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,461\\,172{,}15"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,8\\,438{,}52"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.1502,
+     "decrease": "210963/25",
+     "gradient": "-514750/61",
+     "intercept": "30190500/61",
+     "n": 11,
+     "prediction": "28131500/61",
+     "validity": "not valid",
+     "vehicle": "minibuses",
+     "x_pred": 4,
+     "xs": [
+      3,
+      3,
+      3,
+      3,
+      5,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "ys": [
+      327000,
+      619000,
+      330000,
+      665000,
+      527000,
+      449000,
+      388000,
+      308000,
+      235000,
+      622000,
+      451000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "352376000/1211",
+     "-26511000/1211",
+     "299354000/1211",
+     "-0.9518",
+     "valid",
+     "1094591/50"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 269\\,000 & & 6 & 124\\,000 \\\\ 1 & 269\\,000 & & 8 & 114\\,000 \\\\ 3 & 197\\,000 & & 8 & 141\\,000 \\\\ 4 & 223\\,000 & & 9 & 111\\,000 \\\\ 4 & 220\\,000 & & 9 & 62\\,000 \\\\ 5 & 200\\,000 & & 9 & 95\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 290\\,979{,}36,\\quad B = -21\\,891{,}82",
+        "\\hat{y} = 290\\,979{,}36 - 21\\,891{,}82x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 2 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 290\\,979{,}36 - 21\\,891{,}82(2)",
+        "\\hat{y} = \\text{R}\\,247\\,195{,}72"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9518",
+        "|r| = 0{,}9518 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -21\\,891{,}82:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }21\\,891{,}82",
+        "\\text{average yearly decrease} = \\text{R}\\,21\\,891{,}82"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 269\\,000 & & 6 & 124\\,000 \\\\ 1 & 269\\,000 & & 8 & 114\\,000 \\\\ 3 & 197\\,000 & & 8 & 141\\,000 \\\\ 4 & 223\\,000 & & 9 & 111\\,000 \\\\ 4 & 220\\,000 & & 9 & 62\\,000 \\\\ 5 & 200\\,000 & & 9 & 95\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 290\\,979{,}36 - 21\\,891{,}82x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 2 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,247\\,195{,}72"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,21\\,891{,}82"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9518,
+     "decrease": "1094591/50",
+     "gradient": "-26511000/1211",
+     "intercept": "352376000/1211",
+     "n": 12,
+     "prediction": "299354000/1211",
+     "validity": "valid",
+     "vehicle": "bakkies",
+     "x_pred": 2,
+     "xs": [
+      1,
+      1,
+      3,
+      4,
+      4,
+      5,
+      6,
+      8,
+      8,
+      9,
+      9,
+      9
+     ],
+     "ys": [
+      269000,
+      269000,
+      197000,
+      223000,
+      220000,
+      200000,
+      124000,
+      114000,
+      141000,
+      111000,
+      62000,
+      95000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "3815200/13",
+     "-265800/13",
+     "1423000/13",
+     "-0.8882",
+     "valid",
+     "408923/20"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 266\\,000 & & 5 & 138\\,000 \\\\ 2 & 267\\,000 & & 6 & 189\\,000 \\\\ 2 & 273\\,000 & & 8 & 86\\,000 \\\\ 3 & 219\\,000 & & 10 & 127\\,000 \\\\ 4 & 238\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 293\\,476{,}92,\\quad B = -20\\,446{,}15",
+        "\\hat{y} = 293\\,476{,}92 - 20\\,446{,}15x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 9 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 293\\,476{,}92 - 20\\,446{,}15(9)",
+        "\\hat{y} = \\text{R}\\,109\\,461{,}57"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}8882",
+        "|r| = 0{,}8882 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -20\\,446{,}15:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }20\\,446{,}15",
+        "\\text{average yearly decrease} = \\text{R}\\,20\\,446{,}15"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 266\\,000 & & 5 & 138\\,000 \\\\ 2 & 267\\,000 & & 6 & 189\\,000 \\\\ 2 & 273\\,000 & & 8 & 86\\,000 \\\\ 3 & 219\\,000 & & 10 & 127\\,000 \\\\ 4 & 238\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 293\\,476{,}92 - 20\\,446{,}15x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 9 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,109\\,461{,}57"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,20\\,446{,}15"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.8882,
+     "decrease": "408923/20",
+     "gradient": "-265800/13",
+     "intercept": "3815200/13",
+     "n": 9,
+     "prediction": "1423000/13",
+     "validity": "valid",
+     "vehicle": "motorbikes",
+     "x_pred": 9,
+     "xs": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ],
+     "ys": [
+      266000,
+      267000,
+      273000,
+      219000,
+      238000,
+      138000,
+      189000,
+      86000,
+      127000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "58818000/187",
+     "-3622500/187",
+     "29838000/187",
+     "-0.9836",
+     "valid",
+     "968583/50"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 263\\,000 & & 7 & 184\\,000 \\\\ 4 & 229\\,000 & & 7 & 182\\,000 \\\\ 5 & 212\\,000 & & 9 & 129\\,000 \\\\ 5 & 211\\,000 & & 10 & 125\\,000 \\\\ 6 & 211\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 314\\,534{,}76,\\quad B = -19\\,371{,}66",
+        "\\hat{y} = 314\\,534{,}76 - 19\\,371{,}66x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 314\\,534{,}76 - 19\\,371{,}66(8)",
+        "\\hat{y} = \\text{R}\\,159\\,561{,}48"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9836",
+        "|r| = 0{,}9836 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -19\\,371{,}66:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }19\\,371{,}66",
+        "\\text{average yearly decrease} = \\text{R}\\,19\\,371{,}66"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 263\\,000 & & 7 & 184\\,000 \\\\ 4 & 229\\,000 & & 7 & 182\\,000 \\\\ 5 & 212\\,000 & & 9 & 129\\,000 \\\\ 5 & 211\\,000 & & 10 & 125\\,000 \\\\ 6 & 211\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 314\\,534{,}76 - 19\\,371{,}66x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,159\\,561{,}48"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,19\\,371{,}66"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9836,
+     "decrease": "968583/50",
+     "gradient": "-3622500/187",
+     "intercept": "58818000/187",
+     "n": 9,
+     "prediction": "29838000/187",
+     "validity": "valid",
+     "vehicle": "motorbikes",
+     "x_pred": 8,
+     "xs": [
+      3,
+      4,
+      5,
+      5,
+      6,
+      7,
+      7,
+      9,
+      10
+     ],
+     "ys": [
+      263000,
+      229000,
+      212000,
+      211000,
+      211000,
+      184000,
+      182000,
+      129000,
+      125000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "344231000/489",
+     "-16930000/489",
+     "225721000/489",
+     "-0.3097",
+     "not valid",
+     "865542/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 275\\,000 & & 4 & 614\\,000 \\\\ 2 & 747\\,000 & & 4 & 858\\,000 \\\\ 3 & 361\\,000 & & 5 & 442\\,000 \\\\ 3 & 692\\,000 & & 8 & 555\\,000 \\\\ 3 & 945\\,000 & & 8 & 131\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 703\\,948{,}88,\\quad B = -34\\,621{,}68",
+        "\\hat{y} = 703\\,948{,}88 - 34\\,621{,}68x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 703\\,948{,}88 - 34\\,621{,}68(7)",
+        "\\hat{y} = \\text{R}\\,461\\,597{,}12"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}3097",
+        "|r| = 0{,}3097 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -34\\,621{,}68:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }34\\,621{,}68",
+        "\\text{average yearly decrease} = \\text{R}\\,34\\,621{,}68"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 275\\,000 & & 4 & 614\\,000 \\\\ 2 & 747\\,000 & & 4 & 858\\,000 \\\\ 3 & 361\\,000 & & 5 & 442\\,000 \\\\ 3 & 692\\,000 & & 8 & 555\\,000 \\\\ 3 & 945\\,000 & & 8 & 131\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 703\\,948{,}88 - 34\\,621{,}68x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,461\\,597{,}12"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,34\\,621{,}68"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.3097,
+     "decrease": "865542/25",
+     "gradient": "-16930000/489",
+     "intercept": "344231000/489",
+     "n": 10,
+     "prediction": "225721000/489",
+     "validity": "not valid",
+     "vehicle": "bakkies",
+     "x_pred": 7,
+     "xs": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      5,
+      8,
+      8
+     ],
+     "ys": [
+      275000,
+      747000,
+      361000,
+      692000,
+      945000,
+      614000,
+      858000,
+      442000,
+      555000,
+      131000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "15270375/64",
+     "-637625/64",
+     "11444625/64",
+     "-0.9541",
+     "valid",
+     "996289/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 216\\,000 & & 5 & 200\\,000 \\\\ 1 & 236\\,000 & & 7 & 180\\,000 \\\\ 2 & 215\\,000 & & 8 & 174\\,000 \\\\ 5 & 179\\,000 & & 10 & 129\\,000 \\\\ 5 & 190\\,000 & & 10 & 129\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 238\\,599{,}61,\\quad B = -9\\,962{,}89",
+        "\\hat{y} = 238\\,599{,}61 - 9\\,962{,}89x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 238\\,599{,}61 - 9\\,962{,}89(6)",
+        "\\hat{y} = \\text{R}\\,178\\,822{,}27"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9541",
+        "|r| = 0{,}9541 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -9\\,962{,}89:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }9\\,962{,}89",
+        "\\text{average yearly decrease} = \\text{R}\\,9\\,962{,}89"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 216\\,000 & & 5 & 200\\,000 \\\\ 1 & 236\\,000 & & 7 & 180\\,000 \\\\ 2 & 215\\,000 & & 8 & 174\\,000 \\\\ 5 & 179\\,000 & & 10 & 129\\,000 \\\\ 5 & 190\\,000 & & 10 & 129\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 238\\,599{,}61 - 9\\,962{,}89x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,178\\,822{,}27"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,9\\,962{,}89"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9541,
+     "decrease": "996289/100",
+     "gradient": "-637625/64",
+     "intercept": "15270375/64",
+     "n": 10,
+     "prediction": "11444625/64",
+     "validity": "valid",
+     "vehicle": "motorbikes",
+     "x_pred": 6,
+     "xs": [
+      1,
+      1,
+      2,
+      5,
+      5,
+      5,
+      7,
+      8,
+      10,
+      10
+     ],
+     "ys": [
+      216000,
+      236000,
+      215000,
+      179000,
+      190000,
+      200000,
+      180000,
+      174000,
+      129000,
+      129000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "5588000/27",
+     "-52375/27",
+     "1775375/9",
+     "-0.0975",
+     "not valid",
+     "193981/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 260\\,000 & & 6 & 255\\,000 \\\\ 3 & 246\\,000 & & 7 & 86\\,000 \\\\ 3 & 140\\,000 & & 8 & 197\\,000 \\\\ 4 & 233\\,000 & & 10 & 220\\,000 \\\\ 4 & 114\\,000 & & 10 & 210\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 206\\,962{,}96,\\quad B = -1\\,939{,}81",
+        "\\hat{y} = 206\\,962{,}96 - 1\\,939{,}81x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 5 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 206\\,962{,}96 - 1\\,939{,}81(5)",
+        "\\hat{y} = \\text{R}\\,197\\,263{,}91"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}0975",
+        "|r| = 0{,}0975 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -1\\,939{,}81:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }1\\,939{,}81",
+        "\\text{average yearly decrease} = \\text{R}\\,1\\,939{,}81"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 260\\,000 & & 6 & 255\\,000 \\\\ 3 & 246\\,000 & & 7 & 86\\,000 \\\\ 3 & 140\\,000 & & 8 & 197\\,000 \\\\ 4 & 233\\,000 & & 10 & 220\\,000 \\\\ 4 & 114\\,000 & & 10 & 210\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 206\\,962{,}96 - 1\\,939{,}81x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 5 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,197\\,263{,}91"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,1\\,939{,}81"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.0975,
+     "decrease": "193981/100",
+     "gradient": "-52375/27",
+     "intercept": "5588000/27",
+     "n": 10,
+     "prediction": "1775375/9",
+     "validity": "not valid",
+     "vehicle": "motorbikes",
+     "x_pred": 5,
+     "xs": [
+      1,
+      3,
+      3,
+      4,
+      4,
+      6,
+      7,
+      8,
+      10,
+      10
+     ],
+     "ys": [
+      260000,
+      246000,
+      140000,
+      233000,
+      114000,
+      255000,
+      86000,
+      197000,
+      220000,
+      210000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "104048000/247",
+     "-3104500/247",
+     "79212000/247",
+     "-0.2091",
+     "not valid",
+     "1256883/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 219\\,000 & & 5 & 361\\,000 \\\\ 2 & 509\\,000 & & 6 & 344\\,000 \\\\ 3 & 463\\,000 & & 6 & 157\\,000 \\\\ 4 & 491\\,000 & & 7 & 454\\,000 \\\\ 5 & 184\\,000 & & 9 & 317\\,000 \\\\ 5 & 456\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 421\\,246{,}96,\\quad B = -12\\,568{,}83",
+        "\\hat{y} = 421\\,246{,}96 - 12\\,568{,}83x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 421\\,246{,}96 - 12\\,568{,}83(8)",
+        "\\hat{y} = \\text{R}\\,320\\,696{,}32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}2091",
+        "|r| = 0{,}2091 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -12\\,568{,}83:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }12\\,568{,}83",
+        "\\text{average yearly decrease} = \\text{R}\\,12\\,568{,}83"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 219\\,000 & & 5 & 361\\,000 \\\\ 2 & 509\\,000 & & 6 & 344\\,000 \\\\ 3 & 463\\,000 & & 6 & 157\\,000 \\\\ 4 & 491\\,000 & & 7 & 454\\,000 \\\\ 5 & 184\\,000 & & 9 & 317\\,000 \\\\ 5 & 456\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 421\\,246{,}96 - 12\\,568{,}83x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,320\\,696{,}32"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,12\\,568{,}83"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.2091,
+     "decrease": "1256883/100",
+     "gradient": "-3104500/247",
+     "intercept": "104048000/247",
+     "n": 11,
+     "prediction": "79212000/247",
+     "validity": "not valid",
+     "vehicle": "bakkies",
+     "x_pred": 8,
+     "xs": [
+      2,
+      2,
+      3,
+      4,
+      5,
+      5,
+      5,
+      6,
+      6,
+      7,
+      9
+     ],
+     "ys": [
+      219000,
+      509000,
+      463000,
+      491000,
+      184000,
+      456000,
+      361000,
+      344000,
+      157000,
+      454000,
+      317000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "31237000/133",
+     "-2294000/133",
+     "19767000/133",
+     "-0.9839",
+     "valid",
+     "431203/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 184\\,000 & & 4 & 158\\,000 \\\\ 3 & 184\\,000 & & 7 & 106\\,000 \\\\ 3 & 173\\,000 & & 8 & 108\\,000 \\\\ 4 & 180\\,000 & & 9 & 84\\,000 \\\\ 4 & 169\\,000 & & 10 & 54\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 234\\,864{,}66,\\quad B = -17\\,248{,}12",
+        "\\hat{y} = 234\\,864{,}66 - 17\\,248{,}12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 5 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 234\\,864{,}66 - 17\\,248{,}12(5)",
+        "\\hat{y} = \\text{R}\\,148\\,624{,}06"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9839",
+        "|r| = 0{,}9839 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -17\\,248{,}12:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }17\\,248{,}12",
+        "\\text{average yearly decrease} = \\text{R}\\,17\\,248{,}12"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 3 & 184\\,000 & & 4 & 158\\,000 \\\\ 3 & 184\\,000 & & 7 & 106\\,000 \\\\ 3 & 173\\,000 & & 8 & 108\\,000 \\\\ 4 & 180\\,000 & & 9 & 84\\,000 \\\\ 4 & 169\\,000 & & 10 & 54\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 234\\,864{,}66 - 17\\,248{,}12x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 5 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,148\\,624{,}06"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,17\\,248{,}12"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9839,
+     "decrease": "431203/25",
+     "gradient": "-2294000/133",
+     "intercept": "31237000/133",
+     "n": 10,
+     "prediction": "19767000/133",
+     "validity": "valid",
+     "vehicle": "minibuses",
+     "x_pred": 5,
+     "xs": [
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      7,
+      8,
+      9,
+      10
+     ],
+     "ys": [
+      184000,
+      184000,
+      173000,
+      180000,
+      169000,
+      158000,
+      106000,
+      108000,
+      84000,
+      54000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "4542800/9",
+     "-235940/27",
+     "478540",
+     "-0.2786",
+     "not valid",
+     "218463/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 490\\,000 & & 7 & 406\\,000 \\\\ 1 & 355\\,000 & & 7 & 620\\,000 \\\\ 2 & 546\\,000 & & 9 & 525\\,000 \\\\ 2 & 460\\,000 & & 10 & 234\\,000 \\\\ 5 & 543\\,000 & & 10 & 360\\,000 \\\\ 6 & 489\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 504\\,755{,}56,\\quad B = -8\\,738{,}52",
+        "\\hat{y} = 504\\,755{,}56 - 8\\,738{,}52x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 504\\,755{,}56 - 8\\,738{,}52(3)",
+        "\\hat{y} = \\text{R}\\,478\\,540{,}00"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}2786",
+        "|r| = 0{,}2786 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -8\\,738{,}52:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }8\\,738{,}52",
+        "\\text{average yearly decrease} = \\text{R}\\,8\\,738{,}52"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 490\\,000 & & 7 & 406\\,000 \\\\ 1 & 355\\,000 & & 7 & 620\\,000 \\\\ 2 & 546\\,000 & & 9 & 525\\,000 \\\\ 2 & 460\\,000 & & 10 & 234\\,000 \\\\ 5 & 543\\,000 & & 10 & 360\\,000 \\\\ 6 & 489\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 504\\,755{,}56 - 8\\,738{,}52x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,478\\,540{,}00"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,8\\,738{,}52"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.2786,
+     "decrease": "218463/25",
+     "gradient": "-235940/27",
+     "intercept": "4542800/9",
+     "n": 11,
+     "prediction": "478540",
+     "validity": "not valid",
+     "vehicle": "motorbikes",
+     "x_pred": 3,
+     "xs": [
+      1,
+      1,
+      2,
+      2,
+      5,
+      6,
+      7,
+      7,
+      9,
+      10,
+      10
+     ],
+     "ys": [
+      490000,
+      355000,
+      546000,
+      460000,
+      543000,
+      489000,
+      406000,
+      620000,
+      525000,
+      234000,
+      360000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "11657000/43",
+     "-13544000/989",
+     "227479000/989",
+     "-0.9914",
+     "valid",
+     "342366/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 253\\,000 & & 8 & 159\\,000 \\\\ 2 & 242\\,000 & & 9 & 154\\,000 \\\\ 5 & 212\\,000 & & 10 & 125\\,000 \\\\ 6 & 190\\,000 & & 10 & 128\\,000 \\\\ 8 & 162\\,000 & & 10 & 141\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 271\\,093{,}02,\\quad B = -13\\,694{,}64",
+        "\\hat{y} = 271\\,093{,}02 - 13\\,694{,}64x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 271\\,093{,}02 - 13\\,694{,}64(3)",
+        "\\hat{y} = \\text{R}\\,230\\,009{,}10"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9914",
+        "|r| = 0{,}9914 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -13\\,694{,}64:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }13\\,694{,}64",
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,694{,}64"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 253\\,000 & & 8 & 159\\,000 \\\\ 2 & 242\\,000 & & 9 & 154\\,000 \\\\ 5 & 212\\,000 & & 10 & 125\\,000 \\\\ 6 & 190\\,000 & & 10 & 128\\,000 \\\\ 8 & 162\\,000 & & 10 & 141\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 10 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 271\\,093{,}02 - 13\\,694{,}64x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 3 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,230\\,009{,}10"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,694{,}64"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9914,
+     "decrease": "342366/25",
+     "gradient": "-13544000/989",
+     "intercept": "11657000/43",
+     "n": 10,
+     "prediction": "227479000/989",
+     "validity": "valid",
+     "vehicle": "minibuses",
+     "x_pred": 3,
+     "xs": [
+      1,
+      2,
+      5,
+      6,
+      8,
+      8,
+      9,
+      10,
+      10,
+      10
+     ],
+     "ys": [
+      253000,
+      242000,
+      212000,
+      190000,
+      162000,
+      159000,
+      154000,
+      125000,
+      128000,
+      141000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "11331000/29",
+     "-10190000/319",
+     "63501000/319",
+     "-0.9968",
+     "valid",
+     "3194357/100"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 370\\,000 & & 7 & 172\\,000 \\\\ 2 & 329\\,000 & & 7 & 169\\,000 \\\\ 2 & 323\\,000 & & 8 & 127\\,000 \\\\ 3 & 287\\,000 & & 9 & 112\\,000 \\\\ 5 & 222\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 390\\,724{,}14,\\quad B = -31\\,943{,}57",
+        "\\hat{y} = 390\\,724{,}14 - 31\\,943{,}57x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 390\\,724{,}14 - 31\\,943{,}57(6)",
+        "\\hat{y} = \\text{R}\\,199\\,062{,}72"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9968",
+        "|r| = 0{,}9968 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -31\\,943{,}57:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }31\\,943{,}57",
+        "\\text{average yearly decrease} = \\text{R}\\,31\\,943{,}57"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 370\\,000 & & 7 & 172\\,000 \\\\ 2 & 329\\,000 & & 7 & 169\\,000 \\\\ 2 & 323\\,000 & & 8 & 127\\,000 \\\\ 3 & 287\\,000 & & 9 & 112\\,000 \\\\ 5 & 222\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 9 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 390\\,724{,}14 - 31\\,943{,}57x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,199\\,062{,}72"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,31\\,943{,}57"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9968,
+     "decrease": "3194357/100",
+     "gradient": "-10190000/319",
+     "intercept": "11331000/29",
+     "n": 9,
+     "prediction": "63501000/319",
+     "validity": "valid",
+     "vehicle": "bakkies",
+     "x_pred": 6,
+     "xs": [
+      1,
+      2,
+      2,
+      3,
+      5,
+      7,
+      7,
+      8,
+      9
+     ],
+     "ys": [
+      370000,
+      329000,
+      323000,
+      287000,
+      222000,
+      172000,
+      169000,
+      127000,
+      112000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "72443500/123",
+     "-1668500/123",
+     "60764000/123",
+     "-0.1318",
+     "not valid",
+     "339126/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 459\\,000 & & 5 & 239\\,000 \\\\ 2 & 343\\,000 & & 5 & 450\\,000 \\\\ 3 & 347\\,000 & & 6 & 786\\,000 \\\\ 3 & 880\\,000 & & 6 & 530\\,000 \\\\ 3 & 811\\,000 & & 9 & 347\\,000 \\\\ 5 & 622\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 588\\,971{,}54,\\quad B = -13\\,565{,}04",
+        "\\hat{y} = 588\\,971{,}54 - 13\\,565{,}04x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 588\\,971{,}54 - 13\\,565{,}04(7)",
+        "\\hat{y} = \\text{R}\\,494\\,016{,}26"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}1318",
+        "|r| = 0{,}1318 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -13\\,565{,}04:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }13\\,565{,}04",
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,565{,}04"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 2 & 459\\,000 & & 5 & 239\\,000 \\\\ 2 & 343\\,000 & & 5 & 450\\,000 \\\\ 3 & 347\\,000 & & 6 & 786\\,000 \\\\ 3 & 880\\,000 & & 6 & 530\\,000 \\\\ 3 & 811\\,000 & & 9 & 347\\,000 \\\\ 5 & 622\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 588\\,971{,}54 - 13\\,565{,}04x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 7 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,494\\,016{,}26"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,13\\,565{,}04"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.1318,
+     "decrease": "339126/25",
+     "gradient": "-1668500/123",
+     "intercept": "72443500/123",
+     "n": 11,
+     "prediction": "60764000/123",
+     "validity": "not valid",
+     "vehicle": "bakkies",
+     "x_pred": 7,
+     "xs": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      5,
+      5,
+      5,
+      6,
+      6,
+      9
+     ],
+     "ys": [
+      459000,
+      343000,
+      347000,
+      880000,
+      811000,
+      622000,
+      239000,
+      450000,
+      786000,
+      530000,
+      347000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "268088000/293",
+     "-5853500/293",
+     "215406500/293",
+     "-0.2684",
+     "not valid",
+     "998891/50"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 958\\,000 & & 5 & 857\\,000 \\\\ 1 & 959\\,000 & & 6 & 978\\,000 \\\\ 1 & 1\\,105\\,000 & & 6 & 1\\,008\\,000 \\\\ 3 & 445\\,000 & & 8 & 475\\,000 \\\\ 4 & 517\\,000 & & 8 & 882\\,000 \\\\ 5 & 867\\,000 & & 10 & 770\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 914\\,976{,}11,\\quad B = -19\\,977{,}82",
+        "\\hat{y} = 914\\,976{,}11 - 19\\,977{,}82x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 9 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 914\\,976{,}11 - 19\\,977{,}82(9)",
+        "\\hat{y} = \\text{R}\\,735\\,175{,}73"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}2684",
+        "|r| = 0{,}2684 < 0{,}5:\\ \\text{a weak correlation}",
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -19\\,977{,}82:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }19\\,977{,}82",
+        "\\text{average yearly decrease} = \\text{R}\\,19\\,977{,}82"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 958\\,000 & & 5 & 857\\,000 \\\\ 1 & 959\\,000 & & 6 & 978\\,000 \\\\ 1 & 1\\,105\\,000 & & 6 & 1\\,008\\,000 \\\\ 3 & 445\\,000 & & 8 & 475\\,000 \\\\ 4 & 517\\,000 & & 8 & 882\\,000 \\\\ 5 & 867\\,000 & & 10 & 770\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 914\\,976{,}11 - 19\\,977{,}82x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 9 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,735\\,175{,}73"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points are scattered far from the line, so the prediction is not valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,19\\,977{,}82"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.2684,
+     "decrease": "998891/50",
+     "gradient": "-5853500/293",
+     "intercept": "268088000/293",
+     "n": 12,
+     "prediction": "215406500/293",
+     "validity": "not valid",
+     "vehicle": "motorbikes",
+     "x_pred": 9,
+     "xs": [
+      1,
+      1,
+      1,
+      3,
+      4,
+      5,
+      5,
+      6,
+      6,
+      8,
+      8,
+      10
+     ],
+     "ys": [
+      958000,
+      959000,
+      1105000,
+      445000,
+      517000,
+      867000,
+      857000,
+      978000,
+      1008000,
+      475000,
+      882000,
+      770000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "730000/3",
+     "-506000/27",
+     "2522000/27",
+     "-0.992",
+     "valid",
+     "937037/50"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 229\\,000 & & 4 & 162\\,000 \\\\ 1 & 225\\,000 & & 6 & 137\\,000 \\\\ 1 & 213\\,000 & & 7 & 118\\,000 \\\\ 2 & 219\\,000 & & 9 & 78\\,000 \\\\ 2 & 211\\,000 & & 9 & 61\\,000 \\\\ 2 & 196\\,000 & & 10 & 59\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 243\\,333{,}33,\\quad B = -18\\,740{,}74",
+        "\\hat{y} = 243\\,333{,}33 - 18\\,740{,}74x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 243\\,333{,}33 - 18\\,740{,}74(8)",
+        "\\hat{y} = \\text{R}\\,93\\,407{,}41"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9920",
+        "|r| = 0{,}9920 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -18\\,740{,}74:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }18\\,740{,}74",
+        "\\text{average yearly decrease} = \\text{R}\\,18\\,740{,}74"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 229\\,000 & & 4 & 162\\,000 \\\\ 1 & 225\\,000 & & 6 & 137\\,000 \\\\ 1 & 213\\,000 & & 7 & 118\\,000 \\\\ 2 & 219\\,000 & & 9 & 78\\,000 \\\\ 2 & 211\\,000 & & 9 & 61\\,000 \\\\ 2 & 196\\,000 & & 10 & 59\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand motorbikes of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 243\\,333{,}33 - 18\\,740{,}74x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these motorbikes that is 8 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,93\\,407{,}41"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these motorbikes.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,18\\,740{,}74"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.992,
+     "decrease": "937037/50",
+     "gradient": "-506000/27",
+     "intercept": "730000/3",
+     "n": 12,
+     "prediction": "2522000/27",
+     "validity": "valid",
+     "vehicle": "motorbikes",
+     "x_pred": 8,
+     "xs": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      4,
+      6,
+      7,
+      9,
+      9,
+      10
+     ],
+     "ys": [
+      229000,
+      225000,
+      213000,
+      219000,
+      211000,
+      196000,
+      162000,
+      137000,
+      118000,
+      78000,
+      61000,
+      59000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "27540500/87",
+     "-1841000/87",
+     "16494500/87",
+     "-0.9537",
+     "valid",
+     "529023/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 275\\,000 & & 4 & 217\\,000 \\\\ 1 & 320\\,000 & & 4 & 251\\,000 \\\\ 2 & 296\\,000 & & 7 & 144\\,000 \\\\ 3 & 248\\,000 & & 8 & 167\\,000 \\\\ 3 & 228\\,000 & & 8 & 140\\,000 \\\\ 4 & 234\\,000 & & 9 & 136\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 316\\,557{,}47,\\quad B = -21\\,160{,}92",
+        "\\hat{y} = 316\\,557{,}47 - 21\\,160{,}92x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 316\\,557{,}47 - 21\\,160{,}92(6)",
+        "\\hat{y} = \\text{R}\\,189\\,591{,}95"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9537",
+        "|r| = 0{,}9537 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -21\\,160{,}92:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }21\\,160{,}92",
+        "\\text{average yearly decrease} = \\text{R}\\,21\\,160{,}92"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 275\\,000 & & 4 & 217\\,000 \\\\ 1 & 320\\,000 & & 4 & 251\\,000 \\\\ 2 & 296\\,000 & & 7 & 144\\,000 \\\\ 3 & 248\\,000 & & 8 & 167\\,000 \\\\ 3 & 228\\,000 & & 8 & 140\\,000 \\\\ 4 & 234\\,000 & & 9 & 136\\,000\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 12 second-hand bakkies of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 316\\,557{,}47 - 21\\,160{,}92x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these bakkies that is 6 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,189\\,591{,}95"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these bakkies.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,21\\,160{,}92"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9537,
+     "decrease": "529023/25",
+     "gradient": "-1841000/87",
+     "intercept": "27540500/87",
+     "n": 12,
+     "prediction": "16494500/87",
+     "validity": "valid",
+     "vehicle": "bakkies",
+     "x_pred": 6,
+     "xs": [
+      1,
+      1,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      7,
+      8,
+      8,
+      9
+     ],
+     "ys": [
+      275000,
+      320000,
+      296000,
+      248000,
+      228000,
+      234000,
+      217000,
+      251000,
+      144000,
+      167000,
+      140000,
+      136000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "78335000/177",
+     "-5316500/177",
+     "19023000/59",
+     "-0.9655",
+     "valid",
+     "750918/25"
+    ],
+    "card": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 396\\,000 & & 6 & 243\\,000 \\\\ 2 & 344\\,000 & & 8 & 194\\,000 \\\\ 3 & 388\\,000 & & 9 & 178\\,000 \\\\ 3 & 355\\,000 & & 9 & 154\\,000 \\\\ 5 & 340\\,000 & & 10 & 137\\,000 \\\\ 6 & 277\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+        "A = 442\\,570{,}62,\\quad B = -30\\,036{,}72",
+        "\\hat{y} = 442\\,570{,}62 - 30\\,036{,}72x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 4 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = 442\\,570{,}62 - 30\\,036{,}72(4)",
+        "\\hat{y} = \\text{R}\\,322\\,423{,}74"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "r = -0{,}9655",
+        "|r| = 0{,}9655 \\ge 0{,}7:\\ \\text{a strong correlation}",
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "B = -30\\,036{,}72:\\ \\text{each year of age lowers }\\hat{y}\\text{ by }30\\,036{,}72",
+        "\\text{average yearly decrease} = \\text{R}\\,30\\,036{,}72"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\begin{array}{c|rcc|r}\\text{age } x & \\text{price } y\\text{ (R)} & \\qquad & \\text{age } x & \\text{price } y\\text{ (R)} \\\\ \\hline 1 & 396\\,000 & & 6 & 243\\,000 \\\\ 2 & 344\\,000 & & 8 & 194\\,000 \\\\ 3 & 388\\,000 & & 9 & 178\\,000 \\\\ 3 & 355\\,000 & & 9 & 154\\,000 \\\\ 5 & 340\\,000 & & 10 & 137\\,000 \\\\ 6 & 277\\,000 & & &\\end{array}",
+     "graph_svg": null,
+     "instruction": "A website lists 11 second-hand minibuses of the same model. The table gives the age $x$ of each one (in years) and its asking price $y$ (in rand).",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Determine the equation of the least-squares regression line.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{y} = 442\\,570{,}62 - 30\\,036{,}72x"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Predict the asking price of one of these minibuses that is 4 years old.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{y} = \\text{R}\\,322\\,423{,}74"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the correlation coefficient, and use it to decide whether the prediction above is valid. (Answer valid or not valid.)",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{the points lie close to the line, so the prediction is valid}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Use the regression line to write down the average yearly decrease in the asking price of these minibuses.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{average yearly decrease} = \\text{R}\\,30\\,036{,}72"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "correlation": -0.9655,
+     "decrease": "750918/25",
+     "gradient": "-5316500/177",
+     "intercept": "78335000/177",
+     "n": 11,
+     "prediction": "19023000/59",
+     "validity": "valid",
+     "vehicle": "minibuses",
+     "x_pred": 4,
+     "xs": [
+      1,
+      2,
+      3,
+      3,
+      5,
+      6,
+      6,
+      8,
+      9,
+      9,
+      10
+     ],
+     "ys": [
+      396000,
+      344000,
+      388000,
+      355000,
+      340000,
+      277000,
+      243000,
+      194000,
+      178000,
+      154000,
+      137000
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "intercept",
+      "tolerance": 0.5
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "gradient",
+      "tolerance": 0.05
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "prediction",
+      "tolerance": 1.0
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "correlation",
+      "tolerance": 0.01
+     },
+     {
+      "kind": "exact_equality",
+      "marks_possible": 1,
+      "normalize": [
+       "whitespace"
+      ],
+      "param_key": "validity"
+     },
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "decrease",
+      "tolerance": 0.05
+     }
+    ]
+   }
+  },
   "regression_line": {
    "0": {
     "canonicals": [
