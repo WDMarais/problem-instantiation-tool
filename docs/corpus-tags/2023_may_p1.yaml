@@ -133,7 +133,7 @@
   asks: show_general_term
   methods:
     - ops: [pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear, pattern.quad.extend_differences, equate.value, solve.linear, pattern.quad.coefficient_relations, solve.linear]
-      marks: [1, 0, 1, 0, 1, 1, 1, 0, 1]   # 2a = 10, 3a + b = 0 as T1 = T2, T3 = x + 10, 2x + T3 = 28, x = 6, c = 16
+      marks: [1, 0, 1, 0, 1, 1, 1, 1, 0]   # 2a = 10, 3a + b = 0 as T1 = T2, T3 = x + 10, 2x + T3 = 28, x = 6, 5 − 15 + c = 6 (the tick; c = 16 has none)
     - ops: [pattern.quad.coefficient_relations, solve.linear, substitute.general_point, equate.relation, solve.linear, substitute.value, equate.value, solve.linear]
       marks: [1, 0, 0, 1, 0, 2, 1, 1]      # T1, T2, T3 in a, b, c, then T1 = T2 and the sum
 
@@ -243,8 +243,10 @@
   methods:
     - ops: [transform.translation_step, function.axis_of_symmetry.hyperbola, substitute.value]
       marks: [1, 1, 1]                     # the asymptotes meet at (3 ; 2), m = −1 through it
-    - ops: [function.axis_of_symmetry.hyperbola, substitute.value, transform.translation_step]
-      marks: [0, 1, 2]                     # y = −x + 3 for f, then x → x − 2
+    - ops: [function.axis_of_symmetry.hyperbola, substitute.value, transform.translation_step, rearrange.simplify]
+      marks: [0, 0, 2, 1]                  # y = −x + 3 for f (unticked), then ✓✓ −(x − 2) + 3, ✓ y = −x + 5
+    - ops: [transform.translation_step, rearrange.simplify]
+      marks: [2, 1]                        # the general axis y = −(x + p) + q: ✓✓ −((x − 2) + (−1)) + 2, ✓ y = −x + 5
 
 - paper: 2023_may_p1
   q: "5.1"
@@ -287,7 +289,7 @@
   uses: ["5.3"]
   methods:
     - ops: [transform.translation_step, inequality.between_bounds]
-      marks: [1, 1]                        # x → x + c moves the roots −5 and −2 by −c; straddle 0: −5 < c < −2
+      marks: [1, 1]                        # x → x + c moves the roots −5 and −2 by −c; straddle 0: −5 < c < −2 (the memo's ✓✓ is on the answer line; the split is ours)
 
 - paper: 2023_may_p1
   q: "5.5"
@@ -329,7 +331,7 @@
   uses: ["6.1.1", "6.1.2"]
   methods:
     - ops: [finance.sinking_fund, finance.rate_per_period, finance.periods.from_dates, finance.annuity.future_value, rearrange.make_subject]
-      marks: [1, 1, 1, 0, 1]               # 205 513 − 82 500, i, 59 deposits, R1 704,01
+      marks: [1, 1, 1, 0, 1]               # 205 513 − 82 500, i, 59 and the (1 + 0,0785/12) power in one tick, R1 704,01
 
 - paper: 2023_may_p1
   q: "6.2"
@@ -349,7 +351,9 @@
   asks: derivative_first_principles
   methods:
     - ops: [calculus.first_principles.definition, substitute.expression, rearrange.expand, rearrange.simplify, factorise.common, calculus.limit]
-      marks: [1, 0, 1, 1, 1, 1]
+      marks: [0, 1, 1, 1, 1, 1]            # the definition line is unticked; the tick is on the substituted formula
+    - ops: [substitute.expression, rearrange.expand, rearrange.simplify, calculus.first_principles.definition, factorise.common, calculus.limit]
+      marks: [0, 1, 1, 1, 1, 1]            # f(x + h) − f(x) first, then into the formula
 
 - paper: 2023_may_p1
   q: "7.2.1"
