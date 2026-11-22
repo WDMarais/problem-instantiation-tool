@@ -3715,6 +3715,29 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("area", 3, "7"),
             ),
         ),
+        # Question 4 whole — circle_tangents_apex, a COMPOUND built for it
+        # (2026-11-22) on the circle and line steps: a circle cut by the x-axis,
+        # its lowest point E printed and AD = (q − k); p, q shown by Pythagoras,
+        # the equation, a translated gap to the y-axis, A and B, the tangent at B,
+        # C where the tangents meet and AĈB. The 21 headline marks split 11
+        # engine-graded + 10 hand-marked (the show-that, the working).
+        PaperSlot(
+            "4",
+            21,
+            "circle cut by the x-axis — centre from a half-chord, equation, "
+            "translated gap, intercepts, tangent, apex, angle between tangents",
+            problem_id="circle_tangents_apex",
+            parts=(
+                PartPick("p", 1, "1"),
+                PartPick("q", 4, "2"),
+                PartPick("circle", 2, "3"),
+                PartPick("translate", 1, "4"),
+                PartPick("intercepts", 3, "5"),
+                PartPick("tangent", 4, "6"),
+                PartPick("apex", 2, "7"),
+                PartPick("angle", 4, "8"),
+            ),
+        ),
     ),
 )
 

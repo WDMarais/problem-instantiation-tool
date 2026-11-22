@@ -32,6 +32,7 @@ from content.problems.circle_tangent import circle_tangent
 from content.problems.circle_tangent import model as circle_tangent_model
 from content.problems.circle_tangent_chain import model as circle_chain_model
 from content.problems.circle_tangent_chain import problem as circle_tangent_chain
+from content.problems.circle_tangents_apex import circle_tangents_apex
 from content.problems.circumcentre import circumcentre
 from content.problems.inclination_angle import inclination_angle
 from content.problems.line_equation import line_equation
@@ -2133,4 +2134,200 @@ PARALLELOGRAM_FOOT_AREA_PARTS = (
     PartSpec("fourth", _pfa_fourth, default_marks=2),
     PartSpec("foot", _pfa_foot, default_marks=5),
     PartSpec("area", _pfa_area, default_marks=3),
+)
+
+
+@registers(circle_tangents_apex)
+def template_circle_tangents_apex(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 4. A circle about M(p; q) cuts
+    the x-axis at A and B; the vertical through M cuts the axis at D, the circle at
+    E (printed) and meets the tangents at A and B at C. AD = (q − k). Eight parts:
+    p, q (shown), the equation, a translated gap, A and B, the tangent at B, C and
+    AĈB. Auto 1+0+1+1+2+3+2+1 = 11 of 21."""
+    return ProblemCard(
+        instruction=(
+            r"$M(p;q)$ is the centre of a circle that cuts the $x$-axis at $A$ and "
+            r"$B$, with $A$ to the left of $B$. The line through $M$ parallel to "
+            r"the $y$-axis cuts the $x$-axis at $D$ and the circle at "
+            rf"$E{_pt(params['E'])}$, below $D$. The tangents to the circle at $A$ "
+            rf"and $B$ meet at $C$ on this line. ${_cta_ad(params['k'])}$ units."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CIRCLE_TANGENTS_APEX_PARTS, circle_tangents_apex, params, detail
+        ),
+        graph_svg=_circle_tangents_apex_scene(params),
+    )
+
+
+def _cta_ad(k) -> str:
+    """AD = (q − k) as printed: 'AD = (q - 1)', 'AD = (q + 2)', 'AD = q'."""
+    return rf"AD = (q {_signed(-k)})" if k else "AD = q"
+
+
+def _circle_tangents_apex_scene(params: dict) -> str:
+    """Schematic diagram: the circle about M, the radii MA and MB, the vertical
+    MC through D and E, and the tangents CA and CB. Points by letter only; O is
+    in view so the axes show."""
+    p = params
+    pts = {
+        "M": p["M"],
+        "A": p["A"],
+        "B": p["B"],
+        "D": (p["p"], 0),
+        "E": p["E"],
+        "C": p["C"],
+    }
+    pts = {k: (float(x), float(y)) for k, (x, y) in pts.items()}
+    r = float(p["radius"])
+    mx, my = pts["M"]
+    xs = [mx - r, mx + r, 0.0] + [x for x, _ in pts.values()]
+    ys = [my - r, my + r, 0.0] + [y for _, y in pts.values()]
+    padx = max((max(xs) - min(xs)) * 0.1, 1.0)
+    pady = max((max(ys) - min(ys)) * 0.1, 1.0)
+    scene = CartesianScene(
+        x_min=min(xs) - padx,
+        x_max=max(xs) + padx,
+        y_min=min(ys) - pady,
+        y_max=max(ys) + pady,
+        items=(
+            Circle(mx, my, r, color=_AG_TRI_COLOR),
+            Polyline(points=(pts["A"], pts["M"], pts["B"])),
+            Polyline(points=(pts["M"], pts["C"])),
+            Polyline(points=(pts["A"], pts["C"], pts["B"]), color=_AG_PERP_COLOR),
+            *(ScenePoint(x, y, label=k) for k, (x, y) in pts.items()),
+        ),
+        equal_aspect=True,
+    )
+    return render_scene(scene, width=440, height=380)
+
+
+def _cta_p(p: dict) -> PartText:
+    return PartText(
+        r"Write down the value of $p$.",
+        [rf"MC \parallel y\text{{-axis through }} E:\ p = x_E = {p['p']}"],
+    )
+
+
+def _cta_q(p: dict) -> PartText:
+    e, k, q = p["E"][1], p["k"], p["q"]
+    qs = sympy.Symbol("q")
+    poly = sympy.expand((qs - e) ** 2 - (qs - k) ** 2 - qs**2)
+    roots = sorted(sympy.solve(poly, qs))
+    other = next(r for r in roots if r != q)
+    if other <= 0:
+        why = r"q > 0\ (M \text{ is above the } x\text{-axis})"
+    elif other - k <= 0:
+        why = rf"AD = {other} {_signed(-k)} \le 0\text{{ when }} q = {other}"
+    else:
+        why = rf"ME = {other} {_signed(-e)} \le 0\text{{ when }} q = {other}"
+    return PartText(
+        rf"Show that $q = {q}$.",
+        [
+            r"M\hat{D}A = 90^\circ\quad(MC \parallel y\text{-axis})",
+            rf"AM = ME = q {_signed(-e)}\quad(\text{{radii}});\quad MD = q;\quad "
+            rf"{_cta_ad(k)}",
+            rf"(q {_signed(-e)})^2 = (q {_signed(-k)})^2 + q^2"
+            r"\quad(\text{Pythagoras})"
+            if k
+            else rf"(q {_signed(-e)})^2 = q^2 + q^2\quad(\text{{Pythagoras}})",
+            rf"{sympy.latex(-poly)} = 0",
+            rf"{sympy.latex(sympy.factor(-poly))} = 0",
+            rf"q = {roots[0]} \text{{ or }} q = {roots[1]};\quad {why}",
+            rf"\therefore q = {q}",
+        ],
+    )
+
+
+def _cta_circle(p: dict) -> PartText:
+    e, q, pp = p["E"][1], p["q"], p["p"]
+    return PartText(
+        r"Determine the equation of the circle in the form "
+        r"$(x - a)^2 + (y - b)^2 = r^2$.",
+        [
+            rf"r = ME = {q} - {_par(e)} = {sympy.latex(p['radius'])}",
+            rf"(x {_signed(-pp)})^2 + (y {_signed(-q)})^2 = {p['radius_sq']}",
+        ],
+    )
+
+
+def _cta_translate(p: dict) -> PartText:
+    shift, pp = p["shift"], p["p"]
+    side = "left" if shift < 0 else "right"
+    moved = pp + shift
+    r = sympy.latex(p["radius"])
+    return PartText(
+        rf"The circle is translated {abs(shift)} units to the {side}. Determine the "
+        r"minimum distance between the translated circle and the $y$-axis.",
+        [
+            rf"\text{{centre}} \to ({moved};\ {p['q']}),\ r = {r}",
+            rf"\text{{distance}} = |{moved}| - {r} = {p['gap']}",
+        ],
+    )
+
+
+def _cta_intercepts(p: dict) -> PartText:
+    pp, q, a = p["p"], p["q"], p["AD"]
+    return PartText(
+        r"Calculate the coordinates of $A$ and $B$.",
+        [
+            rf"y = 0:\ (x {_signed(-pp)})^2 + (0 {_signed(-q)})^2 = "
+            rf"{p['radius_sq']}",
+            rf"(x {_signed(-pp)})^2 = {a * a}\ \Rightarrow\ x {_signed(-pp)} = "
+            rf"\pm {a}",
+            rf"x = {p['A_x']} \text{{ or }} x = {p['B_x']}",
+            rf"A({p['A_x']};\ 0),\quad B({p['B_x']};\ 0)",
+        ],
+    )
+
+
+def _cta_tangent(p: dict) -> PartText:
+    return PartText(
+        r"Determine the equation of the tangent $BC$.",
+        [
+            gradient_memo("MB", p["M"], p["B"]),
+            perpendicular_memo("BC", "MB", p["m_MB"])
+            + r"\quad(\text{tangent} \perp \text{radius})",
+            intercept_memo(p["m_BC"], p["B"]),
+            line_memo("BC", p["m_BC"], p["c_BC"]),
+        ],
+    )
+
+
+def _cta_apex(p: dict) -> PartText:
+    return PartText(
+        r"Determine the coordinates of $C$.",
+        [
+            rf"C \text{{ is on }} MD:\ x_C = {p['C_x']}",
+            on_line_memo("y_C", p["m_BC"], p["c_BC"], p["C_x"]),
+            rf"C({p['C_x']};\ {sympy.latex(p['C_y'])})",
+        ],
+    )
+
+
+def _cta_angle(p: dict) -> PartText:
+    return PartText(
+        r"Calculate the size of $A\hat{C}B$.",
+        [
+            r"\alpha, \beta: \text{the inclinations of } BC \text{ and } AC",
+            *inclination_memo(p["m_BC"], "m_{BC}", r"\alpha"),
+            gradient_memo("AC", p["A"], p["C"]),
+            *inclination_memo(p["m_AC"], "m_{AC}", r"\beta"),
+            rf"A\hat{{C}}B = \beta - \alpha = {_deg(p['beta'])}^\circ - "
+            rf"{_deg(p['alpha'])}^\circ = {_deg(p['angle_C'])}^\circ"
+            r"\quad(\text{ext. } \angle \text{ of } \triangle)",
+        ],
+    )
+
+
+CIRCLE_TANGENTS_APEX_PARTS = (
+    PartSpec("p", _cta_p, default_marks=1),
+    PartSpec("q", _cta_q, default_marks=4),
+    PartSpec("circle", _cta_circle, default_marks=2),
+    PartSpec("translate", _cta_translate, default_marks=1),
+    PartSpec("intercepts", _cta_intercepts, default_marks=3),
+    PartSpec("tangent", _cta_tangent, default_marks=4),
+    PartSpec("apex", _cta_apex, default_marks=2),
+    PartSpec("angle", _cta_angle, default_marks=4),
 )

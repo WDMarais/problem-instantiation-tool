@@ -147,6 +147,10 @@ OPS: dict[str, Op] = {
     "meet_coords": lambda m1, c1, m2, c2: meet(m1, c1, m2, c2),
     # two coordinates as one point
     "point": lambda x, y: ((x, y),),
+    # a point's two coordinates, each its own result
+    "coords": lambda point: (point[0], point[1]),
+    # the point on y = mx + c at x, as its two coordinates
+    "on_line_at": lambda m, c, x: (x, m * x + c),
     # a parallelogram's area: a side times the perpendicular height onto it
     "base_times_height": lambda base, height: (sympy.expand(base * height),),
 }
