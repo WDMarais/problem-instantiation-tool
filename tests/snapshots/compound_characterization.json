@@ -192721,6 +192721,3728 @@
     ]
    }
   },
+  "hyperbola_from_line_meetings": {
+   "0": {
+    "canonicals": [
+     "-p",
+     "3",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "54386f4298714028",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(3) = 3 + c",
+        "f(x) = \\dfrac{a}{x + c} + 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 3 + c \\;\\Rightarrow\\; a = -3c",
+        "(4;\\ 4 + c):\\ 4 + c = \\dfrac{-3c}{4 + c} + 3 + c",
+        "(4 + c) = -3c",
+        "4 + c = -3c",
+        "4c = -4 \\;\\Rightarrow\\; c = -1",
+        "a = 3,\\quad q = 3 - 1 = 2",
+        "f(x) = \\dfrac{3}{x - 1} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 1) + 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 1",
+        "g(x) = x - 1 \\to y = x + 1",
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "54386f4298714028",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{3}{x - 1} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "c": -1,
+     "h": 3,
+     "p": -1,
+     "q": 2,
+     "x_f": 4,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "-p",
+     "5",
+     "-4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fdc0d60d209fef7c",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 6$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(1) = 1 + c",
+        "f(x) = \\dfrac{a}{x + c} + 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 1 + c \\;\\Rightarrow\\; a = -c",
+        "(6;\\ 6 + c):\\ 6 + c = \\dfrac{-c}{6 + c} + 1 + c",
+        "5(6 + c) = -c",
+        "30 + 5c = -c",
+        "6c = -30 \\;\\Rightarrow\\; c = -5",
+        "a = 5,\\quad q = 1 - 5 = -4",
+        "f(x) = \\dfrac{5}{x - 5} - 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 5) - 4",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 9",
+        "g(x) = x - 5 \\to y = x - 9",
+        "\\text{4 units down (or 4 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fdc0d60d209fef7c",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 6$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{5}{x - 5} - 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{4 units down (or 4 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 5,
+     "c": -5,
+     "h": 1,
+     "p": -5,
+     "q": -4,
+     "x_f": 6,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "-p",
+     "4",
+     "3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "350c6480dd4aba3f",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 4$, and meets $f$ where $x = 5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(4) = 4 + c",
+        "f(x) = \\dfrac{a}{x + c} + 4 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 4 + c \\;\\Rightarrow\\; a = -4c",
+        "(5;\\ 5 + c):\\ 5 + c = \\dfrac{-4c}{5 + c} + 4 + c",
+        "(5 + c) = -4c",
+        "5 + c = -4c",
+        "5c = -5 \\;\\Rightarrow\\; c = -1",
+        "a = 4,\\quad q = 4 - 1 = 3",
+        "f(x) = \\dfrac{4}{x - 1} + 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 1) + 3",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 2",
+        "g(x) = x - 1 \\to y = x + 2",
+        "\\text{3 units up (or 3 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "350c6480dd4aba3f",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 4$, and meets $f$ where $x = 5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{4}{x - 1} + 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{3 units up (or 3 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "c": -1,
+     "h": 4,
+     "p": -1,
+     "q": 3,
+     "x_f": 5,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "-p",
+     "15",
+     "-2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d2129d98a43eba7a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -5$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-5) = -5 + c",
+        "f(x) = \\dfrac{a}{x + c} - 5 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 5 + c \\;\\Rightarrow\\; a = 5c",
+        "(-8;\\ -8 + c):\\ -8 + c = \\dfrac{5c}{-8 + c} - 5 + c",
+        "(-3)(-8 + c) = 5c",
+        "24 - 3c = 5c",
+        "-8c = -24 \\;\\Rightarrow\\; c = 3",
+        "a = 15,\\quad q = -5 + 3 = -2",
+        "f(x) = \\dfrac{15}{x + 3} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 3) - 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 1",
+        "g(x) = x + 3 \\to y = x + 1",
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d2129d98a43eba7a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -5$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{15}{x + 3} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 15,
+     "c": 3,
+     "h": -5,
+     "p": 3,
+     "q": -2,
+     "x_f": -8,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "-p",
+     "3",
+     "-2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "eb7986a50b90cfe7",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-3) = -3 + c",
+        "f(x) = \\dfrac{a}{x + c} - 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 3 + c \\;\\Rightarrow\\; a = 3c",
+        "(-4;\\ -4 + c):\\ -4 + c = \\dfrac{3c}{-4 + c} - 3 + c",
+        "(-1)(-4 + c) = 3c",
+        "4 - c = 3c",
+        "-4c = -4 \\;\\Rightarrow\\; c = 1",
+        "a = 3,\\quad q = -3 + 1 = -2",
+        "f(x) = \\dfrac{3}{x + 1} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 1) - 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 1",
+        "g(x) = x + 1 \\to y = x - 1",
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "eb7986a50b90cfe7",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{3}{x + 1} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "c": 1,
+     "h": -3,
+     "p": 1,
+     "q": -2,
+     "x_f": -4,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "-p",
+     "3",
+     "-2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "eb7986a50b90cfe7",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-3) = -3 + c",
+        "f(x) = \\dfrac{a}{x + c} - 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 3 + c \\;\\Rightarrow\\; a = 3c",
+        "(-4;\\ -4 + c):\\ -4 + c = \\dfrac{3c}{-4 + c} - 3 + c",
+        "(-1)(-4 + c) = 3c",
+        "4 - c = 3c",
+        "-4c = -4 \\;\\Rightarrow\\; c = 1",
+        "a = 3,\\quad q = -3 + 1 = -2",
+        "f(x) = \\dfrac{3}{x + 1} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 1) - 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 1",
+        "g(x) = x + 1 \\to y = x - 1",
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "eb7986a50b90cfe7",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{3}{x + 1} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "c": 1,
+     "h": -3,
+     "p": 1,
+     "q": -2,
+     "x_f": -4,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "-p",
+     "5",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "5661dfc8c0d802ac",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 5$, and meets $f$ where $x = 6$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(5) = 5 + c",
+        "f(x) = \\dfrac{a}{x + c} + 5 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 5 + c \\;\\Rightarrow\\; a = -5c",
+        "(6;\\ 6 + c):\\ 6 + c = \\dfrac{-5c}{6 + c} + 5 + c",
+        "(6 + c) = -5c",
+        "6 + c = -5c",
+        "6c = -6 \\;\\Rightarrow\\; c = -1",
+        "a = 5,\\quad q = 5 - 1 = 4",
+        "f(x) = \\dfrac{5}{x - 1} + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 1) + 4",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 3",
+        "g(x) = x - 1 \\to y = x + 3",
+        "\\text{4 units up (or 4 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "5661dfc8c0d802ac",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 5$, and meets $f$ where $x = 6$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{5}{x - 1} + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{4 units up (or 4 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 5,
+     "c": -1,
+     "h": 5,
+     "p": -1,
+     "q": 4,
+     "x_f": 6,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "-p",
+     "2",
+     "-1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "22594f34cf2ee8b2",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(1) = 1 + c",
+        "f(x) = \\dfrac{a}{x + c} + 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 1 + c \\;\\Rightarrow\\; a = -c",
+        "(3;\\ 3 + c):\\ 3 + c = \\dfrac{-c}{3 + c} + 1 + c",
+        "2(3 + c) = -c",
+        "6 + 2c = -c",
+        "3c = -6 \\;\\Rightarrow\\; c = -2",
+        "a = 2,\\quad q = 1 - 2 = -1",
+        "f(x) = \\dfrac{2}{x - 2} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 2) - 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 3",
+        "g(x) = x - 2 \\to y = x - 3",
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "22594f34cf2ee8b2",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{2}{x - 2} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": -2,
+     "h": 1,
+     "p": -2,
+     "q": -1,
+     "x_f": 3,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "-p",
+     "4",
+     "-3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1603a5823ba6c16a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -4$, and meets $f$ where $x = -5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-4) = -4 + c",
+        "f(x) = \\dfrac{a}{x + c} - 4 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 4 + c \\;\\Rightarrow\\; a = 4c",
+        "(-5;\\ -5 + c):\\ -5 + c = \\dfrac{4c}{-5 + c} - 4 + c",
+        "(-1)(-5 + c) = 4c",
+        "5 - c = 4c",
+        "-5c = -5 \\;\\Rightarrow\\; c = 1",
+        "a = 4,\\quad q = -4 + 1 = -3",
+        "f(x) = \\dfrac{4}{x + 1} - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 1) - 3",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 2",
+        "g(x) = x + 1 \\to y = x - 2",
+        "\\text{3 units down (or 3 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1603a5823ba6c16a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -4$, and meets $f$ where $x = -5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{4}{x + 1} - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{3 units down (or 3 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "c": 1,
+     "h": -4,
+     "p": 1,
+     "q": -3,
+     "x_f": -5,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "-p",
+     "15",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4b70e3989b328d7e",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-3) = -3 + c",
+        "f(x) = \\dfrac{a}{x + c} - 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 3 + c \\;\\Rightarrow\\; a = 3c",
+        "(-8;\\ -8 + c):\\ -8 + c = \\dfrac{3c}{-8 + c} - 3 + c",
+        "(-5)(-8 + c) = 3c",
+        "40 - 5c = 3c",
+        "-8c = -40 \\;\\Rightarrow\\; c = 5",
+        "a = 15,\\quad q = -3 + 5 = 2",
+        "f(x) = \\dfrac{15}{x + 5} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 5) + 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 7",
+        "g(x) = x + 5 \\to y = x + 7",
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4b70e3989b328d7e",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{15}{x + 5} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 15,
+     "c": 5,
+     "h": -3,
+     "p": 5,
+     "q": 2,
+     "x_f": -8,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "-p",
+     "2",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "0ab38e2566ef1531",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -1$, and meets $f$ where $x = -3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-1) = -1 + c",
+        "f(x) = \\dfrac{a}{x + c} - 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 1 + c \\;\\Rightarrow\\; a = c",
+        "(-3;\\ -3 + c):\\ -3 + c = \\dfrac{c}{-3 + c} - 1 + c",
+        "(-2)(-3 + c) = c",
+        "6 - 2c = c",
+        "-3c = -6 \\;\\Rightarrow\\; c = 2",
+        "a = 2,\\quad q = -1 + 2 = 1",
+        "f(x) = \\dfrac{2}{x + 2} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 2) + 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 3",
+        "g(x) = x + 2 \\to y = x + 3",
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "0ab38e2566ef1531",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -1$, and meets $f$ where $x = -3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{2}{x + 2} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 2,
+     "h": -1,
+     "p": 2,
+     "q": 1,
+     "x_f": -3,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "-p",
+     "15",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "99ced96b3090630b",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 5$, and meets $f$ where $x = 8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(5) = 5 + c",
+        "f(x) = \\dfrac{a}{x + c} + 5 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 5 + c \\;\\Rightarrow\\; a = -5c",
+        "(8;\\ 8 + c):\\ 8 + c = \\dfrac{-5c}{8 + c} + 5 + c",
+        "3(8 + c) = -5c",
+        "24 + 3c = -5c",
+        "8c = -24 \\;\\Rightarrow\\; c = -3",
+        "a = 15,\\quad q = 5 - 3 = 2",
+        "f(x) = \\dfrac{15}{x - 3} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 3) + 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 1",
+        "g(x) = x - 3 \\to y = x - 1",
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "99ced96b3090630b",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 5$, and meets $f$ where $x = 8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{15}{x - 3} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 15,
+     "c": -3,
+     "h": 5,
+     "p": -3,
+     "q": 2,
+     "x_f": 8,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "-p",
+     "12",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fe33d03e9ee8dbcb",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -2$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-2) = -2 + c",
+        "f(x) = \\dfrac{a}{x + c} - 2 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 2 + c \\;\\Rightarrow\\; a = 2c",
+        "(-8;\\ -8 + c):\\ -8 + c = \\dfrac{2c}{-8 + c} - 2 + c",
+        "(-6)(-8 + c) = 2c",
+        "48 - 6c = 2c",
+        "-8c = -48 \\;\\Rightarrow\\; c = 6",
+        "a = 12,\\quad q = -2 + 6 = 4",
+        "f(x) = \\dfrac{12}{x + 6} + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 6) + 4",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 10",
+        "g(x) = x + 6 \\to y = x + 10",
+        "\\text{4 units up (or 4 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fe33d03e9ee8dbcb",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -2$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{12}{x + 6} + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{4 units up (or 4 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 12,
+     "c": 6,
+     "h": -2,
+     "p": 6,
+     "q": 4,
+     "x_f": -8,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "-p",
+     "3",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "54386f4298714028",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(3) = 3 + c",
+        "f(x) = \\dfrac{a}{x + c} + 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 3 + c \\;\\Rightarrow\\; a = -3c",
+        "(4;\\ 4 + c):\\ 4 + c = \\dfrac{-3c}{4 + c} + 3 + c",
+        "(4 + c) = -3c",
+        "4 + c = -3c",
+        "4c = -4 \\;\\Rightarrow\\; c = -1",
+        "a = 3,\\quad q = 3 - 1 = 2",
+        "f(x) = \\dfrac{3}{x - 1} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 1) + 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 1",
+        "g(x) = x - 1 \\to y = x + 1",
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "54386f4298714028",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{3}{x - 1} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "c": -1,
+     "h": 3,
+     "p": -1,
+     "q": 2,
+     "x_f": 4,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "-p",
+     "4",
+     "3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "350c6480dd4aba3f",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 4$, and meets $f$ where $x = 5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(4) = 4 + c",
+        "f(x) = \\dfrac{a}{x + c} + 4 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 4 + c \\;\\Rightarrow\\; a = -4c",
+        "(5;\\ 5 + c):\\ 5 + c = \\dfrac{-4c}{5 + c} + 4 + c",
+        "(5 + c) = -4c",
+        "5 + c = -4c",
+        "5c = -5 \\;\\Rightarrow\\; c = -1",
+        "a = 4,\\quad q = 4 - 1 = 3",
+        "f(x) = \\dfrac{4}{x - 1} + 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 1) + 3",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 2",
+        "g(x) = x - 1 \\to y = x + 2",
+        "\\text{3 units up (or 3 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "350c6480dd4aba3f",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 4$, and meets $f$ where $x = 5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{4}{x - 1} + 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{3 units up (or 3 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "c": -1,
+     "h": 4,
+     "p": -1,
+     "q": 3,
+     "x_f": 5,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "-p",
+     "2",
+     "-1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "22594f34cf2ee8b2",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(1) = 1 + c",
+        "f(x) = \\dfrac{a}{x + c} + 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 1 + c \\;\\Rightarrow\\; a = -c",
+        "(3;\\ 3 + c):\\ 3 + c = \\dfrac{-c}{3 + c} + 1 + c",
+        "2(3 + c) = -c",
+        "6 + 2c = -c",
+        "3c = -6 \\;\\Rightarrow\\; c = -2",
+        "a = 2,\\quad q = 1 - 2 = -1",
+        "f(x) = \\dfrac{2}{x - 2} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 2) - 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 3",
+        "g(x) = x - 2 \\to y = x - 3",
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "22594f34cf2ee8b2",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{2}{x - 2} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": -2,
+     "h": 1,
+     "p": -2,
+     "q": -1,
+     "x_f": 3,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "-p",
+     "7",
+     "6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d9f1f862dfdeccdc",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -1$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-1) = -1 + c",
+        "f(x) = \\dfrac{a}{x + c} - 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 1 + c \\;\\Rightarrow\\; a = c",
+        "(-8;\\ -8 + c):\\ -8 + c = \\dfrac{c}{-8 + c} - 1 + c",
+        "(-7)(-8 + c) = c",
+        "56 - 7c = c",
+        "-8c = -56 \\;\\Rightarrow\\; c = 7",
+        "a = 7,\\quad q = -1 + 7 = 6",
+        "f(x) = \\dfrac{7}{x + 7} + 6"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 7) + 6",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 13",
+        "g(x) = x + 7 \\to y = x + 13",
+        "\\text{6 units up (or 6 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d9f1f862dfdeccdc",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -1$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{7}{x + 7} + 6"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{6 units up (or 6 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 7,
+     "c": 7,
+     "h": -1,
+     "p": 7,
+     "q": 6,
+     "x_f": -8,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "-p",
+     "15",
+     "-2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d2129d98a43eba7a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -5$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-5) = -5 + c",
+        "f(x) = \\dfrac{a}{x + c} - 5 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 5 + c \\;\\Rightarrow\\; a = 5c",
+        "(-8;\\ -8 + c):\\ -8 + c = \\dfrac{5c}{-8 + c} - 5 + c",
+        "(-3)(-8 + c) = 5c",
+        "24 - 3c = 5c",
+        "-8c = -24 \\;\\Rightarrow\\; c = 3",
+        "a = 15,\\quad q = -5 + 3 = -2",
+        "f(x) = \\dfrac{15}{x + 3} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 3) - 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 1",
+        "g(x) = x + 3 \\to y = x + 1",
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d2129d98a43eba7a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -5$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{15}{x + 3} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 15,
+     "c": 3,
+     "h": -5,
+     "p": 3,
+     "q": -2,
+     "x_f": -8,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "-p",
+     "7",
+     "-6"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "82e93521b5dbd5d3",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -7$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-7) = -7 + c",
+        "f(x) = \\dfrac{a}{x + c} - 7 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 7 + c \\;\\Rightarrow\\; a = 7c",
+        "(-8;\\ -8 + c):\\ -8 + c = \\dfrac{7c}{-8 + c} - 7 + c",
+        "(-1)(-8 + c) = 7c",
+        "8 - c = 7c",
+        "-8c = -8 \\;\\Rightarrow\\; c = 1",
+        "a = 7,\\quad q = -7 + 1 = -6",
+        "f(x) = \\dfrac{7}{x + 1} - 6"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 1) - 6",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 5",
+        "g(x) = x + 1 \\to y = x - 5",
+        "\\text{6 units down (or 6 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "82e93521b5dbd5d3",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -7$, and meets $f$ where $x = -8$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{7}{x + 1} - 6"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{6 units down (or 6 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 7,
+     "c": 1,
+     "h": -7,
+     "p": 1,
+     "q": -6,
+     "x_f": -8,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "-p",
+     "10",
+     "-3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "37e1a3869fcc3c4a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 2$, and meets $f$ where $x = 7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(2) = 2 + c",
+        "f(x) = \\dfrac{a}{x + c} + 2 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 2 + c \\;\\Rightarrow\\; a = -2c",
+        "(7;\\ 7 + c):\\ 7 + c = \\dfrac{-2c}{7 + c} + 2 + c",
+        "5(7 + c) = -2c",
+        "35 + 5c = -2c",
+        "7c = -35 \\;\\Rightarrow\\; c = -5",
+        "a = 10,\\quad q = 2 - 5 = -3",
+        "f(x) = \\dfrac{10}{x - 5} - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 5) - 3",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 8",
+        "g(x) = x - 5 \\to y = x - 8",
+        "\\text{3 units down (or 3 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "37e1a3869fcc3c4a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 2$, and meets $f$ where $x = 7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{10}{x - 5} - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{3 units down (or 3 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 10,
+     "c": -5,
+     "h": 2,
+     "p": -5,
+     "q": -3,
+     "x_f": 7,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "-p",
+     "12",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f083252b6caf6cae",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-3) = -3 + c",
+        "f(x) = \\dfrac{a}{x + c} - 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 3 + c \\;\\Rightarrow\\; a = 3c",
+        "(-7;\\ -7 + c):\\ -7 + c = \\dfrac{3c}{-7 + c} - 3 + c",
+        "(-4)(-7 + c) = 3c",
+        "28 - 4c = 3c",
+        "-7c = -28 \\;\\Rightarrow\\; c = 4",
+        "a = 12,\\quad q = -3 + 4 = 1",
+        "f(x) = \\dfrac{12}{x + 4} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 4) + 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 5",
+        "g(x) = x + 4 \\to y = x + 5",
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f083252b6caf6cae",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{12}{x + 4} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 12,
+     "c": 4,
+     "h": -3,
+     "p": 4,
+     "q": 1,
+     "x_f": -7,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "-p",
+     "10",
+     "-3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "37e1a3869fcc3c4a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 2$, and meets $f$ where $x = 7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(2) = 2 + c",
+        "f(x) = \\dfrac{a}{x + c} + 2 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 2 + c \\;\\Rightarrow\\; a = -2c",
+        "(7;\\ 7 + c):\\ 7 + c = \\dfrac{-2c}{7 + c} + 2 + c",
+        "5(7 + c) = -2c",
+        "35 + 5c = -2c",
+        "7c = -35 \\;\\Rightarrow\\; c = -5",
+        "a = 10,\\quad q = 2 - 5 = -3",
+        "f(x) = \\dfrac{10}{x - 5} - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 5) - 3",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 8",
+        "g(x) = x - 5 \\to y = x - 8",
+        "\\text{3 units down (or 3 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "37e1a3869fcc3c4a",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 2$, and meets $f$ where $x = 7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{10}{x - 5} - 3"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{3 units down (or 3 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 10,
+     "c": -5,
+     "h": 2,
+     "p": -5,
+     "q": -3,
+     "x_f": 7,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "-p",
+     "3",
+     "2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "54386f4298714028",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(3) = 3 + c",
+        "f(x) = \\dfrac{a}{x + c} + 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 3 + c \\;\\Rightarrow\\; a = -3c",
+        "(4;\\ 4 + c):\\ 4 + c = \\dfrac{-3c}{4 + c} + 3 + c",
+        "(4 + c) = -3c",
+        "4 + c = -3c",
+        "4c = -4 \\;\\Rightarrow\\; c = -1",
+        "a = 3,\\quad q = 3 - 1 = 2",
+        "f(x) = \\dfrac{3}{x - 1} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 1) + 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 1",
+        "g(x) = x - 1 \\to y = x + 1",
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "54386f4298714028",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{3}{x - 1} + 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units up (or 2 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "c": -1,
+     "h": 3,
+     "p": -1,
+     "q": 2,
+     "x_f": 4,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "-p",
+     "5",
+     "4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "5661dfc8c0d802ac",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 5$, and meets $f$ where $x = 6$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(5) = 5 + c",
+        "f(x) = \\dfrac{a}{x + c} + 5 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 5 + c \\;\\Rightarrow\\; a = -5c",
+        "(6;\\ 6 + c):\\ 6 + c = \\dfrac{-5c}{6 + c} + 5 + c",
+        "(6 + c) = -5c",
+        "6 + c = -5c",
+        "6c = -6 \\;\\Rightarrow\\; c = -1",
+        "a = 5,\\quad q = 5 - 1 = 4",
+        "f(x) = \\dfrac{5}{x - 1} + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 1) + 4",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 3",
+        "g(x) = x - 1 \\to y = x + 3",
+        "\\text{4 units up (or 4 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "5661dfc8c0d802ac",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 5$, and meets $f$ where $x = 6$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{5}{x - 1} + 4"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{4 units up (or 4 units to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 5,
+     "c": -1,
+     "h": 5,
+     "p": -1,
+     "q": 4,
+     "x_f": 6,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "-p",
+     "3",
+     "-2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "402887c12bf0fcd6",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(1) = 1 + c",
+        "f(x) = \\dfrac{a}{x + c} + 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 1 + c \\;\\Rightarrow\\; a = -c",
+        "(4;\\ 4 + c):\\ 4 + c = \\dfrac{-c}{4 + c} + 1 + c",
+        "3(4 + c) = -c",
+        "12 + 3c = -c",
+        "4c = -12 \\;\\Rightarrow\\; c = -3",
+        "a = 3,\\quad q = 1 - 3 = -2",
+        "f(x) = \\dfrac{3}{x - 3} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 3) - 2",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 5",
+        "g(x) = x - 3 \\to y = x - 5",
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "402887c12bf0fcd6",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 4$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{3}{x - 3} - 2"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{2 units down (or 2 units to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "c": -3,
+     "h": 1,
+     "p": -3,
+     "q": -2,
+     "x_f": 4,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "-p",
+     "12",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f083252b6caf6cae",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-3) = -3 + c",
+        "f(x) = \\dfrac{a}{x + c} - 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 3 + c \\;\\Rightarrow\\; a = 3c",
+        "(-7;\\ -7 + c):\\ -7 + c = \\dfrac{3c}{-7 + c} - 3 + c",
+        "(-4)(-7 + c) = 3c",
+        "28 - 4c = 3c",
+        "-7c = -28 \\;\\Rightarrow\\; c = 4",
+        "a = 12,\\quad q = -3 + 4 = 1",
+        "f(x) = \\dfrac{12}{x + 4} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 4) + 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 5",
+        "g(x) = x + 4 \\to y = x + 5",
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f083252b6caf6cae",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -3$, and meets $f$ where $x = -7$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{12}{x + 4} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 12,
+     "c": 4,
+     "h": -3,
+     "p": 4,
+     "q": 1,
+     "x_f": -7,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "-p",
+     "6",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "af3cf4c990ba547b",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(3) = 3 + c",
+        "f(x) = \\dfrac{a}{x + c} + 3 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 3 + c \\;\\Rightarrow\\; a = -3c",
+        "(5;\\ 5 + c):\\ 5 + c = \\dfrac{-3c}{5 + c} + 3 + c",
+        "2(5 + c) = -3c",
+        "10 + 2c = -3c",
+        "5c = -10 \\;\\Rightarrow\\; c = -2",
+        "a = 6,\\quad q = 3 - 2 = 1",
+        "f(x) = \\dfrac{6}{x - 2} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 2) + 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 1",
+        "g(x) = x - 2 \\to y = x - 1",
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "af3cf4c990ba547b",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 3$, and meets $f$ where $x = 5$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{6}{x - 2} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 6,
+     "c": -2,
+     "h": 3,
+     "p": -2,
+     "q": 1,
+     "x_f": 5,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "-p",
+     "2",
+     "-1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e280cf824fed3dd9",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -2$, and meets $f$ where $x = -3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-2) = -2 + c",
+        "f(x) = \\dfrac{a}{x + c} - 2 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 2 + c \\;\\Rightarrow\\; a = 2c",
+        "(-3;\\ -3 + c):\\ -3 + c = \\dfrac{2c}{-3 + c} - 2 + c",
+        "(-1)(-3 + c) = 2c",
+        "3 - c = 2c",
+        "-3c = -3 \\;\\Rightarrow\\; c = 1",
+        "a = 2,\\quad q = -2 + 1 = -1",
+        "f(x) = \\dfrac{2}{x + 1} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 1) - 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x",
+        "g(x) = x + 1 \\to y = x",
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e280cf824fed3dd9",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -2$, and meets $f$ where $x = -3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{2}{x + 1} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 1,
+     "h": -2,
+     "p": 1,
+     "q": -1,
+     "x_f": -3,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "-p",
+     "2",
+     "-1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "22594f34cf2ee8b2",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(1) = 1 + c",
+        "f(x) = \\dfrac{a}{x + c} + 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} + 1 + c \\;\\Rightarrow\\; a = -c",
+        "(3;\\ 3 + c):\\ 3 + c = \\dfrac{-c}{3 + c} + 1 + c",
+        "2(3 + c) = -c",
+        "6 + 2c = -c",
+        "3c = -6 \\;\\Rightarrow\\; c = -2",
+        "a = 2,\\quad q = 1 - 2 = -1",
+        "f(x) = \\dfrac{2}{x - 2} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x - 2) - 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x - 3",
+        "g(x) = x - 2 \\to y = x - 3",
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "22594f34cf2ee8b2",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = 1$, and meets $f$ where $x = 3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{2}{x - 2} - 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit down (or 1 unit to the right)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": -2,
+     "h": 1,
+     "p": -2,
+     "q": -1,
+     "x_f": 3,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "-p",
+     "2",
+     "1"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "0ab38e2566ef1531",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "g \\text{ crosses the } x\\text{-axis on } x = -p",
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -1$, and meets $f$ where $x = -3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "(-c;\\ 0) \\text{ is on } x = -p\\text{, so } p = c",
+        "q = g(-1) = -1 + c",
+        "f(x) = \\dfrac{a}{x + c} - 1 + c",
+        "(0;\\ c):\\ c = \\dfrac{a}{c} - 1 + c \\;\\Rightarrow\\; a = c",
+        "(-3;\\ -3 + c):\\ -3 + c = \\dfrac{c}{-3 + c} - 1 + c",
+        "(-2)(-3 + c) = c",
+        "6 - 2c = c",
+        "-3c = -6 \\;\\Rightarrow\\; c = 2",
+        "a = 2,\\quad q = -1 + 2 = 1",
+        "f(x) = \\dfrac{2}{x + 2} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{axes of symmetry: } y = \\pm(x + 2) + 1",
+        "a > 0\\text{: the one that cuts } f \\text{ is } y = x + 3",
+        "g(x) = x + 2 \\to y = x + 3",
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "0ab38e2566ef1531",
+     "instruction": "The graphs of $g(x) = x + c$ and $f(x) = \\dfrac{a}{x + p} + q$ are drawn below. The line $g$ crosses the $x$-axis at the same point as the vertical asymptote of $f$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+       "marks": 1,
+       "memo_steps": [
+        "(-p;\\ 0)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "The line $g$ meets the horizontal asymptote of $f$ where $x = -1$, and meets $f$ where $x = -3$ and on the $y$-axis. Determine the equation of $f$.",
+       "marks": 5,
+       "memo_steps": [
+        "f(x) = \\dfrac{2}{x + 2} + 1"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Describe the translation that takes $g$ onto the axis of symmetry of $f$ that cuts $f$ at two points.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{1 unit up (or 1 unit to the left)}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "c": 2,
+     "h": -1,
+     "p": 2,
+     "q": 1,
+     "x_f": -3,
+     "x_int": "-p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "x_int"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "a"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "q"
+     }
+    ]
+   }
+  },
   "hyperbola_properties": {
    "0": {
     "canonicals": [

@@ -2672,6 +2672,21 @@ _NOV2025_P1 = PaperSpec(
             problem_id="nonlinear_simultaneous_words",
             auto_marks=2,
         ),
+        # Question 6 whole — hyperbola_from_line_meetings, built for it: g through
+        # the foot of f's vertical asymptote, f from where g meets it. −p, a and q
+        # are engine-graded; q = h + c, f in c, the x_f substitution and the
+        # translation are hand-marked.
+        PaperSlot(
+            "6",
+            8,
+            "hyperbola and line — f from where g meets it, then a translation",
+            problem_id="hyperbola_from_line_meetings",
+            parts=(
+                PartPick("x_int", 1, "1"),
+                PartPick("equation", 5, "2"),
+                PartPick("shift", 2, "3"),
+            ),
+        ),
         # Question 7 — finance. 7.1 and 7.2 fit as-is; 7.2 is the id's own anchor.
         PaperSlot(
             "7.1",

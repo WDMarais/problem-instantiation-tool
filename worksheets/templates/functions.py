@@ -23,6 +23,7 @@ from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_features import model as features_model
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from content.problems.hyperbola_from_graph import model as from_graph_model
+from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_meetings
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
@@ -41,6 +42,7 @@ from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
     CartesianScene,
     ConstantLine,
+    Label,
     Polyline,
     render_scene,
 )
@@ -1410,6 +1412,126 @@ HYPERBOLA_LINE_PARTS = (
     PartSpec("g_h", _hl_g_h, default_marks=3),
     PartSpec("f_plus_g", _hl_f_plus_g, default_marks=3),
     PartSpec("k_area", _hl_k_area, default_marks=4),
+)
+
+
+def _c_term(k: int) -> str:
+    """k·c as a memo writes it: c, -c, 3c."""
+    return {1: "c", -1: "-c"}.get(k, f"{k}c")
+
+
+def _meetings_scene(p: dict) -> CartesianScene:
+    """f with dashed asymptotes and g, as the source draws them: no numbers on the
+    figure, the curves named f and g."""
+    a, c, q, h, x_f = p["a"], p["c"], p["q"], p["h"], p["x_f"]
+    hold = ((0.0, float(c)), (float(x_f), float(x_f + c)), (float(h), float(q)))
+    base = hyperbola_scene(a, c, q, hold=hold + ((float(-c), 0.0),))
+    lo, hi = base.x_min, base.x_max
+    items = [
+        dataclasses.replace(i, label=None) if isinstance(i, ConstantLine) else i
+        for i in base.items
+    ]
+
+    def f(x: float) -> float:
+        return a / (x + c) + q
+
+    span = base.y_max - base.y_min
+    x_top = min(hi, base.y_max - c - 0.08 * span)  # g's last point in the window
+    right = hi - 0.04 * (hi - lo)
+    left = lo + 0.04 * (hi - lo)
+    items += [
+        Polyline(points=((lo, lo + c), (hi, hi + c)), color="#16A34A"),
+        Label(x_top - 0.03 * (hi - lo), x_top + c, "g", color="#16A34A", italic=True,
+              anchor="end"),
+        Label(right, f(right) + 0.05 * span * (1 if a > 0 else -1), "f",
+              italic=True, anchor="end"),
+        Label(left, f(left) - 0.05 * span * (1 if a > 0 else -1), "f",
+              italic=True, anchor="start"),
+    ]  # fmt: skip
+    return dataclasses.replace(base, items=tuple(items), x_ticks=(), y_ticks=())
+
+
+@registers(hyperbola_from_line_meetings)
+def template_hyperbola_from_line_meetings(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 Q6: f and g drawn with no
+    numbers, g through the foot of f's vertical asymptote; g's x-intercept, f from
+    where g meets it, and the translation onto an axis of symmetry (see
+    ``content/problems/hyperbola_from_line_meetings.py``)."""
+    return ProblemCard(
+        instruction=(
+            r"The graphs of $g(x) = x + c$ and $f(x) = \dfrac{a}{x + p} + q$ are "
+            r"drawn below. The line $g$ crosses the $x$-axis at the same point as "
+            r"the vertical asymptote of $f$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_meetings_scene(params)),
+        subparts=compose_parts(
+            HYPERBOLA_FROM_LINE_MEETINGS_PARTS,
+            hyperbola_from_line_meetings,
+            params,
+            detail,
+        ),
+    )
+
+
+def _meetings_x_int(p: dict) -> PartText:
+    return PartText(
+        "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+        [r"g \text{ crosses the } x\text{-axis on } x = -p", r"(-p;\ 0)"],
+    )
+
+
+def _meetings_equation(p: dict) -> PartText:
+    h, x_f, c, a, q = p["h"], p["x_f"], p["c"], p["a"], p["q"]
+    k = x_f - h
+    f_c = rf"\dfrac{{a}}{{x + c}} {_signed(h)} + c"
+    return PartText(
+        rf"The line $g$ meets the horizontal asymptote of $f$ where $x = {h}$, and "
+        rf"meets $f$ where $x = {x_f}$ and on the $y$-axis. Determine the equation "
+        rf"of $f$.",
+        [
+            r"(-c;\ 0) \text{ is on } x = -p\text{, so } p = c",
+            rf"q = g({h}) = {h} + c",
+            rf"f(x) = {f_c}",
+            rf"(0;\ c):\ c = \dfrac{{a}}{{c}} {_signed(h)} + c \;\Rightarrow\; "
+            rf"a = {_c_term(-h)}",
+            rf"({x_f};\ {x_f} + c):\ {x_f} + c = "
+            rf"\dfrac{{{_c_term(-h)}}}{{{x_f} + c}} {_signed(h)} + c",
+            rf"{'' if k == 1 else _par(k)}({x_f} + c) = {_c_term(-h)}",
+            rf"{k * x_f} {'+' if k > 0 else '-'} {_c_term(abs(k))} = {_c_term(-h)}",
+            rf"{_c_term(x_f)} = {-k * x_f} \;\Rightarrow\; c = {c}",
+            rf"a = {a},\quad q = {h} {_signed(c)} = {q}",
+            rf"f(x) = \dfrac{{{a}}}{{x {_signed(c)}}} {_signed(q)}",
+        ],
+    )
+
+
+def _meetings_shift(p: dict) -> PartText:
+    c, q = p["c"], p["q"]
+    axis = rf"x {_signed(c + q)}" if c + q else "x"
+    vert = "down" if q < 0 else "up"
+    horiz = "right" if q < 0 else "left"
+    units = "unit" if abs(q) == 1 else "units"
+    return PartText(
+        "Describe the translation that takes $g$ onto the axis of symmetry of $f$ "
+        "that cuts $f$ at two points.",
+        [
+            rf"\text{{axes of symmetry: }} y = \pm(x {_signed(c)}) {_signed(q)}",
+            rf"a > 0\text{{: the one that cuts }} f \text{{ is }} y = {axis}",
+            rf"g(x) = x {_signed(c)} \to y = {axis}",
+            rf"\text{{{abs(q)} {units} {vert} (or {abs(q)} {units} to the "
+            rf"{horiz})}}",
+        ],
+    )
+
+
+HYPERBOLA_FROM_LINE_MEETINGS_PARTS = (
+    PartSpec("x_int", _meetings_x_int, default_marks=1),
+    PartSpec("equation", _meetings_equation, default_marks=5),
+    PartSpec("shift", _meetings_shift, default_marks=2),
 )
 
 
