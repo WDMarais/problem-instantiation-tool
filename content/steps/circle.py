@@ -100,6 +100,23 @@ def _touch_internally(centre_x, big, small) -> tuple:
     return centre_x - gap, centre_x + gap
 
 
+class NoUniqueHeightError(ValueError):
+    """``centre_height`` found no root, or more than one, that makes a real figure:
+    the centre above the x-axis, the half-chord and the radius positive."""
+
+
+def _centre_height(below, k) -> sympy.Integer:
+    # the radius to the circle's lowest point (p; below) is q − below, the
+    # half-chord AD is q − k and the centre is q above D:
+    # (q − below)² = (q − k)² + q²  (Pythagoras in the triangle AMD)
+    q = sympy.Symbol("q")
+    roots = sympy.solve(sympy.expand((q - below) ** 2 - (q - k) ** 2 - q**2), q)
+    real = [r for r in roots if r.is_real and r > 0 and r - k > 0 and r - below > 0]
+    if len(real) != 1:
+        raise NoUniqueHeightError(f"below={below}, k={k}: roots {roots}")
+    return real[0]
+
+
 OPS: dict[str, Op] = {
     # where a line y = mx + c cuts the circle: the x of each point, then which is
     # which by the side the figure says
@@ -138,4 +155,12 @@ OPS: dict[str, Op] = {
     "write_circle": lambda centre, radius_sq: (
         (_x - centre[0]) ** 2 + (_y - centre[1]) ** 2 - radius_sq,
     ),
+    # the centre's height q from the lowest point's y and the half-chord q − k
+    "centre_height": lambda below, k: (_centre_height(below, k),),
+    # the gap between the y-axis and a circle of this radius once its centre has
+    # moved ``shift`` along the x-axis (negative: to the left)
+    "shift_gap": lambda centre_x, radius, shift: (abs(centre_x + shift) - radius,),
+    # the angle at the point where two tangents below the circle meet: the one
+    # from the left touch point is inclined at beta, the right one at alpha
+    "apex_angle": lambda alpha, beta: (round(beta - alpha, 2),),
 }
