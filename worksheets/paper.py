@@ -2710,6 +2710,20 @@ _NOV2025_P1 = PaperSpec(
             problem_id="derivative_split_quotient",
             auto_marks=2,
         ),
+        # Question 11.3 whole — line_order_gap_arrangement, a sibling of the served
+        # line_gap_arrangement with the pair's order fixed: (n − 1)!, then m or
+        # more between, a row per place of the first. The n! in the denominator is
+        # hand-marked; the rest is engine-graded.
+        PaperSlot(
+            "11.3",
+            6,
+            "a finishing order — a pair straight after, then m or more between",
+            problem_id="line_order_gap_arrangement",
+            parts=(
+                PartPick("block", 2, "1"),
+                PartPick("at_least", 4, "2"),
+            ),
+        ),
     ),
 )
 

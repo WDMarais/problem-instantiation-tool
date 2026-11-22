@@ -27,6 +27,7 @@ from content.problems.independent_events import (
     independent_union,
 )
 from content.problems.line_gap_arrangement import line_gap_arrangement
+from content.problems.line_order_gap_arrangement import line_order_gap_arrangement
 from content.problems.outfit_counting import CATEGORIES, outfit_counting
 from content.problems.prob_mutually_exclusive import prob_mutually_exclusive
 from content.problems.probability_venn import (
@@ -782,6 +783,113 @@ def _line_gap_gap(p: dict) -> PartText:
 LINE_GAP_ARRANGEMENT_PARTS = (
     PartSpec("all", _line_gap_all, default_marks=1),
     PartSpec("gap", _line_gap_gap, default_marks=4),
+)
+
+
+_COUNT_WORDS = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten",
+)  # fmt: skip
+
+
+@registers(line_order_gap_arrangement)
+def template_line_order_gap_arrangement(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 11.3: n competitors finish
+    with no ties; a named pair adjacent in a set order, then m or more between
+    them (see ``content/problems/line_order_gap_arrangement.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"{p['n']} {p['noun']} compete in {p['contest']}, where there are no "
+            f"tied finishes. {p['first']} and {p['second']} are two of the "
+            f"{p['noun']}."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            LINE_ORDER_GAP_ARRANGEMENT_PARTS, line_order_gap_arrangement, p, detail
+        ),
+    )
+
+
+def _order_block(p: dict) -> PartText:
+    n, a, b = p["n"], p["first"], p["second"]
+    return PartText(
+        f"Calculate the number of different ways in which the {n} {p['noun']} can "
+        f"finish if {b} finishes immediately after {a}.",
+        [
+            rf"\text{{{a} then {b} as one unit, in that order: }} {n - 1} "
+            r"\text{ units}",
+            rf"{n - 1}! = {_grouped(p['block'])}",
+        ],
+    )
+
+
+def _order_rows(n: int, m: int, a: str, b: str) -> list[str]:
+    """Where B can finish for each place of A, a row each (the DBE memo's list);
+    a long list keeps its first two rows and its last."""
+    top = n - m - 1
+
+    def row(i: int) -> str:
+        lo, count = i + m + 1, n - m - i
+        where = (
+            rf"\text{{place }} {n}"
+            if lo == n
+            else rf"\text{{places }} {lo} \text{{ to }} {n}"
+        )
+        return rf"\text{{{a} {_ordinal(i)}: {b} in }} {where}: {count}"
+
+    if top == 1:
+        return []  # the next line says it: one place each
+    if top <= 4:
+        return [row(i) for i in range(1, top + 1)]
+    return [row(1), row(2), r"\vdots", row(top)]
+
+
+def _ordinal(i: int) -> str:
+    suffix = {1: "st", 2: "nd", 3: "rd"}.get(i if i < 20 else i % 10, "th")
+    return f"{i}{suffix}"
+
+
+def _order_sum(top: int) -> str:
+    if top <= 4:
+        return " + ".join(str(t) for t in range(top, 0, -1))
+    return rf"{top} + {top - 1} + \cdots + 1"
+
+
+def _order_at_least(p: dict) -> PartText:
+    n, m, a, b = p["n"], p["m"], p["first"], p["second"]
+    top, pos, rest = n - m - 1, p["positions"], n - 2
+    noun = p["noun"] if m > 1 else p["noun"][:-1]
+    sum_line = (
+        rf"\text{{places for the pair: }} {_order_sum(top)} = {pos}"
+        if top > 1
+        else rf"\text{{only {a} 1st and {b} {_ordinal(n)}: }} 1"
+    )
+    return PartText(
+        f"Calculate the probability that {_COUNT_WORDS[m]} or more {p['noun']} "
+        f"finish after {a} and before {b}."
+        if m > 1
+        else f"Calculate the probability that at least one {noun} finishes after "
+        f"{a} and before {b}.",
+        [
+            rf"\text{{{b} finishes at least }} {m + 1} \text{{ places after {a}}}",
+            *_order_rows(n, m, a, b),
+            sum_line,
+            rf"\text{{the other }} {rest} \text{{ finish in }} {rest}! "
+            r"\text{ ways}",
+            rf"n(E) = {pos} \times {rest}! = {_grouped(p['event'])}",
+            rf"P(E) = \dfrac{{{pos} \times {rest}!}}{{{n}!}} = "
+            rf"{_dfrac(p['p_at_least'])}",
+        ],
+    )
+
+
+LINE_ORDER_GAP_ARRANGEMENT_PARTS = (
+    PartSpec("block", _order_block, default_marks=2),
+    PartSpec("at_least", _order_at_least, default_marks=4),
 )
 
 
