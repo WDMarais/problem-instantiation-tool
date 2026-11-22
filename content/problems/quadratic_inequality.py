@@ -35,6 +35,7 @@ mark, so the generator draws a < 0 as often as a > 0 to exercise it.
 
 from __future__ import annotations
 
+import math
 import random
 
 import sympy
@@ -52,6 +53,11 @@ _DIRECTIONS = {
 }
 
 
+def _tex(v) -> str:
+    """An integer prints as itself; a Rational as \\frac{p}{q}."""
+    return sympy.latex(sympy.nsimplify(v))
+
+
 def _gen(rng: random.Random) -> dict:
     # Distinct integer critical values: two *different* real roots is the scope
     # this archetype teaches (a double root / no-real-root is a separate skill).
@@ -62,11 +68,18 @@ def _gen(rng: random.Random) -> dict:
     lo, hi = sorted((r1, r2))
 
     a = rng.choice([-2, -1, 1, 2])
+    return _assemble(rng, a * (_x - lo) * (_x - hi), lo, hi)
+
+
+def _assemble(rng: random.Random, factored: sympy.Expr, lo, hi) -> dict:
+    """Everything after the critical values: the direction, the sign analysis, the
+    solution set and the rearranged display. ``factored`` is the quadratic as a
+    product; lo < hi are its roots (integers or Rationals)."""
     direction = rng.choice(list(_DIRECTIONS))
     rel_latex, wants_positive = _DIRECTIONS[direction]
 
-    # Expanded coefficients of a·(x − lo)·(x − hi).
-    expr = sympy.expand(a * (_x - lo) * (_x - hi))
+    expr = sympy.expand(factored)
+    a = int(expr.coeff(_x, 2))
     b = int(expr.coeff(_x, 1))
     c = int(expr.coeff(_x, 0))
 
@@ -78,7 +91,7 @@ def _gen(rng: random.Random) -> dict:
 
     if region == "between":
         rel = r"\le" if closed else "<"
-        solution_latex = rf"{lo} {rel} x {rel} {hi}"
+        solution_latex = rf"{_tex(lo)} {rel} x {rel} {_tex(hi)}"
         # the true solution set — a bounded interval, endpoints closed iff ≤/≥
         solution_set = sympy.Interval(
             lo, hi, left_open=not closed, right_open=not closed
@@ -86,7 +99,7 @@ def _gen(rng: random.Random) -> dict:
     else:  # outside: two rays
         left = r"\le" if closed else "<"
         right = r"\ge" if closed else ">"
-        solution_latex = rf"x {left} {lo} \;\text{{ or }}\; x {right} {hi}"
+        solution_latex = rf"x {left} {_tex(lo)} \;\text{{ or }}\; x {right} {_tex(hi)}"
         # the true solution set — a union of two rays (±∞ ends always open)
         solution_set = sympy.Union(
             sympy.Interval(-sympy.oo, lo, left_open=True, right_open=not closed),
@@ -137,6 +150,83 @@ quadratic_inequality = Problem(
         paper="2025 May/June P1",
         question="1.1.4",
         marks=3,  # critical values (2) + sign-analysis region (1)
+    ),
+)
+
+
+# ── the p/q-roots variant ──────────────────────────────────────────────────────
+#
+# Critical values p/q: the quadratic factorises over the integers but is not monic
+# beyond a common factor, so the item asks for the non-monic factorising move
+# ((px − q)(rx − s), splitting the middle term) before the sign analysis. Built
+# for 2025 Nov P1 1.1.3 (8x² > 2x → 2x(4x − 1) > 0, critical values 0 and 1/4).
+# A sibling problem rather than a change to ``quadratic_inequality``, so the
+# served slots keep their draws (docs/range-audit/quadratics.md, step 1).
+#
+# Ranges and why:
+#   denominator d ∈ 1..5 per root, at least one d > 1 — d > 1 is the point of the
+#     variant; up to 5 keeps the leading coefficient (k·d₁·d₂ ≤ 50) small enough
+#     that factorising by inspection stays the efficient route. Where it doesn't,
+#     the formula is the better tool, and that is a separate item (audit step 3).
+#   numerator n ∈ −8..8, coprime to d — so |critical value| ≤ 8, the integer
+#     sibling's band; a root of 0 (n = 0, d = 1) at its natural rate, which gives
+#     the source's common-factor shape 2x(4x − 1).
+#   common factor k ∈ {±1, ±2} — the sibling's a: k < 0 half the time for the
+#     sign-analysis flip; ±2 makes "take out the common factor" a step.
+
+
+def _draw_root(rng: random.Random) -> sympy.Rational:
+    while True:
+        d = rng.randint(1, 5)
+        n = rng.randint(-8, 8)
+        if math.gcd(n, d) == 1 or (n == 0 and d == 1):
+            return sympy.Rational(n, d)
+
+
+def _factor_latex(k: int, roots: list[sympy.Rational]) -> str:
+    """k(d₁x − n₁)(d₂x − n₂), a root of 0 printed as a bare x in front."""
+    roots = sorted(roots, key=lambda r: r != 0)  # x before the brackets
+    parts = []
+    for r in roots:
+        n, d = r.p, r.q
+        if n == 0:
+            parts.append("x")
+        else:
+            dx = "x" if d == 1 else f"{d}x"
+            parts.append(f"({dx} {'-' if n > 0 else '+'} {abs(n)})")
+    lead = {1: "", -1: "-"}.get(k, str(k))
+    return lead + "".join(parts)
+
+
+def _gen_rational(rng: random.Random) -> dict:
+    while True:
+        r1, r2 = _draw_root(rng), _draw_root(rng)
+        if r1 != r2 and (r1.q > 1 or r2.q > 1):
+            break
+    k = rng.choice([-2, -1, 1, 2])
+    lo, hi = sorted((r1, r2))
+    factored = k * (lo.q * _x - lo.p) * (hi.q * _x - hi.p)
+    params = _assemble(rng, factored, lo, hi)
+    rel_latex = _DIRECTIONS[params["direction"]][0]
+    params["factored_latex"] = rf"{_factor_latex(k, [lo, hi])} {rel_latex} 0"
+    return params
+
+
+quadratic_inequality_rational = Problem(
+    id="quadratic_inequality_rational",
+    type_id="quadratic_inequality",
+    name="Solve a quadratic inequality with fractional critical values "
+    "(non-monic factorising + region)",
+    artifact_type="practice",
+    problem_spec=_gen_rational,
+    verifier_spec=[
+        {"kind": "set_equality", "marks_possible": 2, "param_key": "critical_values"},
+        {"kind": "set_solution", "marks_possible": 1, "param_key": "solution_set"},
+    ],
+    corpus_anchor=CorpusAnchor(
+        paper="2025 Nov P1",
+        question="1.1.3",
+        marks=4,  # collecting + factorising (hand), critical values (2), region (1)
     ),
 )
 

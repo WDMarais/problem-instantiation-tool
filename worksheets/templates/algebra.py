@@ -29,7 +29,10 @@ from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous_conic,
 )
 from content.problems.quadratic_formula import quadratic_formula
-from content.problems.quadratic_inequality import quadratic_inequality
+from content.problems.quadratic_inequality import (
+    quadratic_inequality,
+    quadratic_inequality_rational,
+)
 from content.problems.quadratic_roots import problem as quadratic_factor_problem
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
 from content.problems.surd_equation import surd_equation
@@ -468,6 +471,7 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
 
 
 @registers(quadratic_inequality)
+@registers(quadratic_inequality_rational)
 def template_quadratic_inequality(
     params: dict, detail: str = "full", display: str = "standard"
 ) -> ProblemCard:
@@ -478,7 +482,8 @@ def template_quadratic_inequality(
     if display not in ("standard", "rearrange"):
         raise ValueError(f"quadratic_inequality has no display {display!r}")
     a = params["a"]
-    lo, hi = params["root1"], params["root2"]  # generator stores these sorted lo, hi
+    # generator stores these sorted lo, hi; integers, or Rationals in the p/q variant
+    lo, hi = (sympy.latex(params[k]) for k in ("root1", "root2"))
     opens = "upwards" if a > 0 else "downwards"
     full = [
         rf"Critical values: $x = {lo}$ or $x = {hi}$.",
@@ -486,6 +491,8 @@ def template_quadratic_inequality(
         rf"the critical values $x = {lo}$ and $x = {hi}$.",
         rf"$\therefore\; {params['solution_latex']}$",
     ]
+    if "factored_latex" in params:  # the p/q variant: factorising is the work
+        full.insert(0, rf"Factorise: ${params['factored_latex']}$.")
     if display == "rearrange":
         full.insert(0, rf"Collect to one side: ${params['polynomial_latex']}$.")
     return ProblemCard(
