@@ -61,7 +61,7 @@
     - ops: [rearrange.square_both_sides, rearrange.isolate_radical, rearrange.square_both_sides, rearrange.clear_fractions, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, select.reject_extraneous]
       marks: [1, 1, 1, 0, 1, 0, 0, 1]      # the outer root, then the inner one; one tick for "answer with selection"
     - ops: [substitute.variable, rearrange.square_both_sides, rearrange.standard_form.quadratic, factorise.trinomial, solve.zero_product, substitute.back, select.reject_extraneous, solve.power]
-      marks: [1, 1, 1, 0, 0, 1, 1, 0]      # k = 1/√x turns it into √(k + 2) = k
+      marks: [1, 1, 1, 0, 0, 1, 0, 1]      # k = 1/√x turns it into √(k + 2) = k; the −1 rejected on the substitution line, the last tick on x = 1/4
   notes: two radicals, so two squarings; the first method squares before isolating
 
 - paper: 2025_nov_p1
@@ -493,7 +493,7 @@
   uses: ["9.2"]
   methods:
     - ops: [factorise.cubic, solve.zero_product, graph.read.product_sign]
-      marks: [1, 1, 2]                     # one tick for the two x-intercepts; then a tick per interval
+      marks: [1, 1, 2]                     # the memo's ✓✓ for the x-intercepts (−1 and 7), split over factorising and solving; then a tick per interval
   notes: f · f″ < 0 needs f's other intercepts (−1 and 7) and f″'s zero
 
 - paper: 2025_nov_p1
@@ -519,7 +519,7 @@
   asks: show_volume_formula                # "show that"
   methods:
     - ops: [formula.perimeter.rectangle, rearrange.make_subject, formula.perimeter.circle, rearrange.make_subject, formula.volume.cylinder, rearrange.expand]
-      marks: [1, 0, 1, 0, 1, 0]            # 2x + 2h = 50, 2πr = x, V = πr²h substituted
+      marks: [1, 0, 0, 1, 1, 0]            # 2x + 2h = 50, r = x/(2π), V = πr²h substituted
   notes: the sheet's width becomes the circle's circumference
 
 - paper: 2025_nov_p1
@@ -597,5 +597,5 @@
     - ops: [counting.restricted_arrangement, counting.sum_cases, counting.factorial, probability.classical]
       marks: [1, 1, 1, 1]                  # 6! per gap, 6!(15), 8! below, 15/56
     - ops: [counting.factorial, counting.restricted_arrangement, counting.restricted_arrangement, probability.complement, probability.classical]
-      marks: [1, 1, 1, 0, 1]               # 8!, adjacent (7!·2), one between (2·6·6!), the rest halved for order
-  notes: the second method halves for Andrew before Bongi, a symmetry the memo folds into 8!·2   # ?
+      marks: [1, 1, 1, 0, 1]               # 8! (both), the bracket (7!·2 + 2·6·6!), 15/56; the memo ticks the bracket ✓✓ as a whole, one per term is our split
+  notes: the second method halves for Andrew before Bongi; the memo's denominator is 8!·2
