@@ -1601,12 +1601,16 @@ def template_derivative_split_quotient(
 ) -> ProblemCard:
     """Split over the denominator into powers of x, then the power rule term by
     term (2025 November P1 8.2.2)."""
+    m = params["m"]
+    split = [(params["a"], params["p"] - m), (params["b"], params["q"] - m)]
+    rule = " + ".join(
+        "0" if e == 0 else rf"{_par(c)}({e})x^{{{e - 1}}}" for c, e in split
+    )
     full = [
         params["split_latex"],
-        rf"\dfrac{{dy}}{{dx}} = {params['derivative_latex']}",
+        rf"\dfrac{{dy}}{{dx}} = {rule}",  # the power rule, a term at a time
+        rf"= {params['derivative_latex']}",
     ]
-    if params["constant_term"]:
-        full.insert(1, r"\text{(a constant term differentiates to } 0\text{)}")
     return ProblemCard(
         instruction=r"Determine $\dfrac{dy}{dx}$.",
         display_math=params["function_latex"],

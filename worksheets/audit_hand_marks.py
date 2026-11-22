@@ -164,11 +164,6 @@ _REVIEWED: dict[str, Verdict] = {
         "marks the letters and the digits apart, so a slip in one keeps the other's "
         "mark, which the graded product alone cannot",
     ),
-    "2025_nov_p1 8.2.2": Verdict(
-        hollow=False,
-        work="divide each numerator term by the power of x, a mark per split term; "
-        "the memo prints both on one line, the way the DBE memo does",
-    ),
     "2025_mj_p1 4.3": Verdict(
         hollow=False,
         work="recognise that an axis of symmetry passes through the centre M, read "
