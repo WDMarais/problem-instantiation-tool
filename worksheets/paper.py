@@ -2787,6 +2787,19 @@ _NOV2025_P1 = PaperSpec(
                 PartPick("max", 3, "2"),
             ),
         ),
+        # Question 11.1 whole — two_way_independent_cell, built for it: e from
+        # independence (the two probabilities graded, the product rule by hand),
+        # then b and the joint probability (the first total, d or c, by hand).
+        PaperSlot(
+            "11.1",
+            6,
+            "a two-way table with independent events — a total, then a probability",
+            problem_id="two_way_independent_cell",
+            parts=(
+                PartPick("show", 3, "1"),
+                PartPick("joint", 3, "2"),
+            ),
+        ),
         # Question 11.2 — tree_total_backwards: the forward tree read from its far
         # end. The two branch products and "= q" are hand-marked; the count is
         # engine-graded.

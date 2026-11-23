@@ -42,6 +42,8 @@ from content.problems.tree_probability import (
 )
 from content.problems.tree_total_backwards import CONTEXTS as TREE_BACKWARDS_CONTEXTS
 from content.problems.tree_total_backwards import tree_total_backwards
+from content.problems.two_way_independent_cell import CONTEXTS as TW_CONTEXTS
+from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
 from render.geometry import GeometryFigure, Point, Segment, render_figure
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
@@ -1347,4 +1349,83 @@ CODE_SLOT_PARTS = (
     PartSpec("free", _cc_free, default_marks=2),
     PartSpec("restricted", _cc_restricted, default_marks=4),
     PartSpec("relaxed", _cc_relaxed, default_marks=2),
+)
+
+
+def _tw_frac(q) -> str:
+    return sympy.latex(q).replace(r"\frac", r"\dfrac")
+
+
+def _tw_table(p: dict) -> str:
+    ctx = TW_CONTEXTS[p["context"]]
+    (r1, r2), (c1, c2) = ctx["rows"], ctx["cols"]
+    return (
+        r"\begin{array}{|l|c|c|c|} \hline "
+        rf"& \text{{{c1}}} & \text{{{c2}}} & \text{{Total}} \\ \hline "
+        rf"\text{{{r1}}} & a & b & c \\ \hline "
+        rf"\text{{{r2}}} & {p['m1']} & {p['m2']} & f \\ \hline "
+        rf"\text{{Total}} & e & d & {p['total']} \\ \hline "
+        r"\end{array}"
+    )
+
+
+@registers(two_way_independent_cell)
+def template_two_way_independent_cell(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a two-way table with independent events:
+    a missing total shown, then a probability (see
+    ``content/problems/two_way_independent_cell.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=TW_CONTEXTS[p["context"]]["stem"],
+        display_math=_tw_table(p),
+        worked_steps=[],
+        subparts=compose_parts(
+            TWO_WAY_INDEPENDENT_CELL_PARTS, two_way_independent_cell, p, detail
+        ),
+    )
+
+
+def _tw_show(p: dict) -> PartText:
+    ctx = TW_CONTEXTS[p["context"]]
+    row, col = ctx["rows"][1], ctx["cols"][0]
+    n, f, m1 = p["total"], p["row2"], p["m1"]
+    event = rf"P(\text{{{row} and {col}}})"
+    return PartText(
+        f'The events "{row}" and "{col}" are independent. Show that $e = {p["col1"]}$.',
+        [
+            rf"{event} = P(\text{{{row}}}) \times P(\text{{{col}}})",
+            rf"f = {m1} + {p['m2']} = {f}, \quad \dfrac{{{m1}}}{{{n}}} = "
+            rf"\dfrac{{{f}}}{{{n}}} \times \dfrac{{e}}{{{n}}}",
+            rf"e = \dfrac{{{m1} \times {n}}}{{{f}}} = {p['col1']}",
+        ],
+    )
+
+
+def _tw_joint(p: dict) -> PartText:
+    ctx = TW_CONTEXTS[p["context"]]
+    n, b = p["total"], p["b"]
+    answer = _tw_frac(p["p_answer"])
+    if p["p_answer"].q != n:  # it simplifies: show the count over N first
+        answer = rf"\dfrac{{{b}}}{{{n}}} = {answer}"
+    exact = (p["p_answer"] * 100).q == 1
+    approx = ("= " if exact else r"\approx ") + _numtex(
+        f"{_half_up(p['p_answer']):.2f}"
+    )
+    return PartText(
+        "A learner is chosen at random from everyone in the survey. Calculate the "
+        f"probability that the learner is {ctx['row_noun'][0]} and "
+        f"{ctx['col_noun'][1]}.",
+        [
+            rf"d = {n} - {p['col1']} = {p['d']}",
+            rf"b = {p['d']} - {p['m2']} = {b}",
+            rf"P = {answer} {approx}",
+        ],
+    )
+
+
+TWO_WAY_INDEPENDENT_CELL_PARTS = (
+    PartSpec("show", _tw_show, default_marks=3),
+    PartSpec("joint", _tw_joint, default_marks=3),
 )
