@@ -10,7 +10,15 @@ from __future__ import annotations
 import math
 
 from render.geometry import Angle, Segment
-from render.scene3d import Face, Point3D, Scene3D, View, _project, render_scene3d
+from render.scene3d import (
+    Face,
+    Point3D,
+    Scene3D,
+    SceneProjectionError,
+    View,
+    _project,
+    render_scene3d,
+)
 
 
 def test_projection_elevated_axonometric():
@@ -107,3 +115,16 @@ def test_azimuth_varies_layout():
     a = render_scene3d(Scene3D(points=pts, view=View(azimuth_deg=25)))
     b = render_scene3d(Scene3D(points=pts, view=View(azimuth_deg=50)))
     assert a != b  # rotating the view azimuth gives a genuinely different figure
+
+
+def test_projection_marks_the_scene_and_does_not_change_the_drawing():
+    pts = [Point3D("A", -3, 0, 0), Point3D("B", 2, 5, 0), Point3D("T", 0, 0, 5)]
+    assert Scene3D(points=pts).projection == "accurate"
+    shown = Scene3D(points=pts, projection="presentation")
+    assert render_scene3d(shown) == render_scene3d(Scene3D(points=pts))
+    try:
+        Scene3D(points=pts, projection="sketch")
+    except SceneProjectionError:
+        pass
+    else:
+        raise AssertionError("an unknown projection was accepted")

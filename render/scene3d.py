@@ -110,6 +110,20 @@ class Scene3D:
     height: int = 260
     pad: int = 34
     axes: bool = False  # draw a small x/y/z orientation triad (top-left overlay)
+    # "accurate": the points are the figure to scale (lengths and angles in the
+    # ground and the verticals as the question has them, before the projection).
+    # "presentation": a fixed schematic in the source's proportions, drawn for
+    # legibility and not to scale; only the labels carry the numbers. A marker for
+    # readers and tests; the drawing is the same either way.
+    projection: str = "accurate"
+
+    def __post_init__(self) -> None:
+        if self.projection not in ("accurate", "presentation"):
+            raise SceneProjectionError(self.projection)
+
+
+class SceneProjectionError(ValueError):
+    """A ``Scene3D.projection`` that is neither "accurate" nor "presentation"."""
 
 
 def _axis_gnomon(view: View, ox: float, oy: float, length: float = 28.0) -> list[str]:
