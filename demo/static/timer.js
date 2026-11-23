@@ -1,9 +1,7 @@
 // An exam-pace clock for working a paper on screen: the paper's marks at 1.2 minutes
-// each (3 hours for 150), counting down in the tab bar. On a question's tab it says
-// how much time should be left when that question is done, so a student can see
-// whether they are on pace without being nagged. It warns at 10 minutes left and at
-// time up, then keeps counting into overtime: the paper still gets finished, and the
-// student sees by how much it ran over.
+// each (3 hours for 150), counting down in the tab bar. It warns at 10 minutes left
+// and at time up, then keeps counting into overtime: the paper still gets finished,
+// and the student sees by how much it ran over.
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept in this browser per paper, variant and redo set, so a reload or a closed
@@ -16,19 +14,6 @@
   const BUDGET = Number(mount.dataset.seconds);
   const WARN_AT = 10 * 60;
   const KEY = `timer:${mount.dataset.doc}:${mount.dataset.seed}:${mount.dataset.parts}`;
-
-  // each question's marks, from its heading ("[25]"), to pace by
-  const questions = [...document.querySelectorAll('.qsection[id^="q"]')].map(s => ({
-    id: s.id,
-    marks: Number(s.querySelector('.q-marks')?.textContent.replace(/\D/g, '') || 0),
-  }));
-  const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
-  // the time that should be left once each question is done
-  let done = 0;
-  const leftAfter = Object.fromEntries(questions.map(q => {
-    done += q.marks;
-    return [q.id, totalMarks ? BUDGET * (1 - done / totalMarks) : 0];
-  }));
 
   const el = (tag, props) => Object.assign(document.createElement(tag), props);
 
@@ -70,12 +55,11 @@
     title: 'Exam pace: 1.2 minutes a mark',
   });
   const face = el('span', { className: 'pt-face', role: 'timer' });
-  const pace = el('span', { className: 'pt-pace' });
   const pause = el('button', { type: 'button', className: 'pt-btn' });
   const reset = el('button', {
     type: 'button', className: 'pt-btn', textContent: 'Reset', title: 'Reset the clock',
   });
-  box.append(start, face, pace, pause, reset);
+  box.append(start, face, pause, reset);
   nav.append(box);
 
   // the alert: a bar under the tabs, and a short beep
@@ -111,17 +95,13 @@
   function draw() {
     const running = !!state;
     start.hidden = running;
-    face.hidden = pace.hidden = pause.hidden = reset.hidden = !running;
+    face.hidden = pause.hidden = reset.hidden = !running;
     box.classList.toggle('pt-paused', running && state.paused != null);
     if (!running) return;
     const left = BUDGET - elapsed();
     box.classList.toggle('pt-over', left < 0);
     face.textContent = left >= 0 ? `${hms(left)} left` : `${hms(left)} over`;
     pause.textContent = state.paused != null ? 'Resume' : 'Pause';
-    // on a question's tab: the time that should be left when it is done
-    const tab = document.querySelector('.qsection.active')?.id;
-    pace.textContent = tab in leftAfter && left > 0
-      ? `Q${tab.slice(1)} done by ${hms(leftAfter[tab])} left` : '';
   }
 
   // the alerts fire once each, and not again on a reload
@@ -173,7 +153,6 @@
   });
   // after a reload a running clock has no sound until the page is touched
   document.addEventListener('pointerdown', wakeAudio, { once: true });
-  nav.addEventListener('click', () => setTimeout(draw));
   document.addEventListener('visibilitychange', tick);
   setInterval(tick, 1000);
   mount.hidden = false;

@@ -1,5 +1,5 @@
 """A paper worked on screen, in a browser. The exam-pace clock, under a fake clock: it
-counts down from the marks' worth of time, paces each question, warns at 10 minutes
+counts down from the marks' worth of time, warns at 10 minutes
 left and at time up, runs on into overtime, pauses, and survives a reload. And light
 or dark: it follows the system or the reader's pick, figures keep their printed
 colours, and print stays light. Numbers only: the page is a generated paper.
@@ -89,24 +89,12 @@ def _go(page, span: str) -> None:
     page.clock.run_for(1100)
 
 
-def _marks_of(page, question: str) -> int:
-    text = page.locator(f"#{question} .q-marks").inner_text()
-    return int(re.sub(r"\D", "", text))
-
-
-def test_the_clock_counts_down_three_hours_and_paces_each_question(page):
+def test_the_clock_counts_down_three_hours(page):
     assert page.locator(".pt-start").inner_text() == "Time it: 3 h"
     page.click(".pt-start")
     assert _face(page) == "3:00:00 left"
     _go(page, "01:00:00")
     assert _shows(page, 2 * 3600)
-    # on Q1's tab: the time that should be left once Q1 is done, at 72 s a mark
-    page.click('.qnav a[data-target="q1"]')
-    page.clock.run_for(1000)
-    left = 3 * 60 * 60 - _marks_of(page, "q1") * 72
-    h, m, s = left // 3600, left % 3600 // 60, left % 60
-    pace = page.locator(".pt-pace").inner_text()
-    assert pace == f"Q1 done by {h}:{m:02d}:{s:02d} left"
 
 
 def test_it_warns_at_ten_minutes_left_and_at_time_up_then_counts_overtime(page):
