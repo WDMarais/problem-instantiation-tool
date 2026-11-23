@@ -19,6 +19,9 @@ from content.problems.double_angle_extreme import double_angle_extreme
 from content.problems.double_angle_extreme import model as dae_model
 from content.problems.double_angle_in_p import double_angle_in_p
 from content.problems.double_angle_in_p import model as dip_model
+from content.problems.double_angle_tan_graph import DOMAIN as DAT_DOMAIN
+from content.problems.double_angle_tan_graph import HALVES as DAT_HALVES
+from content.problems.double_angle_tan_graph import double_angle_tan_graph, tan_zeros
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.mast_area_angle import mast_area_angle
@@ -3402,3 +3405,177 @@ def template_ap_trig_general_solution(
         display_math="",
         worked_steps=steps if detail == "full" else steps[-1:],
     )
+
+
+def _dat_deg(x) -> str:
+    """An angle as the memo prints it: 22,5° for a half degree, 45° whole."""
+    v = sympy.Rational(x)
+    if v.q == 1:
+        return rf"{v}^\circ"
+    whole, frac = f"{float(v):.2f}".rstrip("0").split(".")
+    return rf"{whole}{{,}}{frac}^\circ"
+
+
+def _dat_f(p: dict) -> str:
+    return rf"{_coef_tex(p['a'])}\{p['fn']} 2x"
+
+
+def _dat_g(p: dict) -> str:
+    return rf"\tan 2x {'+' if p['q'] > 0 else '-'} 1"
+
+
+def _dat_factor(p: dict) -> str:
+    """σ·(tan 2x + q) as printed: (tan 2x ± 1), or (c − tan 2x) when σ = −1."""
+    if p["sigma"] > 0:
+        return rf"({_dat_g(p)})"
+    return rf"({-p['q']} - \tan 2x)"
+
+
+def _dat_window(p: dict) -> str:
+    lo, hi = DAT_HALVES[p["half"]]
+    return rf"[{_dat_deg(lo)};\ {_dat_deg(hi)}]"
+
+
+def _dat_set_tex(s) -> str:
+    """x ∈ [0°; 22,5°] ∪ [112,5°; 135°), a lone point as {x}."""
+    parts = s.args if isinstance(s, sympy.Union) else (s,)
+    out = []
+    for piece in sorted(parts, key=lambda q: float(q.inf)):
+        if isinstance(piece, sympy.FiniteSet):
+            out += [rf"\{{{_dat_deg(x)}\}}" for x in sorted(piece)]
+        else:
+            lb = "(" if piece.left_open else "["
+            rb = ")" if piece.right_open else "]"
+            out.append(rf"{lb}{_dat_deg(piece.start)};\ {_dat_deg(piece.end)}{rb}")
+    return r"x \in " + r" \cup ".join(out)
+
+
+def _dat_graph(p: dict, with_g: bool) -> str:
+    curves = [
+        {
+            "id": "f",
+            "func": p["fn"],
+            "amplitude": p["a"],
+            "period_deg": 180,
+        }
+    ]
+    if with_g:
+        curves.append(
+            {
+                "id": "g",
+                "func": "tan",
+                "amplitude": 1,
+                "period_deg": 180,  # tan 2x: asymptotes at 45° + k·90°
+                "offset": p["q"],
+                "asymptotes": True,
+            }
+        )
+    graph = {"curves": curves, "x_domain_deg": list(DAT_DOMAIN), "x_step_deg": 45}
+    return render_trig_graph(graph, width=500, height=250)
+
+
+@registers(double_angle_tan_graph)
+def template_double_angle_tan_graph(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 7: f = a·fn(2x) is drawn; the
+    student sketches g = tan 2x ± 1 on the same axes, then f's period, f shifted,
+    the range of the shift and where a product of the two has a sign. The stem
+    draws f alone; 2's memo draws both."""
+    return ProblemCard(
+        instruction=(
+            rf"In the diagram, the graph of $f(x) = {_dat_f(params)}$ is drawn for "
+            r"$x \in [-135^\circ;\ 135^\circ]$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            DOUBLE_ANGLE_TAN_GRAPH_PARTS, double_angle_tan_graph, params, detail
+        ),
+        graph_svg=_dat_graph(params, with_g=False),
+    )
+
+
+def _double_angle_tan_graph_period(p: dict) -> PartText:
+    return PartText(
+        "Write down the period of $f$.",
+        [rf"\text{{period}} = \frac{{360^\circ}}{{2}} = {p['answer_period']}^\circ"],
+    )
+
+
+def _double_angle_tan_graph_sketch(p: dict) -> PartText:
+    zeros = tan_zeros(p["q"], *DAT_DOMAIN)
+    return PartText(
+        rf"On the same set of axes, draw the graph of $g(x) = {_dat_g(p)}$ for "
+        r"$x \in [-135^\circ;\ 135^\circ]$.",
+        [
+            r"\text{asymptotes } x = -135^\circ,\ -45^\circ,\ 45^\circ,\ 135^\circ",
+            rf"\tan 2x = {-p['q']}:\ x\text{{-intercepts }} "
+            + r",\ ".join("{" + _dat_deg(z) + "}" for z in zeros),
+            rf"y\text{{-intercept }} (0;\ {p['q']})",
+        ],
+        memo_svg=_dat_graph(p, with_g=True),
+    )
+
+
+def _double_angle_tan_graph_shift(p: dict) -> PartText:
+    s = p["shift"]
+    way = "left" if s > 0 else "right"
+    sign = "+" if s > 0 else "-"
+    a_fn = rf"{_coef_tex(p['a'])}\{p['fn']}"
+    shifted = sympy.latex(p["answer_shift"]).replace(r"{\left(2 x \right)}", " 2x")
+    return PartText(
+        rf"Graph $f$ is translated ${abs(s)}^\circ$ to the {way} to form graph $h$. "
+        r"Determine the equation of $h$ in its simplest form.",
+        [
+            rf"h(x) = {a_fn} 2(x {sign} {abs(s)}^\circ) "
+            rf"= {a_fn}(2x {sign} {2 * abs(s)}^\circ)",
+            rf"h(x) = {shifted}",
+        ],
+    )
+
+
+def _double_angle_tan_graph_range(p: dict) -> PartText:
+    m = abs(p["a"])
+    return PartText(
+        "Write down the range of $h$.",
+        [
+            r"\text{a sideways shift keeps the range of } f",
+            rf"y \in [-{m};\ {m}]",
+        ],
+    )
+
+
+def _double_angle_tan_graph_sign(p: dict) -> PartText:
+    rel = r"\geq" if p["rel"] == "ge" else r"\leq"
+    product = rf"{_dat_factor(p)}({_dat_f(p)})"
+    steps = [
+        rf"\tan 2x = {-p['q']}:\ x = "
+        + r",\ ".join(_dat_deg(z) for z in p["answer_zeros"])
+    ]
+    g_rel = p["rel"]
+    if p["sigma"] < 0:
+        g_rel = "le" if g_rel == "ge" else "ge"
+        flip = r"\leq" if g_rel == "le" else r"\geq"
+        steps.append(rf"{product} {rel} 0 \iff ({_dat_g(p)})({_dat_f(p)}) {flip} 0")
+    same = "the same sign" if g_rel == "ge" else "opposite signs"
+    lo, hi = DAT_HALVES[p["half"]]
+    asym = [x for x in (-135, -45, 45, 135) if lo <= x <= hi]
+    out = r",\ ".join(_dat_deg(x) for x in asym)
+    steps.append(
+        rf"g \text{{ and }} f \text{{ have {same} (or one is 0); }} "
+        rf"x = {out} \text{{ are out}}"
+    )
+    steps.append(_dat_set_tex(p["answer_sign"]))
+    return PartText(
+        rf"Determine the values of $x$ for which ${product} {rel} 0$ in the "
+        rf"interval $x \in {_dat_window(p)}$.",
+        steps,
+    )
+
+
+DOUBLE_ANGLE_TAN_GRAPH_PARTS = (
+    PartSpec("period", _double_angle_tan_graph_period, default_marks=1),
+    PartSpec("sketch", _double_angle_tan_graph_sketch, default_marks=3),
+    PartSpec("shift", _double_angle_tan_graph_shift, default_marks=1),
+    PartSpec("range", _double_angle_tan_graph_range, default_marks=1),
+    PartSpec("sign", _double_angle_tan_graph_sign, default_marks=4),
+)

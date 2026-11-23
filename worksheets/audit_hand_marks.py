@@ -303,6 +303,12 @@ _REVIEWED: dict[str, Verdict] = {
         "the other square, one fraction of cubes, factor the sum or difference, "
         "sin²x + cos²x = 1; a memo line per mark",
     ),
+    "2025_nov_p2 7.2": Verdict(
+        hollow=False,
+        work="draw tan 2x ± 1 on f's axes: the asymptotes at 45° + k·90°, the "
+        "shape, the intercepts; the memo lists what must appear, the drawing "
+        "earns the marks",
+    ),
 }
 
 

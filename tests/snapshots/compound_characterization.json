@@ -158256,6 +158256,5648 @@
     ]
    }
   },
+  "double_angle_tan_graph": {
+   "0": {
+    "canonicals": [
+     "180",
+     "-2*sin(2*x)",
+     "Interval(-2, 2)",
+     "[-135/2]",
+     "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "616c09be2fb2ee8c",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "bdb35638850956b8",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2\\sin 2(x - 90^\\circ) = 2\\sin(2x - 180^\\circ)",
+        "h(x) = - 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(2\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "(1 - \\tan 2x)(2\\sin 2x) \\leq 0 \\iff (\\tan 2x - 1)(2\\sin 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "616c09be2fb2ee8c",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "bdb35638850956b8",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(2\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "-2*sin(2*x)",
+     "answer_sign": "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-90",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "sin",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "le",
+     "shift": -90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "180",
+     "3*sin(2*x)",
+     "Interval(-3, 3)",
+     "[-135/2]",
+     "Interval.Lopen(-135, -135/2)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3\\cos 2(x - 45^\\circ) = 3\\cos(2x - 90^\\circ)",
+        "h(x) = 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(3\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "(1 - \\tan 2x)(3\\cos 2x) \\leq 0 \\iff (\\tan 2x - 1)(3\\cos 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in (-135^\\circ;\\ -67{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(3\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in (-135^\\circ;\\ -67{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "3*sin(2*x)",
+     "answer_sign": "Interval.Lopen(-135, -135/2)",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "cos",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "le",
+     "shift": -45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "180",
+     "-2*sin(2*x)",
+     "Interval(-2, 2)",
+     "[135/2]",
+     "Interval.Ropen(135/2, 135)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\cos 2(x - 45^\\circ) = -2\\cos(2x - 90^\\circ)",
+        "h(x) = - 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "(-1 - \\tan 2x)(-2\\cos 2x) \\leq 0 \\iff (\\tan 2x + 1)(-2\\cos 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [67{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [67{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "-2*sin(2*x)",
+     "answer_sign": "Interval.Ropen(135/2, 135)",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "le",
+     "shift": -45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "180",
+     "-3*cos(2*x)",
+     "Interval(-3, 3)",
+     "[45/2, 225/2]",
+     "Union({0}, Interval.Ropen(45/2, 45), Interval(90, 225/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "ed2e63383c54b767",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -3\\sin 2(x + 45^\\circ) = -3\\sin(2x + 90^\\circ)",
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-3\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(-3\\sin 2x) \\geq 0 \\iff (\\tan 2x - 1)(-3\\sin 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in \\{0^\\circ\\} \\cup [22{,}5^\\circ;\\ 45^\\circ) \\cup [90^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "ed2e63383c54b767",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-3\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in \\{0^\\circ\\} \\cup [22{,}5^\\circ;\\ 45^\\circ) \\cup [90^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*cos(2*x)",
+     "answer_sign": "Union({0}, Interval.Ropen(45/2, 45), Interval(90, 225/2))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "90",
+      "225/2",
+      "135"
+     ],
+     "fn": "sin",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "180",
+     "2*sin(2*x)",
+     "Interval(-2, 2)",
+     "[-225/2, -45/2]",
+     "Union(Interval.Lopen(-135, -225/2), Interval.Ropen(-90, -45), Interval(-45/2, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "85c2d6898382b295",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "42a43d17a1a12df9",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\sin 2(x + 90^\\circ) = -2\\sin(2x + 180^\\circ)",
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = -112{,}5^\\circ,\\ -22{,}5^\\circ",
+        "(-1 - \\tan 2x)(-2\\sin 2x) \\leq 0 \\iff (\\tan 2x + 1)(-2\\sin 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in (-135^\\circ;\\ -112{,}5^\\circ] \\cup [-90^\\circ;\\ -45^\\circ) \\cup [-22{,}5^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "85c2d6898382b295",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "42a43d17a1a12df9",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in (-135^\\circ;\\ -112{,}5^\\circ] \\cup [-90^\\circ;\\ -45^\\circ) \\cup [-22{,}5^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*sin(2*x)",
+     "answer_sign": "Union(Interval.Lopen(-135, -225/2), Interval.Ropen(-90, -45), Interval(-45/2, 0))",
+     "answer_zeros": [
+      "-225/2",
+      "-45/2"
+     ],
+     "cuts": [
+      "-135",
+      "-225/2",
+      "-90",
+      "-45",
+      "-45/2",
+      "0"
+     ],
+     "fn": "sin",
+     "half": "neg",
+     "q": 1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "le",
+     "shift": 90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "180",
+     "2*cos(2*x)",
+     "Interval(-2, 2)",
+     "[135/2]",
+     "Union(Interval.Ropen(0, 45), Interval(135/2, 90))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "616c09be2fb2ee8c",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "fa0d22ad37617c51",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2\\sin 2(x + 45^\\circ) = 2\\sin(2x + 90^\\circ)",
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(2\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup [67{,}5^\\circ;\\ 90^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "616c09be2fb2ee8c",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "fa0d22ad37617c51",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(2\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup [67{,}5^\\circ;\\ 90^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(0, 45), Interval(135/2, 90))",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "90",
+      "135"
+     ],
+     "fn": "sin",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "180",
+     "-3*cos(2*x)",
+     "Interval(-3, 3)",
+     "[-135/2]",
+     "Union(Interval.Ropen(-135/2, -45), Interval.Lopen(-45, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3\\cos 2(x - 90^\\circ) = 3\\cos(2x - 180^\\circ)",
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(3\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-67{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(3\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-67{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(-135/2, -45), Interval.Lopen(-45, 0))",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "cos",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "le",
+     "shift": -90,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "180",
+     "-sin(2*x)",
+     "Interval(-1, 1)",
+     "[-225/2, -45/2]",
+     "Union(Interval.Lopen(-135, -225/2), Interval(-45/2, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "483fb3a78d8430b0",
+     "instruction": "In the diagram, the graph of $f(x) = \\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "81ca7875209a55f8",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = \\cos 2(x + 45^\\circ) = \\cos(2x + 90^\\circ)",
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(\\cos 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = -112{,}5^\\circ,\\ -22{,}5^\\circ",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in (-135^\\circ;\\ -112{,}5^\\circ] \\cup [-22{,}5^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "483fb3a78d8430b0",
+     "instruction": "In the diagram, the graph of $f(x) = \\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "81ca7875209a55f8",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(\\cos 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in (-135^\\circ;\\ -112{,}5^\\circ] \\cup [-22{,}5^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "answer_period": "180",
+     "answer_range": "Interval(-1, 1)",
+     "answer_shift": "-sin(2*x)",
+     "answer_sign": "Union(Interval.Lopen(-135, -225/2), Interval(-45/2, 0))",
+     "answer_zeros": [
+      "-225/2",
+      "-45/2"
+     ],
+     "cuts": [
+      "-135",
+      "-225/2",
+      "-45",
+      "-45/2",
+      "0"
+     ],
+     "fn": "cos",
+     "half": "neg",
+     "q": 1,
+     "range_hi": "1",
+     "range_lo": "-1",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "180",
+     "2*sin(2*x)",
+     "Interval(-2, 2)",
+     "[-135/2]",
+     "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "85c2d6898382b295",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8eb759ce9f401480",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\sin 2(x + 90^\\circ) = -2\\sin(2x + 180^\\circ)",
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-2\\sin 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "(1 - \\tan 2x)(-2\\sin 2x) \\geq 0 \\iff (\\tan 2x - 1)(-2\\sin 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "85c2d6898382b295",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8eb759ce9f401480",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-2\\sin 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*sin(2*x)",
+     "answer_sign": "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-90",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "sin",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "ge",
+     "shift": 90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "180",
+     "2*cos(2*x)",
+     "Interval(-2, 2)",
+     "[45/2, 225/2]",
+     "Union(Interval(0, 45/2), Interval.Lopen(45, 90), Interval.Ropen(225/2, 135))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "85c2d6898382b295",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8eb759ce9f401480",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\sin 2(x - 45^\\circ) = -2\\sin(2x - 90^\\circ)",
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(-2\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup (45^\\circ;\\ 90^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "85c2d6898382b295",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8eb759ce9f401480",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(-2\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup (45^\\circ;\\ 90^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*cos(2*x)",
+     "answer_sign": "Union(Interval(0, 45/2), Interval.Lopen(45, 90), Interval.Ropen(225/2, 135))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "90",
+      "225/2",
+      "135"
+     ],
+     "fn": "sin",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "ge",
+     "shift": -45,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "180",
+     "sin(2*x)",
+     "Interval(-1, 1)",
+     "[45/2, 225/2]",
+     "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "556ab71e392fcfc5",
+     "instruction": "In the diagram, the graph of $f(x) = -\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "26802a4682f22441",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -\\cos 2(x + 45^\\circ) = -\\cos(2x + 90^\\circ)",
+        "h(x) = \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(-\\cos 2x) \\leq 0 \\iff (\\tan 2x - 1)(-\\cos 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "556ab71e392fcfc5",
+     "instruction": "In the diagram, the graph of $f(x) = -\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "26802a4682f22441",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "answer_period": "180",
+     "answer_range": "Interval(-1, 1)",
+     "answer_shift": "sin(2*x)",
+     "answer_sign": "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "225/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "1",
+     "range_lo": "-1",
+     "rel": "le",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "180",
+     "-3*cos(2*x)",
+     "Interval(-3, 3)",
+     "[-225/2, -45/2]",
+     "Union(Interval.Ropen(-225/2, -45), Interval.Lopen(-45, -45/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "03f2e2748d324f55",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3\\cos 2(x - 90^\\circ) = 3\\cos(2x - 180^\\circ)",
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(3\\cos 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = -112{,}5^\\circ,\\ -22{,}5^\\circ",
+        "(-1 - \\tan 2x)(3\\cos 2x) \\geq 0 \\iff (\\tan 2x + 1)(3\\cos 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-112{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ -22{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "03f2e2748d324f55",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(3\\cos 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-112{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ -22{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(-225/2, -45), Interval.Lopen(-45, -45/2))",
+     "answer_zeros": [
+      "-225/2",
+      "-45/2"
+     ],
+     "cuts": [
+      "-135",
+      "-225/2",
+      "-45",
+      "-45/2",
+      "0"
+     ],
+     "fn": "cos",
+     "half": "neg",
+     "q": 1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "ge",
+     "shift": -90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "180",
+     "sin(2*x)",
+     "Interval(-1, 1)",
+     "[45/2, 225/2]",
+     "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "483fb3a78d8430b0",
+     "instruction": "In the diagram, the graph of $f(x) = \\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8f1994ec5ab1d8e4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = \\cos 2(x - 45^\\circ) = \\cos(2x - 90^\\circ)",
+        "h(x) = \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(\\cos 2x) \\geq 0 \\iff (\\tan 2x - 1)(\\cos 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "483fb3a78d8430b0",
+     "instruction": "In the diagram, the graph of $f(x) = \\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8f1994ec5ab1d8e4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "answer_period": "180",
+     "answer_range": "Interval(-1, 1)",
+     "answer_shift": "sin(2*x)",
+     "answer_sign": "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "225/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "1",
+     "range_lo": "-1",
+     "rel": "ge",
+     "shift": -45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "180",
+     "-2*sin(2*x)",
+     "Interval(-2, 2)",
+     "[45/2, 225/2]",
+     "Union(Interval.Ropen(45/2, 45), Interval.Lopen(45, 225/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c1c39b5a10cf392b",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "87cc54486bd2d976",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2\\cos 2(x + 45^\\circ) = 2\\cos(2x + 90^\\circ)",
+        "h(x) = - 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(2\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(2\\cos 2x) \\leq 0 \\iff (\\tan 2x - 1)(2\\cos 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [22{,}5^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c1c39b5a10cf392b",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "87cc54486bd2d976",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(2\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [22{,}5^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "-2*sin(2*x)",
+     "answer_sign": "Union(Interval.Ropen(45/2, 45), Interval.Lopen(45, 225/2))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "225/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "le",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "180",
+     "2*cos(2*x)",
+     "Interval(-2, 2)",
+     "[45/2, 225/2]",
+     "Union(Interval.Ropen(45/2, 45), Interval.Lopen(45, 225/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "4e772a0ab4b693ab",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\cos 2(x + 90^\\circ) = -2\\cos(2x + 180^\\circ)",
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(-2\\cos 2x) \\geq 0 \\iff (\\tan 2x - 1)(-2\\cos 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [22{,}5^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "4e772a0ab4b693ab",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(-2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [22{,}5^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(45/2, 45), Interval.Lopen(45, 225/2))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "225/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "ge",
+     "shift": 90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "180",
+     "-sin(2*x)",
+     "Interval(-1, 1)",
+     "[45/2, 225/2]",
+     "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "483fb3a78d8430b0",
+     "instruction": "In the diagram, the graph of $f(x) = \\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8f1994ec5ab1d8e4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = \\cos 2(x + 45^\\circ) = \\cos(2x + 90^\\circ)",
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(\\cos 2x) \\geq 0 \\iff (\\tan 2x - 1)(\\cos 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "483fb3a78d8430b0",
+     "instruction": "In the diagram, the graph of $f(x) = \\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "8f1994ec5ab1d8e4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "answer_period": "180",
+     "answer_range": "Interval(-1, 1)",
+     "answer_shift": "-sin(2*x)",
+     "answer_sign": "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "225/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "1",
+     "range_lo": "-1",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "180",
+     "-sin(2*x)",
+     "Interval(-1, 1)",
+     "[45/2, 225/2]",
+     "Union(Interval(0, 45/2), Interval.Lopen(45, 90), Interval.Ropen(225/2, 135))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f72654c151f01910",
+     "instruction": "In the diagram, the graph of $f(x) = \\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "5d32004a8a02dff4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = \\sin 2(x - 90^\\circ) = \\sin(2x - 180^\\circ)",
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(\\sin 2x) \\geq 0 \\iff (\\tan 2x - 1)(\\sin 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup (45^\\circ;\\ 90^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f72654c151f01910",
+     "instruction": "In the diagram, the graph of $f(x) = \\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "5d32004a8a02dff4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup (45^\\circ;\\ 90^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "answer_period": "180",
+     "answer_range": "Interval(-1, 1)",
+     "answer_shift": "-sin(2*x)",
+     "answer_sign": "Union(Interval(0, 45/2), Interval.Lopen(45, 90), Interval.Ropen(225/2, 135))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "90",
+      "225/2",
+      "135"
+     ],
+     "fn": "sin",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "1",
+     "range_lo": "-1",
+     "rel": "ge",
+     "shift": -90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "180",
+     "3*cos(2*x)",
+     "Interval(-3, 3)",
+     "[135/2]",
+     "Union(Interval.Ropen(0, 45), Interval(135/2, 90))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "84e9398014ce3de7",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "87ae440a56083579",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3\\sin 2(x + 45^\\circ) = 3\\sin(2x + 90^\\circ)",
+        "h(x) = 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(3\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup [67{,}5^\\circ;\\ 90^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "84e9398014ce3de7",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "87ae440a56083579",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(3\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup [67{,}5^\\circ;\\ 90^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "3*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(0, 45), Interval(135/2, 90))",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "90",
+      "135"
+     ],
+     "fn": "sin",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "180",
+     "-sin(2*x)",
+     "Interval(-1, 1)",
+     "[-135/2]",
+     "Union({0}, Interval.Lopen(-135, -90), Interval.Ropen(-135/2, -45))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f72654c151f01910",
+     "instruction": "In the diagram, the graph of $f(x) = \\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "5d32004a8a02dff4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = \\sin 2(x + 90^\\circ) = \\sin(2x + 180^\\circ)",
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\sin 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "(1 - \\tan 2x)(\\sin 2x) \\geq 0 \\iff (\\tan 2x - 1)(\\sin 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in (-135^\\circ;\\ -90^\\circ] \\cup [-67{,}5^\\circ;\\ -45^\\circ) \\cup \\{0^\\circ\\}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f72654c151f01910",
+     "instruction": "In the diagram, the graph of $f(x) = \\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "5d32004a8a02dff4",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(\\sin 2x) \\geq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in (-135^\\circ;\\ -90^\\circ] \\cup [-67{,}5^\\circ;\\ -45^\\circ) \\cup \\{0^\\circ\\}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 1,
+     "answer_period": "180",
+     "answer_range": "Interval(-1, 1)",
+     "answer_shift": "-sin(2*x)",
+     "answer_sign": "Union({0}, Interval.Lopen(-135, -90), Interval.Ropen(-135/2, -45))",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-90",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "sin",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "1",
+     "range_lo": "-1",
+     "rel": "ge",
+     "shift": 90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "180",
+     "-3*sin(2*x)",
+     "Interval(-3, 3)",
+     "[45/2, 225/2]",
+     "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3\\cos 2(x + 45^\\circ) = 3\\cos(2x + 90^\\circ)",
+        "h(x) = - 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(3\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "(1 - \\tan 2x)(3\\cos 2x) \\geq 0 \\iff (\\tan 2x - 1)(3\\cos 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(1 - \\tan 2x)(3\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 22{,}5^\\circ] \\cup [112{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*sin(2*x)",
+     "answer_sign": "Union(Interval(0, 45/2), Interval.Ropen(225/2, 135))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "225/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "180",
+     "-3*cos(2*x)",
+     "Interval(-3, 3)",
+     "[-135/2]",
+     "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "ed2e63383c54b767",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -3\\sin 2(x + 45^\\circ) = -3\\sin(2x + 90^\\circ)",
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(-3\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "ed2e63383c54b767",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(-3\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*cos(2*x)",
+     "answer_sign": "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-90",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "sin",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "le",
+     "shift": 45,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "180",
+     "-3*sin(2*x)",
+     "Interval(-3, 3)",
+     "[135/2]",
+     "Union(Interval.Ropen(0, 45), Interval.Lopen(45, 135/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "03f2e2748d324f55",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3\\cos 2(x + 45^\\circ) = 3\\cos(2x + 90^\\circ)",
+        "h(x) = - 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(3\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "(-1 - \\tan 2x)(3\\cos 2x) \\leq 0 \\iff (\\tan 2x + 1)(3\\cos 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 67{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "03f2e2748d324f55",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(3\\cos 2x) \\leq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 67{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*sin(2*x)",
+     "answer_sign": "Union(Interval.Ropen(0, 45), Interval.Lopen(45, 135/2))",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "le",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "180",
+     "2*cos(2*x)",
+     "Interval(-2, 2)",
+     "[135/2]",
+     "Union(Interval.Ropen(0, 45), Interval.Lopen(45, 135/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\cos 2(x - 90^\\circ) = -2\\cos(2x - 180^\\circ)",
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "(-1 - \\tan 2x)(-2\\cos 2x) \\geq 0 \\iff (\\tan 2x + 1)(-2\\cos 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 67{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the right to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 67{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(0, 45), Interval.Lopen(45, 135/2))",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "ge",
+     "shift": -90,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "180",
+     "-3*cos(2*x)",
+     "Interval(-3, 3)",
+     "[-135/2]",
+     "Union(Interval.Ropen(-135/2, -45), Interval.Lopen(-45, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3\\cos 2(x + 90^\\circ) = 3\\cos(2x + 180^\\circ)",
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(3\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-67{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d1933d0b0e4384ce",
+     "instruction": "In the diagram, the graph of $f(x) = 3\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "9aa855e312660c09",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(3\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-67{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(-135/2, -45), Interval.Lopen(-45, 0))",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "cos",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "le",
+     "shift": 90,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "180",
+     "-2*cos(2*x)",
+     "Interval(-2, 2)",
+     "[45/2, 225/2]",
+     "Union(Interval.Ropen(45/2, 45), Interval.Lopen(45, 225/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c1c39b5a10cf392b",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "87cc54486bd2d976",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2\\cos 2(x + 90^\\circ) = 2\\cos(2x + 180^\\circ)",
+        "h(x) = - 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = 22{,}5^\\circ,\\ 112{,}5^\\circ",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [22{,}5^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c1c39b5a10cf392b",
+     "instruction": "In the diagram, the graph of $f(x) = 2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "87cc54486bd2d976",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 2 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [22{,}5^\\circ;\\ 45^\\circ) \\cup (45^\\circ;\\ 112{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "-2*cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(45/2, 45), Interval.Lopen(45, 225/2))",
+     "answer_zeros": [
+      "45/2",
+      "225/2"
+     ],
+     "cuts": [
+      "0",
+      "45/2",
+      "45",
+      "225/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": -1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "ge",
+     "shift": 90,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "180",
+     "3*sin(2*x)",
+     "Interval(-3, 3)",
+     "[135/2]",
+     "Union({0}, Interval.Lopen(45, 135/2), Interval.Ropen(90, 135))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "867fd6f5a91b836d",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -3\\sin 2(x + 90^\\circ) = -3\\sin(2x + 180^\\circ)",
+        "h(x) = 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(-3\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in \\{0^\\circ\\} \\cup (45^\\circ;\\ 67{,}5^\\circ] \\cup [90^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "867fd6f5a91b836d",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $90^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 3 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(-3\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in \\{0^\\circ\\} \\cup (45^\\circ;\\ 67{,}5^\\circ] \\cup [90^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "3*sin(2*x)",
+     "answer_sign": "Union({0}, Interval.Lopen(45, 135/2), Interval.Ropen(90, 135))",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "90",
+      "135"
+     ],
+     "fn": "sin",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "ge",
+     "shift": 90,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "180",
+     "2*sin(2*x)",
+     "Interval(-2, 2)",
+     "[-225/2, -45/2]",
+     "Union(Interval.Ropen(-225/2, -45), Interval.Lopen(-45, -45/2))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\cos 2(x + 45^\\circ) = -2\\cos(2x + 90^\\circ)",
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = -112{,}5^\\circ,\\ -22{,}5^\\circ",
+        "(-1 - \\tan 2x)(-2\\cos 2x) \\leq 0 \\iff (\\tan 2x + 1)(-2\\cos 2x) \\geq 0",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-112{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ -22{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-2\\cos 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-112{,}5^\\circ;\\ -45^\\circ) \\cup (-45^\\circ;\\ -22{,}5^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*sin(2*x)",
+     "answer_sign": "Union(Interval.Ropen(-225/2, -45), Interval.Lopen(-45, -45/2))",
+     "answer_zeros": [
+      "-225/2",
+      "-45/2"
+     ],
+     "cuts": [
+      "-135",
+      "-225/2",
+      "-45",
+      "-45/2",
+      "0"
+     ],
+     "fn": "cos",
+     "half": "neg",
+     "q": 1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "le",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "180",
+     "-cos(2*x)",
+     "Interval(-1, 1)",
+     "[135/2]",
+     "Union(Interval.Ropen(0, 45), Interval(135/2, 90))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1737c99e0dddf000",
+     "instruction": "In the diagram, the graph of $f(x) = -\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "b0b40a2add3cbef8",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -\\sin 2(x + 45^\\circ) = -\\sin(2x + 90^\\circ)",
+        "h(x) = - \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "(-1 - \\tan 2x)(-\\sin 2x) \\geq 0 \\iff (\\tan 2x + 1)(-\\sin 2x) \\leq 0",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup [67{,}5^\\circ;\\ 90^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1737c99e0dddf000",
+     "instruction": "In the diagram, the graph of $f(x) = -\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "b0b40a2add3cbef8",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-1;\\ 1]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(-1 - \\tan 2x)(-\\sin 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [0^\\circ;\\ 45^\\circ) \\cup [67{,}5^\\circ;\\ 90^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -1,
+     "answer_period": "180",
+     "answer_range": "Interval(-1, 1)",
+     "answer_shift": "-cos(2*x)",
+     "answer_sign": "Union(Interval.Ropen(0, 45), Interval(135/2, 90))",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "90",
+      "135"
+     ],
+     "fn": "sin",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "1",
+     "range_lo": "-1",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": -1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "180",
+     "2*sin(2*x)",
+     "Interval(-2, 2)",
+     "[135/2]",
+     "Interval.Ropen(135/2, 135)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = -1:\\ x\\text{-intercepts } {-112{,}5^\\circ},\\ {-22{,}5^\\circ},\\ {67{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -2\\cos 2(x + 45^\\circ) = -2\\cos(2x + 90^\\circ)",
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(-2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = -1:\\ x = 67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have the same sign (or one is 0); } x = 45^\\circ,\\ 135^\\circ \\text{ are out}",
+        "x \\in [67{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4c14eb6d701174ae",
+     "instruction": "In the diagram, the graph of $f(x) = -2\\cos 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x + 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ 1)"
+       ],
+       "memo_svg": "152f543f3885c4d5",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = 2 \\sin 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-2;\\ 2]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x + 1)(-2\\cos 2x) \\geq 0$ in the interval $x \\in [0^\\circ;\\ 135^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [67{,}5^\\circ;\\ 135^\\circ)"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -2,
+     "answer_period": "180",
+     "answer_range": "Interval(-2, 2)",
+     "answer_shift": "2*sin(2*x)",
+     "answer_sign": "Interval.Ropen(135/2, 135)",
+     "answer_zeros": [
+      "135/2"
+     ],
+     "cuts": [
+      "0",
+      "45",
+      "135/2",
+      "135"
+     ],
+     "fn": "cos",
+     "half": "pos",
+     "q": 1,
+     "range_hi": "2",
+     "range_lo": "-2",
+     "rel": "ge",
+     "shift": 45,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "180",
+     "-3*cos(2*x)",
+     "Interval(-3, 3)",
+     "[-135/2]",
+     "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{asymptotes } x = -135^\\circ,\\ -45^\\circ,\\ 45^\\circ,\\ 135^\\circ",
+        "\\tan 2x = 1:\\ x\\text{-intercepts } {-67{,}5^\\circ},\\ {22{,}5^\\circ},\\ {112{,}5^\\circ}",
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "ed2e63383c54b767",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = -3\\sin 2(x + 45^\\circ) = -3\\sin(2x + 90^\\circ)",
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{a sideways shift keeps the range of } f",
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(-3\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\tan 2x = 1:\\ x = -67{,}5^\\circ",
+        "g \\text{ and } f \\text{ have opposite signs (or one is 0); } x = -135^\\circ,\\ -45^\\circ \\text{ are out}",
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d98fd9b5053028a2",
+     "instruction": "In the diagram, the graph of $f(x) = -3\\sin 2x$ is drawn for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the period of $f$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the same set of axes, draw the graph of $g(x) = \\tan 2x - 1$ for $x \\in [-135^\\circ;\\ 135^\\circ]$.",
+       "marks": 3,
+       "memo_steps": [
+        "y\\text{-intercept } (0;\\ -1)"
+       ],
+       "memo_svg": "ed2e63383c54b767",
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Graph $f$ is translated $45^\\circ$ to the left to form graph $h$. Determine the equation of $h$ in its simplest form.",
+       "marks": 1,
+       "memo_steps": [
+        "h(x) = - 3 \\cos 2x"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Write down the range of $h$.",
+       "marks": 1,
+       "memo_steps": [
+        "y \\in [-3;\\ 3]"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Determine the values of $x$ for which $(\\tan 2x - 1)(-3\\sin 2x) \\leq 0$ in the interval $x \\in [-135^\\circ;\\ 0^\\circ]$.",
+       "marks": 4,
+       "memo_steps": [
+        "x \\in [-90^\\circ;\\ -67{,}5^\\circ] \\cup (-45^\\circ;\\ 0^\\circ]"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": -3,
+     "answer_period": "180",
+     "answer_range": "Interval(-3, 3)",
+     "answer_shift": "-3*cos(2*x)",
+     "answer_sign": "Union(Interval(-90, -135/2), Interval.Lopen(-45, 0))",
+     "answer_zeros": [
+      "-135/2"
+     ],
+     "cuts": [
+      "-135",
+      "-90",
+      "-135/2",
+      "-45",
+      "0"
+     ],
+     "fn": "sin",
+     "half": "neg",
+     "q": -1,
+     "range_hi": "3",
+     "range_lo": "-3",
+     "rel": "le",
+     "shift": 45,
+     "sigma": 1
+    },
+    "verifier_steps": [
+     {
+      "kind": "numeric_equality",
+      "marks_possible": 1,
+      "param_key": "answer_period"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "answer_shift"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 1,
+      "param_key": "answer_range"
+     },
+     {
+      "kind": "set_equality",
+      "marks_possible": 1,
+      "param_key": "answer_zeros"
+     },
+     {
+      "kind": "set_solution",
+      "marks_possible": 2,
+      "param_key": "answer_sign"
+     }
+    ]
+   }
+  },
   "exponential_and_line": {
    "0": {
     "canonicals": [
