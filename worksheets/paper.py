@@ -554,6 +554,16 @@ body.tabbed .qsection.active { display: block; }
 /* a memo line's number, back to its question (the tabs script makes it a link) */
 .memo-num.jump { cursor: pointer; text-decoration: underline dotted;
                  text-underline-offset: 2px; }
+/* a question's own memo, under it on its tab (the tabs script adds both) */
+.q-memo-toggle { display: block; margin: 5mm 0 0 auto; padding: 4px 12px;
+                 border: 1px solid var(--rule); border-radius: 4px;
+                 background: var(--sheet); color: var(--muted);
+                 font: 500 9.5pt system-ui, -apple-system, 'Segoe UI', sans-serif;
+                 cursor: pointer; }
+.q-memo-toggle:hover { border-color: var(--rule-strong); color: var(--ink); }
+.q-memo { margin-top: 3mm; border-top: 2px solid var(--ink); padding-top: 2mm; }
+.q-memo[hidden] { display: none; }
+.q-memo-head { font-weight: bold; font-size: 10.5pt; margin-bottom: 2mm; }
 
 .qsection { margin-bottom: 8mm; }
 .q-head { display: flex; justify-content: space-between; align-items: baseline;
@@ -626,6 +636,7 @@ body.tabbed .qsection.active { display: block; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
     .memo-num.jump { text-decoration: none; }
+    .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break { break-before: page; }
     @page { size: A4; margin: 18mm 16mm; }
 }
@@ -723,6 +734,61 @@ _TABS_JS = """
   nav.appendChild(pick);
   nav.classList.add('has-select');
   var current = null;
+  // Each question's own memo lines, shown under it on its tab when asked for. The
+  // lines are moved there, not copied, so the question and the Memo tab share one
+  // set (self-marking's buttons with them), and they go home to the memo whenever
+  // the tab changes or the page is printed: the full memo is always whole.
+  var memoBox = document.querySelector('#memo .memo');
+  var inline = {};
+  function lend(q) {
+    q.rows.forEach(function (r) { q.box.appendChild(r); });
+  }
+  function homeAll() {
+    Object.keys(inline).forEach(function (head) {
+      var q = inline[head];
+      q.rows.forEach(function (r) { memoBox.insertBefore(r, q.home); });
+    });
+  }
+  if (memoBox) secs.forEach(function (sec) {
+    if (sec.id.charAt(0) !== 'q') return;
+    var head = sec.id.slice(1);
+    var rows = Array.prototype.filter.call(
+      memoBox.querySelectorAll('.memo-row'),
+      function (r) {
+        var num = r.querySelector('.memo-num').textContent.trim();
+        return num.split('.')[0] === head;
+      }
+    );
+    if (!rows.length) return;
+    var q = {rows: rows, open: false, home: document.createComment('Q' + head)};
+    memoBox.insertBefore(q.home, rows[0]);
+    q.button = document.createElement('button');
+    q.button.type = 'button';
+    q.button.className = 'q-memo-toggle';
+    q.box = document.createElement('div');
+    q.box.className = 'memo q-memo';
+    q.box.hidden = true;
+    var title = document.createElement('div');
+    title.className = 'q-memo-head';
+    title.textContent = 'Memo for question ' + head;
+    q.box.appendChild(title);
+    function draw() {
+      q.button.textContent = (q.open ? 'Hide' : 'Show') + ' the memo for Q' + head;
+      q.button.setAttribute('aria-expanded', String(q.open));
+    }
+    q.button.addEventListener('click', function () {
+      q.open = !q.open;
+      q.box.hidden = !q.open;
+      if (q.open) lend(q); else homeAll();
+      draw();
+    });
+    draw();
+    sec.appendChild(q.button);
+    sec.appendChild(q.box);
+    inline[head] = q;
+  });
+  window.addEventListener('beforeprint', homeAll);
+  window.addEventListener('afterprint', function () { show(current, null, true); });
   // the top of *el* just under the sticky tab bar
   function scrollToEl(el) {
     var top = el.getBoundingClientRect().top + window.scrollY;
@@ -736,9 +802,13 @@ _TABS_JS = """
     }
     return null;
   }
-  // *at*: an element in the shown tab to scroll to, rather than its top
-  function show(id, at) {
+  // *at*: an element in the shown tab to scroll to, rather than its top;
+  // *stay*: keep the scroll where it is
+  function show(id, at, stay) {
     if (!secs.some(function (s) { return s.id === id; })) id = secs[0].id;
+    if (id !== current || stay) homeAll();
+    var q = id.charAt(0) === 'q' && inline[id.slice(1)];
+    if (q && q.open) lend(q);
     // the Memo tab opens at the question being worked, not at its first line
     if (id === 'memo' && !at && current && current.charAt(0) === 'q') {
       at = memoRowOf(current.slice(1));
@@ -749,6 +819,7 @@ _TABS_JS = """
     links.forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-target') === id);
     });
+    if (stay) return;
     if (at) scrollToEl(at); else window.scrollTo(0, 0);
   }
   links.forEach(function (a) {
