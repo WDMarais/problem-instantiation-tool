@@ -19,6 +19,38 @@
   white-space: nowrap;
 }
 
+.pt-tally {
+  font-weight: 400;
+  color: var(--ui-muted, #475569);
+  white-space: nowrap;
+}
+
+.pt-narrow { display: none; }
+
+/* a part's "done" tick, in the corner under its marks */
+.pt-tick {
+  position: absolute;
+  right: 0;
+  bottom: 3mm;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1.5px solid var(--ui-line, #cbd5e1);
+  border-radius: 5px;
+  background: var(--sheet, #fff);
+  color: transparent;
+  font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.pt-tick:hover { border-color: var(--ui-faint, #64748b); color: var(--ui-line, #cbd5e1); }
+
+.pt-tick[aria-pressed="true"] {
+  border-color: var(--ink, #1a1a1a);
+  background: var(--ink, #1a1a1a);
+  color: var(--ink-on, #fff);
+}
+
 .pt-paused .pt-face { color: var(--ui-faint, #64748b); }
 .pt-over .pt-face { color: var(--alert-ink, #b91c1c); }
 
@@ -55,6 +87,11 @@
 
 .pt-alert[hidden] { display: none; }
 
+@media screen and (max-width: 560px) {
+  .pt-wide { display: none; }
+  .pt-narrow { display: inline; }
+}
+
 @media print {
-  .pt-clock, .pt-alert { display: none; }
+  .pt-clock, .pt-alert, .pt-tick { display: none; }
 }
