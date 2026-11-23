@@ -631,6 +631,37 @@ body.tabbed .qsection.active { display: block; }
 }
 """
 
+# The screen's dark theme: the page's colours, and those of the site's add-ons
+# (self-marking, the report form, the clock), redefined. It follows the reader's
+# system unless they have picked a theme (data-theme on <html>, which the site sets).
+# Screen only, so print and PDF stay as they are.
+_DARK_TOKENS = """
+    color-scheme: dark;
+    --ink: #e5e5e5; --ink-on: #141414; --desk: #0e1013; --sheet: #1a1d22;
+    --muted: #a8a8a8; --faint: #9c9c9c; --tab-ink: #d4d4d4; --rule-strong: #6b7280;
+    --rule: #4b5160; --rule-soft: #3d424b; --rule-faint: #2d3139; --rule-memo: #2a2e35;
+    --tint: #21252b; --shadow: rgba(0,0,0,.5);
+    --badge-bg: #4a3712; --badge-ink: #fcd34d;
+    --ui-line: #475569; --ui-tint: #20262f; --ui-muted: #cbd5e1;
+    --ui-line-strong: #64748b; --ui-faint: #94a3b8; --ui-hover: #cbd5e1;
+    --alert-bg: #3a1618; --alert-line: #7f1d1d; --alert-ink: #fca5a5;
+"""
+_PAPER_CSS += f"""
+@media screen and (prefers-color-scheme: dark) {{
+    :root:not([data-theme="light"]) {{{_DARK_TOKENS}}}
+}}
+@media screen {{
+    :root[data-theme="dark"] {{{_DARK_TOKENS}}}
+    /* figures keep their own (printed) colours, on a light card of their own */
+    :root[data-theme="dark"] :is(.slot-graph, .memo-figure) svg {{
+        background: #fff; border-radius: 4px; box-shadow: 0 0 0 5px #fff; }}
+}}
+@media screen and (prefers-color-scheme: dark) {{
+    :root:not([data-theme="light"]) :is(.slot-graph, .memo-figure) svg {{
+        background: #fff; border-radius: 4px; box-shadow: 0 0 0 5px #fff; }}
+}}
+"""
+
 
 # Compact page geometry, in mm: A5, and its margins as (top, right, bottom, left).
 # The wide right margin is the student's notes column; the text column is the rest.

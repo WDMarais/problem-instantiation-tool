@@ -39,6 +39,7 @@ from demo.app import (
     _section,
     app,
 )
+from demo.app import _THEME_PICKED as THEME_PICKED
 from worksheets.paper import PAPERS, build_paper, render_paper_html
 
 
@@ -129,6 +130,7 @@ def _document(served: str) -> str:
     self-marking) to a document it serves, and links the fonts every page shares;
     everything else about the page has to be the generators' output, byte for byte.
     """
+    served = served.replace(THEME_PICKED, "", 1).replace(THEME_SWITCH, "", 1)
     clock, found, rest = served.partition(TIMER)
     if found:
         served = clock + rest.partition("</script>")[2]
@@ -178,6 +180,23 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
 
 SELF_MARKING = '<link rel="stylesheet" href="/static/selfmark.css">'
 TIMER = '<link rel="stylesheet" href="/static/timer.css">'
+THEME_SWITCH = (
+    '<link rel="stylesheet" href="/static/theme.css">'
+    '<script src="/static/theme.js" defer></script>'
+)
+
+
+@needs_deno
+@pytest.mark.parametrize("memo", ["1", "0", "only"])
+def test_a_paper_on_screen_can_be_read_dark(memo):
+    # the page's own stylesheet holds both themes; the site adds the switch, and
+    # applies a theme picked on an earlier page in <head>, before the first paint
+    page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": memo}).text
+    assert page.count(THEME_SWITCH) == 1 and page.count(THEME_PICKED) == 1
+    head = page.partition("</head>")[0]
+    assert THEME_PICKED in head and ':root[data-theme="dark"]' in head
+    for asset in ("theme.js", "theme.css"):
+        assert client.get(f"/static/{asset}").status_code == 200
 
 
 @needs_deno
