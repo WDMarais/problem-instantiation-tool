@@ -387,6 +387,7 @@ def paper(
         page = _with_timer(page, f"paper/{pid}", seed, marks, parts)
     if memo != "0":
         page = _with_self_marking(page, f"paper/{pid}", seed)
+    page = _with_theme_switch(page, f"paper/{pid}")
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
 
 
@@ -457,6 +458,28 @@ def _with_timer(page: str, doc: str, seed: int, marks: int, parts: str | None) -
         '<script src="/static/timer.js" defer></script>'
     )
     return page.replace("</body>", f"{clock}</body>", 1)
+
+
+# a theme picked on an earlier page, applied before this one first paints
+_THEME_PICKED = (
+    "<script>try{var t=localStorage.getItem('pit-theme');"
+    "if(t==='dark'||t==='light')document.documentElement.dataset.theme=t"
+    "}catch(e){}</script>"
+)
+
+
+def _with_theme_switch(page: str, doc: str) -> str:
+    """A light/dark switch on a paper read on screen; the page's own stylesheet
+    holds both themes and follows the reader's system until they pick one. After
+    self-marking and the clock, so it ends the tab bar."""
+    if "</head>" not in page or "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </head> or </body>")
+    switch = (
+        '<link rel="stylesheet" href="/static/theme.css">'
+        '<script src="/static/theme.js" defer></script>'
+    )
+    page = page.replace("</head>", f"{_THEME_PICKED}</head>", 1)
+    return page.replace("</body>", f"{switch}</body>", 1)
 
 
 def _with_self_marking(page: str, doc: str, seed: int) -> str:

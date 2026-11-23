@@ -1,7 +1,9 @@
-"""The exam-pace clock on a paper page, driven in a browser under a fake clock: it
+"""A paper worked on screen, in a browser. The exam-pace clock, under a fake clock: it
 counts down from the marks' worth of time, paces each question, warns at 10 minutes
-left and at time up, runs on into overtime, pauses, and survives a reload. Numbers
-only: the page is a generated paper. Requests go to the app in-process.
+left and at time up, runs on into overtime, pauses, and survives a reload. And light
+or dark: it follows the system or the reader's pick, figures keep their printed
+colours, and print stays light. Numbers only: the page is a generated paper.
+Requests go to the app in-process.
 """
 
 from __future__ import annotations
@@ -151,3 +153,53 @@ def test_a_redo_set_has_its_own_clock(page):
     assert (
         page.locator(".pt-start").inner_text() == f"Time it: {round(marks * 1.2)} min"
     )
+
+
+# ── light and dark ────────────────────────────────────────────────────────────
+
+COLOURS = """() => {
+  const css = el => getComputedStyle(el);
+  const fig = document.querySelector('.slot-graph svg');
+  return {
+    page: css(document.querySelector('.doc')).backgroundColor,
+    ink: css(document.body).color,
+    figure: fig && css(fig).backgroundColor,
+  };
+}"""
+WHITE, INK = "rgb(255, 255, 255)", "rgb(26, 26, 26)"
+
+
+@pytest.fixture
+def dark_system(browser):
+    context = browser.new_context(color_scheme="dark")
+    context.route(f"{ORIGIN}/**", _serve)
+    yield context
+    context.close()
+
+
+def test_a_paper_follows_a_dark_system_and_keeps_its_figures_light(dark_system):
+    page = dark_system.new_page()
+    # 2025 P1 question 4: a graph
+    page.goto(ORIGIN + PAPER + "#q4")
+    got = page.evaluate(COLOURS)
+    assert got["page"] != WHITE and got["ink"] != INK
+    # the figure keeps the colours it prints in, on a light card
+    assert got["figure"] == WHITE
+    assert page.locator(".pit-theme").inner_text() == "Light"
+
+
+def test_a_picked_theme_is_kept_across_papers_and_never_printed(dark_system):
+    page = dark_system.new_page()
+    page.goto(ORIGIN + PAPER)
+    page.click(".pit-theme")
+    assert page.evaluate(COLOURS)["page"] == WHITE
+    # the next paper opens light too, from its first paint
+    page.goto(ORIGIN + "/paper/2025_mj_p2?seed=3")
+    assert page.evaluate("document.documentElement.dataset.theme") == "light"
+    assert page.evaluate(COLOURS)["page"] == WHITE
+    page.click(".pit-theme")
+    assert page.evaluate(COLOURS)["page"] != WHITE
+    # picked dark, printed: the paper is printed as it always was
+    page.emulate_media(media="print")
+    got = page.evaluate(COLOURS)
+    assert got["page"] == WHITE and got["ink"] == INK
