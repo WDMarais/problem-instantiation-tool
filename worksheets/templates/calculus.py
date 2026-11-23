@@ -34,6 +34,7 @@ from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_shared_analysis import model as shared_model
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.cubic_stationary_points import model as stationary_model
+from content.problems.cylinder_rolled_sheet import cylinder_rolled_sheet
 from content.problems.derivative_first_principles import derivative_first_principles
 from content.problems.derivative_first_principles_linear import (
     derivative_first_principles_linear,
@@ -1616,3 +1617,65 @@ def template_derivative_split_quotient(
         display_math=params["function_latex"],
         worked_steps=full if detail == "full" else full[-1:],
     )
+
+
+def _cy_volume(s: int) -> str:
+    return rf"\dfrac{{{s}x^{{2}}}}{{4\pi}} - \dfrac{{x^{{3}}}}{{4\pi}}"
+
+
+@registers(cylinder_rolled_sheet)
+def template_cylinder_rolled_sheet(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for a sheet rolled into a cylinder: its volume
+    shown, then the x that maximises it (see
+    ``content/problems/cylinder_rolled_sheet.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and "
+            f"has a perimeter of {p['perimeter']} units. The two sides of length "
+            "$h$ are joined, rolling the sheet into a cylinder of height $h$ units "
+            "that is open at the top and the bottom."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CYLINDER_ROLLED_SHEET_PARTS, cylinder_rolled_sheet, p, detail
+        ),
+    )
+
+
+def _cy_volume_part(p: dict) -> PartText:
+    s = p["s"]
+    return PartText(
+        f"Show that the volume of the cylinder is $V = {_cy_volume(s)}$.",
+        [
+            rf"2x + 2h = {p['perimeter']}, \text{{ so }} h = {s} - x",
+            r"2\pi r = x, \text{ so } r = \dfrac{x}{2\pi}",
+            rf"V = \pi r^{{2}} h = \pi\left(\dfrac{{x}}{{2\pi}}\right)^{{2}}"
+            rf"({s} - x)",
+            rf"V = \dfrac{{\pi x^{{2}}}}{{4\pi^{{2}}}}({s} - x) = {_cy_volume(s)}",
+        ],
+    )
+
+
+def _cy_max_part(p: dict) -> PartText:
+    s, xm = p["s"], p["x_max"]
+    over = r"{4\pi}"
+    answer = sympy.latex(xm).replace(r"\frac", r"\dfrac")
+    if xm.q != 1:
+        answer += rf" = {_numtex(f'{float(xm):.2f}')}"
+    return PartText(
+        "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+        [
+            rf"V'(x) = \dfrac{{{2 * s}x}}{over} - \dfrac{{3x^{{2}}}}{over}",
+            rf"V'(x) = 0: \quad {2 * s}x - 3x^{{2}} = 0",
+            rf"x({2 * s} - 3x) = 0",
+            rf"x \neq 0, \text{{ so }} x = {answer}",
+        ],
+    )
+
+
+CYLINDER_ROLLED_SHEET_PARTS = (
+    PartSpec("volume", _cy_volume_part, default_marks=3),
+    PartSpec("max", _cy_max_part, default_marks=3),
+)

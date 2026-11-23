@@ -2774,6 +2774,19 @@ _NOV2025_P1 = PaperSpec(
             problem_id="derivative_split_quotient",
             auto_marks=2,
         ),
+        # Question 10 whole — cylinder_rolled_sheet, built for it: the volume
+        # shown (all hand-marked), then V′ and x graded with V′ = 0 by hand. The
+        # source's figure (sheet and cylinder) is put in words: which sides join.
+        PaperSlot(
+            "10",
+            6,
+            "a sheet rolled into a cylinder — its volume, then the greatest",
+            problem_id="cylinder_rolled_sheet",
+            parts=(
+                PartPick("volume", 3, "1"),
+                PartPick("max", 3, "2"),
+            ),
+        ),
         # Question 11.2 — tree_total_backwards: the forward tree read from its far
         # end. The two branch products and "= q" are hand-marked; the count is
         # engine-graded.
