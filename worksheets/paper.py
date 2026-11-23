@@ -3772,6 +3772,28 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("real", 2, "2"),
             ),
         ),
+        # Question 6.1 — cubes_identity_proof, built for it (2026-11-23): a
+        # reduction of tan times a Pythagorean square, plus the other square, equal
+        # to a factored sum or difference of cubes. A proof: wholly hand-marked.
+        PaperSlot(
+            "6.1",
+            6,
+            "prove a reduction identity through a sum or difference of cubes",
+            problem_id="cubes_identity_proof",
+            auto_marks=0,
+        ),
+        # Question 6.2 — ap_trig_general_solution, built for it (2026-11-23): three
+        # trig terms in an arithmetic sequence with d ≠ 0; the d = 0 root of tan x
+        # rejected; the general solution. The 7 headline marks split 2
+        # engine-graded (the tan values, x₀) + 5 hand-marked (the setting up, the
+        # factorising, the rejection, the general form).
+        PaperSlot(
+            "6.2",
+            7,
+            "three trig terms in an arithmetic sequence: the general solution",
+            problem_id="ap_trig_general_solution",
+            auto_marks=2,
+        ),
     ),
 )
 

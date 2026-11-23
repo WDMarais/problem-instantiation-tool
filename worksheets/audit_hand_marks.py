@@ -297,6 +297,12 @@ _REVIEWED: dict[str, Verdict] = {
         "±2(1 − 2sin²a) or ±2(2cos²a − 1) and read as ±2cos θ, then sin/cos as "
         "tan θ; the memo's lines carry each of those moves",
     ),
+    "2025_nov_p2 6.1": Verdict(
+        hollow=False,
+        work="an identity proof: reduce the tan, swap 1 − cos²x (or 1 − sin²x) for "
+        "the other square, one fraction of cubes, factor the sum or difference, "
+        "sin²x + cos²x = 1; a memo line per mark",
+    ),
 }
 
 
