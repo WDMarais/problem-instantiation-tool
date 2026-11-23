@@ -508,51 +508,61 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
 
 _PAPER_CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a;
-       background: #e8e8e8; }
+/* the page's colours, named once: the screen's dark theme redefines them */
+:root { --ink: #1a1a1a; --ink-on: #fff; --desk: #e8e8e8; --sheet: #fff;
+        --muted: #555; --faint: #666; --tab-ink: #333; --rule-strong: #999;
+        --rule: #ccc; --rule-soft: #ddd; --rule-faint: #e3e3e3; --rule-memo: #eee;
+        --tint: #fafafa; --shadow: rgba(0,0,0,.15);
+        --badge-bg: #fef3c7; --badge-ink: #92400e; }
+body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
+       background: var(--desk); }
 
 /* screen: a readable centred column — not a fake A4 sheet */
 .doc { max-width: 210mm; margin: 8mm auto 24mm; padding: 14mm 16mm 20mm;
-       background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
-.paper-header { text-align: center; border-bottom: 2px solid #1a1a1a;
+       background: var(--sheet); box-shadow: 0 1px 4px var(--shadow); }
+.paper-header { text-align: center; border-bottom: 2px solid var(--ink);
                 padding-bottom: 6px; margin-bottom: 4mm; }
 .paper-title { font-size: 15pt; font-weight: bold; letter-spacing: .3px; }
-.paper-sub { font-size: 9.5pt; color: #555; margin-top: 2px; }
-.disclaimer { font-size: 8pt; font-style: italic; color: #666; text-align: center;
-              border: 1px solid #ddd; background: #fafafa; padding: 4px 8px;
-              margin-bottom: 6mm; }
+.paper-sub { font-size: 9.5pt; color: var(--muted); margin-top: 2px; }
+.disclaimer { font-size: 8pt; font-style: italic; color: var(--faint);
+              text-align: center; border: 1px solid var(--rule-soft);
+              background: var(--tint); padding: 4px 8px; margin-bottom: 6mm; }
 /* printed paper ID (+ a name line on the student copy): matches a paper to its
    memo in a class set and regenerates it via --seed */
 .paper-meta { display: flex; align-items: baseline; gap: 6mm; margin-top: 3mm;
               font-size: 10pt; text-align: left; }
-.name-line { display: inline-block; width: 75mm; border-bottom: 1px solid #1a1a1a; }
+.name-line { display: inline-block; width: 75mm;
+              border-bottom: 1px solid var(--ink); }
 .paper-id { margin-left: auto; font-weight: bold; letter-spacing: .5px; }
 
 /* notebook tabs (screen only); with JS off the tabs are plain jump links and
    every question stays visible — i.e. it degrades to continuous scroll */
 .qnav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap;
-        gap: 4px; padding: 6px 10px; background: #fff; border-bottom: 1px solid #ccc; }
+        gap: 4px; padding: 6px 10px; background: var(--sheet);
+        border-bottom: 1px solid var(--rule); }
 .qnav a { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 9.5pt;
-          text-decoration: none; color: #333; padding: 3px 10px;
-          border: 1px solid #ccc; border-radius: 4px; }
-.qnav a.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+          text-decoration: none; color: var(--tab-ink); padding: 3px 10px;
+          border: 1px solid var(--rule); border-radius: 4px; }
+.qnav a.active { background: var(--ink); color: var(--ink-on);
+                 border-color: var(--ink); }
 /* on a phone the tabs are one dropdown (added by the tabs script), not two rows */
 .qnav select { display: none; font: 11pt 'Segoe UI', system-ui, sans-serif;
-               padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px;
-               background: #fff; color: #1a1a1a; }
+               padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px;
+               background: var(--sheet); color: var(--ink); }
 body.tabbed .qsection { display: none; }
 body.tabbed .qsection.active { display: block; }
 
 .qsection { margin-bottom: 8mm; }
 .q-head { display: flex; justify-content: space-between; align-items: baseline;
-          border-bottom: 1px solid #999; padding-bottom: 2px; margin-bottom: 4mm; }
+          border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px;
+          margin-bottom: 4mm; }
 .q-title { font-size: 12pt; font-weight: bold; letter-spacing: .5px; }
 .q-marks { font-size: 10pt; font-weight: bold; }
 
 /* slots: number/marks absolutely placed so the block is a clean fragmentation
    unit (grid/flex children are unreliable across page breaks in Chrome) */
 .slot { position: relative; padding: 3mm 14mm 3mm 17mm; }
-.slot + .slot { border-top: 1px solid #e3e3e3; }
+.slot + .slot { border-top: 1px solid var(--rule-faint); }
 .slot.depth-3 { margin-left: 7mm; }
 .slot-num { position: absolute; left: 0; top: 3mm; font-weight: bold;
             font-size: 10.5pt; white-space: nowrap; }
@@ -565,12 +575,12 @@ body.tabbed .qsection.active { display: block; }
    (the Cartesian plots carry an inline display:block) via auto side-margins. */
 .slot-graph { margin: 1.5mm 0; text-align: center; }
 .slot-graph svg { margin-inline: auto; }
-.work-space { border-bottom: 1px dotted #ccc; }
+.work-space { border-bottom: 1px dotted var(--rule); }
 
-.memo h2 { font-size: 13pt; border-bottom: 2px solid #1a1a1a; padding-bottom: 3px;
+.memo h2 { font-size: 13pt; border-bottom: 2px solid var(--ink); padding-bottom: 3px;
            margin-bottom: 4mm; }
 .memo-row { position: relative; padding: 1.5mm 34mm 1.5mm 17mm;
-            border-bottom: 1px solid #eee; }
+            border-bottom: 1px solid var(--rule-memo); }
 .memo-num { position: absolute; left: 0; top: 1.5mm; font-weight: bold;
             font-size: 10pt; }
 .memo-steps { font-size: 10pt; line-height: 1.6; }
@@ -586,7 +596,7 @@ body.tabbed .qsection.active { display: block; }
 .memo-marks { font-weight: bold; font-size: 9.5pt; }
 .memo-badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px;
               padding: 1px 4px; border-radius: 3px; margin-left: 2mm; }
-.memo-badge.static { background: #fef3c7; color: #92400e; }
+.memo-badge.static { background: var(--badge-bg); color: var(--badge-ink); }
 
 /* a phone: the column is the screen, without the margins and gutters an A4 page
    needs. Screen only, so print and PDF are unchanged. */
