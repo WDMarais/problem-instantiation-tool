@@ -25,6 +25,7 @@ from content.problems.double_angle_tan_graph import double_angle_tan_graph, tan_
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.mast_area_angle import mast_area_angle
+from content.problems.puppet_stage import puppet_stage
 from content.problems.quotient_identity import quotient_identity
 from content.problems.ratio_double_reduction import model as rdr_model
 from content.problems.ratio_double_reduction import ratio_double_reduction
@@ -92,7 +93,7 @@ from render.scene3d import render_scene3d as _render_scene3d
 from worksheets.cards import ProblemCard
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
-from worksheets.templates._format import _dp2tex
+from worksheets.templates._format import _dp2tex, _numtex
 
 
 @registers(trig_graph_amplitude)
@@ -3578,4 +3579,175 @@ DOUBLE_ANGLE_TAN_GRAPH_PARTS = (
     PartSpec("shift", _double_angle_tan_graph_shift, default_marks=1),
     PartSpec("range", _double_angle_tan_graph_range, default_marks=1),
     PartSpec("sign", _double_angle_tan_graph_sign, default_marks=4),
+)
+
+
+def _ps_kappa(p: dict) -> str:
+    """κ as printed: one decimal, with a comma."""
+    return f"{float(p['kappa']):.1f}".replace(".", "{,}")
+
+
+def _ps_scene(p: dict) -> str:
+    """The stage as a presentation figure, seen straight on as the source draws
+    it: BC level, the base going down the page and flaring out to K and L. Not to
+    scale, but it moves with the draw inside ranges tuned to read well: the
+    backdrop keeps AB : BC = 1 : r, and K and L flare further out (and the base
+    gets shallower) as β grows. Only the letters, the area and the two base angles
+    carry numbers."""
+    r = p["r"]
+    t = (p["beta"] - 100) / 30  # 0 at β = 100°, 1 at 130°
+    w, h = 6.0, 6.0 / r  # the backdrop, BC by AB
+    flare, depth = 1.2 + 1.4 * t, 5.0 - 1.0 * t
+    kx, ky = -flare, -depth
+    kappa = float(p["kappa"])
+    scene = Scene3D(
+        points=[
+            Point3D("A", 0.0, 0.0, h, label_dir=(-0.8, 0.6)),
+            Point3D("B", 0.0, 0.0, 0.0, label_dir=(0.9, 0.5)),
+            Point3D("C", w, 0.0, 0.0, label_dir=(-0.9, 0.5)),
+            Point3D("D", w, 0.0, h, label_dir=(0.8, 0.6)),
+            Point3D("K", kx, ky, 0.0, label_dir=(-0.6, -0.8)),
+            Point3D("L", w - kx, ky, 0.0, label_dir=(0.6, -0.8)),
+            Point3D(
+                "area",
+                w / 2,
+                0.0,
+                0.6 * h,
+                dot=False,
+                label=f"Area = {p['area']} cm²",
+                label_dir=(0.0, 0.0),
+            ),
+        ],
+        faces=[
+            Face(("B", "K", "L", "C"), fill="#d97706", opacity=0.15),  # the base
+            Face(("A", "B", "C", "D"), fill="#3b82f6", opacity=0.10),  # backdrop
+            Face(("A", "B", "K"), fill="#64748b", opacity=0.08),
+            Face(("D", "C", "L"), fill="#64748b", opacity=0.08),
+        ],
+        segments=[
+            Segment("A", "B"),
+            Segment("B", "C"),
+            Segment("C", "D"),
+            Segment("D", "A"),
+            Segment("B", "K"),
+            Segment("K", "L"),
+            Segment("L", "C"),
+            Segment("A", "K"),
+            Segment("D", "L"),
+            Segment("K", "C"),
+        ],
+        angles=[
+            Angle(
+                vertex="B",
+                a="K",
+                b="C",
+                label=f"{p['beta']}°",
+                radius=20,
+            ),
+            Angle(
+                vertex="K",
+                a="B",
+                b="C",
+                label=f"{kappa:.1f}°".replace(".", ","),
+                radius=34,
+            ),
+            Angle(vertex="B", a="A", b="K", right=True),
+            Angle(vertex="C", a="D", b="L", right=True),
+        ],
+        view=View(azimuth_deg=0.0, elevation_deg=35.0),
+        projection="presentation",
+        width=380,
+        height=280,
+        pad=40,
+    )
+    return _render_scene3d(scene)
+
+
+@registers(puppet_stage)
+def template_puppet_stage(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 Nov P2 8: the vertical rectangle
+    ABCD on the horizontal base BKLC, with triangular sides ABK and DCL. The
+    stem gives the area, the ratio and the two base angles; the parts go area →
+    Pythagoras → sine rule → cosine rule."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            rf"A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a "
+            rf"horizontal base $BKLC$, closed at the sides by the triangles $ABK$ "
+            rf"and $DCL$. In the base, $K\hat{{B}}C = {p['beta']}^\circ$ and "
+            rf"$B\hat{{K}}C = {_ps_kappa(p)}^\circ$. The area of $ABCD$ is "
+            rf"${p['area']}\ \text{{cm}}^2$ and $AB : BC = 1 : {p['r']}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(PUPPET_STAGE_PARTS, puppet_stage, params, detail),
+        graph_svg=_ps_scene(params),
+    )
+
+
+def _puppet_stage_show(p: dict) -> PartText:
+    r, ab = p["r"], p["ab"]
+    return PartText(
+        rf"Show that $AB = {ab}\ \text{{cm}}$.",
+        [
+            rf"BC = {r}AB",
+            rf"\text{{Area}} = AB \cdot BC:\quad {p['area']} = {r}AB^2",
+            rf"AB^2 = {p['area'] // r};\quad AB = {ab}\ \text{{cm}}",
+        ],
+    )
+
+
+def _ps_surd(x) -> str:
+    return rf"{sympy.latex(x)} = {_dp2tex(float(x))}"
+
+
+def _puppet_stage_diagonal(p: dict) -> PartText:
+    ab, bc = p["ab"], p["bc"]
+    return PartText(
+        "Calculate the length of $AC$.",
+        [
+            rf"AC^2 = AB^2 + BC^2 = {ab}^2 + {bc}^2 = {ab**2 + bc**2}",
+            rf"AC = {_ps_surd(p['answer_ac'])}\ \text{{cm}}",
+        ],
+    )
+
+
+def _puppet_stage_base(p: dict) -> PartText:
+    k = _ps_kappa(p)
+    return PartText(
+        "Calculate the length of $KC$.",
+        [
+            rf"\frac{{KC}}{{\sin K\hat{{B}}C}} = \frac{{BC}}{{\sin B\hat{{K}}C}}:"
+            rf"\quad \frac{{KC}}{{\sin {p['beta']}^\circ}} = "
+            rf"\frac{{{p['bc']}}}{{\sin {k}^\circ}}",
+            rf"KC = \frac{{{p['bc']} \sin {p['beta']}^\circ}}{{\sin {k}^\circ}} "
+            rf"= {_dp2tex(float(p['answer_kc']))}\ \text{{cm}}",
+        ],
+    )
+
+
+def _puppet_stage_apex(p: dict) -> PartText:
+    ab, ak, ac, kc = p["ab"], p["answer_ak"], p["answer_ac"], p["answer_kc"]
+    cos_a = (ak**2 + ac**2 - kc**2) / (2 * ak * ac)
+    L = sympy.latex
+    kc_t = _dp2tex(float(kc))
+    return PartText(
+        r"If $AB = BK$, calculate the size of $K\hat{A}C$.",
+        [
+            rf"AK^2 = AB^2 + BK^2 = {ab}^2 + {ab}^2;\quad AK = {_ps_surd(ak)}"
+            r"\ \text{cm}",
+            r"KC^2 = AK^2 + AC^2 - 2 \cdot AK \cdot AC \cos K\hat{A}C",
+            rf"({kc_t})^2 = ({L(ak)})^2 + ({L(ac)})^2 - 2({L(ak)})({L(ac)})"
+            r"\cos K\hat{A}C",
+            rf"\cos K\hat{{A}}C = {_numtex(f'{float(cos_a):.4f}')}",
+            rf"K\hat{{A}}C = {_dp2tex(float(p['answer_kac']))}^\circ",
+        ],
+    )
+
+
+PUPPET_STAGE_PARTS = (
+    PartSpec("show", _puppet_stage_show, default_marks=2),
+    PartSpec("diagonal", _puppet_stage_diagonal, default_marks=2),
+    PartSpec("base", _puppet_stage_base, default_marks=2),
+    PartSpec("apex", _puppet_stage_apex, default_marks=4),
 )
