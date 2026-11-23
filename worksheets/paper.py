@@ -2739,6 +2739,16 @@ _NOV2025_P1 = PaperSpec(
             "future value of an annuity, quarterly deposits",
             problem_id="finance_fv_annuity_amount",
         ),
+        # A loan with its first payments missed: A, n and the months graded, the
+        # substitution and the logs by hand; then n − ⌊n⌋, the balance and the
+        # final payment graded, the balance's substitution by hand.
+        PaperSlot(
+            "7.3",
+            9,
+            "a loan with missed payments: the months, then the final payment",
+            problem_id="loan_deferred_final_payment",
+            parts=(PartPick("months", 5, "1"), PartPick("final", 4, "2")),
+        ),
         # Question 8 — calculus. 8.1 is a line, so its own small generator: the
         # numerator bh and f′ graded, f(x + h) and the substitution by hand.
         PaperSlot(
