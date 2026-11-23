@@ -2665,6 +2665,16 @@ _NOV2025_P1 = PaperSpec(
             "exponential equation — non-monic in k^x, a fractional u",
             problem_id="exponential_equation_lead",
         ),
+        # A radical inside a radical, the sibling built for it: x with its
+        # selection graded, the two squarings, the isolation and the standard
+        # form by hand.
+        PaperSlot(
+            "1.1.5",
+            5,
+            "a radical inside a radical — square, isolate, square again, reject",
+            problem_id="nested_radical_equation",
+            auto_marks=1,
+        ),
         PaperSlot(
             "1.2",
             6,
