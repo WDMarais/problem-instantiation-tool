@@ -1,0 +1,153 @@
+"""The exam-pace clock on a paper page, driven in a browser under a fake clock: it
+counts down from the marks' worth of time, paces each question, warns at 10 minutes
+left and at time up, runs on into overtime, pauses, and survives a reload. Numbers
+only: the page is a generated paper. Requests go to the app in-process.
+"""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+from fastapi.testclient import TestClient
+
+import demo.app as app_module
+from content.renderers.katex_static import _deno_bin
+from worksheets.generate import _chrome_slot
+
+playwright = pytest.importorskip("playwright.sync_api")
+
+
+def _have_deno() -> bool:
+    try:
+        _deno_bin()
+    except RuntimeError:
+        return False
+    return True
+
+
+pytestmark = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")
+
+client = TestClient(app_module.app)
+ORIGIN = "http://pit.test"
+PAPER = "/paper/2025_mj_p1?seed=7"
+
+
+def _serve(route):
+    path = route.request.url.removeprefix(ORIGIN)
+    got = client.get(path)
+    route.fulfill(
+        status=got.status_code,
+        body=got.content,
+        headers={"content-type": got.headers.get("content-type", "text/plain")},
+    )
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with _chrome_slot(), playwright.sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def page(browser):
+    context = browser.new_context(viewport={"width": 1100, "height": 800})
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.clock.install()
+    page.goto(ORIGIN + PAPER)
+    yield page
+    context.close()
+
+
+def _face(page) -> str:
+    return page.locator(".pt-face").inner_text()
+
+
+def _left(page) -> int:
+    """The clock's time left in seconds, negative in overtime."""
+    face = _face(page)
+    h, m, s = ([0] + [int(x) for x in re.findall(r"\d+", face)])[-3:]
+    return (h * 3600 + m * 60 + s) * (-1 if face.endswith("over") else 1)
+
+
+def _shows(page, left: int) -> bool:
+    # the face is redrawn each second, so it may be a second behind
+    return 0 <= _left(page) - left <= 1
+
+
+def _go(page, span: str) -> None:
+    # "h:mm:ss" ahead, without running every second between: a jump, then the last
+    # second and a bit run, so the clock ticks
+    h, m, s = (int(x) for x in span.split(":"))
+    ms = (h * 3600 + m * 60 + s) * 1000
+    page.clock.fast_forward(ms - 1100)
+    page.clock.run_for(1100)
+
+
+def _marks_of(page, question: str) -> int:
+    text = page.locator(f"#{question} .q-marks").inner_text()
+    return int(re.sub(r"\D", "", text))
+
+
+def test_the_clock_counts_down_three_hours_and_paces_each_question(page):
+    assert page.locator(".pt-start").inner_text() == "Time it: 3 h"
+    page.click(".pt-start")
+    assert _face(page) == "3:00:00 left"
+    _go(page, "01:00:00")
+    assert _shows(page, 2 * 3600)
+    # on Q1's tab: the time that should be left once Q1 is done, at 72 s a mark
+    page.click('.qnav a[data-target="q1"]')
+    page.clock.run_for(1000)
+    left = 3 * 60 * 60 - _marks_of(page, "q1") * 72
+    h, m, s = left // 3600, left % 3600 // 60, left % 60
+    pace = page.locator(".pt-pace").inner_text()
+    assert pace == f"Q1 done by {h}:{m:02d}:{s:02d} left"
+
+
+def test_it_warns_at_ten_minutes_left_and_at_time_up_then_counts_overtime(page):
+    page.click(".pt-start")
+    _go(page, "02:49:58")
+    assert page.locator(".pt-alert").is_hidden()
+    page.clock.run_for(3000)
+    assert page.locator(".pt-alert").inner_text().startswith("10 minutes left.")
+    page.click(".pt-alert button")
+    _go(page, "00:10:00")
+    assert page.locator(".pt-alert").inner_text().startswith("Time's up.")
+    _go(page, "00:12:04")
+    assert _shows(page, -(12 * 60 + 5))
+
+
+def test_a_paused_clock_stands_still_and_a_reload_keeps_it(page):
+    page.click(".pt-start")
+    _go(page, "00:20:00")
+    page.click(".pt-btn:text('Pause')")
+    _go(page, "01:00:00")
+    assert _face(page) == "2:40:00 left"
+    page.reload()
+    page.clock.run_for(1000)
+    assert _face(page) == "2:40:00 left"
+    page.click(".pt-btn:text('Resume')")
+    _go(page, "00:05:00")
+    assert _shows(page, 2 * 3600 + 35 * 60)
+    # an alert already given is not given again on a reload
+    _go(page, "02:30:00")
+    page.reload()
+    page.clock.run_for(1000)
+    assert page.locator(".pt-alert").is_hidden()
+
+
+def test_a_redo_set_has_its_own_clock(page):
+    page.click(".pt-start")
+    page.goto(ORIGIN + PAPER + "&parts=1.1.2,4.3")
+    marks = sum(
+        int(m)
+        for m in re.findall(
+            r"\((\d+)\)", " ".join(page.locator(".slot-marks").all_inner_texts())
+        )
+    )
+    assert (
+        page.locator(".pt-start").inner_text() == f"Time it: {round(marks * 1.2)} min"
+    )

@@ -382,6 +382,9 @@ def paper(
         sub=sub,
     )
     page = _linked_fonts(page)
+    if memo != "only":
+        marks = sum(rs.slot.marks for rs in rendered)
+        page = _with_timer(page, f"paper/{pid}", seed, marks, parts)
     if memo != "0":
         page = _with_self_marking(page, f"paper/{pid}", seed)
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
@@ -429,6 +432,31 @@ async def srs_simulated(
     except RouteDayError as e:
         raise HTTPException(400, str(e)) from e
     return HTMLResponse(_linked_fonts(page))
+
+
+# exam pace: 3 hours for a 150-mark paper
+SECONDS_PER_MARK = 72
+
+
+def _with_timer(page: str, doc: str, seed: int, marks: int, parts: str | None) -> str:
+    """An exam-pace clock for working the paper on screen: *marks* at
+    SECONDS_PER_MARK each, so a redo set gets the time its parts are worth.
+
+    Like self-marking, a property of the site rather than of the document: it never
+    prints, and the time is kept in the reader's browser. Ahead of self-marking in
+    the page, so the clock sits before the marks tally in the tab bar.
+    """
+    if "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
+    # parts tell a redo set's clock from the whole paper's: the two run separately
+    clock = (
+        '<link rel="stylesheet" href="/static/timer.css">'
+        f'<div class="pit-timer" data-doc="{doc}" data-seed="{seed}" '
+        f'data-parts="{parts or ""}" data-seconds="{marks * SECONDS_PER_MARK}" '
+        "hidden></div>"
+        '<script src="/static/timer.js" defer></script>'
+    )
+    return page.replace("</body>", f"{clock}</body>", 1)
 
 
 def _with_self_marking(page: str, doc: str, seed: int) -> str:
