@@ -3812,6 +3812,23 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("sign", 4, "5"),
             ),
         ),
+        # Question 8 — puppet_stage, built for it (2026-11-23): a vertical
+        # rectangle of a given area on the edge of a horizontal base; AB from the
+        # area (a show-that), AC by Pythagoras, KC by the sine rule, KÂC by the
+        # cosine rule given AB = BK. 4 of 10 engine-graded; the show-that and the
+        # substitutions are hand-marked.
+        PaperSlot(
+            "8",
+            10,
+            "a rectangle standing on a base: area, Pythagoras, sine and cosine rules",
+            problem_id="puppet_stage",
+            parts=(
+                PartPick("show", 2, "1"),
+                PartPick("diagonal", 2, "2"),
+                PartPick("base", 2, "3"),
+                PartPick("apex", 4, "4"),
+            ),
+        ),
     ),
 )
 
