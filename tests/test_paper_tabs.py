@@ -1,6 +1,7 @@
 """The paper page's notebook tabs, driven in a browser: the Memo tab opens at the
 question being worked, a memo line's number goes back to its part, and a link to a
-memo line (#m4.3) opens the memo there. Numbers only: the page is a generated paper.
+memo line (#m4.3) opens the memo there; a question shows its own memo lines under
+it. Numbers only: the page is a generated paper.
 """
 
 from __future__ import annotations
@@ -85,4 +86,30 @@ def test_a_link_to_a_memo_line_opens_the_memo_there(browser, page_file):
     page.goto(page_file + "#m6.2.2(b)")
     where = page.evaluate(WHERE, '[id="m6.2.2(b)"]')
     assert where["tab"] == "memo" and _under_the_tabs(where)
+    page.close()
+
+
+ROWS = """sel => [...document.querySelectorAll(sel + ' .memo-row')]
+  .map(r => r.querySelector('.memo-num').textContent.trim())"""
+
+
+def test_a_question_shows_its_own_memo_and_the_memo_tab_stays_whole(browser, page_file):
+    page = browser.new_page(viewport={"width": 1100, "height": 800})
+    page.goto(page_file)
+    whole = page.evaluate(ROWS, "#memo")
+    page.click('.qnav a[data-target="q4"]')
+    toggle = page.locator("#q4 .q-memo-toggle")
+    # closed until asked for: a student working the question sees no answers
+    assert toggle.inner_text() == "Show the memo for Q4"
+    assert page.locator("#q4 .q-memo").is_hidden()
+    toggle.click()
+    assert page.evaluate(ROWS, "#q4") == [n for n in whole if n.split(".")[0] == "4"]
+    # the Memo tab has every line again, in order, and Q4 still has it open after
+    page.click('.qnav a[data-target="memo"]')
+    assert page.evaluate(ROWS, "#memo") == whole
+    page.click('.qnav a[data-target="q4"]')
+    assert page.locator("#q4 .q-memo").is_visible()
+    assert toggle.inner_text() == "Hide the memo for Q4"
+    toggle.click()
+    assert page.evaluate(ROWS, "#memo") == whole
     page.close()

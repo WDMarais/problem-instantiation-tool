@@ -154,9 +154,14 @@ if (mount && parts.length) {
   // the tabs script shows one section at a time; before any mark is given, the total
   // is only shown on the memo, where it means something
   const memoSection = document.getElementById('memo');
+  // (or a question's own memo, under it on its tab)
   const memoShown = () => !document.body.classList.contains('tabbed') ||
-    memoSection.classList.contains('active');
+    memoSection.classList.contains('active') ||
+    !!document.querySelector('.qsection.active .q-memo:not([hidden])');
   new MutationObserver(sum).observe(memoSection, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('.q-memo-toggle')) setTimeout(sum);
+  });
 
   sum();
 }
