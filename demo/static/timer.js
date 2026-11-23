@@ -3,6 +3,10 @@
 // and at time up, then keeps counting into overtime: the paper still gets finished,
 // and the student sees by how much it ran over.
 //
+// Each part has a tick for "done", in whatever order the student works, and the bar
+// says how many marks are done beside how many the exam's pace would have done by
+// now: marks for time is the exam's own budget, rough for one part, fair over many.
+//
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept in this browser per paper, variant and redo set, so a reload or a closed
 // tab doesn't lose it. Nothing is sent.
@@ -15,7 +19,22 @@
   const WARN_AT = 10 * 60;
   const KEY = `timer:${mount.dataset.doc}:${mount.dataset.seed}:${mount.dataset.parts}`;
 
+  const DONE_KEY = `done:${mount.dataset.doc}:${mount.dataset.seed}:${mount.dataset.parts}`;
+  // pace is only shown once it can mean something: 10 marks' worth of time
+  const PACE_FROM = 10;
+
   const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+  // the parts that carry marks, each with its tick
+  const parts = [...document.querySelectorAll('.qsection .slot:not(.stem)')]
+    .map(slot => ({
+      slot,
+      num: slot.querySelector('.slot-num')?.textContent.trim(),
+      marks: Number(slot.querySelector('.slot-marks')?.textContent.replace(/\D/g, '') || 0),
+    }))
+    .filter(p => p.num && p.marks);
+  const totalMarks = parts.reduce((sum, p) => sum + p.marks, 0);
+  const perMark = totalMarks ? BUDGET / totalMarks : 0;
 
   // storage can be missing or throw (private windows, blocked site data); the clock
   // still runs for the visit, it just isn't remembered
@@ -31,6 +50,13 @@
 
   // { start, paused (ms or null), warned, ended }: null until started
   let state = load();
+  // { "4.3": true, ... }: the parts ticked done
+  let done = (() => {
+    try { return JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch { return {}; }
+  })();
+  function saveDone() {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch { /* not kept */ }
+  }
 
   const elapsed = () =>
     state ? Math.floor(((state.paused ?? Date.now()) - state.start) / 1000) : 0;
@@ -59,8 +85,20 @@
   const reset = el('button', {
     type: 'button', className: 'pt-btn', textContent: 'Reset', title: 'Reset the clock',
   });
-  box.append(start, face, pause, reset);
+  // "38 of 150 marks done · exam pace 45"; a phone gets "38/150 · pace 45"
+  const tally = el('span', { className: 'pt-tally' });
+  box.append(start, face, pause, reset, tally);
   nav.append(box);
+
+  for (const p of parts) {
+    p.tick = el('button', { type: 'button', className: 'pt-tick', textContent: '✓' });
+    p.tick.addEventListener('click', () => {
+      if (done[p.num]) delete done[p.num]; else done[p.num] = true;
+      saveDone();
+      draw();
+    });
+    p.slot.append(p.tick);
+  }
 
   // the alert: a bar under the tabs, and a short beep
   const bar = el('div', { className: 'pt-alert', role: 'alert', hidden: true });
@@ -97,11 +135,41 @@
     start.hidden = running;
     face.hidden = pause.hidden = reset.hidden = !running;
     box.classList.toggle('pt-paused', running && state.paused != null);
+    drawDone();
     if (!running) return;
     const left = BUDGET - elapsed();
     box.classList.toggle('pt-over', left < 0);
     face.textContent = left >= 0 ? `${hms(left)} left` : `${hms(left)} over`;
     pause.textContent = state.paused != null ? 'Resume' : 'Pause';
+  }
+
+  function drawDone() {
+    let got = 0;
+    for (const p of parts) {
+      const on = !!done[p.num];
+      if (on) got += p.marks;
+      p.tick.setAttribute('aria-pressed', String(on));
+      p.tick.title = on ? `${p.num} done (tap to undo)` : `Tick ${p.num} when it's done`;
+      p.slot.classList.toggle('pt-done', on);
+    }
+    const anyDone = Object.keys(done).length > 0;
+    tally.hidden = !state && !anyDone;
+    const due = state && elapsed() >= PACE_FROM * perMark
+      ? Math.min(totalMarks, Math.floor(elapsed() / perMark)) : null;
+    tally.replaceChildren(
+      el('span', { className: 'pt-wide', textContent: `${got} of ${totalMarks} marks done` }),
+      el('span', {
+        className: 'pt-narrow', textContent: `${got}/${totalMarks}${due == null ? ' done' : ''}`,
+      }),
+    );
+    if (due != null) {
+      tally.append(
+        el('span', { className: 'pt-wide', textContent: ` · exam pace ${due}` }),
+        el('span', { className: 'pt-narrow', textContent: ` · pace ${due}` }),
+      );
+    }
+    tally.title = 'Marks for the parts ticked done, beside the marks the exam\'s pace ' +
+      '(1.2 minutes a mark) would have done by now';
   }
 
   // the alerts fire once each, and not again on a reload
@@ -145,8 +213,12 @@
     tick();
   });
   reset.addEventListener('click', () => {
-    if (!confirm('Reset the clock to the start?')) return;
+    const ticks = Object.keys(done).length > 0;
+    if (!confirm(ticks ? 'Reset the clock, and clear your done ticks?'
+      : 'Reset the clock to the start?')) return;
     state = null;
+    done = {};
+    saveDone();
     bar.hidden = true;
     save();
     tick();

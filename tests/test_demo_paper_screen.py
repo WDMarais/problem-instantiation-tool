@@ -1,6 +1,7 @@
 """A paper worked on screen, in a browser. The exam-pace clock, under a fake clock: it
-counts down from the marks' worth of time, warns at 10 minutes
-left and at time up, runs on into overtime, pauses, and survives a reload. And light
+counts down from the marks' worth of time, counts the marks of the parts ticked done
+beside the exam's pace, warns at 10 minutes left and at time up, runs on into
+overtime, pauses, and survives a reload. And light
 or dark: it follows the system or the reader's pick, figures keep their printed
 colours, and print stays light. Numbers only: the page is a generated paper.
 Requests go to the app in-process.
@@ -95,6 +96,57 @@ def test_the_clock_counts_down_three_hours(page):
     assert _face(page) == "3:00:00 left"
     _go(page, "01:00:00")
     assert _shows(page, 2 * 3600)
+
+
+def _ticked(page, n: int) -> int:
+    """Tick the first *n* parts done; their marks."""
+    ticks = page.locator(".pt-tick")
+    marks = 0
+    for i in range(n):
+        ticks.nth(i).click()
+        slot = ticks.nth(i).locator("xpath=..")
+        marks += int(re.sub(r"\D", "", slot.locator(".slot-marks").inner_text()))
+    return marks
+
+
+def test_parts_ticked_done_count_beside_the_exam_pace(page):
+    assert page.locator(".pt-tally").is_hidden()
+    got = _ticked(page, 3)
+    assert page.locator(".pt-tally").inner_text() == f"{got} of 150 marks done"
+    page.click(".pt-start")
+    # no pace until 10 marks' worth of time (12 minutes) has gone
+    _go(page, "00:11:50")
+    assert "pace" not in page.locator(".pt-tally").inner_text()
+    _go(page, "00:48:12")
+    # an hour at 72 s a mark: 50 marks (and the display may be a second behind)
+    assert page.locator(".pt-tally").inner_text() == (
+        f"{got} of 150 marks done · exam pace 50"
+    )
+    # untick one: it comes off
+    page.locator(".pt-tick").nth(0).click()
+    assert not page.locator(".pt-tally").inner_text().startswith(f"{got} ")
+    page.locator(".pt-tick").nth(0).click()
+    # kept over a reload, cleared with the clock
+    page.reload()
+    page.clock.run_for(1000)
+    assert page.locator(".pt-tally").inner_text().startswith(f"{got} of 150")
+    page.once("dialog", lambda d: d.accept())
+    page.click(".pt-btn:text('Reset')")
+    assert page.locator(".pt-tally").is_hidden()
+    assert page.locator('.pt-tick[aria-pressed="true"]').count() == 0
+
+
+def test_a_phone_gets_the_short_count(browser):
+    context = browser.new_context(viewport={"width": 390, "height": 800})
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.clock.install()
+    page.goto(ORIGIN + PAPER)
+    got = _ticked(page, 2)
+    page.click(".pt-start")
+    _go(page, "01:00:02")
+    assert page.locator(".pt-tally").inner_text() == f"{got}/150 · pace 50"
+    context.close()
 
 
 def test_it_warns_at_ten_minutes_left_and_at_time_up_then_counts_overtime(page):
