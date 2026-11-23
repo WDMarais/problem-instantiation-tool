@@ -43,6 +43,8 @@ from content.problems.linked_series_first_term import linked_series_first_term
 from content.problems.linked_series_first_term import (
     model as linked_series_first_term_model,
 )
+from content.problems.quad_pattern_context_max import CONTEXTS as QCM_CONTEXTS
+from content.problems.quad_pattern_context_max import quad_pattern_context_max
 from content.problems.quad_pattern_from_differences import (
     model as quad_pattern_from_differences_model,
 )
@@ -1815,4 +1817,107 @@ def _arith_sigma_lower_limit_k(p: dict) -> PartText:
 ARITH_SIGMA_LOWER_LIMIT_PARTS = (
     PartSpec("diff", _arith_sigma_lower_limit_diff, default_marks=2),
     PartSpec("k", _arith_sigma_lower_limit_k, default_marks=5),
+)
+
+
+@registers(quad_pattern_context_max)
+def template_quad_pattern_context_max(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a quadratic pattern in context: the next
+    value, Tₙ shown, the maximum, a value's second time (see
+    ``content/problems/quad_pattern_context_max.py``)."""
+    ctx = QCM_CONTEXTS[params["context"]]
+    t1, t2, t3 = params["terms"]
+    table = (
+        r"\begin{array}{c|c|c|c}"
+        rf"{ctx['col']} & 1 & 2 & 3 \\ \hline {ctx['head']} & {t1} & {t2} & {t3}"
+        r"\end{array}"
+    )
+    return ProblemCard(
+        instruction=ctx["stem"],
+        display_math=table,
+        worked_steps=[],
+        subparts=compose_parts(
+            QUAD_PATTERN_CONTEXT_MAX_PARTS, quad_pattern_context_max, params, detail
+        ),
+    )
+
+
+def _qcm_term(p: dict, n: int) -> int:
+    return p["a"] * n * n + p["b"] * n + p["c"]
+
+
+def _qcm_times(coef: int) -> str:
+    """A coefficient before a bracket: ``-`` for −1, ``-2`` for −2."""
+    return {1: "", -1: "-"}.get(coef, str(coef))
+
+
+def _quad_pattern_context_max_next(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    upto = [_qcm_term(p, n) for n in range(1, p["p"] + 1)]
+    diffs = [b - a for a, b in zip(upto, upto[1:])]
+    at = ctx["at"].format(n=p["p"])
+    return PartText(
+        f"Calculate {ctx['noun']} {at}.",
+        [
+            r"T:\ " + r";\ ".join(str(v) for v in upto),
+            r"\Delta:\ "
+            + r";\ ".join(str(d) for d in diffs)
+            + rf"\qquad \Delta^{{2}} = {2 * p['a']}",
+            rf"T_{{{p['p']}}} = {p['next']}",
+        ],
+    )
+
+
+def _quad_pattern_context_max_general(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    a, b, c = p["a"], p["b"], p["c"]
+    t1, t2, _ = p["terms"]
+    formula = _quad_formula_latex(a, b, c)
+    at = ctx["at"].format(n="$n$")
+    return PartText(
+        f"Show that {ctx['noun']} {at} is $T_n = {formula}$.",
+        [
+            rf"2a = {2 * a} \;\Rightarrow\; a = {a}",
+            rf"3({a}) + b = {t2 - t1} \;\Rightarrow\; b = {b}",
+            rf"{a} + {b} + c = {t1} \;\Rightarrow\; c = {c}",
+            rf"T_n = {formula}",
+        ],
+    )
+
+
+def _quad_pattern_context_max_max(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    a, b, c, v = p["a"], p["b"], p["c"], p["n_max"]
+    sign = "+" if c >= 0 else "-"
+    return PartText(
+        f"Calculate {ctx['max']}.",
+        [
+            rf"n = -\dfrac{{b}}{{2a}} = -\dfrac{{{b}}}{{2({a})}} = {v}",
+            rf"T_{{{v}}} = {_qcm_times(a)}({v})^{{2}} + {b}({v}) {sign} {abs(c)}",
+            rf"= {p['max']}" + rf"\text{{{ctx['unit']}}}",
+        ],
+    )
+
+
+def _quad_pattern_context_max_again(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    i, v = p["i"], p["n_max"]
+    value = p["terms"][i - 1]
+    return PartText(
+        ctx["again"].format(value=value),
+        [
+            rf"T_{{{i}}} = {value}:\quad \dfrac{{n + {i}}}{{2}} = {v}",
+            rf"n + {i} = {2 * v}",
+            rf"n = {p['again']}",
+        ],
+    )
+
+
+QUAD_PATTERN_CONTEXT_MAX_PARTS = (
+    PartSpec("next", _quad_pattern_context_max_next, default_marks=2),
+    PartSpec("general", _quad_pattern_context_max_general, default_marks=3),
+    PartSpec("max", _quad_pattern_context_max_max, default_marks=3),
+    PartSpec("again", _quad_pattern_context_max_again, default_marks=2),
 )

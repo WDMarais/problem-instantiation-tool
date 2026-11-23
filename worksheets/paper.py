@@ -2696,6 +2696,21 @@ _NOV2025_P1 = PaperSpec(
                 PartPick("k", 5, "2"),
             ),
         ),
+        # Question 3 whole — quad_pattern_context_max, built for it: a quadratic
+        # pattern in context, drawn from its turning step. 3.2 is a show-that
+        # (hand-marked); the n = −b/2a and symmetry set-ups are hand marks.
+        PaperSlot(
+            "3",
+            10,
+            "quadratic pattern in context — next value, Tₙ, the maximum, a value again",
+            problem_id="quad_pattern_context_max",
+            parts=(
+                PartPick("next", 2, "1"),
+                PartPick("general", 3, "2"),
+                PartPick("max", 3, "3"),
+                PartPick("again", 2, "4"),
+            ),
+        ),
         # Question 6 whole — hyperbola_from_line_meetings, built for it: g through
         # the foot of f's vertical asymptote, f from where g meets it. −p, a and q
         # are engine-graded; q = h + c, f in c, the x_f substitution and the
