@@ -24,6 +24,7 @@ Graph encoding format (as stored in params["graph"] by trig_graph_properties.py)
         ],
         "x_domain_deg": [x_min, x_max],
         "k_line": float,    # optional horizontal line (for solve problems)
+        "x_step_deg": float,  # optional x tick step, past the snapped default
     }
 
 Optional overlays (passed to render_trig_graph):
@@ -154,12 +155,14 @@ def trig_scene(
     pad = span * 0.18
     y_max, y_min = max(y_extremes) + pad, min(y_extremes) - pad
 
-    # ── x ticks: quarter-period, snapped to a nice degree step ──
+    # ── x ticks: quarter-period, snapped to a nice degree step (or as given) ──
     x_step = float(curves[0]["period_deg"]) / 4.0
     for nice in (15, 30, 45, 90, 180):
         if abs(nice - x_step) < x_step * 0.6:
             x_step = float(nice)
             break
+    if "x_step_deg" in graph:
+        x_step = float(graph["x_step_deg"])
     x_ticks = []
     t = math.ceil(x_min / x_step - 1e-9) * x_step
     while t <= x_max + 1e-9:
