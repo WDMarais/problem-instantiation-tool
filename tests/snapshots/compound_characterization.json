@@ -17453,6 +17453,3248 @@
     ]
    }
   },
+  "arith_sigma_lower_limit": {
+   "0": {
+    "canonicals": [
+     "9",
+     "128 - k",
+     "1146",
+     "34"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{127} (9p + 3) = 68\\,385",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{7}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 9",
+        "T_{8} - T_{7} = 1 \\times 9 = 9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 128 - k",
+        "T_{1} = 9 k + 3,\\quad T_{n} = 9(127) + 3 = 1146",
+        "68\\,385 = \\dfrac{128 - k}{2}\\left[9 k + 3 + 1146\\right]",
+        "136\\,770 = (128 - k)(9 k + 1149)",
+        "3 k^{2} - k - 3434 = 0",
+        "\\left(k - 34\\right) \\left(3 k + 101\\right) = 0",
+        "k = 34 \\ \\text{or}\\ k = - \\frac{101}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{127} (9p + 3) = 68\\,385",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{7}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{8} - T_{7} = 1 \\times 9 = 9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 34 \\ \\text{or}\\ k = - \\frac{101}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 68385,
+     "alpha": 9,
+     "beta": 3,
+     "diff": 9,
+     "i": 7,
+     "j": 8,
+     "k": 34,
+     "last": 1146,
+     "n_terms": "128 - k",
+     "other": "-101/3",
+     "upper": 127
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "20",
+     "139 - k",
+     "561",
+     "31"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{138} (4p + 9) = 37\\,476",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{7}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 4",
+        "T_{7} - T_{2} = 5 \\times 4 = 20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 139 - k",
+        "T_{1} = 4 k + 9,\\quad T_{n} = 4(138) + 9 = 561",
+        "37\\,476 = \\dfrac{139 - k}{2}\\left[4 k + 9 + 561\\right]",
+        "74\\,952 = (139 - k)(4 k + 570)",
+        "2 k^{2} + 7 k - 2139 = 0",
+        "\\left(k - 31\\right) \\left(2 k + 69\\right) = 0",
+        "k = 31 \\ \\text{or}\\ k = - \\frac{69}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{138} (4p + 9) = 37\\,476",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{7}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{7} - T_{2} = 5 \\times 4 = 20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 31 \\ \\text{or}\\ k = - \\frac{69}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 37476,
+     "alpha": 4,
+     "beta": 9,
+     "diff": 20,
+     "i": 2,
+     "j": 7,
+     "k": 31,
+     "last": 561,
+     "n_terms": "139 - k",
+     "other": "-69/2",
+     "upper": 138
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "70",
+     "85 - k",
+     "580",
+     "2"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{84} (7p - 8) = 24\\,319",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{8}$ and $T_{18}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 7",
+        "T_{18} - T_{8} = 10 \\times 7 = 70"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 85 - k",
+        "T_{1} = 7 k - 8,\\quad T_{n} = 7(84) - 8 = 580",
+        "24\\,319 = \\dfrac{85 - k}{2}\\left[7 k - 8 + 580\\right]",
+        "48\\,638 = (85 - k)(7 k + 572)",
+        "7 k^{2} - 23 k + 18 = 0",
+        "\\left(k - 2\\right) \\left(7 k - 9\\right) = 0",
+        "k = 2 \\ \\text{or}\\ k = \\frac{9}{7}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{84} (7p - 8) = 24\\,319",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{8}$ and $T_{18}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{18} - T_{8} = 10 \\times 7 = 70"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 2 \\ \\text{or}\\ k = \\frac{9}{7}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 24319,
+     "alpha": 7,
+     "beta": -8,
+     "diff": 70,
+     "i": 8,
+     "j": 18,
+     "k": 2,
+     "last": 580,
+     "n_terms": "85 - k",
+     "other": "9/7",
+     "upper": 84
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "48",
+     "140 - k",
+     "842",
+     "66"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{139} (6p + 8) = 46\\,102",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{8}$ and $T_{16}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 6",
+        "T_{16} - T_{8} = 8 \\times 6 = 48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 140 - k",
+        "T_{1} = 6 k + 8,\\quad T_{n} = 6(139) + 8 = 842",
+        "46\\,102 = \\dfrac{140 - k}{2}\\left[6 k + 8 + 842\\right]",
+        "92\\,204 = (140 - k)(6 k + 850)",
+        "3 k^{2} + 5 k - 13398 = 0",
+        "\\left(k - 66\\right) \\left(3 k + 203\\right) = 0",
+        "k = 66 \\ \\text{or}\\ k = - \\frac{203}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{139} (6p + 8) = 46\\,102",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{8}$ and $T_{16}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{16} - T_{8} = 8 \\times 6 = 48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 66 \\ \\text{or}\\ k = - \\frac{203}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 46102,
+     "alpha": 6,
+     "beta": 8,
+     "diff": 48,
+     "i": 8,
+     "j": 16,
+     "k": 66,
+     "last": 842,
+     "n_terms": "140 - k",
+     "other": "-203/3",
+     "upper": 139
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "66",
+     "115 - k",
+     "683",
+     "45"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{114} (6p - 1) = 33\\,320",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{20}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 6",
+        "T_{20} - T_{9} = 11 \\times 6 = 66"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 115 - k",
+        "T_{1} = 6 k - 1,\\quad T_{n} = 6(114) - 1 = 683",
+        "33\\,320 = \\dfrac{115 - k}{2}\\left[6 k - 1 + 683\\right]",
+        "66\\,640 = (115 - k)(6 k + 682)",
+        "3 k^{2} - 4 k - 5895 = 0",
+        "\\left(k - 45\\right) \\left(3 k + 131\\right) = 0",
+        "k = 45 \\ \\text{or}\\ k = - \\frac{131}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{114} (6p - 1) = 33\\,320",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{20}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{20} - T_{9} = 11 \\times 6 = 66"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 45 \\ \\text{or}\\ k = - \\frac{131}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 33320,
+     "alpha": 6,
+     "beta": -1,
+     "diff": 66,
+     "i": 9,
+     "j": 20,
+     "k": 45,
+     "last": 683,
+     "n_terms": "115 - k",
+     "other": "-131/3",
+     "upper": 114
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "32",
+     "116 - k",
+     "918",
+     "83"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{115} (8p - 2) = 26\\,070",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{3}$ and $T_{7}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 8",
+        "T_{7} - T_{3} = 4 \\times 8 = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 116 - k",
+        "T_{1} = 8 k - 2,\\quad T_{n} = 8(115) - 2 = 918",
+        "26\\,070 = \\dfrac{116 - k}{2}\\left[8 k - 2 + 918\\right]",
+        "52\\,140 = (116 - k)(8 k + 916)",
+        "2 k^{2} - 3 k - 13529 = 0",
+        "\\left(k - 83\\right) \\left(2 k + 163\\right) = 0",
+        "k = 83 \\ \\text{or}\\ k = - \\frac{163}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{115} (8p - 2) = 26\\,070",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{3}$ and $T_{7}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{7} - T_{3} = 4 \\times 8 = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 83 \\ \\text{or}\\ k = - \\frac{163}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 26070,
+     "alpha": 8,
+     "beta": -2,
+     "diff": 32,
+     "i": 3,
+     "j": 7,
+     "k": 83,
+     "last": 918,
+     "n_terms": "116 - k",
+     "other": "-163/2",
+     "upper": 115
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "15",
+     "151 - k",
+     "457",
+     "66"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{150} (3p + 7) = 28\\,135",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{4}$ and $T_{9}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 3",
+        "T_{9} - T_{4} = 5 \\times 3 = 15"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 151 - k",
+        "T_{1} = 3 k + 7,\\quad T_{n} = 3(150) + 7 = 457",
+        "28\\,135 = \\dfrac{151 - k}{2}\\left[3 k + 7 + 457\\right]",
+        "56\\,270 = (151 - k)(3 k + 464)",
+        "3 k^{2} + 11 k - 13794 = 0",
+        "\\left(k - 66\\right) \\left(3 k + 209\\right) = 0",
+        "k = 66 \\ \\text{or}\\ k = - \\frac{209}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{150} (3p + 7) = 28\\,135",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{4}$ and $T_{9}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{9} - T_{4} = 5 \\times 3 = 15"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 66 \\ \\text{or}\\ k = - \\frac{209}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 28135,
+     "alpha": 3,
+     "beta": 7,
+     "diff": 15,
+     "i": 4,
+     "j": 9,
+     "k": 66,
+     "last": 457,
+     "n_terms": "151 - k",
+     "other": "-209/3",
+     "upper": 150
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "12",
+     "97 - k",
+     "375",
+     "31"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{96} (4p - 9) = 16\\,170",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{1}$ and $T_{4}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 4",
+        "T_{4} - T_{1} = 3 \\times 4 = 12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 97 - k",
+        "T_{1} = 4 k - 9,\\quad T_{n} = 4(96) - 9 = 375",
+        "16\\,170 = \\dfrac{97 - k}{2}\\left[4 k - 9 + 375\\right]",
+        "32\\,340 = (97 - k)(4 k + 366)",
+        "2 k^{2} - 11 k - 1581 = 0",
+        "\\left(k - 31\\right) \\left(2 k + 51\\right) = 0",
+        "k = 31 \\ \\text{or}\\ k = - \\frac{51}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{96} (4p - 9) = 16\\,170",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{1}$ and $T_{4}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{4} - T_{1} = 3 \\times 4 = 12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 31 \\ \\text{or}\\ k = - \\frac{51}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 16170,
+     "alpha": 4,
+     "beta": -9,
+     "diff": 12,
+     "i": 1,
+     "j": 4,
+     "k": 31,
+     "last": 375,
+     "n_terms": "97 - k",
+     "other": "-51/2",
+     "upper": 96
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "35",
+     "92 - k",
+     "461",
+     "30"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{91} (5p + 6) = 19\\,127",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{12}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 5",
+        "T_{12} - T_{5} = 7 \\times 5 = 35"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 92 - k",
+        "T_{1} = 5 k + 6,\\quad T_{n} = 5(91) + 6 = 461",
+        "19\\,127 = \\dfrac{92 - k}{2}\\left[5 k + 6 + 461\\right]",
+        "38\\,254 = (92 - k)(5 k + 467)",
+        "5 k^{2} + 7 k - 4710 = 0",
+        "\\left(k - 30\\right) \\left(5 k + 157\\right) = 0",
+        "k = 30 \\ \\text{or}\\ k = - \\frac{157}{5}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{91} (5p + 6) = 19\\,127",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{12}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{12} - T_{5} = 7 \\times 5 = 35"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 30 \\ \\text{or}\\ k = - \\frac{157}{5}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 19127,
+     "alpha": 5,
+     "beta": 6,
+     "diff": 35,
+     "i": 5,
+     "j": 12,
+     "k": 30,
+     "last": 461,
+     "n_terms": "92 - k",
+     "other": "-157/5",
+     "upper": 91
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "42",
+     "134 - k",
+     "935",
+     "38"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{133} (7p + 4) = 57\\,840",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{11}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 7",
+        "T_{11} - T_{5} = 6 \\times 7 = 42"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 134 - k",
+        "T_{1} = 7 k + 4,\\quad T_{n} = 7(133) + 4 = 935",
+        "57\\,840 = \\dfrac{134 - k}{2}\\left[7 k + 4 + 935\\right]",
+        "115\\,680 = (134 - k)(7 k + 939)",
+        "7 k^{2} + k - 10146 = 0",
+        "\\left(k - 38\\right) \\left(7 k + 267\\right) = 0",
+        "k = 38 \\ \\text{or}\\ k = - \\frac{267}{7}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{133} (7p + 4) = 57\\,840",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{11}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{11} - T_{5} = 6 \\times 7 = 42"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 38 \\ \\text{or}\\ k = - \\frac{267}{7}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 57840,
+     "alpha": 7,
+     "beta": 4,
+     "diff": 42,
+     "i": 5,
+     "j": 11,
+     "k": 38,
+     "last": 935,
+     "n_terms": "134 - k",
+     "other": "-267/7",
+     "upper": 133
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "32",
+     "73 - k",
+     "581",
+     "63"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{72} (8p + 5) = 5\\,450",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{4}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 8",
+        "T_{8} - T_{4} = 4 \\times 8 = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 73 - k",
+        "T_{1} = 8 k + 5,\\quad T_{n} = 8(72) + 5 = 581",
+        "5\\,450 = \\dfrac{73 - k}{2}\\left[8 k + 5 + 581\\right]",
+        "10\\,900 = (73 - k)(8 k + 586)",
+        "4 k^{2} + k - 15939 = 0",
+        "\\left(k - 63\\right) \\left(4 k + 253\\right) = 0",
+        "k = 63 \\ \\text{or}\\ k = - \\frac{253}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{72} (8p + 5) = 5\\,450",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{4}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{8} - T_{4} = 4 \\times 8 = 32"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 63 \\ \\text{or}\\ k = - \\frac{253}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 5450,
+     "alpha": 8,
+     "beta": 5,
+     "diff": 32,
+     "i": 4,
+     "j": 8,
+     "k": 63,
+     "last": 581,
+     "n_terms": "73 - k",
+     "other": "-253/4",
+     "upper": 72
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "36",
+     "46 - k",
+     "412",
+     "26"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{45} (9p + 7) = 6\\,530",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 9",
+        "T_{13} - T_{9} = 4 \\times 9 = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 46 - k",
+        "T_{1} = 9 k + 7,\\quad T_{n} = 9(45) + 7 = 412",
+        "6\\,530 = \\dfrac{46 - k}{2}\\left[9 k + 7 + 412\\right]",
+        "13\\,060 = (46 - k)(9 k + 419)",
+        "9 k^{2} + 5 k - 6214 = 0",
+        "\\left(k - 26\\right) \\left(9 k + 239\\right) = 0",
+        "k = 26 \\ \\text{or}\\ k = - \\frac{239}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{45} (9p + 7) = 6\\,530",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{13} - T_{9} = 4 \\times 9 = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 26 \\ \\text{or}\\ k = - \\frac{239}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 6530,
+     "alpha": 9,
+     "beta": 7,
+     "diff": 36,
+     "i": 9,
+     "j": 13,
+     "k": 26,
+     "last": 412,
+     "n_terms": "46 - k",
+     "other": "-239/9",
+     "upper": 45
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "54",
+     "42 - k",
+     "361",
+     "11"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{41} (9p - 8) = 7\\,006",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 9",
+        "T_{8} - T_{2} = 6 \\times 9 = 54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 42 - k",
+        "T_{1} = 9 k - 8,\\quad T_{n} = 9(41) - 8 = 361",
+        "7\\,006 = \\dfrac{42 - k}{2}\\left[9 k - 8 + 361\\right]",
+        "14\\,012 = (42 - k)(9 k + 353)",
+        "9 k^{2} - 25 k - 814 = 0",
+        "\\left(k - 11\\right) \\left(9 k + 74\\right) = 0",
+        "k = 11 \\ \\text{or}\\ k = - \\frac{74}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{41} (9p - 8) = 7\\,006",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{8} - T_{2} = 6 \\times 9 = 54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 11 \\ \\text{or}\\ k = - \\frac{74}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 7006,
+     "alpha": 9,
+     "beta": -8,
+     "diff": 54,
+     "i": 2,
+     "j": 8,
+     "k": 11,
+     "last": 361,
+     "n_terms": "42 - k",
+     "other": "-74/9",
+     "upper": 41
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "48",
+     "64 - k",
+     "499",
+     "37"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{63} (8p - 5) = 10\\,665",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 8",
+        "T_{8} - T_{2} = 6 \\times 8 = 48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 64 - k",
+        "T_{1} = 8 k - 5,\\quad T_{n} = 8(63) - 5 = 499",
+        "10\\,665 = \\dfrac{64 - k}{2}\\left[8 k - 5 + 499\\right]",
+        "21\\,330 = (64 - k)(8 k + 494)",
+        "4 k^{2} - 9 k - 5143 = 0",
+        "\\left(k - 37\\right) \\left(4 k + 139\\right) = 0",
+        "k = 37 \\ \\text{or}\\ k = - \\frac{139}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{63} (8p - 5) = 10\\,665",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{8}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{8} - T_{2} = 6 \\times 8 = 48"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 37 \\ \\text{or}\\ k = - \\frac{139}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 10665,
+     "alpha": 8,
+     "beta": -5,
+     "diff": 48,
+     "i": 2,
+     "j": 8,
+     "k": 37,
+     "last": 499,
+     "n_terms": "64 - k",
+     "other": "-139/4",
+     "upper": 63
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "27",
+     "134 - k",
+     "1203",
+     "65"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{133} (9p + 6) = 61\\,893",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{12}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 9",
+        "T_{12} - T_{9} = 3 \\times 9 = 27"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 134 - k",
+        "T_{1} = 9 k + 6,\\quad T_{n} = 9(133) + 6 = 1203",
+        "61\\,893 = \\dfrac{134 - k}{2}\\left[9 k + 6 + 1203\\right]",
+        "123\\,786 = (134 - k)(9 k + 1209)",
+        "3 k^{2} + k - 12740 = 0",
+        "\\left(k - 65\\right) \\left(3 k + 196\\right) = 0",
+        "k = 65 \\ \\text{or}\\ k = - \\frac{196}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{133} (9p + 6) = 61\\,893",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{12}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{12} - T_{9} = 3 \\times 9 = 27"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 65 \\ \\text{or}\\ k = - \\frac{196}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 61893,
+     "alpha": 9,
+     "beta": 6,
+     "diff": 27,
+     "i": 9,
+     "j": 12,
+     "k": 65,
+     "last": 1203,
+     "n_terms": "134 - k",
+     "other": "-196/3",
+     "upper": 133
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "36",
+     "54 - k",
+     "164",
+     "23"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{53} (3p + 5) = 3\\,689",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{14}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 3",
+        "T_{14} - T_{2} = 12 \\times 3 = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 54 - k",
+        "T_{1} = 3 k + 5,\\quad T_{n} = 3(53) + 5 = 164",
+        "3\\,689 = \\dfrac{54 - k}{2}\\left[3 k + 5 + 164\\right]",
+        "7\\,378 = (54 - k)(3 k + 169)",
+        "3 k^{2} + 7 k - 1748 = 0",
+        "\\left(k - 23\\right) \\left(3 k + 76\\right) = 0",
+        "k = 23 \\ \\text{or}\\ k = - \\frac{76}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{53} (3p + 5) = 3\\,689",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{14}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{14} - T_{2} = 12 \\times 3 = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 23 \\ \\text{or}\\ k = - \\frac{76}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 3689,
+     "alpha": 3,
+     "beta": 5,
+     "diff": 36,
+     "i": 2,
+     "j": 14,
+     "k": 23,
+     "last": 164,
+     "n_terms": "54 - k",
+     "other": "-76/3",
+     "upper": 53
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "45",
+     "33 - k",
+     "281",
+     "14"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{32} (9p - 7) = 3\\,800",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{10}$ and $T_{15}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 9",
+        "T_{15} - T_{10} = 5 \\times 9 = 45"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 33 - k",
+        "T_{1} = 9 k - 7,\\quad T_{n} = 9(32) - 7 = 281",
+        "3\\,800 = \\dfrac{33 - k}{2}\\left[9 k - 7 + 281\\right]",
+        "7\\,600 = (33 - k)(9 k + 274)",
+        "9 k^{2} - 23 k - 1442 = 0",
+        "\\left(k - 14\\right) \\left(9 k + 103\\right) = 0",
+        "k = 14 \\ \\text{or}\\ k = - \\frac{103}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{32} (9p - 7) = 3\\,800",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{10}$ and $T_{15}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{15} - T_{10} = 5 \\times 9 = 45"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 14 \\ \\text{or}\\ k = - \\frac{103}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 3800,
+     "alpha": 9,
+     "beta": -7,
+     "diff": 45,
+     "i": 10,
+     "j": 15,
+     "k": 14,
+     "last": 281,
+     "n_terms": "33 - k",
+     "other": "-103/9",
+     "upper": 32
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "24",
+     "138 - k",
+     "1099",
+     "28"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{137} (8p + 3) = 72\\,930",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{10}$ and $T_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 8",
+        "T_{13} - T_{10} = 3 \\times 8 = 24"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 138 - k",
+        "T_{1} = 8 k + 3,\\quad T_{n} = 8(137) + 3 = 1099",
+        "72\\,930 = \\dfrac{138 - k}{2}\\left[8 k + 3 + 1099\\right]",
+        "145\\,860 = (138 - k)(8 k + 1102)",
+        "4 k^{2} - k - 3108 = 0",
+        "\\left(k - 28\\right) \\left(4 k + 111\\right) = 0",
+        "k = 28 \\ \\text{or}\\ k = - \\frac{111}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{137} (8p + 3) = 72\\,930",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{10}$ and $T_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{13} - T_{10} = 3 \\times 8 = 24"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 28 \\ \\text{or}\\ k = - \\frac{111}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 72930,
+     "alpha": 8,
+     "beta": 3,
+     "diff": 24,
+     "i": 10,
+     "j": 13,
+     "k": 28,
+     "last": 1099,
+     "n_terms": "138 - k",
+     "other": "-111/4",
+     "upper": 137
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "8",
+     "36 - k",
+     "286",
+     "10"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{35} (8p + 6) = 4\\,836",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{6}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 8",
+        "T_{6} - T_{5} = 1 \\times 8 = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 36 - k",
+        "T_{1} = 8 k + 6,\\quad T_{n} = 8(35) + 6 = 286",
+        "4\\,836 = \\dfrac{36 - k}{2}\\left[8 k + 6 + 286\\right]",
+        "9\\,672 = (36 - k)(8 k + 292)",
+        "2 k^{2} + k - 210 = 0",
+        "\\left(k - 10\\right) \\left(2 k + 21\\right) = 0",
+        "k = 10 \\ \\text{or}\\ k = - \\frac{21}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{35} (8p + 6) = 4\\,836",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{6}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{6} - T_{5} = 1 \\times 8 = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 10 \\ \\text{or}\\ k = - \\frac{21}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 4836,
+     "alpha": 8,
+     "beta": 6,
+     "diff": 8,
+     "i": 5,
+     "j": 6,
+     "k": 10,
+     "last": 286,
+     "n_terms": "36 - k",
+     "other": "-21/2",
+     "upper": 35
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "56",
+     "115 - k",
+     "909",
+     "77"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{114} (8p - 3) = 28\\,918",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{4}$ and $T_{11}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 8",
+        "T_{11} - T_{4} = 7 \\times 8 = 56"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 115 - k",
+        "T_{1} = 8 k - 3,\\quad T_{n} = 8(114) - 3 = 909",
+        "28\\,918 = \\dfrac{115 - k}{2}\\left[8 k - 3 + 909\\right]",
+        "57\\,836 = (115 - k)(8 k + 906)",
+        "4 k^{2} - 7 k - 23177 = 0",
+        "\\left(k - 77\\right) \\left(4 k + 301\\right) = 0",
+        "k = 77 \\ \\text{or}\\ k = - \\frac{301}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{114} (8p - 3) = 28\\,918",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{4}$ and $T_{11}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{11} - T_{4} = 7 \\times 8 = 56"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 77 \\ \\text{or}\\ k = - \\frac{301}{4}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 28918,
+     "alpha": 8,
+     "beta": -3,
+     "diff": 56,
+     "i": 4,
+     "j": 11,
+     "k": 77,
+     "last": 909,
+     "n_terms": "115 - k",
+     "other": "-301/4",
+     "upper": 114
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "40",
+     "120 - k",
+     "958",
+     "26"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{119} (8p + 6) = 55\\,084",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{10}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 8",
+        "T_{10} - T_{5} = 5 \\times 8 = 40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 120 - k",
+        "T_{1} = 8 k + 6,\\quad T_{n} = 8(119) + 6 = 958",
+        "55\\,084 = \\dfrac{120 - k}{2}\\left[8 k + 6 + 958\\right]",
+        "110\\,168 = (120 - k)(8 k + 964)",
+        "2 k^{2} + k - 1378 = 0",
+        "\\left(k - 26\\right) \\left(2 k + 53\\right) = 0",
+        "k = 26 \\ \\text{or}\\ k = - \\frac{53}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{119} (8p + 6) = 55\\,084",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{10}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{10} - T_{5} = 5 \\times 8 = 40"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 26 \\ \\text{or}\\ k = - \\frac{53}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 55084,
+     "alpha": 8,
+     "beta": 6,
+     "diff": 40,
+     "i": 5,
+     "j": 10,
+     "k": 26,
+     "last": 958,
+     "n_terms": "120 - k",
+     "other": "-53/2",
+     "upper": 119
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "36",
+     "100 - k",
+     "292",
+     "23"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{99} (3p - 5) = 13\\,706",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{10}$ and $T_{22}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 3",
+        "T_{22} - T_{10} = 12 \\times 3 = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 100 - k",
+        "T_{1} = 3 k - 5,\\quad T_{n} = 3(99) - 5 = 292",
+        "13\\,706 = \\dfrac{100 - k}{2}\\left[3 k - 5 + 292\\right]",
+        "27\\,412 = (100 - k)(3 k + 287)",
+        "3 k^{2} - 13 k - 1288 = 0",
+        "\\left(k - 23\\right) \\left(3 k + 56\\right) = 0",
+        "k = 23 \\ \\text{or}\\ k = - \\frac{56}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{99} (3p - 5) = 13\\,706",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{10}$ and $T_{22}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{22} - T_{10} = 12 \\times 3 = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 23 \\ \\text{or}\\ k = - \\frac{56}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 13706,
+     "alpha": 3,
+     "beta": -5,
+     "diff": 36,
+     "i": 10,
+     "j": 22,
+     "k": 23,
+     "last": 292,
+     "n_terms": "100 - k",
+     "other": "-56/3",
+     "upper": 99
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "21",
+     "149 - k",
+     "451",
+     "107"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{148} (3p + 7) = 16\\,359",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{6}$ and $T_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 3",
+        "T_{13} - T_{6} = 7 \\times 3 = 21"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 149 - k",
+        "T_{1} = 3 k + 7,\\quad T_{n} = 3(148) + 7 = 451",
+        "16\\,359 = \\dfrac{149 - k}{2}\\left[3 k + 7 + 451\\right]",
+        "32\\,718 = (149 - k)(3 k + 458)",
+        "3 k^{2} + 11 k - 35524 = 0",
+        "\\left(k - 107\\right) \\left(3 k + 332\\right) = 0",
+        "k = 107 \\ \\text{or}\\ k = - \\frac{332}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{148} (3p + 7) = 16\\,359",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{6}$ and $T_{13}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{13} - T_{6} = 7 \\times 3 = 21"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 107 \\ \\text{or}\\ k = - \\frac{332}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 16359,
+     "alpha": 3,
+     "beta": 7,
+     "diff": 21,
+     "i": 6,
+     "j": 13,
+     "k": 107,
+     "last": 451,
+     "n_terms": "149 - k",
+     "other": "-332/3",
+     "upper": 148
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "24",
+     "100 - k",
+     "405",
+     "78"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{99} (4p + 9) = 7\\,986",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{3}$ and $T_{9}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 4",
+        "T_{9} - T_{3} = 6 \\times 4 = 24"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 100 - k",
+        "T_{1} = 4 k + 9,\\quad T_{n} = 4(99) + 9 = 405",
+        "7\\,986 = \\dfrac{100 - k}{2}\\left[4 k + 9 + 405\\right]",
+        "15\\,972 = (100 - k)(4 k + 414)",
+        "2 k^{2} + 7 k - 12714 = 0",
+        "\\left(k - 78\\right) \\left(2 k + 163\\right) = 0",
+        "k = 78 \\ \\text{or}\\ k = - \\frac{163}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{99} (4p + 9) = 7\\,986",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{3}$ and $T_{9}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{9} - T_{3} = 6 \\times 4 = 24"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 78 \\ \\text{or}\\ k = - \\frac{163}{2}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 7986,
+     "alpha": 4,
+     "beta": 9,
+     "diff": 24,
+     "i": 3,
+     "j": 9,
+     "k": 78,
+     "last": 405,
+     "n_terms": "100 - k",
+     "other": "-163/2",
+     "upper": 99
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "6",
+     "42 - k",
+     "241",
+     "26"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{41} (6p - 5) = 3\\,136",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{3}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 6",
+        "T_{3} - T_{2} = 1 \\times 6 = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 42 - k",
+        "T_{1} = 6 k - 5,\\quad T_{n} = 6(41) - 5 = 241",
+        "3\\,136 = \\dfrac{42 - k}{2}\\left[6 k - 5 + 241\\right]",
+        "6\\,272 = (42 - k)(6 k + 236)",
+        "3 k^{2} - 8 k - 1820 = 0",
+        "\\left(k - 26\\right) \\left(3 k + 70\\right) = 0",
+        "k = 26 \\ \\text{or}\\ k = - \\frac{70}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{41} (6p - 5) = 3\\,136",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{2}$ and $T_{3}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{3} - T_{2} = 1 \\times 6 = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 26 \\ \\text{or}\\ k = - \\frac{70}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 3136,
+     "alpha": 6,
+     "beta": -5,
+     "diff": 6,
+     "i": 2,
+     "j": 3,
+     "k": 26,
+     "last": 241,
+     "n_terms": "42 - k",
+     "other": "-70/3",
+     "upper": 41
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "84",
+     "125 - k",
+     "867",
+     "95"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{124} (7p - 1) = 22\\,965",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{6}$ and $T_{18}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 7",
+        "T_{18} - T_{6} = 12 \\times 7 = 84"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 125 - k",
+        "T_{1} = 7 k - 1,\\quad T_{n} = 7(124) - 1 = 867",
+        "22\\,965 = \\dfrac{125 - k}{2}\\left[7 k - 1 + 867\\right]",
+        "45\\,930 = (125 - k)(7 k + 866)",
+        "7 k^{2} - 9 k - 62320 = 0",
+        "\\left(k - 95\\right) \\left(7 k + 656\\right) = 0",
+        "k = 95 \\ \\text{or}\\ k = - \\frac{656}{7}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{124} (7p - 1) = 22\\,965",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{6}$ and $T_{18}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{18} - T_{6} = 12 \\times 7 = 84"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 95 \\ \\text{or}\\ k = - \\frac{656}{7}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 22965,
+     "alpha": 7,
+     "beta": -1,
+     "diff": 84,
+     "i": 6,
+     "j": 18,
+     "k": 95,
+     "last": 867,
+     "n_terms": "125 - k",
+     "other": "-656/7",
+     "upper": 124
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "9",
+     "93 - k",
+     "821",
+     "1"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{92} (9p - 7) = 37\\,858",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{6}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 9",
+        "T_{6} - T_{5} = 1 \\times 9 = 9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 93 - k",
+        "T_{1} = 9 k - 7,\\quad T_{n} = 9(92) - 7 = 821",
+        "37\\,858 = \\dfrac{93 - k}{2}\\left[9 k - 7 + 821\\right]",
+        "75\\,716 = (93 - k)(9 k + 814)",
+        "9 k^{2} - 23 k + 14 = 0",
+        "\\left(k - 1\\right) \\left(9 k - 14\\right) = 0",
+        "k = 1 \\ \\text{or}\\ k = \\frac{14}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{92} (9p - 7) = 37\\,858",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{5}$ and $T_{6}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{6} - T_{5} = 1 \\times 9 = 9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 1 \\ \\text{or}\\ k = \\frac{14}{9}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 37858,
+     "alpha": 9,
+     "beta": -7,
+     "diff": 9,
+     "i": 5,
+     "j": 6,
+     "k": 1,
+     "last": 821,
+     "n_terms": "93 - k",
+     "other": "14/9",
+     "upper": 92
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "12",
+     "40 - k",
+     "226",
+     "12"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{39} (6p - 8) = 4\\,060",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{11}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 6",
+        "T_{11} - T_{9} = 2 \\times 6 = 12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 40 - k",
+        "T_{1} = 6 k - 8,\\quad T_{n} = 6(39) - 8 = 226",
+        "4\\,060 = \\dfrac{40 - k}{2}\\left[6 k - 8 + 226\\right]",
+        "8\\,120 = (40 - k)(6 k + 218)",
+        "3 k^{2} - 11 k - 300 = 0",
+        "\\left(k - 12\\right) \\left(3 k + 25\\right) = 0",
+        "k = 12 \\ \\text{or}\\ k = - \\frac{25}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{39} (6p - 8) = 4\\,060",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{9}$ and $T_{11}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{11} - T_{9} = 2 \\times 6 = 12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 12 \\ \\text{or}\\ k = - \\frac{25}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 4060,
+     "alpha": 6,
+     "beta": -8,
+     "diff": 12,
+     "i": 9,
+     "j": 11,
+     "k": 12,
+     "last": 226,
+     "n_terms": "40 - k",
+     "other": "-25/3",
+     "upper": 39
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "12",
+     "55 - k",
+     "319",
+     "9"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{54} (6p - 5) = 8\\,464",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{1}$ and $T_{3}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 6",
+        "T_{3} - T_{1} = 2 \\times 6 = 12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 55 - k",
+        "T_{1} = 6 k - 5,\\quad T_{n} = 6(54) - 5 = 319",
+        "8\\,464 = \\dfrac{55 - k}{2}\\left[6 k - 5 + 319\\right]",
+        "16\\,928 = (55 - k)(6 k + 314)",
+        "3 k^{2} - 8 k - 171 = 0",
+        "\\left(k - 9\\right) \\left(3 k + 19\\right) = 0",
+        "k = 9 \\ \\text{or}\\ k = - \\frac{19}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{54} (6p - 5) = 8\\,464",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{1}$ and $T_{3}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{3} - T_{1} = 2 \\times 6 = 12"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 9 \\ \\text{or}\\ k = - \\frac{19}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 8464,
+     "alpha": 6,
+     "beta": -5,
+     "diff": 12,
+     "i": 1,
+     "j": 3,
+     "k": 9,
+     "last": 319,
+     "n_terms": "55 - k",
+     "other": "-19/3",
+     "upper": 54
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "18",
+     "65 - k",
+     "386",
+     "56"
+    ],
+    "card": {
+     "display_math": "\\sum_{p=k}^{64} (6p + 2) = 3\\,258",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{3}$ and $T_{6}$.",
+       "marks": 2,
+       "memo_steps": [
+        "d = 6",
+        "T_{6} - T_{3} = 3 \\times 6 = 18"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "n = 65 - k",
+        "T_{1} = 6 k + 2,\\quad T_{n} = 6(64) + 2 = 386",
+        "3\\,258 = \\dfrac{65 - k}{2}\\left[6 k + 2 + 386\\right]",
+        "6\\,516 = (65 - k)(6 k + 388)",
+        "3 k^{2} - k - 9352 = 0",
+        "\\left(k - 56\\right) \\left(3 k + 167\\right) = 0",
+        "k = 56 \\ \\text{or}\\ k = - \\frac{167}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "\\sum_{p=k}^{64} (6p + 2) = 3\\,258",
+     "graph_svg": null,
+     "instruction": "Given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Write down the difference between $T_{3}$ and $T_{6}$.",
+       "marks": 2,
+       "memo_steps": [
+        "T_{6} - T_{3} = 3 \\times 6 = 18"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the value of $k$.",
+       "marks": 5,
+       "memo_steps": [
+        "k = 56 \\ \\text{or}\\ k = - \\frac{167}{3}\\ \\text{(not whole: rejected)}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "S": 3258,
+     "alpha": 6,
+     "beta": 2,
+     "diff": 18,
+     "i": 3,
+     "j": 6,
+     "k": 56,
+     "last": 386,
+     "n_terms": "65 - k",
+     "other": "-167/3",
+     "upper": 64
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "diff"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "n_terms"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "last"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "k"
+     }
+    ]
+   }
+  },
   "arithmetic_series": {
    "0": {
     "canonicals": [
@@ -160762,6 +164004,3848 @@
      "variant": "fsr:elevation"
     },
     "verifier_steps": []
+   }
+  },
+  "geo_series_in_t": {
+   "0": {
+    "canonicals": [
+     "1/5",
+     "1/2384185791015625",
+     "625/4"
+    ],
+    "card": {
+     "display_math": "(t + 127) + (t + 27) + (t + 7) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -2$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 27}{t + 127} = \\dfrac{t + 7}{t + 27}",
+        "(t + 27)^{2} = (t + 127)(t + 7)",
+        "t^{2} + 54 t + 729 = t^{2} + 134 t + 889",
+        "- 80 t = 160",
+        "t = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{26}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -2:\\quad 125;\\ 25;\\ 5;\\ \\dots",
+        "r = \\dfrac{25}{125} = \\dfrac{1}{5}",
+        "T_{26} = 125\\left(\\frac{1}{5}\\right)^{25}",
+        "= 5^{3} \\cdot 5^{-25} = 5^{-22}",
+        "T_{26} = \\left(\\frac{1}{5}\\right)^{22}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{125}{1 - \\left(\\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{625}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 127) + (t + 27) + (t + 7) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -2$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{26}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{26} = \\left(\\frac{1}{5}\\right)^{22}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{625}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 125,
+     "j": 3,
+     "m": 22,
+     "n": 26,
+     "q": 5,
+     "r": "1/5",
+     "s_inf": "625/4",
+     "t": -2,
+     "term": "1/2384185791015625",
+     "u": [
+      127,
+      27,
+      7
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "1/3",
+     "1/6561",
+     "243/2"
+    ],
+    "card": {
+     "display_math": "(t + 83) + (t + 29) + (t + 11) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -2$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 29}{t + 83} = \\dfrac{t + 11}{t + 29}",
+        "(t + 29)^{2} = (t + 83)(t + 11)",
+        "t^{2} + 58 t + 841 = t^{2} + 94 t + 913",
+        "- 36 t = 72",
+        "t = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -2:\\quad 81;\\ 27;\\ 9;\\ \\dots",
+        "r = \\dfrac{27}{81} = \\dfrac{1}{3}",
+        "T_{13} = 81\\left(\\frac{1}{3}\\right)^{12}",
+        "= 3^{4} \\cdot 3^{-12} = 3^{-8}",
+        "T_{13} = \\left(\\frac{1}{3}\\right)^{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{81}{1 - \\left(\\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{243}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 83) + (t + 29) + (t + 11) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -2$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{13} = \\left(\\frac{1}{3}\\right)^{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{243}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 81,
+     "j": 4,
+     "m": 8,
+     "n": 13,
+     "q": 3,
+     "r": "1/3",
+     "s_inf": "243/2",
+     "t": -2,
+     "term": "1/6561",
+     "u": [
+      83,
+      29,
+      11
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "-1/2",
+     "1/32",
+     "64/3"
+    ],
+    "card": {
+     "display_math": "(t + 24) + (t - 24) + t + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 24}{t + 24} = \\dfrac{t}{t - 24}",
+        "(t - 24)^{2} = t(t + 24)",
+        "t^{2} - 48 t + 576 = t^{2} + 24 t",
+        "- 72 t = -576",
+        "t = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 8:\\quad 32;\\ -16;\\ 8;\\ \\dots",
+        "r = \\dfrac{-16}{32} = - \\dfrac{1}{2}",
+        "T_{11} = 32\\left(- \\frac{1}{2}\\right)^{10}",
+        "= 2^{5} \\cdot 2^{-10} = 2^{-5}",
+        "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{32}{1 - \\left(- \\frac{1}{2}\\right)}",
+        "S_{\\infty} = \\dfrac{64}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 24) + (t - 24) + t + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{64}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 32,
+     "j": 5,
+     "m": 5,
+     "n": 11,
+     "q": 2,
+     "r": "-1/2",
+     "s_inf": "64/3",
+     "t": 8,
+     "term": "1/32",
+     "u": [
+      24,
+      -24,
+      0
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "-1/5",
+     "1/298023223876953125",
+     "625/6"
+    ],
+    "card": {
+     "display_math": "(t + 119) + (t - 31) + (t - 1) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 31}{t + 119} = \\dfrac{t - 1}{t - 31}",
+        "(t - 31)^{2} = (t + 119)(t - 1)",
+        "t^{2} - 62 t + 961 = t^{2} + 118 t - 119",
+        "- 180 t = -1080",
+        "t = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+        "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+        "T_{29} = 125\\left(- \\frac{1}{5}\\right)^{28}",
+        "= 5^{3} \\cdot 5^{-28} = 5^{-25}",
+        "T_{29} = \\left(\\frac{1}{5}\\right)^{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 119) + (t - 31) + (t - 1) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{29} = \\left(\\frac{1}{5}\\right)^{25}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 125,
+     "j": 3,
+     "m": 25,
+     "n": 29,
+     "q": 5,
+     "r": "-1/5",
+     "s_inf": "625/6",
+     "t": 6,
+     "term": "1/298023223876953125",
+     "u": [
+      119,
+      -31,
+      -1
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "-1/5",
+     "1/19073486328125",
+     "625/6"
+    ],
+    "card": {
+     "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 19}{t + 131} = \\dfrac{t + 11}{t - 19}",
+        "(t - 19)^{2} = (t + 131)(t + 11)",
+        "t^{2} - 38 t + 361 = t^{2} + 142 t + 1441",
+        "- 180 t = 1080",
+        "t = -6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -6:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+        "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+        "T_{23} = 125\\left(- \\frac{1}{5}\\right)^{22}",
+        "= 5^{3} \\cdot 5^{-22} = 5^{-19}",
+        "T_{23} = \\left(\\frac{1}{5}\\right)^{19}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -6$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{23} = \\left(\\frac{1}{5}\\right)^{19}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 125,
+     "j": 3,
+     "m": 19,
+     "n": 23,
+     "q": 5,
+     "r": "-1/5",
+     "s_inf": "625/6",
+     "t": -6,
+     "term": "1/19073486328125",
+     "u": [
+      131,
+      -19,
+      11
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "1/4",
+     "1/67108864",
+     "256/3"
+    ],
+    "card": {
+     "display_math": "(t + 54) + (t + 6) + (t - 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 10$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 6}{t + 54} = \\dfrac{t - 6}{t + 6}",
+        "(t + 6)^{2} = (t + 54)(t - 6)",
+        "t^{2} + 12 t + 36 = t^{2} + 48 t - 324",
+        "- 36 t = -360",
+        "t = 10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10:\\quad 64;\\ 16;\\ 4;\\ \\dots",
+        "r = \\dfrac{16}{64} = \\dfrac{1}{4}",
+        "T_{17} = 64\\left(\\frac{1}{4}\\right)^{16}",
+        "= 4^{3} \\cdot 4^{-16} = 4^{-13}",
+        "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{4}\\right)}",
+        "S_{\\infty} = \\dfrac{256}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 54) + (t + 6) + (t - 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 10$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{256}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 64,
+     "j": 3,
+     "m": 13,
+     "n": 17,
+     "q": 4,
+     "r": "1/4",
+     "s_inf": "256/3",
+     "t": 10,
+     "term": "1/67108864",
+     "u": [
+      54,
+      6,
+      -6
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "1/2",
+     "1/2048",
+     "128"
+    ],
+    "card": {
+     "display_math": "(t + 66) + (t + 34) + (t + 18) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -2$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 34}{t + 66} = \\dfrac{t + 18}{t + 34}",
+        "(t + 34)^{2} = (t + 66)(t + 18)",
+        "t^{2} + 68 t + 1156 = t^{2} + 84 t + 1188",
+        "- 16 t = 32",
+        "t = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{18}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -2:\\quad 64;\\ 32;\\ 16;\\ \\dots",
+        "r = \\dfrac{32}{64} = \\dfrac{1}{2}",
+        "T_{18} = 64\\left(\\frac{1}{2}\\right)^{17}",
+        "= 2^{6} \\cdot 2^{-17} = 2^{-11}",
+        "T_{18} = \\left(\\frac{1}{2}\\right)^{11}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{2}\\right)}",
+        "S_{\\infty} = 128"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 66) + (t + 34) + (t + 18) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -2$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{18}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{18} = \\left(\\frac{1}{2}\\right)^{11}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = 128"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 64,
+     "j": 6,
+     "m": 11,
+     "n": 18,
+     "q": 2,
+     "r": "1/2",
+     "s_inf": "128",
+     "t": -2,
+     "term": "1/2048",
+     "u": [
+      66,
+      34,
+      18
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "1/3",
+     "1/4782969",
+     "27/2"
+    ],
+    "card": {
+     "display_math": "(t + 14) + (t + 8) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -5$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 8}{t + 14} = \\dfrac{t + 6}{t + 8}",
+        "(t + 8)^{2} = (t + 14)(t + 6)",
+        "t^{2} + 16 t + 64 = t^{2} + 20 t + 84",
+        "- 4 t = 20",
+        "t = -5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -5:\\quad 9;\\ 3;\\ 1;\\ \\dots",
+        "r = \\dfrac{3}{9} = \\dfrac{1}{3}",
+        "T_{17} = 9\\left(\\frac{1}{3}\\right)^{16}",
+        "= 3^{2} \\cdot 3^{-16} = 3^{-14}",
+        "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{9}{1 - \\left(\\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{27}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 14) + (t + 8) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -5$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{27}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 9,
+     "j": 2,
+     "m": 14,
+     "n": 17,
+     "q": 3,
+     "r": "1/3",
+     "s_inf": "27/2",
+     "t": -5,
+     "term": "1/4782969",
+     "u": [
+      14,
+      8,
+      6
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "-1/4",
+     "1/274877906944",
+     "256/5"
+    ],
+    "card": {
+     "display_math": "(t + 65) + (t - 15) + (t + 5) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -1$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 15}{t + 65} = \\dfrac{t + 5}{t - 15}",
+        "(t - 15)^{2} = (t + 65)(t + 5)",
+        "t^{2} - 30 t + 225 = t^{2} + 70 t + 325",
+        "- 100 t = 100",
+        "t = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -1:\\quad 64;\\ -16;\\ 4;\\ \\dots",
+        "r = \\dfrac{-16}{64} = - \\dfrac{1}{4}",
+        "T_{23} = 64\\left(- \\frac{1}{4}\\right)^{22}",
+        "= 4^{3} \\cdot 4^{-22} = 4^{-19}",
+        "T_{23} = \\left(\\frac{1}{4}\\right)^{19}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{64}{1 - \\left(- \\frac{1}{4}\\right)}",
+        "S_{\\infty} = \\dfrac{256}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 65) + (t - 15) + (t + 5) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -1$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{23} = \\left(\\frac{1}{4}\\right)^{19}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{256}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 64,
+     "j": 3,
+     "m": 19,
+     "n": 23,
+     "q": 4,
+     "r": "-1/4",
+     "s_inf": "256/5",
+     "t": -1,
+     "term": "1/274877906944",
+     "u": [
+      65,
+      -15,
+      5
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "-1/5",
+     "1/48828125",
+     "625/6"
+    ],
+    "card": {
+     "display_math": "(t + 126) + (t - 24) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -1$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 24}{t + 126} = \\dfrac{t + 6}{t - 24}",
+        "(t - 24)^{2} = (t + 126)(t + 6)",
+        "t^{2} - 48 t + 576 = t^{2} + 132 t + 756",
+        "- 180 t = 180",
+        "t = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -1:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+        "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+        "T_{15} = 125\\left(- \\frac{1}{5}\\right)^{14}",
+        "= 5^{3} \\cdot 5^{-14} = 5^{-11}",
+        "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 126) + (t - 24) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -1$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 125,
+     "j": 3,
+     "m": 11,
+     "n": 15,
+     "q": 5,
+     "r": "-1/5",
+     "s_inf": "625/6",
+     "t": -1,
+     "term": "1/48828125",
+     "u": [
+      126,
+      -24,
+      6
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "-1/3",
+     "1/4782969",
+     "27/4"
+    ],
+    "card": {
+     "display_math": "(t + 9) + (t - 3) + (t + 1) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 3}{t + 9} = \\dfrac{t + 1}{t - 3}",
+        "(t - 3)^{2} = (t + 9)(t + 1)",
+        "t^{2} - 6 t + 9 = t^{2} + 10 t + 9",
+        "- 16 t = 0",
+        "t = 0"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 0:\\quad 9;\\ -3;\\ 1;\\ \\dots",
+        "r = \\dfrac{-3}{9} = - \\dfrac{1}{3}",
+        "T_{17} = 9\\left(- \\frac{1}{3}\\right)^{16}",
+        "= 3^{2} \\cdot 3^{-16} = 3^{-14}",
+        "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{9}{1 - \\left(- \\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{27}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 9) + (t - 3) + (t + 1) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 0"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{27}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 9,
+     "j": 2,
+     "m": 14,
+     "n": 17,
+     "q": 3,
+     "r": "-1/3",
+     "s_inf": "27/4",
+     "t": 0,
+     "term": "1/4782969",
+     "u": [
+      9,
+      -3,
+      1
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "1/2",
+     "1/512",
+     "128"
+    ],
+    "card": {
+     "display_math": "(t + 58) + (t + 26) + (t + 10) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 26}{t + 58} = \\dfrac{t + 10}{t + 26}",
+        "(t + 26)^{2} = (t + 58)(t + 10)",
+        "t^{2} + 52 t + 676 = t^{2} + 68 t + 580",
+        "- 16 t = -96",
+        "t = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6:\\quad 64;\\ 32;\\ 16;\\ \\dots",
+        "r = \\dfrac{32}{64} = \\dfrac{1}{2}",
+        "T_{16} = 64\\left(\\frac{1}{2}\\right)^{15}",
+        "= 2^{6} \\cdot 2^{-15} = 2^{-9}",
+        "T_{16} = \\left(\\frac{1}{2}\\right)^{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{2}\\right)}",
+        "S_{\\infty} = 128"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 58) + (t + 26) + (t + 10) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{16} = \\left(\\frac{1}{2}\\right)^{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = 128"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 64,
+     "j": 6,
+     "m": 9,
+     "n": 16,
+     "q": 2,
+     "r": "1/2",
+     "s_inf": "128",
+     "t": 6,
+     "term": "1/512",
+     "u": [
+      58,
+      26,
+      10
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "1/2",
+     "1/4096",
+     "8"
+    ],
+    "card": {
+     "display_math": "(t + 3) + (t + 1) + t + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 1$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 1}{t + 3} = \\dfrac{t}{t + 1}",
+        "(t + 1)^{2} = t(t + 3)",
+        "t^{2} + 2 t + 1 = t^{2} + 3 t",
+        "- t = -1",
+        "t = 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 1:\\quad 4;\\ 2;\\ 1;\\ \\dots",
+        "r = \\dfrac{2}{4} = \\dfrac{1}{2}",
+        "T_{15} = 4\\left(\\frac{1}{2}\\right)^{14}",
+        "= 2^{2} \\cdot 2^{-14} = 2^{-12}",
+        "T_{15} = \\left(\\frac{1}{2}\\right)^{12}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{4}{1 - \\left(\\frac{1}{2}\\right)}",
+        "S_{\\infty} = 8"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 3) + (t + 1) + t + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 1$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{15} = \\left(\\frac{1}{2}\\right)^{12}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = 8"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 4,
+     "j": 2,
+     "m": 12,
+     "n": 15,
+     "q": 2,
+     "r": "1/2",
+     "s_inf": "8",
+     "t": 1,
+     "term": "1/4096",
+     "u": [
+      3,
+      1,
+      0
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "1/3",
+     "1/282429536481",
+     "81/2"
+    ],
+    "card": {
+     "display_math": "(t + 27) + (t + 9) + (t + 3) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 9}{t + 27} = \\dfrac{t + 3}{t + 9}",
+        "(t + 9)^{2} = (t + 27)(t + 3)",
+        "t^{2} + 18 t + 81 = t^{2} + 30 t + 81",
+        "- 12 t = 0",
+        "t = 0"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{28}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 0:\\quad 27;\\ 9;\\ 3;\\ \\dots",
+        "r = \\dfrac{9}{27} = \\dfrac{1}{3}",
+        "T_{28} = 27\\left(\\frac{1}{3}\\right)^{27}",
+        "= 3^{3} \\cdot 3^{-27} = 3^{-24}",
+        "T_{28} = \\left(\\frac{1}{3}\\right)^{24}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{27}{1 - \\left(\\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{81}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 27) + (t + 9) + (t + 3) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 0$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 0"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{28}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{28} = \\left(\\frac{1}{3}\\right)^{24}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{81}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 27,
+     "j": 3,
+     "m": 24,
+     "n": 28,
+     "q": 3,
+     "r": "1/3",
+     "s_inf": "81/2",
+     "t": 0,
+     "term": "1/282429536481",
+     "u": [
+      27,
+      9,
+      3
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "-1/3",
+     "1/14348907",
+     "81/4"
+    ],
+    "card": {
+     "display_math": "(t + 17) + (t - 19) + (t - 7) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 10$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 19}{t + 17} = \\dfrac{t - 7}{t - 19}",
+        "(t - 19)^{2} = (t + 17)(t - 7)",
+        "t^{2} - 38 t + 361 = t^{2} + 10 t - 119",
+        "- 48 t = -480",
+        "t = 10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10:\\quad 27;\\ -9;\\ 3;\\ \\dots",
+        "r = \\dfrac{-9}{27} = - \\dfrac{1}{3}",
+        "T_{19} = 27\\left(- \\frac{1}{3}\\right)^{18}",
+        "= 3^{3} \\cdot 3^{-18} = 3^{-15}",
+        "T_{19} = \\left(\\frac{1}{3}\\right)^{15}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{27}{1 - \\left(- \\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{81}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 17) + (t - 19) + (t - 7) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 10$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{19} = \\left(\\frac{1}{3}\\right)^{15}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{81}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 27,
+     "j": 3,
+     "m": 15,
+     "n": 19,
+     "q": 3,
+     "r": "-1/3",
+     "s_inf": "81/4",
+     "t": 10,
+     "term": "1/14348907",
+     "u": [
+      17,
+      -19,
+      -7
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "1/3",
+     "1/10460353203",
+     "27/2"
+    ],
+    "card": {
+     "display_math": "t + (t - 6) + (t - 8) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 9$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 6}{t} = \\dfrac{t - 8}{t - 6}",
+        "(t - 6)^{2} = t(t - 8)",
+        "t^{2} - 12 t + 36 = t^{2} - 8 t",
+        "- 4 t = -36",
+        "t = 9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{24}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 9:\\quad 9;\\ 3;\\ 1;\\ \\dots",
+        "r = \\dfrac{3}{9} = \\dfrac{1}{3}",
+        "T_{24} = 9\\left(\\frac{1}{3}\\right)^{23}",
+        "= 3^{2} \\cdot 3^{-23} = 3^{-21}",
+        "T_{24} = \\left(\\frac{1}{3}\\right)^{21}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{9}{1 - \\left(\\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{27}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "t + (t - 6) + (t - 8) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 9$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{24}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{24} = \\left(\\frac{1}{3}\\right)^{21}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{27}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 9,
+     "j": 2,
+     "m": 21,
+     "n": 24,
+     "q": 3,
+     "r": "1/3",
+     "s_inf": "27/2",
+     "t": 9,
+     "term": "1/10460353203",
+     "u": [
+      0,
+      -6,
+      -8
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "1/4",
+     "1/4294967296",
+     "64/3"
+    ],
+    "card": {
+     "display_math": "(t + 8) + (t - 4) + (t - 7) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 4}{t + 8} = \\dfrac{t - 7}{t - 4}",
+        "(t - 4)^{2} = (t + 8)(t - 7)",
+        "t^{2} - 8 t + 16 = t^{2} + t - 56",
+        "- 9 t = -72",
+        "t = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 8:\\quad 16;\\ 4;\\ 1;\\ \\dots",
+        "r = \\dfrac{4}{16} = \\dfrac{1}{4}",
+        "T_{19} = 16\\left(\\frac{1}{4}\\right)^{18}",
+        "= 4^{2} \\cdot 4^{-18} = 4^{-16}",
+        "T_{19} = \\left(\\frac{1}{4}\\right)^{16}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{16}{1 - \\left(\\frac{1}{4}\\right)}",
+        "S_{\\infty} = \\dfrac{64}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 8) + (t - 4) + (t - 7) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{19} = \\left(\\frac{1}{4}\\right)^{16}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{64}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 16,
+     "j": 2,
+     "m": 16,
+     "n": 19,
+     "q": 4,
+     "r": "1/4",
+     "s_inf": "64/3",
+     "t": 8,
+     "term": "1/4294967296",
+     "u": [
+      8,
+      -4,
+      -7
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "1/5",
+     "1/1220703125",
+     "125/4"
+    ],
+    "card": {
+     "display_math": "(t + 30) + (t + 10) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -5$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 10}{t + 30} = \\dfrac{t + 6}{t + 10}",
+        "(t + 10)^{2} = (t + 30)(t + 6)",
+        "t^{2} + 20 t + 100 = t^{2} + 36 t + 180",
+        "- 16 t = 80",
+        "t = -5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -5:\\quad 25;\\ 5;\\ 1;\\ \\dots",
+        "r = \\dfrac{5}{25} = \\dfrac{1}{5}",
+        "T_{16} = 25\\left(\\frac{1}{5}\\right)^{15}",
+        "= 5^{2} \\cdot 5^{-15} = 5^{-13}",
+        "T_{16} = \\left(\\frac{1}{5}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{25}{1 - \\left(\\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{125}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 30) + (t + 10) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -5$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{16} = \\left(\\frac{1}{5}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{125}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 25,
+     "j": 2,
+     "m": 13,
+     "n": 16,
+     "q": 5,
+     "r": "1/5",
+     "s_inf": "125/4",
+     "t": -5,
+     "term": "1/1220703125",
+     "u": [
+      30,
+      10,
+      6
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "1/5",
+     "1/7450580596923828125",
+     "125/4"
+    ],
+    "card": {
+     "display_math": "(t + 26) + (t + 6) + (t + 2) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -1$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 6}{t + 26} = \\dfrac{t + 2}{t + 6}",
+        "(t + 6)^{2} = (t + 26)(t + 2)",
+        "t^{2} + 12 t + 36 = t^{2} + 28 t + 52",
+        "- 16 t = 16",
+        "t = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{30}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -1:\\quad 25;\\ 5;\\ 1;\\ \\dots",
+        "r = \\dfrac{5}{25} = \\dfrac{1}{5}",
+        "T_{30} = 25\\left(\\frac{1}{5}\\right)^{29}",
+        "= 5^{2} \\cdot 5^{-29} = 5^{-27}",
+        "T_{30} = \\left(\\frac{1}{5}\\right)^{27}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{25}{1 - \\left(\\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{125}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 26) + (t + 6) + (t + 2) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -1$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{30}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{30} = \\left(\\frac{1}{5}\\right)^{27}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{125}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 25,
+     "j": 2,
+     "m": 27,
+     "n": 30,
+     "q": 5,
+     "r": "1/5",
+     "s_inf": "125/4",
+     "t": -1,
+     "term": "1/7450580596923828125",
+     "u": [
+      26,
+      6,
+      2
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "1/3",
+     "1/282429536481",
+     "243/2"
+    ],
+    "card": {
+     "display_math": "(t + 78) + (t + 24) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 3$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 24}{t + 78} = \\dfrac{t + 6}{t + 24}",
+        "(t + 24)^{2} = (t + 78)(t + 6)",
+        "t^{2} + 48 t + 576 = t^{2} + 84 t + 468",
+        "- 36 t = -108",
+        "t = 3"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 3:\\quad 81;\\ 27;\\ 9;\\ \\dots",
+        "r = \\dfrac{27}{81} = \\dfrac{1}{3}",
+        "T_{29} = 81\\left(\\frac{1}{3}\\right)^{28}",
+        "= 3^{4} \\cdot 3^{-28} = 3^{-24}",
+        "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{81}{1 - \\left(\\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{243}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 78) + (t + 24) + (t + 6) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 3$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 3"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{243}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 81,
+     "j": 4,
+     "m": 24,
+     "n": 29,
+     "q": 3,
+     "r": "1/3",
+     "s_inf": "243/2",
+     "t": 3,
+     "term": "1/282429536481",
+     "u": [
+      78,
+      24,
+      6
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "-1/5",
+     "1/1953125",
+     "625/6"
+    ],
+    "card": {
+     "display_math": "(t + 129) + (t - 21) + (t + 9) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 21}{t + 129} = \\dfrac{t + 9}{t - 21}",
+        "(t - 21)^{2} = (t + 129)(t + 9)",
+        "t^{2} - 42 t + 441 = t^{2} + 138 t + 1161",
+        "- 180 t = 720",
+        "t = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -4:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+        "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+        "T_{13} = 125\\left(- \\frac{1}{5}\\right)^{12}",
+        "= 5^{3} \\cdot 5^{-12} = 5^{-9}",
+        "T_{13} = \\left(\\frac{1}{5}\\right)^{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 129) + (t - 21) + (t + 9) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -4$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{13} = \\left(\\frac{1}{5}\\right)^{9}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 125,
+     "j": 3,
+     "m": 9,
+     "n": 13,
+     "q": 5,
+     "r": "-1/5",
+     "s_inf": "625/6",
+     "t": -4,
+     "term": "1/1953125",
+     "u": [
+      129,
+      -21,
+      9
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "1/2",
+     "1/2097152",
+     "256"
+    ],
+    "card": {
+     "display_math": "(t + 121) + (t + 57) + (t + 25) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 57}{t + 121} = \\dfrac{t + 25}{t + 57}",
+        "(t + 57)^{2} = (t + 121)(t + 25)",
+        "t^{2} + 114 t + 3249 = t^{2} + 146 t + 3025",
+        "- 32 t = -224",
+        "t = 7"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 7:\\quad 128;\\ 64;\\ 32;\\ \\dots",
+        "r = \\dfrac{64}{128} = \\dfrac{1}{2}",
+        "T_{29} = 128\\left(\\frac{1}{2}\\right)^{28}",
+        "= 2^{7} \\cdot 2^{-28} = 2^{-21}",
+        "T_{29} = \\left(\\frac{1}{2}\\right)^{21}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{128}{1 - \\left(\\frac{1}{2}\\right)}",
+        "S_{\\infty} = 256"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 121) + (t + 57) + (t + 25) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 7"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{29} = \\left(\\frac{1}{2}\\right)^{21}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = 256"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 128,
+     "j": 7,
+     "m": 21,
+     "n": 29,
+     "q": 2,
+     "r": "1/2",
+     "s_inf": "256",
+     "t": 7,
+     "term": "1/2097152",
+     "u": [
+      121,
+      57,
+      25
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "-1/2",
+     "1/4194304",
+     "32/3"
+    ],
+    "card": {
+     "display_math": "(t + 24) + t + (t + 12) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t}{t + 24} = \\dfrac{t + 12}{t}",
+        "t^{2} = (t + 24)(t + 12)",
+        "t^{2} = t^{2} + 36 t + 288",
+        "- 36 t = 288",
+        "t = -8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{27}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -8:\\quad 16;\\ -8;\\ 4;\\ \\dots",
+        "r = \\dfrac{-8}{16} = - \\dfrac{1}{2}",
+        "T_{27} = 16\\left(- \\frac{1}{2}\\right)^{26}",
+        "= 2^{4} \\cdot 2^{-26} = 2^{-22}",
+        "T_{27} = \\left(\\frac{1}{2}\\right)^{22}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{16}{1 - \\left(- \\frac{1}{2}\\right)}",
+        "S_{\\infty} = \\dfrac{32}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 24) + t + (t + 12) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -8$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -8"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{27}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{27} = \\left(\\frac{1}{2}\\right)^{22}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{32}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 16,
+     "j": 4,
+     "m": 22,
+     "n": 27,
+     "q": 2,
+     "r": "-1/2",
+     "s_inf": "32/3",
+     "t": -8,
+     "term": "1/4194304",
+     "u": [
+      24,
+      0,
+      12
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "1/3",
+     "1/282429536481",
+     "243/2"
+    ],
+    "card": {
+     "display_math": "(t + 80) + (t + 26) + (t + 8) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 1$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 26}{t + 80} = \\dfrac{t + 8}{t + 26}",
+        "(t + 26)^{2} = (t + 80)(t + 8)",
+        "t^{2} + 52 t + 676 = t^{2} + 88 t + 640",
+        "- 36 t = -36",
+        "t = 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 1:\\quad 81;\\ 27;\\ 9;\\ \\dots",
+        "r = \\dfrac{27}{81} = \\dfrac{1}{3}",
+        "T_{29} = 81\\left(\\frac{1}{3}\\right)^{28}",
+        "= 3^{4} \\cdot 3^{-28} = 3^{-24}",
+        "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{81}{1 - \\left(\\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{243}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 80) + (t + 26) + (t + 8) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 1$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 1"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{243}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 81,
+     "j": 4,
+     "m": 24,
+     "n": 29,
+     "q": 3,
+     "r": "1/3",
+     "s_inf": "243/2",
+     "t": 1,
+     "term": "1/282429536481",
+     "u": [
+      80,
+      26,
+      8
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "1/3",
+     "1/10460353203",
+     "81/2"
+    ],
+    "card": {
+     "display_math": "(t + 25) + (t + 7) + (t + 1) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 7}{t + 25} = \\dfrac{t + 1}{t + 7}",
+        "(t + 7)^{2} = (t + 25)(t + 1)",
+        "t^{2} + 14 t + 49 = t^{2} + 26 t + 25",
+        "- 12 t = -24",
+        "t = 2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{25}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 2:\\quad 27;\\ 9;\\ 3;\\ \\dots",
+        "r = \\dfrac{9}{27} = \\dfrac{1}{3}",
+        "T_{25} = 27\\left(\\frac{1}{3}\\right)^{24}",
+        "= 3^{3} \\cdot 3^{-24} = 3^{-21}",
+        "T_{25} = \\left(\\frac{1}{3}\\right)^{21}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{27}{1 - \\left(\\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{81}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 25) + (t + 7) + (t + 1) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 2"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{25}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{25} = \\left(\\frac{1}{3}\\right)^{21}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{81}{2}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 27,
+     "j": 3,
+     "m": 21,
+     "n": 25,
+     "q": 3,
+     "r": "1/3",
+     "s_inf": "81/2",
+     "t": 2,
+     "term": "1/10460353203",
+     "u": [
+      25,
+      7,
+      1
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "1/4",
+     "1/67108864",
+     "256/3"
+    ],
+    "card": {
+     "display_math": "(t + 60) + (t + 12) + t + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t + 12}{t + 60} = \\dfrac{t}{t + 12}",
+        "(t + 12)^{2} = t(t + 60)",
+        "t^{2} + 24 t + 144 = t^{2} + 60 t",
+        "- 36 t = -144",
+        "t = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 4:\\quad 64;\\ 16;\\ 4;\\ \\dots",
+        "r = \\dfrac{16}{64} = \\dfrac{1}{4}",
+        "T_{17} = 64\\left(\\frac{1}{4}\\right)^{16}",
+        "= 4^{3} \\cdot 4^{-16} = 4^{-13}",
+        "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{4}\\right)}",
+        "S_{\\infty} = \\dfrac{256}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 60) + (t + 12) + t + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 4"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{256}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 64,
+     "j": 3,
+     "m": 13,
+     "n": 17,
+     "q": 4,
+     "r": "1/4",
+     "s_inf": "256/3",
+     "t": 4,
+     "term": "1/67108864",
+     "u": [
+      60,
+      12,
+      0
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "-1/2",
+     "1/32",
+     "64/3"
+    ],
+    "card": {
+     "display_math": "(t + 41) + (t - 7) + (t + 17) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -9$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 7}{t + 41} = \\dfrac{t + 17}{t - 7}",
+        "(t - 7)^{2} = (t + 41)(t + 17)",
+        "t^{2} - 14 t + 49 = t^{2} + 58 t + 697",
+        "- 72 t = 648",
+        "t = -9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -9:\\quad 32;\\ -16;\\ 8;\\ \\dots",
+        "r = \\dfrac{-16}{32} = - \\dfrac{1}{2}",
+        "T_{11} = 32\\left(- \\frac{1}{2}\\right)^{10}",
+        "= 2^{5} \\cdot 2^{-10} = 2^{-5}",
+        "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{32}{1 - \\left(- \\frac{1}{2}\\right)}",
+        "S_{\\infty} = \\dfrac{64}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 41) + (t - 7) + (t + 17) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -9$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -9"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{64}{3}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 32,
+     "j": 5,
+     "m": 5,
+     "n": 11,
+     "q": 2,
+     "r": "-1/2",
+     "s_inf": "64/3",
+     "t": -9,
+     "term": "1/32",
+     "u": [
+      41,
+      -7,
+      17
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "-1/4",
+     "1/65536",
+     "64/5"
+    ],
+    "card": {
+     "display_math": "(t + 6) + (t - 14) + (t - 9) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 10$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 14}{t + 6} = \\dfrac{t - 9}{t - 14}",
+        "(t - 14)^{2} = (t + 6)(t - 9)",
+        "t^{2} - 28 t + 196 = t^{2} - 3 t - 54",
+        "- 25 t = -250",
+        "t = 10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10:\\quad 16;\\ -4;\\ 1;\\ \\dots",
+        "r = \\dfrac{-4}{16} = - \\dfrac{1}{4}",
+        "T_{11} = 16\\left(- \\frac{1}{4}\\right)^{10}",
+        "= 4^{2} \\cdot 4^{-10} = 4^{-8}",
+        "T_{11} = \\left(\\frac{1}{4}\\right)^{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{16}{1 - \\left(- \\frac{1}{4}\\right)}",
+        "S_{\\infty} = \\dfrac{64}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 6) + (t - 14) + (t - 9) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = 10$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = 10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{11} = \\left(\\frac{1}{4}\\right)^{8}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{64}{5}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 16,
+     "j": 2,
+     "m": 8,
+     "n": 11,
+     "q": 4,
+     "r": "-1/4",
+     "s_inf": "64/5",
+     "t": 10,
+     "term": "1/65536",
+     "u": [
+      6,
+      -14,
+      -9
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "-1/3",
+     "1/1594323",
+     "81/4"
+    ],
+    "card": {
+     "display_math": "(t + 33) + (t - 3) + (t + 9) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 3}{t + 33} = \\dfrac{t + 9}{t - 3}",
+        "(t - 3)^{2} = (t + 33)(t + 9)",
+        "t^{2} - 6 t + 9 = t^{2} + 42 t + 297",
+        "- 48 t = 288",
+        "t = -6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -6:\\quad 27;\\ -9;\\ 3;\\ \\dots",
+        "r = \\dfrac{-9}{27} = - \\dfrac{1}{3}",
+        "T_{17} = 27\\left(- \\frac{1}{3}\\right)^{16}",
+        "= 3^{3} \\cdot 3^{-16} = 3^{-13}",
+        "T_{17} = \\left(\\frac{1}{3}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{27}{1 - \\left(- \\frac{1}{3}\\right)}",
+        "S_{\\infty} = \\dfrac{81}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 33) + (t - 3) + (t + 9) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -6$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{17} = \\left(\\frac{1}{3}\\right)^{13}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{81}{4}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 27,
+     "j": 3,
+     "m": 13,
+     "n": 17,
+     "q": 3,
+     "r": "-1/3",
+     "s_inf": "81/4",
+     "t": -6,
+     "term": "1/1594323",
+     "u": [
+      33,
+      -3,
+      9
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "-1/5",
+     "1/48828125",
+     "625/6"
+    ],
+    "card": {
+     "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\dfrac{t - 19}{t + 131} = \\dfrac{t + 11}{t - 19}",
+        "(t - 19)^{2} = (t + 131)(t + 11)",
+        "t^{2} - 38 t + 361 = t^{2} + 142 t + 1441",
+        "- 180 t = 1080",
+        "t = -6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -6:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+        "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+        "T_{15} = 125\\left(- \\frac{1}{5}\\right)^{14}",
+        "= 5^{3} \\cdot 5^{-14} = 5^{-11}",
+        "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{a}{1 - r}",
+        "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+     "graph_svg": null,
+     "instruction": "An infinite geometric series is given:",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Show that $t = -6$.",
+       "marks": 3,
+       "memo_steps": [
+        "t = -6"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+       "marks": 3,
+       "memo_steps": [
+        "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 1,
+       "display_math": "",
+       "instruction": "Calculate the sum of the infinite series.",
+       "marks": 2,
+       "memo_steps": [
+        "S_{\\infty} = \\dfrac{625}{6}"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "a": 125,
+     "j": 3,
+     "m": 11,
+     "n": 15,
+     "q": 5,
+     "r": "-1/5",
+     "s_inf": "625/6",
+     "t": -6,
+     "term": "1/48828125",
+     "u": [
+      131,
+      -19,
+      11
+     ]
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "r"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "term"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "s_inf"
+     }
+    ]
    }
   },
   "geo_sigma_upper_limit": {

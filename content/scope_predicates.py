@@ -24,6 +24,7 @@ import sympy
 
 # Generators under trust gate. Imported here so the sweep test has a registry to drive.
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
+from content.problems.arith_sigma_lower_limit import arith_sigma_lower_limit
 from content.problems.arithmetic_sequence import (
     find_missing as arith_seq_find_missing,
 )
@@ -81,6 +82,7 @@ from content.problems.exponential_inverse import exponential_inverse
 from content.problems.exponential_point_image import exponential_point_image
 from content.problems.factorised_roots import factorised_roots
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.geo_series_in_t import geo_series_in_t
 from content.problems.geo_sigma_upper_limit import geo_sigma_upper_limit
 from content.problems.geometric_sequence import (
     find_missing as geo_seq_find_missing,
@@ -3514,6 +3516,70 @@ def linked_series_first_term_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"a = {a} is not a whole number")
     elif a == 0:
         reasons.append("a = 0: the geometric sequence is all zeros")
+    return reasons
+
+
+@in_scope_of(geo_series_in_t)
+def geo_series_in_t_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: (t + u₁) + (t + u₂) + (t + u₃) + … as an infinite geometric series,
+    a value of t to show, and n. The tutee shows t, finds r and Tₙ as a single
+    power b^x, then S∞. In scope when exactly one t makes the terms geometric and
+    it is the printed one, the ratio has a sum to infinity, the first three terms
+    are whole, and Tₙ is positive (else no b^x with b > 0 writes it) — checked
+    independently of the generator, by multiplying out Tₙ term by term."""
+    p = instance.params
+    t = sympy.Symbol("t")
+    u1, u2, u3 = p["u"]
+    roots = sympy.solve(sympy.Eq((t + u2) ** 2, (t + u1) * (t + u3)), t)
+    if roots != [p["t"]]:
+        return [f"t = {roots} make the terms geometric, not only {p['t']}"]
+    first, second = p["t"] + u1, p["t"] + u2
+    if first == 0:
+        return ["the first term is 0: no ratio"]
+    r = sympy.Rational(second, first)
+    reasons: list[str] = []
+    if not 0 < abs(r) < 1:
+        reasons.append(f"r = {r} has no sum to infinity")
+    term = sympy.Integer(first)
+    for _ in range(p["n"] - 1):
+        term *= r
+    if term <= 0:
+        reasons.append(f"T_{p['n']} = {term} is not b^x for any b > 0")
+    for key, want in (("r", r), ("term", term), ("s_inf", first / (1 - r))):
+        if p[key] != want:
+            reasons.append(f"stored {key} = {p[key]} ≠ {want}")
+    return reasons
+
+
+@in_scope_of(arith_sigma_lower_limit)
+def arith_sigma_lower_limit_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: Σ_{p=k}^{N} (αp + β) = S, and two term numbers i < j. The tutee
+    writes T_j − T_i, then n, the last term and k from Sₙ. In scope when exactly
+    one whole lower limit gives S (the quadratic's other root is not whole) and
+    the series from it has a j-th term — checked independently of the generator,
+    by adding terms down from N one at a time."""
+    p = instance.params
+    alpha, beta, upper, total = p["alpha"], p["beta"], p["upper"], p["S"]
+    hits, running = [], 0
+    for low in range(upper, upper - 5000, -1):
+        running += alpha * low + beta
+        if running == total:
+            hits.append(low)
+    if len(hits) != 1:
+        return [f"lower limits {hits} give {total}, not one"]
+    (k,) = hits
+    terms = [alpha * q + beta for q in range(k, upper + 1)]
+    reasons: list[str] = []
+    if p["j"] > len(terms):
+        reasons.append(f"the series has {len(terms)} terms, no T_{p['j']}")
+    else:
+        diff = terms[p["j"] - 1] - terms[p["i"] - 1]
+        if p["diff"] != diff:
+            reasons.append(f"stored diff = {p['diff']} ≠ {diff}")
+    if p["k"] != k:
+        reasons.append(f"stored k = {p['k']} ≠ {k}")
+    if p["last"] != terms[-1]:
+        reasons.append(f"stored last = {p['last']} ≠ {terms[-1]}")
     return reasons
 
 

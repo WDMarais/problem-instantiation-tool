@@ -2672,6 +2672,30 @@ _NOV2025_P1 = PaperSpec(
             problem_id="nonlinear_simultaneous_words",
             auto_marks=2,
         ),
+        # Question 2 whole — two siblings built for it. 2.1: t from equal ratios
+        # (the show-that, hand-marked), then r and Tₙ as a single power, then S∞.
+        # 2.2: Σ with k below; the other root of k's quadratic is never whole.
+        PaperSlot(
+            "2.1",
+            8,
+            "geometric series in t — show t, a term as a power, the sum to infinity",
+            problem_id="geo_series_in_t",
+            parts=(
+                PartPick("t", 3, "1"),
+                PartPick("term", 3, "2"),
+                PartPick("s_inf", 2, "3"),
+            ),
+        ),
+        PaperSlot(
+            "2.2",
+            7,
+            "arithmetic sigma with an unknown lower limit — a term difference, then k",
+            problem_id="arith_sigma_lower_limit",
+            parts=(
+                PartPick("diff", 2, "1"),
+                PartPick("k", 5, "2"),
+            ),
+        ),
         # Question 6 whole — hyperbola_from_line_meetings, built for it: g through
         # the foot of f's vertical asymptote, f from where g meets it. −p, a and q
         # are engine-graded; q = h + c, f in c, the x_f substitution and the
