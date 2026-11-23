@@ -3794,6 +3794,24 @@ _NOV2025_P2 = PaperSpec(
             problem_id="ap_trig_general_solution",
             auto_marks=2,
         ),
+        # Question 7 — double_angle_tan_graph, built for it (2026-11-23): f =
+        # a·fn(2x) drawn, g = tan 2x ± 1 sketched; the period, f shifted 45° or
+        # 90°, the range, and where a tan factor times f has a sign on one half.
+        # 6 of 10 engine-graded; the sketch (3) and the sign rewrite (1) are
+        # hand-marked.
+        PaperSlot(
+            "7",
+            10,
+            "a double-angle graph and a tan graph: period, shift, range, sign",
+            problem_id="double_angle_tan_graph",
+            parts=(
+                PartPick("period", 1, "1"),
+                PartPick("sketch", 3, "2"),
+                PartPick("shift", 1, "3"),
+                PartPick("range", 1, "4"),
+                PartPick("sign", 4, "5"),
+            ),
+        ),
     ),
 )
 
