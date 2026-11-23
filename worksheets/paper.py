@@ -551,6 +551,9 @@ body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
                background: var(--sheet); color: var(--ink); }
 body.tabbed .qsection { display: none; }
 body.tabbed .qsection.active { display: block; }
+/* a memo line's number, back to its question (the tabs script makes it a link) */
+.memo-num.jump { cursor: pointer; text-decoration: underline dotted;
+                 text-underline-offset: 2px; }
 
 .qsection { margin-bottom: 8mm; }
 .q-head { display: flex; justify-content: space-between; align-items: baseline;
@@ -622,6 +625,7 @@ body.tabbed .qsection.active { display: block; }
     .qsection { margin-bottom: 0; break-before: page; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
+    .memo-num.jump { text-decoration: none; }
     .memo-row.memo-break { break-before: page; }
     @page { size: A4; margin: 18mm 16mm; }
 }
@@ -687,14 +691,34 @@ _TABS_JS = """
   pick.addEventListener('change', function () { show(pick.value); });
   nav.appendChild(pick);
   nav.classList.add('has-select');
-  function show(id) {
+  var current = null;
+  // the top of *el* just under the sticky tab bar
+  function scrollToEl(el) {
+    var top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top - nav.offsetHeight - 8));
+  }
+  // question 4's first memo line (m4.1, or m4 for a one-part question)
+  function memoRowOf(head) {
+    var rows = document.querySelectorAll('#memo .memo-row[id]');
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].id.slice(1).split('.')[0] === head) return rows[i];
+    }
+    return null;
+  }
+  // *at*: an element in the shown tab to scroll to, rather than its top
+  function show(id, at) {
     if (!secs.some(function (s) { return s.id === id; })) id = secs[0].id;
+    // the Memo tab opens at the question being worked, not at its first line
+    if (id === 'memo' && !at && current && current.charAt(0) === 'q') {
+      at = memoRowOf(current.slice(1));
+    }
+    current = id;
     pick.value = id;
     secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
     links.forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-target') === id);
     });
-    window.scrollTo(0, 0);
+    if (at) scrollToEl(at); else window.scrollTo(0, 0);
   }
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -702,7 +726,38 @@ _TABS_JS = """
       show(a.getAttribute('data-target'));
     });
   });
-  show((location.hash || '').replace('#', '') || secs[0].id);
+  // a memo line's number goes back to its part of the question, where the
+  // question is on the page (not on a memo sent on its own)
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#memo .memo-num'),
+    function (num) {
+      var part = num.textContent.trim();
+      var sec = document.getElementById('q' + part.split('.')[0]);
+      if (!sec) return;
+      var slot = Array.prototype.filter.call(
+        sec.querySelectorAll('.slot-num'),
+        function (s) { return s.textContent.trim() === part; }
+      )[0];
+      num.classList.add('jump');
+      num.setAttribute('role', 'link');
+      num.setAttribute('tabindex', '0');
+      num.setAttribute('title', 'Back to question ' + part);
+      function go() { show(sec.id, slot && slot.parentNode); }
+      num.addEventListener('click', go);
+      num.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') go();
+      });
+    }
+  );
+  // #q4 opens question 4; #m4.3 opens the memo at 4.3. Again once loaded: the
+  // browser's own jump to the fragment comes after this script.
+  function open() {
+    var hash = decodeURIComponent((location.hash || '').slice(1));
+    var row = hash.charAt(0) === 'm' && document.getElementById(hash);
+    if (row) show('memo', row); else show(hash || secs[0].id);
+  }
+  open();
+  window.addEventListener('load', open);
 })();
 </script>
 """
@@ -747,7 +802,9 @@ def _slot_html(rs: RenderedSlot) -> str:
     )
 
 
-def _memo_row_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
+def _memo_row_html(
+    rs: RenderedSlot, *, page_break: bool = False, anchor: bool = False
+) -> str:
     steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
     if rs.memo_svg:
         steps += f'<div class="memo-figure">{rs.memo_svg}</div>'
@@ -763,8 +820,10 @@ def _memo_row_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
     # ``static`` stays: that one is a fact about the reader's own copy — this
     # question is the same on every paper — not a claim about the engine.
     badges = "" if rs.generated else '<span class="memo-badge static">static</span>'
+    # m4.3: where the Memo tab opens from question 4, and a link into the memo
+    row_id = f' id="m{rs.slot.number}"' if anchor else ""
     return (
-        f'<div class="memo-row{" memo-break" if page_break else ""}">'
+        f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}>'
         f'<span class="memo-num">{rs.slot.number}</span>'
         f'<div class="memo-steps">{steps}</div>'
         f'<span class="memo-meta">'
@@ -875,8 +934,11 @@ def _memo_section_html(
     *,
     seed: int | None = None,
     page_breaks: tuple[str, ...] = (),
+    anchors: bool = False,
 ) -> str:
-    # the first row of each question in *page_breaks* starts a printed page
+    # the first row of each question in *page_breaks* starts a printed page.
+    # *anchors* ids each row by its number: only where one memo is on the page, as
+    # the class print stacks several, whose ids would repeat.
     rows, broken = [], set()
     for rs in rendered:
         if rs.is_stem:
@@ -884,7 +946,7 @@ def _memo_section_html(
         head = rs.slot.number.split(".")[0]
         first = head in page_breaks and head not in broken
         broken.add(head)
-        rows.append(_memo_row_html(rs, page_break=first))
+        rows.append(_memo_row_html(rs, page_break=first, anchor=anchors))
     memo_rows = "".join(rows)
     heading = "Marking Memorandum"
     if seed is not None:
@@ -934,7 +996,9 @@ def render_paper_html(
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
     nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
     memo_html = (
-        _memo_section_html(rendered, seed=seed, page_breaks=spec.memo_page_breaks)
+        _memo_section_html(
+            rendered, seed=seed, page_breaks=spec.memo_page_breaks, anchors=True
+        )
         if memo
         else ""
     )
