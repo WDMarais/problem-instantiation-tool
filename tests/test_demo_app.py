@@ -202,7 +202,8 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     memo = page.partition('<section class="qsection" id="memo">')[2]
     assert '<div class="memo"><h2>' in memo and '<nav class="qnav">' in page
     rows = re.findall(
-        rf'<div class="memo-row(?: memo-break)?"><span class="memo-num">({NUM})</span>'
+        rf'<div class="memo-row(?: memo-break)?" id="m{NUM}">'
+        rf'<span class="memo-num">({NUM})</span>'
         r'.*?<span class="memo-marks">\[(\d+)\]</span>',
         memo,
         re.S,
@@ -242,7 +243,7 @@ def test_a_redo_set_can_name_a_lettered_part():
 
 
 MEMO_ROW = re.compile(
-    r'<div class="memo-row">.*?class="memo-meta">.*?</span></div>', re.S
+    r'<div class="memo-row" id="m[^"]+">.*?class="memo-meta">.*?</span></div>', re.S
 )
 # a question 4 stem, up to the first part under it
 STEM_4 = re.compile(
