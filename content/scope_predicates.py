@@ -22,6 +22,8 @@ from fractions import Fraction
 
 import sympy
 
+from content.problems.ap_trig_general_solution import ap_trig_general_solution
+
 # Generators under trust gate. Imported here so the sweep test has a registry to drive.
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
 from content.problems.arithmetic_sequence import (
@@ -50,6 +52,7 @@ from content.problems.circumcentre import circumcentre
 from content.problems.code_slot_counting import code_slot_counting
 from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.conditional_tree import conditional_tree
+from content.problems.cubes_identity_proof import cubes_identity_proof
 from content.problems.cubic_double_root import cubic_double_root
 from content.problems.cubic_graph_analysis import LIMIT as _CG_LIMIT
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
@@ -2723,6 +2726,113 @@ def reduce_sqrt_real_in_scope(instance: ProblemInstance) -> list[str]:
         if in_set(deg) != (e >= -1e-12):
             reasons.append(f"x = {deg}°: E = {e:.6f}, but the set says otherwise")
             break
+    return reasons
+
+
+@in_scope_of(cubes_identity_proof)
+def cubes_identity_proof_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: tan(base° ± x) times 1 − cos²x (or 1 − sin²x) plus the other
+    square, to be proved equal to a factored sum or difference of cubes over
+    ±cos x or sin x. The tutee reduces the tan, swaps the Pythagorean square,
+    writes one fraction and factors the cubes. In scope when the base is a whole
+    number of quarter turns in [0°; 540°], the argument is not a bare + x, the
+    square printed matches the ratio the reduction leaves (1 − cos²x with tan x,
+    1 − sin²x with 1/tan x, so the fraction clears), and the two printed sides
+    agree in floats at points away from the asymptotes — computed from the
+    printed angle and the printed right side, independently of the generator."""
+    p = instance.params
+    reasons = []
+    base, sign, eps, left = p["base"], p["sign"], p["eps"], p["left"]
+    if base % 90 or not 0 <= base <= 540:
+        reasons.append(f"tan({base}° ± x) is not a quarter-turn reduction in range")
+    if base == 0 and sign > 0:
+        reasons.append("tan x is printed as it is, no reduction")
+    half_turns = base % 180 == 0
+    if (left == "tan") != half_turns:
+        reasons.append(f"the square printed ({left}) does not suit tan({base}° ± x)")
+    for deg in (17.0, 71.0, 133.0, 208.0, 299.0, 341.0):
+        r = math.radians(deg)
+        s_, c_ = math.sin(r), math.cos(r)
+        t = math.tan(math.radians(base + sign * deg))
+        lhs = t * s_**2 + c_**2 if left == "tan" else t * c_**2 + s_**2
+        if eps < 0:
+            num = (s_ - c_) * (1 + s_ * c_)
+        else:
+            num = (s_ + c_) * (1 - s_ * c_)
+        if left == "tan":
+            den = -c_ if eps < 0 else c_
+        else:
+            den = s_
+        if not math.isclose(lhs, num / den, rel_tol=1e-9, abs_tol=1e-9):
+            reasons.append(f"at x = {deg}°: LHS = {lhs:.6f}, RHS = {num / den:.6f}")
+            break
+    return reasons
+
+
+@in_scope_of(ap_trig_general_solution)
+def ap_trig_general_solution_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: three terms from a·sin²x, b·cos²x and (c/2)·sin 2x, the first
+    three of an arithmetic sequence with d ≠ 0; the general solution. The tutee
+    equates the differences, factorises in sin x and cos x, rejects the tan x
+    that makes d = 0 and writes x₀ + k·180°. In scope when the three terms are
+    one of each kind, the middle is not the sin 2x term (that gives only the
+    d = 0 root), the two printed tan values are the two solutions of the
+    sequence's condition with exactly one of them giving d = 0, cos x = 0 is no
+    solution, and x₀ is in (0°; 180°) with tan x₀ the other value and the terms
+    a sequence there with d ≠ 0 — all from the printed coefficients, in floats
+    and exact fractions, independently of the generator."""
+    p = instance.params
+    reasons = []
+    names = [p["first_name"], p["middle_name"], p["last_name"]]
+    if sorted(names) != ["cos", "mixed", "sin"]:
+        reasons.append(f"the terms are {names}, not one of each kind")
+        return reasons
+    if p["middle_name"] == "mixed":
+        reasons.append("sin 2x in the middle: a double root, and that one is d = 0")
+    a, b, c = Fraction(p["a"]), Fraction(p["b"]), Fraction(p["c"])
+
+    def over_cos2(name: str, t: Fraction) -> Fraction:  # term / cos²x at tan x = t
+        return {"sin": a * t * t, "cos": b, "mixed": c * t}[name]
+
+    def at(name: str, deg: float) -> float:
+        r = math.radians(deg)
+        s_, c_ = math.sin(r), math.cos(r)
+        return {"sin": a * s_ * s_, "cos": b * c_ * c_, "mixed": c * s_ * c_}[name]
+
+    f, m, last = names
+    # at cos x = 0 only the a·sin²x term survives, so cos x = 0 solves
+    # 2m − f − l = 0 only if its sin²x coefficient there is 0
+    lead = sum((2 if n == m else -1) * (a if n == "sin" else 0) for n in names)
+    if lead == 0:
+        reasons.append("the sin²x terms cancel: cos x = 0 is a solution too")
+    tans = sorted(
+        Fraction(sympy.Rational(t).p, sympy.Rational(t).q) for t in p["answer_tans"]
+    )
+    if len(tans) != 2 or tans[0] == tans[1]:
+        reasons.append(f"tan x values {tans}: not two distinct")
+        return reasons
+    zero_d = []
+    for t in tans:
+        if 2 * over_cos2(m, t) != over_cos2(f, t) + over_cos2(last, t):
+            reasons.append(f"tan x = {t} does not make the terms a sequence")
+        if over_cos2(f, t) == over_cos2(m, t):
+            zero_d.append(t)
+    if len(zero_d) != 1:
+        reasons.append(f"{len(zero_d)} of the tan values give d = 0, not one")
+        return reasons
+    kept = next(t for t in tans if t not in zero_d)
+    x0 = float(p["answer_x"])
+    if not 0 < x0 < 180:
+        reasons.append(f"x₀ = {x0}° is not in (0°; 180°)")
+    if not math.isclose(math.tan(math.radians(x0)), float(kept), rel_tol=1e-3):
+        reasons.append(f"tan {x0}° is not {kept}")
+    exact = math.degrees(math.atan(float(kept))) % 180
+    for deg in (exact, exact + 180):
+        t1, t2, t3 = (at(n, deg) for n in names)
+        if not math.isclose(t2 - t1, t3 - t2, abs_tol=1e-9):
+            reasons.append(f"at x = {deg:.2f}° the differences are not equal")
+        if math.isclose(t2 - t1, 0, abs_tol=1e-9):
+            reasons.append(f"at x = {deg:.2f}° the common difference is 0")
     return reasons
 
 

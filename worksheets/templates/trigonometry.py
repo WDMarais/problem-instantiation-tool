@@ -11,8 +11,10 @@ from dataclasses import dataclass
 
 import sympy
 
+from content.problems.ap_trig_general_solution import ap_trig_general_solution
 from content.problems.building_worker import building_worker
 from content.problems.compound_angle_collapse import compound_angle_collapse
+from content.problems.cubes_identity_proof import cubes_identity_proof
 from content.problems.double_angle_extreme import double_angle_extreme
 from content.problems.double_angle_extreme import model as dae_model
 from content.problems.double_angle_in_p import double_angle_in_p
@@ -3255,3 +3257,148 @@ REDUCE_SQRT_REAL_PARTS = (
     PartSpec("simplify", _reduce_sqrt_real_simplify, default_marks=4),
     PartSpec("real", _reduce_sqrt_real_real, default_marks=2),
 )
+
+
+# ── a reduction identity through a sum or difference of cubes (2025 Nov P2 Q6.1)
+
+
+def _cip_sides(p: dict) -> tuple[str, str, list[str]]:
+    """(LHS, RHS, the memo's lines) for the drawn reduction."""
+    eps, tan = p["eps"], p["left"] == "tan"
+    given, other, sq = (
+        (r"1 - \cos^2 x", r"\cos^2 x", r"\sin^2 x")
+        if tan
+        else (r"1 - \sin^2 x", r"\sin^2 x", r"\cos^2 x")
+    )
+    minus = "-" if eps < 0 else ""
+    ratio = r"\tan x" if tan else r"\frac{1}{\tan x}"
+    quotient = r"\frac{\sin x}{\cos x}" if tan else r"\frac{\cos x}{\sin x}"
+    den = (r"-\cos x" if eps < 0 else r"\cos x") if tan else r"\sin x"
+    if eps < 0:
+        cubes, pair = r"\sin^3 x - \cos^3 x", r"(\sin x - \cos x)"
+        square, rest = r"\sin^2 x + \sin x\cos x + \cos^2 x", r"1 + \sin x\cos x"
+    else:
+        cubes, pair = r"\sin^3 x + \cos^3 x", r"(\sin x + \cos x)"
+        square, rest = r"\sin^2 x - \sin x\cos x + \cos^2 x", r"1 - \sin x\cos x"
+    lhs = rf"\tan({_rsr_arg(p['base'], p['sign'])})({given}) + {other}"
+    rhs = rf"\dfrac{{{pair}({rest})}}{{{den}}}"
+    steps = [
+        rf"\text{{LHS}} = {lhs}",
+        rf"= {minus}{ratio}\,({sq}) + {other}",
+        rf"= {minus}{quotient}\cdot {sq} + {other}",
+        rf"= \dfrac{{{cubes}}}{{{den}}}",
+        rf"= \dfrac{{{pair}({square})}}{{{den}}}",
+        rf"= {rhs} = \text{{RHS}}",
+    ]
+    return lhs, rhs, steps
+
+
+@registers(cubes_identity_proof)
+def template_cubes_identity_proof(params: dict, detail: str = "full") -> ProblemCard:
+    """The card for 2025 Nov P2 6.1: prove a reduction identity whose right side
+    is a factored sum or difference of cubes. Hand-marked; the memo goes left
+    to right, a line per mark."""
+    lhs, rhs, steps = _cip_sides(params)
+    return ProblemCard(
+        instruction="Prove that:",
+        display_math=rf"{lhs} = {rhs}",
+        worked_steps=steps if detail == "full" else steps[-1:],
+    )
+
+
+# ── three terms in an arithmetic sequence → tan x → the general solution (2025
+# Nov P2 Q6.2)
+
+_SIN, _COS, _SC = r"\sin x", r"\cos x", r"\sin x\cos x"
+_SIN2, _COS2, _SIN2X = r"\sin^2 x", r"\cos^2 x", r"\sin 2x"
+
+
+def _atgs_coef(k, body: str, first: bool) -> str:
+    """k·body as a term of a sum: 1 and −1 dropped, a sign joined unless first."""
+    k = sympy.Rational(k)
+    mag = abs(k)
+    if mag == 1:
+        num = ""
+    elif mag.q == 1:
+        num = str(mag)
+    else:
+        num = rf"\frac{{{mag.p}}}{{{mag.q}}}"
+    sign = ("-" if k < 0 else "") if first else (" - " if k < 0 else " + ")
+    return f"{sign}{num}{body}"
+
+
+def _atgs_term(p: dict, name: str, expanded: bool = False) -> str:
+    """A term as printed: a sin²x, b cos²x or (c/2) sin 2x; ``expanded`` writes
+    the last as c sin x cos x."""
+    if name == "sin":
+        return _atgs_coef(p["a"], _SIN2, True)
+    if name == "cos":
+        return _atgs_coef(p["b"], _COS2, True)
+    if expanded:
+        return _atgs_coef(p["c"], _SC, True)
+    return _atgs_coef(sympy.Rational(p["c"], 2), _SIN2X, True)
+
+
+def _atgs_difference(p: dict, expanded: bool) -> str:
+    """T₂ − T₁ = T₃ − T₂."""
+    f, m, last = (
+        rf"\left({_atgs_term(p, p[k + '_name'], expanded)}\right)"
+        for k in ("first", "middle", "last")
+    )
+    return rf"{m} - {f} = {last} - {m}"
+
+
+def _atgs_factor(t) -> str:
+    """(q sin x − p cos x) for tan x = p/q."""
+    t = sympy.Rational(t)
+    return rf"({_atgs_coef(t.q, _SIN, True)}{_atgs_coef(-t.p, _COS, False)})"
+
+
+def _atgs_angle(deg: float) -> str:
+    """An angle to two places, a whole one without its ".0"."""
+    return _rtq_angle(int(deg) if deg == int(deg) else deg)
+
+
+@registers(ap_trig_general_solution)
+def template_ap_trig_general_solution(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """The card for 2025 Nov P2 6.2: three trig terms in an arithmetic sequence
+    with d ≠ 0; the general solution. The tan values and x₀ are engine-graded;
+    the memo sets up equal differences, factorises, rejects the d = 0 root."""
+    p = params
+    A, B, C = sympy.Poly(p["quadratic"], sympy.Symbol("t")).all_coeffs()
+    g = sympy.gcd_list([A, B, C]) * (1 if A > 0 else -1)
+    A, B, C = A / g, B / g, C / g
+    standard = _atgs_coef(A, _SIN2, True)
+    if B != 0:
+        standard += _atgs_coef(B, _SC, False)
+    standard += _atgs_coef(C, _COS2, False)
+    kept, rejected = p["tan_kept"], p["tan_rejected"]
+    L = sympy.latex
+    ref = round(math.degrees(math.atan(abs(float(kept)))), 2)
+    x0 = _atgs_angle(p["answer_x"])
+    steps = [
+        _atgs_difference(p, expanded=False),
+        _atgs_difference(p, expanded=True),
+        rf"{standard} = 0",
+        rf"{_atgs_factor(kept)}{_atgs_factor(rejected)} = 0",
+        rf"\tan x = {L(kept)} \quad\text{{or}}\quad \tan x = {L(rejected)}",
+        rf"\tan x = {L(rejected)}:\ \text{{each term is }} "
+        rf"{_atgs_coef(p['b'], _COS2, True)}"
+        r",\ \text{so } d = 0\text{: rejected}",
+        rf"\text{{ref }}\angle = {_atgs_angle(ref)};\quad x = {x0}",
+        rf"x = {x0} + k \cdot 180^\circ,\ k \in \mathbb{{Z}}",
+    ]
+    seq = r";\ ".join(
+        _atgs_term(p, p[k + "_name"]) for k in ("first", "middle", "last")
+    )
+    return ProblemCard(
+        instruction=(
+            rf"The terms ${seq}$ are the first three terms of an arithmetic "
+            "sequence whose common difference is not zero. Determine the general "
+            "solution for $x$."
+        ),
+        display_math="",
+        worked_steps=steps if detail == "full" else steps[-1:],
+    )
