@@ -1,0 +1,181 @@
+// An exam-pace clock for working a paper on screen: the paper's marks at 1.2 minutes
+// each (3 hours for 150), counting down in the tab bar. On a question's tab it says
+// how much time should be left when that question is done, so a student can see
+// whether they are on pace without being nagged. It warns at 10 minutes left and at
+// time up, then keeps counting into overtime: the paper still gets finished, and the
+// student sees by how much it ran over.
+//
+// The time is wall-clock (a background tab's timers are slowed, the clock is not)
+// and kept in this browser per paper, variant and redo set, so a reload or a closed
+// tab doesn't lose it. Nothing is sent.
+(() => {
+  const mount = document.querySelector('.pit-timer');
+  const nav = document.querySelector('.qnav');
+  if (!mount || !nav) return;
+
+  const BUDGET = Number(mount.dataset.seconds);
+  const WARN_AT = 10 * 60;
+  const KEY = `timer:${mount.dataset.doc}:${mount.dataset.seed}:${mount.dataset.parts}`;
+
+  // each question's marks, from its heading ("[25]"), to pace by
+  const questions = [...document.querySelectorAll('.qsection[id^="q"]')].map(s => ({
+    id: s.id,
+    marks: Number(s.querySelector('.q-marks')?.textContent.replace(/\D/g, '') || 0),
+  }));
+  const totalMarks = questions.reduce((sum, q) => sum + q.marks, 0);
+  // the time that should be left once each question is done
+  let done = 0;
+  const leftAfter = Object.fromEntries(questions.map(q => {
+    done += q.marks;
+    return [q.id, totalMarks ? BUDGET * (1 - done / totalMarks) : 0];
+  }));
+
+  const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+  // storage can be missing or throw (private windows, blocked site data); the clock
+  // still runs for the visit, it just isn't remembered
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; }
+  }
+  function save() {
+    try {
+      if (state) localStorage.setItem(KEY, JSON.stringify(state));
+      else localStorage.removeItem(KEY);
+    } catch { /* not kept */ }
+  }
+
+  // { start, paused (ms or null), warned, ended }: null until started
+  let state = load();
+
+  const elapsed = () =>
+    state ? Math.floor(((state.paused ?? Date.now()) - state.start) / 1000) : 0;
+
+  // 2:59:07, 9:05, 0:42
+  function hms(seconds) {
+    const s = Math.abs(Math.round(seconds));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const ss = String(s % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
+  }
+  function budgetWords(seconds) {
+    const m = Math.round(seconds / 60);
+    return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`;
+  }
+
+  const box = el('span', { className: 'pt-clock' });
+  const start = el('button', {
+    type: 'button', className: 'pt-start',
+    textContent: `Time it: ${budgetWords(BUDGET)}`,
+    title: 'Exam pace: 1.2 minutes a mark',
+  });
+  const face = el('span', { className: 'pt-face', role: 'timer' });
+  const pace = el('span', { className: 'pt-pace' });
+  const pause = el('button', { type: 'button', className: 'pt-btn' });
+  const reset = el('button', {
+    type: 'button', className: 'pt-btn', textContent: 'Reset', title: 'Reset the clock',
+  });
+  box.append(start, face, pace, pause, reset);
+  nav.append(box);
+
+  // the alert: a bar under the tabs, and a short beep
+  const bar = el('div', { className: 'pt-alert', role: 'alert', hidden: true });
+  const barText = el('span');
+  const barOk = el('button', { type: 'button', className: 'pt-btn', textContent: 'OK' });
+  barOk.addEventListener('click', () => { bar.hidden = true; });
+  bar.append(barText, barOk);
+  nav.after(bar);
+
+  let audio = null;
+  function beep(times) {
+    if (!audio) return;
+    for (let i = 0; i < times; i++) {
+      const t = audio.currentTime + i * 0.35;
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.frequency.value = 880;
+      gain.gain.setValueAtTime(0.2, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+      tone.connect(gain).connect(audio.destination);
+      tone.start(t);
+      tone.stop(t + 0.25);
+    }
+  }
+  function notify(text, times) {
+    barText.textContent = text;
+    bar.style.top = `${nav.offsetHeight}px`;
+    bar.hidden = false;
+    beep(times);
+  }
+
+  function draw() {
+    const running = !!state;
+    start.hidden = running;
+    face.hidden = pace.hidden = pause.hidden = reset.hidden = !running;
+    box.classList.toggle('pt-paused', running && state.paused != null);
+    if (!running) return;
+    const left = BUDGET - elapsed();
+    box.classList.toggle('pt-over', left < 0);
+    face.textContent = left >= 0 ? `${hms(left)} left` : `${hms(left)} over`;
+    pause.textContent = state.paused != null ? 'Resume' : 'Pause';
+    // on a question's tab: the time that should be left when it is done
+    const tab = document.querySelector('.qsection.active')?.id;
+    pace.textContent = tab in leftAfter && left > 0
+      ? `Q${tab.slice(1)} done by ${hms(leftAfter[tab])} left` : '';
+  }
+
+  // the alerts fire once each, and not again on a reload
+  function check() {
+    if (!state || state.paused != null) return;
+    const left = BUDGET - elapsed();
+    if (!state.ended && left <= 0) {
+      state.ended = state.warned = true;
+      save();
+      notify("Time's up. Keep going if you're not done: the clock counts the overtime.", 3);
+    } else if (!state.warned && BUDGET > 2 * WARN_AT && left <= WARN_AT) {
+      state.warned = true;
+      save();
+      notify('10 minutes left.', 1);
+    }
+  }
+
+  function tick() { check(); draw(); }
+
+  // a sound needs the page to have been touched first: the Start button is that
+  function wakeAudio() {
+    try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); } catch { /* silent */ }
+    audio?.resume?.();
+  }
+
+  start.addEventListener('click', () => {
+    wakeAudio();
+    state = { start: Date.now(), paused: null, warned: false, ended: false };
+    save();
+    tick();
+  });
+  pause.addEventListener('click', () => {
+    wakeAudio();
+    if (state.paused != null) {
+      state.start += Date.now() - state.paused;
+      state.paused = null;
+    } else {
+      state.paused = Date.now();
+    }
+    save();
+    tick();
+  });
+  reset.addEventListener('click', () => {
+    if (!confirm('Reset the clock to the start?')) return;
+    state = null;
+    bar.hidden = true;
+    save();
+    tick();
+  });
+  // after a reload a running clock has no sound until the page is touched
+  document.addEventListener('pointerdown', wakeAudio, { once: true });
+  nav.addEventListener('click', () => setTimeout(draw));
+  document.addEventListener('visibilitychange', tick);
+  setInterval(tick, 1000);
+  mount.hidden = false;
+  tick();
+})();

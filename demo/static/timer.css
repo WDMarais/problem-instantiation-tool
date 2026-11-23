@@ -1,0 +1,71 @@
+/* The exam-pace clock in the tab bar. Screen only: a printed paper has no clock. */
+.pt-clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font: 600 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink, #1a1a1a);
+}
+
+/* the marks tally follows the clock, rather than splitting the free space with it */
+.pt-clock ~ .sm-tally { margin-left: 12px; }
+
+.pt-clock [hidden] { display: none; }
+
+.pt-face {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pt-pace {
+  font-weight: 400;
+  color: var(--ui-faint, #64748b);
+  white-space: nowrap;
+}
+
+.pt-paused .pt-face { color: var(--ui-faint, #64748b); }
+.pt-over .pt-face { color: var(--alert-ink, #b91c1c); }
+
+.pt-start,
+.pt-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--ui-line, #cbd5e1);
+  border-radius: 4px;
+  background: var(--sheet, #fff);
+  color: var(--ui-muted, #475569);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pt-start:hover,
+.pt-btn:hover { border-color: var(--ui-faint, #64748b); color: var(--ink, #1a1a1a); }
+
+/* the warning: a bar under the tabs, held there until dismissed */
+.pt-alert {
+  position: sticky; /* top: the tab bar's height, set by timer.js */
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--alert-bg, #fef2f2);
+  border-bottom: 1px solid var(--alert-line, #fca5a5);
+  color: var(--alert-ink, #b91c1c);
+  font: 600 10.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.pt-alert[hidden] { display: none; }
+
+/* a phone: the pace line is the first thing to go */
+@media screen and (max-width: 560px) {
+  .pt-pace { display: none; }
+}
+
+@media print {
+  .pt-clock, .pt-alert { display: none; }
+}
