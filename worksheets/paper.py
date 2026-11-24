@@ -2803,6 +2803,21 @@ _NOV2025_P1 = PaperSpec(
             problem_id="derivative_split_quotient",
             auto_marks=2,
         ),
+        # Question 9 whole — cubic_product_sign_line, built for it: E (the
+        # derivative and its zeros by hand), the concave-down set, A and C from B
+        # then the f·f″ set, and the t between the two tangents of gradient m.
+        PaperSlot(
+            "9",
+            17,
+            "a cubic from its roots — a turning point, concavity, f·f″ < 0, a line",
+            problem_id="cubic_product_sign_line",
+            parts=(
+                PartPick("turning_point", 4, "1"),
+                PartPick("concave", 3, "2"),
+                PartPick("product", 4, "3"),
+                PartPick("line", 6, "4"),
+            ),
+        ),
         # Question 10 whole — cylinder_rolled_sheet, built for it: the volume
         # shown (all hand-marked), then V′ and x graded with V′ = 0 by hand. The
         # source's figure (sheet and cylinder) is put in words: which sides join.
