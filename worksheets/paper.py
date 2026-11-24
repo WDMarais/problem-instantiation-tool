@@ -767,7 +767,9 @@ _TABS_JS = """
     q.button.className = 'q-memo-toggle';
     q.box = document.createElement('div');
     q.box.className = 'memo q-memo';
+    q.box.id = 'q-memo-' + head;
     q.box.hidden = true;
+    q.button.setAttribute('aria-controls', q.box.id);
     var title = document.createElement('div');
     title.className = 'q-memo-head';
     title.textContent = 'Memo for question ' + head;
@@ -817,7 +819,11 @@ _TABS_JS = """
     pick.value = id;
     secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
     links.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('data-target') === id);
+      var on = a.getAttribute('data-target') === id;
+      a.classList.toggle('active', on);
+      // a screen reader says which tab is showing, as the colour does
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     });
     if (stay) return;
     if (at) scrollToEl(at); else window.scrollTo(0, 0);
