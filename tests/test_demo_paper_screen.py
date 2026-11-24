@@ -56,7 +56,7 @@ def browser():
 
 @pytest.fixture
 def page(browser):
-    context = browser.new_context(viewport={"width": 1100, "height": 800})
+    context = browser.new_context(viewport={"width": 1280, "height": 800})
     context.route(f"{ORIGIN}/**", _serve)
     page = context.new_page()
     page.clock.install()

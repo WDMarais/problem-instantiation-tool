@@ -115,7 +115,9 @@
 
 .pt-alert[hidden] { display: none; }
 
-@media screen and (max-width: 560px) {
+/* the short count wherever the long one would push the bar onto a second row (with
+   self-marking's total beside it, that's below a wide laptop window) */
+@media screen and (max-width: 1180px) {
   .pt-wide { display: none; }
   .pt-narrow { display: inline; }
 }
