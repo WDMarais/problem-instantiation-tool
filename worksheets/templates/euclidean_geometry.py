@@ -20,6 +20,7 @@ from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
 from content.problems.diameter_chord_proportion import diameter_chord_proportion
+from content.problems.diameter_tangent_angles import diameter_tangent_angles
 from content.problems.isosceles_cyclic_two_tangents import (
     NUMBERED as ISOSCELES_TANGENTS_NUMBERED,
 )
@@ -2637,4 +2638,154 @@ ISOSCELES_CYCLIC_TWO_TANGENTS_PARTS = (
     PartSpec("equal", _isosceles_tangents_equal, default_marks=5),
     PartSpec("cyclic", _isosceles_tangents_cyclic, default_marks=4),
     PartSpec("tangent", _isosceles_tangents_tangent, default_marks=6),
+)
+
+
+def _diameter_tangent_scene(params: dict) -> str:
+    """The diameter-and-tangent figure: P at the top of the unit circle, F at the
+    foot with the horizontal tangent through it, L 2θ round from F, and M where OL
+    produced meets the tangent (computed, so M, L and O are collinear on the
+    drawing). P̂ carries the given; O's two angles are numbered as the source
+    numbers them. Display-only — every answer is baked by the generator."""
+    lab, pos, theta = params["labels"], params["pos"], params["theta"]
+    pts = {
+        role: circle_point(
+            role,
+            0.0,
+            0.0,
+            1.0,
+            pos[role],
+            label=lab[role],
+            label_dir=(
+                math.cos(math.radians(pos[role])),
+                math.sin(math.radians(pos[role])),
+            ),
+        )
+        for role in "PFL"
+    }
+    lx, ly = pts["L"].x, pts["L"].y
+    om = -1.0 / ly  # OM in radii: M = OM·L reaches the tangent y = −1
+    # L's radial label would sit on the line, towards M: turn it 60° to P's side
+    up = math.radians(pos["L"] - 60.0)
+    pts["L"] = circle_point(
+        "L",
+        0.0,
+        0.0,
+        1.0,
+        pos["L"],
+        label=lab["L"],
+        label_dir=(math.cos(up), math.sin(up)),
+    )
+    # O's label goes right, away from both numbered angles (which open left)
+    pts["O"] = Point("O", 0.0, 0.0, label=lab["O"], label_dir=(1.0, 0.25))
+    pts["M"] = Point("M", om * lx, om * ly, label=lab["M"], label_dir=(-1.0, -0.5))
+    # the tangent runs on past F, unlabelled, so it reads as a line at F
+    pts["Mf"] = Point("Mf", 0.9, -1.0, dot=False, label="")
+    angles = [
+        Angle("P", "L", "F", label=f"{theta}°", radius=34),
+        Angle("O", "P", "L", label="1", arcs=0, radius=14),
+        Angle(
+            "O", "L", "F", label="2", arcs=0, radius=_number_radius(pts, "O", "L", "F")
+        ),
+    ]
+    fig = GeometryFigure(
+        points=list(pts.values()),
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("P", "F"),  # the diameter, through O
+            Segment("P", "L"),  # the chord
+            Segment("M", "O"),  # through L
+            Segment("M", "Mf"),  # the tangent at F
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=380,
+        height=320,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _DiameterTangentValues:
+    """The letters and the given angle the stem shares with its parts."""
+
+    o: str
+    p: str
+    f: str
+    lp: str  # L
+    m: str
+    theta: int
+    central: int  # 2θ
+    tangent: int  # 90° − 2θ
+
+
+def _diameter_tangent_values(params: dict) -> _DiameterTangentValues:
+    lab = params["labels"]
+    return _DiameterTangentValues(
+        o=lab["O"],
+        p=lab["P"],
+        f=lab["F"],
+        lp=lab["L"],
+        m=lab["M"],
+        theta=params["theta"],
+        central=params["answer_central"],
+        tangent=params["answer_tangent"],
+    )
+
+
+@registers(diameter_tangent_angles)
+def template_diameter_tangent_angles(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P2 9.2: the diameter, the
+    tangent at its foot, a line from the tangent through the centre, and the
+    angle at the top; the angle at the centre, then the angle on the tangent."""
+    v = _diameter_tangent_values(params)
+    o, p, f, lp, m = v.o, v.p, v.f, v.lp, v.m
+    return ProblemCard(
+        instruction=(
+            rf"${p}{f}$ is a diameter of the circle with centre ${o}$, and "
+            rf"${m}{f}$ is a tangent to the circle at ${f}$. ${m}{o}$ cuts the "
+            rf"circle at ${lp}$, and the chord ${p}{lp}$ is drawn. "
+            rf"$\hat{{{p}}} = {v.theta}^\circ$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            DIAMETER_TANGENT_ANGLES_PARTS, diameter_tangent_angles, v, detail
+        ),
+        graph_svg=_diameter_tangent_scene(params),
+    )
+
+
+def _diameter_tangent_angles_central(v: _DiameterTangentValues) -> PartText:
+    o, p, lp = v.o, v.p, v.lp
+    return PartText(
+        rf"Calculate, with a reason, the size of ${_hat(o, '2')}$.",
+        [
+            rf"{_hat(o, '2')} = 2\hat{{{p}}} = 2 \times {v.theta}^\circ "
+            rf"= {v.central}^\circ"
+            r"\quad(\angle\text{ at centre} = 2 \times \angle\text{ at circumference})",
+            rf"\text{{or: }} {o}\hat{{{lp}}}{p} = \hat{{{p}}} = {v.theta}^\circ"
+            rf"\ (\angle\text{{s opp equal radii}}),\ "
+            rf"{_hat(o, '2')} = {v.theta}^\circ + {v.theta}^\circ = {v.central}^\circ"
+            r"\ (\text{ext }\angle\text{ of }\triangle)",
+        ],
+    )
+
+
+def _diameter_tangent_angles_tangent(v: _DiameterTangentValues) -> PartText:
+    o, p, f, m = v.o, v.p, v.f, v.m
+    return PartText(
+        rf"Calculate, with reasons, the size of $\hat{{{m}}}$.",
+        [
+            rf"{p}\hat{{{f}}}{m} = 90^\circ\quad(\text{{tan}} \perp \text{{diameter}})",
+            rf"\hat{{{m}}} = 180^\circ - 90^\circ - {v.central}^\circ "
+            rf"= {v.tangent}^\circ\quad(\angle\text{{s of }}\triangle {m}{o}{f})",
+        ],
+    )
+
+
+DIAMETER_TANGENT_ANGLES_PARTS = (
+    PartSpec("central", _diameter_tangent_angles_central, default_marks=2),
+    PartSpec("tangent", _diameter_tangent_angles_tangent, default_marks=3),
 )
