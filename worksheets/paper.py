@@ -2721,6 +2721,25 @@ _NOV2025_P1 = PaperSpec(
                 PartPick("again", 2, "4"),
             ),
         ),
+        # Question 4 whole — log_inverse_shifted_range, built for it: f = log_{1/n} x
+        # drawn, t at a whole power of n, A, f⁻¹ by the swap, its asymptote, its
+        # sketch (hand-marked in full), and the range of f⁻¹ moved right. The swap
+        # and the sketch are the hand marks.
+        PaperSlot(
+            "4",
+            10,
+            "log with a unit-fraction base — a point, the inverse, its sketch, a "
+            "shifted range",
+            problem_id="log_inverse_shifted_range",
+            parts=(
+                PartPick("t", 1, "1"),
+                PartPick("intercept", 1, "2"),
+                PartPick("inverse", 2, "3"),
+                PartPick("asymptote", 1, "4"),
+                PartPick("sketch", 3, "5"),
+                PartPick("shifted_range", 2, "6"),
+            ),
+        ),
         # Question 6 whole — hyperbola_from_line_meetings, built for it: g through
         # the foot of f's vertical asymptote, f from where g meets it. −p, a and q
         # are engine-graded; q = h + c, f in c, the x_f substitution and the
