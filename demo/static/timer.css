@@ -59,6 +59,26 @@
 
 .pt-hint[hidden] { display: none; }
 
+.pt-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  margin: 0 0 4mm;
+  font: 400 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ui-muted, #475569);
+}
+
+.pt-times[hidden] { display: none; }
+.pt-times-head { font-weight: 600; color: var(--ink, #1a1a1a); margin-right: 4px; }
+
+.pt-time {
+  padding: 2px 8px;
+  border: 1px solid var(--ui-line, #cbd5e1);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 .pt-paused .pt-face { color: var(--ui-faint, #64748b); }
 .pt-over .pt-face { color: var(--alert-ink, #b91c1c); }
 
@@ -101,5 +121,5 @@
 }
 
 @media print {
-  .pt-clock, .pt-alert, .pt-tick, .pt-hint { display: none; }
+  .pt-clock, .pt-alert, .pt-tick, .pt-hint, .pt-times { display: none; }
 }

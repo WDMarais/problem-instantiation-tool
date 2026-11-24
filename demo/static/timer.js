@@ -6,6 +6,7 @@
 // Each part has a tick for "done", in whatever order the student works, and the bar
 // says how many marks are done beside how many the exam's pace would have done by
 // now: marks for time is the exam's own budget, rough for one part, fair over many.
+// The memo then shows the time each question's tab was open beside its pace.
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept in this browser per paper, variant and redo set, so a reload or a closed
@@ -48,7 +49,8 @@
     } catch { /* not kept */ }
   }
 
-  // { start, paused (ms or null), warned, ended }: null until started
+  // { start, paused (ms or null), warned, ended, spent: { q4: ms, ... } }: null
+  // until started
   let state = load();
   // { "4.3": true, ... }: the parts ticked done
   let done = (() => {
@@ -200,7 +202,58 @@
     }
   }
 
-  function tick() { check(); draw(); }
+  // Time with each question's tab showing, while the clock runs and the page is in
+  // front: hopping between questions adds to each in turn. The screen only knows
+  // which question is showing, not which one is being worked on paper.
+  const questions = [...document.querySelectorAll('.qsection[id^="q"]')].map(sec => ({
+    id: sec.id,
+    marks: Number(sec.querySelector('.q-marks')?.textContent.replace(/\D/g, '') || 0),
+  }));
+  const showing = () => {
+    if (!state || state.paused != null || document.visibilityState !== 'visible') return null;
+    const id = document.querySelector('.qsection.active')?.id;
+    return questions.some(q => q.id === id) ? id : null;
+  };
+  let seen = null;
+  // the time since the last look goes to the question showing then
+  function account() {
+    const now = Date.now();
+    if (state && seen?.id) {
+      state.spent ??= {};
+      state.spent[seen.id] = (state.spent[seen.id] || 0) + Math.max(0, now - seen.at);
+      save();
+    }
+    seen = { id: showing(), at: now };
+  }
+  // a tab change, however it comes (tab, dropdown, a memo number's link back)
+  const watch = new MutationObserver(() => { account(); drawTimes(); });
+  for (const sec of document.querySelectorAll('.qsection')) {
+    watch.observe(sec, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // at the top of the memo: each question's time beside its exam pace
+  const memo = document.querySelector('#memo .memo');
+  const times = el('div', { className: 'pt-times', hidden: true });
+  memo?.querySelector('h2')?.after(times);
+  const minutes = ms => `${Math.round(ms / 60000)} min`;
+  // a question only passed through on the way to another isn't listed
+  const GLANCE = 30 * 1000;
+  function drawTimes() {
+    const spent = state?.spent || {};
+    times.hidden = !Object.values(spent).some(ms => ms >= GLANCE);
+    if (times.hidden || !document.getElementById('memo')?.classList.contains('active')) return;
+    times.replaceChildren(
+      el('span', { className: 'pt-times-head', textContent: 'Time with each question open' }),
+      ...questions.filter(q => spent[q.id] >= GLANCE).map(q => el('span', {
+        className: 'pt-time',
+        textContent: `Q${q.id.slice(1)} ${minutes(spent[q.id])} · pace ${minutes(q.marks * perMark * 1000)}`,
+      })),
+    );
+    times.title = 'Counted while the clock runs, for the question on screen; ' +
+      'pace is 1.2 minutes a mark';
+  }
+
+  function tick() { account(); check(); draw(); drawTimes(); }
 
   // a sound needs the page to have been touched first: the Start button is that
   function wakeAudio() {
@@ -216,6 +269,7 @@
   });
   pause.addEventListener('click', () => {
     wakeAudio();
+    account();
     if (state.paused != null) {
       state.start += Date.now() - state.paused;
       state.paused = null;
