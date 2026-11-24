@@ -113,3 +113,15 @@ def test_a_question_shows_its_own_memo_and_the_memo_tab_stays_whole(browser, pag
     toggle.click()
     assert page.evaluate(ROWS, "#memo") == whole
     page.close()
+
+
+@pytest.mark.parametrize("tab", ["q4", "memo"])
+def test_a_link_to_a_tab_opens_it_at_the_top(browser, page_file, tab):
+    page = browser.new_page(viewport={"width": 1100, "height": 800})
+    page.goto(page_file + "#" + tab)
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(100)
+    # the masthead in view, not the browser's own jump to the section
+    assert page.evaluate("scrollY") == 0
+    assert page.evaluate(WHERE, ".qsection.active")["tab"] == tab
+    page.close()

@@ -851,15 +851,19 @@ _TABS_JS = """
       });
     }
   );
-  // #q4 opens question 4; #m4.3 opens the memo at 4.3. Again once loaded: the
-  // browser's own jump to the fragment comes after this script.
+  // #q4 opens question 4 at its top, masthead and all; #m4.3 opens the memo at
+  // 4.3. Again just after loading: the browser's own jump to the fragment comes
+  // after this script, and can come as late as the load event itself.
   function open() {
     var hash = decodeURIComponent((location.hash || '').slice(1));
-    var row = hash.charAt(0) === 'm' && document.getElementById(hash);
+    // (#memo is the tab, not a line)
+    var row = document.getElementById(hash);
+    if (!row || !row.classList.contains('memo-row')) row = null;
     if (row) show('memo', row); else show(hash || secs[0].id);
   }
   open();
-  window.addEventListener('load', open);
+  window.addEventListener('load', function () { setTimeout(open); });
+  window.addEventListener('hashchange', open);
 })();
 </script>
 """
