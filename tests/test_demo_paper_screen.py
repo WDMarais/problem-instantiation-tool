@@ -1,9 +1,9 @@
 """A paper worked on screen, in a browser. The exam-pace clock, under a fake clock: it
 counts down from the marks' worth of time, counts the marks of the parts ticked done
-beside the exam's pace, warns at 10 minutes left and at time up, runs on into
-overtime, pauses, and survives a reload. And light
-or dark: it follows the system or the reader's pick, figures keep their printed
-colours, and print stays light. Numbers only: the page is a generated paper.
+beside the exam's pace, times each question's tab, warns at 10 minutes left and at
+time up, runs on into overtime, pauses, and survives a reload. And light or dark: it
+follows the system or the reader's pick, figures keep their printed colours, and
+print stays light. Numbers only: the page is a generated paper.
 Requests go to the app in-process.
 """
 
@@ -90,6 +90,11 @@ def _go(page, span: str) -> None:
     page.clock.run_for(1100)
 
 
+def _marks_of(page, question: str) -> int:
+    text = page.locator(f"#{question} .q-marks").inner_text()
+    return int(re.sub(r"\D", "", text))
+
+
 def test_the_clock_counts_down_three_hours(page):
     assert page.locator(".pt-start").inner_text() == "Time it: 3 h"
     page.click(".pt-start")
@@ -144,6 +149,49 @@ def test_once_the_clock_starts_each_question_says_what_the_ticks_are_for(page):
     # gone at the first tick: it's been found
     _ticked(page, 1)
     assert hint.is_hidden()
+
+
+def _times(page) -> list[str]:
+    page.click('.qnav a[data-target="memo"]')
+    return page.locator(".pt-time").all_inner_texts()
+
+
+def test_the_memo_shows_the_time_each_question_was_open(page):
+    page.click(".pt-start")
+    page.click('.qnav a[data-target="q3"]')
+    _go(page, "00:10:00")
+    page.click('.qnav a[data-target="q1"]')
+    _go(page, "00:04:00")
+    # back to Q3: hopping adds to it
+    page.click('.qnav a[data-target="q3"]')
+    _go(page, "00:06:00")
+    # paused time is no question's
+    page.click(".pt-btn:text('Pause')")
+    _go(page, "00:30:00")
+    q1, q3 = (round(_marks_of(page, q) * 1.2) for q in ("q1", "q3"))
+    assert _times(page) == [f"Q1 4 min · pace {q1} min", f"Q3 16 min · pace {q3} min"]
+
+
+def test_a_page_in_the_background_counts_for_no_question(page):
+    page.click(".pt-start")
+    page.click('.qnav a[data-target="q2"]')
+    _go(page, "00:05:00")
+    page.evaluate(
+        """() => {
+          Object.defineProperty(document, 'visibilityState', {value: 'hidden',
+            configurable: true});
+          document.dispatchEvent(new Event('visibilitychange'));
+        }"""
+    )
+    _go(page, "00:20:00")
+    page.evaluate(
+        """() => {
+          Object.defineProperty(document, 'visibilityState', {value: 'visible',
+            configurable: true});
+          document.dispatchEvent(new Event('visibilitychange'));
+        }"""
+    )
+    assert _times(page)[0].startswith("Q2 5 min")
 
 
 def test_a_phone_gets_the_short_count(browser):
