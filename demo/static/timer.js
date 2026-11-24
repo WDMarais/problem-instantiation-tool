@@ -93,7 +93,9 @@
   nav.append(box);
 
   for (const p of parts) {
+    // named for its part: a screen reader would otherwise hear only "check mark"
     p.tick = el('button', { type: 'button', className: 'pt-tick', textContent: '✓' });
+    p.tick.setAttribute('aria-label', `${p.num} done`);
     p.tick.addEventListener('click', () => {
       if (done[p.num]) delete done[p.num]; else done[p.num] = true;
       saveDone();

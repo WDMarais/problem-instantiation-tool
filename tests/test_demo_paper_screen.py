@@ -172,6 +172,13 @@ def test_the_memo_shows_the_time_each_question_was_open(page):
     assert _times(page) == [f"Q1 4 min · pace {q1} min", f"Q3 16 min · pace {q3} min"]
 
 
+def test_a_tick_is_named_for_its_part(page):
+    tick = page.get_by_role("button", name="1.1.1 done")
+    assert tick.get_attribute("aria-pressed") == "false"
+    tick.click()
+    assert tick.get_attribute("aria-pressed") == "true"
+
+
 def test_a_page_in_the_background_counts_for_no_question(page):
     page.click(".pt-start")
     page.click('.qnav a[data-target="q2"]')

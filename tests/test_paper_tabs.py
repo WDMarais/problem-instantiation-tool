@@ -115,6 +115,26 @@ def test_a_question_shows_its_own_memo_and_the_memo_tab_stays_whole(browser, pag
     page.close()
 
 
+def test_a_screen_reader_hears_which_tab_is_showing(browser, page_file):
+    page = browser.new_page(viewport={"width": 1100, "height": 800})
+    page.goto(page_file)
+    current = (
+        "() => [...document.querySelectorAll('.qnav a[aria-current]')]"
+        ".map(a => a.dataset.target)"
+    )
+    assert page.evaluate(current) == ["q1"]
+    page.click('.qnav a[data-target="q4"]')
+    assert page.evaluate(current) == ["q4"]
+    # found by its name, then held by place: its name turns to "Hide ..." when open
+    assert page.get_by_role("button", name="Show the memo for Q4").count() == 1
+    toggle = page.locator("#q4 .q-memo-toggle")
+    assert toggle.get_attribute("aria-expanded") == "false"
+    toggle.click()
+    box = page.locator("#" + toggle.get_attribute("aria-controls"))
+    assert box.is_visible() and toggle.get_attribute("aria-expanded") == "true"
+    page.close()
+
+
 @pytest.mark.parametrize("tab", ["q4", "memo"])
 def test_a_link_to_a_tab_opens_it_at_the_top(browser, page_file, tab):
     page = browser.new_page(viewport={"width": 1100, "height": 800})
