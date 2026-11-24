@@ -6,7 +6,8 @@
 // Each part has a tick for "done", in whatever order the student works, and the bar
 // says how many marks are done beside how many the exam's pace would have done by
 // now: marks for time is the exam's own budget, rough for one part, fair over many.
-// The memo then shows the time each question's tab was open beside its pace.
+// The memo then shows the time each question's tab was open beside its pace, and
+// the marks self-marking gave it.
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept in this browser per paper, variant and redo set, so a reload or a closed
@@ -248,12 +249,21 @@
       el('span', { className: 'pt-times-head', textContent: 'Time with each question open' }),
       ...questions.filter(q => spent[q.id] >= GLANCE).map(q => el('span', {
         className: 'pt-time',
-        textContent: `Q${q.id.slice(1)} ${minutes(spent[q.id])} · pace ${minutes(q.marks * perMark * 1000)}`,
+        textContent: `Q${q.id.slice(1)} ${minutes(spent[q.id])} · ` +
+          `pace ${minutes(q.marks * perMark * 1000)}${scored(q)}`,
       })),
     );
     times.title = 'Counted while the clock runs, for the question on screen; ' +
-      'pace is 1.2 minutes a mark';
+      'pace is 1.2 minutes a mark; marks are your own, from the memo below';
   }
+  // the marks self-marking has given it: "· 9/12 marks", or "· 5/8 marks so far"
+  // while lines are still to mark
+  function scored(q) {
+    const s = window.pitScores?.[q.id.slice(1)];
+    if (!s?.marked) return '';
+    return ` · ${s.got}/${s.out} marks${s.all ? '' : ' so far'}`;
+  }
+  document.addEventListener('pit:scores', drawTimes);
 
   function tick() { account(); check(); draw(); drawTimes(); }
 
