@@ -136,6 +136,16 @@ def test_parts_ticked_done_count_beside_the_exam_pace(page):
     assert page.locator('.pt-tick[aria-pressed="true"]').count() == 0
 
 
+def test_once_the_clock_starts_each_question_says_what_the_ticks_are_for(page):
+    hint = page.locator("#q1 .pt-hint")
+    assert hint.is_hidden()
+    page.click(".pt-start")
+    assert hint.inner_text().startswith("Tick the box in a part's corner")
+    # gone at the first tick: it's been found
+    _ticked(page, 1)
+    assert hint.is_hidden()
+
+
 def test_a_phone_gets_the_short_count(browser):
     context = browser.new_context(viewport={"width": 390, "height": 800})
     context.route(f"{ORIGIN}/**", _serve)

@@ -51,6 +51,14 @@
   color: var(--ink-on, #fff);
 }
 
+.pt-hint {
+  margin: -2mm 0 3mm;
+  font: 400 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ui-muted, #475569);
+}
+
+.pt-hint[hidden] { display: none; }
+
 .pt-paused .pt-face { color: var(--ui-faint, #64748b); }
 .pt-over .pt-face { color: var(--alert-ink, #b91c1c); }
 
@@ -93,5 +101,5 @@
 }
 
 @media print {
-  .pt-clock, .pt-alert, .pt-tick { display: none; }
+  .pt-clock, .pt-alert, .pt-tick, .pt-hint { display: none; }
 }
