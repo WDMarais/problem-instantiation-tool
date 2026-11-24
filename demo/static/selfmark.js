@@ -125,15 +125,25 @@ if (mount && parts.length) {
     tally.textContent = `Your marks: ${score(done, parts, ' so far')}`;
     tally.title = `The paper is out of ${total}`;
     tally.hidden = !done.length && !memoShown();
+    // each question's score, for the memo's line of time per question (timer.js)
+    const scores = {};
     byQuestion.replaceChildren(...heads.map(head => {
       const qs = parts.filter(p => p.head === head);
       const marked = qs.filter(p => marks[p.num] !== undefined);
+      scores[head] = {
+        got: marked.reduce((s, p) => s + marks[p.num], 0),
+        out: marked.reduce((s, p) => s + p.out, 0),
+        marked: marked.length,
+        all: marked.length === qs.length,
+      };
       const q = el('span', { className: 'sm-q' });
       q.textContent = `Q${head} ${score(marked, qs)}`;
       // a question with lines still to mark says so, rather than reading as a low score
       if (marked.length < qs.length) q.classList.add('sm-open');
       return q;
     }));
+    window.pitScores = scores;
+    document.dispatchEvent(new Event('pit:scores'));
     const missed = dropped();
     redo.hidden = !missed.length;
     redo.textContent = 'Redo what I dropped marks on' +

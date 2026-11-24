@@ -172,6 +172,33 @@ def test_the_memo_shows_the_time_each_question_was_open(page):
     assert _times(page) == [f"Q1 4 min · pace {q1} min", f"Q3 16 min · pace {q3} min"]
 
 
+def test_a_question_s_time_has_its_self_marked_score_beside_it(page):
+    page.click(".pt-start")
+    _go(page, "00:04:00")
+    q1 = round(_marks_of(page, "q1") * 1.2)
+    assert _times(page) == [f"Q1 4 min · pace {q1} min"]
+    rows = page.locator("#memo .memo-row").filter(has=page.locator(".sm-pick"))
+    q1_rows = [
+        rows.nth(i)
+        for i in range(rows.count())
+        if rows.nth(i).locator(".memo-num").inner_text().strip().startswith("1.")
+    ]
+    # one line marked: a score so far
+    first_out = q1_rows[0].locator(".sm-pick button").count() - 1
+    q1_rows[0].locator(".sm-pick button").last.click()
+    assert page.locator(".pt-time").all_inner_texts() == [
+        f"Q1 4 min · pace {q1} min · {first_out}/{first_out} marks so far"
+    ]
+    # every line: the question's score, one mark dropped
+    for row in q1_rows[1:]:
+        row.locator(".sm-pick button").last.click()
+    q1_rows[-1].locator(".sm-pick button").nth(-2).click()
+    out = _marks_of(page, "q1")
+    assert page.locator(".pt-time").all_inner_texts() == [
+        f"Q1 4 min · pace {q1} min · {out - 1}/{out} marks"
+    ]
+
+
 def test_a_tick_is_named_for_its_part(page):
     tick = page.get_by_role("button", name="1.1.1 done")
     assert tick.get_attribute("aria-pressed") == "false"
