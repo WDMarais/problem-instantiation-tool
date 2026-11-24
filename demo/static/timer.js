@@ -100,6 +100,18 @@
     p.slot.append(p.tick);
   }
 
+  // until the first tick, a line under each question's heading saying what the
+  // corner boxes are for (only once the clock is going: before, they're optional)
+  const hints = [...document.querySelectorAll('.qsection .q-head')].map(head => {
+    const hint = el('p', {
+      className: 'pt-hint',
+      textContent: 'Tick the box in a part\'s corner when it\'s done, in any order: ' +
+        'the bar counts your marks done beside the exam pace.',
+    });
+    head.after(hint);
+    return hint;
+  });
+
   // the alert: a bar under the tabs, and a short beep
   const bar = el('div', { className: 'pt-alert', role: 'alert', hidden: true });
   const barText = el('span');
@@ -153,6 +165,7 @@
       p.slot.classList.toggle('pt-done', on);
     }
     const anyDone = Object.keys(done).length > 0;
+    for (const hint of hints) hint.hidden = !state || anyDone;
     tally.hidden = !state && !anyDone;
     const due = state && elapsed() >= PACE_FROM * perMark
       ? Math.min(totalMarks, Math.floor(elapsed() / perMark)) : null;
