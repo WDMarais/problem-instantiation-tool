@@ -3829,6 +3829,31 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("apex", 4, "4"),
             ),
         ),
+        # Question 9
+        #
+        # 9.1 — the source asks for the angle-at-centre proof, so the slot takes
+        # that variant of the hand-marked pool rather than rotating through it.
+        PaperSlot(
+            "9.1",
+            5,
+            "prove the angle at the centre is twice the angle at the circumference "
+            "(hand-marked)",
+            static=_Q9_CIRCLE_PROOFS.variants[0],
+        ),
+        # 9.2 — diameter_tangent_angles, built for it (2026-11-24): a diameter, the
+        # tangent at its foot, a line from the tangent through the centre; Ô₂ by the
+        # centre theorem, then M̂ in △MOF. 4 of 5 engine-graded; the PF̂M = 90° line
+        # is hand-marked.
+        PaperSlot(
+            "9.2",
+            5,
+            "a diameter and a tangent: the angle at the centre, then a triangle",
+            problem_id="diameter_tangent_angles",
+            parts=(
+                PartPick("central", 2, "1"),
+                PartPick("tangent", 3, "2"),
+            ),
+        ),
     ),
 )
 
