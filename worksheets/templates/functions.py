@@ -7,6 +7,7 @@ compounds.
 from __future__ import annotations
 
 import dataclasses
+import math
 from dataclasses import dataclass
 
 import sympy
@@ -27,6 +28,7 @@ from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_me
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
+from content.problems.log_inverse_shifted_range import log_inverse_shifted_range
 from content.problems.parabola_and_exponential import model as parabola_exp_model
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import model as parabola_line_model
@@ -2289,4 +2291,152 @@ EXPONENTIAL_POINT_IMAGE_PARTS = (
     PartSpec("range", _exponential_point_image_range, default_marks=1),
     PartSpec("sketch", _exponential_point_image_sketch, default_marks=3),
     PartSpec("image", _exponential_point_image_image, default_marks=3),
+)
+
+
+@registers(log_inverse_shifted_range)
+def template_log_inverse_shifted_range(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 Q4: f = log_{1/n} x drawn
+    with A and (P ; t) on it, then t, A, f⁻¹, its asymptote, its sketch and the
+    range of f⁻¹ moved right (see ``content/problems/log_inverse_shifted_range.py``).
+    """
+    n, big_p = params["n"], params["P"]
+    return ProblemCard(
+        instruction=(
+            rf"The graph of $f(x) = \log_{{{_li_base(n)}}} x$ is drawn below. A is "
+            rf"the $x$-intercept of $f$, and $({big_p};\ t)$ lies on $f$."
+        ),
+        display_math=rf"f(x) = \log_{{{_li_base(n)}}} x",
+        worked_steps=[],
+        graph_svg=render_scene(_li_scene(n, big_p, params["t"])),
+        subparts=compose_parts(
+            LOG_INVERSE_SHIFTED_RANGE_PARTS, log_inverse_shifted_range, params, detail
+        ),
+    )
+
+
+def _li_base(n: int) -> str:
+    return rf"\frac{{1}}{{{n}}}"
+
+
+def _li_scene(n: int, big_p: int, t: int) -> CartesianScene:
+    """f = log_{1/n} x falling through A(1 ; 0) and (P ; t). No numbers on the
+    axes: the source prints only the point's P."""
+    x_hi = big_p * 1.15 + 0.5
+    y_lo, y_hi = t - 1.0, max(2.0, (1 - t) / 2)
+
+    def f(x: float) -> float:
+        return -math.log(x) / math.log(n)
+
+    x_start = n ** (-(y_hi + 1))  # f(x_start) = y_hi + 1, above the window
+    xs = [x_start * (x_hi / x_start) ** (i / 240) for i in range(241)]
+    return CartesianScene(
+        x_min=-0.12 * x_hi,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            Polyline(points=tuple((x, f(x)) for x in xs)),
+            ScenePoint(1.0, 0.0, label="A"),
+            ScenePoint(float(big_p), float(t), label=f"({big_p} ; t)"),
+            Label(x_hi * 0.97, f(x_hi * 0.97) + 0.35, "f", italic=True),
+        ),
+    )
+
+
+def _log_inverse_shifted_range_t(p: dict) -> PartText:
+    n, big_p, k = p["n"], p["P"], p["k"]
+    return PartText(
+        "Calculate the value of $t$.",
+        [
+            rf"t = \log_{{{_li_base(n)}}} {big_p}",
+            rf"\left({_li_base(n)}\right)^{{t}} = {big_p} = {n}^{{{k}}} = "
+            rf"\left({_li_base(n)}\right)^{{{-k}}}",
+            rf"t = {-k}",
+        ],
+    )
+
+
+def _log_inverse_shifted_range_intercept(p: dict) -> PartText:
+    n = p["n"]
+    return PartText(
+        "Write down the coordinates of A.",
+        [
+            rf"\log_{{{_li_base(n)}}} x = 0 \;\Rightarrow\; x = "
+            rf"\left({_li_base(n)}\right)^{{0}} = 1",
+            r"A(1;\ 0)",
+        ],
+    )
+
+
+def _log_inverse_shifted_range_inverse(p: dict) -> PartText:
+    n = p["n"]
+    return PartText(
+        r"Determine the equation of $f^{-1}$, the inverse of $f$, in the form "
+        r"$y = \ldots$",
+        [
+            rf"y = \log_{{{_li_base(n)}}} x",
+            rf"\text{{swap }} x \leftrightarrow y:\quad x = \log_{{{_li_base(n)}}} y",
+            rf"y = \left({_li_base(n)}\right)^{{x}} \quad (= {n}^{{-x}})",
+        ],
+    )
+
+
+def _log_inverse_shifted_range_asymptote(p: dict) -> PartText:
+    return PartText(
+        r"Write down the equation of the asymptote of $f^{-1}$.",
+        [r"f \text{ has the asymptote } x = 0, \text{ so } f^{-1} \text{ has } y = 0"],
+    )
+
+
+def _log_inverse_shifted_range_sketch(p: dict) -> PartText:
+    n = p["n"]
+    # the asymptote is the x-axis itself: a dashed line and label would sit on it
+    scene = exponential_scene(
+        1, 1 / n, 0, points=((0, 1), (-1, n)), show_asymptote=False
+    )
+    return PartText(
+        r"Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other "
+        "point on it, and its asymptote.",
+        [
+            r"\text{shape: falling, since } 0 < \tfrac{1}{" + str(n) + r"} < 1",
+            r"\text{y-intercept: } \left(" + _li_base(n) + r"\right)^{0} = 1:\ "
+            r"(0;\ 1); \text{ no x-intercept}",
+            r"\text{asymptote: } y = 0",
+            r"\text{another point: } \left("
+            + _li_base(n)
+            + r"\right)^{-1} = "
+            + rf"{n}:\ (-1;\ {n})",
+        ],
+        memo_svg=render_scene(scene),
+    )
+
+
+def _log_inverse_shifted_range_shifted_range(p: dict) -> PartText:
+    n, d, x_from, top = p["n"], p["d"], p["x_from"], p["top"]
+    unit = "unit" if d == 1 else "units"
+    return PartText(
+        rf"The graph of $h$ is $f^{{-1}}$ translated {d} {unit} to the right. "
+        rf"Determine the $y$-values of $h$ where $x > {x_from}$.",
+        [
+            rf"h(x) = \left({_li_base(n)}\right)^{{x - {d}}}",
+            rf"h({x_from}) = \left({_li_base(n)}\right)^{{{x_from - d}}} = {top}:\ "
+            rf"({x_from};\ {top}) \text{{ lies on }} h",
+            rf"h \text{{ falls towards }} y = 0, \text{{ so for }} x > {x_from}:\quad "
+            rf"0 < y < {top}",
+        ],
+    )
+
+
+LOG_INVERSE_SHIFTED_RANGE_PARTS = (
+    PartSpec("t", _log_inverse_shifted_range_t, default_marks=1),
+    PartSpec("intercept", _log_inverse_shifted_range_intercept, default_marks=1),
+    PartSpec("inverse", _log_inverse_shifted_range_inverse, default_marks=2),
+    PartSpec("asymptote", _log_inverse_shifted_range_asymptote, default_marks=1),
+    PartSpec("sketch", _log_inverse_shifted_range_sketch, default_marks=3),
+    PartSpec(
+        "shifted_range", _log_inverse_shifted_range_shifted_range, default_marks=2
+    ),
 )
