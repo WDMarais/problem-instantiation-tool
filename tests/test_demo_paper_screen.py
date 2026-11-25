@@ -3,7 +3,8 @@ counts down from the marks' worth of time, counts the marks of the parts ticked 
 beside the exam's pace, times each question's tab, warns at 10 minutes left and at
 time up, runs on into overtime, pauses, and survives a reload. And light or dark: it
 follows the system or the reader's pick, figures keep their printed colours, and
-print stays light. Numbers only: the page is a generated paper.
+print stays light. Every state passes axe-core's accessibility rules, light and dark,
+on a laptop and a phone. Numbers only: the page is a generated paper.
 Requests go to the app in-process.
 """
 
@@ -335,3 +336,46 @@ def test_a_picked_theme_is_kept_across_papers_and_never_printed(dark_system):
     page.emulate_media(media="print")
     got = page.evaluate(COLOURS)
     assert got["page"] == WHITE and got["ink"] == INK
+
+
+# axe-core's automated accessibility rules (WCAG A/AA and best practice) over each
+# state of a worked paper. It catches what it can see: names, roles, contrast,
+# landmarks. How a screen reader actually reads the page still wants a person.
+axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
+
+
+def _violations(page) -> list[str]:
+    found = axe.run(page).response["violations"]
+    return [f"{v['id']}: {[n['target'] for n in v['nodes'][:3]]}" for v in found]
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+@pytest.mark.parametrize("width", [1280, 390])
+def test_every_state_of_a_worked_paper_passes_axe(browser, scheme, width):
+    context = browser.new_context(
+        viewport={"width": width, "height": 800}, color_scheme=scheme
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.clock.install()
+    page.goto(ORIGIN + PAPER)
+    assert _violations(page) == [], "fresh"
+    # the clock going, a part ticked, a question's memo open
+    page.click(".pt-start")
+    _ticked(page, 1)
+    page.click("#q1 .q-memo-toggle")
+    assert _violations(page) == [], "working Q1"
+    # time up: the alert bar
+    _go(page, "03:00:01")
+    assert page.locator(".pt-alert").is_visible()
+    assert _violations(page) == [], "time up"
+    # the memo, self-marked, with each question's time
+    page.click(".pt-alert .pt-btn")
+    # (a phone picks its tab from a list)
+    if width < 600:
+        page.select_option(".qnav select", "memo")
+    else:
+        page.click('.qnav a[data-target="memo"]')
+    page.locator(".sm-pick button").first.click()
+    assert _violations(page) == [], "memo"
+    context.close()
