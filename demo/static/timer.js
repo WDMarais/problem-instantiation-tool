@@ -85,12 +85,14 @@
   });
   const face = el('span', { className: 'pt-face', role: 'timer' });
   const pause = el('button', { type: 'button', className: 'pt-btn' });
-  const reset = el('button', {
-    type: 'button', className: 'pt-btn', textContent: 'Reset', title: 'Reset the clock',
+  // always there, so a paper come back to can be worked fresh
+  const over = el('button', {
+    type: 'button', className: 'pt-btn', textContent: 'Start over',
+    title: 'Clear the clock, the done ticks and your marks on this paper',
   });
   // "38 of 150 marks done · exam pace 45"; a phone gets "38/150 · pace 45"
   const tally = el('span', { className: 'pt-tally' });
-  box.append(start, face, pause, reset, tally);
+  box.append(start, face, pause, over, tally);
   nav.append(box);
 
   for (const p of parts) {
@@ -150,7 +152,7 @@
   function draw() {
     const running = !!state;
     start.hidden = running;
-    face.hidden = pause.hidden = reset.hidden = !running;
+    face.hidden = pause.hidden = !running;
     box.classList.toggle('pt-paused', running && state.paused != null);
     drawDone();
     if (!running) return;
@@ -291,15 +293,19 @@
     save();
     tick();
   });
-  reset.addEventListener('click', () => {
-    const ticks = Object.keys(done).length > 0;
-    if (!confirm(ticks ? 'Reset the clock, and clear your done ticks?'
-      : 'Reset the clock to the start?')) return;
+  // the clock, the ticks, and self-marking's marks (selfmark.js clears its own on
+  // pit:start-over)
+  over.addEventListener('click', () => {
+    const marked = Object.values(window.pitScores || {}).some(s => s.marked);
+    if (!state && !Object.keys(done).length && !marked) return;
+    if (!confirm('Start this paper over? This clears the clock, your done ticks ' +
+      'and your marks.')) return;
     state = null;
     done = {};
     saveDone();
     bar.hidden = true;
     save();
+    document.dispatchEvent(new Event('pit:start-over'));
     tick();
   });
   // after a reload a running clock has no sound until the page is touched
