@@ -10,8 +10,8 @@
 // the marks self-marking gave it.
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
-// and kept in this browser per paper, variant and redo set, so a reload or a closed
-// tab doesn't lose it. Nothing is sent.
+// and kept per tab, paper, variant and redo set: a reload doesn't lose it, and a
+// new tab is a new sitting. Nothing is sent.
 (() => {
   const mount = document.querySelector('.pit-timer');
   const nav = document.querySelector('.qnav');
@@ -38,15 +38,17 @@
   const totalMarks = parts.reduce((sum, p) => sum + p.marks, 0);
   const perMark = totalMarks ? BUDGET / totalMarks : 0;
 
-  // storage can be missing or throw (private windows, blocked site data); the clock
-  // still runs for the visit, it just isn't remembered
+  // A sitting belongs to its tab: a reload keeps it, another tab on the same paper
+  // has its own clock (two tabs sharing one would each save over the other's times).
+  // Storage can be missing or throw (private windows, blocked site data); the clock
+  // still runs for the visit, it just isn't remembered.
   function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; }
+    try { return JSON.parse(sessionStorage.getItem(KEY)) || null; } catch { return null; }
   }
   function save() {
     try {
-      if (state) localStorage.setItem(KEY, JSON.stringify(state));
-      else localStorage.removeItem(KEY);
+      if (state) sessionStorage.setItem(KEY, JSON.stringify(state));
+      else sessionStorage.removeItem(KEY);
     } catch { /* not kept */ }
   }
 
@@ -55,10 +57,10 @@
   let state = load();
   // { "4.3": true, ... }: the parts ticked done
   let done = (() => {
-    try { return JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch { return {}; }
+    try { return JSON.parse(sessionStorage.getItem(DONE_KEY)) || {}; } catch { return {}; }
   })();
   function saveDone() {
-    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch { /* not kept */ }
+    try { sessionStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch { /* not kept */ }
   }
 
   const elapsed = () =>
