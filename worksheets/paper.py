@@ -522,7 +522,7 @@ body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
        background: var(--sheet); box-shadow: 0 1px 4px var(--shadow); }
 .paper-header { text-align: center; border-bottom: 2px solid var(--ink);
                 padding-bottom: 6px; margin-bottom: 4mm; }
-.paper-title { font-size: 15pt; font-weight: bold; letter-spacing: .3px; }
+.paper-title { margin: 0; font-size: 15pt; font-weight: bold; letter-spacing: .3px; }
 .paper-sub { font-size: 9.5pt; color: var(--muted); margin-top: 2px; }
 .disclaimer { font-size: 8pt; font-style: italic; color: var(--faint);
               text-align: center; border: 1px solid var(--rule-soft);
@@ -783,6 +783,7 @@ _TABS_JS = """
       q.box.hidden = !q.open;
       if (q.open) lend(q); else homeAll();
       draw();
+      reachable();
     });
     draw();
     sec.appendChild(q.button);
@@ -825,6 +826,7 @@ _TABS_JS = """
       if (on) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    reachable();
     if (stay) return;
     if (at) scrollToEl(at); else window.scrollTo(0, 0);
   }
@@ -870,6 +872,19 @@ _TABS_JS = """
   open();
   window.addEventListener('load', function () { setTimeout(open); });
   window.addEventListener('hashchange', open);
+  window.addEventListener('resize', reachable);
+  // A memo line too wide for the screen (a phone) scrolls sideways, which a keyboard
+  // can only do once the line takes focus: the lines that overflow do, and only
+  // those, so the rest add no stops. Measured on the tab showing (a hidden one has
+  // no width), so again on each tab change and resize.
+  function reachable() {
+    var lines = document.querySelectorAll('.memo-steps > div');
+    for (var i = 0; i < lines.length; i++) {
+      var e = lines[i];
+      if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;
+      else e.removeAttribute('tabindex');
+    }
+  }
 })();
 </script>
 """
@@ -1010,7 +1025,7 @@ def _masthead_html(
         sub = f"Practice paper · {spec.total_marks} marks"
     return (
         '<div class="paper-header">'
-        f'<div class="paper-title">{spec.title}</div>'
+        f'<h1 class="paper-title">{spec.title}</h1>'
         f'<div class="paper-sub">{sub}</div>'
         f"{meta}"
         "</div>"
@@ -1115,9 +1130,9 @@ def render_paper_html(
         else ""
     )
     doc = (
-        f'<div class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
+        f'<main class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
         f"{''.join(html for _, html in sections)}"
-        f"{memo_html}</div>"
+        f"{memo_html}</main>"
     )
     return _html_document(spec.title, nav + doc, script=_TABS_JS)
 
