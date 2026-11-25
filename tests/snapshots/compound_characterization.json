@@ -148689,6 +148689,5768 @@
     ]
    }
   },
+  "cyclic_quad_perpendicular_chord": {
+   "0": {
+    "canonicals": [
+     "{'value': 58, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1b02328a0a82dbec",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 32^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 58^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 32^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 122^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 58^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1b02328a0a82dbec",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 32^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 32^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 32,
+     "answer_angle": 58,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 116.9,
+      "Q": 63.1,
+      "R": 0.8999999999999986,
+      "S": 179.1,
+      "T": -63.1
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 14.6,
+      "scale": 0.995
+     },
+     "reason_angle": "same_segment",
+     "u": 26.9,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "{'value': 66, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "84593447b5c7e110",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 24^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{R} = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\quad(\\angle\\text{s of }\\triangle QVR)",
+        "Q\\hat{T}S = \\hat{R} = 66^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 24^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "S\\hat{P}Q = 180^\\circ - \\hat{R} = 114^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{S}_1 = \\hat{R} = 66^\\circ\\quad(\\text{given})",
+        "\\therefore S\\hat{P}Q + \\hat{S}_1 = 180^\\circ",
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Q}_1 = 180^\\circ - \\hat{V}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }PQ \\parallel SR)",
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "84593447b5c7e110",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 24^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 24^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 24,
+     "answer_angle": 66,
+     "labels": {
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "T": "T",
+      "V": "V"
+     },
+     "pos": {
+      "P": 120.5,
+      "Q": 59.5,
+      "R": -11.5,
+      "S": 191.5,
+      "T": -59.5
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 91.8,
+      "scale": 0.924
+     },
+     "reason_angle": "same_segment",
+     "u": 30.5,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "{'value': 52, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7d0bc91053af7139",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 38^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 38^\\circ = 52^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 52^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 38^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 38^\\circ = 52^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 128^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 52^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7d0bc91053af7139",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 38^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 38^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 38^\\circ = 52^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 38,
+     "answer_angle": 52,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 108.1,
+      "Q": 71.9,
+      "R": 4.100000000000001,
+      "S": 175.9,
+      "T": -71.9
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 208.1,
+      "scale": 0.881
+     },
+     "reason_angle": "same_segment",
+     "u": 18.1,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "{'value': 56, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a785d56cdb39277e",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 34^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 56^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 34^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 124^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 56^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a785d56cdb39277e",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 34^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 34^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 34,
+     "answer_angle": 56,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 115.9,
+      "Q": 64.1,
+      "R": 3.8999999999999986,
+      "S": 176.1,
+      "T": -64.1
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 162.7,
+      "scale": 0.978
+     },
+     "reason_angle": "same_segment",
+     "u": 25.9,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "{'value': 55, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "5180ad03f84b4fac",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 35^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{Y} = 180^\\circ - 90^\\circ - 35^\\circ = 55^\\circ\\quad(\\angle\\text{s of }\\triangle XMY)",
+        "X\\hat{T}Z = \\hat{Y} = 55^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 35^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 35^\\circ = 55^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "Z\\hat{W}X = 180^\\circ - \\hat{Y} = 125^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{Z}_1 = \\hat{Y} = 55^\\circ\\quad(\\text{given})",
+        "\\therefore Z\\hat{W}X + \\hat{Z}_1 = 180^\\circ",
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{X}_1 = 180^\\circ - \\hat{M}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }WX \\parallel ZY)",
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "5180ad03f84b4fac",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 35^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 35^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 35^\\circ = 55^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 35,
+     "answer_angle": 55,
+     "labels": {
+      "P": "W",
+      "Q": "X",
+      "R": "Y",
+      "S": "Z",
+      "T": "T",
+      "V": "M"
+     },
+     "pos": {
+      "P": 110.1,
+      "Q": 69.9,
+      "R": 0.10000000000000142,
+      "S": 179.9,
+      "T": -69.9
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 239.9,
+      "scale": 0.871
+     },
+     "reason_angle": "same_segment",
+     "u": 20.1,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "{'value': 62, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e8382d74287a563a",
+     "instruction": "$ABCD$ is a cyclic quadrilateral, and the chord $BE$ meets $DC$ at right angles at $F$. The chords $AE$ and $DE$ are drawn. $\\hat{B}_2 = 28^\\circ$ and $\\hat{C} = \\hat{D}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $B\\hat{E}D$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{C} = 180^\\circ - 90^\\circ - 28^\\circ = 62^\\circ\\quad(\\angle\\text{s of }\\triangle BFC)",
+        "B\\hat{E}D = \\hat{C} = 62^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{D}_2 = \\hat{B}_2 = 28^\\circ\\ (\\angle\\text{s in the same segment}),\\ B\\hat{E}D = 180^\\circ - 90^\\circ - 28^\\circ = 62^\\circ\\ (\\angle\\text{s of }\\triangle DFE)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB \\parallel DC$.",
+       "marks": 3,
+       "memo_steps": [
+        "D\\hat{A}B = 180^\\circ - \\hat{C} = 118^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{D}_1 = \\hat{C} = 62^\\circ\\quad(\\text{given})",
+        "\\therefore D\\hat{A}B + \\hat{D}_1 = 180^\\circ",
+        "\\therefore AB \\parallel DC\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AE$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{B}_1 = 180^\\circ - \\hat{F}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }AB \\parallel DC)",
+        "\\therefore AE\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e8382d74287a563a",
+     "instruction": "$ABCD$ is a cyclic quadrilateral, and the chord $BE$ meets $DC$ at right angles at $F$. The chords $AE$ and $DE$ are drawn. $\\hat{B}_2 = 28^\\circ$ and $\\hat{C} = \\hat{D}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $B\\hat{E}D$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{D}_2 = \\hat{B}_2 = 28^\\circ\\ (\\angle\\text{s in the same segment}),\\ B\\hat{E}D = 180^\\circ - 90^\\circ - 28^\\circ = 62^\\circ\\ (\\angle\\text{s of }\\triangle DFE)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB \\parallel DC$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB \\parallel DC\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AE$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AE\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 28,
+     "answer_angle": 62,
+     "labels": {
+      "P": "A",
+      "Q": "B",
+      "R": "C",
+      "S": "D",
+      "T": "E",
+      "V": "F"
+     },
+     "pos": {
+      "P": 112.9,
+      "Q": 67.1,
+      "R": -11.100000000000001,
+      "S": 191.1,
+      "T": -67.1
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 234.7,
+      "scale": 0.95
+     },
+     "reason_angle": "same_segment",
+     "u": 22.9,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "{'value': 67, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "42ea0e724931f93f",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 23^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{Y} = 180^\\circ - 90^\\circ - 23^\\circ = 67^\\circ\\quad(\\angle\\text{s of }\\triangle XMY)",
+        "X\\hat{T}Z = \\hat{Y} = 67^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 23^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 23^\\circ = 67^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "Z\\hat{W}X = 180^\\circ - \\hat{Y} = 113^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{Z}_1 = \\hat{Y} = 67^\\circ\\quad(\\text{given})",
+        "\\therefore Z\\hat{W}X + \\hat{Z}_1 = 180^\\circ",
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{X}_1 = 180^\\circ - \\hat{M}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }WX \\parallel ZY)",
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "42ea0e724931f93f",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 23^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 23^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 23^\\circ = 67^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 23,
+     "answer_angle": 67,
+     "labels": {
+      "P": "W",
+      "Q": "X",
+      "R": "Y",
+      "S": "Z",
+      "T": "T",
+      "V": "M"
+     },
+     "pos": {
+      "P": 121.7,
+      "Q": 58.3,
+      "R": -12.3,
+      "S": 192.3,
+      "T": -58.3
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 338.5,
+      "scale": 0.891
+     },
+     "reason_angle": "same_segment",
+     "u": 31.7,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "{'value': 64, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fc46f6134b184683",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 26^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{R} = 180^\\circ - 90^\\circ - 26^\\circ = 64^\\circ\\quad(\\angle\\text{s of }\\triangle QVR)",
+        "Q\\hat{T}S = \\hat{R} = 64^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 26^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 26^\\circ = 64^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "S\\hat{P}Q = 180^\\circ - \\hat{R} = 116^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{S}_1 = \\hat{R} = 64^\\circ\\quad(\\text{given})",
+        "\\therefore S\\hat{P}Q + \\hat{S}_1 = 180^\\circ",
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Q}_1 = 180^\\circ - \\hat{V}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }PQ \\parallel SR)",
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fc46f6134b184683",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 26^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 26^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 26^\\circ = 64^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 26,
+     "answer_angle": 64,
+     "labels": {
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "T": "T",
+      "V": "V"
+     },
+     "pos": {
+      "P": 108.2,
+      "Q": 71.8,
+      "R": -19.8,
+      "S": 199.8,
+      "T": -71.8
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 56.9,
+      "scale": 0.998
+     },
+     "reason_angle": "same_segment",
+     "u": 18.2,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "{'value': 59, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "11a3cead7fbdde4d",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 31^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{M} = 180^\\circ - 90^\\circ - 31^\\circ = 59^\\circ\\quad(\\angle\\text{s of }\\triangle LRM)",
+        "L\\hat{W}N = \\hat{M} = 59^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 31^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 31^\\circ = 59^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "N\\hat{K}L = 180^\\circ - \\hat{M} = 121^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{N}_1 = \\hat{M} = 59^\\circ\\quad(\\text{given})",
+        "\\therefore N\\hat{K}L + \\hat{N}_1 = 180^\\circ",
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{L}_1 = 180^\\circ - \\hat{R}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }KL \\parallel NM)",
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "11a3cead7fbdde4d",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 31^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 31^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 31^\\circ = 59^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 31,
+     "answer_angle": 59,
+     "labels": {
+      "P": "K",
+      "Q": "L",
+      "R": "M",
+      "S": "N",
+      "T": "W",
+      "V": "R"
+     },
+     "pos": {
+      "P": 114.1,
+      "Q": 65.9,
+      "R": -3.8999999999999986,
+      "S": 183.9,
+      "T": -65.9
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 150.1,
+      "scale": 0.917
+     },
+     "reason_angle": "same_segment",
+     "u": 24.1,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "{'value': 54, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ad6377f9cfc80594",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 36^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{M} = 180^\\circ - 90^\\circ - 36^\\circ = 54^\\circ\\quad(\\angle\\text{s of }\\triangle LRM)",
+        "L\\hat{W}N = \\hat{M} = 54^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 36^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 36^\\circ = 54^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "N\\hat{K}L = 180^\\circ - \\hat{M} = 126^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{N}_1 = \\hat{M} = 54^\\circ\\quad(\\text{given})",
+        "\\therefore N\\hat{K}L + \\hat{N}_1 = 180^\\circ",
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{L}_1 = 180^\\circ - \\hat{R}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }KL \\parallel NM)",
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ad6377f9cfc80594",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 36^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 36^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 36^\\circ = 54^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 36,
+     "answer_angle": 54,
+     "labels": {
+      "P": "K",
+      "Q": "L",
+      "R": "M",
+      "S": "N",
+      "T": "W",
+      "V": "R"
+     },
+     "pos": {
+      "P": 110.6,
+      "Q": 69.4,
+      "R": 2.6000000000000014,
+      "S": 177.4,
+      "T": -69.4
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 345.8,
+      "scale": 0.893
+     },
+     "reason_angle": "same_segment",
+     "u": 20.6,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "{'value': 65, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "770041b7a260921d",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 25^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 65^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 25^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 115^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 65^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "770041b7a260921d",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 25^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 25^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 25,
+     "answer_angle": 65,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 110.6,
+      "Q": 69.4,
+      "R": -19.4,
+      "S": 199.4,
+      "T": -69.4
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 120.4,
+      "scale": 0.88
+     },
+     "reason_angle": "same_segment",
+     "u": 20.6,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "{'value': 69, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "692b732fecf6a4a7",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 21^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{Y} = 180^\\circ - 90^\\circ - 21^\\circ = 69^\\circ\\quad(\\angle\\text{s of }\\triangle XMY)",
+        "X\\hat{T}Z = \\hat{Y} = 69^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 21^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 21^\\circ = 69^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "Z\\hat{W}X = 180^\\circ - \\hat{Y} = 111^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{Z}_1 = \\hat{Y} = 69^\\circ\\quad(\\text{given})",
+        "\\therefore Z\\hat{W}X + \\hat{Z}_1 = 180^\\circ",
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{X}_1 = 180^\\circ - \\hat{M}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }WX \\parallel ZY)",
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "692b732fecf6a4a7",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 21^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 21^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 21^\\circ = 69^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 21,
+     "answer_angle": 69,
+     "labels": {
+      "P": "W",
+      "Q": "X",
+      "R": "Y",
+      "S": "Z",
+      "T": "T",
+      "V": "M"
+     },
+     "pos": {
+      "P": 126.2,
+      "Q": 53.8,
+      "R": -11.799999999999997,
+      "S": 191.8,
+      "T": -53.8
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 43.4,
+      "scale": 0.88
+     },
+     "reason_angle": "same_segment",
+     "u": 36.2,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "{'value': 69, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ae3eb94ec0febe06",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 21^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{M} = 180^\\circ - 90^\\circ - 21^\\circ = 69^\\circ\\quad(\\angle\\text{s of }\\triangle LRM)",
+        "L\\hat{W}N = \\hat{M} = 69^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 21^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 21^\\circ = 69^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "N\\hat{K}L = 180^\\circ - \\hat{M} = 111^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{N}_1 = \\hat{M} = 69^\\circ\\quad(\\text{given})",
+        "\\therefore N\\hat{K}L + \\hat{N}_1 = 180^\\circ",
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{L}_1 = 180^\\circ - \\hat{R}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }KL \\parallel NM)",
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ae3eb94ec0febe06",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 21^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 21^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 21^\\circ = 69^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 21,
+     "answer_angle": 69,
+     "labels": {
+      "P": "K",
+      "Q": "L",
+      "R": "M",
+      "S": "N",
+      "T": "W",
+      "V": "R"
+     },
+     "pos": {
+      "P": 114.8,
+      "Q": 65.2,
+      "R": -23.2,
+      "S": 203.2,
+      "T": -65.2
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 300.8,
+      "scale": 0.96
+     },
+     "reason_angle": "same_segment",
+     "u": 24.8,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "{'value': 66, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "baa9c034b19b3657",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 24^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{R} = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\quad(\\angle\\text{s of }\\triangle QVR)",
+        "Q\\hat{T}S = \\hat{R} = 66^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 24^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "S\\hat{P}Q = 180^\\circ - \\hat{R} = 114^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{S}_1 = \\hat{R} = 66^\\circ\\quad(\\text{given})",
+        "\\therefore S\\hat{P}Q + \\hat{S}_1 = 180^\\circ",
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Q}_1 = 180^\\circ - \\hat{V}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }PQ \\parallel SR)",
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "baa9c034b19b3657",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 24^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 24^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 24,
+     "answer_angle": 66,
+     "labels": {
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "T": "T",
+      "V": "V"
+     },
+     "pos": {
+      "P": 113.7,
+      "Q": 66.3,
+      "R": -18.3,
+      "S": 198.3,
+      "T": -66.3
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 314.0,
+      "scale": 0.936
+     },
+     "reason_angle": "same_segment",
+     "u": 23.7,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "{'value': 65, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6772a644d061e0bc",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 25^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 65^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 25^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 115^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 65^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6772a644d061e0bc",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 25^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 25^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 25,
+     "answer_angle": 65,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 116.7,
+      "Q": 63.3,
+      "R": -13.3,
+      "S": 193.3,
+      "T": -63.3
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 228.6,
+      "scale": 0.922
+     },
+     "reason_angle": "same_segment",
+     "u": 26.7,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "{'value': 66, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "b3325ec139d3836f",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 24^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{Y} = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\quad(\\angle\\text{s of }\\triangle XMY)",
+        "X\\hat{T}Z = \\hat{Y} = 66^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 24^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "Z\\hat{W}X = 180^\\circ - \\hat{Y} = 114^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{Z}_1 = \\hat{Y} = 66^\\circ\\quad(\\text{given})",
+        "\\therefore Z\\hat{W}X + \\hat{Z}_1 = 180^\\circ",
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{X}_1 = 180^\\circ - \\hat{M}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }WX \\parallel ZY)",
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "b3325ec139d3836f",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 24^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 24^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 24^\\circ = 66^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 24,
+     "answer_angle": 66,
+     "labels": {
+      "P": "W",
+      "Q": "X",
+      "R": "Y",
+      "S": "Z",
+      "T": "T",
+      "V": "M"
+     },
+     "pos": {
+      "P": 113.3,
+      "Q": 66.7,
+      "R": -18.7,
+      "S": 198.7,
+      "T": -66.7
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 359.5,
+      "scale": 0.878
+     },
+     "reason_angle": "same_segment",
+     "u": 23.3,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "{'value': 61, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "492db11099979e47",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 29^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{R} = 180^\\circ - 90^\\circ - 29^\\circ = 61^\\circ\\quad(\\angle\\text{s of }\\triangle QVR)",
+        "Q\\hat{T}S = \\hat{R} = 61^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 29^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 29^\\circ = 61^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "S\\hat{P}Q = 180^\\circ - \\hat{R} = 119^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{S}_1 = \\hat{R} = 61^\\circ\\quad(\\text{given})",
+        "\\therefore S\\hat{P}Q + \\hat{S}_1 = 180^\\circ",
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Q}_1 = 180^\\circ - \\hat{V}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }PQ \\parallel SR)",
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "492db11099979e47",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 29^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 29^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 29^\\circ = 61^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 29,
+     "answer_angle": 61,
+     "labels": {
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "T": "T",
+      "V": "V"
+     },
+     "pos": {
+      "P": 122.0,
+      "Q": 58.0,
+      "R": 0.0,
+      "S": 180.0,
+      "T": -58.0
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 6.1,
+      "scale": 0.896
+     },
+     "reason_angle": "same_segment",
+     "u": 32.0,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "{'value': 58, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "353971f0926af7ae",
+     "instruction": "$ABCD$ is a cyclic quadrilateral, and the chord $BE$ meets $DC$ at right angles at $F$. The chords $AE$ and $DE$ are drawn. $\\hat{B}_2 = 32^\\circ$ and $\\hat{C} = \\hat{D}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $B\\hat{E}D$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{C} = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\quad(\\angle\\text{s of }\\triangle BFC)",
+        "B\\hat{E}D = \\hat{C} = 58^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{D}_2 = \\hat{B}_2 = 32^\\circ\\ (\\angle\\text{s in the same segment}),\\ B\\hat{E}D = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\ (\\angle\\text{s of }\\triangle DFE)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB \\parallel DC$.",
+       "marks": 3,
+       "memo_steps": [
+        "D\\hat{A}B = 180^\\circ - \\hat{C} = 122^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{D}_1 = \\hat{C} = 58^\\circ\\quad(\\text{given})",
+        "\\therefore D\\hat{A}B + \\hat{D}_1 = 180^\\circ",
+        "\\therefore AB \\parallel DC\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AE$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{B}_1 = 180^\\circ - \\hat{F}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }AB \\parallel DC)",
+        "\\therefore AE\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "353971f0926af7ae",
+     "instruction": "$ABCD$ is a cyclic quadrilateral, and the chord $BE$ meets $DC$ at right angles at $F$. The chords $AE$ and $DE$ are drawn. $\\hat{B}_2 = 32^\\circ$ and $\\hat{C} = \\hat{D}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $B\\hat{E}D$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{D}_2 = \\hat{B}_2 = 32^\\circ\\ (\\angle\\text{s in the same segment}),\\ B\\hat{E}D = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\ (\\angle\\text{s of }\\triangle DFE)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB \\parallel DC$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB \\parallel DC\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AE$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AE\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 32,
+     "answer_angle": 58,
+     "labels": {
+      "P": "A",
+      "Q": "B",
+      "R": "C",
+      "S": "D",
+      "T": "E",
+      "V": "F"
+     },
+     "pos": {
+      "P": 117.9,
+      "Q": 62.1,
+      "R": 1.8999999999999986,
+      "S": 178.1,
+      "T": -62.1
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 78.6,
+      "scale": 0.875
+     },
+     "reason_angle": "same_segment",
+     "u": 27.9,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "{'value': 58, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "bf190208bf8d9c1c",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 32^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{R} = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\quad(\\angle\\text{s of }\\triangle QVR)",
+        "Q\\hat{T}S = \\hat{R} = 58^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 32^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "S\\hat{P}Q = 180^\\circ - \\hat{R} = 122^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{S}_1 = \\hat{R} = 58^\\circ\\quad(\\text{given})",
+        "\\therefore S\\hat{P}Q + \\hat{S}_1 = 180^\\circ",
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{Q}_1 = 180^\\circ - \\hat{V}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }PQ \\parallel SR)",
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "bf190208bf8d9c1c",
+     "instruction": "$PQRS$ is a cyclic quadrilateral, and the chord $QT$ meets $SR$ at right angles at $V$. The chords $PT$ and $ST$ are drawn. $\\hat{Q}_2 = 32^\\circ$ and $\\hat{R} = \\hat{S}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $Q\\hat{T}S$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{S}_2 = \\hat{Q}_2 = 32^\\circ\\ (\\angle\\text{s in the same segment}),\\ Q\\hat{T}S = 180^\\circ - 90^\\circ - 32^\\circ = 58^\\circ\\ (\\angle\\text{s of }\\triangle SVT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ \\parallel SR$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ \\parallel SR\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 32,
+     "answer_angle": 58,
+     "labels": {
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "T": "T",
+      "V": "V"
+     },
+     "pos": {
+      "P": 117.1,
+      "Q": 62.9,
+      "R": 1.1000000000000014,
+      "S": 178.9,
+      "T": -62.9
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 77.1,
+      "scale": 0.981
+     },
+     "reason_angle": "same_segment",
+     "u": 27.1,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "{'value': 64, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "db63378025bad8c2",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 26^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 26^\\circ = 64^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 64^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 26^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 26^\\circ = 64^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 116^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 64^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "db63378025bad8c2",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 26^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 26^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 26^\\circ = 64^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 26,
+     "answer_angle": 64,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 120.9,
+      "Q": 59.1,
+      "R": -7.100000000000001,
+      "S": 187.1,
+      "T": -59.1
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 216.3,
+      "scale": 0.859
+     },
+     "reason_angle": "same_segment",
+     "u": 30.9,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "{'value': 50, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "d96680ea0ae13cb2",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 40^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{M} = 180^\\circ - 90^\\circ - 40^\\circ = 50^\\circ\\quad(\\angle\\text{s of }\\triangle LRM)",
+        "L\\hat{W}N = \\hat{M} = 50^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 40^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 40^\\circ = 50^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "N\\hat{K}L = 180^\\circ - \\hat{M} = 130^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{N}_1 = \\hat{M} = 50^\\circ\\quad(\\text{given})",
+        "\\therefore N\\hat{K}L + \\hat{N}_1 = 180^\\circ",
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{L}_1 = 180^\\circ - \\hat{R}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }KL \\parallel NM)",
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "d96680ea0ae13cb2",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 40^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 40^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 40^\\circ = 50^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 40,
+     "answer_angle": 50,
+     "labels": {
+      "P": "K",
+      "Q": "L",
+      "R": "M",
+      "S": "N",
+      "T": "W",
+      "V": "R"
+     },
+     "pos": {
+      "P": 108.2,
+      "Q": 71.8,
+      "R": 8.2,
+      "S": 171.8,
+      "T": -71.8
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 344.5,
+      "scale": 0.879
+     },
+     "reason_angle": "same_segment",
+     "u": 18.2,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "{'value': 67, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "8b59da1e8ae483f6",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 23^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{Y} = 180^\\circ - 90^\\circ - 23^\\circ = 67^\\circ\\quad(\\angle\\text{s of }\\triangle XMY)",
+        "X\\hat{T}Z = \\hat{Y} = 67^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 23^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 23^\\circ = 67^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "Z\\hat{W}X = 180^\\circ - \\hat{Y} = 113^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{Z}_1 = \\hat{Y} = 67^\\circ\\quad(\\text{given})",
+        "\\therefore Z\\hat{W}X + \\hat{Z}_1 = 180^\\circ",
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{X}_1 = 180^\\circ - \\hat{M}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }WX \\parallel ZY)",
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "8b59da1e8ae483f6",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 23^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 23^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 23^\\circ = 67^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 23,
+     "answer_angle": 67,
+     "labels": {
+      "P": "W",
+      "Q": "X",
+      "R": "Y",
+      "S": "Z",
+      "T": "T",
+      "V": "M"
+     },
+     "pos": {
+      "P": 124.6,
+      "Q": 55.4,
+      "R": -9.399999999999999,
+      "S": 189.4,
+      "T": -55.4
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 215.0,
+      "scale": 0.877
+     },
+     "reason_angle": "same_segment",
+     "u": 34.6,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "{'value': 53, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fea7e5f1e50f2a89",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 37^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{Y} = 180^\\circ - 90^\\circ - 37^\\circ = 53^\\circ\\quad(\\angle\\text{s of }\\triangle XMY)",
+        "X\\hat{T}Z = \\hat{Y} = 53^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 37^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 37^\\circ = 53^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "Z\\hat{W}X = 180^\\circ - \\hat{Y} = 127^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{Z}_1 = \\hat{Y} = 53^\\circ\\quad(\\text{given})",
+        "\\therefore Z\\hat{W}X + \\hat{Z}_1 = 180^\\circ",
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{X}_1 = 180^\\circ - \\hat{M}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }WX \\parallel ZY)",
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fea7e5f1e50f2a89",
+     "instruction": "$WXYZ$ is a cyclic quadrilateral, and the chord $XT$ meets $ZY$ at right angles at $M$. The chords $WT$ and $ZT$ are drawn. $\\hat{X}_2 = 37^\\circ$ and $\\hat{Y} = \\hat{Z}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $X\\hat{T}Z$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{Z}_2 = \\hat{X}_2 = 37^\\circ\\ (\\angle\\text{s in the same segment}),\\ X\\hat{T}Z = 180^\\circ - 90^\\circ - 37^\\circ = 53^\\circ\\ (\\angle\\text{s of }\\triangle ZMT)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WX \\parallel ZY$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore WX \\parallel ZY\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $WT$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore WT\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 37,
+     "answer_angle": 53,
+     "labels": {
+      "P": "W",
+      "Q": "X",
+      "R": "Y",
+      "S": "Z",
+      "T": "T",
+      "V": "M"
+     },
+     "pos": {
+      "P": 108.4,
+      "Q": 71.6,
+      "R": 2.3999999999999986,
+      "S": 177.6,
+      "T": -71.6
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 304.1,
+      "scale": 0.893
+     },
+     "reason_angle": "same_segment",
+     "u": 18.4,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "{'value': 63, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4d7aae2d8382ed3a",
+     "instruction": "$ABCD$ is a cyclic quadrilateral, and the chord $BE$ meets $DC$ at right angles at $F$. The chords $AE$ and $DE$ are drawn. $\\hat{B}_2 = 27^\\circ$ and $\\hat{C} = \\hat{D}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $B\\hat{E}D$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{C} = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\quad(\\angle\\text{s of }\\triangle BFC)",
+        "B\\hat{E}D = \\hat{C} = 63^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{D}_2 = \\hat{B}_2 = 27^\\circ\\ (\\angle\\text{s in the same segment}),\\ B\\hat{E}D = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\ (\\angle\\text{s of }\\triangle DFE)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB \\parallel DC$.",
+       "marks": 3,
+       "memo_steps": [
+        "D\\hat{A}B = 180^\\circ - \\hat{C} = 117^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{D}_1 = \\hat{C} = 63^\\circ\\quad(\\text{given})",
+        "\\therefore D\\hat{A}B + \\hat{D}_1 = 180^\\circ",
+        "\\therefore AB \\parallel DC\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AE$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{B}_1 = 180^\\circ - \\hat{F}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }AB \\parallel DC)",
+        "\\therefore AE\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4d7aae2d8382ed3a",
+     "instruction": "$ABCD$ is a cyclic quadrilateral, and the chord $BE$ meets $DC$ at right angles at $F$. The chords $AE$ and $DE$ are drawn. $\\hat{B}_2 = 27^\\circ$ and $\\hat{C} = \\hat{D}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $B\\hat{E}D$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{D}_2 = \\hat{B}_2 = 27^\\circ\\ (\\angle\\text{s in the same segment}),\\ B\\hat{E}D = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\ (\\angle\\text{s of }\\triangle DFE)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB \\parallel DC$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB \\parallel DC\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AE$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AE\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 27,
+     "answer_angle": 63,
+     "labels": {
+      "P": "A",
+      "Q": "B",
+      "R": "C",
+      "S": "D",
+      "T": "E",
+      "V": "F"
+     },
+     "pos": {
+      "P": 118.8,
+      "Q": 61.2,
+      "R": -7.199999999999999,
+      "S": 187.2,
+      "T": -61.2
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 133.2,
+      "scale": 0.941
+     },
+     "reason_angle": "same_segment",
+     "u": 28.8,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "{'value': 63, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "f764898a9c3a5abc",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 27^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 63^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 27^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 117^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 63^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "f764898a9c3a5abc",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 27^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 27^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 27,
+     "answer_angle": 63,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 113.6,
+      "Q": 66.4,
+      "R": -12.399999999999999,
+      "S": 192.4,
+      "T": -66.4
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 172.4,
+      "scale": 0.864
+     },
+     "reason_angle": "same_segment",
+     "u": 23.6,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "{'value': 51, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4b88ccebe0bb2729",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 39^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{M} = 180^\\circ - 90^\\circ - 39^\\circ = 51^\\circ\\quad(\\angle\\text{s of }\\triangle LRM)",
+        "L\\hat{W}N = \\hat{M} = 51^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 39^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 39^\\circ = 51^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "N\\hat{K}L = 180^\\circ - \\hat{M} = 129^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{N}_1 = \\hat{M} = 51^\\circ\\quad(\\text{given})",
+        "\\therefore N\\hat{K}L + \\hat{N}_1 = 180^\\circ",
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{L}_1 = 180^\\circ - \\hat{R}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }KL \\parallel NM)",
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4b88ccebe0bb2729",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 39^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 39^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 39^\\circ = 51^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 39,
+     "answer_angle": 51,
+     "labels": {
+      "P": "K",
+      "Q": "L",
+      "R": "M",
+      "S": "N",
+      "T": "W",
+      "V": "R"
+     },
+     "pos": {
+      "P": 108.5,
+      "Q": 71.5,
+      "R": 6.5,
+      "S": 173.5,
+      "T": -71.5
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 286.3,
+      "scale": 0.991
+     },
+     "reason_angle": "same_segment",
+     "u": 18.5,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "{'value': 52, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "edc1979db39925bd",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 38^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 38^\\circ = 52^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 52^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 38^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 38^\\circ = 52^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 128^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 52^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "edc1979db39925bd",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 38^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 38^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 38^\\circ = 52^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 38,
+     "answer_angle": 52,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 110.8,
+      "Q": 69.2,
+      "R": 6.800000000000001,
+      "S": 173.2,
+      "T": -69.2
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 274.4,
+      "scale": 0.856
+     },
+     "reason_angle": "same_segment",
+     "u": 20.8,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "{'value': 60, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "751dc5d66cd83a35",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 30^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 30^\\circ = 60^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 60^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 30^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 30^\\circ = 60^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 120^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 60^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "751dc5d66cd83a35",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 30^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 30^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 30^\\circ = 60^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 30,
+     "answer_angle": 60,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 121.6,
+      "Q": 58.4,
+      "R": 1.6000000000000014,
+      "S": 178.4,
+      "T": -58.4
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 234.3,
+      "scale": 0.861
+     },
+     "reason_angle": "same_segment",
+     "u": 31.6,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "{'value': 63, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "66c985d27e38d72a",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 27^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{F} = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\quad(\\angle\\text{s of }\\triangle EKF)",
+        "E\\hat{H}G = \\hat{F} = 63^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 27^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "G\\hat{D}E = 180^\\circ - \\hat{F} = 117^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{G}_1 = \\hat{F} = 63^\\circ\\quad(\\text{given})",
+        "\\therefore G\\hat{D}E + \\hat{G}_1 = 180^\\circ",
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{E}_1 = 180^\\circ - \\hat{K}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }DE \\parallel GF)",
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "66c985d27e38d72a",
+     "instruction": "$DEFG$ is a cyclic quadrilateral, and the chord $EH$ meets $GF$ at right angles at $K$. The chords $DH$ and $GH$ are drawn. $\\hat{E}_2 = 27^\\circ$ and $\\hat{F} = \\hat{G}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $E\\hat{H}G$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{G}_2 = \\hat{E}_2 = 27^\\circ\\ (\\angle\\text{s in the same segment}),\\ E\\hat{H}G = 180^\\circ - 90^\\circ - 27^\\circ = 63^\\circ\\ (\\angle\\text{s of }\\triangle GKH)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DE \\parallel GF$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore DE \\parallel GF\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $DH$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore DH\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 27,
+     "answer_angle": 63,
+     "labels": {
+      "P": "D",
+      "Q": "E",
+      "R": "F",
+      "S": "G",
+      "T": "H",
+      "V": "K"
+     },
+     "pos": {
+      "P": 114.8,
+      "Q": 65.2,
+      "R": -11.2,
+      "S": 191.2,
+      "T": -65.2
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 45.5,
+      "scale": 0.956
+     },
+     "reason_angle": "same_segment",
+     "u": 24.8,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "{'value': 56, 'reason': 'same_segment'}"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": "96763209684a13a3",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 34^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\hat{M} = 180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ\\quad(\\angle\\text{s of }\\triangle LRM)",
+        "L\\hat{W}N = \\hat{M} = 56^\\circ\\quad(\\angle\\text{s in the same segment})",
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 34^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "N\\hat{K}L = 180^\\circ - \\hat{M} = 124^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})",
+        "\\hat{N}_1 = \\hat{M} = 56^\\circ\\quad(\\text{given})",
+        "\\therefore N\\hat{K}L + \\hat{N}_1 = 180^\\circ",
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\hat{L}_1 = 180^\\circ - \\hat{R}_1 = 90^\\circ\\quad(\\text{co-int }\\angle\\text{s; }KL \\parallel NM)",
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "96763209684a13a3",
+     "instruction": "$KLMN$ is a cyclic quadrilateral, and the chord $LW$ meets $NM$ at right angles at $R$. The chords $KW$ and $NW$ are drawn. $\\hat{L}_2 = 34^\\circ$ and $\\hat{M} = \\hat{N}_1$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Calculate, with reasons, the size of $L\\hat{W}N$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{or: } \\hat{N}_2 = \\hat{L}_2 = 34^\\circ\\ (\\angle\\text{s in the same segment}),\\ L\\hat{W}N = 180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ\\ (\\angle\\text{s of }\\triangle NRW)"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KL \\parallel NM$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore KL \\parallel NM\\quad(\\text{co-int }\\angle\\text{s supplementary})"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $KW$ is a diameter of the circle.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore KW\\text{ is a diameter}\\quad(\\text{converse }\\angle\\text{ in semi-circle})"
+       ],
+       "suffix": "3"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "alpha": 34,
+     "answer_angle": 56,
+     "labels": {
+      "P": "K",
+      "Q": "L",
+      "R": "M",
+      "S": "N",
+      "T": "W",
+      "V": "R"
+     },
+     "pos": {
+      "P": 113.6,
+      "Q": 66.4,
+      "R": 1.6000000000000014,
+      "S": 178.4,
+      "T": -66.4
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 49.9,
+      "scale": 0.98
+     },
+     "reason_angle": "same_segment",
+     "u": 23.6,
+     "variant": "cqpc"
+    },
+    "verifier_steps": [
+     {
+      "kind": "value_and_reason",
+      "marks_possible": 2,
+      "normalize": [
+       "whitespace"
+      ],
+      "reason_key": "reason_angle",
+      "reason_set": {
+       "angle_in_semicircle": [
+        "angle in a semi-circle",
+        "angle in semicircle",
+        "\u2220 in semi-circle"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle"
+       ],
+       "centre_double_circumference": [
+        "angle at centre = 2 \u00d7 angle at circumference",
+        "angle at the centre is twice the angle at the circumference",
+        "angle at centre = 2 angle at circumference",
+        "angle at centre = twice angle at circumference",
+        "\u2220 at centre = 2 \u00d7 \u2220 at circumference",
+        "\u2220 at centre = 2\u2220 at circumference",
+        "angle at centre"
+       ],
+       "opp_angles_cyclic_quad": [
+        "opposite angles of a cyclic quadrilateral",
+        "opp angles of a cyclic quad",
+        "opp \u2220s of cyclic quad"
+       ],
+       "same_segment": [
+        "angles in the same segment",
+        "\u2220s in the same segment",
+        "\u2220s in same segment",
+        "angles in same segment",
+        "same segment",
+        "\u2220s in the same seg",
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle"
+       ],
+       "tan_chord": [
+        "tan-chord angle",
+        "tangent-chord angle",
+        "angle between tangent and chord",
+        "tan chord",
+        "angle between a tangent and a chord",
+        "tangent chord angle"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent"
+       ]
+      },
+      "value_key": "answer_angle",
+      "value_kind": "symbolic_equality"
+     }
+    ]
+   }
+  },
   "diameter_chord_proportion": {
    "0": {
     "canonicals": [

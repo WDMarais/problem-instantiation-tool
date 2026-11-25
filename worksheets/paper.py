@@ -3854,6 +3854,22 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("tangent", 3, "2"),
             ),
         ),
+        # Question 10 — cyclic_quad_perpendicular_chord, built for it (2026-11-25):
+        # a cyclic quad cut at right angles by a chord from one vertex, Q̂₂ given and
+        # R̂ = Ŝ₁; QT̂S with reasons, then PQ ∥ SR and PT a diameter. 2 of 8
+        # engine-graded (QT̂S and its reason); the R̂ line and both riders are
+        # hand-marked.
+        PaperSlot(
+            "10",
+            8,
+            "a cyclic quad and a perpendicular chord: an angle, then two riders",
+            problem_id="cyclic_quad_perpendicular_chord",
+            parts=(
+                PartPick("angle", 3, "1"),
+                PartPick("parallel", 3, "2"),
+                PartPick("diameter", 2, "3"),
+            ),
+        ),
     ),
 )
 
