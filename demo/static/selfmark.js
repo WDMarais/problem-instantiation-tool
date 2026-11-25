@@ -73,13 +73,18 @@ if (mount && parts.length) {
   }
   memo.querySelector('h2').after(intro);
 
-  clear.addEventListener('click', () => {
-    if (!Object.keys(marks).length || !confirm('Clear all the marks on this paper?')) return;
+  function clearMarks() {
     marks = {};
     save(marks);
     parts.forEach(paint);
     sum();
+  }
+  clear.addEventListener('click', () => {
+    if (!Object.keys(marks).length || !confirm('Clear all the marks on this paper?')) return;
+    clearMarks();
   });
+  // the bar's Start over (timer.js), which has asked already
+  document.addEventListener('pit:start-over', clearMarks);
 
   for (const p of parts) {
     const pick = el('div', { className: 'sm-pick', role: 'group' });

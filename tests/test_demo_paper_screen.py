@@ -132,14 +132,36 @@ def test_parts_ticked_done_count_beside_the_exam_pace(page):
     page.locator(".pt-tick").nth(0).click()
     assert not page.locator(".pt-tally").inner_text().startswith(f"{got} ")
     page.locator(".pt-tick").nth(0).click()
-    # kept over a reload, cleared with the clock
+    # kept over a reload
     page.reload()
     page.clock.run_for(1000)
     assert page.locator(".pt-tally").inner_text().startswith(f"{got} of 150")
+
+
+def test_start_over_clears_the_clock_the_ticks_and_the_marks(page):
+    over = page.locator(".pt-btn:text('Start over')")
+    # there before anything is started: a paper come back to can be worked fresh
+    assert over.is_visible()
+    page.click(".pt-start")
+    _ticked(page, 2)
+    page.click('.qnav a[data-target="memo"]')
+    page.locator(".sm-pick button").last.click()
+    assert page.locator(".sm-tally").inner_text().startswith("Your marks: ")
+    # asked first; a no keeps everything
+    page.once("dialog", lambda d: d.dismiss())
+    over.click()
+    assert page.locator(".pt-face").is_visible()
     page.once("dialog", lambda d: d.accept())
-    page.click(".pt-btn:text('Reset')")
+    over.click()
+    assert page.locator(".pt-start").is_visible()
     assert page.locator(".pt-tally").is_hidden()
     assert page.locator('.pt-tick[aria-pressed="true"]').count() == 0
+    assert page.locator('.sm-pick button[aria-pressed="true"]').count() == 0
+    # and they stay cleared over a reload
+    page.reload()
+    page.click('.qnav a[data-target="memo"]')
+    assert page.locator('.sm-pick button[aria-pressed="true"]').count() == 0
+    assert page.locator(".pt-start").is_visible()
 
 
 def test_once_the_clock_starts_each_question_says_what_the_ticks_are_for(page):
