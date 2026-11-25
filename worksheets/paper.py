@@ -2740,6 +2740,23 @@ _NOV2025_P1 = PaperSpec(
                 PartPick("shifted_range", 2, "6"),
             ),
         ),
+        # Question 5 whole — parabola_at_hyperbola_centre, built for it: g's domain,
+        # f's range, the two x-sets, f shown (by hand), M, T and MT, the tangent at D.
+        PaperSlot(
+            "5",
+            18,
+            "a parabola turning where a hyperbola's asymptotes meet",
+            problem_id="parabola_at_hyperbola_centre",
+            parts=(
+                PartPick("domain", 1, "1"),
+                PartPick("range", 1, "2"),
+                PartPick("g_below", 2, "3.1"),
+                PartPick("below_d", 2, "3.2"),
+                PartPick("show", 3, "4"),
+                PartPick("mt", 6, "5"),
+                PartPick("tangent", 3, "6"),
+            ),
+        ),
         # Question 6 whole — hyperbola_from_line_meetings, built for it: g through
         # the foot of f's vertical asymptote, f from where g meets it. −p, a and q
         # are engine-graded; q = h + c, f in c, the x_f substitution and the

@@ -33,6 +33,7 @@ from content.problems.parabola_and_exponential import model as parabola_exp_mode
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import model as parabola_line_model
 from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_at_hyperbola_centre import parabola_at_hyperbola_centre
 from content.problems.parabola_from_graph import model as roots_model
 from content.problems.parabola_from_graph import parabola_from_graph
 from content.problems.parabola_from_turning_point import model as vertex_model
@@ -2439,4 +2440,216 @@ LOG_INVERSE_SHIFTED_RANGE_PARTS = (
     PartSpec(
         "shifted_range", _log_inverse_shifted_range_shifted_range, default_marks=2
     ),
+)
+
+
+# ── a parabola turning where a hyperbola's asymptotes meet (compound) ───────
+
+
+def _pc_term(coef, power: str, first: bool) -> str:
+    """One term of a polynomial as a memo writes it: '-\frac{1}{2}x^{2}', '+ 3x'."""
+    if coef == 0:
+        return ""
+    mag = abs(coef)
+    body = ("" if mag == 1 and power else sympy.latex(mag)) + power
+    if first:
+        return f"-{body}" if coef < 0 else body
+    return f" - {body}" if coef < 0 else f" + {body}"
+
+
+def _pc_poly(*coefs) -> str:
+    """a, b, c (highest power first) as 'ax^{2} + bx + c', zero terms left out."""
+    powers = ("x^{2}", "x", "")[-len(coefs) :]
+    out = ""
+    for coef, power in zip(coefs, powers):
+        out += _pc_term(coef, power, not out)
+    return out or "0"
+
+
+def _pc_g_tex(p: dict) -> str:
+    return rf"g(x) = -\dfrac{{{-p['k']}}}{{x - {p['p']}}} + {p['q']}"
+
+
+def _pc_scene(p: dict) -> CartesianScene:
+    """f and g with g's asymptotes dashed; P, D, M and T marked, D with its
+    coordinates (the one point the source prints)."""
+    h, q, k, n = p["p"], p["q"], p["k"], p["n"]
+    a = float(p["a"])
+    x_lo, x_hi = min(h - n, 0) - 1.5, h + n + 1.5
+    y_top = max(q, float(p["c"]))
+    y_hi = y_top + 0.35 * y_top + 1
+    y_lo = -0.45 * y_top - 1
+    span = y_hi - y_lo
+
+    def _clip(y: float) -> float:
+        return min(max(y, y_lo - span), y_hi + span)
+
+    steps = 240
+    xs = [x_lo + (x_hi - x_lo) * i / steps for i in range(steps + 1)]
+    f_pts = tuple((x, _clip(a * (x - h) ** 2 + q)) for x in xs)
+    left = [(x, _clip(k / (x - h) + q)) for x in xs if x < h - 1e-3]
+    right = [(x, _clip(k / (x - h) + q)) for x in xs if x > h + 1e-3]
+    d_label = f"D({p['d_x']} ; {p['d_y']})"
+    # The placer clears other labels but not curves, and its first choice
+    # (up-right) sits on g. Below-right of D lies between f, falling steeply, and
+    # g, rising slowly: about 20 px right and 14 px down in the default plot area
+    # (254 × 184 px).
+    d_lx = float(p["d_x"]) + 20 * (x_hi - x_lo) / 254
+    d_ly = float(p["d_y"]) - 14 * span / 184
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            ConstantLine("v", float(h)),
+            ConstantLine("h", float(q)),
+            Polyline(points=f_pts),
+            Polyline(points=(*left, None, *right), color="#16A34A"),
+            ScenePoint(float(h), float(q), label="P"),
+            ScenePoint(float(p["d_x"]), float(p["d_y"])),
+            Label(d_lx, d_ly, d_label, anchor="start"),
+            ScenePoint(float(h - n), 0.0, label="M"),
+            ScenePoint(float(p["t_x"]), 0.0, label="T"),
+            Label(x_lo + 0.6, _clip(a * (x_lo + 0.6 - h) ** 2 + q), "f", italic=True),
+        ),
+    )
+
+
+@registers(parabola_at_hyperbola_centre)
+def template_parabola_at_hyperbola_centre(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 Q5: f turns at P, where
+    g's asymptotes meet, and the two meet at D (see
+    ``content/problems/parabola_at_hyperbola_centre.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            r"The graphs of $f(x) = ax^2 + bx + c$ and "
+            rf"${_pc_g_tex(p)}$ are drawn below. $P$ is the turning point of $f$ "
+            r"and the point of intersection of the asymptotes of $g$. The graphs "
+            rf"intersect at $D({p['d_x']};\ {p['d_y']})$. $M$ and $T$ are "
+            r"$x$-intercepts of $f$ and $g$ respectively."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_pc_scene(p)),
+        subparts=compose_parts(
+            PARABOLA_AT_HYPERBOLA_CENTRE_PARTS,
+            parabola_at_hyperbola_centre,
+            p,
+            detail,
+        ),
+    )
+
+
+def _pc_domain(p: dict) -> PartText:
+    return PartText(
+        r"Write down the domain of $g$.",
+        [
+            rf"\text{{vertical asymptote: }} x = {p['p']}",
+            rf"x \in \mathbb{{R}},\ x \neq {p['p']}",
+        ],
+    )
+
+
+def _pc_range(p: dict) -> PartText:
+    return PartText(
+        r"Write down the range of $f$.",
+        [
+            rf"P({p['p']};\ {p['q']}) \text{{, where the asymptotes }} "
+            rf"x = {p['p']} \text{{ and }} y = {p['q']} \text{{ meet}}",
+            r"f \text{ turns at } P \text{ and opens downwards}",
+            rf"y \le {p['q']}",
+        ],
+    )
+
+
+def _pc_g_below(p: dict) -> PartText:
+    h, q = p["p"], p["q"]
+    return PartText(
+        r"Determine the values of $x$ for which $g(x) \le f(x)$.",
+        [
+            rf"x < {h}:\ g(x) > {q} \ge f(x)",
+            rf"x > {h}:\ g \text{{ rises from below and meets }} f \text{{ only at }} "
+            rf"D({p['d_x']};\ {p['d_y']})",
+            rf"{h} < x \le {p['d_x']}",
+        ],
+    )
+
+
+def _pc_below_d(p: dict) -> PartText:
+    h, s = p["p"], p["s"]
+    return PartText(
+        rf"Determine the values of $x$ for which $f(x) < {p['d_y']}$.",
+        [
+            rf"f({p['d_x']}) = {p['d_y']},\ \text{{and by symmetry in }} x = {h}:\ "
+            rf"f({h - s}) = {p['d_y']}",
+            r"f \text{ opens downwards}",
+            rf"x < {h - s} \text{{ or }} x > {p['d_x']}",
+        ],
+    )
+
+
+def _pc_show(p: dict) -> PartText:
+    h, q, s = p["p"], p["q"], p["s"]
+    a = p["a"]
+    return PartText(
+        rf"Show that the equation of the parabola is "
+        rf"$f(x) = {_pc_poly(a, p['b'], p['c'])}$.",
+        [
+            rf"y = a(x {_signed(-h)})^2 + {q}",
+            rf"{p['d_y']} = a({p['d_x']} {_signed(-h)})^2 + {q}",
+            rf"{p['d_y'] - q} = {s * s}a \;\Rightarrow\; a = {sympy.latex(a)}",
+            rf"y = {sympy.latex(a)}(x {_signed(-h)})^2 + {q}",
+            rf"y = {sympy.latex(a)}({_pc_poly(1, -2 * h, h * h)}) + {q}",
+            rf"y = {_pc_poly(a, p['b'], p['c'])}",
+        ],
+    )
+
+
+def _pc_mt(p: dict) -> PartText:
+    h, q, k, n = p["p"], p["q"], p["k"], p["n"]
+    m_x, t_x = p["m_point"][0], p["t_x"]
+    return PartText(
+        r"Calculate the length of $MT$.",
+        [
+            rf"{_pc_poly(p['a'], p['b'], p['c'])} = 0",
+            rf"{_pc_poly(1, -2 * h, h * h - n * n)} = 0",
+            rf"(x {_signed(-(h + n))})(x {_signed(-(h - n))}) = 0",
+            rf"x = {h + n} \text{{ or }} x = {m_x}",
+            rf"M({m_x};\ 0)",
+            rf"0 = -\dfrac{{{-k}}}{{x - {h}}} + {q}",
+            rf"{q}(x - {h}) = {-k} \;\Rightarrow\; x = {sympy.latex(t_x)}",
+            rf"T\left({sympy.latex(t_x)};\ 0\right)",
+            rf"MT = {sympy.latex(t_x)} - ({m_x}) = {sympy.latex(p['mt'])}"
+            r"\text{ units}",
+        ],
+    )
+
+
+def _pc_tangent(p: dict) -> PartText:
+    grad, d_x, d_y = p["gradient"], p["d_x"], p["d_y"]
+    c = d_y - grad * d_x
+    return PartText(
+        r"Determine the equation of the tangent to $f$ at $D$.",
+        [
+            rf"f'(x) = {_pc_poly(2 * p['a'], p['b'])}",
+            rf"m = f'({d_x}) = {sympy.latex(grad)}",
+            rf"{d_y} = {sympy.latex(grad)}({d_x}) + c \;\Rightarrow\; "
+            rf"c = {sympy.latex(c)}",
+            rf"y = {_pc_poly(grad, c)}",
+        ],
+    )
+
+
+PARABOLA_AT_HYPERBOLA_CENTRE_PARTS = (
+    PartSpec("domain", _pc_domain, default_marks=1),
+    PartSpec("range", _pc_range, default_marks=1),
+    PartSpec("g_below", _pc_g_below, default_marks=2),
+    PartSpec("below_d", _pc_below_d, default_marks=2),
+    PartSpec("show", _pc_show, default_marks=3),
+    PartSpec("mt", _pc_mt, default_marks=6),
+    PartSpec("tangent", _pc_tangent, default_marks=3),
 )
