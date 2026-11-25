@@ -309,6 +309,12 @@ _REVIEWED: dict[str, Verdict] = {
         "shape, the intercepts; the memo lists what must appear, the drawing "
         "earns the marks",
     ),
+    "2025_nov_p2 10.3": Verdict(
+        hollow=False,
+        work="a rider proof: Q̂₁ = 90° from the co-int ∠s with 10.2's PQ ∥ SR and "
+        "the right angle at V, then PT a diameter by the converse of the ∠ in a "
+        "semi-circle; two statements with reasons, a mark each",
+    ),
 }
 
 

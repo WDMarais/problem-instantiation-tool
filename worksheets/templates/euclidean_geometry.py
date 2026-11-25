@@ -19,6 +19,12 @@ from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
 from content.problems.cyclic_quad_opposite_angles import (
     problem as cyclic_quad_opposite_angles,
 )
+from content.problems.cyclic_quad_perpendicular_chord import (
+    NUMBERED as PERPENDICULAR_CHORD_NUMBERED,
+)
+from content.problems.cyclic_quad_perpendicular_chord import (
+    cyclic_quad_perpendicular_chord,
+)
 from content.problems.diameter_chord_proportion import diameter_chord_proportion
 from content.problems.diameter_tangent_angles import diameter_tangent_angles
 from content.problems.isosceles_cyclic_two_tangents import (
@@ -2788,4 +2794,190 @@ def _diameter_tangent_angles_tangent(v: _DiameterTangentValues) -> PartText:
 DIAMETER_TANGENT_ANGLES_PARTS = (
     PartSpec("central", _diameter_tangent_angles_central, default_marks=2),
     PartSpec("tangent", _diameter_tangent_angles_tangent, default_marks=3),
+)
+
+
+def _perpendicular_chord_scene(params: dict) -> str:
+    """The cyclic quad PQRS with the chord QT perpendicular to SR at V (computed as
+    the two chords' meet, so it is on both), and the chords PT and ST. The angles
+    are numbered at P, Q, S, T and V as the source numbers them; Q̂₂ carries the
+    given, V̂₁ the right angle. Display-only — the answer is baked by the
+    generator."""
+    lab, pos, alpha = params["labels"], params["pos"], params["alpha"]
+    pts = {
+        role: circle_point(
+            role,
+            0.0,
+            0.0,
+            1.0,
+            pos[role],
+            label=lab[role],
+            label_dir=(
+                math.cos(math.radians(pos[role])),
+                math.sin(math.radians(pos[role])),
+            ),
+        )
+        for role in "PQRST"
+    }
+    q, t, s, r = pts["Q"], pts["T"], pts["S"], pts["R"]
+    d = (q.x - t.x) * (s.y - r.y) - (q.y - t.y) * (s.x - r.x)
+    k = ((q.x - s.x) * (s.y - r.y) - (q.y - s.y) * (s.x - r.x)) / d
+    vx, vy = q.x + k * (t.x - q.x), q.y + k * (t.y - q.y)
+    # V's letter sits out in the corner V̂₃ opens towards, past its numeral: on an
+    # undotted carrier point a little way along that corner's bisector
+    to_r, to_t = _unit(r.x - vx, r.y - vy), _unit(t.x - vx, t.y - vy)
+    bis = _unit(to_r[0] + to_t[0], to_r[1] + to_t[1])
+    pts["V"] = Point("V", vx, vy, label="")
+    pts["Vl"] = Point(
+        "Vl",
+        vx + 0.12 * bis[0],
+        vy + 0.12 * bis[1],
+        dot=False,
+        label=lab["V"],
+        label_dir=bis,
+    )
+    angles = [
+        Angle(v, r1, r2, label=num, arcs=0, radius=_number_radius(pts, v, r1, r2))
+        for v, num, r1, r2 in PERPENDICULAR_CHORD_NUMBERED
+        if v != "V"
+    ]
+    angles += [
+        Angle("V", r1, r2, label=num, arcs=0, radius=10)
+        for v, num, r1, r2 in PERPENDICULAR_CHORD_NUMBERED
+        if v == "V"
+    ]
+    q2 = _number_radius(pts, "Q", "T", "R")
+    angles += [
+        Angle("V", "Q", "S", right=True),
+        # the given sits beyond its numeral
+        Angle("Q", "T", "R", label=f"{alpha}°", arcs=0, radius=q2 + 24),
+    ]
+    fig = GeometryFigure(
+        points=[Point("O", 0.0, 0.0, dot=False, label=""), *pts.values()],
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("P", "Q"),
+            Segment("Q", "R"),
+            Segment("R", "S"),
+            Segment("S", "P"),
+            Segment("Q", "T"),
+            Segment("P", "T"),
+            Segment("S", "T"),
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=400,
+        height=340,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _PerpendicularChordValues:
+    """The letters and the given angle the stem shares with its parts."""
+
+    p: str
+    q: str
+    r: str
+    s: str
+    t: str
+    v: str
+    alpha: int
+    angle: int  # QT̂S = 90° − α
+
+
+def _perpendicular_chord_values(params: dict) -> _PerpendicularChordValues:
+    lab = params["labels"]
+    return _PerpendicularChordValues(
+        *(lab[k] for k in "PQRSTV"),
+        alpha=params["alpha"],
+        angle=params["answer_angle"],
+    )
+
+
+@registers(cyclic_quad_perpendicular_chord)
+def template_cyclic_quad_perpendicular_chord(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P2 10: a cyclic quad cut at
+    right angles by a chord from one vertex; an angle, then two riders."""
+    v = _perpendicular_chord_values(params)
+    p, q, r, s, t, vv = v.p, v.q, v.r, v.s, v.t, v.v
+    return ProblemCard(
+        instruction=(
+            rf"${p}{q}{r}{s}$ is a cyclic quadrilateral, and the chord ${q}{t}$ "
+            rf"meets ${s}{r}$ at right angles at ${vv}$. The chords ${p}{t}$ and "
+            rf"${s}{t}$ are drawn. ${_hat(q, '2')} = {v.alpha}^\circ$ and "
+            rf"$\hat{{{r}}} = {_hat(s, '1')}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CYCLIC_QUAD_PERPENDICULAR_CHORD_PARTS,
+            cyclic_quad_perpendicular_chord,
+            v,
+            detail,
+        ),
+        graph_svg=_perpendicular_chord_scene(params),
+    )
+
+
+def _cyclic_quad_perpendicular_chord_angle(v: _PerpendicularChordValues) -> PartText:
+    q, r, s, t, vv = v.q, v.r, v.s, v.t, v.v
+    qts = rf"{q}\hat{{{t}}}{s}"
+    return PartText(
+        rf"Calculate, with reasons, the size of ${qts}$.",
+        [
+            rf"\hat{{{r}}} = 180^\circ - 90^\circ - {v.alpha}^\circ = {v.angle}^\circ"
+            rf"\quad(\angle\text{{s of }}\triangle {q}{vv}{r})",
+            rf"{qts} = \hat{{{r}}} = {v.angle}^\circ"
+            r"\quad(\angle\text{s in the same segment})",
+            rf"\text{{or: }} {_hat(s, '2')} = {_hat(q, '2')} = {v.alpha}^\circ"
+            r"\ (\angle\text{s in the same segment}),\ "
+            rf"{qts} = 180^\circ - 90^\circ - {v.alpha}^\circ = {v.angle}^\circ"
+            rf"\ (\angle\text{{s of }}\triangle {s}{vv}{t})",
+        ],
+    )
+
+
+def _cyclic_quad_perpendicular_chord_parallel(
+    v: _PerpendicularChordValues,
+) -> PartText:
+    p, q, r, s = v.p, v.q, v.r, v.s
+    spq = rf"{s}\hat{{{p}}}{q}"
+    s1 = _hat(s, "1")
+    return PartText(
+        rf"Prove that ${p}{q} \parallel {s}{r}$.",
+        [
+            rf"{spq} = 180^\circ - \hat{{{r}}} = {180 - v.angle}^\circ"
+            r"\quad(\text{opp }\angle\text{s of cyclic quad})",
+            rf"{s1} = \hat{{{r}}} = {v.angle}^\circ\quad(\text{{given}})",
+            rf"\therefore {spq} + {s1} = 180^\circ",
+            rf"\therefore {p}{q} \parallel {s}{r}"
+            r"\quad(\text{co-int }\angle\text{s supplementary})",
+        ],
+    )
+
+
+def _cyclic_quad_perpendicular_chord_diameter(
+    v: _PerpendicularChordValues,
+) -> PartText:
+    p, q, r, s, t = v.p, v.q, v.r, v.s, v.t
+    q1, v1 = _hat(q, "1"), _hat(v.v, "1")
+    return PartText(
+        rf"Prove that ${p}{t}$ is a diameter of the circle.",
+        [
+            rf"{q1} = 180^\circ - {v1} = 90^\circ"
+            rf"\quad(\text{{co-int }}\angle\text{{s; }}{p}{q} \parallel {s}{r})",
+            rf"\therefore {p}{t}\text{{ is a diameter}}"
+            r"\quad(\text{converse }\angle\text{ in semi-circle})",
+        ],
+    )
+
+
+CYCLIC_QUAD_PERPENDICULAR_CHORD_PARTS = (
+    PartSpec("angle", _cyclic_quad_perpendicular_chord_angle, default_marks=3),
+    PartSpec("parallel", _cyclic_quad_perpendicular_chord_parallel, default_marks=3),
+    PartSpec("diameter", _cyclic_quad_perpendicular_chord_diameter, default_marks=2),
 )
