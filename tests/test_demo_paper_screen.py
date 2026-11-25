@@ -296,6 +296,18 @@ def test_a_paused_clock_stands_still_and_a_reload_keeps_it(page):
     assert page.locator(".pt-alert").is_hidden()
 
 
+def test_another_tab_on_the_same_paper_has_its_own_clock(page):
+    page.click(".pt-start")
+    _ticked(page, 1)
+    _go(page, "00:20:00")
+    other = page.context.new_page()
+    other.goto(ORIGIN + PAPER)
+    assert other.locator(".pt-start").is_visible()
+    assert other.locator('.pt-tick[aria-pressed="true"]').count() == 0
+    # and this tab's sitting goes on
+    assert _shows(page, 2 * 3600 + 40 * 60)
+
+
 def test_a_redo_set_has_its_own_clock(page):
     page.click(".pt-start")
     page.goto(ORIGIN + PAPER + "&parts=1.1.2,4.3")
