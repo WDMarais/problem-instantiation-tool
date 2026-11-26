@@ -39,6 +39,7 @@ from demo.app import (
     _section,
     app,
 )
+from demo.app import _THEME_PICKED as THEME_PICKED
 from worksheets.paper import PAPERS, build_paper, render_paper_html
 
 
@@ -125,10 +126,14 @@ def _document(served: str) -> str:
     """The served page with the site's own controls taken back off it, and the
     KaTeX fonts it links put back inline.
 
-    The site adds a report form (and, under a memo, self-marking) to a document it
-    serves, and links the fonts every page shares; everything else about the page
-    has to be the generators' output, byte for byte.
+    The site adds a report form (and, to a paper, a clock and, under a memo,
+    self-marking) to a document it serves, and links the fonts every page shares;
+    everything else about the page has to be the generators' output, byte for byte.
     """
+    served = served.replace(THEME_PICKED, "", 1).replace(THEME_SWITCH, "", 1)
+    clock, found, rest = served.partition(TIMER)
+    if found:
+        served = clock + rest.partition("</script>")[2]
     marking, found, rest = served.partition(SELF_MARKING)
     if found:
         served = marking + rest.partition("</script>")[2]
@@ -174,6 +179,60 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
 
 
 SELF_MARKING = '<link rel="stylesheet" href="/static/selfmark.css">'
+TIMER = '<link rel="stylesheet" href="/static/timer.css">'
+THEME_SWITCH = (
+    '<link rel="stylesheet" href="/static/theme.css">'
+    '<script src="/static/theme.js" defer></script>'
+)
+
+
+@needs_deno
+@pytest.mark.parametrize("memo", ["1", "0", "only"])
+def test_a_paper_on_screen_can_be_read_dark(memo):
+    # the page's own stylesheet holds both themes; the site adds the switch, and
+    # applies a theme picked on an earlier page in <head>, before the first paint
+    page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": memo}).text
+    assert page.count(THEME_SWITCH) == 1 and page.count(THEME_PICKED) == 1
+    head = page.partition("</head>")[0]
+    assert THEME_PICKED in head and ':root[data-theme="dark"]' in head
+    for asset in ("theme.js", "theme.css"):
+        assert client.get(f"/static/{asset}").status_code == 200
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    ("params", "seconds"),
+    [
+        # 1.2 minutes a mark: 3 hours for the 150-mark paper
+        ({"seed": 7}, 3 * 60 * 60),
+        ({"seed": 7, "memo": "0"}, 3 * 60 * 60),
+        # a redo set is timed for its own parts: 1.1.2 (3) + 4.3 (2) + 9.1 (2)
+        ({"seed": 7, "parts": "1.1.2,4.3,9.1"}, None),
+    ],
+)
+def test_a_paper_to_be_worked_carries_an_exam_pace_clock(params, seconds):
+    page = client.get("/paper/2025_mj_p1", params=params).text
+    assert page.count(TIMER) == 1
+    mount = re.search(r'<div class="pit-timer"([^>]*)>', page).group(1)
+    attrs = dict(re.findall(r'data-(\w+)="([^"]*)"', mount))
+    assert attrs["doc"] == "paper/2025_mj_p1" and attrs["seed"] == "7"
+    assert attrs["parts"] == params.get("parts", "")
+    if seconds is None:
+        # recomputed from the marks the page itself prints for those parts
+        marks = re.findall(r'<span class="slot-marks">\((\d+)\)</span>', page)
+        seconds = sum(int(m) for m in marks) * 72
+    assert int(attrs["seconds"]) == seconds
+    # the clock goes ahead of self-marking, so it sits before the marks tally
+    if "memo" not in params:
+        assert page.index(TIMER) < page.index(SELF_MARKING)
+    for asset in ("timer.js", "timer.css"):
+        assert client.get(f"/static/{asset}").status_code == 200
+
+
+@needs_deno
+def test_a_memo_sent_on_its_own_has_no_clock():
+    page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": "only"}).text
+    assert TIMER not in page and "pit-timer" not in page
 
 
 @needs_deno
@@ -202,7 +261,8 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     memo = page.partition('<section class="qsection" id="memo">')[2]
     assert '<div class="memo"><h2>' in memo and '<nav class="qnav">' in page
     rows = re.findall(
-        rf'<div class="memo-row(?: memo-break)?"><span class="memo-num">({NUM})</span>'
+        rf'<div class="memo-row(?: memo-break)?" id="m{NUM}">'
+        rf'<span class="memo-num">({NUM})</span>'
         r'.*?<span class="memo-marks">\[(\d+)\]</span>',
         memo,
         re.S,
@@ -242,7 +302,7 @@ def test_a_redo_set_can_name_a_lettered_part():
 
 
 MEMO_ROW = re.compile(
-    r'<div class="memo-row">.*?class="memo-meta">.*?</span></div>', re.S
+    r'<div class="memo-row" id="m[^"]+">.*?class="memo-meta">.*?</span></div>', re.S
 )
 # a question 4 stem, up to the first part under it
 STEM_4 = re.compile(

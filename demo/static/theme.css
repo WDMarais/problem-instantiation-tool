@@ -1,0 +1,22 @@
+/* The light/dark switch at the end of a paper's tab bar. Screen only. */
+.pit-theme {
+  align-self: center;
+  margin-left: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--ui-line, #cbd5e1);
+  border-radius: 4px;
+  background: var(--sheet, #fff);
+  color: var(--ui-muted, #475569);
+  font: 500 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.pit-theme:hover { border-color: var(--ui-faint, #64748b); color: var(--ink, #1a1a1a); }
+
+/* alone at the end of the bar (no clock, no tally before it), it takes the corner */
+.qnav > a + .pit-theme,
+.qnav > select + .pit-theme { margin-left: auto; }
+
+@media print {
+  .pit-theme { display: none; }
+}

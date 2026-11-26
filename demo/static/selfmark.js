@@ -73,13 +73,18 @@ if (mount && parts.length) {
   }
   memo.querySelector('h2').after(intro);
 
-  clear.addEventListener('click', () => {
-    if (!Object.keys(marks).length || !confirm('Clear all the marks on this paper?')) return;
+  function clearMarks() {
     marks = {};
     save(marks);
     parts.forEach(paint);
     sum();
+  }
+  clear.addEventListener('click', () => {
+    if (!Object.keys(marks).length || !confirm('Clear all the marks on this paper?')) return;
+    clearMarks();
   });
+  // the bar's Start over (timer.js), which has asked already
+  document.addEventListener('pit:start-over', clearMarks);
 
   for (const p of parts) {
     const pick = el('div', { className: 'sm-pick', role: 'group' });
@@ -125,15 +130,25 @@ if (mount && parts.length) {
     tally.textContent = `Your marks: ${score(done, parts, ' so far')}`;
     tally.title = `The paper is out of ${total}`;
     tally.hidden = !done.length && !memoShown();
+    // each question's score, for the clock's table of times (timer.js)
+    const scores = {};
     byQuestion.replaceChildren(...heads.map(head => {
       const qs = parts.filter(p => p.head === head);
       const marked = qs.filter(p => marks[p.num] !== undefined);
+      scores[head] = {
+        got: marked.reduce((s, p) => s + marks[p.num], 0),
+        out: marked.reduce((s, p) => s + p.out, 0),
+        marked: marked.length,
+        lines: qs.length,
+      };
       const q = el('span', { className: 'sm-q' });
       q.textContent = `Q${head} ${score(marked, qs)}`;
       // a question with lines still to mark says so, rather than reading as a low score
       if (marked.length < qs.length) q.classList.add('sm-open');
       return q;
     }));
+    window.pitScores = scores;
+    document.dispatchEvent(new Event('pit:scores'));
     const missed = dropped();
     redo.hidden = !missed.length;
     redo.textContent = 'Redo what I dropped marks on' +
@@ -154,9 +169,14 @@ if (mount && parts.length) {
   // the tabs script shows one section at a time; before any mark is given, the total
   // is only shown on the memo, where it means something
   const memoSection = document.getElementById('memo');
+  // (or a question's own memo, under it on its tab)
   const memoShown = () => !document.body.classList.contains('tabbed') ||
-    memoSection.classList.contains('active');
+    memoSection.classList.contains('active') ||
+    !!document.querySelector('.qsection.active .q-memo:not([hidden])');
   new MutationObserver(sum).observe(memoSection, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('.q-memo-toggle')) setTimeout(sum);
+  });
 
   sum();
 }

@@ -46,6 +46,7 @@ import pytest
 from worksheets.paper import (
     _MJ2025_P1,
     _MJ2025_P2,
+    _NOV2025_P1,
     _NOV2025_P2,
     PaperSpec,
     build_paper,
@@ -197,10 +198,11 @@ P2 = Pin(
 
 # A draft (not served), built whole question by whole question, so it carries
 # the paper's own numbers and marks throughout.
+NOV_P1 = Pin(name="2025_nov_p1", spec=_NOV2025_P1)
 NOV_P2 = Pin(name="2025_nov_p2", spec=_NOV2025_P2)
 
 
-PINS = (P1, P2, NOV_P2)
+PINS = (P1, P2, NOV_P1, NOV_P2)
 
 _PAPERS = [pytest.param(p, id=p.name) for p in PINS]
 _QUESTIONS = [

@@ -24,10 +24,12 @@ from content.problems.linear_equations import (
     simultaneous_2x2,
 )
 from content.problems.monic_factorise import problem as monic_factorise_problem
+from content.problems.nested_radical_equation import nested_radical_equation
 from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous,
     nonlinear_simultaneous_conic,
 )
+from content.problems.nonlinear_simultaneous_words import nonlinear_simultaneous_words
 from content.problems.quadratic_formula import quadratic_formula
 from content.problems.quadratic_inequality import (
     quadratic_inequality,
@@ -912,4 +914,71 @@ def template_telescoping_product(params: dict, detail: str = "full") -> ProblemC
         ),
         display_math=(rf"{plus(s)}{plus(s + d)}{plus(s + 2 * d)} \cdots {plus(big)}"),
         worked_steps=steps if detail == "full" else steps[-1:],
+    )
+
+
+@registers(nonlinear_simultaneous_words)
+def template_nonlinear_simultaneous_words(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Each sentence to an equation, substitute, collect, solve for y, then x
+    from the line (2025 November P1 1.2)."""
+    (xa, ya), (xb, yb) = sorted(params["solution_pairs"], key=lambda p: p[1])
+    t = sympy.latex
+    full = [
+        rf"{params['line_latex']} \quad \ldots (1)",
+        rf"{params['product_latex']} \quad \ldots (2)",
+        rf"\text{{(1) in (2): }} {params['substituted_latex']}",
+        params["quadratic_latex"],
+    ]
+    if params["reduced_latex"] != params["quadratic_latex"]:
+        full.append(params["reduced_latex"])
+    full += [
+        rf"y = {t(ya)} \;\text{{ or }}\; y = {t(yb)}",
+        rf"x = {t(xa)} \;\text{{ or }}\; x = {t(xb)}",
+        rf"({t(xa)};\ {t(ya)}) \;\text{{ and }}\; ({t(xb)};\ {t(yb)})",
+    ]
+    return ProblemCard(
+        instruction=(f"Calculate the values of $x$ and $y$ if {params['statement']}."),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-3:],
+    )
+
+
+def _nr_coeff_x(c: int) -> str:
+    return "x" if c == 1 else f"{c}x"
+
+
+def _nr_frac(q: sympy.Rational) -> str:
+    return str(q.p) if q.q == 1 else rf"\dfrac{{{q.p}}}{{{q.q}}}"
+
+
+@registers(nested_radical_equation)
+def template_nested_radical_equation(params: dict, detail: str = "full") -> ProblemCard:
+    """√(a√(1/x) + q) = 1/√x: square, isolate, square again, reject (see
+    ``content/problems/nested_radical_equation.py``)."""
+    p = params
+    a, q, r, s = p["a"], p["q"], p["r"], p["s"]
+    root = r"\sqrt{\dfrac{1}{x}}"
+    inner = root if a == 1 else f"{a}{root}"
+    over_x = r"\dfrac{1}{x}"
+    a2 = r"\dfrac{1}{x}" if a == 1 else rf"\dfrac{{{a * a}}}{{x}}"
+    rej, ans = _nr_frac(p["rejected"]), _nr_frac(p["x"])
+    full = [
+        rf"\left(\sqrt{{{inner} + {q}}}\right)^{{2}} = "
+        rf"\left(\dfrac{{1}}{{\sqrt{{x}}}}\right)^{{2}}: \quad "
+        rf"{inner} + {q} = {over_x}",
+        rf"{inner} = {over_x} - {q}",
+        rf"\left({inner}\right)^{{2}} = \left({over_x} - {q}\right)^{{2}}: \quad "
+        rf"{a2} = \dfrac{{1}}{{x^{{2}}}} - \dfrac{{{2 * q}}}{{x}} + {q * q}",
+        rf"{p['x2']}x^{{2}} - {-p['x1']}x + 1 = 0",
+        rf"({_nr_coeff_x(r * r)} - 1)({_nr_coeff_x(s * s)} - 1) = 0",
+        rf"x = {ans} \text{{ or }} x = {rej}; \text{{ at }} x = {rej}: "
+        rf"{over_x} - {q} = {s * s} - {q} < 0, \text{{ so it is rejected}}",
+        rf"\therefore x = {ans}",
+    ]
+    return ProblemCard(
+        instruction="Solve for $x$:",
+        display_math=rf"\sqrt{{{inner} + {q}}} = \dfrac{{1}}{{\sqrt{{x}}}}",
+        worked_steps=full if detail == "full" else full[-3:],
     )

@@ -7,6 +7,7 @@ compounds.
 from __future__ import annotations
 
 import dataclasses
+import math
 from dataclasses import dataclass
 
 import sympy
@@ -23,13 +24,16 @@ from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_features import model as features_model
 from content.problems.hyperbola_from_graph import hyperbola_from_graph
 from content.problems.hyperbola_from_graph import model as from_graph_model
+from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_meetings
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
+from content.problems.log_inverse_shifted_range import log_inverse_shifted_range
 from content.problems.parabola_and_exponential import model as parabola_exp_model
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import model as parabola_line_model
 from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_at_hyperbola_centre import parabola_at_hyperbola_centre
 from content.problems.parabola_from_graph import model as roots_model
 from content.problems.parabola_from_graph import parabola_from_graph
 from content.problems.parabola_from_turning_point import model as vertex_model
@@ -41,6 +45,7 @@ from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
     CartesianScene,
     ConstantLine,
+    Label,
     Polyline,
     render_scene,
 )
@@ -1413,6 +1418,126 @@ HYPERBOLA_LINE_PARTS = (
 )
 
 
+def _c_term(k: int) -> str:
+    """k·c as a memo writes it: c, -c, 3c."""
+    return {1: "c", -1: "-c"}.get(k, f"{k}c")
+
+
+def _meetings_scene(p: dict) -> CartesianScene:
+    """f with dashed asymptotes and g, as the source draws them: no numbers on the
+    figure, the curves named f and g."""
+    a, c, q, h, x_f = p["a"], p["c"], p["q"], p["h"], p["x_f"]
+    hold = ((0.0, float(c)), (float(x_f), float(x_f + c)), (float(h), float(q)))
+    base = hyperbola_scene(a, c, q, hold=hold + ((float(-c), 0.0),))
+    lo, hi = base.x_min, base.x_max
+    items = [
+        dataclasses.replace(i, label=None) if isinstance(i, ConstantLine) else i
+        for i in base.items
+    ]
+
+    def f(x: float) -> float:
+        return a / (x + c) + q
+
+    span = base.y_max - base.y_min
+    x_top = min(hi, base.y_max - c - 0.08 * span)  # g's last point in the window
+    right = hi - 0.04 * (hi - lo)
+    left = lo + 0.04 * (hi - lo)
+    items += [
+        Polyline(points=((lo, lo + c), (hi, hi + c)), color="#16A34A"),
+        Label(x_top - 0.03 * (hi - lo), x_top + c, "g", color="#16A34A", italic=True,
+              anchor="end"),
+        Label(right, f(right) + 0.05 * span * (1 if a > 0 else -1), "f",
+              italic=True, anchor="end"),
+        Label(left, f(left) - 0.05 * span * (1 if a > 0 else -1), "f",
+              italic=True, anchor="start"),
+    ]  # fmt: skip
+    return dataclasses.replace(base, items=tuple(items), x_ticks=(), y_ticks=())
+
+
+@registers(hyperbola_from_line_meetings)
+def template_hyperbola_from_line_meetings(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 Q6: f and g drawn with no
+    numbers, g through the foot of f's vertical asymptote; g's x-intercept, f from
+    where g meets it, and the translation onto an axis of symmetry (see
+    ``content/problems/hyperbola_from_line_meetings.py``)."""
+    return ProblemCard(
+        instruction=(
+            r"The graphs of $g(x) = x + c$ and $f(x) = \dfrac{a}{x + p} + q$ are "
+            r"drawn below. The line $g$ crosses the $x$-axis at the same point as "
+            r"the vertical asymptote of $f$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_meetings_scene(params)),
+        subparts=compose_parts(
+            HYPERBOLA_FROM_LINE_MEETINGS_PARTS,
+            hyperbola_from_line_meetings,
+            params,
+            detail,
+        ),
+    )
+
+
+def _meetings_x_int(p: dict) -> PartText:
+    return PartText(
+        "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
+        [r"g \text{ crosses the } x\text{-axis on } x = -p", r"(-p;\ 0)"],
+    )
+
+
+def _meetings_equation(p: dict) -> PartText:
+    h, x_f, c, a, q = p["h"], p["x_f"], p["c"], p["a"], p["q"]
+    k = x_f - h
+    f_c = rf"\dfrac{{a}}{{x + c}} {_signed(h)} + c"
+    return PartText(
+        rf"The line $g$ meets the horizontal asymptote of $f$ where $x = {h}$, and "
+        rf"meets $f$ where $x = {x_f}$ and on the $y$-axis. Determine the equation "
+        rf"of $f$.",
+        [
+            r"(-c;\ 0) \text{ is on } x = -p\text{, so } p = c",
+            rf"q = g({h}) = {h} + c",
+            rf"f(x) = {f_c}",
+            rf"(0;\ c):\ c = \dfrac{{a}}{{c}} {_signed(h)} + c \;\Rightarrow\; "
+            rf"a = {_c_term(-h)}",
+            rf"({x_f};\ {x_f} + c):\ {x_f} + c = "
+            rf"\dfrac{{{_c_term(-h)}}}{{{x_f} + c}} {_signed(h)} + c",
+            rf"{'' if k == 1 else _par(k)}({x_f} + c) = {_c_term(-h)}",
+            rf"{k * x_f} {'+' if k > 0 else '-'} {_c_term(abs(k))} = {_c_term(-h)}",
+            rf"{_c_term(x_f)} = {-k * x_f} \;\Rightarrow\; c = {c}",
+            rf"a = {a},\quad q = {h} {_signed(c)} = {q}",
+            rf"f(x) = \dfrac{{{a}}}{{x {_signed(c)}}} {_signed(q)}",
+        ],
+    )
+
+
+def _meetings_shift(p: dict) -> PartText:
+    c, q = p["c"], p["q"]
+    axis = rf"x {_signed(c + q)}" if c + q else "x"
+    vert = "down" if q < 0 else "up"
+    horiz = "right" if q < 0 else "left"
+    units = "unit" if abs(q) == 1 else "units"
+    return PartText(
+        "Describe the translation that takes $g$ onto the axis of symmetry of $f$ "
+        "that cuts $f$ at two points.",
+        [
+            rf"\text{{axes of symmetry: }} y = \pm(x {_signed(c)}) {_signed(q)}",
+            rf"a > 0\text{{: the one that cuts }} f \text{{ is }} y = {axis}",
+            rf"g(x) = x {_signed(c)} \to y = {axis}",
+            rf"\text{{{abs(q)} {units} {vert} (or {abs(q)} {units} to the "
+            rf"{horiz})}}",
+        ],
+    )
+
+
+HYPERBOLA_FROM_LINE_MEETINGS_PARTS = (
+    PartSpec("x_int", _meetings_x_int, default_marks=1),
+    PartSpec("equation", _meetings_equation, default_marks=5),
+    PartSpec("shift", _meetings_shift, default_marks=2),
+)
+
+
 @dataclass(frozen=True)
 class _ParabolaExpValues:
     """The values the parabola-and-exponential stem shares with its parts."""
@@ -2167,4 +2292,364 @@ EXPONENTIAL_POINT_IMAGE_PARTS = (
     PartSpec("range", _exponential_point_image_range, default_marks=1),
     PartSpec("sketch", _exponential_point_image_sketch, default_marks=3),
     PartSpec("image", _exponential_point_image_image, default_marks=3),
+)
+
+
+@registers(log_inverse_shifted_range)
+def template_log_inverse_shifted_range(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 Q4: f = log_{1/n} x drawn
+    with A and (P ; t) on it, then t, A, f⁻¹, its asymptote, its sketch and the
+    range of f⁻¹ moved right (see ``content/problems/log_inverse_shifted_range.py``).
+    """
+    n, big_p = params["n"], params["P"]
+    return ProblemCard(
+        instruction=(
+            rf"The graph of $f(x) = \log_{{{_li_base(n)}}} x$ is drawn below. A is "
+            rf"the $x$-intercept of $f$, and $({big_p};\ t)$ lies on $f$."
+        ),
+        display_math=rf"f(x) = \log_{{{_li_base(n)}}} x",
+        worked_steps=[],
+        graph_svg=render_scene(_li_scene(n, big_p, params["t"])),
+        subparts=compose_parts(
+            LOG_INVERSE_SHIFTED_RANGE_PARTS, log_inverse_shifted_range, params, detail
+        ),
+    )
+
+
+def _li_base(n: int) -> str:
+    return rf"\frac{{1}}{{{n}}}"
+
+
+def _li_scene(n: int, big_p: int, t: int) -> CartesianScene:
+    """f = log_{1/n} x falling through A(1 ; 0) and (P ; t). No numbers on the
+    axes: the source prints only the point's P."""
+    x_hi = big_p * 1.15 + 0.5
+    y_lo, y_hi = t - 1.0, max(2.0, (1 - t) / 2)
+
+    def f(x: float) -> float:
+        return -math.log(x) / math.log(n)
+
+    x_start = n ** (-(y_hi + 1))  # f(x_start) = y_hi + 1, above the window
+    xs = [x_start * (x_hi / x_start) ** (i / 240) for i in range(241)]
+    return CartesianScene(
+        x_min=-0.12 * x_hi,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            Polyline(points=tuple((x, f(x)) for x in xs)),
+            ScenePoint(1.0, 0.0, label="A"),
+            ScenePoint(float(big_p), float(t), label=f"({big_p} ; t)"),
+            Label(x_hi * 0.97, f(x_hi * 0.97) + 0.35, "f", italic=True),
+        ),
+    )
+
+
+def _log_inverse_shifted_range_t(p: dict) -> PartText:
+    n, big_p, k = p["n"], p["P"], p["k"]
+    return PartText(
+        "Calculate the value of $t$.",
+        [
+            rf"t = \log_{{{_li_base(n)}}} {big_p}",
+            rf"\left({_li_base(n)}\right)^{{t}} = {big_p} = {n}^{{{k}}} = "
+            rf"\left({_li_base(n)}\right)^{{{-k}}}",
+            rf"t = {-k}",
+        ],
+    )
+
+
+def _log_inverse_shifted_range_intercept(p: dict) -> PartText:
+    n = p["n"]
+    return PartText(
+        "Write down the coordinates of A.",
+        [
+            rf"\log_{{{_li_base(n)}}} x = 0 \;\Rightarrow\; x = "
+            rf"\left({_li_base(n)}\right)^{{0}} = 1",
+            r"A(1;\ 0)",
+        ],
+    )
+
+
+def _log_inverse_shifted_range_inverse(p: dict) -> PartText:
+    n = p["n"]
+    return PartText(
+        r"Determine the equation of $f^{-1}$, the inverse of $f$, in the form "
+        r"$y = \ldots$",
+        [
+            rf"y = \log_{{{_li_base(n)}}} x",
+            rf"\text{{swap }} x \leftrightarrow y:\quad x = \log_{{{_li_base(n)}}} y",
+            rf"y = \left({_li_base(n)}\right)^{{x}} \quad (= {n}^{{-x}})",
+        ],
+    )
+
+
+def _log_inverse_shifted_range_asymptote(p: dict) -> PartText:
+    return PartText(
+        r"Write down the equation of the asymptote of $f^{-1}$.",
+        [r"f \text{ has the asymptote } x = 0, \text{ so } f^{-1} \text{ has } y = 0"],
+    )
+
+
+def _log_inverse_shifted_range_sketch(p: dict) -> PartText:
+    n = p["n"]
+    # the asymptote is the x-axis itself: a dashed line and label would sit on it
+    scene = exponential_scene(
+        1, 1 / n, 0, points=((0, 1), (-1, n)), show_asymptote=False
+    )
+    return PartText(
+        r"Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other "
+        "point on it, and its asymptote.",
+        [
+            r"\text{shape: falling, since } 0 < \tfrac{1}{" + str(n) + r"} < 1",
+            r"\text{y-intercept: } \left(" + _li_base(n) + r"\right)^{0} = 1:\ "
+            r"(0;\ 1); \text{ no x-intercept}",
+            r"\text{asymptote: } y = 0",
+            r"\text{another point: } \left("
+            + _li_base(n)
+            + r"\right)^{-1} = "
+            + rf"{n}:\ (-1;\ {n})",
+        ],
+        memo_svg=render_scene(scene),
+    )
+
+
+def _log_inverse_shifted_range_shifted_range(p: dict) -> PartText:
+    n, d, x_from, top = p["n"], p["d"], p["x_from"], p["top"]
+    unit = "unit" if d == 1 else "units"
+    return PartText(
+        rf"The graph of $h$ is $f^{{-1}}$ translated {d} {unit} to the right. "
+        rf"Determine the $y$-values of $h$ where $x > {x_from}$.",
+        [
+            rf"h(x) = \left({_li_base(n)}\right)^{{x - {d}}}",
+            rf"h({x_from}) = \left({_li_base(n)}\right)^{{{x_from - d}}} = {top}:\ "
+            rf"({x_from};\ {top}) \text{{ lies on }} h",
+            rf"h \text{{ falls towards }} y = 0, \text{{ so for }} x > {x_from}:\quad "
+            rf"0 < y < {top}",
+        ],
+    )
+
+
+LOG_INVERSE_SHIFTED_RANGE_PARTS = (
+    PartSpec("t", _log_inverse_shifted_range_t, default_marks=1),
+    PartSpec("intercept", _log_inverse_shifted_range_intercept, default_marks=1),
+    PartSpec("inverse", _log_inverse_shifted_range_inverse, default_marks=2),
+    PartSpec("asymptote", _log_inverse_shifted_range_asymptote, default_marks=1),
+    PartSpec("sketch", _log_inverse_shifted_range_sketch, default_marks=3),
+    PartSpec(
+        "shifted_range", _log_inverse_shifted_range_shifted_range, default_marks=2
+    ),
+)
+
+
+# ── a parabola turning where a hyperbola's asymptotes meet (compound) ───────
+
+
+def _pc_term(coef, power: str, first: bool) -> str:
+    """One term of a polynomial as a memo writes it: '-\frac{1}{2}x^{2}', '+ 3x'."""
+    if coef == 0:
+        return ""
+    mag = abs(coef)
+    body = ("" if mag == 1 and power else sympy.latex(mag)) + power
+    if first:
+        return f"-{body}" if coef < 0 else body
+    return f" - {body}" if coef < 0 else f" + {body}"
+
+
+def _pc_poly(*coefs) -> str:
+    """a, b, c (highest power first) as 'ax^{2} + bx + c', zero terms left out."""
+    powers = ("x^{2}", "x", "")[-len(coefs) :]
+    out = ""
+    for coef, power in zip(coefs, powers):
+        out += _pc_term(coef, power, not out)
+    return out or "0"
+
+
+def _pc_g_tex(p: dict) -> str:
+    return rf"g(x) = -\dfrac{{{-p['k']}}}{{x - {p['p']}}} + {p['q']}"
+
+
+def _pc_scene(p: dict) -> CartesianScene:
+    """f and g with g's asymptotes dashed; P, D, M and T marked, D with its
+    coordinates (the one point the source prints)."""
+    h, q, k, n = p["p"], p["q"], p["k"], p["n"]
+    a = float(p["a"])
+    x_lo, x_hi = min(h - n, 0) - 1.5, h + n + 1.5
+    y_top = max(q, float(p["c"]))
+    y_hi = y_top + 0.35 * y_top + 1
+    y_lo = -0.45 * y_top - 1
+    span = y_hi - y_lo
+
+    def _clip(y: float) -> float:
+        return min(max(y, y_lo - span), y_hi + span)
+
+    steps = 240
+    xs = [x_lo + (x_hi - x_lo) * i / steps for i in range(steps + 1)]
+    f_pts = tuple((x, _clip(a * (x - h) ** 2 + q)) for x in xs)
+    left = [(x, _clip(k / (x - h) + q)) for x in xs if x < h - 1e-3]
+    right = [(x, _clip(k / (x - h) + q)) for x in xs if x > h + 1e-3]
+    d_label = f"D({p['d_x']} ; {p['d_y']})"
+    # The placer clears other labels but not curves, and its first choice
+    # (up-right) sits on g. Below-right of D lies between f, falling steeply, and
+    # g, rising slowly: about 20 px right and 14 px down in the default plot area
+    # (254 × 184 px).
+    d_lx = float(p["d_x"]) + 20 * (x_hi - x_lo) / 254
+    d_ly = float(p["d_y"]) - 14 * span / 184
+    return CartesianScene(
+        x_min=x_lo,
+        x_max=x_hi,
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            ConstantLine("v", float(h)),
+            ConstantLine("h", float(q)),
+            Polyline(points=f_pts),
+            Polyline(points=(*left, None, *right), color="#16A34A"),
+            ScenePoint(float(h), float(q), label="P"),
+            ScenePoint(float(p["d_x"]), float(p["d_y"])),
+            Label(d_lx, d_ly, d_label, anchor="start"),
+            ScenePoint(float(h - n), 0.0, label="M"),
+            ScenePoint(float(p["t_x"]), 0.0, label="T"),
+            Label(x_lo + 0.6, _clip(a * (x_lo + 0.6 - h) ** 2 + q), "f", italic=True),
+        ),
+    )
+
+
+@registers(parabola_at_hyperbola_centre)
+def template_parabola_at_hyperbola_centre(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 Q5: f turns at P, where
+    g's asymptotes meet, and the two meet at D (see
+    ``content/problems/parabola_at_hyperbola_centre.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            r"The graphs of $f(x) = ax^2 + bx + c$ and "
+            rf"${_pc_g_tex(p)}$ are drawn below. $P$ is the turning point of $f$ "
+            r"and the point of intersection of the asymptotes of $g$. The graphs "
+            rf"intersect at $D({p['d_x']};\ {p['d_y']})$. $M$ and $T$ are "
+            r"$x$-intercepts of $f$ and $g$ respectively."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=render_scene(_pc_scene(p)),
+        subparts=compose_parts(
+            PARABOLA_AT_HYPERBOLA_CENTRE_PARTS,
+            parabola_at_hyperbola_centre,
+            p,
+            detail,
+        ),
+    )
+
+
+def _pc_domain(p: dict) -> PartText:
+    return PartText(
+        r"Write down the domain of $g$.",
+        [
+            rf"\text{{vertical asymptote: }} x = {p['p']}",
+            rf"x \in \mathbb{{R}},\ x \neq {p['p']}",
+        ],
+    )
+
+
+def _pc_range(p: dict) -> PartText:
+    return PartText(
+        r"Write down the range of $f$.",
+        [
+            rf"P({p['p']};\ {p['q']}) \text{{, where the asymptotes }} "
+            rf"x = {p['p']} \text{{ and }} y = {p['q']} \text{{ meet}}",
+            r"f \text{ turns at } P \text{ and opens downwards}",
+            rf"y \le {p['q']}",
+        ],
+    )
+
+
+def _pc_g_below(p: dict) -> PartText:
+    h, q = p["p"], p["q"]
+    return PartText(
+        r"Determine the values of $x$ for which $g(x) \le f(x)$.",
+        [
+            rf"x < {h}:\ g(x) > {q} \ge f(x)",
+            rf"x > {h}:\ g \text{{ rises from below and meets }} f \text{{ only at }} "
+            rf"D({p['d_x']};\ {p['d_y']})",
+            rf"{h} < x \le {p['d_x']}",
+        ],
+    )
+
+
+def _pc_below_d(p: dict) -> PartText:
+    h, s = p["p"], p["s"]
+    return PartText(
+        rf"Determine the values of $x$ for which $f(x) < {p['d_y']}$.",
+        [
+            rf"f({p['d_x']}) = {p['d_y']},\ \text{{and by symmetry in }} x = {h}:\ "
+            rf"f({h - s}) = {p['d_y']}",
+            r"f \text{ opens downwards}",
+            rf"x < {h - s} \text{{ or }} x > {p['d_x']}",
+        ],
+    )
+
+
+def _pc_show(p: dict) -> PartText:
+    h, q, s = p["p"], p["q"], p["s"]
+    a = p["a"]
+    return PartText(
+        rf"Show that the equation of the parabola is "
+        rf"$f(x) = {_pc_poly(a, p['b'], p['c'])}$.",
+        [
+            rf"y = a(x {_signed(-h)})^2 + {q}",
+            rf"{p['d_y']} = a({p['d_x']} {_signed(-h)})^2 + {q}",
+            rf"{p['d_y'] - q} = {s * s}a \;\Rightarrow\; a = {sympy.latex(a)}",
+            rf"y = {sympy.latex(a)}(x {_signed(-h)})^2 + {q}",
+            rf"y = {sympy.latex(a)}({_pc_poly(1, -2 * h, h * h)}) + {q}",
+            rf"y = {_pc_poly(a, p['b'], p['c'])}",
+        ],
+    )
+
+
+def _pc_mt(p: dict) -> PartText:
+    h, q, k, n = p["p"], p["q"], p["k"], p["n"]
+    m_x, t_x = p["m_point"][0], p["t_x"]
+    return PartText(
+        r"Calculate the length of $MT$.",
+        [
+            rf"{_pc_poly(p['a'], p['b'], p['c'])} = 0",
+            rf"{_pc_poly(1, -2 * h, h * h - n * n)} = 0",
+            rf"(x {_signed(-(h + n))})(x {_signed(-(h - n))}) = 0",
+            rf"x = {h + n} \text{{ or }} x = {m_x}",
+            rf"M({m_x};\ 0)",
+            rf"0 = -\dfrac{{{-k}}}{{x - {h}}} + {q}",
+            rf"{q}(x - {h}) = {-k} \;\Rightarrow\; x = {sympy.latex(t_x)}",
+            rf"T\left({sympy.latex(t_x)};\ 0\right)",
+            rf"MT = {sympy.latex(t_x)} - ({m_x}) = {sympy.latex(p['mt'])}"
+            r"\text{ units}",
+        ],
+    )
+
+
+def _pc_tangent(p: dict) -> PartText:
+    grad, d_x, d_y = p["gradient"], p["d_x"], p["d_y"]
+    c = d_y - grad * d_x
+    return PartText(
+        r"Determine the equation of the tangent to $f$ at $D$.",
+        [
+            rf"f'(x) = {_pc_poly(2 * p['a'], p['b'])}",
+            rf"m = f'({d_x}) = {sympy.latex(grad)}",
+            rf"{d_y} = {sympy.latex(grad)}({d_x}) + c \;\Rightarrow\; "
+            rf"c = {sympy.latex(c)}",
+            rf"y = {_pc_poly(grad, c)}",
+        ],
+    )
+
+
+PARABOLA_AT_HYPERBOLA_CENTRE_PARTS = (
+    PartSpec("domain", _pc_domain, default_marks=1),
+    PartSpec("range", _pc_range, default_marks=1),
+    PartSpec("g_below", _pc_g_below, default_marks=2),
+    PartSpec("below_d", _pc_below_d, default_marks=2),
+    PartSpec("show", _pc_show, default_marks=3),
+    PartSpec("mt", _pc_mt, default_marks=6),
+    PartSpec("tangent", _pc_tangent, default_marks=3),
 )

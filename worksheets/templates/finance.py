@@ -30,6 +30,7 @@ from content.problems.future_value_annuity import (
     fv_annuity_n,
 )
 from content.problems.home_loan_term_total import home_loan_term_total
+from content.problems.loan_deferred_final_payment import loan_deferred_final_payment
 from content.problems.loan_extra_payment import loan_extra_payment
 from content.problems.monthly_growth_rate import monthly_growth_rate
 from content.problems.nominal_effective import (
@@ -789,4 +790,81 @@ def _lx_months_earlier(p: dict) -> PartText:
 LOAN_EXTRA_PAYMENT_PARTS = (
     PartSpec("total_interest", _lx_total_interest, default_marks=2),
     PartSpec("months_earlier", _lx_months_earlier, default_marks=7),
+)
+
+
+def _ld_end_of(p: dict, after: int) -> str:
+    """The end of the month ``after`` months past the loan's month."""
+    m = p["start_month"] - 1 + after
+    return f"the end of {_MONTH_NAMES[m % 12]} {p['start_year'] + m // 12}"
+
+
+def _ld_i(p: dict) -> str:
+    return rf"\frac{{{_dec(p['rate'] / 100)}}}{{12}}"
+
+
+@registers(loan_deferred_final_payment)
+def template_loan_deferred_final_payment(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a loan whose first payments are missed: the
+    months to the final payment, then the final payment (see
+    ``content/problems/loan_deferred_final_payment.py``)."""
+    p = params
+    d = p["missed"]
+    missed = "payment" if d == 1 else f"{d} monthly payments"
+    return ProblemCard(
+        instruction=(
+            f"A loan of {_rand(p['loan'], 0)} is granted at {_ld_end_of(p, 0)} at "
+            f"{_num(p['rate'])}% p.a. compounded monthly. The borrower misses the "
+            f"first {missed}, makes the first repayment of "
+            f"{_rand(p['payment'], 0)} at {_ld_end_of(p, d + 1)}, and then pays "
+            f"{_rand(p['payment'], 0)} at the end of every month until the loan "
+            "is settled."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            LOAN_DEFERRED_FINAL_PAYMENT_PARTS,
+            loan_deferred_final_payment,
+            p,
+            detail,
+        ),
+    )
+
+
+def _ld_months(p: dict) -> PartText:
+    x, i, a = _zar(p["payment"], 0), _ld_i(p), _zar(p["grown"])
+    n = _numtex(f"{_half_up(p['n']):.2f}")
+    return PartText(
+        "How many months after the loan is granted will the final payment be made?",
+        [
+            rf"A = {_zar(p['loan'], 0)}\left(1 + {i}\right)^{{{p['missed']}}} = {a}",
+            rf"{a} = {_lx_annuity(x, i, 'n')}",
+            rf"n = -\dfrac{{\log\left(1 - \dfrac{{{a} \times {i}}}{{{x}}}\right)}}"
+            rf"{{\log\left(1 + {i}\right)}} = {n}",
+            rf"\text{{{p['full']} full payments and a smaller one: }} "
+            rf"{p['missed']} + {p['payments']} = {p['months']} \text{{ months}}",
+        ],
+    )
+
+
+def _ld_final(p: dict) -> PartText:
+    x, i, left = _zar(p["payment"], 0), _ld_i(p), _zar(p["left"])
+    part = _dots(p["part"], 4)
+    return PartText(
+        "Calculate the amount of the final payment.",
+        [
+            rf"n - {p['full']} = {part}",
+            rf"\text{{Owed after {p['full']} payments}} = {_lx_annuity(x, i, part)}"
+            rf" = {left}",
+            rf"\text{{Final payment}} = {left} \times \left(1 + {i}\right) = "
+            rf"{_zar(p['final'])}",
+        ],
+    )
+
+
+LOAN_DEFERRED_FINAL_PAYMENT_PARTS = (
+    PartSpec("months", _ld_months, default_marks=5),
+    PartSpec("final", _ld_final, default_marks=4),
 )

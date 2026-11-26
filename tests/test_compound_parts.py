@@ -95,6 +95,8 @@ _SHOW_THAT_INTERMEDIATES = {
     ("quad_pattern_show", "show_monotone"): {"dT", "n_bound"},
     # A(x) is printed; the rectangle's other side, P/x, is not
     ("poster_margins", "show"): {"other"},
+    # e is printed; P(Grade 12) and P(Grade 12 and Walk) from the table are not
+    ("two_way_independent_cell", "show"): {"p_row", "p_joint"},
 }
 
 

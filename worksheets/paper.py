@@ -508,51 +508,74 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
 
 _PAPER_CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a;
-       background: #e8e8e8; }
+/* the page's colours, named once: the screen's dark theme redefines them */
+:root { --ink: #1a1a1a; --ink-on: #fff; --desk: #e8e8e8; --sheet: #fff;
+        --muted: #555; --faint: #666; --tab-ink: #333; --rule-strong: #999;
+        --rule: #ccc; --rule-soft: #ddd; --rule-faint: #e3e3e3; --rule-memo: #eee;
+        --tint: #fafafa; --shadow: rgba(0,0,0,.15);
+        --badge-bg: #fef3c7; --badge-ink: #92400e; }
+body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
+       background: var(--desk); }
 
 /* screen: a readable centred column — not a fake A4 sheet */
 .doc { max-width: 210mm; margin: 8mm auto 24mm; padding: 14mm 16mm 20mm;
-       background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
-.paper-header { text-align: center; border-bottom: 2px solid #1a1a1a;
+       background: var(--sheet); box-shadow: 0 1px 4px var(--shadow); }
+.paper-header { text-align: center; border-bottom: 2px solid var(--ink);
                 padding-bottom: 6px; margin-bottom: 4mm; }
-.paper-title { font-size: 15pt; font-weight: bold; letter-spacing: .3px; }
-.paper-sub { font-size: 9.5pt; color: #555; margin-top: 2px; }
-.disclaimer { font-size: 8pt; font-style: italic; color: #666; text-align: center;
-              border: 1px solid #ddd; background: #fafafa; padding: 4px 8px;
-              margin-bottom: 6mm; }
+.paper-title { margin: 0; font-size: 15pt; font-weight: bold; letter-spacing: .3px; }
+.paper-sub { font-size: 9.5pt; color: var(--muted); margin-top: 2px; }
+.disclaimer { font-size: 8pt; font-style: italic; color: var(--faint);
+              text-align: center; border: 1px solid var(--rule-soft);
+              background: var(--tint); padding: 4px 8px; margin-bottom: 6mm; }
 /* printed paper ID (+ a name line on the student copy): matches a paper to its
    memo in a class set and regenerates it via --seed */
 .paper-meta { display: flex; align-items: baseline; gap: 6mm; margin-top: 3mm;
               font-size: 10pt; text-align: left; }
-.name-line { display: inline-block; width: 75mm; border-bottom: 1px solid #1a1a1a; }
+.name-line { display: inline-block; width: 75mm;
+              border-bottom: 1px solid var(--ink); }
 .paper-id { margin-left: auto; font-weight: bold; letter-spacing: .5px; }
 
 /* notebook tabs (screen only); with JS off the tabs are plain jump links and
    every question stays visible — i.e. it degrades to continuous scroll */
 .qnav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap;
-        gap: 4px; padding: 6px 10px; background: #fff; border-bottom: 1px solid #ccc; }
+        gap: 4px; padding: 6px 10px; background: var(--sheet);
+        border-bottom: 1px solid var(--rule); }
 .qnav a { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 9.5pt;
-          text-decoration: none; color: #333; padding: 3px 10px;
-          border: 1px solid #ccc; border-radius: 4px; }
-.qnav a.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+          text-decoration: none; color: var(--tab-ink); padding: 3px 10px;
+          border: 1px solid var(--rule); border-radius: 4px; }
+.qnav a.active { background: var(--ink); color: var(--ink-on);
+                 border-color: var(--ink); }
 /* on a phone the tabs are one dropdown (added by the tabs script), not two rows */
 .qnav select { display: none; font: 11pt 'Segoe UI', system-ui, sans-serif;
-               padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px;
-               background: #fff; color: #1a1a1a; }
+               padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px;
+               background: var(--sheet); color: var(--ink); }
 body.tabbed .qsection { display: none; }
 body.tabbed .qsection.active { display: block; }
+/* a memo line's number, back to its question (the tabs script makes it a link) */
+.memo-num.jump { cursor: pointer; text-decoration: underline dotted;
+                 text-underline-offset: 2px; }
+/* a question's own memo, under it on its tab (the tabs script adds both) */
+.q-memo-toggle { display: block; margin: 5mm 0 0 auto; padding: 4px 12px;
+                 border: 1px solid var(--rule); border-radius: 4px;
+                 background: var(--sheet); color: var(--muted);
+                 font: 500 9.5pt system-ui, -apple-system, 'Segoe UI', sans-serif;
+                 cursor: pointer; }
+.q-memo-toggle:hover { border-color: var(--rule-strong); color: var(--ink); }
+.q-memo { margin-top: 3mm; border-top: 2px solid var(--ink); padding-top: 2mm; }
+.q-memo[hidden] { display: none; }
+.q-memo-head { font-weight: bold; font-size: 10.5pt; margin-bottom: 2mm; }
 
 .qsection { margin-bottom: 8mm; }
 .q-head { display: flex; justify-content: space-between; align-items: baseline;
-          border-bottom: 1px solid #999; padding-bottom: 2px; margin-bottom: 4mm; }
+          border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px;
+          margin-bottom: 4mm; }
 .q-title { font-size: 12pt; font-weight: bold; letter-spacing: .5px; }
 .q-marks { font-size: 10pt; font-weight: bold; }
 
 /* slots: number/marks absolutely placed so the block is a clean fragmentation
    unit (grid/flex children are unreliable across page breaks in Chrome) */
 .slot { position: relative; padding: 3mm 14mm 3mm 17mm; }
-.slot + .slot { border-top: 1px solid #e3e3e3; }
+.slot + .slot { border-top: 1px solid var(--rule-faint); }
 .slot.depth-3 { margin-left: 7mm; }
 .slot-num { position: absolute; left: 0; top: 3mm; font-weight: bold;
             font-size: 10.5pt; white-space: nowrap; }
@@ -565,12 +588,12 @@ body.tabbed .qsection.active { display: block; }
    (the Cartesian plots carry an inline display:block) via auto side-margins. */
 .slot-graph { margin: 1.5mm 0; text-align: center; }
 .slot-graph svg { margin-inline: auto; }
-.work-space { border-bottom: 1px dotted #ccc; }
+.work-space { border-bottom: 1px dotted var(--rule); }
 
-.memo h2 { font-size: 13pt; border-bottom: 2px solid #1a1a1a; padding-bottom: 3px;
+.memo h2 { font-size: 13pt; border-bottom: 2px solid var(--ink); padding-bottom: 3px;
            margin-bottom: 4mm; }
 .memo-row { position: relative; padding: 1.5mm 34mm 1.5mm 17mm;
-            border-bottom: 1px solid #eee; }
+            border-bottom: 1px solid var(--rule-memo); }
 .memo-num { position: absolute; left: 0; top: 1.5mm; font-weight: bold;
             font-size: 10pt; }
 .memo-steps { font-size: 10pt; line-height: 1.6; }
@@ -586,7 +609,7 @@ body.tabbed .qsection.active { display: block; }
 .memo-marks { font-weight: bold; font-size: 9.5pt; }
 .memo-badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px;
               padding: 1px 4px; border-radius: 3px; margin-left: 2mm; }
-.memo-badge.static { background: #fef3c7; color: #92400e; }
+.memo-badge.static { background: var(--badge-bg); color: var(--badge-ink); }
 
 /* a phone: the column is the screen, without the margins and gutters an A4 page
    needs. Screen only, so print and PDF are unchanged. */
@@ -612,9 +635,42 @@ body.tabbed .qsection.active { display: block; }
     .qsection { margin-bottom: 0; break-before: page; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
+    .memo-num.jump { text-decoration: none; }
+    .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break { break-before: page; }
     @page { size: A4; margin: 18mm 16mm; }
 }
+"""
+
+# The screen's dark theme: the page's colours, and those of the site's add-ons
+# (self-marking, the report form, the clock), redefined. It follows the reader's
+# system unless they have picked a theme (data-theme on <html>, which the site sets).
+# Screen only, so print and PDF stay as they are.
+_DARK_TOKENS = """
+    color-scheme: dark;
+    --ink: #e5e5e5; --ink-on: #141414; --desk: #0e1013; --sheet: #1a1d22;
+    --muted: #a8a8a8; --faint: #9c9c9c; --tab-ink: #d4d4d4; --rule-strong: #6b7280;
+    --rule: #4b5160; --rule-soft: #3d424b; --rule-faint: #2d3139; --rule-memo: #2a2e35;
+    --tint: #21252b; --shadow: rgba(0,0,0,.5);
+    --badge-bg: #4a3712; --badge-ink: #fcd34d;
+    --ui-line: #475569; --ui-tint: #20262f; --ui-muted: #cbd5e1;
+    --ui-line-strong: #64748b; --ui-faint: #94a3b8; --ui-hover: #cbd5e1;
+    --alert-bg: #3a1618; --alert-line: #7f1d1d; --alert-ink: #fca5a5;
+"""
+_PAPER_CSS += f"""
+@media screen and (prefers-color-scheme: dark) {{
+    :root:not([data-theme="light"]) {{{_DARK_TOKENS}}}
+}}
+@media screen {{
+    :root[data-theme="dark"] {{{_DARK_TOKENS}}}
+    /* figures keep their own (printed) colours, on a light card of their own */
+    :root[data-theme="dark"] :is(.slot-graph, .memo-figure) svg {{
+        background: #fff; border-radius: 4px; box-shadow: 0 0 0 5px #fff; }}
+}}
+@media screen and (prefers-color-scheme: dark) {{
+    :root:not([data-theme="light"]) :is(.slot-graph, .memo-figure) svg {{
+        background: #fff; border-radius: 4px; box-shadow: 0 0 0 5px #fff; }}
+}}
 """
 
 
@@ -677,14 +733,102 @@ _TABS_JS = """
   pick.addEventListener('change', function () { show(pick.value); });
   nav.appendChild(pick);
   nav.classList.add('has-select');
-  function show(id) {
+  var current = null;
+  // Each question's own memo lines, shown under it on its tab when asked for. The
+  // lines are moved there, not copied, so the question and the Memo tab share one
+  // set (self-marking's buttons with them), and they go home to the memo whenever
+  // the tab changes or the page is printed: the full memo is always whole.
+  var memoBox = document.querySelector('#memo .memo');
+  var inline = {};
+  function lend(q) {
+    q.rows.forEach(function (r) { q.box.appendChild(r); });
+  }
+  function homeAll() {
+    Object.keys(inline).forEach(function (head) {
+      var q = inline[head];
+      q.rows.forEach(function (r) { memoBox.insertBefore(r, q.home); });
+    });
+  }
+  if (memoBox) secs.forEach(function (sec) {
+    if (sec.id.charAt(0) !== 'q') return;
+    var head = sec.id.slice(1);
+    var rows = Array.prototype.filter.call(
+      memoBox.querySelectorAll('.memo-row'),
+      function (r) {
+        var num = r.querySelector('.memo-num').textContent.trim();
+        return num.split('.')[0] === head;
+      }
+    );
+    if (!rows.length) return;
+    var q = {rows: rows, open: false, home: document.createComment('Q' + head)};
+    memoBox.insertBefore(q.home, rows[0]);
+    q.button = document.createElement('button');
+    q.button.type = 'button';
+    q.button.className = 'q-memo-toggle';
+    q.box = document.createElement('div');
+    q.box.className = 'memo q-memo';
+    q.box.id = 'q-memo-' + head;
+    q.box.hidden = true;
+    q.button.setAttribute('aria-controls', q.box.id);
+    var title = document.createElement('div');
+    title.className = 'q-memo-head';
+    title.textContent = 'Memo for question ' + head;
+    q.box.appendChild(title);
+    function draw() {
+      q.button.textContent = (q.open ? 'Hide' : 'Show') + ' the memo for Q' + head;
+      q.button.setAttribute('aria-expanded', String(q.open));
+    }
+    q.button.addEventListener('click', function () {
+      q.open = !q.open;
+      q.box.hidden = !q.open;
+      if (q.open) lend(q); else homeAll();
+      draw();
+      reachable();
+    });
+    draw();
+    sec.appendChild(q.button);
+    sec.appendChild(q.box);
+    inline[head] = q;
+  });
+  window.addEventListener('beforeprint', homeAll);
+  window.addEventListener('afterprint', function () { show(current, null, true); });
+  // the top of *el* just under the sticky tab bar
+  function scrollToEl(el) {
+    var top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top - nav.offsetHeight - 8));
+  }
+  // question 4's first memo line (m4.1, or m4 for a one-part question)
+  function memoRowOf(head) {
+    var rows = document.querySelectorAll('#memo .memo-row[id]');
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].id.slice(1).split('.')[0] === head) return rows[i];
+    }
+    return null;
+  }
+  // *at*: an element in the shown tab to scroll to, rather than its top;
+  // *stay*: keep the scroll where it is
+  function show(id, at, stay) {
     if (!secs.some(function (s) { return s.id === id; })) id = secs[0].id;
+    if (id !== current || stay) homeAll();
+    var q = id.charAt(0) === 'q' && inline[id.slice(1)];
+    if (q && q.open) lend(q);
+    // the Memo tab opens at the question being worked, not at its first line
+    if (id === 'memo' && !at && current && current.charAt(0) === 'q') {
+      at = memoRowOf(current.slice(1));
+    }
+    current = id;
     pick.value = id;
     secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
     links.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('data-target') === id);
+      var on = a.getAttribute('data-target') === id;
+      a.classList.toggle('active', on);
+      // a screen reader says which tab is showing, as the colour does
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     });
-    window.scrollTo(0, 0);
+    reachable();
+    if (stay) return;
+    if (at) scrollToEl(at); else window.scrollTo(0, 0);
   }
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -692,7 +836,55 @@ _TABS_JS = """
       show(a.getAttribute('data-target'));
     });
   });
-  show((location.hash || '').replace('#', '') || secs[0].id);
+  // a memo line's number goes back to its part of the question, where the
+  // question is on the page (not on a memo sent on its own)
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#memo .memo-num'),
+    function (num) {
+      var part = num.textContent.trim();
+      var sec = document.getElementById('q' + part.split('.')[0]);
+      if (!sec) return;
+      var slot = Array.prototype.filter.call(
+        sec.querySelectorAll('.slot-num'),
+        function (s) { return s.textContent.trim() === part; }
+      )[0];
+      num.classList.add('jump');
+      num.setAttribute('role', 'link');
+      num.setAttribute('tabindex', '0');
+      num.setAttribute('title', 'Back to question ' + part);
+      function go() { show(sec.id, slot && slot.parentNode); }
+      num.addEventListener('click', go);
+      num.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') go();
+      });
+    }
+  );
+  // #q4 opens question 4 at its top, masthead and all; #m4.3 opens the memo at
+  // 4.3. Again just after loading: the browser's own jump to the fragment comes
+  // after this script, and can come as late as the load event itself.
+  function open() {
+    var hash = decodeURIComponent((location.hash || '').slice(1));
+    // (#memo is the tab, not a line)
+    var row = document.getElementById(hash);
+    if (!row || !row.classList.contains('memo-row')) row = null;
+    if (row) show('memo', row); else show(hash || secs[0].id);
+  }
+  open();
+  window.addEventListener('load', function () { setTimeout(open); });
+  window.addEventListener('hashchange', open);
+  window.addEventListener('resize', reachable);
+  // A memo line too wide for the screen (a phone) scrolls sideways, which a keyboard
+  // can only do once the line takes focus: the lines that overflow do, and only
+  // those, so the rest add no stops. Measured on the tab showing (a hidden one has
+  // no width), so again on each tab change and resize.
+  function reachable() {
+    var lines = document.querySelectorAll('.memo-steps > div');
+    for (var i = 0; i < lines.length; i++) {
+      var e = lines[i];
+      if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;
+      else e.removeAttribute('tabindex');
+    }
+  }
 })();
 </script>
 """
@@ -737,7 +929,9 @@ def _slot_html(rs: RenderedSlot) -> str:
     )
 
 
-def _memo_row_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
+def _memo_row_html(
+    rs: RenderedSlot, *, page_break: bool = False, anchor: bool = False
+) -> str:
     steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
     if rs.memo_svg:
         steps += f'<div class="memo-figure">{rs.memo_svg}</div>'
@@ -753,8 +947,10 @@ def _memo_row_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
     # ``static`` stays: that one is a fact about the reader's own copy — this
     # question is the same on every paper — not a claim about the engine.
     badges = "" if rs.generated else '<span class="memo-badge static">static</span>'
+    # m4.3: where the Memo tab opens from question 4, and a link into the memo
+    row_id = f' id="m{rs.slot.number}"' if anchor else ""
     return (
-        f'<div class="memo-row{" memo-break" if page_break else ""}">'
+        f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}>'
         f'<span class="memo-num">{rs.slot.number}</span>'
         f'<div class="memo-steps">{steps}</div>'
         f'<span class="memo-meta">'
@@ -829,7 +1025,7 @@ def _masthead_html(
         sub = f"Practice paper · {spec.total_marks} marks"
     return (
         '<div class="paper-header">'
-        f'<div class="paper-title">{spec.title}</div>'
+        f'<h1 class="paper-title">{spec.title}</h1>'
         f'<div class="paper-sub">{sub}</div>'
         f"{meta}"
         "</div>"
@@ -865,8 +1061,11 @@ def _memo_section_html(
     *,
     seed: int | None = None,
     page_breaks: tuple[str, ...] = (),
+    anchors: bool = False,
 ) -> str:
-    # the first row of each question in *page_breaks* starts a printed page
+    # the first row of each question in *page_breaks* starts a printed page.
+    # *anchors* ids each row by its number: only where one memo is on the page, as
+    # the class print stacks several, whose ids would repeat.
     rows, broken = [], set()
     for rs in rendered:
         if rs.is_stem:
@@ -874,7 +1073,7 @@ def _memo_section_html(
         head = rs.slot.number.split(".")[0]
         first = head in page_breaks and head not in broken
         broken.add(head)
-        rows.append(_memo_row_html(rs, page_break=first))
+        rows.append(_memo_row_html(rs, page_break=first, anchor=anchors))
     memo_rows = "".join(rows)
     heading = "Marking Memorandum"
     if seed is not None:
@@ -924,14 +1123,16 @@ def render_paper_html(
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
     nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
     memo_html = (
-        _memo_section_html(rendered, seed=seed, page_breaks=spec.memo_page_breaks)
+        _memo_section_html(
+            rendered, seed=seed, page_breaks=spec.memo_page_breaks, anchors=True
+        )
         if memo
         else ""
     )
     doc = (
-        f'<div class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
+        f'<main class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
         f"{''.join(html for _, html in sections)}"
-        f"{memo_html}</div>"
+        f"{memo_html}</main>"
     )
     return _html_document(spec.title, nav + doc, script=_TABS_JS)
 
@@ -2620,6 +2821,274 @@ _NOV2024_P1 = PaperSpec(
     ),
 )
 
+# 2025 November P1 — a draft, built a whole question per family as the 2026-11-19
+# re-triage plans (docs/past-paper-coverage/2025_nov_p1.md). Numbers and marks are
+# held to tests/skeletons/2025_nov_p1.json; the build order is on the board card
+# nov2025-p1-build. Questions not here yet are still being built.
+_NOV2025_P1 = PaperSpec(
+    title="Mathematics P1 · November 2025",
+    source="2025 November P1",
+    slots=(
+        # Question 1 — equations. 1.1.1 is the read-off-the-factors skill 2024 Nov
+        # P1 1.1.1 was built for: the source's two binomials are one of its shapes.
+        PaperSlot(
+            "1.1.1",
+            2,
+            "quadratic — read the roots off a factorised equation",
+            problem_id="factorised_roots",
+        ),
+        # Printed with terms on both sides, as the source prints it: collecting to
+        # standard form and the substitution are the two hand marks.
+        PaperSlot(
+            "1.1.2",
+            4,
+            "quadratic — collect to standard form, then the formula",
+            problem_id="quadratic_formula",
+            auto_marks=2,
+            display="rearrange",
+        ),
+        # The p/q sibling (7790115): the source's 8x² > 2x has the critical value
+        # 1/4, so a non-monic factorising before the sign analysis. Printed
+        # unrearranged; collecting is the hand mark.
+        PaperSlot(
+            "1.1.3",
+            4,
+            "quadratic inequality — collect, factorise, then the sign analysis",
+            problem_id="quadratic_inequality_rational",
+            auto_marks=3,
+            display="rearrange",
+        ),
+        # A non-monic quadratic in k^x, so a fractional u and a negative x: the
+        # sibling built for it. All four marks are graded decisions.
+        PaperSlot(
+            "1.1.4",
+            4,
+            "exponential equation — non-monic in k^x, a fractional u",
+            problem_id="exponential_equation_lead",
+        ),
+        # A radical inside a radical, the sibling built for it: x with its
+        # selection graded, the two squarings, the isolation and the standard
+        # form by hand.
+        PaperSlot(
+            "1.1.5",
+            5,
+            "a radical inside a radical — square, isolate, square again, reject",
+            problem_id="nested_radical_equation",
+            auto_marks=1,
+        ),
+        PaperSlot(
+            "1.2",
+            6,
+            "simultaneous equations stated in words — a line and a product",
+            problem_id="nonlinear_simultaneous_words",
+            auto_marks=2,
+        ),
+        # Question 2 whole — two siblings built for it. 2.1: t from equal ratios
+        # (the show-that, hand-marked), then r and Tₙ as a single power, then S∞.
+        # 2.2: Σ with k below; the other root of k's quadratic is never whole.
+        PaperSlot(
+            "2.1",
+            8,
+            "geometric series in t — show t, a term as a power, the sum to infinity",
+            problem_id="geo_series_in_t",
+            parts=(
+                PartPick("t", 3, "1"),
+                PartPick("term", 3, "2"),
+                PartPick("s_inf", 2, "3"),
+            ),
+        ),
+        PaperSlot(
+            "2.2",
+            7,
+            "arithmetic sigma with an unknown lower limit — a term difference, then k",
+            problem_id="arith_sigma_lower_limit",
+            parts=(
+                PartPick("diff", 2, "1"),
+                PartPick("k", 5, "2"),
+            ),
+        ),
+        # Question 3 whole — quad_pattern_context_max, built for it: a quadratic
+        # pattern in context, drawn from its turning step. 3.2 is a show-that
+        # (hand-marked); the n = −b/2a and symmetry set-ups are hand marks.
+        PaperSlot(
+            "3",
+            10,
+            "quadratic pattern in context — next value, Tₙ, the maximum, a value again",
+            problem_id="quad_pattern_context_max",
+            parts=(
+                PartPick("next", 2, "1"),
+                PartPick("general", 3, "2"),
+                PartPick("max", 3, "3"),
+                PartPick("again", 2, "4"),
+            ),
+        ),
+        # Question 4 whole — log_inverse_shifted_range, built for it: f = log_{1/n} x
+        # drawn, t at a whole power of n, A, f⁻¹ by the swap, its asymptote, its
+        # sketch (hand-marked in full), and the range of f⁻¹ moved right. The swap
+        # and the sketch are the hand marks.
+        PaperSlot(
+            "4",
+            10,
+            "log with a unit-fraction base — a point, the inverse, its sketch, a "
+            "shifted range",
+            problem_id="log_inverse_shifted_range",
+            parts=(
+                PartPick("t", 1, "1"),
+                PartPick("intercept", 1, "2"),
+                PartPick("inverse", 2, "3"),
+                PartPick("asymptote", 1, "4"),
+                PartPick("sketch", 3, "5"),
+                PartPick("shifted_range", 2, "6"),
+            ),
+        ),
+        # Question 5 whole — parabola_at_hyperbola_centre, built for it: g's domain,
+        # f's range, the two x-sets, f shown (by hand), M, T and MT, the tangent at D.
+        PaperSlot(
+            "5",
+            18,
+            "a parabola turning where a hyperbola's asymptotes meet",
+            problem_id="parabola_at_hyperbola_centre",
+            parts=(
+                PartPick("domain", 1, "1"),
+                PartPick("range", 1, "2"),
+                PartPick("g_below", 2, "3.1"),
+                PartPick("below_d", 2, "3.2"),
+                PartPick("show", 3, "4"),
+                PartPick("mt", 6, "5"),
+                PartPick("tangent", 3, "6"),
+            ),
+        ),
+        # Question 6 whole — hyperbola_from_line_meetings, built for it: g through
+        # the foot of f's vertical asymptote, f from where g meets it. −p, a and q
+        # are engine-graded; q = h + c, f in c, the x_f substitution and the
+        # translation are hand-marked.
+        PaperSlot(
+            "6",
+            8,
+            "hyperbola and line — f from where g meets it, then a translation",
+            problem_id="hyperbola_from_line_meetings",
+            parts=(
+                PartPick("x_int", 1, "1"),
+                PartPick("equation", 5, "2"),
+                PartPick("shift", 2, "3"),
+            ),
+        ),
+        # Question 7 — finance. 7.1 and 7.2 fit as-is; 7.2 is the id's own anchor.
+        PaperSlot(
+            "7.1",
+            2,
+            "compound growth of a price",
+            problem_id="finance_appreciation",
+        ),
+        PaperSlot(
+            "7.2",
+            4,
+            "future value of an annuity, quarterly deposits",
+            problem_id="finance_fv_annuity_amount",
+        ),
+        # A loan with its first payments missed: A, n and the months graded, the
+        # substitution and the logs by hand; then n − ⌊n⌋, the balance and the
+        # final payment graded, the balance's substitution by hand.
+        PaperSlot(
+            "7.3",
+            9,
+            "a loan with missed payments: the months, then the final payment",
+            problem_id="loan_deferred_final_payment",
+            parts=(PartPick("months", 5, "1"), PartPick("final", 4, "2")),
+        ),
+        # Question 8 — calculus. 8.1 is a line, so its own small generator: the
+        # numerator bh and f′ graded, f(x + h) and the substitution by hand.
+        PaperSlot(
+            "8.1",
+            4,
+            "differentiate a line from first principles",
+            problem_id="derivative_first_principles_linear",
+            auto_marks=2,
+        ),
+        # The source's is a two-term quartic with no constant; ours is degree 2 or
+        # 3 with one. Same move, power rule term by term, at the same 2 marks.
+        PaperSlot(
+            "8.2.1",
+            2,
+            "differentiate a polynomial",
+            problem_id="derivative_polynomial",
+        ),
+        # Split over the monomial first (the two hand marks), then the power rule.
+        PaperSlot(
+            "8.2.2",
+            4,
+            "differentiate a polynomial over a power of x, split first",
+            problem_id="derivative_split_quotient",
+            auto_marks=2,
+        ),
+        # Question 9 whole — cubic_product_sign_line, built for it: E (the
+        # derivative and its zeros by hand), the concave-down set, A and C from B
+        # then the f·f″ set, and the t between the two tangents of gradient m.
+        PaperSlot(
+            "9",
+            17,
+            "a cubic from its roots — a turning point, concavity, f·f″ < 0, a line",
+            problem_id="cubic_product_sign_line",
+            parts=(
+                PartPick("turning_point", 4, "1"),
+                PartPick("concave", 3, "2"),
+                PartPick("product", 4, "3"),
+                PartPick("line", 6, "4"),
+            ),
+        ),
+        # Question 10 whole — cylinder_rolled_sheet, built for it: the volume
+        # shown (all hand-marked), then V′ and x graded with V′ = 0 by hand. The
+        # source's figure (sheet and cylinder) is put in words: which sides join.
+        PaperSlot(
+            "10",
+            6,
+            "a sheet rolled into a cylinder — its volume, then the greatest",
+            problem_id="cylinder_rolled_sheet",
+            parts=(
+                PartPick("volume", 3, "1"),
+                PartPick("max", 3, "2"),
+            ),
+        ),
+        # Question 11.1 whole — two_way_independent_cell, built for it: e from
+        # independence (the two probabilities graded, the product rule by hand),
+        # then b and the joint probability (the first total, d or c, by hand).
+        PaperSlot(
+            "11.1",
+            6,
+            "a two-way table with independent events — a total, then a probability",
+            problem_id="two_way_independent_cell",
+            parts=(
+                PartPick("show", 3, "1"),
+                PartPick("joint", 3, "2"),
+            ),
+        ),
+        # Question 11.2 — tree_total_backwards: the forward tree read from its far
+        # end. The two branch products and "= q" are hand-marked; the count is
+        # engine-graded.
+        PaperSlot(
+            "11.2",
+            4,
+            "total probability solved backwards — a conditional ratio, to a count",
+            problem_id="tree_total_backwards",
+            auto_marks=1,
+        ),
+        # Question 11.3 whole — line_order_gap_arrangement, a sibling of the served
+        # line_gap_arrangement with the pair's order fixed: (n − 1)!, then m or
+        # more between, a row per place of the first. The n! in the denominator is
+        # hand-marked; the rest is engine-graded.
+        PaperSlot(
+            "11.3",
+            6,
+            "a finishing order — a pair straight after, then m or more between",
+            problem_id="line_order_gap_arrangement",
+            parts=(
+                PartPick("block", 2, "1"),
+                PartPick("at_least", 4, "2"),
+            ),
+        ),
+    ),
+)
+
 # 2023 November P1 — built cold, after axes A–D (2026-09-27), as the test of whether
 # they generalise: nothing was added to the library for it. Same conventions as the
 # 2024 drafts above — a STAND-IN names what differs from the source, and a question
@@ -3923,6 +4392,7 @@ PAPERS: dict[str, PaperSpec] = {
 # Specs still being filled in: the CLI reaches them, the demo site does not.
 DRAFT_PAPERS: dict[str, PaperSpec] = {
     "2025_nov_p2": _NOV2025_P2,
+    "2025_nov_p1": _NOV2025_P1,
 }
 
 

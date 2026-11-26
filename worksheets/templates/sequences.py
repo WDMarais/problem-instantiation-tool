@@ -17,6 +17,7 @@ from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_s
 from content.problems.arith_series_term_sum_sigma import (
     model as arith_series_term_sum_sigma_model,
 )
+from content.problems.arith_sigma_lower_limit import arith_sigma_lower_limit
 from content.problems.arithmetic_sequence import find_missing as arith_find_missing
 from content.problems.arithmetic_sequence import find_n as arith_find_n
 from content.problems.arithmetic_sequence import find_term as arith_find_term
@@ -27,6 +28,7 @@ from content.problems.arithmetic_sequence import (
 )
 from content.problems.arithmetic_series import arithmetic_series
 from content.problems.arithmetic_series import model as arithmetic_series_model
+from content.problems.geo_series_in_t import geo_series_in_t
 from content.problems.geo_sigma_upper_limit import geo_sigma_upper_limit
 from content.problems.geo_sigma_upper_limit import (
     model as geo_sigma_upper_limit_model,
@@ -41,6 +43,8 @@ from content.problems.linked_series_first_term import linked_series_first_term
 from content.problems.linked_series_first_term import (
     model as linked_series_first_term_model,
 )
+from content.problems.quad_pattern_context_max import CONTEXTS as QCM_CONTEXTS
+from content.problems.quad_pattern_context_max import quad_pattern_context_max
 from content.problems.quad_pattern_from_differences import (
     model as quad_pattern_from_differences_model,
 )
@@ -1652,3 +1656,268 @@ def template_linked_series_first_term(
         display_math="",
         worked_steps=steps,
     )
+
+
+# ── sequences & series: a geometric series in t, and a Σ with k below (2025 Nov) ─
+
+
+def _t_plus(u: int) -> str:
+    """``t + u`` as a term prints it: ``t + 10``, ``t - 2``, ``t``."""
+    if u == 0:
+        return "t"
+    return f"t {'+' if u > 0 else '-'} {abs(u)}"
+
+
+def _t_factor(u: int) -> str:
+    """``t + u`` bracketed as a factor, bare when it is ``t``."""
+    return "t" if u == 0 else f"({_t_plus(u)})"
+
+
+def _big(v) -> str:
+    """A value in LaTeX with its fraction at display size, for a line of its own."""
+    return sympy.latex(sympy.sympify(v)).replace(r"\frac", r"\dfrac")
+
+
+def _bracketed(v) -> str:
+    """A value bracketed when it is negative or a fraction, as a substitution
+    prints it."""
+    s = sympy.latex(sympy.sympify(v))
+    return rf"\left({s}\right)" if (v < 0 or not sympy.sympify(v).is_integer) else s
+
+
+@registers(geo_series_in_t)
+def template_geo_series_in_t(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for an infinite geometric series in t: show t,
+    a term as a single power, the sum to infinity (see
+    ``content/problems/geo_series_in_t.py``)."""
+    shown = " + ".join(_t_factor(u) for u in params["u"])
+    return ProblemCard(
+        instruction="An infinite geometric series is given:",
+        display_math=shown + r" + \dots",
+        worked_steps=[],
+        subparts=compose_parts(GEO_SERIES_IN_T_PARTS, geo_series_in_t, params, detail),
+    )
+
+
+def _geo_series_in_t_t(p: dict) -> PartText:
+    t = sympy.Symbol("t")
+    u1, u2, u3 = p["u"]
+    left = sympy.expand((t + u2) ** 2)
+    right = sympy.expand((t + u1) * (t + u3))
+    coef, rhs = 2 * u2 - u1 - u3, u1 * u3 - u2 * u2
+    return PartText(
+        f"Show that $t = {p['t']}$.",
+        [
+            rf"\dfrac{{{_t_plus(u2)}}}{{{_t_plus(u1)}}} = "
+            rf"\dfrac{{{_t_plus(u3)}}}{{{_t_plus(u2)}}}",
+            rf"{_t_factor(u2)}^{{2}} = "
+            + "".join(sorted((_t_factor(u1), _t_factor(u3)), key=lambda f: f != "t")),
+            rf"{sympy.latex(left)} = {sympy.latex(right)}",
+            rf"{sympy.latex(coef * t)} = {rhs}",
+            rf"t = {p['t']}",
+        ],
+    )
+
+
+def _geo_series_in_t_term(p: dict) -> PartText:
+    a, r, n, q, j, m = p["a"], p["r"], p["n"], p["q"], p["j"], p["m"]
+    terms = [a * r**i for i in range(3)]
+    return PartText(
+        f"Calculate $T_{{{n}}}$. Write your answer in the form $b^{{x}}$.",
+        [
+            rf"t = {p['t']}:\quad "
+            + r";\ ".join(sympy.latex(v) for v in terms)
+            + r";\ \dots",
+            rf"r = \dfrac{{{sympy.latex(terms[1])}}}{{{a}}} = {_big(r)}",
+            rf"T_{{{n}}} = {a}{_bracketed(r)}^{{{n - 1}}}",
+            rf"= {q}^{{{j}}} \cdot {q}^{{{-(n - 1)}}} = {q}^{{{-m}}}",
+            rf"T_{{{n}}} = \left(\frac{{1}}{{{q}}}\right)^{{{m}}}",
+        ],
+    )
+
+
+def _geo_series_in_t_s_inf(p: dict) -> PartText:
+    return PartText(
+        "Calculate the sum of the infinite series.",
+        [
+            r"S_{\infty} = \dfrac{a}{1 - r}",
+            rf"S_{{\infty}} = \dfrac{{{p['a']}}}{{1 - {_bracketed(p['r'])}}}",
+            rf"S_{{\infty}} = {_big(p['s_inf'])}",
+        ],
+    )
+
+
+GEO_SERIES_IN_T_PARTS = (
+    PartSpec("t", _geo_series_in_t_t, default_marks=3),
+    PartSpec("term", _geo_series_in_t_term, default_marks=3),
+    PartSpec("s_inf", _geo_series_in_t_s_inf, default_marks=2),
+)
+
+
+def _summand(alpha: int, beta: int, var: str = "p") -> str:
+    """``αp + β`` as a summand prints it: ``4p - 1``."""
+    return f"{alpha}{var} {'+' if beta > 0 else '-'} {abs(beta)}"
+
+
+@registers(arith_sigma_lower_limit)
+def template_arith_sigma_lower_limit(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for an arithmetic Σ with an unknown lower limit:
+    a difference of two terms, then k (see
+    ``content/problems/arith_sigma_lower_limit.py``)."""
+    p = params
+    summand = _summand(p["alpha"], p["beta"])
+    return ProblemCard(
+        instruction="Given:",
+        display_math=rf"\sum_{{p=k}}^{{{p['upper']}}} ({summand}) = {_grouped(p['S'])}",
+        worked_steps=[],
+        subparts=compose_parts(
+            ARITH_SIGMA_LOWER_LIMIT_PARTS, arith_sigma_lower_limit, params, detail
+        ),
+    )
+
+
+def _arith_sigma_lower_limit_diff(p: dict) -> PartText:
+    i, j, alpha = p["i"], p["j"], p["alpha"]
+    return PartText(
+        f"Write down the difference between $T_{{{i}}}$ and $T_{{{j}}}$.",
+        [
+            rf"d = {alpha}",
+            rf"T_{{{j}}} - T_{{{i}}} = {j - i} \times {alpha} = {p['diff']}",
+        ],
+    )
+
+
+def _arith_sigma_lower_limit_k(p: dict) -> PartText:
+    k = sympy.Symbol("k")
+    alpha, beta, upper, S = p["alpha"], p["beta"], p["upper"], p["S"]
+    n = upper + 1 - k
+    first = alpha * k + beta
+    bracket = first + p["last"]
+    # αk² + … ≥ 0 leading, over the coefficients' common factor
+    poly = sympy.Poly(sympy.expand(2 * S - n * bracket), k)
+    quad = sympy.expand(poly.as_expr() / poly.content())
+    other = p["other"]
+    return PartText(
+        "Calculate the value of $k$.",
+        [
+            rf"n = {sympy.latex(n)}",
+            rf"T_{{1}} = {sympy.latex(first)},\quad T_{{n}} = {alpha}({upper})"
+            rf" {'+' if beta > 0 else '-'} {abs(beta)} = {p['last']}",
+            rf"{_grouped(S)} = \dfrac{{{sympy.latex(n)}}}{{2}}"
+            rf"\left[{sympy.latex(first)} + {p['last']}\right]",
+            rf"{_grouped(2 * S)} = ({sympy.latex(n)})({sympy.latex(bracket)})",
+            rf"{sympy.latex(quad)} = 0",
+            rf"{sympy.latex(sympy.factor(quad))} = 0",
+            rf"k = {p['k']} \ \text{{or}}\ k = {sympy.latex(other)}"
+            r"\ \text{(not whole: rejected)}",
+        ],
+    )
+
+
+ARITH_SIGMA_LOWER_LIMIT_PARTS = (
+    PartSpec("diff", _arith_sigma_lower_limit_diff, default_marks=2),
+    PartSpec("k", _arith_sigma_lower_limit_k, default_marks=5),
+)
+
+
+@registers(quad_pattern_context_max)
+def template_quad_pattern_context_max(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a quadratic pattern in context: the next
+    value, Tₙ shown, the maximum, a value's second time (see
+    ``content/problems/quad_pattern_context_max.py``)."""
+    ctx = QCM_CONTEXTS[params["context"]]
+    t1, t2, t3 = params["terms"]
+    table = (
+        r"\begin{array}{c|c|c|c}"
+        rf"{ctx['col']} & 1 & 2 & 3 \\ \hline {ctx['head']} & {t1} & {t2} & {t3}"
+        r"\end{array}"
+    )
+    return ProblemCard(
+        instruction=ctx["stem"],
+        display_math=table,
+        worked_steps=[],
+        subparts=compose_parts(
+            QUAD_PATTERN_CONTEXT_MAX_PARTS, quad_pattern_context_max, params, detail
+        ),
+    )
+
+
+def _qcm_term(p: dict, n: int) -> int:
+    return p["a"] * n * n + p["b"] * n + p["c"]
+
+
+def _qcm_times(coef: int) -> str:
+    """A coefficient before a bracket: ``-`` for −1, ``-2`` for −2."""
+    return {1: "", -1: "-"}.get(coef, str(coef))
+
+
+def _quad_pattern_context_max_next(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    upto = [_qcm_term(p, n) for n in range(1, p["p"] + 1)]
+    diffs = [b - a for a, b in zip(upto, upto[1:])]
+    at = ctx["at"].format(n=p["p"])
+    return PartText(
+        f"Calculate {ctx['noun']} {at}.",
+        [
+            r"T:\ " + r";\ ".join(str(v) for v in upto),
+            r"\Delta:\ "
+            + r";\ ".join(str(d) for d in diffs)
+            + rf"\qquad \Delta^{{2}} = {2 * p['a']}",
+            rf"T_{{{p['p']}}} = {p['next']}",
+        ],
+    )
+
+
+def _quad_pattern_context_max_general(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    a, b, c = p["a"], p["b"], p["c"]
+    t1, t2, _ = p["terms"]
+    formula = _quad_formula_latex(a, b, c)
+    at = ctx["at"].format(n="$n$")
+    return PartText(
+        f"Show that {ctx['noun']} {at} is $T_n = {formula}$.",
+        [
+            rf"2a = {2 * a} \;\Rightarrow\; a = {a}",
+            rf"3({a}) + b = {t2 - t1} \;\Rightarrow\; b = {b}",
+            rf"{a} + {b} + c = {t1} \;\Rightarrow\; c = {c}",
+            rf"T_n = {formula}",
+        ],
+    )
+
+
+def _quad_pattern_context_max_max(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    a, b, c, v = p["a"], p["b"], p["c"], p["n_max"]
+    sign = "+" if c >= 0 else "-"
+    return PartText(
+        f"Calculate {ctx['max']}.",
+        [
+            rf"n = -\dfrac{{b}}{{2a}} = -\dfrac{{{b}}}{{2({a})}} = {v}",
+            rf"T_{{{v}}} = {_qcm_times(a)}({v})^{{2}} + {b}({v}) {sign} {abs(c)}",
+            rf"= {p['max']}" + rf"\text{{{ctx['unit']}}}",
+        ],
+    )
+
+
+def _quad_pattern_context_max_again(p: dict) -> PartText:
+    ctx = QCM_CONTEXTS[p["context"]]
+    i, v = p["i"], p["n_max"]
+    value = p["terms"][i - 1]
+    return PartText(
+        ctx["again"].format(value=value),
+        [
+            rf"T_{{{i}}} = {value}:\quad \dfrac{{n + {i}}}{{2}} = {v}",
+            rf"n + {i} = {2 * v}",
+            rf"n = {p['again']}",
+        ],
+    )
+
+
+QUAD_PATTERN_CONTEXT_MAX_PARTS = (
+    PartSpec("next", _quad_pattern_context_max_next, default_marks=2),
+    PartSpec("general", _quad_pattern_context_max_general, default_marks=3),
+    PartSpec("max", _quad_pattern_context_max_max, default_marks=3),
+    PartSpec("again", _quad_pattern_context_max_again, default_marks=2),
+)
