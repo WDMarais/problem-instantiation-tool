@@ -59,25 +59,41 @@
 
 .pt-hint[hidden] { display: none; }
 
+/* the table of times: a panel under the bar, on any tab, until closed */
 .pt-times {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 8px;
-  margin: 0 0 4mm;
-  font: 400 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--ui-muted, #475569);
+  position: sticky; /* top: the bar's height (and the alert's), set by timer.js */
+  z-index: 5;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 10px 16px 12px;
+  background: var(--sheet, #fff);
+  border-bottom: 1px solid var(--ui-line, #cbd5e1);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.08);
+  font: 400 10pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink, #1a1a1a);
 }
 
 .pt-times[hidden] { display: none; }
-.pt-times-head { font-weight: 600; color: var(--ink, #1a1a1a); margin-right: 4px; }
 
-.pt-time {
-  padding: 2px 8px;
-  border: 1px solid var(--ui-line, #cbd5e1);
-  border-radius: 999px;
+.pt-times table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-times th,
+.pt-times td {
+  padding: 3px 14px 3px 0;
+  text-align: right;
   white-space: nowrap;
 }
+
+.pt-times th:first-child { text-align: left; }
+.pt-times thead th { font-weight: 600; color: var(--ui-muted, #475569); }
+.pt-times tbody th { font-weight: 500; }
+.pt-times tfoot tr { border-top: 1px solid var(--ui-line, #cbd5e1); font-weight: 600; }
+.pt-times tfoot th { font-weight: 600; }
+.pt-verdict { margin: 8px 0 2px; font-weight: 600; }
+.pt-times-note { margin: 0 0 8px; color: var(--ui-muted, #475569); font-size: 9pt; }
 
 .pt-paused .pt-face { color: var(--ui-faint, #64748b); }
 .pt-over .pt-face { color: var(--alert-ink, #b91c1c); }

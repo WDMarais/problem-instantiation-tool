@@ -130,7 +130,7 @@ if (mount && parts.length) {
     tally.textContent = `Your marks: ${score(done, parts, ' so far')}`;
     tally.title = `The paper is out of ${total}`;
     tally.hidden = !done.length && !memoShown();
-    // each question's score, for the memo's line of time per question (timer.js)
+    // each question's score, for the clock's table of times (timer.js)
     const scores = {};
     byQuestion.replaceChildren(...heads.map(head => {
       const qs = parts.filter(p => p.head === head);
@@ -139,7 +139,7 @@ if (mount && parts.length) {
         got: marked.reduce((s, p) => s + marks[p.num], 0),
         out: marked.reduce((s, p) => s + p.out, 0),
         marked: marked.length,
-        all: marked.length === qs.length,
+        lines: qs.length,
       };
       const q = el('span', { className: 'sm-q' });
       q.textContent = `Q${head} ${score(marked, qs)}`;

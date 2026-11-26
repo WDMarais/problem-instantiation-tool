@@ -6,8 +6,8 @@
 // Each part has a tick for "done", in whatever order the student works, and the bar
 // says how many marks are done beside how many the exam's pace would have done by
 // now: marks for time is the exam's own budget, rough for one part, fair over many.
-// The memo then shows the time each question's tab was open beside its pace, and
-// the marks self-marking gave it.
+// A table under the bar gives the time each question's tab was open beside the
+// exam's time for it, with the total, and the marks self-marking gave it.
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept per tab, paper, variant and redo set: a reload doesn't lose it, and a
@@ -238,34 +238,86 @@
     watch.observe(sec, { attributes: true, attributeFilter: ['class'] });
   }
 
-  // at the top of the memo: each question's time beside its exam pace
-  const memo = document.querySelector('#memo .memo');
-  const times = el('div', { className: 'pt-times', hidden: true });
-  memo?.querySelector('h2')?.after(times);
-  const minutes = ms => `${Math.round(ms / 60000)} min`;
-  // a question only passed through on the way to another isn't listed
-  const GLANCE = 30 * 1000;
-  function drawTimes() {
-    const spent = state?.spent || {};
-    times.hidden = !Object.values(spent).some(ms => ms >= GLANCE);
-    if (times.hidden || !document.getElementById('memo')?.classList.contains('active')) return;
-    times.replaceChildren(
-      el('span', { className: 'pt-times-head', textContent: 'Time with each question open' }),
-      ...questions.filter(q => spent[q.id] >= GLANCE).map(q => el('span', {
-        className: 'pt-time',
-        textContent: `Q${q.id.slice(1)} ${minutes(spent[q.id])} · ` +
-          `pace ${minutes(q.marks * perMark * 1000)}${scored(q)}`,
-      })),
-    );
-    times.title = 'Counted while the clock runs, for the question on screen; ' +
-      'pace is 1.2 minutes a mark; marks are your own, from the memo below';
+  // The Times button opens a table under the bar, on any tab: each question opened,
+  // its time beside the exam's time for its marks, and the total of both, so the
+  // whole sitting reads against the exam's pace. Self-marking's marks join it once
+  // given.
+  const timesBtn = el('button', { type: 'button', className: 'pt-btn', textContent: 'Times' });
+  const times = el('div', { className: 'pt-times', id: 'pt-times', hidden: true });
+  // a landmark of its own: it sits between the bar and the paper
+  times.setAttribute('role', 'region');
+  times.setAttribute('aria-label', 'Time per question');
+  timesBtn.setAttribute('aria-controls', times.id);
+  timesBtn.setAttribute('aria-expanded', 'false');
+  over.before(timesBtn);
+  bar.after(times);
+  // redrawn each second while open; the Close button stays put, so focus does too
+  const timesBody = el('div');
+  const close = el('button', { type: 'button', className: 'pt-btn', textContent: 'Close' });
+  close.addEventListener('click', () => { showTimes(false); timesBtn.focus(); });
+  times.append(timesBody, close);
+  function showTimes(on) {
+    times.hidden = !on;
+    timesBtn.setAttribute('aria-expanded', String(on));
+    drawTimes();
   }
-  // the marks self-marking has given it: "· 9/12 marks", or "· 5/8 marks so far"
-  // while lines are still to mark
-  function scored(q) {
-    const s = window.pitScores?.[q.id.slice(1)];
-    if (!s?.marked) return '';
-    return ` · ${s.got}/${s.out} marks${s.all ? '' : ' so far'}`;
+  timesBtn.addEventListener('click', () => showTimes(times.hidden));
+
+  const cell = (tag, text) => el(tag, { textContent: text });
+  function drawTimes() {
+    timesBtn.hidden = !state;
+    if (!state) times.hidden = true;
+    if (times.hidden) return;
+    // under the bar, and under the alert while that shows
+    times.style.top = `${nav.offsetHeight + (bar.hidden ? 0 : bar.offsetHeight)}px`;
+    const spent = state.spent || {};
+    const opened = questions.filter(q => spent[q.id] > 0);
+    const scores = window.pitScores || {};
+    const marked = opened.some(q => scores[q.id.slice(1)]?.marked);
+    const exam = q => q.marks * perMark;
+    const row = (name, secs, examSecs, mark) => {
+      const tr = el('tr');
+      tr.append(cell('th', name), cell('td', hms(secs)), cell('td', hms(examSecs)));
+      if (marked) tr.append(cell('td', mark));
+      return tr;
+    };
+    const head = el('tr');
+    head.append(cell('th', 'Question'), cell('th', 'Time spent'), cell('th', 'Exam time'));
+    if (marked) head.append(cell('th', 'Your marks'));
+    const body = opened.map(q => row(
+      `Q${q.id.slice(1)}`, spent[q.id] / 1000, exam(q), yourMarks(scores[q.id.slice(1)]),
+    ));
+    const total = opened.reduce((s, q) => s + spent[q.id] / 1000, 0);
+    const totalExam = opened.reduce((s, q) => s + exam(q), 0);
+    const got = opened.map(q => scores[q.id.slice(1)]).filter(s => s?.marked);
+    const marksSum = got.length
+      ? `${got.reduce((s, x) => s + x.got, 0)}/${got.reduce((s, x) => s + x.out, 0)}` : '—';
+    const table = el('table');
+    table.append(el('thead'), el('tbody'), el('tfoot'));
+    table.tHead.append(head);
+    table.tBodies[0].append(...body);
+    table.tFoot.append(row('Total', total, totalExam, marksSum));
+    const diff = Math.round(total - totalExam);
+    const verdict = !opened.length
+      ? 'No question timed yet: time counts for the question on screen while the ' +
+        'clock runs.'
+      : diff === 0 ? 'Right on the exam\'s time for these questions.'
+        : `${hms(diff)} ${diff > 0 ? 'over' : 'under'} the exam's time for these questions.`;
+    timesBody.replaceChildren(
+      ...(opened.length ? [table] : []),
+      el('p', { className: 'pt-verdict', textContent: verdict }),
+      el('p', {
+        className: 'pt-times-note',
+        textContent: 'Time spent is counted while the clock runs, for the question on ' +
+          'screen. Exam time is 1.2 minutes a mark.',
+      }),
+    );
+  }
+  // "9/12", or "5/8, 2 lines to mark" while some are still to mark
+  function yourMarks(s) {
+    if (!s?.marked) return '—';
+    const left = s.lines - s.marked;
+    return `${s.got}/${s.out}` + (left ? `, ${left} line${left === 1 ? '' : 's'} to mark` : '');
   }
   document.addEventListener('pit:scores', drawTimes);
 

@@ -1,11 +1,12 @@
 """A paper worked on screen, in a browser. The exam-pace clock, under a fake clock: it
 counts down from the marks' worth of time, counts the marks of the parts ticked done
-beside the exam's pace, times each question's tab, warns at 10 minutes left and at
-time up, runs on into overtime, pauses, and survives a reload. And light or dark: it
-follows the system or the reader's pick, figures keep their printed colours, and
-print stays light. Every state passes axe-core's accessibility rules, light and dark,
-on a laptop and a phone. Numbers only: the page is a generated paper.
-Requests go to the app in-process.
+beside the exam's pace, times each question's tab (a table under the bar, with the
+total), warns at 10 minutes left and at time up, runs on into overtime, pauses, and
+survives a reload; Start over clears it, and another tab has its own. And light or
+dark: it follows the system or the reader's pick, figures keep their printed colours,
+and print stays light. Every state passes axe-core's accessibility rules, light and
+dark, on a laptop and a phone. Numbers only: the page is a generated paper. Requests
+go to the app in-process.
 """
 
 from __future__ import annotations
@@ -174,12 +175,24 @@ def test_once_the_clock_starts_each_question_says_what_the_ticks_are_for(page):
     assert hint.is_hidden()
 
 
-def _times(page) -> list[str]:
-    page.click('.qnav a[data-target="memo"]')
-    return page.locator(".pt-time").all_inner_texts()
+TABLE = """() => [...document.querySelectorAll('.pt-times tr')]
+  .map(tr => [...tr.cells].map(c => c.textContent))"""
 
 
-def test_the_memo_shows_the_time_each_question_was_open(page):
+def _times(page) -> list[list[str]]:
+    """The table of times, opened from the bar if it isn't open: its rows' cells."""
+    if page.locator(".pt-times").is_hidden():
+        page.click(".pt-btn:text('Times')")
+    return page.evaluate(TABLE)
+
+
+def _exam(page, question: str) -> str:
+    # 1.2 minutes a mark, as m:ss
+    secs = round(_marks_of(page, question) * 72)
+    return f"{secs // 60}:{secs % 60:02d}"
+
+
+def test_the_bar_s_table_has_each_question_s_time_and_the_total(page):
     page.click(".pt-start")
     page.click('.qnav a[data-target="q3"]')
     _go(page, "00:10:00")
@@ -188,38 +201,64 @@ def test_the_memo_shows_the_time_each_question_was_open(page):
     # back to Q3: hopping adds to it
     page.click('.qnav a[data-target="q3"]')
     _go(page, "00:06:00")
+    # a few seconds still count: a question looked at is listed
+    page.click('.qnav a[data-target="q5"]')
+    _go(page, "00:00:05")
     # paused time is no question's
     page.click(".pt-btn:text('Pause')")
     _go(page, "00:30:00")
-    q1, q3 = (round(_marks_of(page, q) * 1.2) for q in ("q1", "q3"))
-    assert _times(page) == [f"Q1 4 min · pace {q1} min", f"Q3 16 min · pace {q3} min"]
+    q1, q3, q5 = (_exam(page, q) for q in ("q1", "q3", "q5"))
+    exam = sum(_marks_of(page, q) * 72 for q in ("q1", "q3", "q5"))
+    rows = _times(page)
+    assert rows[:4] == [
+        ["Question", "Time spent", "Exam time"],
+        ["Q1", "4:00", q1],
+        ["Q3", "16:00", q3],
+        ["Q5", "0:05", q5],
+    ]
+    total = 20 * 60 + 5
+    assert rows[4][:2] == ["Total", "20:05"]
+    diff = abs(total - exam)
+    word = "over" if total > exam else "under"
+    assert page.locator(".pt-verdict").inner_text() == (
+        f"{diff // 60}:{diff % 60:02d} {word} the exam's time for these questions."
+    )
+    # shut, and open again from any tab
+    page.click(".pt-times .pt-btn:text('Close')")
+    assert page.locator(".pt-times").is_hidden()
+    page.click('.qnav a[data-target="memo"]')
+    assert _times(page)[1] == ["Q1", "4:00", q1]
 
 
 def test_a_question_s_time_has_its_self_marked_score_beside_it(page):
     page.click(".pt-start")
     _go(page, "00:04:00")
-    q1 = round(_marks_of(page, "q1") * 1.2)
-    assert _times(page) == [f"Q1 4 min · pace {q1} min"]
+    q1 = _exam(page, "q1")
+    # nothing marked: no marks column
+    assert _times(page)[1] == ["Q1", "4:00", q1]
+    page.click('.qnav a[data-target="memo"]')
     rows = page.locator("#memo .memo-row").filter(has=page.locator(".sm-pick"))
     q1_rows = [
         rows.nth(i)
         for i in range(rows.count())
         if rows.nth(i).locator(".memo-num").inner_text().strip().startswith("1.")
     ]
-    # one line marked: a score so far
+    # one line marked: its score, and how many lines are left
     first_out = q1_rows[0].locator(".sm-pick button").count() - 1
     q1_rows[0].locator(".sm-pick button").last.click()
-    assert page.locator(".pt-time").all_inner_texts() == [
-        f"Q1 4 min · pace {q1} min · {first_out}/{first_out} marks so far"
+    left = len(q1_rows) - 1
+    assert _times(page)[1] == [
+        "Q1",
+        "4:00",
+        q1,
+        f"{first_out}/{first_out}, {left} line{'' if left == 1 else 's'} to mark",
     ]
     # every line: the question's score, one mark dropped
     for row in q1_rows[1:]:
         row.locator(".sm-pick button").last.click()
     q1_rows[-1].locator(".sm-pick button").nth(-2).click()
     out = _marks_of(page, "q1")
-    assert page.locator(".pt-time").all_inner_texts() == [
-        f"Q1 4 min · pace {q1} min · {out - 1}/{out} marks"
-    ]
+    assert _times(page)[1] == ["Q1", "4:00", q1, f"{out - 1}/{out}"]
 
 
 def test_a_tick_is_named_for_its_part(page):
@@ -248,7 +287,7 @@ def test_a_page_in_the_background_counts_for_no_question(page):
           document.dispatchEvent(new Event('visibilitychange'));
         }"""
     )
-    assert _times(page)[0].startswith("Q2 5 min")
+    assert ["Q2", "5:00", _exam(page, "q2")] in _times(page)
 
 
 def test_a_phone_gets_the_short_count(browser):
@@ -403,8 +442,9 @@ def test_every_state_of_a_worked_paper_passes_axe(browser, scheme, width):
     _go(page, "03:00:01")
     assert page.locator(".pt-alert").is_visible()
     assert _violations(page) == [], "time up"
-    # the memo, self-marked, with each question's time
+    # the memo, self-marked, with the table of times open
     page.click(".pt-alert .pt-btn")
+    page.click(".pt-btn:text('Times')")
     # (a phone picks its tab from a list)
     if width < 600:
         page.select_option(".qnav select", "memo")
