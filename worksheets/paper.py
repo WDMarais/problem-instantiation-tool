@@ -508,51 +508,74 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
 
 _PAPER_CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a;
-       background: #e8e8e8; }
+/* the page's colours, named once: the screen's dark theme redefines them */
+:root { --ink: #1a1a1a; --ink-on: #fff; --desk: #e8e8e8; --sheet: #fff;
+        --muted: #555; --faint: #666; --tab-ink: #333; --rule-strong: #999;
+        --rule: #ccc; --rule-soft: #ddd; --rule-faint: #e3e3e3; --rule-memo: #eee;
+        --tint: #fafafa; --shadow: rgba(0,0,0,.15);
+        --badge-bg: #fef3c7; --badge-ink: #92400e; }
+body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
+       background: var(--desk); }
 
 /* screen: a readable centred column — not a fake A4 sheet */
 .doc { max-width: 210mm; margin: 8mm auto 24mm; padding: 14mm 16mm 20mm;
-       background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
-.paper-header { text-align: center; border-bottom: 2px solid #1a1a1a;
+       background: var(--sheet); box-shadow: 0 1px 4px var(--shadow); }
+.paper-header { text-align: center; border-bottom: 2px solid var(--ink);
                 padding-bottom: 6px; margin-bottom: 4mm; }
-.paper-title { font-size: 15pt; font-weight: bold; letter-spacing: .3px; }
-.paper-sub { font-size: 9.5pt; color: #555; margin-top: 2px; }
-.disclaimer { font-size: 8pt; font-style: italic; color: #666; text-align: center;
-              border: 1px solid #ddd; background: #fafafa; padding: 4px 8px;
-              margin-bottom: 6mm; }
+.paper-title { margin: 0; font-size: 15pt; font-weight: bold; letter-spacing: .3px; }
+.paper-sub { font-size: 9.5pt; color: var(--muted); margin-top: 2px; }
+.disclaimer { font-size: 8pt; font-style: italic; color: var(--faint);
+              text-align: center; border: 1px solid var(--rule-soft);
+              background: var(--tint); padding: 4px 8px; margin-bottom: 6mm; }
 /* printed paper ID (+ a name line on the student copy): matches a paper to its
    memo in a class set and regenerates it via --seed */
 .paper-meta { display: flex; align-items: baseline; gap: 6mm; margin-top: 3mm;
               font-size: 10pt; text-align: left; }
-.name-line { display: inline-block; width: 75mm; border-bottom: 1px solid #1a1a1a; }
+.name-line { display: inline-block; width: 75mm;
+              border-bottom: 1px solid var(--ink); }
 .paper-id { margin-left: auto; font-weight: bold; letter-spacing: .5px; }
 
 /* notebook tabs (screen only); with JS off the tabs are plain jump links and
    every question stays visible — i.e. it degrades to continuous scroll */
 .qnav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap;
-        gap: 4px; padding: 6px 10px; background: #fff; border-bottom: 1px solid #ccc; }
+        gap: 4px; padding: 6px 10px; background: var(--sheet);
+        border-bottom: 1px solid var(--rule); }
 .qnav a { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 9.5pt;
-          text-decoration: none; color: #333; padding: 3px 10px;
-          border: 1px solid #ccc; border-radius: 4px; }
-.qnav a.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+          text-decoration: none; color: var(--tab-ink); padding: 3px 10px;
+          border: 1px solid var(--rule); border-radius: 4px; }
+.qnav a.active { background: var(--ink); color: var(--ink-on);
+                 border-color: var(--ink); }
 /* on a phone the tabs are one dropdown (added by the tabs script), not two rows */
 .qnav select { display: none; font: 11pt 'Segoe UI', system-ui, sans-serif;
-               padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px;
-               background: #fff; color: #1a1a1a; }
+               padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px;
+               background: var(--sheet); color: var(--ink); }
 body.tabbed .qsection { display: none; }
 body.tabbed .qsection.active { display: block; }
+/* a memo line's number, back to its question (the tabs script makes it a link) */
+.memo-num.jump { cursor: pointer; text-decoration: underline dotted;
+                 text-underline-offset: 2px; }
+/* a question's own memo, under it on its tab (the tabs script adds both) */
+.q-memo-toggle { display: block; margin: 5mm 0 0 auto; padding: 4px 12px;
+                 border: 1px solid var(--rule); border-radius: 4px;
+                 background: var(--sheet); color: var(--muted);
+                 font: 500 9.5pt system-ui, -apple-system, 'Segoe UI', sans-serif;
+                 cursor: pointer; }
+.q-memo-toggle:hover { border-color: var(--rule-strong); color: var(--ink); }
+.q-memo { margin-top: 3mm; border-top: 2px solid var(--ink); padding-top: 2mm; }
+.q-memo[hidden] { display: none; }
+.q-memo-head { font-weight: bold; font-size: 10.5pt; margin-bottom: 2mm; }
 
 .qsection { margin-bottom: 8mm; }
 .q-head { display: flex; justify-content: space-between; align-items: baseline;
-          border-bottom: 1px solid #999; padding-bottom: 2px; margin-bottom: 4mm; }
+          border-bottom: 1px solid var(--rule-strong); padding-bottom: 2px;
+          margin-bottom: 4mm; }
 .q-title { font-size: 12pt; font-weight: bold; letter-spacing: .5px; }
 .q-marks { font-size: 10pt; font-weight: bold; }
 
 /* slots: number/marks absolutely placed so the block is a clean fragmentation
    unit (grid/flex children are unreliable across page breaks in Chrome) */
 .slot { position: relative; padding: 3mm 14mm 3mm 17mm; }
-.slot + .slot { border-top: 1px solid #e3e3e3; }
+.slot + .slot { border-top: 1px solid var(--rule-faint); }
 .slot.depth-3 { margin-left: 7mm; }
 .slot-num { position: absolute; left: 0; top: 3mm; font-weight: bold;
             font-size: 10.5pt; white-space: nowrap; }
@@ -565,12 +588,12 @@ body.tabbed .qsection.active { display: block; }
    (the Cartesian plots carry an inline display:block) via auto side-margins. */
 .slot-graph { margin: 1.5mm 0; text-align: center; }
 .slot-graph svg { margin-inline: auto; }
-.work-space { border-bottom: 1px dotted #ccc; }
+.work-space { border-bottom: 1px dotted var(--rule); }
 
-.memo h2 { font-size: 13pt; border-bottom: 2px solid #1a1a1a; padding-bottom: 3px;
+.memo h2 { font-size: 13pt; border-bottom: 2px solid var(--ink); padding-bottom: 3px;
            margin-bottom: 4mm; }
 .memo-row { position: relative; padding: 1.5mm 34mm 1.5mm 17mm;
-            border-bottom: 1px solid #eee; }
+            border-bottom: 1px solid var(--rule-memo); }
 .memo-num { position: absolute; left: 0; top: 1.5mm; font-weight: bold;
             font-size: 10pt; }
 .memo-steps { font-size: 10pt; line-height: 1.6; }
@@ -586,7 +609,7 @@ body.tabbed .qsection.active { display: block; }
 .memo-marks { font-weight: bold; font-size: 9.5pt; }
 .memo-badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px;
               padding: 1px 4px; border-radius: 3px; margin-left: 2mm; }
-.memo-badge.static { background: #fef3c7; color: #92400e; }
+.memo-badge.static { background: var(--badge-bg); color: var(--badge-ink); }
 
 /* a phone: the column is the screen, without the margins and gutters an A4 page
    needs. Screen only, so print and PDF are unchanged. */
@@ -612,9 +635,42 @@ body.tabbed .qsection.active { display: block; }
     .qsection { margin-bottom: 0; break-before: page; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
+    .memo-num.jump { text-decoration: none; }
+    .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break { break-before: page; }
     @page { size: A4; margin: 18mm 16mm; }
 }
+"""
+
+# The screen's dark theme: the page's colours, and those of the site's add-ons
+# (self-marking, the report form, the clock), redefined. It follows the reader's
+# system unless they have picked a theme (data-theme on <html>, which the site sets).
+# Screen only, so print and PDF stay as they are.
+_DARK_TOKENS = """
+    color-scheme: dark;
+    --ink: #e5e5e5; --ink-on: #141414; --desk: #0e1013; --sheet: #1a1d22;
+    --muted: #a8a8a8; --faint: #9c9c9c; --tab-ink: #d4d4d4; --rule-strong: #6b7280;
+    --rule: #4b5160; --rule-soft: #3d424b; --rule-faint: #2d3139; --rule-memo: #2a2e35;
+    --tint: #21252b; --shadow: rgba(0,0,0,.5);
+    --badge-bg: #4a3712; --badge-ink: #fcd34d;
+    --ui-line: #475569; --ui-tint: #20262f; --ui-muted: #cbd5e1;
+    --ui-line-strong: #64748b; --ui-faint: #94a3b8; --ui-hover: #cbd5e1;
+    --alert-bg: #3a1618; --alert-line: #7f1d1d; --alert-ink: #fca5a5;
+"""
+_PAPER_CSS += f"""
+@media screen and (prefers-color-scheme: dark) {{
+    :root:not([data-theme="light"]) {{{_DARK_TOKENS}}}
+}}
+@media screen {{
+    :root[data-theme="dark"] {{{_DARK_TOKENS}}}
+    /* figures keep their own (printed) colours, on a light card of their own */
+    :root[data-theme="dark"] :is(.slot-graph, .memo-figure) svg {{
+        background: #fff; border-radius: 4px; box-shadow: 0 0 0 5px #fff; }}
+}}
+@media screen and (prefers-color-scheme: dark) {{
+    :root:not([data-theme="light"]) :is(.slot-graph, .memo-figure) svg {{
+        background: #fff; border-radius: 4px; box-shadow: 0 0 0 5px #fff; }}
+}}
 """
 
 
@@ -677,14 +733,102 @@ _TABS_JS = """
   pick.addEventListener('change', function () { show(pick.value); });
   nav.appendChild(pick);
   nav.classList.add('has-select');
-  function show(id) {
+  var current = null;
+  // Each question's own memo lines, shown under it on its tab when asked for. The
+  // lines are moved there, not copied, so the question and the Memo tab share one
+  // set (self-marking's buttons with them), and they go home to the memo whenever
+  // the tab changes or the page is printed: the full memo is always whole.
+  var memoBox = document.querySelector('#memo .memo');
+  var inline = {};
+  function lend(q) {
+    q.rows.forEach(function (r) { q.box.appendChild(r); });
+  }
+  function homeAll() {
+    Object.keys(inline).forEach(function (head) {
+      var q = inline[head];
+      q.rows.forEach(function (r) { memoBox.insertBefore(r, q.home); });
+    });
+  }
+  if (memoBox) secs.forEach(function (sec) {
+    if (sec.id.charAt(0) !== 'q') return;
+    var head = sec.id.slice(1);
+    var rows = Array.prototype.filter.call(
+      memoBox.querySelectorAll('.memo-row'),
+      function (r) {
+        var num = r.querySelector('.memo-num').textContent.trim();
+        return num.split('.')[0] === head;
+      }
+    );
+    if (!rows.length) return;
+    var q = {rows: rows, open: false, home: document.createComment('Q' + head)};
+    memoBox.insertBefore(q.home, rows[0]);
+    q.button = document.createElement('button');
+    q.button.type = 'button';
+    q.button.className = 'q-memo-toggle';
+    q.box = document.createElement('div');
+    q.box.className = 'memo q-memo';
+    q.box.id = 'q-memo-' + head;
+    q.box.hidden = true;
+    q.button.setAttribute('aria-controls', q.box.id);
+    var title = document.createElement('div');
+    title.className = 'q-memo-head';
+    title.textContent = 'Memo for question ' + head;
+    q.box.appendChild(title);
+    function draw() {
+      q.button.textContent = (q.open ? 'Hide' : 'Show') + ' the memo for Q' + head;
+      q.button.setAttribute('aria-expanded', String(q.open));
+    }
+    q.button.addEventListener('click', function () {
+      q.open = !q.open;
+      q.box.hidden = !q.open;
+      if (q.open) lend(q); else homeAll();
+      draw();
+      reachable();
+    });
+    draw();
+    sec.appendChild(q.button);
+    sec.appendChild(q.box);
+    inline[head] = q;
+  });
+  window.addEventListener('beforeprint', homeAll);
+  window.addEventListener('afterprint', function () { show(current, null, true); });
+  // the top of *el* just under the sticky tab bar
+  function scrollToEl(el) {
+    var top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top - nav.offsetHeight - 8));
+  }
+  // question 4's first memo line (m4.1, or m4 for a one-part question)
+  function memoRowOf(head) {
+    var rows = document.querySelectorAll('#memo .memo-row[id]');
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].id.slice(1).split('.')[0] === head) return rows[i];
+    }
+    return null;
+  }
+  // *at*: an element in the shown tab to scroll to, rather than its top;
+  // *stay*: keep the scroll where it is
+  function show(id, at, stay) {
     if (!secs.some(function (s) { return s.id === id; })) id = secs[0].id;
+    if (id !== current || stay) homeAll();
+    var q = id.charAt(0) === 'q' && inline[id.slice(1)];
+    if (q && q.open) lend(q);
+    // the Memo tab opens at the question being worked, not at its first line
+    if (id === 'memo' && !at && current && current.charAt(0) === 'q') {
+      at = memoRowOf(current.slice(1));
+    }
+    current = id;
     pick.value = id;
     secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
     links.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('data-target') === id);
+      var on = a.getAttribute('data-target') === id;
+      a.classList.toggle('active', on);
+      // a screen reader says which tab is showing, as the colour does
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     });
-    window.scrollTo(0, 0);
+    reachable();
+    if (stay) return;
+    if (at) scrollToEl(at); else window.scrollTo(0, 0);
   }
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -692,7 +836,55 @@ _TABS_JS = """
       show(a.getAttribute('data-target'));
     });
   });
-  show((location.hash || '').replace('#', '') || secs[0].id);
+  // a memo line's number goes back to its part of the question, where the
+  // question is on the page (not on a memo sent on its own)
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#memo .memo-num'),
+    function (num) {
+      var part = num.textContent.trim();
+      var sec = document.getElementById('q' + part.split('.')[0]);
+      if (!sec) return;
+      var slot = Array.prototype.filter.call(
+        sec.querySelectorAll('.slot-num'),
+        function (s) { return s.textContent.trim() === part; }
+      )[0];
+      num.classList.add('jump');
+      num.setAttribute('role', 'link');
+      num.setAttribute('tabindex', '0');
+      num.setAttribute('title', 'Back to question ' + part);
+      function go() { show(sec.id, slot && slot.parentNode); }
+      num.addEventListener('click', go);
+      num.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') go();
+      });
+    }
+  );
+  // #q4 opens question 4 at its top, masthead and all; #m4.3 opens the memo at
+  // 4.3. Again just after loading: the browser's own jump to the fragment comes
+  // after this script, and can come as late as the load event itself.
+  function open() {
+    var hash = decodeURIComponent((location.hash || '').slice(1));
+    // (#memo is the tab, not a line)
+    var row = document.getElementById(hash);
+    if (!row || !row.classList.contains('memo-row')) row = null;
+    if (row) show('memo', row); else show(hash || secs[0].id);
+  }
+  open();
+  window.addEventListener('load', function () { setTimeout(open); });
+  window.addEventListener('hashchange', open);
+  window.addEventListener('resize', reachable);
+  // A memo line too wide for the screen (a phone) scrolls sideways, which a keyboard
+  // can only do once the line takes focus: the lines that overflow do, and only
+  // those, so the rest add no stops. Measured on the tab showing (a hidden one has
+  // no width), so again on each tab change and resize.
+  function reachable() {
+    var lines = document.querySelectorAll('.memo-steps > div');
+    for (var i = 0; i < lines.length; i++) {
+      var e = lines[i];
+      if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;
+      else e.removeAttribute('tabindex');
+    }
+  }
 })();
 </script>
 """
@@ -737,7 +929,9 @@ def _slot_html(rs: RenderedSlot) -> str:
     )
 
 
-def _memo_row_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
+def _memo_row_html(
+    rs: RenderedSlot, *, page_break: bool = False, anchor: bool = False
+) -> str:
     steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
     if rs.memo_svg:
         steps += f'<div class="memo-figure">{rs.memo_svg}</div>'
@@ -753,8 +947,10 @@ def _memo_row_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
     # ``static`` stays: that one is a fact about the reader's own copy — this
     # question is the same on every paper — not a claim about the engine.
     badges = "" if rs.generated else '<span class="memo-badge static">static</span>'
+    # m4.3: where the Memo tab opens from question 4, and a link into the memo
+    row_id = f' id="m{rs.slot.number}"' if anchor else ""
     return (
-        f'<div class="memo-row{" memo-break" if page_break else ""}">'
+        f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}>'
         f'<span class="memo-num">{rs.slot.number}</span>'
         f'<div class="memo-steps">{steps}</div>'
         f'<span class="memo-meta">'
@@ -829,7 +1025,7 @@ def _masthead_html(
         sub = f"Practice paper · {spec.total_marks} marks"
     return (
         '<div class="paper-header">'
-        f'<div class="paper-title">{spec.title}</div>'
+        f'<h1 class="paper-title">{spec.title}</h1>'
         f'<div class="paper-sub">{sub}</div>'
         f"{meta}"
         "</div>"
@@ -865,8 +1061,11 @@ def _memo_section_html(
     *,
     seed: int | None = None,
     page_breaks: tuple[str, ...] = (),
+    anchors: bool = False,
 ) -> str:
-    # the first row of each question in *page_breaks* starts a printed page
+    # the first row of each question in *page_breaks* starts a printed page.
+    # *anchors* ids each row by its number: only where one memo is on the page, as
+    # the class print stacks several, whose ids would repeat.
     rows, broken = [], set()
     for rs in rendered:
         if rs.is_stem:
@@ -874,7 +1073,7 @@ def _memo_section_html(
         head = rs.slot.number.split(".")[0]
         first = head in page_breaks and head not in broken
         broken.add(head)
-        rows.append(_memo_row_html(rs, page_break=first))
+        rows.append(_memo_row_html(rs, page_break=first, anchor=anchors))
     memo_rows = "".join(rows)
     heading = "Marking Memorandum"
     if seed is not None:
@@ -924,14 +1123,16 @@ def render_paper_html(
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
     nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
     memo_html = (
-        _memo_section_html(rendered, seed=seed, page_breaks=spec.memo_page_breaks)
+        _memo_section_html(
+            rendered, seed=seed, page_breaks=spec.memo_page_breaks, anchors=True
+        )
         if memo
         else ""
     )
     doc = (
-        f'<div class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
+        f'<main class="doc">{_masthead_html(spec, seed=seed, sub=sub)}'
         f"{''.join(html for _, html in sections)}"
-        f"{memo_html}</div>"
+        f"{memo_html}</main>"
     )
     return _html_document(spec.title, nav + doc, script=_TABS_JS)
 

@@ -11,6 +11,17 @@
 // a link to a document (a student's hand-out link, a shared page) opens on the page
 // itself, the header folded; folded here, before first paint, so it doesn't flash
 if (new URLSearchParams(location.search).has('doc')) document.documentElement.classList.add('slim');
+// the light/dark pick made on a paper (pit-theme) holds for the header too, from first
+// paint, and follows a new pick made in the paper below
+function pitTheme() {
+  try {
+    const t = localStorage.getItem('pit-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    else delete document.documentElement.dataset.theme;
+  } catch (e) { /* storage blocked: the system's choice */ }
+}
+pitTheme();
+addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) pitTheme(); });
 </script>
 </head>
 <body>
