@@ -315,6 +315,12 @@ _REVIEWED: dict[str, Verdict] = {
         "the right angle at V, then PT a diameter by the converse of the ∠ in a "
         "semi-circle; two statements with reasons, a mark each",
     ),
+    "2025_nov_p2 11.2.1": Verdict(
+        hollow=False,
+        work="a rider proof: PR/PW = QR/QE by the prop theorem with WE ∥ PQ, then "
+        "PR made the subject; the proportion with its reason and the rearranging, "
+        "a mark each",
+    ),
 }
 
 

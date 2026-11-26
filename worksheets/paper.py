@@ -3886,6 +3886,24 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("area", 4, "3"),
             ),
         ),
+        # Question 11.2 — cyclic_quad_tangent_proportion, built for it (2026-11-26):
+        # a cyclic quad with RW, ZV produced to P, PQ ∥ WV, the tangent QS. Five
+        # riders on one figure: PR by the prop theorem, PQ² from the given similar
+        # pair, △QSZ ||| △QRS, PQ = QS, and PW = QE·PZ/√(QR·QZ). 0 of 13
+        # engine-graded; every rider is hand-marked.
+        PaperSlot(
+            "11.2",
+            13,
+            "a cyclic quad, a tangent and a parallel: five riders",
+            problem_id="cyclic_quad_tangent_proportion",
+            parts=(
+                PartPick("length", 2, "1"),
+                PartPick("square", 1, "2"),
+                PartPick("similar", 3, "3"),
+                PartPick("equal", 3, "4"),
+                PartPick("combined", 4, "5"),
+            ),
+        ),
     ),
 )
 
