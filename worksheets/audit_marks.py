@@ -115,6 +115,17 @@ _REVIEWED: dict[str, Verdict] = {
             "this 1 mark is presentational and hand-mark it."
         ),
     ),
+    "reduce_sqrt_real": Verdict(
+        hollow=True,
+        reason=(
+            "confirmed, the same failure as trig_simplify_reduce: the printed "
+            "quotient of three reduction factors collapses to ±sin x or ±cos x in "
+            "SymPy's constructors, so copying it back scores the 1 engine mark of "
+            "the simplify part. The other 3 of its 4 (the reductions) are "
+            "hand-marked, and the 2 for the set are earned."
+        ),
+        lever="the same input-layer fix as trig_simplify_reduce (evaluate=False).",
+    ),
 }
 
 
