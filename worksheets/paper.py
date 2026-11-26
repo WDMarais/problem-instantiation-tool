@@ -3870,6 +3870,22 @@ _NOV2025_P2 = PaperSpec(
                 PartPick("diameter", 2, "3"),
             ),
         ),
+        # Question 11.1 — parallel_lines_ratio_area, built for it (2026-11-26): two
+        # parallels in a triangle, CF/FB and CG/GA given; FD/CF and BA/EA by the
+        # prop theorem, then △GCF : GFDA by ½ab sin C. 5 of 10 engine-graded (both
+        # ratios with their reasons, the area ratio); FD in terms of CF, the
+        # substitution and the area working are hand-marked.
+        PaperSlot(
+            "11.1",
+            10,
+            "two parallels in a triangle: two ratios, then an area ratio",
+            problem_id="parallel_lines_ratio_area",
+            parts=(
+                PartPick("ratio", 2, "1"),
+                PartPick("produced", 4, "2"),
+                PartPick("area", 4, "3"),
+            ),
+        ),
     ),
 )
 
