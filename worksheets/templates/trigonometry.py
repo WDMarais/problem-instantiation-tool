@@ -3172,9 +3172,9 @@ TAN_GIVEN_IN_K_PARTS = (
 # ── reductions past a whole turn, then where the root is real (2025 Nov P2 Q5.2)
 
 
-def _rsr_arg(base: int, sign: int) -> str:
-    x = "x" if sign > 0 else "-x"
-    return x if base == 0 else rf"{base}^\circ {'+' if sign > 0 else '-'} x"
+def _rsr_arg(base: int, sign: int, x: str = "x") -> str:
+    bare = x if sign > 0 else f"-{x}"
+    return bare if base == 0 else rf"{base}^\circ {'+' if sign > 0 else '-'} {x}"
 
 
 def _rsr_factor(p: dict, f: str) -> str:
@@ -3266,25 +3266,29 @@ REDUCE_SQRT_REAL_PARTS = (
 # ── a reduction identity through a sum or difference of cubes (2025 Nov P2 Q6.1)
 
 
+_CIP_LETTERS = {"x": "x", "theta": r"\theta", "alpha": r"\alpha", "beta": r"\beta"}
+
+
 def _cip_sides(p: dict) -> tuple[str, str, list[str]]:
-    """(LHS, RHS, the memo's lines) for the drawn reduction."""
+    """(LHS, RHS, the memo's lines) for the drawn reduction, in the drawn letter."""
+    x = _CIP_LETTERS[p["letter"]]
     eps, tan = p["eps"], p["left"] == "tan"
+    sin, cos = rf"\sin {x}", rf"\cos {x}"
+    sin2, cos2 = rf"\sin^2 {x}", rf"\cos^2 {x}"
     given, other, sq = (
-        (r"1 - \cos^2 x", r"\cos^2 x", r"\sin^2 x")
-        if tan
-        else (r"1 - \sin^2 x", r"\sin^2 x", r"\cos^2 x")
+        (rf"1 - {cos2}", cos2, sin2) if tan else (rf"1 - {sin2}", sin2, cos2)
     )
     minus = "-" if eps < 0 else ""
-    ratio = r"\tan x" if tan else r"\frac{1}{\tan x}"
-    quotient = r"\frac{\sin x}{\cos x}" if tan else r"\frac{\cos x}{\sin x}"
-    den = (r"-\cos x" if eps < 0 else r"\cos x") if tan else r"\sin x"
+    ratio = rf"\tan {x}" if tan else rf"\frac{{1}}{{\tan {x}}}"
+    quotient = rf"\frac{{{sin}}}{{{cos}}}" if tan else rf"\frac{{{cos}}}{{{sin}}}"
+    den = (f"-{cos}" if eps < 0 else cos) if tan else sin
     if eps < 0:
-        cubes, pair = r"\sin^3 x - \cos^3 x", r"(\sin x - \cos x)"
-        square, rest = r"\sin^2 x + \sin x\cos x + \cos^2 x", r"1 + \sin x\cos x"
+        cubes, pair = rf"\sin^3 {x} - \cos^3 {x}", f"({sin} - {cos})"
+        square, rest = f"{sin2} + {sin}{cos} + {cos2}", f"1 + {sin}{cos}"
     else:
-        cubes, pair = r"\sin^3 x + \cos^3 x", r"(\sin x + \cos x)"
-        square, rest = r"\sin^2 x - \sin x\cos x + \cos^2 x", r"1 - \sin x\cos x"
-    lhs = rf"\tan({_rsr_arg(p['base'], p['sign'])})({given}) + {other}"
+        cubes, pair = rf"\sin^3 {x} + \cos^3 {x}", f"({sin} + {cos})"
+        square, rest = f"{sin2} - {sin}{cos} + {cos2}", f"1 - {sin}{cos}"
+    lhs = rf"\tan({_rsr_arg(p['base'], p['sign'], x)})({given}) + {other}"
     rhs = rf"\dfrac{{{pair}({rest})}}{{{den}}}"
     steps = [
         rf"\text{{LHS}} = {lhs}",

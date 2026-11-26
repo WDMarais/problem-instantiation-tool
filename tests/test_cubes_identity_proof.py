@@ -5,7 +5,8 @@ cos²x (or the 1 − sin²x twin) equals a factored sum or difference of cubes.
 The generator's answers are never trusted: the identity is read back off the
 printed card (the angle, the square and the right side, by pattern) and checked
 in floats at points away from the asymptotes, with tan of the printed angle
-taken straight, not reduced. There is no engine-graded mark (a proof), so the
+taken straight, not reduced. The variable is read off the card too, and must be
+one letter throughout. There is no engine-graded mark (a proof), so the
 checks are on the card and the memo. The F1 predicate is exercised both ways.
 Numbers only.
 """
@@ -15,7 +16,11 @@ import math
 import re
 import types
 
-from content.problems.cubes_identity_proof import BASES, cubes_identity_proof
+from content.problems.cubes_identity_proof import (
+    BASES,
+    LETTERS,
+    cubes_identity_proof,
+)
 from content.scope_predicates import cubes_identity_proof_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
@@ -31,6 +36,17 @@ _RHS = re.compile(
     r"\{(-?)\\(cos|sin) x\}"
 )
 _POINTS = (11.0, 37.0, 104.0, 163.0, 222.0, 251.0, 317.0, 349.0)
+_GREEK = (r"\theta", r"\alpha", r"\beta")
+
+
+def _in_x(display: str) -> str:
+    """The card with its variable written as x; it must use only one letter."""
+    used = [g for g in _GREEK if g in display]
+    assert len(used) <= 1, display
+    if used:
+        assert not re.search(r"(?<![a-z\\])x", display), display
+        display = display.replace(used[0], "x")
+    return display
 
 
 def _eng():
@@ -49,7 +65,7 @@ def _all_params():
 
 def _sides(display: str):
     """(LHS, RHS) as float functions of x in degrees, read off the printed card."""
-    left, right = display.split(" = ")
+    left, right = _in_x(display).split(" = ")
     lm, rm = _LHS.fullmatch(left), _RHS.fullmatch(right)
     assert lm and rm, display
     base = int(lm[1] or 0)
@@ -90,7 +106,7 @@ def test_the_source_numbers_reproduce_its_identity():
     # 2025 Nov P2 Q6.1: tan(180° − x), 1 − cos²x and cos²x; the right side is
     # (sin x − cos x)(1 + sin x cos x) over −cos x
     card = template_cubes_identity_proof(
-        {"base": 180, "sign": -1, "eps": -1, "left": "tan"}
+        {"base": 180, "sign": -1, "eps": -1, "left": "tan", "letter": "x"}
     )
     left, right = card.display_math.split(" = ")
     assert left.startswith(r"\tan(180^\circ - x)(1 - \cos^2 x)")
@@ -109,6 +125,16 @@ def test_draws_cover_every_base_both_signs_and_both_ratios():
         (1, "cot"),
     }
     assert not any(p["base"] == 0 and p["sign"] > 0 for p in ps)
+    assert {p["letter"] for p in ps} == set(LETTERS)
+
+
+def test_the_card_is_written_in_the_drawn_letter():
+    want = {"x": "x", "theta": r"\theta", "alpha": r"\alpha", "beta": r"\beta"}
+    for _, p in _all_params()[:40]:
+        card = template_cubes_identity_proof(p)
+        assert rf"\cos {want[p['letter']]}" in card.display_math
+        for line in card.worked_steps:
+            _in_x(line)
 
 
 def test_the_memo_walks_from_left_to_right():
@@ -117,7 +143,7 @@ def test_the_memo_walks_from_left_to_right():
         steps = card.worked_steps
         assert len(steps) == 6
         assert steps[0].startswith(r"\text{LHS}") and steps[-1].endswith(r"\text{RHS}")
-        assert r"\cos^3 x" in steps[3]  # the single fraction of cubes
+        assert r"\cos^3 x" in _in_x(steps[3])  # the single fraction of cubes
         assert template_cubes_identity_proof(p, detail="short").worked_steps == [
             steps[-1]
         ]
@@ -137,7 +163,8 @@ def test_every_draw_is_in_scope():
         assert reasons == [], seed
 
 
-def _pred(**p):
+def _pred(letter="x", **p):
+    p["letter"] = letter
     return cubes_identity_proof_in_scope(types.SimpleNamespace(params=p))
 
 
@@ -161,6 +188,11 @@ def test_predicate_rejects_a_false_identity():
 def test_predicate_rejects_a_base_off_the_quarter_turns():
     reasons = _pred(base=135, sign=-1, eps=-1, left="tan")
     assert any("quarter-turn" in why for why in reasons), reasons
+
+
+def test_predicate_rejects_a_letter_off_the_list():
+    reasons = _pred(base=180, sign=-1, eps=-1, left="tan", letter="y")
+    assert any("variable" in why for why in reasons), reasons
 
 
 def test_template_is_registered():

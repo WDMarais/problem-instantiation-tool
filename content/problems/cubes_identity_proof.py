@@ -17,9 +17,9 @@ sin x (1/tan); with ε = +1 a sum: (sin x + cos x)(1 − sin x cos x) over cos x
 sin x.
 
 **The draw.** The base is a whole number of quarter turns from 0° to 540° with
-+ x or − x (never the bare + x, which is no reduction). Every draw is a true
-identity; the right side is built from ε and the ratio left, so nothing is
-rejected.
++ x or − x (never the bare + x, which is no reduction), and the variable is x,
+θ, α or β (the source's is x). Every draw is a true identity; the right side is
+built from ε and the ratio left, so nothing is rejected.
 
 Wholly hand-marked: it is a proof, and every mark is a line of the method.
 """
@@ -31,6 +31,7 @@ import random
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 BASES = (0, 90, 180, 270, 360, 450, 540)
+LETTERS = ("x", "theta", "alpha", "beta")  # the variable, by name
 
 
 def reduced(base: int, sign: int) -> tuple[int, str]:
@@ -45,7 +46,8 @@ def _gen(rng: random.Random) -> dict:
     base = rng.choice(BASES)
     sign = -1 if base == 0 else rng.choice((-1, 1))
     eps, left = reduced(base, sign)
-    return {"base": base, "sign": sign, "eps": eps, "left": left}
+    letter = rng.choice(LETTERS)
+    return {"base": base, "sign": sign, "eps": eps, "left": left, "letter": letter}
 
 
 cubes_identity_proof = Problem(
