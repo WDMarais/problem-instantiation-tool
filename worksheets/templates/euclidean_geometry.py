@@ -34,6 +34,7 @@ from content.problems.isosceles_cyclic_two_tangents import (
     ROLES as ISOSCELES_TANGENTS_ROLES,
 )
 from content.problems.isosceles_cyclic_two_tangents import isosceles_cyclic_two_tangents
+from content.problems.parallel_lines_ratio_area import parallel_lines_ratio_area
 from content.problems.parallelogram_angles import (
     parallelogram_alternate,
     parallelogram_cointerior,
@@ -2980,4 +2981,180 @@ CYCLIC_QUAD_PERPENDICULAR_CHORD_PARTS = (
     PartSpec("angle", _cyclic_quad_perpendicular_chord_angle, default_marks=3),
     PartSpec("parallel", _cyclic_quad_perpendicular_chord_parallel, default_marks=3),
     PartSpec("diameter", _cyclic_quad_perpendicular_chord_diameter, default_marks=2),
+)
+
+
+def _parallel_lines_scene(params: dict) -> str:
+    """△ABC with BA produced to E, AD ∥ EF (D and F on BC) and G where EF cuts AC,
+    at the drawn positions, which hold the printed ratios. Display-only — the
+    answers are baked by the generator."""
+    lab, pts = params["labels"], params["pts"]
+
+    def unit_to(v: str, w: str) -> tuple[float, float]:
+        return _unit(pts[w][0] - pts[v][0], pts[w][1] - pts[v][1])
+
+    def between(v: str, w1: str, w2: str) -> tuple[float, float]:
+        a, b = unit_to(v, w1), unit_to(v, w2)
+        return (a[0] + b[0], a[1] + b[1])
+
+    cb = unit_to("C", "B")
+    out_bc = (cb[1], -cb[0])  # perpendicular to CB, away from A (above, AB)
+    if out_bc[1] > 0:
+        out_bc = (-out_bc[0], -out_bc[1])
+    dirs = {
+        "A": (0.0, 1.0),
+        "B": (-between("B", "A", "C")[0], -between("B", "A", "C")[1]),
+        "C": (-between("C", "A", "B")[0], -between("C", "A", "B")[1]),
+        "D": out_bc,
+        "E": (-between("E", "B", "F")[0], -between("E", "B", "F")[1]),
+        "F": out_bc,
+        "G": between("G", "E", "C"),  # the free corner, below EG and left of GC
+    }
+    points = [
+        Point(role, x, y, label=lab[role], label_dir=dirs[role])
+        for role, (x, y) in pts.items()
+    ]
+    fig = GeometryFigure(
+        points=points,
+        segments=[
+            Segment("E", "B"),  # BA produced
+            Segment("B", "C"),
+            Segment("C", "A"),
+            Segment("A", "D", arrows=1),
+            Segment("E", "F", arrows=1, mark_pos=0.35),
+        ],
+        pose=Pose(**params["pose"]),
+        width=400,
+        height=300,
+        pad=30,
+    )
+    return render_figure(fig)
+
+
+def _q_tex(q: Fraction) -> str:
+    """A fraction in lowest terms, a whole number bare."""
+    if q.denominator == 1:
+        return str(q.numerator)
+    return _frac(str(q.numerator), str(q.denominator))
+
+
+def _q_times(q: Fraction, sym: str) -> str:
+    """q times a letter, with no coefficient when q is 1."""
+    return sym if q == 1 else _q_tex(q) + sym
+
+
+@dataclass(frozen=True)
+class _ParallelLinesValues:
+    """The letters and ratios the stem shares with its parts."""
+
+    a: str
+    b: str
+    c: str
+    d: str
+    e: str
+    f: str
+    g: str
+    m: int  # CG : GA = m : n
+    n: int
+    p: int  # CF : FB = p : q
+    q: int
+
+
+def _parallel_lines_values(params: dict) -> _ParallelLinesValues:
+    lab = params["labels"]
+    return _ParallelLinesValues(
+        *(lab[k] for k in "ABCDEFG"),
+        m=params["m"],
+        n=params["n"],
+        p=params["p"],
+        q=params["q"],
+    )
+
+
+@registers(parallel_lines_ratio_area)
+def template_parallel_lines_ratio_area(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P2 11.1: a triangle with one
+    side produced and two parallel lines across it; two ratios by the
+    proportionality theorem, then a ratio of areas."""
+    v = _parallel_lines_values(params)
+    a, b, c, d, e, f, g = v.a, v.b, v.c, v.d, v.e, v.f, v.g
+    return ProblemCard(
+        instruction=(
+            rf"In $\triangle {a}{b}{c}$, ${e}$ lies on ${b}{a}$ produced, and ${d}$ "
+            rf"and ${f}$ lie on ${b}{c}$ with ${a}{d} \parallel {e}{f}$. ${e}{f}$ "
+            rf"cuts ${a}{c}$ at ${g}$. "
+            rf"${_frac(c + f, f + b)} = {_frac(str(v.p), str(v.q))}$ and "
+            rf"${_frac(c + g, g + a)} = {_frac(str(v.m), str(v.n))}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            PARALLEL_LINES_RATIO_AREA_PARTS, parallel_lines_ratio_area, v, detail
+        ),
+        graph_svg=_parallel_lines_scene(params),
+    )
+
+
+def _parallel_lines_ratio_area_ratio(v: _ParallelLinesValues) -> PartText:
+    a, c, d, e, f, g = v.a, v.c, v.d, v.e, v.f, v.g
+    return PartText(
+        rf"Calculate, with reasons, the value of ${_frac(f + d, c + f)}$.",
+        [
+            rf"{_frac(f + d, c + f)} = {_frac(g + a, c + g)}\quad"
+            rf"(\text{{prop theorem; }}{a}{d} \parallel {e}{f})",
+            rf"= {_q_tex(Fraction(v.n, v.m))}",
+        ],
+    )
+
+
+def _parallel_lines_ratio_area_produced(v: _ParallelLinesValues) -> PartText:
+    a, b, c, d, e, f = v.a, v.b, v.c, v.d, v.e, v.f
+    fd = Fraction(v.n * v.p, v.m)
+    bd = v.q - fd
+    cf_x, fb_x = _q_times(Fraction(v.p), "x"), _q_times(Fraction(v.q), "x")
+    fd_x, bd_x = _q_times(fd, "x"), _q_times(bd, "x")
+    return PartText(
+        rf"Calculate, with reasons, the value of ${_frac(b + a, e + a)}$.",
+        [
+            rf"{c}{f} = {cf_x},\ {f}{b} = {fb_x}",
+            rf"{f}{d} = {_q_tex(Fraction(v.n, v.m))}\,{c}{f}"
+            rf" = {fd_x}\quad(\text{{from the previous part}})",
+            rf"{b}{d} = {f}{b} - {f}{d} = {fb_x} - {fd_x} = {bd_x}",
+            rf"{_frac(b + a, e + a)} = {_frac(b + d, d + f)}\quad"
+            rf"(\text{{prop theorem; }}{a}{d} \parallel {e}{f})",
+            rf"= {_frac(bd_x, fd_x)} = {_q_tex(bd / fd)}",
+        ],
+    )
+
+
+def _parallel_lines_ratio_area_area(v: _ParallelLinesValues) -> PartText:
+    a, c, d, f, g = v.a, v.c, v.d, v.f, v.g
+    k = v.m + v.n
+    sin_c = rf"\sin\hat{{{c}}}"
+    mk, mt = _q_times(Fraction(v.m), "k"), _q_times(Fraction(v.m), "t")
+    small = rf"\tfrac{{1}}{{2}}({mk})({mt}){sin_c}"
+    big = rf"\tfrac{{1}}{{2}}({k}k)({k}t){sin_c}"
+    tri, quad = rf"\triangle {g}{c}{f}", f"{g}{f}{d}{a}"
+    asked = _frac(rf"\text{{Area of }}{tri}", rf"\text{{Area of }}{quad}")
+    ratio = _frac(rf"\text{{Area }}{tri}", rf"\text{{Area }}{quad}")
+    return PartText(
+        rf"Calculate the value of ${asked}$.",
+        [
+            rf"{c}{g} = {mk},\ {c}{a} = {k}k\ \text{{(given) and }}{c}{f} = "
+            rf"{mt},\ {c}{d} = {k}t\ \text{{(from the first part)}}",
+            rf"\text{{Area }}{quad} = \text{{Area }}\triangle {a}{c}{d}"
+            rf" - \text{{Area }}{tri}",
+            rf"{ratio} = {_frac(small, big + ' - ' + small)}",
+            rf"= {_frac(str(v.m * v.m), f'{k * k} - {v.m * v.m}')}"
+            rf" = {_q_tex(Fraction(v.m * v.m, k * k - v.m * v.m))}",
+        ],
+    )
+
+
+PARALLEL_LINES_RATIO_AREA_PARTS = (
+    PartSpec("ratio", _parallel_lines_ratio_area_ratio, default_marks=2),
+    PartSpec("produced", _parallel_lines_ratio_area_produced, default_marks=4),
+    PartSpec("area", _parallel_lines_ratio_area_area, default_marks=4),
 )
