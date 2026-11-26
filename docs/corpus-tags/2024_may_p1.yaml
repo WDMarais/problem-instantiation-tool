@@ -10,7 +10,7 @@
   asks: roots
   methods:
     - ops: [factorise.common, solve.zero_product]
-      marks: [1, 1]                        # a tick per root
+      marks: [0, 2]                        # x(3x + 5) = 0 unticked; a tick per root
 
 - paper: 2024_may_p1
   q: "1.1.2"
@@ -429,7 +429,7 @@
     - ops: [substitute.value, intercept.y, inequality.between_bounds, inequality.flip_sign]
       marks: [1, 0, 1, 1]                  # f(3) = −32, −32 < −t < −5, 5 < t < 32
     - ops: [substitute.value, intercept.y, transform.translation_step, inequality.between_bounds]
-      marks: [0, 0, 2, 1]                  # up more than 5, less than 32
+      marks: [1, 1, 0, 1]                  # a tick per bound: more than 5 (the y-intercept), less than 32 (f(3)), then 5 < t < 32
 
 - paper: 2024_may_p1
   q: "10.1"
@@ -493,7 +493,7 @@
   asks: probability_none
   methods:
     - ops: [probability.venn.regions, probability.complement]
-      marks: [1, 1]
+      marks: [1, 1]                        # the memo's ✓ is on 1 − (0,1 + 0,04 + 0,09 + 0,2) as a whole, ✓ 0,57; the split is ours
 
 - paper: 2024_may_p1
   q: "11.3.1"

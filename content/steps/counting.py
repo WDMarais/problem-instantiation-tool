@@ -38,6 +38,30 @@ def favourable(positions: int, n: int) -> sympy.Integer:
     return positions * 2 * sympy.factorial(n - 2)
 
 
+def ordered_block(n: int) -> sympy.Integer:
+    """Two of n kept side by side in a fixed order: one unit, so n − 1 units in a
+    line, (n − 1)!."""
+    return sympy.factorial(n - 1)
+
+
+def ordered_gap_positions(n: int, at_least: int) -> int:
+    """The places (i, j), i before j, with at least ``at_least`` others between:
+    i = 1 leaves n − at_least − 1 places for j, i = 2 one fewer, down to 1, so
+    the triangular number of n − at_least − 1."""
+    if at_least + 2 > n:
+        raise NoRoomError(
+            f"a gap of {at_least} needs {at_least + 2} places; the line has {n}"
+        )
+    top = n - at_least - 1
+    return top * (top + 1) // 2
+
+
+def ordered_favourable(positions: int, n: int) -> sympy.Integer:
+    """The pair's ordered places, × (n − 2)! for the rest (no × 2: the order is
+    fixed)."""
+    return positions * sympy.factorial(n - 2)
+
+
 def probability(event: int, total: int) -> sympy.Rational:
     """n(E) / n(S), exact."""
     return sympy.Rational(event, total)
@@ -48,4 +72,7 @@ OPS: dict[str, Op] = {
     "pair_positions": lambda n, gap: (pair_positions(n, gap),),
     "favourable": lambda positions, n: (favourable(positions, n),),
     "probability": lambda event, total: (probability(event, total),),
+    "ordered_block": lambda n: (ordered_block(n),),
+    "ordered_gap_positions": lambda n, at_least: (ordered_gap_positions(n, at_least),),
+    "ordered_favourable": lambda positions, n: (ordered_favourable(positions, n),),
 }

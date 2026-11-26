@@ -17,6 +17,7 @@ from content.problems.exponential_equation import (
     exponential_equation,
     exponential_equation_split,
 )
+from content.problems.exponential_equation_lead import exponential_equation_lead
 from content.problems.exponential_equation_two_unknowns import (
     exponential_equation_two_unknowns,
 )
@@ -242,3 +243,49 @@ def _tu_side(p: dict, v: str) -> dict:
         "low": low,
         "other": str(other_base) if e == 1 else _power(other_base, str(e)),
     }
+
+
+@registers(exponential_equation_lead)
+def template_exponential_equation_lead(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """TODO: the card for 2025 November P1 1.1.4."""
+    """Substitute, factorise the non-monic trinomial, reject u ≤ 0, then each kept
+    u as a power of k: the fraction gives a negative x (2025 November P1 1.1.4)."""
+    k, a = params["base"], params["a_coef"]
+    frac = next(u for u in params["candidate_u"] if u.q != 1)
+    whole = next(u for u in params["candidate_u"] if u.q == 1)
+    first = rf"({a}u {'-' if frac > 0 else '+'} 1)"
+    if whole == 0:
+        factors = f"u{first}"
+    else:
+        second = rf"(u {'-' if whole > 0 else '+'} {abs(whole)})"
+        factors = first + second
+    steps = [
+        rf"\text{{Let }} u = {k}^{{x}}\ (u > 0):\quad {params['quadratic_latex']}",
+        rf"{factors} = 0",
+        rf"u = {_tex_rational(frac)} \text{{ or }} u = {whole}",
+    ]
+    rejected = sorted(params["rejected_u"])
+    if rejected:
+        rej = r",\ ".join(_tex_rational(u) for u in rejected)
+        steps.append(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)")
+    for u in sorted(params["valid_u"]):
+        x = sympy.log(u, k)
+        x = int(sympy.nsimplify(x))
+        power = rf"{k}^{{{x}}}"
+        steps.append(rf"{k}^x = {_tex_rational(u)} = {power} \Rightarrow x = {x}")
+    return ProblemCard(
+        instruction=r"Solve for $x$:",
+        display_math=params["equation_latex"],
+        worked_steps=steps if detail == "full" else steps[1:],
+    )
+
+
+def _tex_rational(v) -> str:
+    """A whole number as itself, a fraction as \\frac{p}{q} with its sign out front."""
+    v = sympy.Rational(v)
+    if v.q == 1:
+        return str(v.p)
+    sign = "-" if v < 0 else ""
+    return rf"{sign}\frac{{{abs(v.p)}}}{{{v.q}}}"

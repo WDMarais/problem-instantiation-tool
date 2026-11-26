@@ -27,6 +27,7 @@ from content.problems.independent_events import (
     independent_union,
 )
 from content.problems.line_gap_arrangement import line_gap_arrangement
+from content.problems.line_order_gap_arrangement import line_order_gap_arrangement
 from content.problems.outfit_counting import CATEGORIES, outfit_counting
 from content.problems.prob_mutually_exclusive import prob_mutually_exclusive
 from content.problems.probability_venn import (
@@ -39,6 +40,10 @@ from content.problems.tree_probability import (
     tree_draw_one_each,
     tree_total_probability,
 )
+from content.problems.tree_total_backwards import CONTEXTS as TREE_BACKWARDS_CONTEXTS
+from content.problems.tree_total_backwards import tree_total_backwards
+from content.problems.two_way_independent_cell import CONTEXTS as TW_CONTEXTS
+from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
 from render.geometry import GeometryFigure, Point, Segment, render_figure
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
@@ -255,6 +260,51 @@ def template_tree_total_probability(params: dict, detail: str = "full") -> Probl
             rf"q_1 = {sympy.latex(q1)},\quad q_2 = {sympy.latex(q2)}"
         ),
         worked_steps=full if detail == "full" else full[-2:],
+    )
+
+
+_TIMES = {2: "twice", 3: "three times", 4: "four times"}
+
+
+@registers(tree_total_backwards)
+def template_tree_total_backwards(params: dict, detail: str = "full") -> ProblemCard:
+    """2025 November P1 11.2: the total probability over a two-branch tree is
+    given; one conditional is t times the other. Let the smaller be x, sum the two
+    branch products to the total, solve for x, then scale to a count (see
+    ``content/problems/tree_total_backwards.py``)."""
+    p = params
+    c = TREE_BACKWARDS_CONTEXTS[p["context"]]
+    r, t, q, x, n = p["r"], p["t"], p["q"], p["x"], p["n_people"]
+    pct = int(r * 100)
+    ev = c["event"]
+    coef = r * t + 1 - r
+    tex = sympy.latex
+    full = [
+        rf"\text{{Let }} P(\text{{{ev}}} \mid \text{{{c['no']}}}) = x"
+        rf"\text{{, so }} P(\text{{{ev}}} \mid \text{{{c['yes']}}}) = {t}x",
+        rf"{tex(r)}({t}x) + {tex(1 - r)}x = {tex(q)}",
+        rf"{tex(r * t)}x + {tex(1 - r)}x = {tex(q)}",
+        rf"{tex(coef)}x = {tex(q)} \quad\Rightarrow\quad x = {tex(x)}",
+    ]
+    if p["day"] == "no":
+        full.append(rf"{tex(x)} \times {n} = {tex(p['count'])} \text{{ {c['units']}}}")
+    else:
+        full.append(
+            rf"{t} \times {tex(x)} \times {n} = {tex(p['count'])} "
+            rf"\text{{ {c['units']}}}"
+        )
+    day = c["yes"] if p["day"] == "yes" else c["no"]
+    return ProblemCard(
+        instruction=(
+            f"At {c['place']}, {n} people each buy either {c['either']}. The "
+            f"chance of {c['stage']} is {pct}%. The chance of a person {c['buy']} "
+            f"on {c['yes']} is {_TIMES[t]} the chance of the person {c['buy']} "
+            f"on {c['no']}. The probability of a person {c['buy']} on any given "
+            f"day is ${tex(q)}$. Calculate the number of {c['units']} that will "
+            f"be sold on {day}."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
     )
 
 
@@ -785,6 +835,113 @@ LINE_GAP_ARRANGEMENT_PARTS = (
 )
 
 
+_COUNT_WORDS = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten",
+)  # fmt: skip
+
+
+@registers(line_order_gap_arrangement)
+def template_line_order_gap_arrangement(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P1 11.3: n competitors finish
+    with no ties; a named pair adjacent in a set order, then m or more between
+    them (see ``content/problems/line_order_gap_arrangement.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"{p['n']} {p['noun']} compete in {p['contest']}, where there are no "
+            f"tied finishes. {p['first']} and {p['second']} are two of the "
+            f"{p['noun']}."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            LINE_ORDER_GAP_ARRANGEMENT_PARTS, line_order_gap_arrangement, p, detail
+        ),
+    )
+
+
+def _order_block(p: dict) -> PartText:
+    n, a, b = p["n"], p["first"], p["second"]
+    return PartText(
+        f"Calculate the number of different ways in which the {n} {p['noun']} can "
+        f"finish if {b} finishes immediately after {a}.",
+        [
+            rf"\text{{{a} then {b} as one unit, in that order: }} {n - 1} "
+            r"\text{ units}",
+            rf"{n - 1}! = {_grouped(p['block'])}",
+        ],
+    )
+
+
+def _order_rows(n: int, m: int, a: str, b: str) -> list[str]:
+    """Where B can finish for each place of A, a row each (the DBE memo's list);
+    a long list keeps its first two rows and its last."""
+    top = n - m - 1
+
+    def row(i: int) -> str:
+        lo, count = i + m + 1, n - m - i
+        where = (
+            rf"\text{{place }} {n}"
+            if lo == n
+            else rf"\text{{places }} {lo} \text{{ to }} {n}"
+        )
+        return rf"\text{{{a} {_ordinal(i)}: {b} in }} {where}: {count}"
+
+    if top == 1:
+        return []  # the next line says it: one place each
+    if top <= 4:
+        return [row(i) for i in range(1, top + 1)]
+    return [row(1), row(2), r"\vdots", row(top)]
+
+
+def _ordinal(i: int) -> str:
+    suffix = {1: "st", 2: "nd", 3: "rd"}.get(i if i < 20 else i % 10, "th")
+    return f"{i}{suffix}"
+
+
+def _order_sum(top: int) -> str:
+    if top <= 4:
+        return " + ".join(str(t) for t in range(top, 0, -1))
+    return rf"{top} + {top - 1} + \cdots + 1"
+
+
+def _order_at_least(p: dict) -> PartText:
+    n, m, a, b = p["n"], p["m"], p["first"], p["second"]
+    top, pos, rest = n - m - 1, p["positions"], n - 2
+    noun = p["noun"] if m > 1 else p["noun"][:-1]
+    sum_line = (
+        rf"\text{{places for the pair: }} {_order_sum(top)} = {pos}"
+        if top > 1
+        else rf"\text{{only {a} 1st and {b} {_ordinal(n)}: }} 1"
+    )
+    return PartText(
+        f"Calculate the probability that {_COUNT_WORDS[m]} or more {p['noun']} "
+        f"finish after {a} and before {b}."
+        if m > 1
+        else f"Calculate the probability that at least one {noun} finishes after "
+        f"{a} and before {b}.",
+        [
+            rf"\text{{{b} finishes at least }} {m + 1} \text{{ places after {a}}}",
+            *_order_rows(n, m, a, b),
+            sum_line,
+            rf"\text{{the other }} {rest} \text{{ finish in }} {rest}! "
+            r"\text{ ways}",
+            rf"n(E) = {pos} \times {rest}! = {_grouped(p['event'])}",
+            rf"P(E) = \dfrac{{{pos} \times {rest}!}}{{{n}!}} = "
+            rf"{_dfrac(p['p_at_least'])}",
+        ],
+    )
+
+
+LINE_ORDER_GAP_ARRANGEMENT_PARTS = (
+    PartSpec("block", _order_block, default_marks=2),
+    PartSpec("at_least", _order_at_least, default_marks=4),
+)
+
+
 @registers(conditional_tree)
 def template_conditional_tree(params: dict, detail: str = "full") -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P1 10.2: three percentages for a
@@ -1192,4 +1349,83 @@ CODE_SLOT_PARTS = (
     PartSpec("free", _cc_free, default_marks=2),
     PartSpec("restricted", _cc_restricted, default_marks=4),
     PartSpec("relaxed", _cc_relaxed, default_marks=2),
+)
+
+
+def _tw_frac(q) -> str:
+    return sympy.latex(q).replace(r"\frac", r"\dfrac")
+
+
+def _tw_table(p: dict) -> str:
+    ctx = TW_CONTEXTS[p["context"]]
+    (r1, r2), (c1, c2) = ctx["rows"], ctx["cols"]
+    return (
+        r"\begin{array}{|l|c|c|c|} \hline "
+        rf"& \text{{{c1}}} & \text{{{c2}}} & \text{{Total}} \\ \hline "
+        rf"\text{{{r1}}} & a & b & c \\ \hline "
+        rf"\text{{{r2}}} & {p['m1']} & {p['m2']} & f \\ \hline "
+        rf"\text{{Total}} & e & d & {p['total']} \\ \hline "
+        r"\end{array}"
+    )
+
+
+@registers(two_way_independent_cell)
+def template_two_way_independent_cell(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for a two-way table with independent events:
+    a missing total shown, then a probability (see
+    ``content/problems/two_way_independent_cell.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=TW_CONTEXTS[p["context"]]["stem"],
+        display_math=_tw_table(p),
+        worked_steps=[],
+        subparts=compose_parts(
+            TWO_WAY_INDEPENDENT_CELL_PARTS, two_way_independent_cell, p, detail
+        ),
+    )
+
+
+def _tw_show(p: dict) -> PartText:
+    ctx = TW_CONTEXTS[p["context"]]
+    row, col = ctx["rows"][1], ctx["cols"][0]
+    n, f, m1 = p["total"], p["row2"], p["m1"]
+    event = rf"P(\text{{{row} and {col}}})"
+    return PartText(
+        f'The events "{row}" and "{col}" are independent. Show that $e = {p["col1"]}$.',
+        [
+            rf"{event} = P(\text{{{row}}}) \times P(\text{{{col}}})",
+            rf"f = {m1} + {p['m2']} = {f}, \quad \dfrac{{{m1}}}{{{n}}} = "
+            rf"\dfrac{{{f}}}{{{n}}} \times \dfrac{{e}}{{{n}}}",
+            rf"e = \dfrac{{{m1} \times {n}}}{{{f}}} = {p['col1']}",
+        ],
+    )
+
+
+def _tw_joint(p: dict) -> PartText:
+    ctx = TW_CONTEXTS[p["context"]]
+    n, b = p["total"], p["b"]
+    answer = _tw_frac(p["p_answer"])
+    if p["p_answer"].q != n:  # it simplifies: show the count over N first
+        answer = rf"\dfrac{{{b}}}{{{n}}} = {answer}"
+    exact = (p["p_answer"] * 100).q == 1
+    approx = ("= " if exact else r"\approx ") + _numtex(
+        f"{_half_up(p['p_answer']):.2f}"
+    )
+    return PartText(
+        "A learner is chosen at random from everyone in the survey. Calculate the "
+        f"probability that the learner is {ctx['row_noun'][0]} and "
+        f"{ctx['col_noun'][1]}.",
+        [
+            rf"d = {n} - {p['col1']} = {p['d']}",
+            rf"b = {p['d']} - {p['m2']} = {b}",
+            rf"P = {answer} {approx}",
+        ],
+    )
+
+
+TWO_WAY_INDEPENDENT_CELL_PARTS = (
+    PartSpec("show", _tw_show, default_marks=3),
+    PartSpec("joint", _tw_joint, default_marks=3),
 )

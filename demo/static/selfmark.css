@@ -4,16 +4,16 @@
   margin-left: auto;
   align-self: center;
   font: 600 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #1a1a1a;
+  color: var(--ink, #1a1a1a);
   white-space: nowrap;
 }
 
 .sm-intro {
   margin: 0 0 4mm;
   padding: 3mm 4mm;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--ui-line, #cbd5e1);
   border-radius: 6px;
-  background: #f8fafc;
+  background: var(--ui-tint, #f8fafc);
   font: 10pt/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -29,21 +29,21 @@
 .sm-q {
   padding: 1px 7px;
   border-radius: 4px;
-  background: #1a1a1a;
-  color: #fff;
+  background: var(--ink, #1a1a1a);
+  color: var(--ink-on, #fff);
   font-variant-numeric: tabular-nums;
 }
 
 /* not all of its lines are marked yet */
 .sm-q.sm-open {
-  background: #fff;
-  color: #475569;
-  border: 1px dashed #94a3b8;
+  background: var(--sheet, #fff);
+  color: var(--ui-muted, #475569);
+  border: 1px dashed var(--ui-line-strong, #94a3b8);
 }
 
 .sm-left {
   align-self: center;
-  color: #64748b;
+  color: var(--ui-faint, #64748b);
   font-size: 9pt;
 }
 
@@ -53,29 +53,29 @@
   margin: 0 8px 2mm 0;
   padding: 4px 12px;
   border-radius: 4px;
-  background: #1a1a1a;
-  color: #fff;
+  background: var(--ink, #1a1a1a);
+  color: var(--ink-on, #fff);
   font-weight: 600;
   text-decoration: none;
 }
 
-.sm-redo:hover { background: #334155; }
+.sm-redo:hover { background: var(--ui-hover, #334155); }
 .sm-redo[hidden] { display: none; }
 
 /* the same, small, in the tab bar beside the running total */
 .sm-bar-redo {
   align-self: center;
   padding: 3px 10px;
-  border: 1px solid #1a1a1a;
+  border: 1px solid var(--ink, #1a1a1a);
   border-radius: 4px;
-  background: #1a1a1a;
-  color: #fff;
+  background: var(--ink, #1a1a1a);
+  color: var(--ink-on, #fff);
   font: 600 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
 
-.sm-bar-redo:hover { background: #334155; }
+.sm-bar-redo:hover { background: var(--ui-hover, #334155); }
 .sm-bar-redo[hidden] { display: none; }
 
 @media screen and (max-width: 560px) {
@@ -86,10 +86,10 @@
   font: inherit;
   font-size: 9pt;
   padding: 2px 10px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--ui-line, #cbd5e1);
   border-radius: 4px;
-  background: #fff;
-  color: #475569;
+  background: var(--sheet, #fff);
+  color: var(--ui-muted, #475569);
   cursor: pointer;
 }
 
@@ -102,26 +102,26 @@
   font: 9pt system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.sm-label { color: #64748b; margin-right: 2px; }
+.sm-label { color: var(--ui-faint, #64748b); margin-right: 2px; }
 
 .sm-pick button {
   min-width: 2.2em;
   padding: 3px 0;
   font: inherit;
   font-size: 10pt;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--ui-line, #cbd5e1);
   border-radius: 4px;
-  background: #fff;
-  color: #1a1a1a;
+  background: var(--sheet, #fff);
+  color: var(--ink, #1a1a1a);
   cursor: pointer;
 }
 
-.sm-pick button:hover { border-color: #64748b; }
+.sm-pick button:hover { border-color: var(--ui-faint, #64748b); }
 
 .sm-pick button[aria-pressed="true"] {
-  background: #1a1a1a;
-  border-color: #1a1a1a;
-  color: #fff;
+  background: var(--ink, #1a1a1a);
+  border-color: var(--ink, #1a1a1a);
+  color: var(--ink-on, #fff);
 }
 
 /* a marked line steps back, so the ones still to do stand out */

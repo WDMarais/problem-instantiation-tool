@@ -21,6 +21,7 @@ demo = [
     "uvicorn>=0.52.4",
 ]
 dev = [
+    "axe-playwright-python==0.1.8",
     "playwright>=1.63.0",
     "pytest>=9.0.3",
     "pytest-xdist>=3.8.0",

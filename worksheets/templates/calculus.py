@@ -30,16 +30,22 @@ from content.problems.cubic_inflection_tangent import (
 from content.problems.cubic_level_model import cubic_level_model
 from content.problems.cubic_level_model import model as level_model
 from content.problems.cubic_positive_gradient import RELATIONS, cubic_positive_gradient
+from content.problems.cubic_product_sign_line import cubic_product_sign_line
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_shared_analysis import model as shared_model
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.cubic_stationary_points import model as stationary_model
+from content.problems.cylinder_rolled_sheet import cylinder_rolled_sheet
 from content.problems.derivative_first_principles import derivative_first_principles
+from content.problems.derivative_first_principles_linear import (
+    derivative_first_principles_linear,
+)
 from content.problems.derivative_polynomial import derivative_polynomial
 from content.problems.derivative_rules import (
     derivative_rules,
     derivative_rules_rational_power,
 )
+from content.problems.derivative_split_quotient import derivative_split_quotient
 from content.problems.derivative_surd_product import derivative_surd_product
 from content.problems.motion_calculus import model as motion_model
 from content.problems.motion_calculus import motion_calculus
@@ -1561,4 +1567,274 @@ PARABOLA_INVERSE_PARTS = (
     PartSpec("first_principles", _parabola_inverse_first_principles, default_marks=5),
     PartSpec("restrict", _parabola_inverse_restrict, default_marks=1),
     PartSpec("inverse", _parabola_inverse_inverse, default_marks=3),
+)
+
+
+@registers(derivative_first_principles_linear)
+def template_derivative_first_principles_linear(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """The definition written out, the line substituted into it, the numerator
+    simplified to bh, then the limit of a constant (2025 November P1 8.1)."""
+    b, c = params["b"], params["c"]
+    lead = {1: "", -1: "-"}.get(b, str(b))
+    const = "" if c == 0 else (f" + {c}" if c > 0 else f" - {-c}")
+    fx = params["function_latex"].removeprefix("f(x) = ")
+    fxh = rf"{lead}(x + h){const}"
+    bh = f"{lead}h"
+    lim = r"\lim_{h \to 0}"
+    full = [
+        rf"f'(x) = {lim} \dfrac{{f(x+h) - f(x)}}{{h}}",
+        rf"f(x+h) = {fxh}",
+        rf"f'(x) = {lim} \dfrac{{{fxh} - ({fx})}}{{h}}",
+        rf"= {lim} \dfrac{{{bh}}}{{h}}",
+        rf"= {lim} ({b}) = {b}",
+    ]
+    return ProblemCard(
+        instruction=r"Determine $f'(x)$ from first principles.",
+        display_math=params["function_latex"],
+        worked_steps=full if detail == "full" else full[2:],
+    )
+
+
+@registers(derivative_split_quotient)
+def template_derivative_split_quotient(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Split over the denominator into powers of x, then the power rule term by
+    term (2025 November P1 8.2.2)."""
+    m = params["m"]
+    split = [(params["a"], params["p"] - m), (params["b"], params["q"] - m)]
+    rule = " + ".join(
+        "0" if e == 0 else rf"{_par(c)}({e})x^{{{e - 1}}}" for c, e in split
+    )
+    full = [
+        params["split_latex"],
+        rf"\dfrac{{dy}}{{dx}} = {rule}",  # the power rule, a term at a time
+        rf"= {params['derivative_latex']}",
+    ]
+    return ProblemCard(
+        instruction=r"Determine $\dfrac{dy}{dx}$.",
+        display_math=params["function_latex"],
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+def _cy_volume(s: int) -> str:
+    return rf"\dfrac{{{s}x^{{2}}}}{{4\pi}} - \dfrac{{x^{{3}}}}{{4\pi}}"
+
+
+@registers(cylinder_rolled_sheet)
+def template_cylinder_rolled_sheet(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for a sheet rolled into a cylinder: its volume
+    shown, then the x that maximises it (see
+    ``content/problems/cylinder_rolled_sheet.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and "
+            f"has a perimeter of {p['perimeter']} units. The two sides of length "
+            "$h$ are joined, rolling the sheet into a cylinder of height $h$ units "
+            "that is open at the top and the bottom."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CYLINDER_ROLLED_SHEET_PARTS, cylinder_rolled_sheet, p, detail
+        ),
+    )
+
+
+def _cy_volume_part(p: dict) -> PartText:
+    s = p["s"]
+    return PartText(
+        f"Show that the volume of the cylinder is $V = {_cy_volume(s)}$.",
+        [
+            rf"2x + 2h = {p['perimeter']}, \text{{ so }} h = {s} - x",
+            r"2\pi r = x, \text{ so } r = \dfrac{x}{2\pi}",
+            rf"V = \pi r^{{2}} h = \pi\left(\dfrac{{x}}{{2\pi}}\right)^{{2}}"
+            rf"({s} - x)",
+            rf"V = \dfrac{{\pi x^{{2}}}}{{4\pi^{{2}}}}({s} - x) = {_cy_volume(s)}",
+        ],
+    )
+
+
+def _cy_max_part(p: dict) -> PartText:
+    s, xm = p["s"], p["x_max"]
+    over = r"{4\pi}"
+    answer = sympy.latex(xm).replace(r"\frac", r"\dfrac")
+    if xm.q != 1:
+        answer += rf" = {_numtex(f'{float(xm):.2f}')}"
+    return PartText(
+        "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+        [
+            rf"V'(x) = \dfrac{{{2 * s}x}}{over} - \dfrac{{3x^{{2}}}}{over}",
+            rf"V'(x) = 0: \quad {2 * s}x - 3x^{{2}} = 0",
+            rf"x({2 * s} - 3x) = 0",
+            rf"x \neq 0, \text{{ so }} x = {answer}",
+        ],
+    )
+
+
+CYLINDER_ROLLED_SHEET_PARTS = (
+    PartSpec("volume", _cy_volume_part, default_marks=3),
+    PartSpec("max", _cy_max_part, default_marks=3),
+)
+
+
+# ── a cubic from its roots: f·f″ < 0 and a line of given gradient (compound) ─
+
+
+def _cp_f(p: dict) -> sympy.Expr:
+    return (_X - p["r1"]) * (_X - p["r2"]) * (_X - p["r3"])
+
+
+def _cp_f_tex(p: dict) -> str:
+    return rf"f(x) = {sympy.latex(sympy.expand(_cp_f(p)))}"
+
+
+def _cp_ineq(s: sympy.Set) -> str:
+    """``_ineq`` with the bounds as LaTeX fractions, as the memo writes them."""
+    if isinstance(s, sympy.Union):
+        return r" \text{ or } ".join(_cp_ineq(part) for part in s.args)
+    lo, hi = sympy.latex(s.inf), sympy.latex(s.sup)
+    if s.inf == -sympy.oo:
+        return rf"x < {hi}"
+    if s.sup == sympy.oo:
+        return rf"x > {lo}"
+    return rf"{lo} < x < {hi}"
+
+
+def _cp_scene(p: dict) -> CartesianScene:
+    """f with A, B, C on the x-axis and its turning points D and E, labelled
+    without coordinates."""
+    f = sympy.lambdify(_X, _cp_f(p))
+    x_lo, x_hi = p["r1"] - 1.0, p["r3"] + 1.0
+    y_top, y_bot = float(f(float(p["d_x"]))), float(f(float(p["e_x"])))
+    pad = 0.15 * (y_top - y_bot)
+    y_lo, y_hi = y_bot - pad, y_top + pad
+
+    def _xs(i: int) -> float:
+        return x_lo + (x_hi - x_lo) * i / 240
+
+    curve = tuple(
+        (_xs(i), float(f(_xs(i))))
+        for i in range(241)
+        if y_lo - pad <= f(_xs(i)) <= y_hi + pad
+    )
+    return CartesianScene(
+        x_min=x_lo - 0.5,
+        x_max=x_hi + 0.25 * (x_hi - x_lo),
+        y_min=y_lo,
+        y_max=y_hi,
+        items=(
+            Polyline(points=curve),
+            ScenePoint(float(p["r1"]), 0.0, label="A"),
+            ScenePoint(float(p["r2"]), 0.0, label="B"),
+            ScenePoint(float(p["r3"]), 0.0, label="C"),
+            ScenePoint(float(p["d_x"]), y_top, label="D"),
+            ScenePoint(float(p["e_x"]), y_bot, label="E"),
+        ),
+    )
+
+
+@registers(cubic_product_sign_line)
+def template_cubic_product_sign_line(params: dict, detail: str = "full") -> ProblemCard:
+    """Compound (shared-stem) card for the P1 cubic drawn with its three
+    x-intercepts and two turning points (see
+    ``content/problems/cubic_product_sign_line.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            r"The graph of $f$ is drawn below. $A$, $B$ and $C$ are the "
+            r"$x$-intercepts of $f$, and $D$ and $E$ are its turning points."
+        ),
+        display_math=_cp_f_tex(p),
+        worked_steps=[],
+        graph_svg=render_scene(_cp_scene(p)),
+        subparts=compose_parts(
+            CUBIC_PRODUCT_SIGN_LINE_PARTS, cubic_product_sign_line, p, detail
+        ),
+    )
+
+
+def _cp_turning_point(p: dict) -> PartText:
+    fp = sympy.diff(sympy.expand(_cp_f(p)), _X)
+    return PartText(
+        r"Determine the coordinates of $E$.",
+        [
+            rf"f'(x) = {sympy.latex(fp)} = 0",
+            rf"{sympy.latex(sympy.factor(fp))} = 0",
+            rf"x = {sympy.latex(p['d_x'])} \text{{ or }} x = {p['e_x']}",
+            rf"E \text{{ is the minimum, to the right: }} x = {p['e_x']}",
+            rf"f({p['e_x']}) = {p['e_y']}",
+            rf"E({p['e_x']};\ {p['e_y']})",
+        ],
+    )
+
+
+def _cp_concave(p: dict) -> PartText:
+    fpp = sympy.expand(sympy.diff(sympy.expand(_cp_f(p)), _X, 2))
+    return PartText(
+        r"Determine the values of $x$ for which $f$ is concave down.",
+        [
+            rf"f''(x) = {sympy.latex(fpp)} < 0",
+            rf"6x < {-2 * p['b']}",
+            rf"x < {sympy.latex(p['inflection'])}",
+        ],
+    )
+
+
+def _cp_product(p: dict) -> PartText:
+    r1, r2, r3 = p["r1"], p["r2"], p["r3"]
+    rest = sympy.expand((_X - r1) * (_X - r3))
+    inflection = p["inflection"]
+    return PartText(
+        rf"$B({r2};\ 0)$. Determine the values of $x$ for which "
+        r"$f(x) \cdot f''(x) < 0$.",
+        [
+            rf"f(x) = (x {_signed(-r2)})({sympy.latex(rest)})",
+            rf"= (x {_signed(-r1)})(x {_signed(-r2)})(x {_signed(-r3)})",
+            rf"A({r1};\ 0),\quad C({r3};\ 0)",
+            rf"f(x) > 0:\ {r1} < x < {r2} \text{{ or }} x > {r3};\quad "
+            rf"f(x) < 0:\ x < {r1} \text{{ or }} {r2} < x < {r3}",
+            rf"f''(x) < 0:\ x < {sympy.latex(inflection)};\quad "
+            rf"f''(x) > 0:\ x > {sympy.latex(inflection)}",
+            rf"\text{{opposite signs: }} {{{_cp_ineq(p['product'])}}}",
+        ],
+    )
+
+
+def _cp_line(p: dict) -> PartText:
+    m = p["m"]
+    fp = sympy.diff(sympy.expand(_cp_f(p)), _X)
+    lo, hi = p["contact_low"], p["contact_high"]
+    f = _cp_f(p)
+    rows = []
+    for x0, t in ((lo, p["t_high"]), (hi, p["t_low"])):
+        x_tex, y = sympy.latex(x0), sympy.expand(f.subs(_X, x0))
+        rows.append(
+            rf"x = {x_tex}:\ y = {sympy.latex(y)},\quad "
+            rf"t = {sympy.latex(y)} - ({m})\left({x_tex}\right) = {sympy.latex(t)}"
+        )
+    return PartText(
+        rf"For which values of $t$ will the line $y = {m}x + t$ intersect $f$ at "
+        "three distinct points?",
+        [
+            rf"\text{{the tangents to }} f \text{{ with gradient }} {{{m}}}:\quad "
+            rf"f'(x) = {m}",
+            rf"{sympy.latex(fp - m)} = 0",
+            rf"{sympy.latex(sympy.factor(fp - m))} = 0",
+            rf"x = {sympy.latex(lo)} \text{{ or }} x = {sympy.latex(hi)}",
+            *rows,
+            rf"{sympy.latex(p['t_low'])} < t < {sympy.latex(p['t_high'])}",
+        ],
+    )
+
+
+CUBIC_PRODUCT_SIGN_LINE_PARTS = (
+    PartSpec("turning_point", _cp_turning_point, default_marks=4),
+    PartSpec("concave", _cp_concave, default_marks=3),
+    PartSpec("product", _cp_product, default_marks=4),
+    PartSpec("line", _cp_line, default_marks=6),
 )

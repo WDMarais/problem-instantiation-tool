@@ -26,6 +26,7 @@ from content.problems.ap_trig_general_solution import ap_trig_general_solution
 
 # Generators under trust gate. Imported here so the sweep test has a registry to drive.
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
+from content.problems.arith_sigma_lower_limit import arith_sigma_lower_limit
 from content.problems.arithmetic_sequence import (
     find_missing as arith_seq_find_missing,
 )
@@ -60,6 +61,7 @@ from content.problems.cubic_graph_positive_roots import cubic_graph_positive_roo
 from content.problems.cubic_inflection_tangent import cubic_inflection_tangent
 from content.problems.cubic_level_model import cubic_level_model
 from content.problems.cubic_positive_gradient import cubic_positive_gradient
+from content.problems.cubic_product_sign_line import cubic_product_sign_line
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_stationary_points import cubic_stationary_points
 from content.problems.cumulative_skew_missing import cumulative_skew_missing
@@ -74,6 +76,11 @@ from content.problems.cyclic_quad_perpendicular_chord import (
 from content.problems.cyclic_quad_tangent_proportion import (
     cyclic_quad_tangent_proportion,
 )
+from content.problems.cylinder_rolled_sheet import cylinder_rolled_sheet
+from content.problems.derivative_first_principles_linear import (
+    derivative_first_principles_linear,
+)
+from content.problems.derivative_split_quotient import derivative_split_quotient
 from content.problems.diameter_chord_proportion import diameter_chord_proportion
 from content.problems.diameter_tangent_angles import diameter_tangent_angles
 from content.problems.discriminant_nature import discriminant_nature
@@ -85,6 +92,7 @@ from content.problems.exponential_equation import (
     exponential_equation,
     exponential_equation_split,
 )
+from content.problems.exponential_equation_lead import exponential_equation_lead
 from content.problems.exponential_equation_two_unknowns import (
     exponential_equation_two_unknowns,
 )
@@ -92,6 +100,7 @@ from content.problems.exponential_inverse import exponential_inverse
 from content.problems.exponential_point_image import exponential_point_image
 from content.problems.factorised_roots import factorised_roots
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.geo_series_in_t import geo_series_in_t
 from content.problems.geo_sigma_upper_limit import geo_sigma_upper_limit
 from content.problems.geometric_sequence import (
     find_missing as geo_seq_find_missing,
@@ -109,6 +118,7 @@ from content.problems.home_loan_term_total import home_loan_term_total
 from content.problems.hyperbola_and_line import LIMIT as _HL_LIMIT
 from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
+from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_meetings
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.isosceles_cyclic_two_tangents import (
     NUMBERED as ISOSCELES_TANGENTS_NUMBERED,
@@ -119,6 +129,7 @@ from content.problems.isosceles_cyclic_two_tangents import (
 from content.problems.isosceles_cyclic_two_tangents import isosceles_cyclic_two_tangents
 from content.problems.line_equation import line_equation
 from content.problems.line_gap_arrangement import line_gap_arrangement
+from content.problems.line_order_gap_arrangement import line_order_gap_arrangement
 from content.problems.linear_equation import problem as linear_add_pos
 from content.problems.linear_equations import (
     linear_double_inequality,
@@ -128,14 +139,18 @@ from content.problems.linear_equations import (
     simultaneous_2x2,
 )
 from content.problems.linked_series_first_term import linked_series_first_term
+from content.problems.loan_deferred_final_payment import loan_deferred_final_payment
 from content.problems.loan_extra_payment import loan_extra_payment
+from content.problems.log_inverse_shifted_range import log_inverse_shifted_range
 from content.problems.monic_factorise import problem as monic_factorise
 from content.problems.monthly_growth_rate import monthly_growth_rate
 from content.problems.motion_calculus import motion_calculus
+from content.problems.nested_radical_equation import nested_radical_equation
 from content.problems.nonlinear_simultaneous import (
     nonlinear_simultaneous,
     nonlinear_simultaneous_conic,
 )
+from content.problems.nonlinear_simultaneous_words import nonlinear_simultaneous_words
 from content.problems.ogive_reading import ogive_reading
 from content.problems.optimisation_solve import optimisation_solve
 from content.problems.parabola_and_exponential import DT_LIMIT as _PE_DT_LIMIT
@@ -143,6 +158,7 @@ from content.problems.parabola_and_exponential import LIMIT as _PE_LIMIT
 from content.problems.parabola_and_exponential import parabola_and_exponential
 from content.problems.parabola_and_line import LIMIT as _PL_LIMIT
 from content.problems.parabola_and_line import parabola_and_line
+from content.problems.parabola_at_hyperbola_centre import parabola_at_hyperbola_centre
 from content.problems.parabola_hyperbola import C_LIMIT as _PH_C_LIMIT
 from content.problems.parabola_hyperbola import Q_LIMIT as _PH_Q_LIMIT
 from content.problems.parabola_hyperbola import parabola_hyperbola
@@ -159,6 +175,7 @@ from content.problems.probability_venn import (
     prob_venn_intersection,
 )
 from content.problems.puppet_stage import puppet_stage
+from content.problems.quad_pattern_context_max import quad_pattern_context_max
 from content.problems.quad_pattern_from_differences import quad_pattern_from_differences
 from content.problems.quad_pattern_in_x import quad_pattern_in_x
 from content.problems.quad_pattern_show import quad_pattern_show
@@ -192,9 +209,11 @@ from content.problems.telescoping_product import telescoping_product
 from content.problems.three_event_venn import three_event_venn
 from content.problems.touching_circles_similar import touching_circles_similar
 from content.problems.touching_circles_tangent import touching_circles_tangent
+from content.problems.tree_total_backwards import tree_total_backwards
 from content.problems.trig import trig_special_angles
 from content.problems.trig_graph_properties import trig_graph_solve
 from content.problems.trig_half_angle_show import trig_half_angle_show
+from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
 from problem_instantiation_tool.schemas import ProblemInstance
 
@@ -1526,6 +1545,92 @@ def optimisation_solve_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(cylinder_rolled_sheet)
+def cylinder_rolled_sheet_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: an x-by-h sheet (x > h) of perimeter P rolled, its h sides
+    joined, into an open cylinder of height h; shown V(x), asked the x of the
+    greatest volume. Worked here from the geometry, not the draw: the cylinder's
+    volume from r = x/(2π) and h = P/2 − x, every stationary point of it on the
+    sheet's domain (0 < x < P/2), the greatest one tested by V″ < 0. In scope when
+    P is a positive whole number, the printed V is that volume, there is exactly
+    one maximum, it keeps x > h, and the stored derivative and x are the ones found
+    here."""
+    p = instance.params
+    perimeter = p["perimeter"]
+    if not (isinstance(perimeter, int) and perimeter > 0):
+        return [f"perimeter {perimeter!r} is not a positive whole number"]
+    x = sympy.Symbol("x", positive=True)
+    r, h = x / (2 * sympy.pi), sympy.Rational(perimeter, 2) - x
+    volume = sympy.pi * r**2 * h
+    out = []
+
+    def in_x(expr):  # the stored expression in this x, whatever its assumptions
+        return expr.subs({v: x for v in expr.free_symbols})
+
+    shown = in_x(p["volume"])
+    if sympy.simplify(shown - volume) != 0:
+        out.append(f"the printed V {p['volume']} is not the cylinder's volume")
+    dv = sympy.diff(volume, x)
+    stationary = [t for t in sympy.solve(dv, x) if 0 < t < sympy.Rational(perimeter, 2)]
+    maxima = [t for t in stationary if sympy.diff(volume, x, 2).subs(x, t) < 0]
+    if len(maxima) != 1:
+        return [*out, f"{len(maxima)} maxima on the sheet's domain, not one"]
+    best = maxima[0]
+    if not best > h.subs(x, best):
+        out.append(f"at x = {best} the sheet has x ≤ h")
+    if best != p["x_max"]:
+        out.append(f"stored x_max {p['x_max']}, expected {best}")
+    if sympy.simplify(in_x(p["derivative"]) - dv) != 0:
+        out.append(f"stored derivative {p['derivative']}, expected {dv}")
+    return out
+
+
+@in_scope_of(derivative_first_principles_linear)
+def derivative_first_principles_linear_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a line f(x) = bx + c, asked for f′(x) from first principles. In
+    scope when f is a genuine line (b ≠ 0: a constant function makes the
+    difference quotient 0/h, a different ask) and the graded numerator and
+    derivative are what the definition gives — the limit taken fresh with sympy
+    from the printed coefficients, not read from the draw."""
+    p = instance.params
+    b, c = p["b"], p["c"]
+    reasons: list[str] = []
+    if b == 0:
+        reasons.append("b = 0: f is constant, not a line")
+        return reasons
+    x, h = sympy.symbols("x h")
+    f = sympy.Lambda(x, b * x + c)
+    numerator = sympy.expand(f(x + h) - f(x))
+    if sympy.simplify(numerator - p["difference"]) != 0:
+        reasons.append(f"f(x+h) − f(x) = {numerator}, stored {p['difference']}")
+    limit = sympy.limit(numerator / h, h, 0)
+    if sympy.simplify(limit - p["derivative"]) != 0:
+        reasons.append(f"the limit is {limit}, stored {p['derivative']}")
+    return reasons
+
+
+@in_scope_of(derivative_split_quotient)
+def derivative_split_quotient_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: y = (a·x^p + b·x^q)/x^m, asked for dy/dx. In scope when the
+    numerator has two distinct nonzero terms (else there is nothing to split) over
+    a genuine power of x (m ≥ 1), and the stored derivative is the quotient's
+    derivative — differentiated fresh, as a quotient, with sympy."""
+    p = instance.params
+    a, b, m = p["a"], p["b"], p["m"]
+    reasons: list[str] = []
+    if a == 0 or b == 0 or p["p"] == p["q"]:
+        reasons.append("the numerator is a single term: nothing to split")
+    if m < 1:
+        reasons.append(f"m = {m}: the denominator is not a power of x")
+    if reasons:
+        return reasons
+    x = sympy.Symbol("x")
+    y = (a * x ** p["p"] + b * x ** p["q"]) / x**m
+    if sympy.simplify(sympy.diff(y, x) - p["derivative"]) != 0:
+        reasons.append(f"dy/dx is {sympy.diff(y, x)}, stored {p['derivative']}")
+    return reasons
+
+
 @in_scope_of(cubic_shared_analysis)
 def cubic_shared_analysis_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: f(x) = (x − p)(x − k)² with a single root p and a repeated root k,
@@ -2050,6 +2155,41 @@ def surd_equation_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(nested_radical_equation)
+def nested_radical_equation_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: √(a√(1/x) + q) = 1/√x, to solve. Worked here from the printed
+    a and q, not the draw: put u = √(1/x) > 0, so √(au + q) = u; squaring gives
+    u² − au − q = 0, and each root is kept only when it is positive and
+    √(au + q) = u holds exactly. In scope when a and q are whole numbers at least
+    1, exactly one root survives (the equation has one solution), the squared
+    equation has a second root to reject, and the stored x and rejected x are
+    1/u² for the kept and the rejected root."""
+    p = instance.params
+    a, q = p["a"], p["q"]
+    if not (isinstance(a, int) and isinstance(q, int) and a >= 1 and q >= 1):
+        return [f"a = {a!r}, q = {q!r}: want whole numbers, each at least 1"]
+    u = sympy.Symbol("u")
+    roots = sympy.solve(u**2 - a * u - q, u)
+    kept = [
+        t for t in roots if t > 0 and sympy.simplify(sympy.sqrt(a * t + q) - t) == 0
+    ]
+    other = [t for t in roots if t not in kept]
+    out = []
+    if len(kept) != 1:
+        return [f"{len(kept)} solutions survive, not one"]
+    if len(other) != 1:
+        out.append("the squared equation leaves no root to reject")
+    elif not other[0].is_rational:
+        out.append(f"the rejected root {other[0]} is not rational")
+    if not kept[0].is_integer:
+        out.append(f"√(1/x) = {kept[0]} is not whole, so x is not 1/n²")
+    if 1 / kept[0] ** 2 != p["x"]:
+        out.append(f"stored x {p['x']}, expected {1 / kept[0] ** 2}")
+    if other and 1 / other[0] ** 2 != p["rejected"]:
+        out.append(f"stored rejected {p['rejected']}, expected {1 / other[0] ** 2}")
+    return out
+
+
 @in_scope_of(nonlinear_simultaneous)
 def nonlinear_simultaneous_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: y=mx+k and y=x²+px+q. Equate to x²+(p−m)x+(q−k)=0, re-solve for the
@@ -2151,6 +2291,78 @@ def nonlinear_simultaneous_conic_in_scope(instance: ProblemInstance) -> list[str
     return reasons
 
 
+_NLS_WORDS_FIRST = re.compile(
+    r"^\$x\$ is (?:the sum of (\d+) and \$y\$|(\d+) (more|less) than \$y\$), and "
+)
+_NLS_WORDS_SECOND = re.compile(
+    r"(two|three|four|five|six) times the product of \$x\$ and \$y\$ is "
+    r"(?:equal to|(\d+) (more|less) than) the square of \$([xy])\$$"
+)
+_NLS_WORDS_N = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+_NLS_WORDS_MAX_Y = 8
+
+
+@in_scope_of(nonlinear_simultaneous_words)
+def nonlinear_simultaneous_words_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: two sentences — x is k more (less) than y; n times xy is d more
+    (less) than the square of x or of y. Read k, n, d and the squared variable back
+    out of the printed words, substitute x = y + k, collect the quadratic in y by
+    hand-expanded coefficients, solve it by its discriminant in exact integers, and
+    cross-check the stored y-values and (x, y) pairs.
+
+    Independent of the generator, which draws one root and backs out the other."""
+    p = instance.params
+    text = p["statement"]
+    reasons: list[str] = []
+    first = _NLS_WORDS_FIRST.match(text)
+    second = _NLS_WORDS_SECOND.search(text)
+    if not first or not second:
+        return [f"statement does not read as the two sentences: {text!r}"]
+    if first.group(1):
+        k = int(first.group(1))
+    else:
+        k = int(first.group(2)) * (1 if first.group(3) == "more" else -1)
+    n = _NLS_WORDS_N[second.group(1)]
+    d = (
+        int(second.group(2)) * (1 if second.group(3) == "more" else -1)
+        if (second.group(2))
+        else 0
+    )
+    square = second.group(4)
+    if k == 0:
+        reasons.append("x = y: the line is the identity, not a translation")
+
+    # n·y(y + k) = S² + d with S = y + k or y, collected to qa·y² + qb·y + qc = 0.
+    qa = n - 1
+    if square == "x":
+        qb, qc = n * k - 2 * k, -(k * k + d)
+    else:
+        qb, qc = n * k, -d
+    if qa == 0:
+        reasons.append("n = 1: the y² terms cancel, a linear equation")
+        return reasons
+    disc = qb * qb - 4 * qa * qc
+    if disc <= 0:
+        reasons.append(f"discriminant {disc} ≤ 0: fewer than two pairs")
+        return reasons
+    root = math.isqrt(disc)
+    if root * root != disc:
+        reasons.append(f"discriminant {disc} is not a perfect square: surd pairs")
+        return reasons
+    ys = frozenset(sympy.Rational(-qb + sg * root, 2 * qa) for sg in (1, -1))
+    if not any(v.q == 1 for v in ys):
+        reasons.append(f"no integer y in {set(ys)}: the quadratic will not factorise")
+    for v in ys:
+        if abs(v) > _NLS_WORDS_MAX_Y:
+            reasons.append(f"y = {v} exceeds band {_NLS_WORDS_MAX_Y}")
+    pairs = frozenset((v + k, v) for v in ys)
+    if ys != p["y_values"]:
+        reasons.append(f"stored y-values {set(p['y_values'])} ≠ {set(ys)}")
+    if pairs != p["solution_pairs"]:
+        reasons.append(f"stored pairs {set(p['solution_pairs'])} ≠ {set(pairs)}")
+    return reasons
+
+
 # ── exponents & surds family (ladder 10) ─────────────────────────────────────────
 #
 # Of the three archetypes only exponential_equation carries F1 surface. The two
@@ -2206,6 +2418,44 @@ def exponential_equation_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"stored valid {set(p['valid_u'])} ≠ {set(valid)}")
     if frozenset(x_roots) != p["x_roots"]:
         reasons.append(f"stored x-roots {set(p['x_roots'])} ≠ {x_roots}")
+    return reasons
+
+
+@in_scope_of(exponential_equation_lead)
+def exponential_equation_lead_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a·k^(2x) + b·k^x + c = 0 with a ≠ 1. Re-solve a·u² + b·u + c = 0
+    from the shown coefficients with sympy; it must have two distinct rational
+    roots (factorisable), at least one positive (else no solution), and every
+    positive one an integer power of k (x = log_k u an integer, negative or
+    not). Cross-check the stored candidate / valid / x-root sets."""
+    p = instance.params
+    k, a, b, c = p["base"], p["a_coef"], p["b_coef"], p["c_coef"]
+    reasons: list[str] = []
+    if a in (0, 1):
+        reasons.append(f"a = {a}: not the non-monic equation this item asks")
+    u = sympy.Symbol("u")
+    roots = sympy.solve(a * u**2 + b * u + c, u)
+    if len(set(roots)) != 2 or not all(r.is_rational for r in roots):
+        reasons.append(f"a·u² + b·u + c has roots {roots}: not two distinct rationals")
+        return reasons
+    cands = frozenset(roots)
+    valid = frozenset(r for r in cands if r > 0)
+    if not valid:
+        reasons.append("no candidate u is positive: k^x > 0 leaves no solution")
+    x_roots = set()
+    for r in valid:
+        x = sympy.nsimplify(sympy.log(r, k))
+        if not x.is_integer:
+            reasons.append(f"u = {r} is not an integer power of {k}")
+        else:
+            x_roots.add(int(x))
+    for key, mine in (
+        ("candidate_u", cands),
+        ("valid_u", valid),
+        ("x_roots", frozenset(x_roots)),
+    ):
+        if mine != p[key]:
+            reasons.append(f"stored {key} {set(p[key])} ≠ {set(mine)}")
     return reasons
 
 
@@ -2335,6 +2585,49 @@ def exponential_inverse_in_scope(instance: ProblemInstance) -> list[str]:
             reasons.append(
                 f"p^ax = {power} is not a perfect {k}-th power: p is not {kind}"
             )
+    return reasons
+
+
+@in_scope_of(log_inverse_shifted_range)
+def log_inverse_shifted_range_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: f(x) = log_{1/n} x with (P ; t) on it, and h, f⁻¹ moved d units
+    right, read for x > x_from. The tutee finds t, A, f⁻¹ and its asymptote,
+    sketches f⁻¹, and gives h's y-values there. In scope when the base is a unit
+    fraction 1/n (n ≥ 2, so f falls as drawn), P > 1 is a whole power of n (t is a
+    whole number below 0, and the point sits right of A as drawn), and h's bound
+    h(x_from) is a whole number; and every stored answer matches. Checked
+    independently of the generator: t by repeated division, f⁻¹ by composing it
+    with f at sample points, h's bound by evaluating h.
+    """
+    p = instance.params
+    n, big_p, d, x_from = p["n"], p["P"], p["d"], p["x_from"]
+    reasons: list[str] = []
+    if n < 2:
+        reasons.append(f"the base 1/{n} is not a unit fraction below 1")
+        return reasons
+    k, rest = 0, big_p
+    while rest > 1 and rest % n == 0:
+        rest, k = rest // n, k + 1
+    if rest != 1 or k == 0:
+        reasons.append(f"P = {big_p} is not a whole power of {n} above 1")
+    elif p["t"] != -k:
+        reasons.append(f"stored t {p['t']} is not log_(1/{n}) {big_p} = {-k}")
+    if tuple(p["A"]) != (1, 0):
+        reasons.append(f"stored A {p['A']} is not (1 ; 0)")
+    x = sympy.Symbol("x")
+    inverse = p["inverse"]
+    base = sympy.Rational(1, n)
+    for v in (-2, 0, 1, 3):  # f(f⁻¹(v)) = v
+        if sympy.simplify(sympy.log(inverse.subs(x, v), base) - v) != 0:
+            reasons.append(f"stored inverse {inverse} is not f⁻¹ at x = {v}")
+            break
+    if p["asymptote"] != 0:
+        reasons.append(f"stored asymptote y = {p['asymptote']} is not y = 0")
+    bound = base ** (x_from - d)  # h(x_from); h falls, so it is the sup
+    if not bound.is_Integer:
+        reasons.append(f"h({x_from}) = {bound} is not whole")
+    elif p["shifted_range"] != sympy.Interval.open(0, bound):
+        reasons.append(f"stored shifted_range {p['shifted_range']} is not (0; {bound})")
     return reasons
 
 
@@ -2479,6 +2772,48 @@ def hyperbola_and_line_in_scope(instance: ProblemInstance) -> list[str]:
     d = sympy.Rational(hi - lo, 2)
     if lo + d != xa or abs(m) * d * d / 2 != p["area"]:
         reasons.append(f"k = {lo}, {hi} do not give area {p['area']} about A")
+    return reasons
+
+
+@in_scope_of(hyperbola_from_line_meetings)
+def hyperbola_from_line_meetings_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: g(x) = x + c through the foot of f's vertical asymptote, g meeting
+    y = q at x = h and f at x = x_f and on the y-axis. The tutee finds a, p, q, then
+    the translation of g onto the axis of symmetry that cuts f. In scope when the
+    four conditions fix one f with a ≠ 0 and p ≠ 0, f and g meet nowhere else, g is
+    not already that axis (q ≠ 0) and the gradient-1 axis cuts f twice — solved
+    here by sympy.solve on the conditions as printed, independently of the
+    generator."""
+    g = instance.params
+    h, x_f = g["h"], g["x_f"]
+    a, p, q, c, x = sympy.symbols("a p q c x")
+    f = a / (x + p) + q
+    line = x + c
+    conds = [
+        sympy.Eq(p, c),  # g's x-intercept −c is on x = −p
+        sympy.Eq(line.subs(x, h), q),
+        sympy.Eq(f.subs(x, 0), line.subs(x, 0)),
+        sympy.Eq(f.subs(x, x_f), line.subs(x, x_f)),
+    ]
+    sols = [
+        s for s in sympy.solve(conds, [a, p, q, c], dict=True)
+        if s[a] != 0 and s[p] != 0
+    ]  # fmt: skip
+    if len(sols) != 1:
+        return [f"h = {h}, x_f = {x_f} fix {len(sols)} hyperbolas, not one"]
+    (s,) = sols
+    reasons = []
+    meet = sympy.solve(sympy.Eq(f.subs(s), line.subs(s)), x)
+    if set(meet) != {0, x_f}:
+        reasons.append(f"f and g meet at x = {meet}, not only 0 and {x_f}")
+    if s[q] == 0:
+        reasons.append("q = 0: g is already the axis of symmetry")
+    cuts = sympy.solve(sympy.Eq(x + s[p] + s[q], f.subs(s)), x)
+    if len([r for r in cuts if r.is_real]) != 2:
+        reasons.append(f"a = {s[a]}: the gradient-1 axis does not cut f twice")
+    for key in ("a", "p", "q", "c"):
+        if g[key] != s[sympy.Symbol(key)]:
+            reasons.append(f"stored {key} = {g[key]} ≠ {s[sympy.Symbol(key)]}")
     return reasons
 
 
@@ -3802,6 +4137,110 @@ def linked_series_first_term_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(geo_series_in_t)
+def geo_series_in_t_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: (t + u₁) + (t + u₂) + (t + u₃) + … as an infinite geometric series,
+    a value of t to show, and n. The tutee shows t, finds r and Tₙ as a single
+    power b^x, then S∞. In scope when exactly one t makes the terms geometric and
+    it is the printed one, the ratio has a sum to infinity, the first three terms
+    are whole, and Tₙ is positive (else no b^x with b > 0 writes it) — checked
+    independently of the generator, by multiplying out Tₙ term by term."""
+    p = instance.params
+    t = sympy.Symbol("t")
+    u1, u2, u3 = p["u"]
+    roots = sympy.solve(sympy.Eq((t + u2) ** 2, (t + u1) * (t + u3)), t)
+    if roots != [p["t"]]:
+        return [f"t = {roots} make the terms geometric, not only {p['t']}"]
+    first, second = p["t"] + u1, p["t"] + u2
+    if first == 0:
+        return ["the first term is 0: no ratio"]
+    r = sympy.Rational(second, first)
+    reasons: list[str] = []
+    if not 0 < abs(r) < 1:
+        reasons.append(f"r = {r} has no sum to infinity")
+    term = sympy.Integer(first)
+    for _ in range(p["n"] - 1):
+        term *= r
+    if term <= 0:
+        reasons.append(f"T_{p['n']} = {term} is not b^x for any b > 0")
+    for key, want in (("r", r), ("term", term), ("s_inf", first / (1 - r))):
+        if p[key] != want:
+            reasons.append(f"stored {key} = {p[key]} ≠ {want}")
+    return reasons
+
+
+@in_scope_of(arith_sigma_lower_limit)
+def arith_sigma_lower_limit_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: Σ_{p=k}^{N} (αp + β) = S, and two term numbers i < j. The tutee
+    writes T_j − T_i, then n, the last term and k from Sₙ. In scope when exactly
+    one whole lower limit gives S (the quadratic's other root is not whole) and
+    the series from it has a j-th term — checked independently of the generator,
+    by adding terms down from N one at a time."""
+    p = instance.params
+    alpha, beta, upper, total = p["alpha"], p["beta"], p["upper"], p["S"]
+    hits, running = [], 0
+    for low in range(upper, upper - 5000, -1):
+        running += alpha * low + beta
+        if running == total:
+            hits.append(low)
+    if len(hits) != 1:
+        return [f"lower limits {hits} give {total}, not one"]
+    (k,) = hits
+    terms = [alpha * q + beta for q in range(k, upper + 1)]
+    reasons: list[str] = []
+    if p["j"] > len(terms):
+        reasons.append(f"the series has {len(terms)} terms, no T_{p['j']}")
+    else:
+        diff = terms[p["j"] - 1] - terms[p["i"] - 1]
+        if p["diff"] != diff:
+            reasons.append(f"stored diff = {p['diff']} ≠ {diff}")
+    if p["k"] != k:
+        reasons.append(f"stored k = {p['k']} ≠ {k}")
+    if p["last"] != terms[-1]:
+        reasons.append(f"stored last = {p['last']} ≠ {terms[-1]}")
+    return reasons
+
+
+@in_scope_of(quad_pattern_context_max)
+def quad_pattern_context_max_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the first three values of a quantity said to form a quadratic
+    pattern, a step p, and Tₙ to show. The tutee carries the differences on to p,
+    shows Tₙ, finds the maximum and when the i-th value comes round again. In
+    scope when the three values fit the printed Tₙ, the pattern has a maximum
+    (a < 0) reached at a whole step after the table, the first value is positive
+    (a depth or a count), p lies past the table and the i-th value recurs —
+    checked independently of the generator, by listing the terms."""
+    p = instance.params
+    a, b, c = p["a"], p["b"], p["c"]
+    terms = [a * n * n + b * n + c for n in range(1, 400)]
+    if terms[:3] != list(p["terms"]):
+        return [f"T_n does not give the printed {p['terms']}"]
+    reasons: list[str] = []
+    if a >= 0:
+        return [f"a = {a}: the pattern has no maximum"]
+    top = max(terms)
+    at = [n for n, t in enumerate(terms, start=1) if t == top]
+    if len(at) != 1:
+        reasons.append(f"the maximum {top} is reached at steps {at}, not one")
+    elif at[0] <= 3:
+        reasons.append(f"the maximum is at step {at[0]}, within the table")
+    if terms[0] <= 0:
+        reasons.append(f"the first value {terms[0]} is not positive")
+    if p["p"] <= 3:
+        reasons.append(f"step {p['p']} is printed in the table")
+    value = terms[p["i"] - 1]
+    later = [n for n, t in enumerate(terms, start=1) if t == value and n > p["i"]]
+    if len(later) != 1:
+        reasons.append(f"the value {value} comes round {len(later)} more times")
+    want = {"next": terms[p["p"] - 1], "n_max": at[0], "max": top}
+    if later:
+        want["again"] = later[0]
+    for key, w in want.items():
+        if p[key] != w:
+            reasons.append(f"stored {key} = {p[key]} ≠ {w}")
+    return reasons
+
+
 @in_scope_of(cubic_inflection_tangent)
 def cubic_inflection_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: f expanded and as a(x − r)²(x − s). The tutee finds the turning
@@ -4222,6 +4661,69 @@ def cumulative_skew_missing_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(parabola_at_hyperbola_centre)
+def parabola_at_hyperbola_centre_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: g(x) = k/(x − p) + q and a parabola f turning at P(p ; q), where
+    g's asymptotes meet, with D, where they meet, printed. The tutee reads g's
+    domain and f's range, two x-sets, shows f, and finds MT and the tangent at D.
+    In scope when k < 0 and p, q > 0 (the figure's quadrant and branch), D lies on
+    g's right branch, f through D opens down, f and g meet only at D right of the
+    asymptote, D is above the x-axis, f's x-intercepts are whole with M left of
+    the y-axis, and the stored answers hold — each recomputed with SymPy's solvers
+    from g, P and D, checked independently of the generator."""
+    g = instance.params
+    x = sympy.Symbol("x")
+    h, q, k, d_x, d_y = g["p"], g["q"], g["k"], g["d_x"], g["d_y"]
+    if not (k < 0 and h > 0 and q > 0):
+        return [f"k {k}, P({h} ; {q}) are not k < 0 with P in the first quadrant"]
+    hyperbola = k / (x - h) + q
+    if d_x <= h or hyperbola.subs(x, d_x) != d_y:
+        return [f"D({d_x} ; {d_y}) is not on g's right branch"]
+    a = sympy.Rational(d_y - q) / (d_x - h) ** 2
+    f = a * (x - h) ** 2 + q
+    reasons = []
+    right_meets = [
+        r for r in sympy.solve(sympy.Eq(f, hyperbola), x) if r.is_real and r > h
+    ]
+    if a >= 0 or right_meets != [d_x]:
+        reasons.append(f"f = {f} does not open down meeting g's branch only at D")
+    if d_y <= 0:
+        reasons.append(f"D({d_x} ; {d_y}) is not above the x-axis")
+    roots = sorted(sympy.solve(f, x))
+    if len(roots) != 2 or not all(r.is_integer for r in roots) or roots[0] >= 0:
+        return reasons + [f"f's x-intercepts {roots} are not whole with M < 0"]
+    (t_x,) = sympy.solve(hyperbola, x)
+    mirror = 2 * h - d_x
+    gradient = sympy.diff(f, x).subs(x, d_x)
+    expected = {
+        "f_expr": sympy.expand(f),
+        "domain_set": sympy.S.Reals - sympy.FiniteSet(h),
+        "range_set": sympy.Interval(-sympy.oo, q),
+        "g_below_set": sympy.Interval.Lopen(h, d_x),
+        "below_d_set": sympy.solveset(f < d_y, x, sympy.S.Reals),
+        "m_point": (roots[0], 0),
+        "t_x": t_x,
+        "mt": t_x - roots[0],
+        "tangent_rhs": sympy.expand(gradient * (x - d_x) + d_y),
+    }
+    if expected["below_d_set"] != sympy.Union(
+        sympy.Interval.open(-sympy.oo, mirror), sympy.Interval.open(d_x, sympy.oo)
+    ):
+        reasons.append("f < D's y is not the two rays beyond D and its mirror")
+    for key, want in expected.items():
+        have = g[key]
+        same = (
+            tuple(have) == want
+            if isinstance(want, tuple)
+            else sympy.simplify(sympy.sympify(have) - want) == 0
+            if isinstance(want, sympy.Expr)
+            else have == want
+        )
+        if not same:
+            reasons.append(f"stored {key} {have} is not {want}")
+    return reasons
+
+
 @in_scope_of(parabola_hyperbola)
 def parabola_hyperbola_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: f, h's gradient m and the quadrant R is named in. Re-deriving B
@@ -4412,6 +4914,34 @@ def line_gap_arrangement_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(line_order_gap_arrangement)
+def line_order_gap_arrangement_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: n competitors finish with no ties; A and B named. The tutee
+    counts the orders with B straight after A, and the chance that m or more finish
+    between A and B, A first. In scope when n ≥ 3 and 1 ≤ m ≤ n − 2, and the
+    stored answers agree with a count of the ordered place pairs (i, j), j − i > m,
+    out of n(n − 1), which never mentions rows or (n − 2)! — checked independently
+    of the generator."""
+    p = instance.params
+    n, m = p["n"], p["m"]
+    reasons = []
+    if not (isinstance(n, int) and n >= 3):
+        return [f"n = {n} is not a line of at least 3"]
+    if not (isinstance(m, int) and 1 <= m <= n - 2):
+        return [f"m = {m} is not between 1 and {n - 2}: no room, or nothing between"]
+    total = math.factorial(n)
+    block = math.factorial(n - 1)
+    pairs = sum(1 for i in range(n) for j in range(i + m + 1, n))
+    chance = sympy.Rational(pairs, n * (n - 1))
+    if p["block"] != block:
+        reasons.append(f"stored block count {p['block']} ≠ (n − 1)! = {block}")
+    if p["event"] != chance * total:
+        reasons.append(f"stored n(E) {p['event']} ≠ {chance * total}")
+    if p["p_at_least"] != chance:
+        reasons.append(f"stored probability {p['p_at_least']} ≠ {chance}")
+    return reasons
+
+
 @in_scope_of(exponential_equation_two_unknowns)
 def exponential_equation_two_unknowns_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: p^(m+a) ± p^(m+b) = q^(n+c) ± q^(n+d), m and n integers. The
@@ -4463,6 +4993,70 @@ def cubic_positive_gradient_in_scope(instance: ProblemInstance) -> list[str]:
     return reasons
 
 
+@in_scope_of(cubic_product_sign_line)
+def cubic_product_sign_line_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: f(x) = x³ + bx² + cx + d drawn with its x-intercepts A, B, C and
+    turning points D, E, B's coordinates given, and a line y = mx + t with m
+    printed. The tutee finds E, where f is concave down, where f·f″ < 0 and the t
+    for which the line meets f three times. In scope when B is a root and the
+    other two are whole with A < 0 < B < C (the figure's order), f′ = 0 has
+    rational roots with E's x whole, and f′(x) = m has two distinct rational roots
+    (so the two tangents of gradient m exist and t's bounds are exact); the stored
+    answers are recomputed — the f·f″ set by testing signs between its zeros —
+    checked independently of the generator."""
+    g = instance.params
+    x = sympy.Symbol("x")
+    b, c, d, root_b, m = g["b"], g["c"], g["d"], g["r2"], g["m"]
+    f = x**3 + b * x**2 + c * x + d
+    if f.subs(x, root_b) != 0:
+        return [f"B({root_b} ; 0) is not on f = {f}"]
+    quotient, rem = sympy.div(f, x - root_b, x)
+    others = sympy.roots(sympy.Poly(quotient, x))
+    if rem != 0 or len(others) != 2 or not all(r.is_integer for r in others):
+        return [f"f / (x − {root_b}) = {quotient} has no two whole roots"]
+    left, right = sorted(others)
+    reasons = []
+    if not left < 0 < root_b < right:
+        reasons.append(f"the roots {left}, {root_b}, {right} are not A < 0 < B < C")
+    fp, fpp = sympy.diff(f, x), sympy.diff(f, x, 2)
+    stationary = sorted(sympy.roots(sympy.Poly(fp, x)))
+    if len(stationary) != 2 or not all(r.is_rational for r in stationary):
+        return reasons + [f"f′ = {fp} has no two rational roots"]
+    e_x = stationary[1]  # f opens up: the larger root is the minimum
+    if not e_x.is_integer:
+        reasons.append(f"E's x {e_x} is not whole")
+    contacts = sorted(sympy.roots(sympy.Poly(fp - m, x)))
+    if m >= 0 or len(contacts) != 2 or not all(r.is_rational for r in contacts):
+        return reasons + [f"f′(x) = {m} has no two rational roots with m < 0"]
+    inflection = -sympy.Rational(b, 3)
+    # f·f″ < 0, by its sign between consecutive zeros
+    cuts = sorted({left, root_b, right, inflection})
+    edges = [-sympy.oo, *cuts, sympy.oo]
+    probes = [cuts[0] - 1, *((u + v) / 2 for u, v in zip(cuts, cuts[1:])), cuts[-1] + 1]
+    negative = [
+        sympy.Interval.open(lo, hi)
+        for lo, hi, at in zip(edges, edges[1:], probes)
+        if (f * fpp).subs(x, at) < 0
+    ]
+    g_line = f - m * x
+    t_values = sorted(g_line.subs(x, r) for r in contacts)
+    expected = {
+        "e_x": e_x,
+        "e_y": f.subs(x, e_x),
+        "concave_down": sympy.Interval.open(-sympy.oo, inflection),
+        "a_x": left,
+        "c_x": right,
+        "product": sympy.Union(*negative),
+        "t_low": t_values[0],
+        "t_high": t_values[1],
+        "t_range": sympy.Interval.open(*t_values),
+    }
+    for key, want in expected.items():
+        if g[key] != want:
+            reasons.append(f"stored {key} {g[key]} is not {want}")
+    return reasons
+
+
 @in_scope_of(poster_margins)
 def poster_margins_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a printed rectangle ABCD of area P cm² with AD = x cm, a cm from
@@ -4498,6 +5092,37 @@ def conditional_tree_in_scope(instance: ProblemInstance) -> list[str]:
     if g.get("ask") not in ("yes", "not"):
         ask = g.get("ask")
         reasons.append(f"ask = {ask!r} is neither the event nor its complement")
+    return reasons
+
+
+@in_scope_of(tree_total_backwards)
+def tree_total_backwards_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: N people, a first-stage chance r, one conditional t times the
+    other, and the total chance q. The tutee sums the two branch products to q,
+    solves for the smaller conditional and scales it to a count. In scope when r
+    and q are strictly between 0 and 1, t ≥ 2, both conditionals are probabilities
+    and the count asked is whole — solved here by sympy.solve on the printed
+    equation, independently of the generator's division."""
+    g = instance.params
+    r, t, q, n = g["r"], g["t"], g["q"], g["n_people"]
+    if not (0 < r < 1 and 0 < q < 1):
+        return [f"r = {r}, q = {q}: a chance is not strictly between 0 and 1"]
+    if not (isinstance(t, int) and t >= 2):
+        return [f"t = {t} is not a whole multiple of at least 2"]
+    if g["day"] not in ("yes", "no"):
+        return [f"day = {g['day']!r} is neither branch"]
+    x = sympy.Symbol("x")
+    (sol,) = sympy.solve(sympy.Eq(r * (t * x) + (1 - r) * x, q), x)
+    reasons = []
+    if not 0 < t * sol <= 1:
+        reasons.append(f"the larger conditional {t * sol} is not a probability")
+    count = (t * sol if g["day"] == "yes" else sol) * n
+    if not count.is_integer:
+        reasons.append(f"the count {count} out of {n} is not whole")
+    if g["x"] != sol:
+        reasons.append(f"stored x {g['x']} ≠ {sol}")
+    if g["count"] != count:
+        reasons.append(f"stored count {g['count']} ≠ {count}")
     return reasons
 
 
@@ -4704,6 +5329,46 @@ def venn_totals_independence_in_scope(instance: ProblemInstance) -> list[str]:
     return [f"{k} = {g[k]!r}, not {v!r}" for k, v in want.items() if g[k] != v]
 
 
+@in_scope_of(two_way_independent_cell)
+def two_way_independent_cell_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a 2×2 survey table with totals; the second group's counts m₁,
+    m₂ and the grand total N printed, the rest letters; group 2 and choice 1
+    said to be independent. Worked here from the printed numbers: f = m₁ + m₂,
+    e from m₁N = fe (exact), then every cell by subtraction. In scope when e is a
+    whole number, every cell of the completed table is at least 1 (else a group
+    or a choice is empty and independence says nothing), and the stored totals,
+    b and the probabilities are the ones found here."""
+    p = instance.params
+    n, m1, m2 = p["total"], p["m1"], p["m2"]
+    f = m1 + m2
+    if not 0 < f < n:
+        return [f"group 2's total {f} leaves no room in N = {n}"]
+    e = Fraction(m1 * n, f)
+    if e.denominator != 1:
+        return [f"e = {e} is not a whole number"]
+    e = int(e)
+    d, c = n - e, n - f
+    a, b = e - m1, d - m2
+    out = []
+    if min(a, b, m1, m2) < 1:
+        out.append(f"a cell under 1: a = {a}, b = {b}, m₁ = {m1}, m₂ = {m2}")
+    want = {
+        "row2": f,
+        "col1": e,
+        "a": a,
+        "b": b,
+        "c": c,
+        "d": d,
+        "p_joint": Fraction(m1, n),
+        "p_row": Fraction(f, n),
+        "p_answer": Fraction(b, n),
+    }
+    for key, value in want.items():
+        if Fraction(str(p[key])) != value:
+            out.append(f"stored {key} {p[key]}, expected {value}")
+    return out
+
+
 @in_scope_of(code_slot_counting)
 def code_slot_counting_in_scope(inst) -> list[str]:
     """Codes counted slot by slot (2024 Nov P1 Q12): the barred letters and barred
@@ -4797,6 +5462,50 @@ def loan_extra_payment_in_scope(inst) -> list[str]:
     for key, value in want.items():
         if abs(Fraction(str(p[key])) - value) > Fraction(1, 1000):
             out.append(f"{key} stored as {p[key]}, expected {float(value)}")
+    return out
+
+
+@in_scope_of(loan_deferred_final_payment)
+def loan_deferred_final_payment_in_scope(instance: ProblemInstance) -> list[str]:
+    """A loan whose first d payments are missed: the months to the final payment
+    and the final payment (2025 Nov P1 7.3). Worked here without logs: the balance
+    is run month by month in exact fractions — interest added, then the payment
+    taken off from month d + 1 — until a month's balance with its interest is at
+    most the payment; that is the final payment. In scope when the payment is a
+    whole R500s, the loan takes 12 to 360 payments, the term n (from the balance
+    left over) is not within 0.05 of a whole number (where A rounded or n read off
+    to a few places could move the count), and every stored value is the one worked
+    here, to the cent."""
+    p = instance.params
+    i = Fraction(str(p["rate"])) / 1200
+    x, d = Fraction(p["payment"]), p["missed"]
+    out = []
+    if p["payment"] % 500:
+        out.append(f"payment {p['payment']} is not in R500s")
+    balance = Fraction(p["loan"]) * (1 + i) ** d
+    grown, paid = balance, 0
+    while balance * (1 + i) > x:
+        balance = balance * (1 + i) - x
+        paid += 1
+        if paid > 360:
+            return [*out, "the loan takes more than 360 payments"]
+    if paid + 1 < 12:
+        out.append(f"the loan takes {paid + 1} payments, under a year")
+    # the last payment, as a fraction of one, gives n − ⌊n⌋
+    part = -math.log(1 - float(balance * i / x)) / math.log(1 + float(i))
+    if part < 0.05 or part > 0.95:
+        out.append(f"n = {paid + part:.4f} is too near a whole number")
+    want = {
+        "grown": grown,
+        "n": paid + Fraction(part),
+        "months": d + paid + 1,
+        "part": Fraction(part),
+        "left": balance,
+        "final": balance * (1 + i),
+    }
+    for key, value in want.items():
+        if abs(Fraction(str(p[key])) - value) > Fraction(1, 100):
+            out.append(f"{key} stored as {p[key]}, expected {float(value):.4f}")
     return out
 
 
