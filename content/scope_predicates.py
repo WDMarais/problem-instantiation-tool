@@ -2752,10 +2752,13 @@ def cubes_identity_proof_in_scope(instance: ProblemInstance) -> list[str]:
     square printed matches the ratio the reduction leaves (1 − cos²x with tan x,
     1 − sin²x with 1/tan x, so the fraction clears), and the two printed sides
     agree in floats at points away from the asymptotes — computed from the
-    printed angle and the printed right side, independently of the generator."""
+    printed angle and the printed right side, independently of the generator.
+    The variable is x, θ, α or β."""
     p = instance.params
     reasons = []
     base, sign, eps, left = p["base"], p["sign"], p["eps"], p["left"]
+    if p["letter"] not in ("x", "theta", "alpha", "beta"):
+        reasons.append(f"the variable {p['letter']!r} is not x, θ, α or β")
     if base % 90 or not 0 <= base <= 540:
         reasons.append(f"tan({base}° ± x) is not a quarter-turn reduction in range")
     if base == 0 and sign > 0:
