@@ -1,0 +1,143 @@
+/* The exam-pace clock in the tab bar. Screen only: a printed paper has no clock. */
+.pt-clock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font: 600 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink, #1a1a1a);
+}
+
+/* the marks tally follows the clock, rather than splitting the free space with it */
+.pt-clock ~ .sm-tally { margin-left: 12px; }
+
+.pt-clock [hidden] { display: none; }
+
+.pt-face {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pt-tally {
+  font-weight: 400;
+  color: var(--ui-muted, #475569);
+  white-space: nowrap;
+}
+
+.pt-narrow { display: none; }
+
+/* a part's "done" tick, in the corner under its marks */
+.pt-tick {
+  position: absolute;
+  right: 0;
+  bottom: 3mm;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1.5px solid var(--ui-line, #cbd5e1);
+  border-radius: 5px;
+  background: var(--sheet, #fff);
+  color: transparent;
+  font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.pt-tick:hover { border-color: var(--ui-faint, #64748b); color: var(--ui-line, #cbd5e1); }
+
+.pt-tick[aria-pressed="true"] {
+  border-color: var(--ink, #1a1a1a);
+  background: var(--ink, #1a1a1a);
+  color: var(--ink-on, #fff);
+}
+
+.pt-hint {
+  margin: -2mm 0 3mm;
+  font: 400 9.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ui-muted, #475569);
+}
+
+.pt-hint[hidden] { display: none; }
+
+/* the table of times: a panel under the bar, on any tab, until closed */
+.pt-times {
+  position: sticky; /* top: the bar's height (and the alert's), set by timer.js */
+  z-index: 5;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 10px 16px 12px;
+  background: var(--sheet, #fff);
+  border-bottom: 1px solid var(--ui-line, #cbd5e1);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.08);
+  font: 400 10pt system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink, #1a1a1a);
+}
+
+.pt-times[hidden] { display: none; }
+
+.pt-times table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-times th,
+.pt-times td {
+  padding: 3px 14px 3px 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pt-times th:first-child { text-align: left; }
+.pt-times thead th { font-weight: 600; color: var(--ui-muted, #475569); }
+.pt-times tbody th { font-weight: 500; }
+.pt-times tfoot tr { border-top: 1px solid var(--ui-line, #cbd5e1); font-weight: 600; }
+.pt-times tfoot th { font-weight: 600; }
+.pt-verdict { margin: 8px 0 2px; font-weight: 600; }
+.pt-times-note { margin: 0 0 8px; color: var(--ui-muted, #475569); font-size: 9pt; }
+
+.pt-paused .pt-face { color: var(--ui-faint, #64748b); }
+.pt-over .pt-face { color: var(--alert-ink, #b91c1c); }
+
+.pt-start,
+.pt-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--ui-line, #cbd5e1);
+  border-radius: 4px;
+  background: var(--sheet, #fff);
+  color: var(--ui-muted, #475569);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pt-start:hover,
+.pt-btn:hover { border-color: var(--ui-faint, #64748b); color: var(--ink, #1a1a1a); }
+
+/* the warning: a bar under the tabs, held there until dismissed */
+.pt-alert {
+  position: sticky; /* top: the tab bar's height, set by timer.js */
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--alert-bg, #fef2f2);
+  border-bottom: 1px solid var(--alert-line, #fca5a5);
+  color: var(--alert-ink, #b91c1c);
+  font: 600 10.5pt system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.pt-alert[hidden] { display: none; }
+
+/* the short count wherever the long one would push the bar onto a second row (with
+   self-marking's total beside it, that's below a wide laptop window) */
+@media screen and (max-width: 1180px) {
+  .pt-wide { display: none; }
+  .pt-narrow { display: inline; }
+}
+
+@media print {
+  .pt-clock, .pt-alert, .pt-tick, .pt-hint, .pt-times { display: none; }
+}
