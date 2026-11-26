@@ -111,6 +111,15 @@ def test_trig_simplify_reduce_really_is_graded_before_the_student_acts():
     assert _REVIEWED["trig_simplify_reduce"].hollow
 
 
+def test_reduce_sqrt_real_pays_the_printed_quotient_back():
+    # seed 0 prints sin(540° + x)·cos(360° + x) / cos(360° + x); typed back as it
+    # stands it is -sin x by the time the grader sees it
+    copy_back = "sin(3*pi + x)*cos(2*pi + x)/cos(2*pi + x)"
+    assert _ENGINE.instantiate("reduce_sqrt_real", seed=0).params["f1_base"] == 540
+    assert _rate("reduce_sqrt_real", copy_back).marks_awarded == 1
+    assert _REVIEWED["reduce_sqrt_real"].hollow
+
+
 def test_the_derivative_step_is_genuinely_earned():
     # the cleared verdict: the stem's "multiply out first" is a method hint, and the
     # mark is for differentiating, which SymPy will not do on construction
