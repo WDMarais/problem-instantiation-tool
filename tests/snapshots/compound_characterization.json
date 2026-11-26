@@ -154451,6 +154451,5828 @@
     ]
    }
   },
+  "cyclic_quad_tangent_proportion": {
+   "0": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1df67da8fc2214d2",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1df67da8fc2214d2",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 18.6,
+      "scale": 0.923
+     },
+     "pts": {
+      "E": [
+       -1.2160489308778564,
+       -0.6867387434303391
+      ],
+      "P": [
+       -1.4180311151746654,
+       1.0548337755654342
+      ],
+      "Q": [
+       -2.098318492224763,
+       -0.8662385143979059
+      ],
+      "R": [
+       0.9702957262759965,
+       -0.24192189559966773
+      ],
+      "S": [
+       -0.06460953690434429,
+       -0.9979106211184477
+      ],
+      "V": [
+       -0.9975640502598242,
+       -0.06975647374412527
+      ],
+      "W": [
+       -0.7313537016191705,
+       0.6819983600624986
+      ],
+      "Z": [
+       -0.7986355100472928,
+       -0.6018150231520484
+      ]
+     },
+     "r": -14,
+     "v": 184,
+     "variant": "cqtp",
+     "w": 137,
+     "z": 217
+    },
+    "verifier_steps": []
+   },
+   "1": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "02f27a88dc47d142",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PR}{PW} = \\frac{QR}{QE}\\quad(\\text{prop theorem; }WE \\parallel PQ)",
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{QZ}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QSZ\\text{ and }\\triangle QRS:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{Z}_1 = Q\\hat{S}R\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QS}{QR} = \\frac{QZ}{QS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QS^2 = QR \\cdot QZ",
+        "PQ^2 = RQ \\cdot QZ\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QS^2",
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{PZ}{RP}\\quad(\\triangle PQZ\\ |||\\ \\triangle RQP)",
+        "\\therefore PR = \\frac{QR \\cdot PZ}{PQ}",
+        "PR = \\frac{PW \\cdot QR}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PW \\cdot QR}{QE} = \\frac{QR \\cdot PZ}{PQ}",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{PQ}",
+        "PQ = \\sqrt{QR \\cdot QZ}\\quad(\\text{the second part})",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "02f27a88dc47d142",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "V": "V",
+      "W": "W",
+      "Z": "Z"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -0.2,
+      "scale": 0.917
+     },
+     "pts": {
+      "E": [
+       -1.29315534282707,
+       -0.16176641139761705
+      ],
+      "P": [
+       -0.9366313341666265,
+       1.3056469029140572
+      ],
+      "Q": [
+       -2.158728114757007,
+       -0.1768750403317514
+      ],
+      "R": [
+       0.992546151641322,
+       -0.12186934340514748
+      ],
+      "S": [
+       -0.3877097119944287,
+       -0.921781524671219
+      ],
+      "V": [
+       -0.9743700647852351,
+       0.2249510543438652
+      ],
+      "W": [
+       -0.40673664307580026,
+       0.9135454576426009
+      ],
+      "Z": [
+       -0.9876883405951378,
+       -0.15643446504023073
+      ]
+     },
+     "r": -7,
+     "v": 167,
+     "variant": "cqtp",
+     "w": 114,
+     "z": 189
+    },
+    "verifier_steps": []
+   },
+   "10": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a37b44275305271c",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a37b44275305271c",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -19.4,
+      "scale": 0.919
+     },
+     "pts": {
+      "E": [
+       -1.3878955777573623,
+       -0.3568733852129917
+      ],
+      "P": [
+       -0.9672295172553995,
+       0.959481944754146
+      ],
+      "Q": [
+       -1.9075018105145252,
+       -0.4345290570057978
+      ],
+      "R": [
+       1.0,
+       0.0
+      ],
+      "S": [
+       -0.30748183620957537,
+       -0.9515539503365996
+      ],
+      "V": [
+       -0.9612616959383189,
+       0.2756373558169992
+      ],
+      "W": [
+       -0.6156614753256583,
+       0.788010753606722
+      ],
+      "Z": [
+       -0.9563047559630354,
+       -0.29237170472273677
+      ]
+     },
+     "r": 0,
+     "v": 164,
+     "variant": "cqtp",
+     "w": 128,
+     "z": 197
+    },
+    "verifier_steps": []
+   },
+   "11": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "375eef2a9bafdc53",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "375eef2a9bafdc53",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 14.2,
+      "scale": 0.878
+     },
+     "pts": {
+      "E": [
+       -1.4073380876800168,
+       -0.6399929786902779
+      ],
+      "P": [
+       -1.2608059403760212,
+       1.2099823698833936
+      ],
+      "Q": [
+       -2.490640811790138,
+       -0.9201541123257935
+      ],
+      "R": [
+       0.9998476951563913,
+       -0.01745240643728351
+      ],
+      "S": [
+       -0.032250550548224656,
+       -0.9994798156988146
+      ],
+      "V": [
+       -0.9975640502598242,
+       0.06975647374412552
+      ],
+      "W": [
+       -0.5591929034707467,
+       0.8290375725550417
+      ],
+      "Z": [
+       -0.8660254037844386,
+       -0.5000000000000001
+      ]
+     },
+     "r": -1,
+     "v": 176,
+     "variant": "cqtp",
+     "w": 124,
+     "z": 210
+    },
+    "verifier_steps": []
+   },
+   "12": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ce97ccb817e740f3",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ce97ccb817e740f3",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -14.3,
+      "scale": 0.852
+     },
+     "pts": {
+      "E": [
+       -1.4866080913679132,
+       -0.5602883129949501
+      ],
+      "P": [
+       -1.0659769231839402,
+       1.0435518743757681
+      ],
+      "Q": [
+       -2.2657107717623646,
+       -0.7690482470275664
+      ],
+      "R": [
+       0.9945218953682733,
+       0.10452846326765347
+      ],
+      "S": [
+       -0.1037657862953332,
+       -0.9946017603013335
+      ],
+      "V": [
+       -0.9781476007338057,
+       0.20791169081775931
+      ],
+      "W": [
+       -0.5735764363510462,
+       0.8191520442889917
+      ],
+      "Z": [
+       -0.9135454576426009,
+       -0.4067366430758002
+      ]
+     },
+     "r": 6,
+     "v": 168,
+     "variant": "cqtp",
+     "w": 125,
+     "z": 204
+    },
+    "verifier_steps": []
+   },
+   "13": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "651448c516b8ab0f",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PD}{PA} = \\frac{QD}{QE}\\quad(\\text{prop theorem; }AE \\parallel PQ)",
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{QC}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QTC\\text{ and }\\triangle QDT:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{D}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{C}_1 = Q\\hat{T}D\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QT}{QD} = \\frac{QC}{QT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QT^2 = QD \\cdot QC",
+        "PQ^2 = DQ \\cdot QC\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QT^2",
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{PC}{DP}\\quad(\\triangle PQC\\ |||\\ \\triangle DQP)",
+        "\\therefore PD = \\frac{QD \\cdot PC}{PQ}",
+        "PD = \\frac{PA \\cdot QD}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PA \\cdot QD}{QE} = \\frac{QD \\cdot PC}{PQ}",
+        "\\therefore PA = \\frac{QE \\cdot PC}{PQ}",
+        "PQ = \\sqrt{QD \\cdot QC}\\quad(\\text{the second part})",
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "651448c516b8ab0f",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "D",
+      "S": "T",
+      "V": "B",
+      "W": "A",
+      "Z": "C"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 6.6,
+      "scale": 0.98
+     },
+     "pts": {
+      "E": [
+       -1.343570990728906,
+       -0.15876354067670506
+      ],
+      "P": [
+       -0.8746122514835426,
+       1.1029210389427584
+      ],
+      "Q": [
+       -1.9903309714030282,
+       -0.2267407538459023
+      ],
+      "R": [
+       0.9961946980917455,
+       0.08715574274765817
+      ],
+      "S": [
+       -0.3979152275669444,
+       -0.917422188346427
+      ],
+      "V": [
+       -0.9510565162951535,
+       0.3090169943749475
+      ],
+      "W": [
+       -0.4694715627858909,
+       0.8829475928589269
+      ],
+      "Z": [
+       -0.9925461516413221,
+       -0.12186934340514731
+      ]
+     },
+     "r": 5,
+     "v": 162,
+     "variant": "cqtp",
+     "w": 118,
+     "z": 187
+    },
+    "verifier_steps": []
+   },
+   "14": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ee1714994bfe11f7",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ee1714994bfe11f7",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -8.4,
+      "scale": 0.861
+     },
+     "pts": {
+      "E": [
+       -1.1990178601282773,
+       -0.6146584977363374
+      ],
+      "P": [
+       -1.2320290947511803,
+       0.7764065583764992
+      ],
+      "Q": [
+       -1.779878973397338,
+       -0.8146650185210507
+      ],
+      "R": [
+       0.9902680687415704,
+       0.13917310096006544
+      ],
+      "S": [
+       -0.10674290006781675,
+       -0.99428665548981
+      ],
+      "V": [
+       -0.9993908270190958,
+       -0.0348994967025009
+      ],
+      "W": [
+       -0.7660444431189779,
+       0.6427876096865395
+      ],
+      "Z": [
+       -0.8660254037844386,
+       -0.5000000000000001
+      ]
+     },
+     "r": 8,
+     "v": 182,
+     "variant": "cqtp",
+     "w": 140,
+     "z": 210
+    },
+    "verifier_steps": []
+   },
+   "15": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "852a7100323f1459",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PD}{PA} = \\frac{QD}{QE}\\quad(\\text{prop theorem; }AE \\parallel PQ)",
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{QC}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QTC\\text{ and }\\triangle QDT:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{D}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{C}_1 = Q\\hat{T}D\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QT}{QD} = \\frac{QC}{QT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QT^2 = QD \\cdot QC",
+        "PQ^2 = DQ \\cdot QC\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QT^2",
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{PC}{DP}\\quad(\\triangle PQC\\ |||\\ \\triangle DQP)",
+        "\\therefore PD = \\frac{QD \\cdot PC}{PQ}",
+        "PD = \\frac{PA \\cdot QD}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PA \\cdot QD}{QE} = \\frac{QD \\cdot PC}{PQ}",
+        "\\therefore PA = \\frac{QE \\cdot PC}{PQ}",
+        "PQ = \\sqrt{QD \\cdot QC}\\quad(\\text{the second part})",
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "852a7100323f1459",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "D",
+      "S": "T",
+      "V": "B",
+      "W": "A",
+      "Z": "C"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -19.3,
+      "scale": 0.982
+     },
+     "pts": {
+      "E": [
+       -1.2617780851660303,
+       -0.3145966100057388
+      ],
+      "P": [
+       -0.998234771461744,
+       0.8250271942740074
+      ],
+      "Q": [
+       -1.688979887765751,
+       -0.4211099822589338
+      ],
+      "R": [
+       0.9702957262759965,
+       0.24192189559966773
+      ],
+      "S": [
+       -0.3594050413676909,
+       -0.9331816630428871
+      ],
+      "V": [
+       -0.981627183447664,
+       0.19080899537654497
+      ],
+      "W": [
+       -0.6819983600624984,
+       0.7313537016191706
+      ],
+      "Z": [
+       -0.9702957262759965,
+       -0.2419218955996675
+      ]
+     },
+     "r": 14,
+     "v": 169,
+     "variant": "cqtp",
+     "w": 133,
+     "z": 194
+    },
+    "verifier_steps": []
+   },
+   "16": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "96782e2fe9a1b19b",
+     "instruction": "$DEFG$ is a cyclic quadrilateral. $GD$ and $FE$ are produced to meet at $H$, and $J$ is the point on $GF$ produced with $HJ \\parallel DE$. $DE$ produced meets $FJ$ at $K$, and $JT$ is a tangent to the circle at $T$. $GT$ and $FT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HG = \\frac{HD \\cdot JG}{JK}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{HG}{HD} = \\frac{JG}{JK}\\quad(\\text{prop theorem; }DK \\parallel HJ)",
+        "\\therefore HG = \\frac{HD \\cdot JG}{JK}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle HJF\\ |||\\ \\triangle GJH$, prove that $HJ^2 = GJ \\cdot JF$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{HJ}{GJ} = \\frac{JF}{JH}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore HJ^2 = GJ \\cdot JF"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle JTF\\ |||\\ \\triangle JGT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle JTF\\text{ and }\\triangle JGT:",
+        "\\hat{J}_2 = \\hat{J}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{G}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{F}_1 = J\\hat{T}G\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle JTF\\ |||\\ \\triangle JGT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HJ = JT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{JT}{JG} = \\frac{JF}{JT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore JT^2 = JG \\cdot JF",
+        "HJ^2 = GJ \\cdot JF\\quad(\\text{the second part})",
+        "\\therefore HJ^2 = JT^2",
+        "\\therefore HJ = JT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{HJ}{GJ} = \\frac{HF}{GH}\\quad(\\triangle HJF\\ |||\\ \\triangle GJH)",
+        "\\therefore HG = \\frac{JG \\cdot HF}{HJ}",
+        "HG = \\frac{HD \\cdot JG}{JK}\\quad(\\text{the first part})",
+        "\\therefore \\frac{HD \\cdot JG}{JK} = \\frac{JG \\cdot HF}{HJ}",
+        "\\therefore HD = \\frac{JK \\cdot HF}{HJ}",
+        "HJ = \\sqrt{JG \\cdot JF}\\quad(\\text{the second part})",
+        "\\therefore HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "96782e2fe9a1b19b",
+     "instruction": "$DEFG$ is a cyclic quadrilateral. $GD$ and $FE$ are produced to meet at $H$, and $J$ is the point on $GF$ produced with $HJ \\parallel DE$. $DE$ produced meets $FJ$ at $K$, and $JT$ is a tangent to the circle at $T$. $GT$ and $FT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HG = \\frac{HD \\cdot JG}{JK}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore HG = \\frac{HD \\cdot JG}{JK}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle HJF\\ |||\\ \\triangle GJH$, prove that $HJ^2 = GJ \\cdot JF$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore HJ^2 = GJ \\cdot JF"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle JTF\\ |||\\ \\triangle JGT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle JTF\\ |||\\ \\triangle JGT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HJ = JT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore HJ = JT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "K",
+      "P": "H",
+      "Q": "J",
+      "R": "G",
+      "S": "T",
+      "V": "E",
+      "W": "D",
+      "Z": "F"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -10.9,
+      "scale": 0.851
+     },
+     "pts": {
+      "E": [
+       -1.4550472365085092,
+       -0.5364535923281424
+      ],
+      "P": [
+       -1.153170672265735,
+       1.2637026009292591
+      ],
+      "Q": [
+       -2.490547609666008,
+       -0.7190402466494932
+      ],
+      "R": [
+       0.9945218953682733,
+       -0.10452846326765347
+      ],
+      "S": [
+       -0.11471639923480069,
+       -0.9933982825365674
+      ],
+      "V": [
+       -0.9876883405951377,
+       0.15643446504023098
+      ],
+      "W": [
+       -0.5150380749100543,
+       0.8571673007021123
+      ],
+      "Z": [
+       -0.8987940462991669,
+       -0.43837114678907746
+      ]
+     },
+     "r": -6,
+     "v": 171,
+     "variant": "cqtp",
+     "w": 121,
+     "z": 206
+    },
+    "verifier_steps": []
+   },
+   "17": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a58206cdf9867eb7",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a58206cdf9867eb7",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -8.4,
+      "scale": 0.965
+     },
+     "pts": {
+      "E": [
+       -1.3697737505576253,
+       -0.5454268155547823
+      ],
+      "P": [
+       -1.1284206624736575,
+       1.0004660340878568
+      ],
+      "Q": [
+       -2.1825129503973852,
+       -0.825275364462559
+      ],
+      "R": [
+       0.9659258262890683,
+       0.25881904510252074
+      ],
+      "S": [
+       -0.08130863355213856,
+       -0.9966889716004106
+      ],
+      "V": [
+       -0.9945218953682733,
+       0.10452846326765373
+      ],
+      "W": [
+       -0.587785252292473,
+       0.8090169943749475
+      ],
+      "Z": [
+       -0.9205048534524404,
+       -0.39073112848927355
+      ]
+     },
+     "r": 15,
+     "v": 174,
+     "variant": "cqtp",
+     "w": 126,
+     "z": 203
+    },
+    "verifier_steps": []
+   },
+   "18": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "e8ef7f68f44f950d",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PD}{PA} = \\frac{QD}{QE}\\quad(\\text{prop theorem; }AE \\parallel PQ)",
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{QC}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QTC\\text{ and }\\triangle QDT:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{D}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{C}_1 = Q\\hat{T}D\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QT}{QD} = \\frac{QC}{QT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QT^2 = QD \\cdot QC",
+        "PQ^2 = DQ \\cdot QC\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QT^2",
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{PC}{DP}\\quad(\\triangle PQC\\ |||\\ \\triangle DQP)",
+        "\\therefore PD = \\frac{QD \\cdot PC}{PQ}",
+        "PD = \\frac{PA \\cdot QD}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PA \\cdot QD}{QE} = \\frac{QD \\cdot PC}{PQ}",
+        "\\therefore PA = \\frac{QE \\cdot PC}{PQ}",
+        "PQ = \\sqrt{QD \\cdot QC}\\quad(\\text{the second part})",
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "e8ef7f68f44f950d",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "D",
+      "S": "T",
+      "V": "B",
+      "W": "A",
+      "Z": "C"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -12.1,
+      "scale": 0.923
+     },
+     "pts": {
+      "E": [
+       -1.4964347602590506,
+       -0.1306647517851589
+      ],
+      "P": [
+       -0.7685412361449493,
+       1.1485256613544303
+      ],
+      "Q": [
+       -2.1041665901277256,
+       -0.14127275033446107
+      ],
+      "R": [
+       0.9961946980917455,
+       -0.08715574274765817
+      ],
+      "S": [
+       -0.41413614043321884,
+       -0.9102149510896188
+      ],
+      "V": [
+       -0.8910065241883678,
+       0.45399049973954686
+      ],
+      "W": [
+       -0.42261826174069933,
+       0.90630778703665
+      ],
+      "Z": [
+       -0.9925461516413221,
+       -0.12186934340514731
+      ]
+     },
+     "r": -5,
+     "v": 153,
+     "variant": "cqtp",
+     "w": 115,
+     "z": 187
+    },
+    "verifier_steps": []
+   },
+   "19": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "42df45bbdee7e44d",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "42df45bbdee7e44d",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -12.0,
+      "scale": 0.902
+     },
+     "pts": {
+      "E": [
+       -1.3703347334719562,
+       -0.43404481948716533
+      ],
+      "P": [
+       -1.040531634115529,
+       0.9811812522218926
+      ],
+      "Q": [
+       -1.922851841589736,
+       -0.48724616594068304
+      ],
+      "R": [
+       0.9781476007338057,
+       -0.20791169081775934
+      ],
+      "S": [
+       -0.276545504710469,
+       -0.9610008240498193
+      ],
+      "V": [
+       -0.9743700647852351,
+       0.2249510543438652
+      ],
+      "W": [
+       -0.6560590289905072,
+       0.7547095802227721
+      ],
+      "Z": [
+       -0.9205048534524404,
+       -0.39073112848927355
+      ]
+     },
+     "r": -12,
+     "v": 167,
+     "variant": "cqtp",
+     "w": 131,
+     "z": 203
+    },
+    "verifier_steps": []
+   },
+   "2": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "6679bf0e57c49630",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "6679bf0e57c49630",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -11.5,
+      "scale": 0.855
+     },
+     "pts": {
+      "E": [
+       -1.3576827835541678,
+       -0.18341225397181038
+      ],
+      "P": [
+       -0.8847833257199759,
+       1.0972826741267934
+      ],
+      "Q": [
+       -1.9340923610756908,
+       -0.19850606996051745
+      ],
+      "R": [
+       0.992546151641322,
+       -0.12186934340514748
+      ],
+      "S": [
+       -0.42408983375688397,
+       -0.9056201261588981
+      ],
+      "V": [
+       -0.9455185755993168,
+       0.3255681544571566
+      ],
+      "W": [
+       -0.5150380749100543,
+       0.8571673007021123
+      ],
+      "Z": [
+       -0.984807753012208,
+       -0.17364817766693047
+      ]
+     },
+     "r": -7,
+     "v": 161,
+     "variant": "cqtp",
+     "w": 121,
+     "z": 190
+    },
+    "verifier_steps": []
+   },
+   "20": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "4383ebf5a4667dad",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PR}{PW} = \\frac{QR}{QE}\\quad(\\text{prop theorem; }WE \\parallel PQ)",
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{QZ}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QSZ\\text{ and }\\triangle QRS:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{Z}_1 = Q\\hat{S}R\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QS}{QR} = \\frac{QZ}{QS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QS^2 = QR \\cdot QZ",
+        "PQ^2 = RQ \\cdot QZ\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QS^2",
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{PZ}{RP}\\quad(\\triangle PQZ\\ |||\\ \\triangle RQP)",
+        "\\therefore PR = \\frac{QR \\cdot PZ}{PQ}",
+        "PR = \\frac{PW \\cdot QR}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PW \\cdot QR}{QE} = \\frac{QR \\cdot PZ}{PQ}",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{PQ}",
+        "PQ = \\sqrt{QR \\cdot QZ}\\quad(\\text{the second part})",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "4383ebf5a4667dad",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "V": "V",
+      "W": "W",
+      "Z": "Z"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 14.9,
+      "scale": 0.936
+     },
+     "pts": {
+      "E": [
+       -1.0665773355809263,
+       -0.7318095081137558
+      ],
+      "P": [
+       -1.6940121472213936,
+       1.102465810405549
+      ],
+      "Q": [
+       -2.1946313850900316,
+       -1.0659543406249758
+      ],
+      "R": [
+       0.992546151641322,
+       -0.12186934340514748
+      ],
+      "S": [
+       0.02983634300907165,
+       -0.9995547972151627
+      ],
+      "V": [
+       -0.9612616959383189,
+       -0.275637355816999
+      ],
+      "W": [
+       -0.743144825477394,
+       0.6691306063588583
+      ],
+      "Z": [
+       -0.766044443118978,
+       -0.6427876096865393
+      ]
+     },
+     "r": -7,
+     "v": 196,
+     "variant": "cqtp",
+     "w": 138,
+     "z": 220
+    },
+    "verifier_steps": []
+   },
+   "21": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "25d001ba4ad43aae",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "25d001ba4ad43aae",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -0.8,
+      "scale": 0.882
+     },
+     "pts": {
+      "E": [
+       -1.5439452653393981,
+       -0.3836313720670925
+      ],
+      "P": [
+       -0.9482983988765212,
+       1.2098093557196563
+      ],
+      "Q": [
+       -2.4850849096222904,
+       -0.5580612948856871
+      ],
+      "R": [
+       0.9961946980917455,
+       0.08715574274765817
+      ],
+      "S": [
+       -0.18156912695681227,
+       -0.9833781836791687
+      ],
+      "V": [
+       -0.9563047559630355,
+       0.2923717047227366
+      ],
+      "W": [
+       -0.42261826174069933,
+       0.90630778703665
+      ],
+      "Z": [
+       -0.9612616959383189,
+       -0.275637355816999
+      ]
+     },
+     "r": 5,
+     "v": 163,
+     "variant": "cqtp",
+     "w": 115,
+     "z": 196
+    },
+    "verifier_steps": []
+   },
+   "22": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "967bea420dc7f428",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "967bea420dc7f428",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 19.9,
+      "scale": 0.878
+     },
+     "pts": {
+      "E": [
+       -1.1804116537191627,
+       -0.46548783816321726
+      ],
+      "P": [
+       -1.187070499498192,
+       0.8619599020613002
+      ],
+      "Q": [
+       -1.702166571126389,
+       -0.5157271225527444
+      ],
+      "R": [
+       0.9659258262890683,
+       -0.25881904510252074
+      ],
+      "S": [
+       -0.2982977479616329,
+       -0.9544728668542748
+      ],
+      "V": [
+       -0.9998476951563913,
+       0.01745240643728344
+      ],
+      "W": [
+       -0.7660444431189779,
+       0.6427876096865395
+      ],
+      "Z": [
+       -0.8987940462991669,
+       -0.43837114678907746
+      ]
+     },
+     "r": -15,
+     "v": 179,
+     "variant": "cqtp",
+     "w": 140,
+     "z": 206
+    },
+    "verifier_steps": []
+   },
+   "23": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "dd0462e4a932db0d",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PR}{PW} = \\frac{QR}{QE}\\quad(\\text{prop theorem; }WE \\parallel PQ)",
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{QZ}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QSZ\\text{ and }\\triangle QRS:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{Z}_1 = Q\\hat{S}R\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QS}{QR} = \\frac{QZ}{QS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QS^2 = QR \\cdot QZ",
+        "PQ^2 = RQ \\cdot QZ\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QS^2",
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{PZ}{RP}\\quad(\\triangle PQZ\\ |||\\ \\triangle RQP)",
+        "\\therefore PR = \\frac{QR \\cdot PZ}{PQ}",
+        "PR = \\frac{PW \\cdot QR}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PW \\cdot QR}{QE} = \\frac{QR \\cdot PZ}{PQ}",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{PQ}",
+        "PQ = \\sqrt{QR \\cdot QZ}\\quad(\\text{the second part})",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "dd0462e4a932db0d",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "V": "V",
+      "W": "W",
+      "Z": "Z"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -19.3,
+      "scale": 0.896
+     },
+     "pts": {
+      "E": [
+       -1.0842292318824742,
+       -0.9635818037408113
+      ],
+      "P": [
+       -1.7190536350741992,
+       0.8964970062403083
+      ],
+      "Q": [
+       -2.232353321362251,
+       -1.6264515558650539
+      ],
+      "R": [
+       0.9743700647852352,
+       0.224951054343865
+      ],
+      "S": [
+       0.2562893004799548,
+       -0.9666001212805094
+      ],
+      "V": [
+       -0.9510565162951536,
+       -0.3090169943749473
+      ],
+      "W": [
+       -0.754709580222772,
+       0.6560590289905073
+      ],
+      "Z": [
+       -0.6819983600624986,
+       -0.7313537016191705
+      ]
+     },
+     "r": 13,
+     "v": 198,
+     "variant": "cqtp",
+     "w": 139,
+     "z": 227
+    },
+    "verifier_steps": []
+   },
+   "24": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "503a1d2314bdebc2",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PD}{PA} = \\frac{QD}{QE}\\quad(\\text{prop theorem; }AE \\parallel PQ)",
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{QC}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QTC\\text{ and }\\triangle QDT:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{D}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{C}_1 = Q\\hat{T}D\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QT}{QD} = \\frac{QC}{QT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QT^2 = QD \\cdot QC",
+        "PQ^2 = DQ \\cdot QC\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QT^2",
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{PC}{DP}\\quad(\\triangle PQC\\ |||\\ \\triangle DQP)",
+        "\\therefore PD = \\frac{QD \\cdot PC}{PQ}",
+        "PD = \\frac{PA \\cdot QD}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PA \\cdot QD}{QE} = \\frac{QD \\cdot PC}{PQ}",
+        "\\therefore PA = \\frac{QE \\cdot PC}{PQ}",
+        "PQ = \\sqrt{QD \\cdot QC}\\quad(\\text{the second part})",
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "503a1d2314bdebc2",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "D",
+      "S": "T",
+      "V": "B",
+      "W": "A",
+      "Z": "C"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 19.9,
+      "scale": 0.879
+     },
+     "pts": {
+      "E": [
+       -1.341453998045414,
+       -0.7321342121563821
+      ],
+      "P": [
+       -1.3600843147996415,
+       1.126146720200978
+      ],
+      "Q": [
+       -2.3132793230886213,
+       -0.9654488302353859
+      ],
+      "R": [
+       0.984807753012208,
+       -0.17364817766693033
+      ],
+      "S": [
+       -0.01498286022902767,
+       -0.9998877506497204
+      ],
+      "V": [
+       -0.9998476951563913,
+       0.01745240643728344
+      ],
+      "W": [
+       -0.6691306063588582,
+       0.7431448254773942
+      ],
+      "Z": [
+       -0.7986355100472928,
+       -0.6018150231520484
+      ]
+     },
+     "r": -10,
+     "v": 179,
+     "variant": "cqtp",
+     "w": 132,
+     "z": 217
+    },
+    "verifier_steps": []
+   },
+   "25": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "1762d4b9ae6eef11",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "1762d4b9ae6eef11",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 5.5,
+      "scale": 0.856
+     },
+     "pts": {
+      "E": [
+       -1.200162772059485,
+       -0.3863868831109547
+      ],
+      "P": [
+       -1.2623117514851492,
+       1.3328081085966879
+      ],
+      "Q": [
+       -2.2560125932095954,
+       -0.49736117111833855
+      ],
+      "R": [
+       0.9876883405951378,
+       -0.15643446504023087
+      ],
+      "S": [
+       -0.22863938685478652,
+       -0.9735111867763345
+      ],
+      "V": [
+       -0.9998476951563913,
+       -0.017452406437283637
+      ],
+      "W": [
+       -0.5299192642332048,
+       0.8480480961564261
+      ],
+      "Z": [
+       -0.9335804264972017,
+       -0.35836794954530043
+      ]
+     },
+     "r": -9,
+     "v": 181,
+     "variant": "cqtp",
+     "w": 122,
+     "z": 201
+    },
+    "verifier_steps": []
+   },
+   "26": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "79b597bbb6584eb0",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "79b597bbb6584eb0",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 1.8,
+      "scale": 0.869
+     },
+     "pts": {
+      "E": [
+       -1.240952584688213,
+       -0.3897350341005251
+      ],
+      "P": [
+       -1.0945724117950584,
+       0.9193745293451572
+      ],
+      "Q": [
+       -1.7906810864188334,
+       -0.4768034751775754
+      ],
+      "R": [
+       0.9993908270190958,
+       -0.03489949670250097
+      ],
+      "S": [
+       -0.30485186894204336,
+       -0.9523997784557403
+      ],
+      "V": [
+       -0.9945218953682733,
+       0.10452846326765373
+      ],
+      "W": [
+       -0.6819983600624984,
+       0.7313537016191706
+      ],
+      "Z": [
+       -0.9396926207859084,
+       -0.34202014332566866
+      ]
+     },
+     "r": -2,
+     "v": 174,
+     "variant": "cqtp",
+     "w": 133,
+     "z": 200
+    },
+    "verifier_steps": []
+   },
+   "27": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "fefc5fdcc5d70dc8",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "fefc5fdcc5d70dc8",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -12.1,
+      "scale": 0.86
+     },
+     "pts": {
+      "E": [
+       -1.2945166109861157,
+       -0.6315929104647467
+      ],
+      "P": [
+       -1.237769536629426,
+       0.953641524088954
+      ],
+      "Q": [
+       -2.1305402103401136,
+       -0.9609113641115961
+      ],
+      "R": [
+       0.9659258262890683,
+       0.25881904510252074
+      ],
+      "S": [
+       -0.018423367951261874,
+       -0.9998302753534384
+      ],
+      "V": [
+       -1.0,
+       1.2246467991473532e-16
+      ],
+      "W": [
+       -0.6427876096865394,
+       0.766044443118978
+      ],
+      "Z": [
+       -0.8829475928589269,
+       -0.46947156278589086
+      ]
+     },
+     "r": 15,
+     "v": 180,
+     "variant": "cqtp",
+     "w": 130,
+     "z": 208
+    },
+    "verifier_steps": []
+   },
+   "28": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "99266ce12f090d20",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "99266ce12f090d20",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": 8.5,
+      "scale": 0.884
+     },
+     "pts": {
+      "E": [
+       -1.3578868440407073,
+       -0.31739801169532655
+      ],
+      "P": [
+       -1.0497339897882614,
+       1.3403359781730706
+      ],
+      "Q": [
+       -2.4753806897778063,
+       -0.4844085859422238
+      ],
+      "R": [
+       0.9993908270190958,
+       0.03489949670250097
+      ],
+      "S": [
+       -0.21276852382303915,
+       -0.9771026329256128
+      ],
+      "V": [
+       -0.9876883405951377,
+       0.15643446504023098
+      ],
+      "W": [
+       -0.39073112848927377,
+       0.9205048534524403
+      ],
+      "Z": [
+       -0.9659258262890683,
+       -0.2588190451025208
+      ]
+     },
+     "r": 2,
+     "v": 171,
+     "variant": "cqtp",
+     "w": 113,
+     "z": 195
+    },
+    "verifier_steps": []
+   },
+   "29": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "271c10f7df30262e",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "271c10f7df30262e",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -8.5,
+      "scale": 0.927
+     },
+     "pts": {
+      "E": [
+       -1.375713672830774,
+       -0.32739401251266653
+      ],
+      "P": [
+       -0.9552917610135092,
+       0.9597241402107693
+      ],
+      "Q": [
+       -1.9002287684345711,
+       -0.4151677371135961
+      ],
+      "R": [
+       0.9975640502598242,
+       0.0697564737441253
+      ],
+      "S": [
+       -0.3191987243222352,
+       -0.9476878042852813
+      ],
+      "V": [
+       -0.9612616959383189,
+       0.2756373558169992
+      ],
+      "W": [
+       -0.6018150231520484,
+       0.7986355100472927
+      ],
+      "Z": [
+       -0.9659258262890683,
+       -0.2588190451025208
+      ]
+     },
+     "r": 4,
+     "v": 164,
+     "variant": "cqtp",
+     "w": 127,
+     "z": 195
+    },
+    "verifier_steps": []
+   },
+   "3": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "eb0ebcb348de1859",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "eb0ebcb348de1859",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -17.4,
+      "scale": 0.852
+     },
+     "pts": {
+      "E": [
+       -1.4850511119318437,
+       -0.6951780560638323
+      ],
+      "P": [
+       -1.2499129331524796,
+       1.2316047431702388
+      ],
+      "Q": [
+       -2.6916191506091818,
+       -1.0756074973588874
+      ],
+      "R": [
+       0.9961946980917455,
+       0.08715574274765817
+      ],
+      "S": [
+       0.02793402695036779,
+       -0.9996097689290236
+      ],
+      "V": [
+       -0.9961946980917455,
+       0.0871557427476582
+      ],
+      "W": [
+       -0.5150380749100543,
+       0.8571673007021123
+      ],
+      "Z": [
+       -0.8660254037844386,
+       -0.5000000000000001
+      ]
+     },
+     "r": 5,
+     "v": 175,
+     "variant": "cqtp",
+     "w": 121,
+     "z": 210
+    },
+    "verifier_steps": []
+   },
+   "4": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c545e43ffa9d2cf6",
+     "instruction": "$DEFG$ is a cyclic quadrilateral. $GD$ and $FE$ are produced to meet at $H$, and $J$ is the point on $GF$ produced with $HJ \\parallel DE$. $DE$ produced meets $FJ$ at $K$, and $JT$ is a tangent to the circle at $T$. $GT$ and $FT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HG = \\frac{HD \\cdot JG}{JK}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{HG}{HD} = \\frac{JG}{JK}\\quad(\\text{prop theorem; }DK \\parallel HJ)",
+        "\\therefore HG = \\frac{HD \\cdot JG}{JK}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle HJF\\ |||\\ \\triangle GJH$, prove that $HJ^2 = GJ \\cdot JF$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{HJ}{GJ} = \\frac{JF}{JH}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore HJ^2 = GJ \\cdot JF"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle JTF\\ |||\\ \\triangle JGT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle JTF\\text{ and }\\triangle JGT:",
+        "\\hat{J}_2 = \\hat{J}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{G}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{F}_1 = J\\hat{T}G\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle JTF\\ |||\\ \\triangle JGT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HJ = JT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{JT}{JG} = \\frac{JF}{JT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore JT^2 = JG \\cdot JF",
+        "HJ^2 = GJ \\cdot JF\\quad(\\text{the second part})",
+        "\\therefore HJ^2 = JT^2",
+        "\\therefore HJ = JT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{HJ}{GJ} = \\frac{HF}{GH}\\quad(\\triangle HJF\\ |||\\ \\triangle GJH)",
+        "\\therefore HG = \\frac{JG \\cdot HF}{HJ}",
+        "HG = \\frac{HD \\cdot JG}{JK}\\quad(\\text{the first part})",
+        "\\therefore \\frac{HD \\cdot JG}{JK} = \\frac{JG \\cdot HF}{HJ}",
+        "\\therefore HD = \\frac{JK \\cdot HF}{HJ}",
+        "HJ = \\sqrt{JG \\cdot JF}\\quad(\\text{the second part})",
+        "\\therefore HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c545e43ffa9d2cf6",
+     "instruction": "$DEFG$ is a cyclic quadrilateral. $GD$ and $FE$ are produced to meet at $H$, and $J$ is the point on $GF$ produced with $HJ \\parallel DE$. $DE$ produced meets $FJ$ at $K$, and $JT$ is a tangent to the circle at $T$. $GT$ and $FT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HG = \\frac{HD \\cdot JG}{JK}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore HG = \\frac{HD \\cdot JG}{JK}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle HJF\\ |||\\ \\triangle GJH$, prove that $HJ^2 = GJ \\cdot JF$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore HJ^2 = GJ \\cdot JF"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle JTF\\ |||\\ \\triangle JGT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle JTF\\ |||\\ \\triangle JGT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HJ = JT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore HJ = JT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore HD = \\frac{JK \\cdot HF}{\\sqrt{JG \\cdot JF}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "K",
+      "P": "H",
+      "Q": "J",
+      "R": "G",
+      "S": "T",
+      "V": "E",
+      "W": "D",
+      "Z": "F"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -0.8,
+      "scale": 0.864
+     },
+     "pts": {
+      "E": [
+       -1.3184907283315448,
+       -0.10348722681920741
+      ],
+      "P": [
+       -0.8443259695007546,
+       1.0942023084076902
+      ],
+      "Q": [
+       -1.9424721048579165,
+       -0.169070312219036
+      ],
+      "R": [
+       0.9902680687415704,
+       0.13917310096006544
+      ],
+      "S": [
+       -0.4364987350344962,
+       -0.899704870673314
+      ],
+      "V": [
+       -0.9455185755993168,
+       0.3255681544571566
+      ],
+      "W": [
+       -0.4539904997395467,
+       0.8910065241883679
+      ],
+      "Z": [
+       -0.9975640502598242,
+       -0.06975647374412527
+      ]
+     },
+     "r": 8,
+     "v": 161,
+     "variant": "cqtp",
+     "w": 117,
+     "z": 184
+    },
+    "verifier_steps": []
+   },
+   "5": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "c107d6405903fbd5",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{XW}{XT} = \\frac{YW}{YZ}\\quad(\\text{prop theorem; }TZ \\parallel XY)",
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{YV}{YX}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle YSV\\text{ and }\\triangle YWS:",
+        "\\hat{Y}_2 = \\hat{Y}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{W}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{V}_1 = Y\\hat{S}W\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{YS}{YW} = \\frac{YV}{YS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore YS^2 = YW \\cdot YV",
+        "XY^2 = WY \\cdot YV\\quad(\\text{the second part})",
+        "\\therefore XY^2 = YS^2",
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{XY}{WY} = \\frac{XV}{WX}\\quad(\\triangle XYV\\ |||\\ \\triangle WYX)",
+        "\\therefore XW = \\frac{YW \\cdot XV}{XY}",
+        "XW = \\frac{XT \\cdot YW}{YZ}\\quad(\\text{the first part})",
+        "\\therefore \\frac{XT \\cdot YW}{YZ} = \\frac{YW \\cdot XV}{XY}",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{XY}",
+        "XY = \\sqrt{YW \\cdot YV}\\quad(\\text{the second part})",
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "c107d6405903fbd5",
+     "instruction": "$TUVW$ is a cyclic quadrilateral. $WT$ and $VU$ are produced to meet at $X$, and $Y$ is the point on $WV$ produced with $XY \\parallel TU$. $TU$ produced meets $VY$ at $Z$, and $YS$ is a tangent to the circle at $S$. $WS$ and $VS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XW = \\frac{XT \\cdot YW}{YZ}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore XW = \\frac{XT \\cdot YW}{YZ}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle XYV\\ |||\\ \\triangle WYX$, prove that $XY^2 = WY \\cdot YV$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore XY^2 = WY \\cdot YV"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle YSV\\ |||\\ \\triangle YWS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle YSV\\ |||\\ \\triangle YWS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XY = YS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore XY = YS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore XT = \\frac{YZ \\cdot XV}{\\sqrt{YW \\cdot YV}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "Z",
+      "P": "X",
+      "Q": "Y",
+      "R": "W",
+      "S": "S",
+      "V": "U",
+      "W": "T",
+      "Z": "V"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -18.8,
+      "scale": 0.92
+     },
+     "pts": {
+      "E": [
+       -1.364478851326139,
+       -0.5222422180717289
+      ],
+      "P": [
+       -1.0972937737098558,
+       0.952114039640232
+      ],
+      "Q": [
+       -2.045591811975826,
+       -0.7239970686097429
+      ],
+      "R": [
+       0.984807753012208,
+       0.17364817766693033
+      ],
+      "S": [
+       -0.13832824332237753,
+       -0.9903864382650568
+      ],
+      "V": [
+       -0.9902680687415704,
+       0.13917310096006533
+      ],
+      "W": [
+       -0.6293203910498373,
+       0.777145961456971
+      ],
+      "Z": [
+       -0.9205048534524404,
+       -0.39073112848927355
+      ]
+     },
+     "r": 10,
+     "v": 172,
+     "variant": "cqtp",
+     "w": 129,
+     "z": 203
+    },
+    "verifier_steps": []
+   },
+   "6": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "7b2b8ffcf2c596e2",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{AN}{AK} = \\frac{BN}{BC}\\quad(\\text{prop theorem; }KC \\parallel AB)",
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{BM}{BA}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle BDM\\text{ and }\\triangle BND:",
+        "\\hat{B}_2 = \\hat{B}_2\\quad(\\text{common})",
+        "\\hat{D}_1 = \\hat{N}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{M}_1 = B\\hat{D}N\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{BD}{BN} = \\frac{BM}{BD}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore BD^2 = BN \\cdot BM",
+        "AB^2 = NB \\cdot BM\\quad(\\text{the second part})",
+        "\\therefore AB^2 = BD^2",
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{AB}{NB} = \\frac{AM}{NA}\\quad(\\triangle ABM\\ |||\\ \\triangle NBA)",
+        "\\therefore AN = \\frac{BN \\cdot AM}{AB}",
+        "AN = \\frac{AK \\cdot BN}{BC}\\quad(\\text{the first part})",
+        "\\therefore \\frac{AK \\cdot BN}{BC} = \\frac{BN \\cdot AM}{AB}",
+        "\\therefore AK = \\frac{BC \\cdot AM}{AB}",
+        "AB = \\sqrt{BN \\cdot BM}\\quad(\\text{the second part})",
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "7b2b8ffcf2c596e2",
+     "instruction": "$KLMN$ is a cyclic quadrilateral. $NK$ and $ML$ are produced to meet at $A$, and $B$ is the point on $NM$ produced with $AB \\parallel KL$. $KL$ produced meets $MB$ at $C$, and $BD$ is a tangent to the circle at $D$. $ND$ and $MD$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AN = \\frac{AK \\cdot BN}{BC}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore AN = \\frac{AK \\cdot BN}{BC}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle ABM\\ |||\\ \\triangle NBA$, prove that $AB^2 = NB \\cdot BM$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore AB^2 = NB \\cdot BM"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle BDM\\ |||\\ \\triangle BND$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle BDM\\ |||\\ \\triangle BND\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AB = BD$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore AB = BD"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore AK = \\frac{BC \\cdot AM}{\\sqrt{BN \\cdot BM}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "C",
+      "P": "A",
+      "Q": "B",
+      "R": "N",
+      "S": "D",
+      "V": "L",
+      "W": "K",
+      "Z": "M"
+     },
+     "pose": {
+      "reflect": false,
+      "rotate_deg": -18.5,
+      "scale": 0.872
+     },
+     "pts": {
+      "E": [
+       -1.1351250684845209,
+       -0.572105037839873
+      ],
+      "P": [
+       -1.3772440393055323,
+       0.9846867221509505
+      ],
+      "Q": [
+       -1.9732840371582967,
+       -0.7966890566249138
+      ],
+      "R": [
+       1.0,
+       0.0
+      ],
+      "S": [
+       -0.1052752909735682,
+       -0.9944431170813294
+      ],
+      "V": [
+       -0.9902680687415703,
+       -0.13917310096006552
+      ],
+      "W": [
+       -0.7071067811865475,
+       0.7071067811865476
+      ],
+      "Z": [
+       -0.8660254037844386,
+       -0.5000000000000001
+      ]
+     },
+     "r": 0,
+     "v": 188,
+     "variant": "cqtp",
+     "w": 135,
+     "z": 210
+    },
+    "verifier_steps": []
+   },
+   "7": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "3e779fc1e4d4f447",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PR}{PW} = \\frac{QR}{QE}\\quad(\\text{prop theorem; }WE \\parallel PQ)",
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{QZ}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QSZ\\text{ and }\\triangle QRS:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{S}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{Z}_1 = Q\\hat{S}R\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QS}{QR} = \\frac{QZ}{QS}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QS^2 = QR \\cdot QZ",
+        "PQ^2 = RQ \\cdot QZ\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QS^2",
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{RQ} = \\frac{PZ}{RP}\\quad(\\triangle PQZ\\ |||\\ \\triangle RQP)",
+        "\\therefore PR = \\frac{QR \\cdot PZ}{PQ}",
+        "PR = \\frac{PW \\cdot QR}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PW \\cdot QR}{QE} = \\frac{QR \\cdot PZ}{PQ}",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{PQ}",
+        "PQ = \\sqrt{QR \\cdot QZ}\\quad(\\text{the second part})",
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "3e779fc1e4d4f447",
+     "instruction": "$WVZR$ is a cyclic quadrilateral. $RW$ and $ZV$ are produced to meet at $P$, and $Q$ is the point on $RZ$ produced with $PQ \\parallel WV$. $WV$ produced meets $ZQ$ at $E$, and $QS$ is a tangent to the circle at $S$. $RS$ and $ZS$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PR = \\frac{PW \\cdot QR}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PR = \\frac{PW \\cdot QR}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQZ\\ |||\\ \\triangle RQP$, prove that $PQ^2 = RQ \\cdot QZ$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = RQ \\cdot QZ"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QSZ\\ |||\\ \\triangle QRS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QSZ\\ |||\\ \\triangle QRS\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QS$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QS"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PW = \\frac{QE \\cdot PZ}{\\sqrt{QR \\cdot QZ}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "R",
+      "S": "S",
+      "V": "V",
+      "W": "W",
+      "Z": "Z"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -17.1,
+      "scale": 0.93
+     },
+     "pts": {
+      "E": [
+       -1.4600482676974667,
+       -0.258046693896235
+      ],
+      "P": [
+       -0.87221413941565,
+       1.0597878205137004
+      ],
+      "Q": [
+       -2.0710973262678616,
+       -0.34392403863182874
+      ],
+      "R": [
+       0.9961946980917455,
+       0.08715574274765817
+      ],
+      "S": [
+       -0.325839635230007,
+       -0.9454250536733073
+      ],
+      "V": [
+       -0.9335804264972017,
+       0.3583679495453002
+      ],
+      "W": [
+       -0.4999999999999998,
+       0.8660254037844387
+      ],
+      "Z": [
+       -0.981627183447664,
+       -0.19080899537654472
+      ]
+     },
+     "r": 5,
+     "v": 159,
+     "variant": "cqtp",
+     "w": 120,
+     "z": 191
+    },
+    "verifier_steps": []
+   },
+   "8": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "a8ef254a2f3e1c89",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PD}{PA} = \\frac{QD}{QE}\\quad(\\text{prop theorem; }AE \\parallel PQ)",
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{QC}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QTC\\text{ and }\\triangle QDT:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{D}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{C}_1 = Q\\hat{T}D\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QT}{QD} = \\frac{QC}{QT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QT^2 = QD \\cdot QC",
+        "PQ^2 = DQ \\cdot QC\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QT^2",
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{PC}{DP}\\quad(\\triangle PQC\\ |||\\ \\triangle DQP)",
+        "\\therefore PD = \\frac{QD \\cdot PC}{PQ}",
+        "PD = \\frac{PA \\cdot QD}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PA \\cdot QD}{QE} = \\frac{QD \\cdot PC}{PQ}",
+        "\\therefore PA = \\frac{QE \\cdot PC}{PQ}",
+        "PQ = \\sqrt{QD \\cdot QC}\\quad(\\text{the second part})",
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "a8ef254a2f3e1c89",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "D",
+      "S": "T",
+      "V": "B",
+      "W": "A",
+      "Z": "C"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": 8.2,
+      "scale": 0.863
+     },
+     "pts": {
+      "E": [
+       -1.432479673933312,
+       -0.2751114644715936
+      ],
+      "P": [
+       -0.9394698735441303,
+       1.2568414725601802
+      ],
+      "Q": [
+       -2.2488523747882603,
+       -0.3036198273775048
+      ],
+      "R": [
+       0.981627183447664,
+       -0.1908089953765448
+      ],
+      "S": [
+       -0.3166055767456753,
+       -0.9485572775397058
+      ],
+      "V": [
+       -0.9563047559630355,
+       0.2923717047227366
+      ],
+      "W": [
+       -0.4539904997395467,
+       0.8910065241883679
+      ],
+      "Z": [
+       -0.9659258262890683,
+       -0.2588190451025208
+      ]
+     },
+     "r": -11,
+     "v": 163,
+     "variant": "cqtp",
+     "w": 117,
+     "z": 195
+    },
+    "verifier_steps": []
+   },
+   "9": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "39d50b21c5f45fa1",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\frac{PD}{PA} = \\frac{QD}{QE}\\quad(\\text{prop theorem; }AE \\parallel PQ)",
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{QC}{QP}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{In }\\triangle QTC\\text{ and }\\triangle QDT:",
+        "\\hat{Q}_2 = \\hat{Q}_2\\quad(\\text{common})",
+        "\\hat{T}_1 = \\hat{D}_2\\quad(\\text{tan-chord theorem})",
+        "\\hat{C}_1 = Q\\hat{T}D\\quad(\\text{sum of }\\angle\\text{s in }\\triangle)",
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\frac{QT}{QD} = \\frac{QC}{QT}\\quad(|||\\ \\triangle\\text{s})",
+        "\\therefore QT^2 = QD \\cdot QC",
+        "PQ^2 = DQ \\cdot QC\\quad(\\text{the second part})",
+        "\\therefore PQ^2 = QT^2",
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\frac{PQ}{DQ} = \\frac{PC}{DP}\\quad(\\triangle PQC\\ |||\\ \\triangle DQP)",
+        "\\therefore PD = \\frac{QD \\cdot PC}{PQ}",
+        "PD = \\frac{PA \\cdot QD}{QE}\\quad(\\text{the first part})",
+        "\\therefore \\frac{PA \\cdot QD}{QE} = \\frac{QD \\cdot PC}{PQ}",
+        "\\therefore PA = \\frac{QE \\cdot PC}{PQ}",
+        "PQ = \\sqrt{QD \\cdot QC}\\quad(\\text{the second part})",
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "39d50b21c5f45fa1",
+     "instruction": "$ABCD$ is a cyclic quadrilateral. $DA$ and $CB$ are produced to meet at $P$, and $Q$ is the point on $DC$ produced with $PQ \\parallel AB$. $AB$ produced meets $CQ$ at $E$, and $QT$ is a tangent to the circle at $T$. $DT$ and $CT$ are joined.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PD = \\frac{PA \\cdot QD}{QE}$.",
+       "marks": 2,
+       "memo_steps": [
+        "\\therefore PD = \\frac{PA \\cdot QD}{QE}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Given that $\\triangle PQC\\ |||\\ \\triangle DQP$, prove that $PQ^2 = DQ \\cdot QC$.",
+       "marks": 1,
+       "memo_steps": [
+        "\\therefore PQ^2 = DQ \\cdot QC"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $\\triangle QTC\\ |||\\ \\triangle QDT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore \\triangle QTC\\ |||\\ \\triangle QDT\\quad(\\angle\\angle\\angle)"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PQ = QT$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\therefore PQ = QT"
+       ],
+       "suffix": "4"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Prove that $PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}$.",
+       "marks": 4,
+       "memo_steps": [
+        "\\therefore PA = \\frac{QE \\cdot PC}{\\sqrt{QD \\cdot QC}}"
+       ],
+       "suffix": "5"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "labels": {
+      "E": "E",
+      "P": "P",
+      "Q": "Q",
+      "R": "D",
+      "S": "T",
+      "V": "B",
+      "W": "A",
+      "Z": "C"
+     },
+     "pose": {
+      "reflect": true,
+      "rotate_deg": -12.6,
+      "scale": 0.951
+     },
+     "pts": {
+      "E": [
+       -1.3373253284026378,
+       -0.5747504819472454
+      ],
+      "P": [
+       -1.2988678193408232,
+       1.2823109439675626
+      ],
+      "Q": [
+       -2.447916368379489,
+       -0.7906275116235264
+      ],
+      "R": [
+       0.992546151641322,
+       -0.12186934340514748
+      ],
+      "S": [
+       -0.08674845318368019,
+       -0.9962302474178542
+      ],
+      "V": [
+       -0.9993908270190958,
+       0.03489949670250114
+      ],
+      "W": [
+       -0.5591929034707467,
+       0.8290375725550417
+      ],
+      "Z": [
+       -0.8746197071393959,
+       -0.48480962024633695
+      ]
+     },
+     "r": -7,
+     "v": 178,
+     "variant": "cqtp",
+     "w": 124,
+     "z": 209
+    },
+    "verifier_steps": []
+   }
+  },
   "diameter_chord_proportion": {
    "0": {
     "canonicals": [

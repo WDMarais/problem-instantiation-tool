@@ -25,6 +25,15 @@ from content.problems.cyclic_quad_perpendicular_chord import (
 from content.problems.cyclic_quad_perpendicular_chord import (
     cyclic_quad_perpendicular_chord,
 )
+from content.problems.cyclic_quad_tangent_proportion import (
+    NUMBERED as TANGENT_PROPORTION_NUMBERED,
+)
+from content.problems.cyclic_quad_tangent_proportion import (
+    ROLES as TANGENT_PROPORTION_ROLES,
+)
+from content.problems.cyclic_quad_tangent_proportion import (
+    cyclic_quad_tangent_proportion,
+)
 from content.problems.diameter_chord_proportion import diameter_chord_proportion
 from content.problems.diameter_tangent_angles import diameter_tangent_angles
 from content.problems.isosceles_cyclic_two_tangents import (
@@ -3157,4 +3166,208 @@ PARALLEL_LINES_RATIO_AREA_PARTS = (
     PartSpec("ratio", _parallel_lines_ratio_area_ratio, default_marks=2),
     PartSpec("produced", _parallel_lines_ratio_area_produced, default_marks=4),
     PartSpec("area", _parallel_lines_ratio_area_area, default_marks=4),
+)
+
+
+def _tangent_proportion_scene(params: dict) -> str:
+    """The circle through W, V, Z, R and S; RW produced and ZV produced to P, RZ
+    produced to Q, PQ and WE (each with the parallel arrow), the tangent QS, and
+    RS and ZS. The angles are numbered as the source numbers them."""
+    lab, at = params["labels"], params["pts"]
+
+    def u(frm: str, to: str) -> tuple[float, float]:
+        (x1, y1), (x2, y2) = at[frm], at[to]
+        return _unit(x2 - x1, y2 - y1)
+
+    def away(role: str, *rays: str) -> tuple[float, float]:
+        sx = sum(u(role, r)[0] for r in rays)
+        sy = sum(u(role, r)[1] for r in rays)
+        return (-sx, -sy)
+
+    def between(role: str, r1: str, r2: str) -> tuple[float, float]:
+        (ax, ay), (bx, by) = u(role, r1), u(role, r2)
+        return (ax + bx, ay + by)
+
+    # W sits on the straight line PR: its letter goes off the side V is not on
+    (px, py), (rx, ry) = at["P"], at["R"]
+    nx, ny = -(ry - py), rx - px
+    (wx, wy), (vx, vy) = at["W"], at["V"]
+    if nx * (vx - wx) + ny * (vy - wy) > 0:
+        nx, ny = -nx, -ny
+    dirs = {
+        "P": away("P", "Q", "V", "W"),
+        "Q": away("Q", "P", "Z", "S"),
+        "R": away("R", "W", "Z", "S"),
+        "S": away("S", "Q", "Z", "R"),
+        "W": (nx, ny),
+        "V": between("V", "P", "E"),
+        "Z": between("Z", "V", "Q"),
+        "E": (-u("E", "V")[0], -u("E", "V")[1]),  # on WE produced, not drawn
+    }
+    pts = {
+        role: Point(role, x, y, label=lab[role], label_dir=dirs[role])
+        for role, (x, y) in at.items()
+    }
+    angles = [
+        Angle(v, r1, r2, label=num, arcs=0, radius=_number_radius(pts, v, r1, r2))
+        for v, num, r1, r2 in TANGENT_PROPORTION_NUMBERED
+    ]
+    fig = GeometryFigure(
+        points=[Point("O", 0.0, 0.0, dot=False, label=""), *pts.values()],
+        circles=[EuclidCircle("O", 1.0)],
+        segments=[
+            Segment("P", "R"),  # RW produced
+            Segment("P", "Z"),  # ZV produced
+            Segment("Q", "R"),  # RZ produced, through E
+            Segment("P", "Q", arrows=1),
+            Segment("W", "E", arrows=1, mark_pos=0.8),  # WV produced
+            Segment("Q", "S"),
+            Segment("R", "S"),
+            Segment("Z", "S"),
+        ],
+        angles=angles,
+        pose=Pose(**params["pose"]),
+        width=440,
+        height=360,
+        pad=36,
+    )
+    return render_figure(fig)
+
+
+@dataclass(frozen=True)
+class _TangentProportionValues:
+    """The letters the stem shares with its parts."""
+
+    w: str
+    v: str
+    z: str
+    r: str
+    p: str
+    q: str
+    e: str
+    s: str
+
+
+def _tangent_proportion_values(params: dict) -> _TangentProportionValues:
+    lab = params["labels"]
+    return _TangentProportionValues(*(lab[k] for k in TANGENT_PROPORTION_ROLES))
+
+
+@registers(cyclic_quad_tangent_proportion)
+def template_cyclic_quad_tangent_proportion(
+    params: dict, detail: str = "full"
+) -> ProblemCard:
+    """Compound (shared-stem) card for 2025 November P2 11.2: a cyclic quad, two
+    of its sides produced to meet, a parallel and a tangent; five riders on
+    proportion and similar triangles."""
+    v = _tangent_proportion_values(params)
+    w, vv, z, r, p, q, e, s = v.w, v.v, v.z, v.r, v.p, v.q, v.e, v.s
+    return ProblemCard(
+        instruction=(
+            rf"${w}{vv}{z}{r}$ is a cyclic quadrilateral. ${r}{w}$ and ${z}{vv}$ "
+            rf"are produced to meet at ${p}$, and ${q}$ is the point on ${r}{z}$ "
+            rf"produced with ${p}{q} \parallel {w}{vv}$. ${w}{vv}$ produced meets "
+            rf"${z}{q}$ at ${e}$, and ${q}{s}$ is a tangent to the circle at "
+            rf"${s}$. ${r}{s}$ and ${z}{s}$ are joined."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            CYCLIC_QUAD_TANGENT_PROPORTION_PARTS,
+            cyclic_quad_tangent_proportion,
+            v,
+            detail,
+        ),
+        graph_svg=_tangent_proportion_scene(params),
+    )
+
+
+def _dot(*segs: str) -> str:
+    return r" \cdot ".join(segs)
+
+
+def _tangent_proportion_length(v: _TangentProportionValues) -> PartText:
+    w, p, q, r, e = v.w, v.p, v.q, v.r, v.e
+    claim = _frac(_dot(p + w, q + r), q + e)
+    return PartText(
+        rf"Prove that ${p}{r} = {claim}$.",
+        [
+            rf"{_frac(p + r, p + w)} = {_frac(q + r, q + e)}\quad"
+            rf"(\text{{prop theorem; }}{w}{e} \parallel {p}{q})",
+            rf"\therefore {p}{r} = {claim}",
+        ],
+    )
+
+
+def _tangent_proportion_square(v: _TangentProportionValues) -> PartText:
+    z, r, p, q = v.z, v.r, v.p, v.q
+    return PartText(
+        rf"Given that $\triangle {p}{q}{z}\ |||\ \triangle {r}{q}{p}$, prove that "
+        rf"${p}{q}^2 = {_dot(r + q, q + z)}$.",
+        [
+            rf"{_frac(p + q, r + q)} = {_frac(q + z, q + p)}\quad"
+            rf"(|||\ \triangle\text{{s}})",
+            rf"\therefore {p}{q}^2 = {_dot(r + q, q + z)}",
+        ],
+    )
+
+
+def _tangent_proportion_similar(v: _TangentProportionValues) -> PartText:
+    z, r, q, s = v.z, v.r, v.q, v.s
+    q2, s1, r2, z1 = _hat(q, "2"), _hat(s, "1"), _hat(r, "2"), _hat(z, "1")
+    qsr = rf"{q}\hat{{{s}}}{r}"
+    return PartText(
+        rf"Prove that $\triangle {q}{s}{z}\ |||\ \triangle {q}{r}{s}$.",
+        [
+            rf"\text{{In }}\triangle {q}{s}{z}\text{{ and }}\triangle {q}{r}{s}:",
+            rf"{q2} = {q2}\quad(\text{{common}})",
+            rf"{s1} = {r2}\quad(\text{{tan-chord theorem}})",
+            rf"{z1} = {qsr}\quad(\text{{sum of }}\angle\text{{s in }}\triangle)",
+            rf"\therefore \triangle {q}{s}{z}\ |||\ \triangle {q}{r}{s}"
+            r"\quad(\angle\angle\angle)",
+        ],
+    )
+
+
+def _tangent_proportion_equal(v: _TangentProportionValues) -> PartText:
+    z, r, p, q, s = v.z, v.r, v.p, v.q, v.s
+    return PartText(
+        rf"Prove that ${p}{q} = {q}{s}$.",
+        [
+            rf"{_frac(q + s, q + r)} = {_frac(q + z, q + s)}\quad"
+            rf"(|||\ \triangle\text{{s}})",
+            rf"\therefore {q}{s}^2 = {_dot(q + r, q + z)}",
+            rf"{p}{q}^2 = {_dot(r + q, q + z)}\quad(\text{{the second part}})",
+            rf"\therefore {p}{q}^2 = {q}{s}^2",
+            rf"\therefore {p}{q} = {q}{s}",
+        ],
+    )
+
+
+def _tangent_proportion_combined(v: _TangentProportionValues) -> PartText:
+    w, z, r, p, q, e = v.w, v.z, v.r, v.p, v.q, v.e
+    root = rf"\sqrt{{{_dot(q + r, q + z)}}}"
+    return PartText(
+        rf"Prove that ${p}{w} = {_frac(_dot(q + e, p + z), root)}$.",
+        [
+            rf"{_frac(p + q, r + q)} = {_frac(p + z, r + p)}\quad"
+            rf"(\triangle {p}{q}{z}\ |||\ \triangle {r}{q}{p})",
+            rf"\therefore {p}{r} = {_frac(_dot(q + r, p + z), p + q)}",
+            rf"{p}{r} = {_frac(_dot(p + w, q + r), q + e)}\quad"
+            rf"(\text{{the first part}})",
+            rf"\therefore {_frac(_dot(p + w, q + r), q + e)} = "
+            rf"{_frac(_dot(q + r, p + z), p + q)}",
+            rf"\therefore {p}{w} = {_frac(_dot(q + e, p + z), p + q)}",
+            rf"{p}{q} = {root}\quad(\text{{the second part}})",
+            rf"\therefore {p}{w} = {_frac(_dot(q + e, p + z), root)}",
+        ],
+    )
+
+
+CYCLIC_QUAD_TANGENT_PROPORTION_PARTS = (
+    PartSpec("length", _tangent_proportion_length, default_marks=2),
+    PartSpec("square", _tangent_proportion_square, default_marks=1),
+    PartSpec("similar", _tangent_proportion_similar, default_marks=3),
+    PartSpec("equal", _tangent_proportion_equal, default_marks=3),
+    PartSpec("combined", _tangent_proportion_combined, default_marks=4),
 )
