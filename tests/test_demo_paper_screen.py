@@ -92,6 +92,12 @@ def _go(page, span: str) -> None:
     page.clock.run_for(1100)
 
 
+def _still(page) -> None:
+    """Hold the fake clock still between steps: on a busy machine, real seconds
+    passing between them would otherwise show up in times read to the second."""
+    page.clock.pause_at(page.evaluate("Date.now()") + 1000)
+
+
 def _marks_of(page, question: str) -> int:
     text = page.locator(f"#{question} .q-marks").inner_text()
     return int(re.sub(r"\D", "", text))
@@ -193,6 +199,7 @@ def _exam(page, question: str) -> str:
 
 
 def test_the_bar_s_table_has_each_question_s_time_and_the_total(page):
+    _still(page)
     page.click(".pt-start")
     page.click('.qnav a[data-target="q3"]')
     _go(page, "00:10:00")
@@ -231,6 +238,7 @@ def test_the_bar_s_table_has_each_question_s_time_and_the_total(page):
 
 
 def test_a_question_s_time_has_its_self_marked_score_beside_it(page):
+    _still(page)
     page.click(".pt-start")
     _go(page, "00:04:00")
     q1 = _exam(page, "q1")
@@ -269,6 +277,7 @@ def test_a_tick_is_named_for_its_part(page):
 
 
 def test_a_page_in_the_background_counts_for_no_question(page):
+    _still(page)
     page.click(".pt-start")
     page.click('.qnav a[data-target="q2"]')
     _go(page, "00:05:00")
@@ -336,6 +345,7 @@ def test_a_paused_clock_stands_still_and_a_reload_keeps_it(page):
 
 
 def test_another_tab_on_the_same_paper_has_its_own_clock(page):
+    _still(page)
     page.click(".pt-start")
     _ticked(page, 1)
     _go(page, "00:20:00")
