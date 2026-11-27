@@ -1173,6 +1173,8 @@ PRINTED_PAGES: dict[str, dict[str, int]] = {
     "2025_mj_p2": {"paper": 24, "memo": 4},
     "2026_mj_p1": {"paper": 23, "memo": 7},
     "2026_mj_p2": {"paper": 25, "memo": 7},
+    "2025_nov_p1": {"paper": 23, "memo": 7},
+    "2025_nov_p2": {"paper": 25, "memo": 7},
     "2024_nov_p1": {"paper": 22, "memo": 7},
     "2023_nov_p1": {"paper": 22, "memo": 7},
     "2024_nov_p2": {"paper": 23, "memo": 7},
@@ -2821,10 +2823,10 @@ _NOV2024_P1 = PaperSpec(
     ),
 )
 
-# 2025 November P1 — a draft, built a whole question per family as the 2026-11-19
-# re-triage plans (docs/past-paper-coverage/2025_nov_p1.md). Numbers and marks are
-# held to tests/skeletons/2025_nov_p1.json; the build order is on the board card
-# nov2025-p1-build. Questions not here yet are still being built.
+# 2025 November P1 — built a whole question per family as the 2026-11-19 re-triage
+# planned (docs/past-paper-coverage/2025_nov_p1.md). Numbers and marks are held to
+# tests/skeletons/2025_nov_p1.json; the build order is on the board card
+# nov2025-p1-build.
 _NOV2025_P1 = PaperSpec(
     title="Mathematics P1 · November 2025",
     source="2025 November P1",
@@ -4381,6 +4383,8 @@ _NOV2025_P2 = PaperSpec(
 PAPERS: dict[str, PaperSpec] = {
     "2026_mj_p1": _MJ2026_P1,
     "2026_mj_p2": _MJ2026_P2,
+    "2025_nov_p1": _NOV2025_P1,
+    "2025_nov_p2": _NOV2025_P2,
     "2025_mj_p1": _MJ2025_P1,
     "2025_mj_p2": _MJ2025_P2,
     "2024_nov_p1": _NOV2024_P1,
@@ -4390,10 +4394,7 @@ PAPERS: dict[str, PaperSpec] = {
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
-DRAFT_PAPERS: dict[str, PaperSpec] = {
-    "2025_nov_p2": _NOV2025_P2,
-    "2025_nov_p1": _NOV2025_P1,
-}
+DRAFT_PAPERS: dict[str, PaperSpec] = {}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
