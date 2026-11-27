@@ -119,7 +119,7 @@ side by side. Run a heavy command by hand through the same lock with
 `tools/dev/heavy.sh` (e.g. `tools/dev/heavy.sh uv run pytest -q`).
 
 Before deploying a change to a served generator, run the seed sweep
-(`uv run python -m worksheets.sweep_seeds paper sheet`, about half an hour).
+(`uv run python -m worksheets.sweep_seeds paper sheet`, about 2½ hours on 4 workers as of 2026-11-27).
 
 ## Design docs
 
