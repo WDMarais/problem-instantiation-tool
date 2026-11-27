@@ -33,6 +33,8 @@ from dataclasses import dataclass, field
 from multiprocessing import Pool
 from pathlib import Path
 
+from worksheets.progress import Progress
+
 PIN_DIR = Path(__file__).resolve().parent.parent / "tests" / "pins"
 KINDS = ("paper", "sheet")
 WIDTH = 7  # hex digits per hash: a changed item slips through 1 time in 268 million
@@ -232,10 +234,12 @@ def generate(todo: list[Doc], seeds: range, workers: int) -> dict[Doc, Pins]:
     else:
         pool = Pool(workers)
         results = pool.imap_unordered(_job, items, chunksize=8)
+    progress = Progress(d.kind for d, _ in items)
     for i, (doc, seed, hashes) in enumerate(results, 1):
         found[doc][seed] = hashes
+        progress.done(doc.kind)
         if i % 2000 == 0:
-            print(f"{i}/{len(items)} …", file=sys.stderr, flush=True)
+            print(progress.line(), file=sys.stderr, flush=True)
     if workers > 1:
         pool.close()
         pool.join()

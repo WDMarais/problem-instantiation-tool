@@ -45,6 +45,8 @@ from dataclasses import asdict, dataclass, field
 from multiprocessing import Pool
 from pathlib import Path
 
+from worksheets.progress import Progress
+
 KINDS = ("paper", "sheet", "draft")
 TIMEOUT_S = {"paper": 30, "sheet": 10, "draft": 30}  # the slowest seen: 1.4 s, 6 ms
 
@@ -253,14 +255,16 @@ def main(argv: list[str] | None = None) -> int:
     out = args.out.open("w") if args.out else None
     tallies: dict[tuple[str, str], Tally] = {}
     t = time.perf_counter()
+    progress = Progress(p.kind for p in todo)
     for i, r in enumerate(sweep(todo, args.workers), 1):
+        progress.done(r.page.kind)
         tallies.setdefault((r.page.kind, r.page.name), Tally()).add(r)
         if out:
             out.write(json.dumps({**asdict(r.page), "s": r.secs, "err": r.err}) + "\n")
         if r.err:
             print(f"FAILED {r.page.kind} {r.page.name} seed {r.page.seed}", flush=True)
         if i % 1000 == 0:
-            print(f"{i}/{len(todo)} …", file=sys.stderr, flush=True)
+            print(progress.line(), file=sys.stderr, flush=True)
     if out:
         out.close()
     print(summary(tallies, time.perf_counter() - t))
