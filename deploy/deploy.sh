@@ -23,6 +23,14 @@ if [[ -n "$(git -C "$HERE" status --porcelain)" ]]; then
   echo "Uncommitted changes: the box only gets what is pushed. Commit first." >&2
   exit 1
 fi
+# a finished paper left in DRAFT_PAPERS is not served: say so before anything ships
+drafts="$(cd "$HERE/.." && uv run python -c \
+  'from worksheets.paper import DRAFT_PAPERS; print(" ".join(DRAFT_PAPERS))')"
+if [[ -n "$drafts" ]]; then
+  echo "Not served by this deploy (still in DRAFT_PAPERS): $drafts" >&2
+  read -r -p "Deploy anyway? [y/N] " answer
+  [[ "$answer" == [yY] ]] || exit 1
+fi
 
 git -C "$HERE" push origin main
 ssh -t pit 'python3 ~/problem-instantiation-tool/deploy/box.py update'
