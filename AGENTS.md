@@ -45,7 +45,9 @@ in the code.
   together, and never stack a rerun on a slow run (suspect swap first).
   `finish.py`'s suite and browser steps take a lock shared by every worktree
   (`heavy.lock` in git's common directory); run the full suite or the seed sweep
-  by hand through `tools/dev/heavy.sh` so it takes the same lock.
+  by hand through `tools/dev/heavy.sh` so it takes the same lock. It also logs the
+  run to `var/heavy/latest.log`: read progress there, and never start a long run
+  whose only output goes through `| tail`.
 - The suite runs in parallel (`-n auto --dist worksteal`) under a memory budget
   (`tests/conftest.py`); `-n0` to debug one test.
 - Local servers: `tools/dev/server.sh` picks a free port in 8790–8799 per checkout;
@@ -69,7 +71,7 @@ in the code.
   what to edit and let the user do it.
 - Deploys, and anything outward-facing (pushes, posts, fetches that publish), wait
   for the user's go-ahead. Before deploying a change to a served generator, run
-  `uv run python -m worksheets.sweep_seeds paper sheet` (about half an hour) on its
+  `uv run python -m worksheets.sweep_seeds paper sheet` (about 2½ hours as of 2026-11-27) on its
   own.
 - Draft papers (`DRAFT_PAPERS`) are not served, so they can change freely; a served
   paper's seeds are links people hold, so changing what a seed draws is a decision.
