@@ -11,9 +11,15 @@ log_format pit "$time_iso8601\t$remote_addr\t$host\t$request_method\t$request_ur
                "$status\t$body_bytes_sent\t$request_time\t$http_user_agent";
 
 # Every page is generated live (a sympy build plus a Deno KaTeX pass, ~0.2-0.6 s), so a
-# client asking for fresh variants as fast as it can costs real CPU. One page a second
-# per address, with room for a burst of clicking through variants; past that, 429.
-limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=1r/s;
+# client asking for fresh variants as fast as it can costs real CPU. But one address
+# is often a whole school behind its NAT, so the limit is sized for a class: two pages
+# a second, and a burst of 40 where the first 12 go straight through and the rest wait
+# their turn rather than get a 429. 30 class links opened from one address in 3 s: at
+# 1 r/s with a burst of 10, 16 of them got 429; with this, all 30 load, the slowest in
+# 6.2 s (local nginx 1.24, two cores, 2026-11-28). Readers on 13-27 Nov never went past
+# 4 pages in 10 s from one address; the scanners that did are still cut off at 40.
+# /print/ keeps the old burst: one print is up to 40 papers already.
+limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=2r/s;
 
 # The pages that generate nothing (the menu, the landing page, /help, the favicon and
 # robots.txt; ~0.003 s each) get a limit of their own. Under pit_generate, a school
@@ -103,7 +109,7 @@ server {
     gzip_types text/css application/javascript text/plain;
 
     location / {
-        limit_req zone=pit_generate burst=10 nodelay;
+        limit_req zone=pit_generate burst=40 delay=12;
         limit_conn pit_inflight 16;
         proxy_pass http://127.0.0.1:8000;
     }
