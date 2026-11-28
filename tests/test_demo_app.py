@@ -883,6 +883,19 @@ def test_the_bare_domain_is_the_landing_page_and_links_into_the_tool():
 
 
 @needs_deno
+def test_the_front_pages_srs_preview_link_opens_the_teaser_on_either_host():
+    # on the tool's host a relative link; on the bare domain the tool's address
+    for front, want in (
+        (client.get("/home").text, "/srs/simulated"),
+        (site.get("/").text, "https://beta.chunkingtools.com/srs/simulated"),
+    ):
+        href = re.search(r'<a id="srs-preview" href="([^"]+)"', front)[1]
+        assert href == want
+        page = client.get(href.removeprefix("https://beta.chunkingtools.com"))
+        assert page.status_code == 200 and "Preview" in page.text
+
+
+@needs_deno
 def test_the_landing_page_fetches_its_question_on_its_own_host():
     r = site.get("/home/paper/2025_mj_p1", params={"seed": 7, "q": "1"})
     assert r.status_code == 200 and '<span class="num">1.1.1</span>' in r.text
