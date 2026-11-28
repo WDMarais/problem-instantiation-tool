@@ -109,6 +109,13 @@ def test_picking_a_paper_shows_its_questions_and_links_its_whole_paper(home):
     assert chips == [f"Q{n}" for n in want.split(",")]
 
 
+def test_the_srs_preview_shows_on_the_first_screen_at_a_fingers_size(home):
+    link = home.locator("#srs-preview")
+    box = link.bounding_box()
+    assert link.is_visible() and box["height"] >= 44
+    assert box["y"] + box["height"] <= 844  # no scrolling to find it
+
+
 axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
 
 
