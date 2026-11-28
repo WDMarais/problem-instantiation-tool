@@ -620,9 +620,23 @@ body.tabbed .qsection.active { display: block; }
     .slot { padding: 2.5mm 9mm 2.5mm 11mm; }
     .slot.depth-3 { margin-left: 3mm; }
     .slot-graph svg { max-width: 100%; height: auto; }
-    .memo-row { padding: 1.5mm 20mm 1.5mm 11mm; }
+    /* the gutter holds the marks; a badge beside them needs the wider one */
+    .memo-row { padding: 1.5mm 11mm 1.5mm 11mm; }
+    .memo-row:has(.memo-badge) { padding-right: 20mm; }
     .qnav.has-select a { display: none; }
     .qnav.has-select select { display: block; }
+    /* left, clear of the site's corner button */
+    .q-memo-toggle { margin-left: 0; }
+}
+/* a finger: a question's memo button a 44px target. The tab bar sticks to the top,
+   so its tabs are drawn at 36px, reaching the rest with an
+   invisible margin. */
+@media screen and (pointer: coarse) {
+    .qnav select { min-height: 44px; }
+    .qnav a { position: relative; display: inline-flex; align-items: center;
+              min-height: 36px; }
+    .qnav a::after { content: ""; position: absolute; inset: -5px -2px; }
+    .q-memo-toggle { min-height: 44px; padding: 4px 16px; }
 }
 
 /* print / PDF: native paged media owns the breaks — one question per page,
