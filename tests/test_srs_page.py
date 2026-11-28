@@ -1,12 +1,17 @@
-"""The draft route page: a day of a simulated student's route, behind PIT_DRAFTS.
-Numbers only."""
+"""The SRS teaser page: a day of a simulated student's route. Numbers only."""
+
+import html
+import re
 
 import pytest
 from fastapi.testclient import TestClient
 
 import demo.app as app_module
 from content.renderers.katex_static import _deno_bin
-from srs.page import MAX_DAY, RouteDayError, render_route_html
+from srs.items import BOOKKEEPING, item_skills, programme
+from srs.labels import label
+from srs.page import FIRST_DAY, MAX_DAY, RouteDayError, render_route_html
+from srs.schedule import fold
 from srs.simulate import run
 
 
@@ -29,8 +34,66 @@ def test_the_page_shows_each_item_on_the_route(day):
     page = render_route_html("sim-1", day)
     assert page.count('class="item"') == len(route.items)
     for key in route.items:
-        assert key in page
+        assert f'data-item="{html.escape(key, quote=True)}"' in page
     assert "katex-error" not in page
+
+
+@needs_deno
+def test_steps_are_named_in_plain_words_never_by_skill_id():
+    page = render_route_html("sim-1", 3)
+    ever = {e.skill for d in run("sim-1", 4) for e in d.evidence}
+    for skill in {s for it in programme() for s in item_skills(it.key)}:
+        assert skill not in page
+    for skill in ever - BOOKKEEPING:
+        assert html.escape(label(skill)) in page
+
+
+@needs_deno
+def test_each_step_says_when_it_comes_back():
+    day = 3
+    page = render_route_html("sim-1", day)
+    days = run("sim-1", day + 1)
+    after = fold(e for d in days for e in d.evidence)
+    worked = {e.skill for e in days[-1].evidence} - BOOKKEEPING
+    for skill in worked:
+        gap = after[skill].due_day - day
+        when = "back tomorrow" if gap == 1 else f"back in {gap} days"
+        row = re.search(
+            re.escape(html.escape(label(skill))) + r".*?</span>"
+            r'<span class="next">([^<]*)</span>',
+            page,
+        )
+        assert row and row.group(1) == when
+
+
+@needs_deno
+def test_the_page_lays_out_for_a_phone():
+    page = render_route_html("sim-1", 0)
+    head = page.split("</head>")[0]
+    assert '<meta name="viewport" content="width=device-width' in head
+
+
+@pytest.mark.parametrize("name", ["sim-1", "sim-2"])
+def test_what_the_page_says_about_spacing_holds_over_the_whole_preview(name):
+    """The page says a wrong step is back within a day or two, and each right day
+    after that pushes the next review further out."""
+    ledger, gap_after_pass = [], {}
+    for d in run(name, MAX_DAY + 1):
+        ledger += d.evidence
+        after = fold(ledger)
+        passed: dict[str, bool] = {}
+        for e in d.evidence:
+            passed[e.skill] = passed.get(e.skill, True) and e.outcome == "pass"
+        for skill, ok in passed.items():
+            if skill in BOOKKEEPING:
+                continue
+            gap = after[skill].due_day - d.route.day
+            if not ok:
+                assert 1 <= gap <= 2, (d.route.day, skill, gap)
+                gap_after_pass.pop(skill, None)
+                continue
+            assert gap >= gap_after_pass.get(skill, 1), (d.route.day, skill, gap)
+            gap_after_pass[skill] = gap
 
 
 @pytest.mark.parametrize("day", [-1, MAX_DAY + 1])
@@ -39,15 +102,17 @@ def test_a_day_out_of_range_is_loud(day):
         render_route_html("sim-1", day)
 
 
-def test_the_route_is_not_served_without_the_drafts():
-    assert not app_module.DRAFTS
-    assert client.get("/srs/simulated?day=0").status_code == 404
-
-
 @needs_deno
-def test_with_the_drafts_the_route_is_served(monkeypatch):
-    monkeypatch.setattr(app_module, "DRAFTS", True)
+def test_the_route_is_served_without_the_drafts():
+    assert not app_module.DRAFTS
     page = client.get("/srs/simulated?student=t&day=1")
     assert page.status_code == 200
     assert 'href="/srs/simulated?student=t&amp;day=2"' in page.text
     assert client.get(f"/srs/simulated?day={MAX_DAY + 1}").status_code == 400
+
+
+@needs_deno
+def test_with_no_day_the_page_opens_a_week_in():
+    page = client.get("/srs/simulated")
+    assert page.status_code == 200
+    assert f"maths revision: day {FIRST_DAY}</h1>" in page.text

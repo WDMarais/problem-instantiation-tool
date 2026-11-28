@@ -9,6 +9,7 @@ per Playwright upgrade).
     uv run python tools/dev/shot.py memo /paper/2026_mj_p2?seed=4 7 out.png
     uv run python tools/dev/shot.py svg parallel_lines_circle out.png --seeds 0 1 2
     uv run python tools/dev/shot.py menu / out.png --width 390 --height 844
+    uv run python tools/dev/shot.py page /srs/simulated?day=3 out.png --width 390
 
 - **question**: the question tab ``QID`` of a paper page (clicked in its nav), at
   the sheet's full width;
@@ -20,6 +21,9 @@ per Playwright upgrade).
   seeds, side by side; no server needed.
 - **menu**: the page with its chooser clicked open, the viewport as it is (a phone
   at ``--width 390``).
+- **page**: the whole page, top to bottom, as a phone browser shows it at
+  ``--width`` (mobile emulation, so a page with no viewport meta tag is laid out
+  at 980 px and shrunk, as on a real phone), with horizontal scroll reported.
 
 A URL starting with "/" goes to the local dev server (tools/dev/server.sh).
 """
@@ -123,6 +127,19 @@ def menu(page, url: str, out: str, width: int, height: int) -> None:
     page.screenshot(path=out)
 
 
+def whole(page, url: str, out: str, width: int) -> None:
+    page.set_viewport_size({"width": width, "height": 844})
+    page.goto(_url(url))
+    page.wait_for_timeout(600)
+    wide = page.evaluate("document.documentElement.scrollWidth")
+    seen = page.evaluate("window.innerWidth")
+    if seen != width:
+        print(f"no phone layout: laid out {seen} px wide, shrunk to {width}")
+    elif wide > width:
+        print(f"horizontal scroll: the page is {wide} px wide at {width}")
+    page.screenshot(path=out, full_page=True)
+
+
 def svg(page, problem_id: str, out: str, seeds: list[int]) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from problem_instantiation_tool.engine import Engine
@@ -169,10 +186,16 @@ def main() -> None:
     mn.add_argument("out")
     mn.add_argument("--width", type=int, default=1280)
     mn.add_argument("--height", type=int, default=800)
+    pg = sub.add_parser("page")
+    pg.add_argument("url")
+    pg.add_argument("out")
+    pg.add_argument("--width", type=int, default=390)
     a = ap.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page()
+        # a phone honours (or lacks) the viewport meta tag; a desktop page ignores it
+        phone = {"is_mobile": True, "has_touch": True} if a.cmd == "page" else {}
+        page = browser.new_page(**phone)
         try:
             if a.cmd == "question":
                 question(page, a.url, a.qid, a.out)
@@ -180,6 +203,8 @@ def main() -> None:
                 memo(page, a.url, a.qnum, a.out)
             elif a.cmd == "label":
                 label(page, a.url, a.label, a.out, a.tab, a.height)
+            elif a.cmd == "page":
+                whole(page, a.url, a.out, a.width)
             elif a.cmd == "menu":
                 menu(page, a.url, a.out, a.width, a.height)
             else:
