@@ -109,6 +109,17 @@ def test_picking_a_paper_shows_its_questions_and_links_its_whole_paper(home):
     assert chips == [f"Q{n}" for n in want.split(",")]
 
 
+def test_the_srs_preview_follows_the_free_card_and_says_it_is_planned_as_paid(home):
+    # the SRS is planned as paid: kept apart from "The papers are free" in the hero
+    link = home.locator("#srs-preview")
+    box = link.bounding_box()
+    assert link.is_visible() and box["height"] >= 44
+    card = home.locator("section.card").bounding_box()
+    assert box["y"] >= card["y"] + card["height"]
+    assert "paid" in home.locator(".coming").inner_text()
+    assert "paid" not in home.locator(".hero").inner_text()
+
+
 axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
 
 
