@@ -117,7 +117,10 @@ def test_the_report_button_on_a_phone_keeps_its_name(phone):
     phone.goto(ORIGIN + PAPER)
     button = phone.locator(".pit-open")
     # small, so it hides little of the paper, and still named by its words
-    assert button.bounding_box()["width"] <= 48
+    assert button.bounding_box()["width"] <= 96
+    assert button.evaluate("e => getComputedStyle(e, '::before').content") == (
+        '"Issues?"'
+    )
     assert button.evaluate("e => e.textContent") == "Something wrong here?"
 
 
