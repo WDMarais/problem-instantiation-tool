@@ -49,7 +49,7 @@ server {
 
     # The question the landing page fetches is generated, so it comes under the same
     # per-address limit as the tool's pages. pit_inflight counts per server
-    # name, so this is a count of its own beside the tool's 16. The question it shows
+    # name, so this is a count of its own beside the tool's 24. The question it shows
     # is one question of a whole paper the app builds (demo/app.py's home_question),
     # so each one costs about what a paper does (0.7 s, 2026-11-28).
     location / {
