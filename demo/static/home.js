@@ -1,7 +1,7 @@
-// The front page's one live card: a paper tab, a question chip, a student number.
+// The front page's one live card: a paper, a question chip, a student number.
 // Each change fetches that student's question and memo, generated on request.
 const MAX_SEED = 9999;
-const tabs = [...document.querySelectorAll('.tabs button')];
+const paper = document.getElementById('paper');
 const chips = document.getElementById('chips');
 const box = document.getElementById('question');
 const seedShow = document.getElementById('seed-show');
@@ -10,7 +10,7 @@ const classset = document.getElementById('classset');
 // the tool's address: empty on its own host, absolute on the landing page's
 const tool = document.body.dataset.tool;
 
-let pid = tabs[0].dataset.pid;
+let pid = paper.value;
 let q = '1';
 let seed = 0;
 seed = draw();
@@ -25,9 +25,7 @@ function draw() {
 function pad(n) { return String(n).padStart(4, '0'); }
 
 function renderChips() {
-  const tab = tabs.find(t => t.dataset.pid === pid);
-  tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-  const qs = tab.dataset.qs.split(',');
+  const qs = paper.selectedOptions[0].dataset.qs.split(',');
   if (!qs.includes(q)) q = qs[0];
   chips.replaceChildren(...qs.map(n => {
     const b = document.createElement('button');
@@ -65,9 +63,7 @@ async function load() {
   box.classList.add('fresh');
 }
 
-tabs.forEach(t => t.addEventListener('click', () => {
-  pid = t.dataset.pid; renderChips(); load();
-}));
+paper.addEventListener('change', () => { pid = paper.value; renderChips(); load(); });
 document.getElementById('next').addEventListener('click', () => { seed = draw(); load(); });
 
 renderChips();

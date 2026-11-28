@@ -755,17 +755,17 @@ def test_the_report_form_is_the_site_not_the_document():
 
 
 @needs_deno
-def test_the_front_page_has_a_tab_per_paper_listing_its_generated_questions():
+def test_the_front_page_has_an_entry_per_paper_listing_its_generated_questions():
     page = client.get("/home").text
     for pid in PAPERS:
-        tab = re.search(rf'data-pid="{pid}" data-qs="([^"]+)"', page)
-        assert tab, pid
+        entry = re.search(rf'data-pid="{pid}" data-qs="([^"]+)"', page)
+        assert entry, pid
         generated = {
             rs.slot.number.split(".")[0]
             for rs in build_paper(PAPERS[pid], seed=1)
             if rs.generated
         }
-        assert set(tab[1].split(",")) == generated
+        assert set(entry[1].split(",")) == generated
 
 
 @needs_deno

@@ -1,6 +1,6 @@
 /* The front page: what the site is, one live question, and the way in. */
 :root {
-    --ink: #111; --muted: #555; --faint: #888; --rule: #e3e3e3;
+    --ink: #111; --muted: #555; --faint: #6b6b6b; --rule: #e3e3e3;
     --ground: #f4f4f1; --panel: #fff; --accent: #2563EB; --accent-soft: #e8eefc;
     --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -24,7 +24,7 @@ a { color: var(--accent); }
 .beta {
     display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 0 7px;
     font: 600 10.5px/1.6 var(--ui); letter-spacing: 0.06em;
-    color: var(--accent); background: var(--accent-soft); border-radius: 999px;
+    color: #1d4ed8; background: var(--accent-soft); border-radius: 999px;
 }
 .top-links { display: flex; gap: 18px; align-items: center; }
 .top-links a { font: 500 14px var(--ui); text-decoration: none; white-space: nowrap; }
@@ -36,6 +36,10 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .hero { padding: 36px 0 20px; }
 .hero h1 { font-size: clamp(24px, 4.2vw, 34px); line-height: 1.2; max-width: 30ch; }
 .lede { margin-top: 12px; font-size: 17px; color: #333; max-width: 60ch; }
+.hero-go {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 18px;
+    font: 15px var(--ui); color: var(--muted);
+}
 
 /* the live card */
 .card {
@@ -50,15 +54,16 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
     justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--rule);
 }
-.tabs { display: flex; gap: 4px; }
-.tabs button, .chips button, #next {
+.try { padding: 12px 14px 0; font: 14px/1.5 var(--ui); color: var(--muted); }
+.try b { font-weight: 600; color: var(--ink); }
+.paper-pick { display: flex; gap: 8px; align-items: center; font: 14px var(--ui); color: var(--muted); }
+.paper-pick select {
+    font: 500 15px var(--ui); color: var(--ink); padding: 6px 8px; min-width: 0;
+    border: 1px solid var(--rule); border-radius: 6px; background: var(--ground);
+    cursor: pointer;
+}
+.chips button, #next {
     font: 500 14px var(--ui); border-radius: 6px; cursor: pointer;
-}
-.tabs button {
-    padding: 6px 10px; border: 1px solid transparent; background: none; color: var(--muted);
-}
-.tabs button[aria-selected="true"] {
-    color: var(--ink); background: var(--ground); border-color: var(--rule);
 }
 .student { display: flex; gap: 10px; align-items: center; font: 14px var(--ui); color: var(--muted); }
 .student b { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -98,7 +103,7 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .memo-tag {
     display: inline-block; margin-right: 8px; padding: 0 6px; vertical-align: 2px;
     font: 600 10.5px/1.7 var(--ui); letter-spacing: .06em; text-transform: uppercase;
-    color: var(--accent); background: var(--accent-soft); border-radius: 4px;
+    color: #1d4ed8; background: var(--accent-soft); border-radius: 4px;
 }
 .memo details { margin-top: 4px; color: var(--ink); }
 .memo summary { font: 13px var(--ui); color: var(--muted); cursor: pointer; width: max-content; }
@@ -116,7 +121,7 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .why p { color: #333; font-size: 15.5px; }
 
 .cta { padding: 20px 0 32px; }
-.cta .primary {
+.primary {
     display: inline-block; padding: 11px 22px; border-radius: 8px;
     font: 600 16px var(--ui); color: #fff; background: var(--accent); text-decoration: none;
 }
@@ -166,4 +171,23 @@ footer {
     .question { padding: 6px 12px 12px; }
     .part { grid-template-columns: 2.8em 1fr auto; }
     .student { width: 100%; justify-content: space-between; }
+    .paper-pick { width: 100%; }
+    .paper-pick select { flex: 1; }
+}
+
+/* a finger, not a pointer: every control at least 44px, small print a size up */
+@media (max-width: 680px), (pointer: coarse) {
+    .top-links a, .card-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+    .top { padding-top: 6px; padding-bottom: 0; }
+    .card-foot { padding-top: 0; padding-bottom: 0; row-gap: 0; }
+    .paper-pick select, #next, .primary { min-height: 44px; }
+    .chips button { min-width: 44px; min-height: 44px; }
+    /* padding, not flex: a flex <summary> loses its disclosure triangle */
+    .memo summary { padding: 11px 0; line-height: 22px; }
+    .brand { font-size: 13px; }
+    .beta, .memo-tag { font-size: 11.5px; }
+    .marks, .memo summary { font-size: 14px; }
+    .news time { font-size: 13px; }
+    footer { font-size: 14.5px; }
+    .disclaimer { font-size: 13px; }
 }
