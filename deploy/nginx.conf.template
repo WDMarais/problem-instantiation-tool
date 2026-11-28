@@ -15,6 +15,14 @@ log_format pit "$time_iso8601\t$remote_addr\t$host\t$request_method\t$request_ur
 # per address, with room for a burst of clicking through variants; past that, 429.
 limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=1r/s;
 
+# The pages that generate nothing (the menu, the landing page, /help, the favicon and
+# robots.txt; ~0.003 s each) get a limit of their own. Under pit_generate, a school
+# opening the landing page together spent its burst on the page itself and its
+# favicon, before any question was built: 30 people at one address over 10 s, 20 of
+# them turned away on the landing page (measured locally, 2026-11-28). This one only
+# stops a scanner asking thousands a second.
+limit_req_zone $binary_remote_addr zone=pit_page:10m rate=10r/s;
+
 # /report is the one path that writes. 3/min is ~180 an hour, far above what a reporter
 # typing a line at a time reaches, and the burst absorbs a run of quick ones. Being
 # generous costs little: past about twenty findings on one paper, the answer is to look
@@ -97,6 +105,28 @@ server {
     location / {
         limit_req zone=pit_generate burst=10 nodelay;
         limit_conn pit_inflight 16;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    # exact matches win over the prefix above, so these leave pit_generate's count
+    location = / {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /home {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /help {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /favicon.ico {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /robots.txt {
+        limit_req zone=pit_page burst=100 nodelay;
         proxy_pass http://127.0.0.1:8000;
     }
 
