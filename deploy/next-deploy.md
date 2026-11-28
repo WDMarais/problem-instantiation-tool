@@ -12,8 +12,11 @@ a redirect to another name drops the `Authorization` header.
 - **Depreciation to zero** (237dbd1): November 2023 Paper 1's memo
   for 6.2.1 shows 100/r as a step and rounds up only when the years come out as a
   fraction. Its served links moved on purpose (pins accepted in the same commit).
-- **Draft simulated route** (08c2318): `/srs/simulated` opens a
-  day of a simulated student's route; it isn't linked from any menu.
+- **SRS teaser** (not yet deployed, branch srs-teaser): `/srs/simulated` is
+  served without drafts now, still linked from nowhere. On the phone: it opens on
+  day 7 with a plain intro, ← Day / Day → buttons, each question's steps in plain
+  words with "back in N days", and a strip per step at the end. No sideways
+  scroll. Stream 2 links it from the front page once you're happy.
 - **November P2s** (6256b68): the menu lists November 2024 and 2023
   Paper 2, each after its Paper 1, with no "Draft" label; both open with memos and
   self-marking, and What's new on the landing page names them. In Hand out a

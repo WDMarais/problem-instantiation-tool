@@ -1,13 +1,16 @@
 """
-A draft page: one day of a simulated student's route (``/srs/simulated``, served
-only with PIT_DRAFTS=1, like ``/entry``). ``/route`` is left for a real student's
-day, once marks are stored.
+The SRS teaser: one day of a simulated student's route (``/srs/simulated``,
+served, linked from the front page once the user has seen it). ``/route`` is left
+for a real student's day, once marks are stored.
 
-Each item shows what the student would be given: the stem, the parts the attempt
-works through (an attempt at A on a compound works M first), with the memo folded
-under each, and how the simulated student did, skill by skill. The same page is a
-day's work for a real reader on paper; their marks don't come back yet (no
-storage).
+Written for a reader who arrives cold (a newsletter link, often on a phone): it says
+what the page is and why spaced review of method steps beats rereading, then shows
+the day. Each item shows what the student would be given: the stem, the parts the
+attempt works through (an attempt at A on a compound works M first), with the memo
+folded under each, and how the simulated student did, step by step, with when each
+step comes back. At the end, every step met so far as a strip of days, so the
+spacing (gaps growing after a pass, shrinking after a fail) can be seen. Steps are
+named in plain words (``srs.labels``), never by their skill id.
 """
 
 from __future__ import annotations
@@ -15,29 +18,91 @@ from __future__ import annotations
 import html
 
 from problem_instantiation_tool.evidence import Evidence
-from srs.items import attempt_asks, item, params_at
-from srs.schedule import fold
-from srs.simulate import run
+from srs.items import BOOKKEEPING, attempt_asks, item, params_at, programme
+from srs.items import item_skills as _item_skills
+from srs.labels import label
+from srs.schedule import Route, SkillState, fold
+from srs.simulate import Day, run
 from worksheets.cards import ProblemCard
 from worksheets.generate import PROBLEMS
 from worksheets.paper import _html_document
 
 MAX_DAY = 28  # a run is recomputed per request: day 30 takes about 7 s
+FIRST_DAY = 7  # the day a reader lands on: a week in, reviews outnumber new items
+
+_VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">'
 
 
 class RouteDayError(ValueError):
     """The page was asked for a day before the start or past ``MAX_DAY``."""
 
 
-_CSS = """
-.route .item { border-top: 1px solid #ccc; margin-top: 1.2em; padding-top: .6em; }
-.route .kind { font-size: .8em; text-transform: uppercase; letter-spacing: .05em;
-  color: #555; }
-.route table { border-collapse: collapse; margin: .4em 0; font-size: .9em; }
-.route td, .route th { border: 1px solid #ccc; padding: .15em .5em; text-align: left; }
-.route .pass { color: #176317; } .route .fail { color: #9b1c1c; }
-.route nav a { margin-right: 1em; }
-.route svg { max-width: 22em; height: auto; }
+class PageHasNoHeadError(ValueError):
+    """The rendered document has no ``<head>`` to put the viewport tag in."""
+
+
+_SANS = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+
+_CSS = f"""
+.route {{ max-width: 46em; line-height: 1.45; }}
+.route p, .route ul, .route details, .route table {{ margin: .6em 0; }}
+.route h1 {{ font-size: 1.6em; line-height: 1.2; margin: .2em 0 .4em; }}
+.route h2 {{ font-size: 1.2em; margin: 1.6em 0 .4em; }}
+.route .eyebrow, .route .kind, .route nav, .route .steps, .route .how,
+.route summary, .route .today {{ font-family: {_SANS}; }}
+.route .eyebrow {{ font-size: .8em; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); }}
+.route .lede {{ font-size: 1.08em; }}
+.route ul.plain {{ padding-left: 1.2em; }}
+.route summary {{ cursor: pointer; padding: .7em 0; }}
+.route .item summary {{ color: var(--muted); font-size: .9em; }}
+.route details.why {{ border: 1px solid var(--rule); border-radius: 6px;
+  padding: 0 .8em; }}
+.route nav {{ display: flex; gap: .5em; margin: 1em 0; }}
+.route nav a, .route nav span {{ flex: 1; min-height: 44px; display: flex;
+  align-items: center; justify-content: center; border: 1px solid var(--rule);
+  border-radius: 6px; text-decoration: none; color: var(--ink); }}
+.route nav span {{ color: var(--faint); border-style: dashed; }}
+.route nav b {{ flex: 1.2; display: flex; align-items: center;
+  justify-content: center; }}
+.route .today {{ background: var(--tint); border-left: 4px solid var(--ink);
+  padding: .5em .8em; }}
+.route .item {{ border-top: 1px solid var(--rule); margin-top: 1.4em;
+  padding-top: .8em; }}
+.route .item > p {{ margin: .4em 0; }}
+.route .kind {{ font-size: .85em; color: var(--muted); margin-bottom: .3em; }}
+.route .badge {{ display: inline-block; font-weight: 600; font-size: .85em;
+  padding: .1em .55em; border-radius: 4px; margin-right: .4em; }}
+.route .badge.review {{ background: #dbeafe; color: #1e3a8a; }}
+.route .badge.new {{ background: var(--badge-bg); color: var(--badge-ink); }}
+.route .how {{ list-style: none; padding: 0; font-size: .92em;
+  border: 1px solid var(--rule-soft); border-radius: 6px; }}
+.route .how li {{ display: flex; gap: .5em; padding: .35em .6em;
+  border-top: 1px solid var(--rule-soft); }}
+.route .how li:first-child {{ border-top: 0; }}
+.route .how .head {{ color: var(--muted); font-size: .9em; }}
+.route .mark {{ font-weight: 700; width: 1.1em; flex: none; }}
+.route .pass .mark {{ color: #176317; }} .route .fail .mark {{ color: #9b1c1c; }}
+.route .what {{ flex: 1; }}
+.route .next {{ color: var(--muted); white-space: nowrap; }}
+.route svg {{ max-width: 100%; height: auto; }}
+.route .katex-display {{ overflow-x: auto; overflow-y: hidden; }}
+.route .steps {{ font-size: .9em; }}
+.route .steps .row {{ margin: .7em 0; }}
+.route .steps .lab {{ display: flex; justify-content: space-between; gap: .5em; }}
+.route .strip {{ display: grid; gap: 2px; margin-top: .2em; max-width: 30em; }}
+.route .strip i {{ height: 12px; border-radius: 2px; background: var(--rule-faint); }}
+.route .strip i.p {{ background: #2f8f3a; }}
+.route .strip i.f {{ background: transparent; box-shadow: inset 0 0 0 2px #b42323; }}
+.route .strip i.t {{ outline: 1px solid var(--ink); outline-offset: 1px; }}
+.route .key i {{ display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+  vertical-align: -1px; margin: 0 .2em 0 .6em; }}
+.route .key i.p {{ background: #2f8f3a; }}
+.route .key i.f {{ box-shadow: inset 0 0 0 2px #b42323; }}
+.route .key i.n {{ background: var(--rule-faint); }}
+@media (max-width: 600px) {{
+  .route.doc {{ margin: 0; padding: 1em 1em 2em; box-shadow: none; }}
+}}
 """
 
 
@@ -66,13 +131,162 @@ def _question(card: ProblemCard, asks: tuple[str, ...]) -> str:
     return "".join(out)
 
 
-def _results(ev: list[Evidence]) -> str:
-    rows = "".join(
-        f'<tr><td>{html.escape(e.skill)}</td><td class="{e.outcome}">'
-        f"{e.status.replace('_', '-')}</td></tr>"
-        for e in ev
+def _gap(state: SkillState, day: int) -> str:
+    n = state.due_day - day
+    return "back tomorrow" if n == 1 else f"back in {n} days"
+
+
+def _results(ev: list[Evidence], after: dict[str, SkillState], day: int) -> str:
+    """How the student did, one line per step: a step with several results (or a
+    carried error) is right only if every result passed."""
+    by_skill: dict[str, list[Evidence]] = {}
+    for e in ev:
+        by_skill.setdefault(e.skill, []).append(e)
+    rows = []
+    for skill, es in by_skill.items():
+        passed = all(e.outcome == "pass" for e in es)
+        carried = passed and any(e.status == "follow_through" for e in es)
+        how = "carried through an earlier slip" if carried else ""
+        next_ = "" if skill in BOOKKEEPING else _gap(after[skill], day)
+        rows.append(
+            f'<li class="{"pass" if passed else "fail"}">'
+            f'<span class="mark" aria-label="{"right" if passed else "wrong"}">'
+            f"{'✓' if passed else '✗'}</span>"
+            f'<span class="what">{html.escape(label(skill))}'
+            f"{f' <i>({how})</i>' if how else ''}</span>"
+            f'<span class="next">{next_}</span></li>'
+        )
+    head = '<li class="head">How the simulated student did, step by step</li>'
+    return f'<ul class="how">{head}{"".join(rows)}</ul>'
+
+
+def _history(days: list[Day]) -> dict[str, dict[int, bool]]:
+    """Per skill, the days it was worked and whether every record that day passed
+    (one review per skill per day, as ``schedule.fold`` counts it)."""
+    out: dict[str, dict[int, bool]] = {}
+    for d in days:
+        for e in d.evidence:
+            seen = out.setdefault(e.skill, {})
+            seen[e.day] = seen.get(e.day, True) and e.outcome == "pass"
+    return out
+
+
+def _strips(days: list[Day], after: dict[str, SkillState], day: int) -> str:
+    history = _history(days)
+    order = {
+        s: i
+        for i, s in enumerate(s for it in programme() for s in _item_skills(it.key))
+    }
+    skills = sorted(
+        (s for s in history if s not in BOOKKEEPING),
+        key=lambda s: (min(history[s]), order[s]),
     )
-    return f"<table><tr><th>skill</th><th>simulated</th></tr>{rows}</table>"
+    # the whole preview's days, so a strip fills up as the weeks go by
+    cols = f"grid-template-columns: repeat({MAX_DAY + 1}, 1fr)"
+    rows = []
+    for s in skills:
+        cells = []
+        for d in range(day + 1):
+            worked = history[s].get(d)
+            cls = "n" if worked is None else ("p" if worked else "f")
+            cls += " t" if d == day else ""
+            cells.append(f'<i class="{cls}"></i>')
+        worked_on = ", ".join(
+            f"day {d} {'right' if ok else 'wrong'}"
+            for d, ok in sorted(history[s].items())
+        )
+        rows.append(
+            f'<div class="row"><div class="lab"><span>{html.escape(label(s))}</span>'
+            f'<span class="next">{_next(after[s], day)}</span></div>'
+            f'<div class="strip" style="{cols}" role="img" '
+            f'aria-label="{html.escape(worked_on, quote=True)}">{"".join(cells)}</div>'
+            "</div>"
+        )
+    return (
+        '<section class="steps"><h2>Every step so far</h2>'
+        f"<p>One row per step, one square per day from day 0 to day {day} (today "
+        "outlined):"
+        '<span class="key"><i class="p"></i>right<i class="f"></i>wrong'
+        '<i class="n"></i>not asked</span></p>'
+        "<p>A wrong day brings a step back within a day or two; each right day "
+        "after that pushes its next review further out.</p>"
+        f"{''.join(rows)}</section>"
+    )
+
+
+def _next(state: SkillState, day: int) -> str:
+    if state.due_day > day:
+        return f"next: day {state.due_day}"
+    return "due, no room today"
+
+
+def _count(n: int, what: str) -> str:
+    return f"{n} {what}{'' if n == 1 else 's'}"
+
+
+def _summary(r: Route, met: int) -> str:
+    """Today's route in a sentence or two."""
+    if not r.items:
+        return '<p class="today"><b>Today: nothing due and nothing new.</b></p>'
+    parts = []
+    if r.reviews:
+        parts.append(
+            f"{_count(len(r.reviews), 'review')} covering "
+            f"{_count(len(r.due) - len(r.uncovered), 'due step')}"
+        )
+    if r.new:
+        parts.append(f"{len(r.new)} new")
+    head = f"<b>Today: {_count(len(r.items), 'question')}</b>: {', '.join(parts)}."
+    before = f" {_count(met, 'step')} met before today." if met else " The first day."
+    later = (
+        f" {_count(len(r.uncovered), 'more due step')} didn't fit and "
+        f"{'waits' if len(r.uncovered) == 1 else 'wait'} for another day."
+        if r.uncovered
+        else ""
+    )
+    return f'<p class="today">{head}{before}{later}</p>'
+
+
+def _nav(student: str, day: int) -> str:
+    q = html.escape(student, quote=True)
+    cells = []
+    for d, text in ((day - 1, f"← Day {day - 1}"), (day + 1, f"Day {day + 1} →")):
+        if 0 <= d <= MAX_DAY:
+            cells.append(f'<a href="/srs/simulated?student={q}&amp;day={d}">{text}</a>')
+        else:
+            cells.append(f"<span>{'start' if d < 0 else 'end of the preview'}</span>")
+    return f'<nav aria-label="days">{cells[0]}<b>Day {day}</b>{cells[1]}</nav>'
+
+
+_WHY = """
+<details class="why"><summary>Why not just reread your notes?</summary>
+<p>Rereading feels like work but checks nothing: the page is in front of you, so
+everything looks familiar. Two things reliably make learning stick: <b>pulling it
+out of memory</b> (working a question without looking) and <b>spacing</b> those
+attempts out, just before you would forget.</p>
+<p>Flashcard apps like Anki do both for facts. Maths isn't facts: what has to stick
+is a method, a chain of steps. So each step gets its own schedule, and every
+review is a fresh question with new numbers, so what gets remembered is how to do
+it, not the answer.</p>
+</details>
+"""
+
+_ABOUT = """
+<section class="about"><h2>What you're looking at</h2>
+<ul class="plain">
+<li>The student is <b>simulated</b>: a model whose chance of getting each step
+right rises with practice and fades with time. Their answers are marked by the
+same checker that marks typed answers, step by step, including errors carried
+from an earlier step.</li>
+<li>The questions come from the same generators as the past-paper practice on this
+site, at fresh numbers each day. The schedule is FSRS, the scheduler modern Anki
+offers, run per step instead of per card.</li>
+<li>This is a preview: a real student's marks aren't stored yet, so for now the
+schedule is shown, not kept.</li>
+</ul>
+<p><a href="/">Try a past paper</a></p>
+</section>
+"""
 
 
 def render_route_html(student: str, day: int) -> str:
@@ -82,6 +296,8 @@ def render_route_html(student: str, day: int) -> str:
     days = run(student, day + 1)
     today = days[-1]
     r = today.route
+    ledger = [e for d in days for e in d.evidence]
+    after = fold(ledger)
     parts = []
     for key, seed in zip(r.items, today.seeds):
         it = item(key)
@@ -93,35 +309,35 @@ def render_route_html(student: str, day: int) -> str:
             for e in today.evidence
             if e.seed == seed and e.problem_id == it.problem_id
         ]
-        kind = "review" if key in r.reviews else "new"
+        badge = (
+            '<span class="badge review">Review</span>steps due today, new numbers'
+            if key in r.reviews
+            else '<span class="badge new">New</span>steps not met before'
+        )
         parts.append(
-            f'<div class="item"><div class="kind">{kind} · {html.escape(key)} · '
-            f"seed {seed}</div>{_question(card, attempt_asks(model, it.ask))}"
-            f"{_results(ev)}</div>"
+            f'<div class="item" data-item="{html.escape(key, quote=True)}" '
+            f'data-seed="{seed}"><div class="kind">{badge}</div>'
+            f"{_question(card, attempt_asks(model, it.ask))}"
+            f"{_results(ev, after, day)}</div>"
         )
     if not parts:
         parts.append("<p>Nothing due and nothing new: done for today.</p>")
-    due = ", ".join(html.escape(s) for s in r.due) or "none"
-    later = (
-        f"<p>Due but no room today ({len(r.uncovered)}): "
-        f"{', '.join(html.escape(s) for s in r.uncovered)}</p>"
-        if r.uncovered
-        else ""
-    )
-    ledger = [e for d in days[:-1] for e in d.evidence]
-    known = len(fold(ledger))
-    q = html.escape(student, quote=True)
-    nav = "".join(
-        f'<a href="/srs/simulated?student={q}&amp;day={d}">{label}</a>'
-        for d, label in ((day - 1, "← day before"), (day + 1, "day after →"))
-        if 0 <= d <= MAX_DAY
-    )
+    met = set(fold(e for d in days[:-1] for e in d.evidence)) - BOOKKEEPING
     body = (
         '<div class="doc route">'
-        f"<h1>Today's route: day {day}</h1>"
-        f"<p>Simulated student <b>{html.escape(student)}</b>, {known} skills met "
-        f"before today. {len(r.reviews)} review items, {len(r.new)} new.</p>"
-        f"<p>Due ({len(r.due)}), least likely recalled first: {due}</p>{later}"
-        f"<nav>{nav}</nav>{''.join(parts)}</div>"
+        '<p class="eyebrow">Preview · spaced repetition for maths methods</p>'
+        f"<h1>One student's maths revision: day {day}</h1>"
+        '<p class="lede">A simulated Grade 12 student\'s work for the day. Each '
+        "question breaks into the steps of its method, and each step has its own "
+        "review date, like a flashcard: get it wrong and it is back within a day or "
+        "two; keep getting it right and the gaps grow. Anki for methods, not "
+        "facts.</p>"
+        f"{_WHY}{_nav(student, day)}{_summary(r, len(met))}{''.join(parts)}"
+        f"{_strips(days, after, day)}{_nav(student, day)}{_ABOUT}</div>"
     )
-    return _html_document(f"Route day {day}", body, extra_css=_CSS)
+    page = _html_document(
+        f"One student's maths revision: day {day}", body, extra_css=_CSS
+    )
+    if "<head>\n" not in page:
+        raise PageHasNoHeadError("the route page has no <head> for the viewport tag")
+    return page.replace("<head>\n", f"<head>\n{_VIEWPORT}\n", 1)
