@@ -47,14 +47,28 @@ server {
     gzip on;
     gzip_types text/css application/javascript text/plain;
 
-    # The landing page and the question it fetches are generated, so they come under
-    # the same per-address limit as the tool's pages. pit_inflight counts per server
+    # The question the landing page fetches is generated, so it comes under the same
+    # per-address limit as the tool's pages. pit_inflight counts per server
     # name, so this is a count of its own beside the tool's 16. The question it shows
     # is one question of a whole paper the app builds (demo/app.py's home_question),
     # so each one costs about what a paper does (0.7 s, 2026-11-28).
     location / {
         limit_req zone=pit_generate burst=10 nodelay;
         limit_conn pit_inflight 8;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    # the landing page itself, its favicon (sent to the tool) and robots.txt build
+    # nothing: the tool vhost's pit_page, not pit_generate
+    location = / {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /favicon.ico {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /robots.txt {
+        limit_req zone=pit_page burst=100 nodelay;
         proxy_pass http://127.0.0.1:8000;
     }
     location /static/ {
