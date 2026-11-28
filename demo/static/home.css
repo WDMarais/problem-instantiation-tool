@@ -177,7 +177,13 @@ footer {
 
 /* a finger, not a pointer: every control at least 44px, small print a size up */
 @media (max-width: 680px), (pointer: coarse) {
-    .top-links a, .card-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+    /* padding, not flex: a flex link drops the space before "· Exam Papers" */
+    .top .home-link { display: inline-block; padding: 12px 0; }
+    .top-links a, .card-foot a, .top .open-tool, .help .toc a, footer a {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px;
+    }
+    .help .toc { row-gap: 0; }
     .top { padding-top: 6px; padding-bottom: 0; }
     .card-foot { padding-top: 0; padding-bottom: 0; row-gap: 0; }
     .paper-pick select, #next, .primary { min-height: 44px; }

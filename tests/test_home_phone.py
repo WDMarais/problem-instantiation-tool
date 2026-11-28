@@ -1,8 +1,9 @@
-"""The front page on a phone, in a browser: a newsletter reader lands here first. At
-390 px nothing scrolls sideways, every control is a finger's size (44 px; a link
-inside a sentence is exempt, as WCAG has it), the paper picker drives the live card,
-and the page passes axe-core's rules. Numbers only: the card shows a generated paper.
-Requests go to the app in-process.
+"""The front page on a phone, in a browser: a newsletter reader lands here first, and
+the how-to page is the next tap. At 390 px nothing scrolls sideways on either, every
+control is a finger's size (44 px; a link inside a sentence is exempt, as WCAG has
+it), both pass axe-core's rules, and the front page's paper picker drives its live
+card. Numbers only: the card shows a generated paper. Requests go to the app
+in-process.
 """
 
 from __future__ import annotations
@@ -50,20 +51,31 @@ def browser():
         b.close()
 
 
-@pytest.fixture
-def phone(browser):
+PAGES = ["/home", "/help"]
+
+
+@pytest.fixture(params=PAGES)
+def phone(browser, request):
     context = browser.new_context(
         viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
     )
     context.route(f"{ORIGIN}/**", _serve)
     page = context.new_page()
-    page.goto(ORIGIN + "/home")
-    page.wait_for_selector("#question .part")
+    page.goto(ORIGIN + request.param)
+    if request.param == "/home":
+        page.wait_for_selector("#question .part")  # the live card has loaded
     yield page
     context.close()
 
 
-def test_nothing_on_the_front_page_scrolls_sideways_on_a_phone(phone):
+@pytest.fixture
+def home(phone):
+    if not phone.url.endswith("/home"):
+        pytest.skip("the live card is on /home")
+    return phone
+
+
+def test_nothing_scrolls_sideways_on_a_phone(phone):
     assert phone.evaluate("document.documentElement.scrollWidth") == 390
 
 
@@ -79,13 +91,14 @@ SMALL_CONTROLS = """
 """
 
 
-def test_every_control_on_the_front_page_is_a_fingers_size_on_a_phone(phone):
+def test_every_control_is_a_fingers_size_on_a_phone(phone):
     for summary in phone.locator("#question details summary").all()[:1]:
         summary.click()  # the open state too
     assert phone.evaluate(SMALL_CONTROLS) == []
 
 
-def test_picking_a_paper_shows_its_questions_and_links_its_whole_paper(phone):
+def test_picking_a_paper_shows_its_questions_and_links_its_whole_paper(home):
+    phone = home
     pid = list(PAPERS)[-1]
     phone.select_option("#paper", pid)
     phone.wait_for_function(
@@ -99,6 +112,6 @@ def test_picking_a_paper_shows_its_questions_and_links_its_whole_paper(phone):
 axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
 
 
-def test_the_front_page_passes_axe_on_a_phone(phone):
+def test_axe_passes_on_a_phone(phone):
     found = axe.run(phone).response["violations"]
     assert [f"{v['id']}: {[n['target'] for n in v['nodes'][:3]]}" for v in found] == []
