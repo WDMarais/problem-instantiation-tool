@@ -133,6 +133,28 @@ server {
         return 503 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Busy</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of people are generating papers right now</h1><p>Every page is built fresh, and the server is at its limit for a moment. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
     }
 
+    # 429 is one address past its rate, and a school is one address: a class tapping
+    # its links together, or a staff room opening the same newsletter. nginx's own
+    # page says only "429 Too Many Requests"; this one says what to do.
+    error_page 429 @toofast;
+    location @toofast {
+        default_type text/html;
+        add_header Retry-After 5 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        return 429 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One moment</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of papers asked for from your network at once</h1><p>A school&#39;s Wi-Fi counts as one visitor here, so a class opening its links together can run past the limit. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
+    }
+
+    # 502 and 504 mean the app isn't answering: a deploy restarts it (about 16 s
+    # before it answers again, 2026-11-16), and a crashed worker is back in 5 s
+    # (Restart=). Either way, waiting is the answer.
+    error_page 502 504 @restarting;
+    location @restarting {
+        default_type text/html;
+        add_header Retry-After 10 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        return 502 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restarting</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">The site is restarting</h1><p>It is back in a few seconds. Wait a moment and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
+    }
+
     # Cheap: files, and a health check that generates nothing.
     location /static/ {
         proxy_pass http://127.0.0.1:8000;
