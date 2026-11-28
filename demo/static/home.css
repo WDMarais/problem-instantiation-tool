@@ -54,6 +54,13 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
     display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
     justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--rule);
 }
+/* the SRS teaser: a preview, so a quiet line after the free card, not a second button */
+.coming { margin-top: 18px; max-width: 60ch; font: 15px/1.5 var(--ui); color: var(--muted); }
+.coming-tag {
+    display: inline-block; margin-right: 6px; padding: 0 7px; vertical-align: 1px;
+    font: 600 11.5px/1.7 var(--ui); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); background: var(--rule); border-radius: 999px;
+}
 .try { padding: 12px 14px 0; font: 14px/1.5 var(--ui); color: var(--muted); }
 .try b { font-weight: 600; color: var(--ink); }
 .paper-pick { display: flex; gap: 8px; align-items: center; font: 14px var(--ui); color: var(--muted); }
@@ -179,7 +186,7 @@ footer {
 @media (max-width: 680px), (pointer: coarse) {
     /* padding, not flex: a flex link drops the space before "· Exam Papers" */
     .top .home-link { display: inline-block; padding: 12px 0; }
-    .top-links a, .card-foot a, .top .open-tool, .help .toc a, footer a {
+    .top-links a, .card-foot a, .top .open-tool, .help .toc a, footer a, #srs-preview {
         display: inline-flex; align-items: center; justify-content: center;
         min-width: 44px; min-height: 44px;
     }
