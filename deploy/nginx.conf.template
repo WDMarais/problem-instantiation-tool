@@ -53,16 +53,19 @@ limit_req_status 429;
 # sets ~2.2/s. Past that, more in flight only adds memory and waiting (32 at once:
 # 1.4 GiB, 15 s for the slowest). So one count for the whole server, not per address,
 # caps the generated pages in flight; the next gets a short "busy" page rather than a
-# long wait. Over HTTP/2 each concurrent request counts on its own. The cap is 16, not
+# long wait. Over HTTP/2 each concurrent request counts on its own. The cap is 24, not
 # the 8 where throughput flattens: a class tapping its links from one WhatsApp message
-# arrives in a few seconds, and waiting ~4 s in line beats being turned away (16 in
-# flight is ~0.6 GiB, inside what the box has free; swap backs it).
+# arrives in a few seconds, and waiting in line beats being turned away. Measured again
+# on 2026-11-28 (two workers, two cores, ~3.5 pages/s): 16 in flight is ~0.2 GiB over
+# idle and ~5.5 s for the slowest; 24 is ~0.3 GiB (735 MB in all, well under the
+# unit's MemoryHigh) and ~10 s. 40 readers arriving from 40 addresses within 4 s:
+# at 16, 14 of them got the busy page; at 24, 3 did.
 limit_conn_zone $server_name zone=pit_inflight:1m;
 limit_conn_status 503;
 
 # A class print (up to 40 papers in one page) and an API sweep (up to 200 variants)
 # each hold a worker for seconds, not a fraction of one. Each kind gets its own small
-# share of the 16 as well, so a teacher printing for a class or an auditor's pipeline
+# share of the 24 as well, so a teacher printing for a class or an auditor's pipeline
 # can't fill the box while readers coming in from a shared link wait.
 limit_conn_zone $server_name zone=pit_print:1m;
 limit_conn_zone $server_name zone=pit_sweep:1m;
@@ -110,7 +113,7 @@ server {
 
     location / {
         limit_req zone=pit_generate burst=40 delay=12;
-        limit_conn pit_inflight 16;
+        limit_conn pit_inflight 24;
         proxy_pass http://127.0.0.1:8000;
     }
 
@@ -144,7 +147,7 @@ server {
 
     location /print/ {
         limit_req zone=pit_generate burst=10 nodelay;
-        limit_conn pit_inflight 16;
+        limit_conn pit_inflight 24;
         limit_conn pit_print 2;
         proxy_read_timeout 120s;
         proxy_pass http://127.0.0.1:8000;
@@ -152,7 +155,7 @@ server {
 
     location /api/ {
         limit_req zone=pit_api burst=10 nodelay;
-        limit_conn pit_inflight 16;
+        limit_conn pit_inflight 24;
         limit_conn pit_sweep 2;
         # a sweep of 200 diagram-carrying variants is a large reply, built slowly
         proxy_read_timeout 120s;

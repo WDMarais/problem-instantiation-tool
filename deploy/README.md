@@ -84,7 +84,7 @@ It prints how many visitors opened a question or a paper — the number that mea
 people, since scanners ask for `/` by the dozen but never for a paper — then requests
 and distinct addresses (bots, Meta's link checks and the box's own `pit-check` apart;
 your own browsing still counts), each kind of page with its median, 95th-percentile
-and slowest time, the busiest minute, and how many were turned away: 503 means the 16-in-flight cap was full, 429 one address going too
+and slowest time, the busiest minute, and how many were turned away: 503 means the 24-in-flight cap was full, 429 one address going too
 fast. Many 503s, or a 95% creeping past a few seconds, is the sign to look at a bigger
 box. It reads today's log and yesterday's; logrotate keeps 14 days, older ones gzipped.
 
