@@ -842,7 +842,8 @@ def _home_questions(pid: str) -> tuple[str, ...]:
 
 def _home_part(rs: RenderedSlot) -> str:
     eq = (
-        f'<div class="eq">$${_tex_html(rs.display_math)}$$</div>'
+        # focusable: a wide equation scrolls in its box, and a keyboard must reach it
+        f'<div class="eq" tabindex="0">$${_tex_html(rs.display_math)}$$</div>'
         if rs.display_math
         else ""
     )
@@ -916,14 +917,16 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     """The front page, its links into the tool prefixed with *tool*: nothing on the
     tool's own host, the tool's address on the landing host."""
     page = (_HERE / "home.html").read_text(encoding="utf-8").replace("__TOOL__", tool)
-    tabs = "".join(
-        f'<button type="button" role="tab" data-pid="{pid}" '
-        f'data-qs="{",".join(_home_questions(pid))}">{html.escape(spec.source)}</button>'
+    # one <select> rather than a tab per paper: a row of tabs ran off a phone's
+    # screen (and off the card on a desktop) once there were ten papers
+    papers = "".join(
+        f'<option value="{pid}" data-pid="{pid}" '
+        f'data-qs="{",".join(_home_questions(pid))}">{html.escape(spec.source)}</option>'
         for pid, spec in PAPERS.items()
     )
     return HTMLResponse(
         page.replace("<!--katex-style-->", KATEX_LINK)
-        .replace("<!--tabs-->", tabs)
+        .replace("<!--papers-->", papers)
         .replace("<!--news-->\n", "".join(_news_items()))
         .replace(
             "<!--preview-->",
