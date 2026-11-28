@@ -134,6 +134,18 @@
   .sm-pick button { min-width: 2.1em; padding: 5px 0; }
 }
 
+/* a finger: every mark button a 44px target. The redo button in the tab bar is
+   drawn at 36px (the bar sticks to the top) and reaches the rest with an invisible
+   margin. */
+@media screen and (pointer: coarse) {
+  .sm-pick { gap: 6px; }
+  .sm-pick button { min-width: 40px; min-height: 44px; padding: 0; }
+  .sm-clear { min-height: 44px; }
+  .sm-bar-redo { position: relative; min-height: 36px; }
+  .sm-bar-redo::after { content: ""; position: absolute; inset: -5px -2px; }
+  .sm-redo { padding: 12px 14px; }
+}
+
 @media print {
   .sm-tally, .sm-intro, .sm-pick { display: none; }
   .memo-row.sm-done .memo-steps { opacity: 1; }

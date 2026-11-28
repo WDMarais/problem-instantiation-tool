@@ -28,6 +28,7 @@ import demo.app as app_module
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import _deno_bin, inline_style
+from demo.app import _PHONE_VIEWPORT as PHONE_VIEWPORT
 from demo.app import (
     _SHEET_SECTIONS,
     KATEX_LINK,
@@ -126,11 +127,13 @@ def _document(served: str) -> str:
     """The served page with the site's own controls taken back off it, and the
     KaTeX fonts it links put back inline.
 
-    The site adds a report form (and, to a paper, a clock and, under a memo,
-    self-marking) to a document it serves, and links the fonts every page shares;
-    everything else about the page has to be the generators' output, byte for byte.
+    The site adds a report form (and, to a paper, a clock, a phone's viewport and,
+    under a memo, self-marking) to a document it serves, and links the fonts every
+    page shares; everything else about the page has to be the generators' output,
+    byte for byte.
     """
     served = served.replace(THEME_PICKED, "", 1).replace(THEME_SWITCH, "", 1)
+    served = served.replace(PHONE_VIEWPORT, "", 1)
     clock, found, rest = served.partition(TIMER)
     if found:
         served = clock + rest.partition("</script>")[2]
