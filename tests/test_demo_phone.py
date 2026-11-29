@@ -95,6 +95,16 @@ def test_a_paper_opened_on_a_phone_is_laid_out_at_its_width(phone):
     assert _sideways(phone) == 0
 
 
+def test_a_display_wider_than_a_phone_scrolls_in_its_own_box(phone):
+    # a data table (an array, which maths can't wrap) wider than the column: on its
+    # own it widened the whole page to 456px, and a phone shrank it all to fit
+    phone.goto(ORIGIN + "/paper/2025_nov_p2?seed=1")  # Q1's table, 9 columns
+    assert phone.evaluate("innerWidth") == PHONE["width"]
+    assert _sideways(phone) == 0
+    table = phone.locator("#q1 .slot-eq").first
+    assert table.evaluate("e => e.scrollWidth > e.clientWidth")  # still all there
+
+
 @pytest.mark.parametrize(
     "control",
     [".qnav select", ".pt-start", ".q-memo-toggle", ".sm-pick button", ".pit-open"],
