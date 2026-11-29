@@ -47,16 +47,57 @@ server {
     gzip on;
     gzip_types text/css application/javascript text/plain;
 
-    # The landing page and the question it fetches are generated, so they come under
-    # the same per-address limit as the tool's pages. pit_inflight counts per server
-    # name, so this is a count of its own beside the tool's 16: a landing page builds
-    # one question, not a paper, and 8 is plenty.
+    # The question the landing page fetches is generated, so it comes under the same
+    # per-address limit as the tool's pages. pit_inflight counts per server
+    # name, so this is a count of its own beside the tool's 24. The question it shows
+    # is one question of a whole paper the app builds (demo/app.py's home_question),
+    # so each one costs about what a paper does (0.7 s, 2026-11-28).
     location / {
-        limit_req zone=pit_generate burst=10 nodelay;
+        limit_req zone=pit_generate burst=40 delay=12;
         limit_conn pit_inflight 8;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    # the landing page itself, its favicon (sent to the tool) and robots.txt build
+    # nothing: the tool vhost's pit_page, not pit_generate
+    location = / {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /favicon.ico {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /robots.txt {
+        limit_req zone=pit_page burst=100 nodelay;
         proxy_pass http://127.0.0.1:8000;
     }
     location /static/ {
         proxy_pass http://127.0.0.1:8000;
+    }
+
+    # The same three pages as the tool's vhost (named locations can't be shared
+    # between servers): its cap full, one address past its rate, the app restarting.
+    # The page's own script shows its "didn't load" line for a failed sample question;
+    # these are for the page itself.
+    error_page 503 @busy;
+    location @busy {
+        default_type text/html;
+        add_header Retry-After 10 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        return 503 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Busy</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of people are generating papers right now</h1><p>Every page is built fresh, and the server is at its limit for a moment. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
+    }
+    error_page 429 @toofast;
+    location @toofast {
+        default_type text/html;
+        add_header Retry-After 5 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        return 429 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One moment</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of papers asked for from your network at once</h1><p>A school&#39;s Wi-Fi counts as one visitor here, so a class opening its links together can run past the limit. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
+    }
+    error_page 502 504 @restarting;
+    location @restarting {
+        default_type text/html;
+        add_header Retry-After 10 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        return 502 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restarting</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">The site is restarting</h1><p>It is back in a few seconds. Wait a moment and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
     }
 }

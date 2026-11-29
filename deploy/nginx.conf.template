@@ -11,9 +11,23 @@ log_format pit "$time_iso8601\t$remote_addr\t$host\t$request_method\t$request_ur
                "$status\t$body_bytes_sent\t$request_time\t$http_user_agent";
 
 # Every page is generated live (a sympy build plus a Deno KaTeX pass, ~0.2-0.6 s), so a
-# client asking for fresh variants as fast as it can costs real CPU. One page a second
-# per address, with room for a burst of clicking through variants; past that, 429.
-limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=1r/s;
+# client asking for fresh variants as fast as it can costs real CPU. But one address
+# is often a whole school behind its NAT, so the limit is sized for a class: two pages
+# a second, and a burst of 40 where the first 12 go straight through and the rest wait
+# their turn rather than get a 429. 30 class links opened from one address in 3 s: at
+# 1 r/s with a burst of 10, 16 of them got 429; with this, all 30 load, the slowest in
+# 6.2 s (local nginx 1.24, two cores, 2026-11-28). Readers on 13-27 Nov never went past
+# 4 pages in 10 s from one address; the scanners that did are still cut off at 40.
+# /print/ keeps the old burst: one print is up to 40 papers already.
+limit_req_zone $binary_remote_addr zone=pit_generate:10m rate=2r/s;
+
+# The pages that generate nothing (the menu, the landing page, /help, the favicon and
+# robots.txt; ~0.003 s each) get a limit of their own. Under pit_generate, a school
+# opening the landing page together spent its burst on the page itself and its
+# favicon, before any question was built: 30 people at one address over 10 s, 20 of
+# them turned away on the landing page (measured locally, 2026-11-28). This one only
+# stops a scanner asking thousands a second.
+limit_req_zone $binary_remote_addr zone=pit_page:10m rate=10r/s;
 
 # /report is the one path that writes. 3/min is ~180 an hour, far above what a reporter
 # typing a line at a time reaches, and the burst absorbs a run of quick ones. Being
@@ -39,16 +53,19 @@ limit_req_status 429;
 # sets ~2.2/s. Past that, more in flight only adds memory and waiting (32 at once:
 # 1.4 GiB, 15 s for the slowest). So one count for the whole server, not per address,
 # caps the generated pages in flight; the next gets a short "busy" page rather than a
-# long wait. Over HTTP/2 each concurrent request counts on its own. The cap is 16, not
+# long wait. Over HTTP/2 each concurrent request counts on its own. The cap is 24, not
 # the 8 where throughput flattens: a class tapping its links from one WhatsApp message
-# arrives in a few seconds, and waiting ~4 s in line beats being turned away (16 in
-# flight is ~0.6 GiB, inside what the box has free; swap backs it).
+# arrives in a few seconds, and waiting in line beats being turned away. Measured again
+# on 2026-11-28 (two workers, two cores, ~3.5 pages/s): 16 in flight is ~0.2 GiB over
+# idle and ~5.5 s for the slowest; 24 is ~0.3 GiB (735 MB in all, well under the
+# unit's MemoryHigh) and ~10 s. 40 readers arriving from 40 addresses within 4 s:
+# at 16, 14 of them got the busy page; at 24, 3 did.
 limit_conn_zone $server_name zone=pit_inflight:1m;
 limit_conn_status 503;
 
 # A class print (up to 40 papers in one page) and an API sweep (up to 200 variants)
 # each hold a worker for seconds, not a fraction of one. Each kind gets its own small
-# share of the 16 as well, so a teacher printing for a class or an auditor's pipeline
+# share of the 24 as well, so a teacher printing for a class or an auditor's pipeline
 # can't fill the box while readers coming in from a shared link wait.
 limit_conn_zone $server_name zone=pit_print:1m;
 limit_conn_zone $server_name zone=pit_sweep:1m;
@@ -95,8 +112,30 @@ server {
     gzip_types text/css application/javascript text/plain;
 
     location / {
-        limit_req zone=pit_generate burst=10 nodelay;
-        limit_conn pit_inflight 16;
+        limit_req zone=pit_generate burst=40 delay=12;
+        limit_conn pit_inflight 24;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    # exact matches win over the prefix above, so these leave pit_generate's count
+    location = / {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /home {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /help {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /favicon.ico {
+        limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location = /robots.txt {
+        limit_req zone=pit_page burst=100 nodelay;
         proxy_pass http://127.0.0.1:8000;
     }
 
@@ -108,7 +147,7 @@ server {
 
     location /print/ {
         limit_req zone=pit_generate burst=10 nodelay;
-        limit_conn pit_inflight 16;
+        limit_conn pit_inflight 24;
         limit_conn pit_print 2;
         proxy_read_timeout 120s;
         proxy_pass http://127.0.0.1:8000;
@@ -116,7 +155,7 @@ server {
 
     location /api/ {
         limit_req zone=pit_api burst=10 nodelay;
-        limit_conn pit_inflight 16;
+        limit_conn pit_inflight 24;
         limit_conn pit_sweep 2;
         # a sweep of 200 diagram-carrying variants is a large reply, built slowly
         proxy_read_timeout 120s;
@@ -131,6 +170,28 @@ server {
         add_header Retry-After 10 always;
         add_header Strict-Transport-Security "max-age=31536000" always;
         return 503 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Busy</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of people are generating papers right now</h1><p>Every page is built fresh, and the server is at its limit for a moment. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
+    }
+
+    # 429 is one address past its rate, and a school is one address: a class tapping
+    # its links together, or a staff room opening the same newsletter. nginx's own
+    # page says only "429 Too Many Requests"; this one says what to do.
+    error_page 429 @toofast;
+    location @toofast {
+        default_type text/html;
+        add_header Retry-After 5 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        return 429 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One moment</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">Lots of papers asked for from your network at once</h1><p>A school&#39;s Wi-Fi counts as one visitor here, so a class opening its links together can run past the limit. Wait a few seconds and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
+    }
+
+    # 502 and 504 mean the app isn't answering: a deploy restarts it (about 16 s
+    # before it answers again, 2026-11-16), and a crashed worker is back in 5 s
+    # (Restart=). Either way, waiting is the answer.
+    error_page 502 504 @restarting;
+    location @restarting {
+        default_type text/html;
+        add_header Retry-After 10 always;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        return 502 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restarting</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">The site is restarting</h1><p>It is back in a few seconds. Wait a moment and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
     }
 
     # Cheap: files, and a health check that generates nothing.
