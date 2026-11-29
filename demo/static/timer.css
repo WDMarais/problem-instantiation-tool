@@ -138,6 +138,15 @@
   .pt-narrow { display: inline; }
 }
 
+/* a finger: 44px targets. The tab bar sticks to the top, so its buttons are drawn
+   at 36px and reach the rest with an invisible margin; the tick grows into the
+   empty working space beside it. */
+@media screen and (pointer: coarse) {
+  .pt-start, .pt-btn { position: relative; min-height: 36px; }
+  .pt-start::after, .pt-btn::after { content: ""; position: absolute; inset: -5px -2px; }
+  .pt-tick { width: 44px; height: 44px; font-size: 18px; bottom: 2mm; }
+}
+
 @media print {
   .pt-clock, .pt-alert, .pt-tick, .pt-hint, .pt-times { display: none; }
 }

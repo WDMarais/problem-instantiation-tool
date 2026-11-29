@@ -88,6 +88,21 @@
   color: var(--ui-faint, #64748b);
 }
 
+/* a phone: the corner button is a short "Issues?", so it hides as little of the
+   paper (a line's mark buttons, a part's tick) as it can; its name stays the same
+   for a screen reader. The panel spans the screen. */
+@media screen and (max-width: 560px) {
+  /* the page's last line scrolls clear of the button */
+  body { padding-bottom: 60px; }
+  .pit-report { right: 8px; bottom: 8px; }
+  .pit-report .pit-open {
+    height: 44px; padding: 0 14px; border-radius: 22px;
+    font-size: 0; opacity: 0.92;
+  }
+  .pit-open::before { content: "Issues?"; font: 600 14px/1 system-ui, sans-serif; }
+  .pit-panel { width: calc(100vw - 16px); }
+}
+
 @media print {
   .pit-report {
     display: none;
