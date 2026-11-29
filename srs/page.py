@@ -43,7 +43,17 @@ class PageHasNoHeadError(ValueError):
 
 _SANS = "system-ui, -apple-system, 'Segoe UI', sans-serif"
 
+# Right and wrong, drawn for a white page; the dark theme (the paper's, which follows
+# the system unless the reader picked one) lightens them, since dark red and dark green
+# all but vanish on its page.
+_DARK_MARKS = "--srs-right: #4ade80; --srs-wrong: #f87171; --srs-missed: #f87171;"
+
 _CSS = f"""
+:root {{ --srs-right: #176317; --srs-wrong: #9b1c1c; --srs-missed: #b42323; }}
+@media screen and (prefers-color-scheme: dark) {{
+  :root:not([data-theme="light"]) {{ {_DARK_MARKS} }}
+}}
+@media screen {{ :root[data-theme="dark"] {{ {_DARK_MARKS} }} }}
 .route {{ max-width: 46em; line-height: 1.45; }}
 .route p, .route ul, .route details, .route table {{ margin: .6em 0; }}
 .route h1 {{ font-size: 1.6em; line-height: 1.2; margin: .2em 0 .4em; }}
@@ -82,7 +92,8 @@ _CSS = f"""
 .route .how li:first-child {{ border-top: 0; }}
 .route .how .head {{ color: var(--muted); font-size: .9em; }}
 .route .mark {{ font-weight: 700; width: 1.1em; flex: none; }}
-.route .pass .mark {{ color: #176317; }} .route .fail .mark {{ color: #9b1c1c; }}
+.route .pass .mark {{ color: var(--srs-right); }}
+.route .fail .mark {{ color: var(--srs-wrong); }}
 .route .what {{ flex: 1; }}
 .route .next {{ color: var(--muted); white-space: nowrap; }}
 .route svg {{ max-width: 100%; height: auto; }}
@@ -93,12 +104,13 @@ _CSS = f"""
 .route .strip {{ display: grid; gap: 2px; margin-top: .2em; max-width: 30em; }}
 .route .strip i {{ height: 12px; border-radius: 2px; background: var(--rule-faint); }}
 .route .strip i.p {{ background: #2f8f3a; }}
-.route .strip i.f {{ background: transparent; box-shadow: inset 0 0 0 2px #b42323; }}
+.route .strip i.f {{ background: transparent;
+  box-shadow: inset 0 0 0 2px var(--srs-missed); }}
 .route .strip i.t {{ outline: 1px solid var(--ink); outline-offset: 1px; }}
 .route .key i {{ display: inline-block; width: 12px; height: 12px; border-radius: 2px;
   vertical-align: -1px; margin: 0 .2em 0 .6em; }}
 .route .key i.p {{ background: #2f8f3a; }}
-.route .key i.f {{ box-shadow: inset 0 0 0 2px #b42323; }}
+.route .key i.f {{ box-shadow: inset 0 0 0 2px var(--srs-missed); }}
 .route .key i.n {{ background: var(--rule-faint); }}
 @media (max-width: 600px) {{
   .route.doc {{ margin: 0; padding: 1em 1em 2em; box-shadow: none; }}

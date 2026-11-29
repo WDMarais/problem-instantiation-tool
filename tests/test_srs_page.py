@@ -133,3 +133,57 @@ def test_with_no_day_the_page_opens_a_week_in():
     page = client.get("/srs/simulated")
     assert page.status_code == 200
     assert f"maths revision: day {FIRST_DAY}</h1>" in page.text
+
+
+# ── light and dark ────────────────────────────────────────────────────────────
+
+ORIGIN = "http://pit.test"
+
+# the contrast of each kind of mark against the page, as WCAG computes it
+CONTRASTS = """() => {
+  const rgb = s => s.match(/[\\d.]+/g).slice(0, 3).map(Number);
+  const lum = c => { const [r, g, b] = c.map(v => { v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => {
+    const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05); };
+  const page = getComputedStyle(document.querySelector('.doc')).backgroundColor;
+  const first = sel => document.querySelector(sel);
+  const out = {};
+  for (const [name, sel, prop] of [['right', '.pass .mark', 'color'],
+                                   ['wrong', '.fail .mark', 'color'],
+                                   ['missed', '.strip i.f', 'boxShadow']]) {
+    const el = first(sel);
+    const c = getComputedStyle(el)[prop].match(/rgba?\\([^)]*\\)/)[0];
+    out[name] = Math.round(ratio(c, page) * 10) / 10;
+  }
+  return out;
+}"""
+
+
+@needs_deno
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_right_and_wrong_marks_stand_out_on_a_light_or_dark_page(scheme):
+    # dark-red ✗ and dark-green ✓ drawn for a white page all but vanish on the
+    # dark one; 3:1 is WCAG's floor for a mark that carries meaning
+    sync = pytest.importorskip("playwright.sync_api")
+    from worksheets.generate import _chrome_slot
+
+    def serve(route):
+        got = client.get(route.request.url.removeprefix(ORIGIN))
+        route.fulfill(
+            status=got.status_code,
+            body=got.content,
+            headers={"content-type": got.headers.get("content-type", "text/plain")},
+        )
+
+    with _chrome_slot(), sync.sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(color_scheme=scheme)
+        context.route(f"{ORIGIN}/**", serve)
+        page = context.new_page()
+        page.goto(f"{ORIGIN}/srs/simulated")
+        got = page.evaluate(CONTRASTS)
+        browser.close()
+    assert min(got.values()) >= 3, got
