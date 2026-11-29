@@ -2,8 +2,8 @@
 the how-to page is the next tap. At 390 px nothing scrolls sideways on either, every
 control is a finger's size (44 px; a link inside a sentence is exempt, as WCAG has
 it), both pass axe-core's rules, and the front page's paper picker drives its live
-card. Numbers only: the card shows a generated paper. Requests go to the app
-in-process.
+card. A paper page's light/dark switch reaches a finger too. Numbers only: the card
+shows a generated paper. Requests go to the app in-process.
 """
 
 from __future__ import annotations
@@ -118,6 +118,29 @@ def test_the_srs_preview_follows_the_free_card_and_says_it_is_planned_as_paid(ho
     assert box["y"] >= card["y"] + card["height"]
     assert "paid" in home.locator(".coming").inner_text()
     assert "paid" not in home.locator(".hero").inner_text()
+
+
+def test_a_papers_theme_switch_reaches_a_finger_without_growing_the_tab_bar(browser):
+    # the switch is only on a paper's page; drawn at 36px like the bar's tabs, it
+    # has to reach 44px with its invisible margin, and the bar stays as it was
+    context = browser.new_context(
+        viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(f"{ORIGIN}/paper/{list(PAPERS)[0]}?seed=4")
+    page.wait_for_selector(".pit-theme")
+    reach = page.evaluate("""() => {
+      const b = document.querySelector('.pit-theme'), r = b.getBoundingClientRect();
+      const x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
+      const on = (dx, dy) => document.elementFromPoint(x + dx, y + dy) === b;
+      const pick = document.querySelector('.qnav select').getBoundingClientRect();
+      return {four_ways: on(0, -21.5) && on(0, 21.5) && on(-21.5, 0) && on(21.5, 0),
+              drawn: r.height, pick: pick.height};
+    }""")
+    context.close()
+    assert reach["four_ways"]  # 44px across, both ways, all of it the switch
+    assert reach["drawn"] < reach["pick"]  # the question picker sets the bar's height
 
 
 axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
