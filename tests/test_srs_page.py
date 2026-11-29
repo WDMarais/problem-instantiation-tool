@@ -162,11 +162,9 @@ CONTRASTS = """() => {
 }"""
 
 
-@needs_deno
-@pytest.mark.parametrize("scheme", ["light", "dark"])
-def test_right_and_wrong_marks_stand_out_on_a_light_or_dark_page(scheme):
-    # dark-red ✗ and dark-green ✓ drawn for a white page all but vanish on the
-    # dark one; 3:1 is WCAG's floor for a mark that carries meaning
+def _in_a_browser(evaluate: str, **context):
+    """/srs/simulated in headless Chromium, served in-process; what ``evaluate``
+    returns."""
     sync = pytest.importorskip("playwright.sync_api")
     from worksheets.generate import _chrome_slot
 
@@ -180,10 +178,30 @@ def test_right_and_wrong_marks_stand_out_on_a_light_or_dark_page(scheme):
 
     with _chrome_slot(), sync.sync_playwright() as p:
         browser = p.chromium.launch()
-        context = browser.new_context(color_scheme=scheme)
-        context.route(f"{ORIGIN}/**", serve)
-        page = context.new_page()
+        page = browser.new_context(**context).new_page()
+        page.route(f"{ORIGIN}/**", serve)
         page.goto(f"{ORIGIN}/srs/simulated")
-        got = page.evaluate(CONTRASTS)
+        got = page.evaluate(evaluate)
         browser.close()
+    return got
+
+
+@needs_deno
+def test_every_fold_out_is_a_fingers_size_on_a_phone():
+    phone = {"is_mobile": True, "has_touch": True}
+    heights = _in_a_browser(
+        "() => [...document.querySelectorAll('summary')]"
+        ".map(s => Math.round(s.getBoundingClientRect().height))",
+        viewport={"width": 390, "height": 844},
+        **phone,
+    )
+    assert heights and min(heights) >= 44, sorted(set(heights))
+
+
+@needs_deno
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_right_and_wrong_marks_stand_out_on_a_light_or_dark_page(scheme):
+    # dark-red ✗ and dark-green ✓ drawn for a white page all but vanish on the
+    # dark one; 3:1 is WCAG's floor for a mark that carries meaning
+    got = _in_a_browser(CONTRASTS, color_scheme=scheme)
     assert min(got.values()) >= 3, got

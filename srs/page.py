@@ -66,6 +66,10 @@ _CSS = f"""
 .route ul.plain {{ padding-left: 1.2em; }}
 .route summary {{ cursor: pointer; padding: .7em 0; }}
 .route .item summary {{ color: var(--muted); font-size: .9em; }}
+/* a finger: a fold-out's line is a 44px target on a touch screen */
+@media (pointer: coarse) {{
+  .route summary {{ min-height: 44px; box-sizing: border-box; }}
+}}
 .route details.why {{ border: 1px solid var(--rule); border-radius: 6px;
   padding: 0 .8em; }}
 .route nav {{ display: flex; gap: .5em; margin: 1em 0; }}
