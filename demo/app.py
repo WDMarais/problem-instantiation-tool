@@ -388,6 +388,7 @@ def paper(
     if memo != "0":
         page = _with_self_marking(page, f"paper/{pid}", seed)
     page = _with_theme_switch(page, f"paper/{pid}")
+    page = _with_phone_viewport(page, f"paper/{pid}")
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
 
 
@@ -483,6 +484,18 @@ def _with_theme_switch(page: str, doc: str) -> str:
     )
     page = page.replace("</head>", f"{_THEME_PICKED}</head>", 1)
     return page.replace("</body>", f"{switch}</body>", 1)
+
+
+_PHONE_VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+
+
+def _with_phone_viewport(page: str, doc: str) -> str:
+    """Lay a paper opened on its own (Open, a shared link) out at a phone's width,
+    as it already is in the tool's frame, rather than as a zoomed-out desktop page.
+    A sheet keeps the zoomed-out view: it is a fixed A4 page, not a column."""
+    if "</head>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </head>")
+    return page.replace("</head>", f"{_PHONE_VIEWPORT}</head>", 1)
 
 
 def _with_self_marking(page: str, doc: str, seed: int) -> str:
@@ -748,9 +761,13 @@ def _class_set_page(
         f"Student #{s:04d}</a></th>"
         for s in seeds
     )
+    # each cell names its student, for a phone, where the columns stack
     body = "".join(
         f'<tr><th scope="row">{label}</th>'
-        + "".join(f"<td>{cell}</td>" for cell in cells)
+        + "".join(
+            f'<td data-student="#{s:04d}">{cell}</td>'
+            for s, cell in zip(seeds, cells, strict=True)
+        )
         + "</tr>"
         for label, cells in rows
     )
@@ -764,7 +781,7 @@ def _class_set_page(
     )
     page = (
         '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-        "<title>Class set</title>"
+        f"{_PHONE_VIEWPORT}<title>Class set</title>"
         + _preview_tags(
             f"A class set: {len(seeds)} students, their own numbers",
             f"/classset/{doc}?seed={seeds[0]}",

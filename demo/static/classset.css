@@ -37,6 +37,39 @@ td .ask { margin-bottom: 4px; }
 .ans { margin-top: 4px; color: #2563EB; }
 .nowrap { white-space: nowrap; }
 
+/* A phone: no room for four columns, so each question is a card, its students'
+   numbers and answers one under the other, each named by its student. The links to
+   the students' papers are a grid of buttons over the cards. Screen only. */
+@media screen and (max-width: 600px) {
+    body { padding: 14px 12px 76px; }   /* the report button's corner stays clear */
+    .scroll { overflow: visible; }
+    table, thead, tbody, tr, th, td { display: block; }
+    table { min-width: 0; }
+    thead tr {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+        padding-bottom: 10px; border-bottom: 2px solid #111;
+    }
+    thead th { padding: 0; border: 0; }
+    thead th:first-child { display: none; }
+    thead a {
+        display: flex; align-items: center; justify-content: center; min-height: 44px;
+        border: 1px solid #c9d6f5; border-radius: 6px; background: #f5f8ff;
+    }
+    tbody tr { padding: 10px 0 8px; border-bottom: 1px solid #e3e3e3; }
+    tbody tr:nth-child(even) { background: none; }
+    th, td { border: 0; }
+    tbody th { padding: 0 0 6px; white-space: normal; color: #111; }
+    .ask { max-width: none; }
+    td { position: relative; padding: 5px 0 5px 4.6em; }
+    /* a long formula scrolls in its own line, the student's number staying put */
+    td > div { overflow-x: auto; overflow-y: hidden; }
+    td + td { border-top: 1px dotted #e3e3e3; }
+    td::before {
+        content: attr(data-student); position: absolute; left: 0; top: 7px;
+        font: 600 12px system-ui, -apple-system, "Segoe UI", sans-serif; color: #888;
+    }
+}
+
 @media print {
     body { padding: 0; }
     thead a { color: inherit; }
