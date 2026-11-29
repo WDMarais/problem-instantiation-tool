@@ -327,6 +327,48 @@ def test_stats_say_how_fast_and_how_full():
     assert "1 busy (503), 1 too fast (429)" in out
 
 
+def test_stats_count_who_came_by_a_tagged_link_and_what_they_opened():
+    # the newsletter's link is https://<site>/?from=nov-2026-nl; the tag is on the first
+    # request only, so what that address does next counts towards it
+    tagged = "/?from=nov-2026-nl"
+    lines = [
+        _log("2026-10-12T07:00:01+00:00", "1.1.1.1", tagged, host="site.ex"),
+        _log("2026-10-12T07:00:02+00:00", "1.1.1.1", "/home/paper/2025_mj_p1?q=1"),
+        _log("2026-10-12T07:00:03+00:00", "1.1.1.1", "/paper/2025_mj_p1?seed=7"),
+        _log("2026-10-12T07:00:04+00:00", "2.2.2.2", tagged, host="site.ex"),
+        _log("2026-10-12T07:00:05+00:00", "3.3.3.3", tagged + "&x=1", host="site.ex"),
+        _log("2026-10-12T07:00:06+00:00", "3.3.3.3", "/paper/2025_mj_p2?seed=2"),
+        _log("2026-10-12T07:00:07+00:00", "4.4.4.4", "/paper/2025_mj_p1?seed=9"),
+        # a link preview of the newsletter isn't a reader
+        _log(
+            "2026-10-12T07:00:08+00:00",
+            "5.5.5.5",
+            tagged,
+            host="site.ex",
+            agent="facebookexternalhit/1.1",
+        ),
+        # a scanner's junk in the tag isn't a source
+        _log(
+            "2026-10-12T07:00:09+00:00",
+            "6.6.6.6",
+            "/?from=%27%20OR%201=1",
+            host="site.ex",
+        ),
+    ]
+    out = box.summarise(lines, since=_SINCE, site="site.ex")
+    assert (
+        "came by ?from=nov-2026-nl: 3 addresses, 2 opened a question or a paper" in out
+    )
+    assert "OR" not in out and "%27" not in out
+
+
+def test_stats_without_tagged_links_leave_the_line_out():
+    out = box.summarise(
+        [_log("2026-10-12T07:00:01+00:00", "1.1.1.1", "/paper/p?seed=1")], since=_SINCE
+    )
+    assert "came by" not in out
+
+
 def test_stats_on_an_empty_log_say_so():
     out = box.summarise([], since=_SINCE)
     assert "0 visitors" in out and "0 requests from 0 addresses" in out

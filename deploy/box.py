@@ -28,6 +28,7 @@ import sys
 import time
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterable, Iterator
 from datetime import datetime, timedelta, timezone
@@ -379,6 +380,11 @@ def summarise(
         f"since {since.astimezone(SAST):%Y-%m-%d %H:%M %Z}",
         f"  {len(opened) - len(clouds)} visitors opened a question or a paper",
     ]
+    for tag, came in sorted(_tagged(people).items()):
+        out.append(
+            f"  came by ?from={tag}: {len(came)} addresses, "
+            f"{len(came & opened)} opened a question or a paper"
+        )
     if clouds:
         names = sorted(set(clouds.values()))
         counts = ", ".join(f"{n} {list(clouds.values()).count(n)}" for n in names)
@@ -413,6 +419,22 @@ def summarise(
         f"errors: {sum(500 <= s < 600 and s != 503 for s in statuses)} (5xx)"
     )
     return "\n".join(out)
+
+
+# A link we hand out (a newsletter's, say) carries ?from=<tag>. Only short plain tags
+# count, so a scanner's junk in the query never becomes a line of the report.
+_TAG = re.compile(r"[a-z0-9-]{1,32}")
+
+
+def _tagged(people: list[tuple[LogLine, str]]) -> dict[str, set[str]]:
+    """Each tag a reader's request carried, and the addresses that carried it."""
+    came: dict[str, set[str]] = {}
+    for line, _ in people:
+        query = line.uri.partition("?")[2]
+        for tag in urllib.parse.parse_qs(query).get("from", []):
+            if _TAG.fullmatch(tag):
+                came.setdefault(tag, set()).add(line.address)
+    return came
 
 
 def _is_bot(line: LogLine, nets: Networks) -> bool:
