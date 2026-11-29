@@ -10,6 +10,8 @@ per Playwright upgrade).
     uv run python tools/dev/shot.py svg parallel_lines_circle out.png --seeds 0 1 2
     uv run python tools/dev/shot.py menu / out.png --width 390 --height 844
     uv run python tools/dev/shot.py page /srs/simulated?day=3 out.png --width 390
+    uv run python tools/dev/shot.py sweep var/sweep/before /home /help \
+        /paper/2025_nov_p2?seed=1 --widths 390 1280
 
 - **question**: the question tab ``QID`` of a paper page (clicked in its nav), at
   the sheet's full width;
@@ -24,6 +26,10 @@ per Playwright upgrade).
 - **page**: the whole page, top to bottom, as a phone browser shows it at
   ``--width`` (mobile emulation, so a page with no viewport meta tag is laid out
   at 980 px and shrunk, as on a real phone), with horizontal scroll reported.
+  ``--dark`` emulates a system set to dark.
+- **sweep**: ``page`` for every URL at every ``--widths``, light and dark, into
+  ``OUTDIR`` with an ``index.html`` grid to look through (a row per URL); the
+  same warnings as ``page``, per shot. Widths up to 600 are a phone.
 
 A URL starting with "/" goes to the local dev server (tools/dev/server.sh).
 """
@@ -134,10 +140,50 @@ def whole(page, url: str, out: str, width: int) -> None:
     wide = page.evaluate("document.documentElement.scrollWidth")
     seen = page.evaluate("window.innerWidth")
     if seen != width:
-        print(f"no phone layout: laid out {seen} px wide, shrunk to {width}")
+        print(f"no phone layout: {url} laid out {seen} px wide, shrunk to {width}")
     elif wide > width:
-        print(f"horizontal scroll: the page is {wide} px wide at {width}")
+        print(f"horizontal scroll: {url} is {wide} px wide at {width}")
     page.screenshot(path=out, full_page=True)
+
+
+def _slug(url: str) -> str:
+    keep = "".join(c if c.isalnum() else "-" for c in url.split("//")[-1])
+    return "-".join(filter(None, keep.split("-")))[-80:] or "root"
+
+
+def sweep(browser, urls: list[str], outdir: str, widths: list[int]) -> None:
+    out = Path(outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for url in urls:
+        cells = []
+        for width in widths:
+            for scheme in ("light", "dark"):
+                on_phone = width <= 600
+                page = browser.new_page(
+                    color_scheme=scheme,
+                    **({"is_mobile": True, "has_touch": True} if on_phone else {}),
+                )
+                name = f"{_slug(url)}-{width}-{scheme}.png"
+                print(name, flush=True)
+                try:
+                    whole(page, url, str(out / name), width)
+                finally:
+                    page.close()
+                cells.append(
+                    f"<figure><figcaption>{width} {scheme}</figcaption>"
+                    f'<a href="{name}"><img src="{name}" loading="lazy"></a></figure>'
+                )
+        rows.append(f"<h2>{url}</h2><div class=row>{''.join(cells)}</div>")
+    (out / "index.html").write_text(
+        "<!doctype html><meta charset=utf-8><title>sweep</title><style>"
+        "body{font:14px system-ui;margin:16px;background:#888}"
+        ".row{display:flex;gap:12px;align-items:flex-start;overflow-x:auto}"
+        "figure{margin:0}img{width:300px;border:1px solid #444}</style>"
+        + "".join(rows),
+        encoding="utf-8",
+    )
+    print(out / "index.html")
 
 
 def svg(page, problem_id: str, out: str, seeds: list[int]) -> None:
@@ -190,11 +236,25 @@ def main() -> None:
     pg.add_argument("url")
     pg.add_argument("out")
     pg.add_argument("--width", type=int, default=390)
+    pg.add_argument("--dark", action="store_true", help="as a system set to dark")
+    sw = sub.add_parser("sweep")
+    sw.add_argument("outdir")
+    sw.add_argument("urls", nargs="+")
+    sw.add_argument("--widths", type=int, nargs="+", default=[390, 1280])
     a = ap.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
+        if a.cmd == "sweep":
+            try:
+                sweep(browser, a.urls, a.outdir, a.widths)
+            finally:
+                browser.close()
+            return
         # a phone honours (or lacks) the viewport meta tag; a desktop page ignores it
-        phone = {"is_mobile": True, "has_touch": True} if a.cmd == "page" else {}
+        on_phone = a.cmd == "page" and a.width <= 600
+        phone = {"is_mobile": True, "has_touch": True} if on_phone else {}
+        if getattr(a, "dark", False):
+            phone["color_scheme"] = "dark"
         page = browser.new_page(**phone)
         try:
             if a.cmd == "question":
