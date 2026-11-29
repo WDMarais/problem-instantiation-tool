@@ -118,7 +118,9 @@ def _question(card: ProblemCard, asks: tuple[str, ...]) -> str:
     if card.display_math:
         out.append(f"<p>$${card.display_math}$$</p>")
     if card.graph_svg:
-        out.append(card.graph_svg)
+        # the paper's box: in dark mode it puts the figure on a light card of its
+        # own, so the labels' white glyph halos don't show against the dark page
+        out.append(f'<div class="slot-graph">{card.graph_svg}</div>')
     if not card.subparts:
         out.append(_memo(card.worked_steps))
         return "".join(out)

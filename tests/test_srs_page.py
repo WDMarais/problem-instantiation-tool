@@ -73,6 +73,23 @@ def test_the_page_lays_out_for_a_phone():
     assert '<meta name="viewport" content="width=device-width' in head
 
 
+@needs_deno
+@pytest.mark.parametrize("day", [2, 6, 13])
+def test_every_figure_sits_in_the_papers_figure_box(day):
+    # the box is what gives a figure its light card in dark mode; bare, its labels'
+    # white glyph halos show as blotches on the dark page
+    page = render_route_html("sim-1", day)
+    before, *svgs = page.split("<svg")
+    figures = 0
+    for i, svg in enumerate(svgs):
+        if 'paint-order="stroke"' not in svg.split("</svg>")[0]:
+            continue  # KaTeX's inline glyphs, not a figure
+        figures += 1
+        preceding = before if i == 0 else svgs[i - 1]
+        assert preceding.endswith('<div class="slot-graph">')
+    assert figures
+
+
 @pytest.mark.parametrize("name", ["sim-1", "sim-2"])
 def test_what_the_page_says_about_spacing_holds_over_the_whole_preview(name):
     """The page says a wrong step is back within a day or two, and each right day
