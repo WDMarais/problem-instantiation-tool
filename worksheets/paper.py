@@ -620,6 +620,9 @@ body.tabbed .qsection.active { display: block; }
     .slot { padding: 2.5mm 9mm 2.5mm 11mm; }
     .slot.depth-3 { margin-left: 3mm; }
     .slot-graph svg { max-width: 100%; height: auto; }
+    /* a display wider than the column (a data table: maths won't wrap an array)
+       scrolls in its own box, as a memo step does, rather than widening the page */
+    .slot-eq { overflow-x: auto; overflow-y: hidden; }
     /* the gutter holds the marks; a badge beside them needs the wider one */
     .memo-row { padding: 1.5mm 11mm 1.5mm 11mm; }
     .memo-row:has(.memo-badge) { padding-right: 20mm; }
