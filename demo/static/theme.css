@@ -17,6 +17,14 @@
 .qnav > a + .pit-theme,
 .qnav > select + .pit-theme { margin-left: auto; }
 
+/* a finger: like the rest of the sticky tab bar, drawn at 36px, reaching 46px
+   with an invisible margin, so the bar doesn't grow. The margin is measured
+   inside the border, so a pixel more than the tabs' */
+@media screen and (pointer: coarse) {
+  .pit-theme { position: relative; min-height: 36px; }
+  .pit-theme::after { content: ""; position: absolute; inset: -6px -3px; }
+}
+
 @media print {
   .pit-theme { display: none; }
 }
