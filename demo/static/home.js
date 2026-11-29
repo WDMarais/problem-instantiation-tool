@@ -37,6 +37,18 @@ function renderChips() {
   }));
 }
 
+// nginx's busy (503), too-fast (429) and restarting (502) pages say how long to
+// wait; the app's own timeout 503 doesn't, and a slow draw isn't worth re-running.
+const MAX_WAIT_S = 30;
+
+function retryAfter(r) {
+  const h = r.headers.get('Retry-After');
+  if (h === null) return null;
+  let s = /^\s*\d+\s*$/.test(h) ? Number(h) : (Date.parse(h) - Date.now()) / 1000;
+  if (Number.isNaN(s)) return null;
+  return Math.min(Math.max(s, 0), MAX_WAIT_S);
+}
+
 async function load() {
   seedShow.textContent = `#${pad(seed)}`;
   whole.href = `${tool}/?doc=paper/${pid}&seed=${seed}`;
@@ -46,7 +58,17 @@ async function load() {
   box.classList.add('loading');
   let text;
   try {
-    const r = await fetch(ask);
+    let r = await fetch(ask);
+    const wait = r.ok ? null : retryAfter(r);
+    if (wait !== null && pending === ask) {
+      box.classList.remove('loading');
+      box.innerHTML = '<p class="busy">Lots of people are asking at once. '
+        + `Trying again in ${Math.ceil(wait)} s…</p>`;
+      await new Promise(done => setTimeout(done, wait * 1000));
+      if (pending !== ask) return;  // a later click took over
+      box.classList.add('loading');
+      r = await fetch(ask);
+    }
     if (!r.ok) throw new Error(`${r.status}`);
     text = await r.text();
   } catch (e) {
