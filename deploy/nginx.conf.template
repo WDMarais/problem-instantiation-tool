@@ -6,7 +6,8 @@
 # addresses, how long each took, and how often the limits below turned someone away.
 # Declared here, like the limit zones, because this vhost is installed before the
 # landing page's, which logs the same way. The query string carries only the paper and
-# its number, never a name, so this is the "usual server log" /help#privacy describes.
+# its number, or the ?from= tag of a link we handed out (a newsletter's), never a name,
+# so this is the "usual server log" /help#privacy describes.
 log_format pit "$time_iso8601\t$remote_addr\t$host\t$request_method\t$request_uri\t"
                "$status\t$body_bytes_sent\t$request_time\t$http_user_agent";
 

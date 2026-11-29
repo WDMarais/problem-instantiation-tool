@@ -88,6 +88,11 @@ and slowest time, the busiest minute, and how many were turned away: 503 means t
 fast. Many 503s, or a 95% creeping past a few seconds, is the sign to look at a bigger
 box. It reads today's log and yesterday's; logrotate keeps 14 days, older ones gzipped.
 
+A link handed out somewhere (a newsletter, a post) can carry `?from=<tag>`, e.g.
+`https://chunkingtools.com/?from=nov-2026-nl`; the page is the same with or without it. Stats
+then add a line per tag: how many addresses came by it and how many of those opened a
+question or a paper. Tags are lowercase letters, digits and `-`, up to 32 characters.
+
 ## Reading what people report
 
 Every generated page carries a "Something wrong here?" form. It posts the document, the
