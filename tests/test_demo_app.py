@@ -858,6 +858,19 @@ def test_the_how_to_page_names_controls_the_site_has(control, where):
     assert control in (source if where.endswith(".js") else _words(source))
 
 
+def test_the_tool_s_how_to_use_names_the_report_button_as_a_phone_shows_it():
+    # on a phone the corner button draws a short label in place of its words; a
+    # reader told only "Something wrong here?" would look for a button not there
+    guide = _words((Path(app_module.__file__).parent / "index.html").read_text())
+    item = guide.partition("Something wrong? Use")[2].partition("It records")[0]
+    shown = re.search(
+        r'\.pit-open::before \{ content: "([^"]+)"',
+        (Path(app_module.__file__).parent / "static/report.css").read_text(),
+    )
+    assert shown and shown[1] == "Issues?"
+    assert "Something wrong here?" in item and shown[1] in item
+
+
 @needs_deno
 def test_the_front_page_and_the_tool_link_the_how_to_page():
     for page in ("/", "/home"):
