@@ -105,6 +105,17 @@ def test_a_display_wider_than_a_phone_scrolls_in_its_own_box(phone):
     assert table.evaluate("e => e.scrollWidth > e.clientWidth")  # still all there
 
 
+def test_a_keyboard_reaches_the_displays_that_scroll_and_only_those(phone):
+    # one of Q1's displays runs past the column: a keyboard can scroll it only once
+    # it takes focus, and the displays that fit add no tab stop
+    phone.goto(ORIGIN + PAPER)
+    stops = phone.evaluate("""[...document.querySelectorAll('.slot-eq')]
+      .filter(e => e.getClientRects().length)
+      .map(e => [e.scrollWidth > e.clientWidth, e.hasAttribute('tabindex')])""")
+    assert any(wide for wide, _ in stops) and not all(wide for wide, _ in stops)
+    assert all(wide == stop for wide, stop in stops)
+
+
 @pytest.mark.parametrize(
     "control",
     [".qnav select", ".pt-start", ".q-memo-toggle", ".sm-pick button", ".pit-open"],

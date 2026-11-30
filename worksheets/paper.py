@@ -890,12 +890,12 @@ _TABS_JS = """
   window.addEventListener('load', function () { setTimeout(open); });
   window.addEventListener('hashchange', open);
   window.addEventListener('resize', reachable);
-  // A memo line too wide for the screen (a phone) scrolls sideways, which a keyboard
-  // can only do once the line takes focus: the lines that overflow do, and only
-  // those, so the rest add no stops. Measured on the tab showing (a hidden one has
-  // no width), so again on each tab change and resize.
+  // A memo line or a display too wide for the screen (a phone) scrolls sideways,
+  // which a keyboard can only do once it takes focus: the ones that overflow do, and
+  // only those, so the rest add no stops. Measured on the tab showing (a hidden one
+  // has no width), so again on each tab change and resize.
   function reachable() {
-    var lines = document.querySelectorAll('.memo-steps > div');
+    var lines = document.querySelectorAll('.memo-steps > div, .slot-eq');
     for (var i = 0; i < lines.length; i++) {
       var e = lines[i];
       if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;
