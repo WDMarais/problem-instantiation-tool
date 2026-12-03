@@ -73,10 +73,12 @@ evaluation needs:
   independently, from the printed question, rather than trusting a stored answer
   key.
 - **Fresh items on demand.** A hand-specified type yields a new variant per seed, so
-  a model can be tested on numbers no one has seen. That resists memorised answers.
-  It doesn't remove contamination of the *type*: the types follow NSC exam questions,
-  which are public. Where a family carries a `CorpusAnchor` (the real exam's numbers),
-  the exam's own item and fresh seeds can be compared directly.
+  a model can be tested on numbers no one has seen. The current library's types follow
+  NSC exam questions, which are public; that's a product choice, not something the
+  engine requires. A type can just as well be written to match no published question,
+  which takes contamination of the type off the table too. Where a family carries a
+  `CorpusAnchor` (the real exam's numbers), the exam's own item and fresh seeds can be
+  compared directly.
 - **Specification, instantiation and grading are separate.** The engine imports nothing
   from the content (see the three ideas above), so a family is a spec the engine
   instantiates and a verifier chain the engine applies. Neither knows about prompts,
@@ -84,8 +86,8 @@ evaluation needs:
 - **Method-level scoring, not answer-only.** Marks are per step, as the NSC memos award
   them. Geometry steps grade a value and a reason separately (`value_and_reason`, with
   a closed set of accepted reasons), so "right answer, wrong reason" is measurable. The
-  engine also supports carry-forward marks (a step marked against the student's own
-  earlier result); no family uses them yet.
+  verifier also supports carry-forward marks: a step marked against the student's own
+  earlier result.
 - **Validity checks on the generator itself.** F1 predicates reject ill-posed draws,
   the seed sweep builds every servable page, and pins hash every served link, so a
   change to what an item asks shows up as a named diff.
