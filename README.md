@@ -18,8 +18,8 @@ Three ideas run through the code:
   or the SRS: no rendering, no input parsing, no presentation.
 - **Answers are checked, never trusted.** Tests recompute every answer from what the
   card prints. Each problem has an independent in-scope predicate (F1) that rejects
-  ill-posed draws, exercised both ways. Graders follow the NSC memos' marks, including
-  carry-forward marks and closed-set geometry reasons.
+  ill-posed draws, exercised both ways. Graders follow the NSC memos' marks, step by
+  step.
 - **The method is data.** A problem's model (`model.py`) holds its givens and, per
   ask, the method as a list of `Move`s (an operation, what it reads, what it yields).
   The memo, per-move evidence and the SRS all read from that.
@@ -27,27 +27,72 @@ Three ideas run through the code:
 `AGENTS.md` holds the working rules for agents (and humans) changing the code; read it
 after this file.
 
-## Layout
+## Spec, instance, grade
 
-| Path | What it is |
-|---|---|
-| `problem_instantiation_tool/` | The engine. `engine.py` (`instantiate` / `rate`), `schemas.py` (`Problem`, `ProblemInstance`, attempts, `CorpusAnchor`), `verifier.py` (verifier kinds: exact/numeric/symbolic/set equality, MCQ, `value_and_reason`, carry-forward marking), `model.py` (`ProblemModel`, `Move`, `Ask`), `evidence.py` (what an attempt says about each skill), `scope.py` (the F1 harness), `registry.py`, `normalizers/`, `exceptions.py`. |
-| `content/problems/` | One module per problem family: generator, verifier spec, method. |
-| `content/scope_predicates.py` | One F1 predicate per problem, registered with `@in_scope_of(problem)`. |
-| `content/generators/`, `sheet.py`, `renderers/` | Acquisition sheets (short drills on one move) and their A4 renderer. |
-| `worksheets/templates/` | Per-topic templates turning an instance into a `ProblemCard`: instruction, memo steps, figure, sub-parts for a compound. Each registers itself with `@registers(problem)`. |
-| `worksheets/generate.py` | Collects the registered templates into `PROBLEMS` (about 270) and assembles worksheets. |
-| `worksheets/paper.py` | Papers: a `PaperSpec` of `PaperSlot`s per sitting, held to the real paper (`tests/skeletons/`). Served papers in `PAPERS` (2023–2026, ten so far); ones being built in `DRAFT_PAPERS`. |
-| `worksheets/audit_marks.py`, `audit_hand_marks.py` | Mark audits: engine marks that only pay for SymPy's work, and a reviewed verdict on every hand-marked share. |
-| `worksheets/sweep_seeds.py`, `pin_outputs.py` | Pre-deploy checks: every servable page at every seed; a hash per served link (`tests/pins/`). |
-| `render/` | Figures to SVG: graphs, Euclidean geometry, Venn, box-and-whisker, 3D scenes. See `render/DESIGN.md`. |
-| `srs/` | Spaced-repetition prototype: skills are qualified operations, scheduled with FSRS from the evidence ledger and served as (problem, ask) items at fresh seeds. See `docs/ops-srs/design.md`. |
-| `corpus/` | Reports over the tagged past papers in `docs/corpus-tags/`: `funnel` (operations, recurrence), `coverage` (what the library can set), `boundary` (against CAPS and the Examination Guidelines). Numbers and tags only, never the exam's words. |
-| `demo/` | The site: a FastAPI app (`app.py`) that builds sheets, papers and class sets live, one variant per seed, plus the JSON API (`api.py`). |
-| `deploy/` | The production box. See `deploy/README.md`. |
-| `tools/dev/` | Development tools (below). |
-| `tests/` | The test suite (about 6,000 tests), skeletons of the real papers, and pins. |
-| `docs/` | Design notes, briefs, past-paper coverage and corpus tags (below). |
+One problem type, one seed, one graded attempt. Run it with `uv run python` from the
+repo root:
+
+```python
+import sympy as sp
+
+from content.problems.quadratic_roots import problem
+from problem_instantiation_tool.engine import Engine
+from problem_instantiation_tool.registry import InMemoryRegistry
+from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
+
+engine = Engine(registry=InMemoryRegistry({problem.id: problem}))
+inst = engine.instantiate(problem.id, seed=7)  # same seed, same variant, always
+print(inst.params)
+# {'root1': 0, 'root2': -6, 'leading_coeff': 2, 'b': 12, 'c': 0, ...}
+# i.e. solve 2x^2 + 12x = 0
+
+x = sp.Symbol("x")
+attempt = SolutionAttempt(steps=[
+    SubmittedStep(value=2 * x * (x + 6)),  # step 1: factorise
+    SubmittedStep(value={0, 6}),           # step 2: the roots, with a sign slip
+])
+rating = inst.verifier.rate(attempt)
+for step in rating.steps:
+    print(step.index, step.mistake_type.value, step.marks_awarded, "/", step.marks_possible)
+# 0 correct 1 / 1
+# 1 computation_error 1 / 2
+print(rating.marks_awarded, "/", rating.marks_possible)
+# 2 / 3
+```
+
+The factorisation earns its mark, the root that's right earns one of the two root
+marks, and the slip is located and named. Answer-only grading would have said "wrong".
+
+## Beyond NSC maths: why this matters for evals
+
+The engine was built for a tutoring product, but its properties are the ones an
+evaluation needs:
+
+- **Deterministic ground truth.** An item is `(problem_id, seed)`, rebuilt exactly
+  every time. The answer comes from the generator, and tests work it out again,
+  independently, from the printed question, rather than trusting a stored answer
+  key.
+- **Fresh items on demand.** A hand-specified type yields a new variant per seed, so
+  a model can be tested on numbers no one has seen. That resists memorised answers.
+  It doesn't remove contamination of the *type*: the types follow NSC exam questions,
+  which are public. Where a family carries a `CorpusAnchor` (the real exam's numbers),
+  the exam's own item and fresh seeds can be compared directly.
+- **Specification, instantiation and grading are separate.** The engine imports nothing
+  from the content (see the three ideas above), so a family is a spec the engine
+  instantiates and a verifier chain the engine applies. Neither knows about prompts,
+  rendering or the model being tested.
+- **Method-level scoring, not answer-only.** Marks are per step, as the NSC memos award
+  them. Geometry steps grade a value and a reason separately (`value_and_reason`, with
+  a closed set of accepted reasons), so "right answer, wrong reason" is measurable. The
+  engine also supports carry-forward marks (a step marked against the student's own
+  earlier result); no family uses them yet.
+- **Validity checks on the generator itself.** F1 predicates reject ill-posed draws,
+  the seed sweep builds every servable page, and pins hash every served link, so a
+  change to what an item asks shows up as a named diff.
+
+What isn't there yet: a grading route on the API (today `rate` is Python only) and a
+structured answer format per family for model output. Both are the next step for
+running models against pit from an external harness.
 
 ## Quickstart
 
@@ -84,6 +129,32 @@ There is no grading route yet; the engine's `rate` is reachable from Python only
 
 `docs/collaborator-brief.md` is the guide for someone calling it; `docs/api-brief.md`
 is the brief for auditing the library at scale with it.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `problem_instantiation_tool/` | The engine. `engine.py` (`instantiate` / `rate`), `schemas.py` (`Problem`, `ProblemInstance`, attempts, `CorpusAnchor`), `verifier.py` (verifier kinds: exact/numeric/symbolic/set equality, MCQ, `value_and_reason`, carry-forward), `model.py` (`ProblemModel`, `Move`, `Ask`), `evidence.py` (what an attempt says about each skill), `scope.py` (the F1 harness), `registry.py`, `normalizers/`, `exceptions.py`. |
+| `content/problems/` | One module per problem family: generator, verifier spec, method. |
+| `content/scope_predicates.py` | One F1 predicate per problem, registered with `@in_scope_of(problem)`. |
+| `content/generators/`, `sheet.py`, `renderers/` | Acquisition sheets (short drills on one move) and their A4 renderer. |
+| `worksheets/templates/` | Per-topic templates turning an instance into a `ProblemCard`: instruction, memo steps, figure, sub-parts for a compound. Each registers itself with `@registers(problem)`. |
+| `worksheets/generate.py` | Collects the registered templates into `PROBLEMS` (about 270) and assembles worksheets. |
+| `worksheets/paper.py` | Papers: a `PaperSpec` of `PaperSlot`s per sitting, held to the real paper (`tests/skeletons/`). Served papers in `PAPERS` (2023–2026, ten so far); ones being built in `DRAFT_PAPERS`. |
+| `worksheets/audit_marks.py`, `audit_hand_marks.py` | Mark audits: engine marks that only pay for SymPy's work, and a reviewed verdict on every hand-marked share. |
+| `worksheets/sweep_seeds.py`, `pin_outputs.py` | Pre-deploy checks: every servable page at every seed; a hash per served link (`tests/pins/`). |
+| `render/` | Figures to SVG: graphs, Euclidean geometry, Venn, box-and-whisker, 3D scenes. See `render/DESIGN.md`. |
+| `srs/` | Spaced-repetition prototype: skills are qualified operations, scheduled with FSRS from the evidence ledger and served as (problem, ask) items at fresh seeds. See `docs/ops-srs/design.md`. |
+| `corpus/` | Reports over the tagged past papers in `docs/corpus-tags/`: `funnel` (operations, recurrence), `coverage` (what the library can set), `boundary` (against CAPS and the Examination Guidelines). Numbers and tags only, never the exam's words. |
+| `demo/` | The site: a FastAPI app (`app.py`) that builds sheets, papers and class sets live, one variant per seed, plus the JSON API (`api.py`). |
+| `deploy/` | The production box. See `deploy/README.md`. |
+| `tools/dev/` | Development tools (below). |
+| `tests/` | The test suite (about 6,000 tests), skeletons of the real papers, and pins. |
+| `docs/` | Design notes, briefs, past-paper coverage and corpus tags (below). |
+
+---
+
+# Working on the code
 
 ## Adding a problem
 
