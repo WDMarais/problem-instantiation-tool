@@ -92,7 +92,7 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .question.loading { opacity: .45; }
 .question.fresh { animation: fresh 1.1s ease-out; }
 @keyframes fresh { from { background: #fff8d6; } to { background: transparent; } }
-.question .error { padding: 20px 0; color: var(--muted); font-family: var(--ui); }
+.question .error, .question .busy { padding: 20px 0; color: var(--muted); font-family: var(--ui); }
 
 .stem { padding: 10px 0 6px; }
 .part {
