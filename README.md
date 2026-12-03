@@ -1,80 +1,91 @@
-# problem-instantiation-tool
+# problem-instantiation-tool (pit)
 
-A generic engine that sits between **content definitions** and downstream
-**consumers** (spaced-repetition, PDF worksheets, practice mode, Manim, MCP/agent
-tooling). It instantiates a problem from a spec — fresh, seeded, or reconstructed
-from stored params — and rates submitted answers. It is a **pure data layer**: no
-rendering, no input parsing, no presentation concerns live in the engine.
+pit generates South African NSC Grade 12 maths problems with verified answers and
+worked memos. Each problem type is written once, by hand: its shape, what it gives,
+what it asks, and the method. A seed draws the values, so one type yields as many
+variants as there are seeds. The same `problem_id` + `seed` always rebuilds the same
+variant, with a memo for exactly those numbers.
 
-Primary consumer is `nsc_papers` (South African NSC / CAPS maths); `cq` (Chinese
-vocabulary cards) is a second consumer kept in view as a cross-domain check.
+On top of the problem library sit whole papers held to the real NSC papers' numbers
+and marks, a public site (https://beta.chunkingtools.com/), a JSON API, and a
+spaced-repetition prototype that schedules individual operations rather than whole
+questions.
+
+Three ideas run through the code:
+
+- **The engine is a pure data layer.** `problem_instantiation_tool/` instantiates a
+  problem and rates an attempt. It imports nothing from content, worksheets, the site
+  or the SRS: no rendering, no input parsing, no presentation.
+- **Answers are checked, never trusted.** Tests recompute every answer from what the
+  card prints. Each problem has an independent in-scope predicate (F1) that rejects
+  ill-posed draws, exercised both ways. Graders follow the NSC memos' marks, including
+  carry-forward marks and closed-set geometry reasons.
+- **The method is data.** A problem's model (`model.py`) holds its givens and, per
+  ask, the method as a list of `Move`s (an operation, what it reads, what it yields).
+  The memo, per-move evidence and the SRS all read from that.
+
+`AGENTS.md` holds the working rules for agents (and humans) changing the code; read it
+after this file.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `problem_instantiation_tool/` | The engine (pure data). `schemas.py` (`Problem`, `ProblemInstance`, attempts), `engine.py` (`instantiate` / `rate`), `verifier.py` (verifier kinds: mcq, exact/numeric/symbolic/set equality, self-graded), `registry.py`, `normalizers/`, `exceptions.py`. |
-| `content/` | Content definitions. `problems/` — per-topic `Problem`s and acquisition-sheet entry points; `generators/` — acquisition-sheet builders producing `SheetData`; `sheet.py` — the sheet dataclasses; `renderers/a4.py` — A4 HTML renderer. |
-| `render/` | Figures → SVG (presentation, kept out of the engine). `graph.py` (trig curves), `geometry.py` (`GeometryFigure` for Euclidean figures), demo/acquisition-sheet scripts. See `render/DESIGN.md`. |
-| `content/scope_predicates.py` | One F1 predicate per problem: an independent check that a draw is well-posed and in syllabus scope, registered with `@in_scope_of(problem)`. |
-| `worksheets/templates/` | Per-topic templates turning an instance into a `ProblemCard` (instruction, memo steps, figure; sub-parts for a compound). Each registers itself with `@registers(problem)`. |
-| `worksheets/generate.py` | Collects the registered templates into `PROBLEMS` and assembles worksheets. |
-| `worksheets/paper.py` | Variable NSC papers: a `PaperSpec` of `PaperSlot`s per sitting, held to the real paper's numbers and marks (`tests/skeletons/`). Served papers in `PAPERS`, ones being filled in in `DRAFT_PAPERS`. |
-| `worksheets/audit_marks.py`, `audit_hand_marks.py` | The hollow-marks audits: engine marks that pay for SymPy's work, and a reviewed verdict on every hand-marked share. |
-| `worksheets/sweep_seeds.py` | Generates every page the site can serve, at every seed, to find hangs and failures before a deploy. |
-| `corpus/` | Reports over the tagged past papers in `docs/corpus-tags/` (`docs/corpus-funnel.md`): `funnel` (ops, recurrence), `coverage` (what the library can already set), `boundary` (against CAPS and the Examination Guidelines). |
-| `demo/` | The demo site: a FastAPI app that generates acquisition sheets and papers live, one variant per seed, behind a small picker UI; a class set puts four students' variants side by side. |
-| `deploy/` | The production box (see `deploy/README.md`). |
-| `tools/dev/` | Development conveniences: scaffold a new problem, finish a build, screenshots, the local server. See below. |
-| `tests/` | The behavioural test harness (red tests derived from `spec.md`). |
-| `main.py` | Smoke test exercising the engine against real content. |
+| `problem_instantiation_tool/` | The engine. `engine.py` (`instantiate` / `rate`), `schemas.py` (`Problem`, `ProblemInstance`, attempts, `CorpusAnchor`), `verifier.py` (verifier kinds: exact/numeric/symbolic/set equality, MCQ, `value_and_reason`, carry-forward marking), `model.py` (`ProblemModel`, `Move`, `Ask`), `evidence.py` (what an attempt says about each skill), `scope.py` (the F1 harness), `registry.py`, `normalizers/`, `exceptions.py`. |
+| `content/problems/` | One module per problem family: generator, verifier spec, method. |
+| `content/scope_predicates.py` | One F1 predicate per problem, registered with `@in_scope_of(problem)`. |
+| `content/generators/`, `sheet.py`, `renderers/` | Acquisition sheets (short drills on one move) and their A4 renderer. |
+| `worksheets/templates/` | Per-topic templates turning an instance into a `ProblemCard`: instruction, memo steps, figure, sub-parts for a compound. Each registers itself with `@registers(problem)`. |
+| `worksheets/generate.py` | Collects the registered templates into `PROBLEMS` (about 270) and assembles worksheets. |
+| `worksheets/paper.py` | Papers: a `PaperSpec` of `PaperSlot`s per sitting, held to the real paper (`tests/skeletons/`). Served papers in `PAPERS` (2023–2026, ten so far); ones being built in `DRAFT_PAPERS`. |
+| `worksheets/audit_marks.py`, `audit_hand_marks.py` | Mark audits: engine marks that only pay for SymPy's work, and a reviewed verdict on every hand-marked share. |
+| `worksheets/sweep_seeds.py`, `pin_outputs.py` | Pre-deploy checks: every servable page at every seed; a hash per served link (`tests/pins/`). |
+| `render/` | Figures to SVG: graphs, Euclidean geometry, Venn, box-and-whisker, 3D scenes. See `render/DESIGN.md`. |
+| `srs/` | Spaced-repetition prototype: skills are qualified operations, scheduled with FSRS from the evidence ledger and served as (problem, ask) items at fresh seeds. See `docs/ops-srs/design.md`. |
+| `corpus/` | Reports over the tagged past papers in `docs/corpus-tags/`: `funnel` (operations, recurrence), `coverage` (what the library can set), `boundary` (against CAPS and the Examination Guidelines). Numbers and tags only, never the exam's words. |
+| `demo/` | The site: a FastAPI app (`app.py`) that builds sheets, papers and class sets live, one variant per seed, plus the JSON API (`api.py`). |
+| `deploy/` | The production box. See `deploy/README.md`. |
+| `tools/dev/` | Development tools (below). |
+| `tests/` | The test suite (about 6,000 tests), skeletons of the real papers, and pins. |
+| `docs/` | Design notes, briefs, past-paper coverage and corpus tags (below). |
 
 ## Quickstart
 
-Uses [uv](https://docs.astral.sh/uv/).
+Uses [uv](https://docs.astral.sh/uv/). The site's maths rendering needs
+[Deno](https://deno.com/) (KaTeX runs server-side).
 
 ```bash
-uv sync                                   # create .venv, install deps
-uv run pytest                             # run the test suite
-uv run python main.py                     # engine smoke test
-uv run python worksheets/generate.py 10   # -> worksheet.html
+uv sync                                    # create .venv, install deps
+git config core.hooksPath .githooks        # once per clone: ruff on commit
+uv run python main.py                      # engine smoke test
 uv run python -m worksheets.paper --paper 2025_mj_p1 --seed 4   # -> paper.html
+tools/dev/server.sh                        # local site; port in var/server.port
 ```
 
-Render previews (output HTML is git-ignored):
+Tests run in parallel under a memory budget. Run targeted tests directly, and the full
+suite through the shared lock (it takes about 15 minutes):
 
 ```bash
-uv run python render/geometry_demo.py                    # figure variety
-uv run python render/acquisition_triangle_angle_sum.py   # acquisition sheet
-uv run python render/acquisition_parallel_line_angles.py # acquisition sheet
+uv run pytest tests/test_verifier_value_and_reason.py   # one file
+tools/dev/heavy.sh uv run pytest -q                     # the full suite
 ```
 
-Demo site (sheets and papers generated live; needs Deno for the maths):
+## The API
 
-```bash
-uv run uvicorn demo.app:app --reload     # -> http://127.0.0.1:8000/
-```
+`demo/api.py` serves the library as JSON. Access is a bearer token per person, listed
+in `PIT_API_TOKENS` as `name:token` pairs.
 
-## Development
+| Route | What it returns |
+|---|---|
+| `GET /api/problems` | The catalogue: every problem id with its marks, parts, whether it has a diagram, and which paper slots use it. |
+| `GET /api/variants/{problem_id}?seeds=1-200` | One variant per seed: instruction, display maths, params, marks per part. `memo=1` adds the worked memo, `diagrams=1` the SVG. |
 
-Lint and format with [ruff](https://docs.astral.sh/ruff/) (rules `E`/`F`/`I`,
-line length 88):
+There is no grading route yet; the engine's `rate` is reachable from Python only.
 
-```bash
-uv run ruff check .          # lint
-uv run ruff format .         # format
-```
+`docs/collaborator-brief.md` is the guide for someone calling it; `docs/api-brief.md`
+is the brief for auditing the library at scale with it.
 
-A pre-commit hook (`.githooks/pre-commit`) runs both on staged Python files and
-blocks the commit on any violation. Activate it once per clone:
-
-```bash
-git config core.hooksPath .githooks
-```
-
-Bypass a single commit with `git commit --no-verify`.
-
-### Adding a problem
+## Adding a problem
 
 ```bash
 uv run python tools/dev/scaffold.py my_problem --topic trigonometry \
@@ -82,48 +93,66 @@ uv run python tools/dev/scaffold.py my_problem --topic trigonometry \
     [--parts key:marks ...] [--paper 2026_mj_p2]
 ```
 
-writes `content/problems/my_problem.py`, a template stub in
+This writes `content/problems/my_problem.py`, a template stub in
 `worksheets/templates/trigonometry.py`, a predicate stub in
-`content/scope_predicates.py` and `tests/test_my_problem.py`, all registered and
-all raising `NotImplementedError` until written. With `--parts` it is a compound:
-one sub-part and one tagged verifier step per part. It prints the `PaperSlot` to
-paste into `worksheets/paper.py`. Then:
+`content/scope_predicates.py` and `tests/test_my_problem.py`. All are registered and
+all raise `NotImplementedError` until written. With `--parts` it is a compound: one
+sub-part and one tagged verifier step per part. It prints the `PaperSlot` to paste
+into `worksheets/paper.py`. Then:
 
-1. Write the generator, the template (memo steps are the method, shown), the F1
-   predicate (independent of the generator) and the tests (answers recomputed, never
-   trusted from the draw; the predicate exercised both ways).
+1. Write the generator, the template (memo steps show the method), the F1 predicate
+   (independent of the generator) and the tests (answers recomputed from the card; the
+   predicate exercised both ways).
 2. Paste the slot. A hand-marked share needs a `Verdict` in
    `worksheets/audit_hand_marks.py` and the mark count in
    `tests/test_audit_hand_marks.py`.
-3. `uv run python tools/dev/finish.py [--paper 2026_mj_p2 --q 5]` — lints the
-   changed files, records the new compound's snapshot, runs its tests and the full
-   suite, prints coverage, and with `--paper` checks KaTeX and writes a review page of
-   question and memo screenshots to `var/review/<paper>/index.html`. It stops at the
-   first failure and doesn't commit.
+3. `uv run python tools/dev/finish.py [--paper 2026_mj_p2 --q 5]` lints the changed
+   files, records a new compound's snapshot, runs its tests and the full suite, prints
+   coverage, and with `--paper` checks KaTeX and writes a review page of question and
+   memo screenshots to `var/review/<paper>/index.html`. It stops at the first failure
+   and doesn't commit.
 
-### Dev tools
+## Dev tools
 
 | Tool | What it does |
 |---|---|
 | `tools/dev/scaffold.py` | A new problem's stubs, wired in (above). |
 | `tools/dev/finish.py` | Everything after the design work on a build (above). |
-| `tools/dev/server.sh [stop]` | (Re)starts this checkout's demo server with draft papers shown. It takes the first free port in 8790–8799 and records it in `var/server.port`, so each worktree runs its own. |
+| `tools/dev/heavy.sh CMD` | Runs a heavy command (full suite, sweep, pin check) under `heavy.lock`, shared by every worktree, and logs it to `var/heavy/latest.log`. |
+| `tools/dev/server.sh [stop]` | (Re)starts this checkout's site with draft papers shown, on the first free port in 8790–8799 (`var/server.port`), so each worktree runs its own. |
 | `tools/dev/devport.py free\|current` | The port helper the others use. |
 | `tools/dev/katex_check.sh PAPER [SEEDS]` | Counts KaTeX errors on a paper from this checkout's server. |
-| `tools/dev/shot.py` | Screenshots of a question, a label, a memo row or a figure (Playwright). |
+| `tools/dev/shot.py` | Screenshots of a question, memo row, figure or page, at phone widths and in dark mode (Playwright). |
 | `tools/dev/turns.py` | Tool calls by kind per commit from an agent transcript: how much of a build was mechanical. |
 
-The full suite and the browser steps take `heavy.lock` in git's common directory,
-which every worktree shares, so sessions on one machine queue rather than run them
-side by side. Run a heavy command by hand through the same lock with
-`tools/dev/heavy.sh` (e.g. `tools/dev/heavy.sh uv run pytest -q`).
+Lint and format with [ruff](https://docs.astral.sh/ruff/) (`E`/`F`/`I`, line length
+88). The pre-commit hook runs both on staged files; `finish.py` runs them in the right
+order.
 
 Before deploying a change to a served generator, run the seed sweep
-(`uv run python -m worksheets.sweep_seeds paper sheet`, about 2½ hours on 4 workers as of 2026-11-27).
+(`tools/dev/heavy.sh uv run python -m worksheets.sweep_seeds paper sheet`, about 2½
+hours) and the pin check (`uv run python -m worksheets.pin_outputs check`, about an
+hour). See `AGENTS.md` for when each is needed.
 
-## Design docs
+## Docs
 
-- `spec.md` — behavioural spec; the source of truth for *intent*.
-- `ARCHITECTURE.md` — design decisions, derived from the spec and tests.
-- `render/DESIGN.md` — the rendering layer (Cartesian vs. Euclidean split,
-  display-only rule, acquisition-vs-drill figures).
+Current:
+
+- `AGENTS.md`: working rules for changing the code.
+- `render/DESIGN.md`: the rendering layer (Cartesian vs Euclidean, display-only rule).
+- `docs/ops-srs/design.md`: what one review item is, what counts as evidence, how
+  evidence becomes a day's route.
+- `docs/corpus-funnel.md`, `docs/corpus-tags/`, `docs/past-paper-coverage/`: the past
+  papers as numbers and tags, and what the library covers of each.
+- `docs/collaborator-brief.md`, `docs/api-brief.md`, `docs/qa-brief.md`: briefs for
+  people working with the library from outside.
+- `deploy/README.md`: the box.
+
+History (kept for the reasoning; the code and tests are the current truth):
+
+- `spec.md`, `ARCHITECTURE.md`: the original behavioural spec and architecture
+  (May 2026), written before the first code.
+- `mvp-scope.md`, `family-build-specs.md`, `finance-family-spec.md`,
+  `reason-verifier-spec.md`, `corpus-crosswalk.md` (superseded by
+  `docs/past-paper-coverage/`), `INCOMING.md`, `docs/generalisation-checkpoint.md`:
+  planning notes from the build-up, July to October 2026.
