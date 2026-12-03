@@ -620,6 +620,9 @@ body.tabbed .qsection.active { display: block; }
     .slot { padding: 2.5mm 9mm 2.5mm 11mm; }
     .slot.depth-3 { margin-left: 3mm; }
     .slot-graph svg { max-width: 100%; height: auto; }
+    /* a display wider than the column (a data table: maths won't wrap an array)
+       scrolls in its own box, as a memo step does, rather than widening the page */
+    .slot-eq { overflow-x: auto; overflow-y: hidden; }
     /* the gutter holds the marks; a badge beside them needs the wider one */
     .memo-row { padding: 1.5mm 11mm 1.5mm 11mm; }
     .memo-row:has(.memo-badge) { padding-right: 20mm; }
@@ -887,12 +890,12 @@ _TABS_JS = """
   window.addEventListener('load', function () { setTimeout(open); });
   window.addEventListener('hashchange', open);
   window.addEventListener('resize', reachable);
-  // A memo line too wide for the screen (a phone) scrolls sideways, which a keyboard
-  // can only do once the line takes focus: the lines that overflow do, and only
-  // those, so the rest add no stops. Measured on the tab showing (a hidden one has
-  // no width), so again on each tab change and resize.
+  // A memo line or a display too wide for the screen (a phone) scrolls sideways,
+  // which a keyboard can only do once it takes focus: the ones that overflow do, and
+  // only those, so the rest add no stops. Measured on the tab showing (a hidden one
+  // has no width), so again on each tab change and resize.
   function reachable() {
-    var lines = document.querySelectorAll('.memo-steps > div');
+    var lines = document.querySelectorAll('.memo-steps > div, .slot-eq');
     for (var i = 0; i < lines.length; i++) {
       var e = lines[i];
       if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;

@@ -143,6 +143,51 @@ def test_a_papers_theme_switch_reaches_a_finger_without_growing_the_tab_bar(brow
     assert reach["drawn"] < reach["pick"]  # the question picker sets the bar's height
 
 
+def _home_whose_card_first_gets(browser, status, headers):
+    """/home on a phone, its first sample question answered as nginx's busy page
+    would be (status, headers); every later request goes to the app."""
+    context = browser.new_context(
+        viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
+    )
+    asked = []
+
+    def serve(route):
+        path = route.request.url.removeprefix(ORIGIN)
+        if path.startswith("/home/paper/"):
+            asked.append(path)
+            if len(asked) == 1:
+                route.fulfill(status=status, body="busy", headers=headers)
+                return
+        _serve(route)
+
+    context.route(f"{ORIGIN}/**", serve)
+    page = context.new_page()
+    page.goto(ORIGIN + "/home")
+    return context, page, asked
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_a_busy_sample_question_waits_its_retry_after_and_tries_once_more(
+    browser, status
+):
+    context, page, asked = _home_whose_card_first_gets(
+        browser, status, {"Retry-After": "1"}
+    )
+    page.wait_for_selector("#question .busy")  # says it's waiting, not "didn't load"
+    page.wait_for_selector("#question .part", timeout=5000)
+    context.close()
+    assert len(asked) == 2 and asked[0] == asked[1]
+
+
+def test_a_failure_without_retry_after_is_not_retried(browser):
+    # the app's own timeout 503 has no Retry-After: re-running a slow draw won't help
+    context, page, asked = _home_whose_card_first_gets(browser, 503, {})
+    page.wait_for_selector("#question .error")
+    page.wait_for_timeout(1500)
+    context.close()
+    assert len(asked) == 1
+
+
 axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
 
 
