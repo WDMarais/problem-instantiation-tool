@@ -229,3 +229,11 @@ History (kept for the reasoning; the code and tests are the current truth):
   `reason-verifier-spec.md`, `corpus-crosswalk.md` (superseded by
   `docs/past-paper-coverage/`), `INCOMING.md`, `docs/generalisation-checkpoint.md`:
   planning notes from the build-up, July to October 2026.
+
+## License
+
+Source-available, not open source ([LICENSE.md](LICENSE.md)). Anyone may read the
+code. An individual may use, change and run it for their own work, paid tutoring of
+their own students included. Use by or for an organisation (a school, university or
+tutoring company), or offering it to others as a product or service, needs
+permission: hello@chunkingtools.com.
