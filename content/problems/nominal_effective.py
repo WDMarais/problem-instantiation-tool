@@ -4,7 +4,7 @@ Finance / Annuities — archetype 2: ``nominal_effective_rate`` (Gr12).
 The smallest build in the family: pure rate conversion, no principal. Warms up
 the percentage conventions the annuity archetypes then lean on.
 
-Formula (finance-family-spec.md, archetype 2):
+Formula (docs/history/finance-family-spec.md, archetype 2):
     1 + i_eff = (1 + i_nom/m)^m     ⇒     i_eff = (1 + i_nom/m)^m − 1
 
 Two modes, one Problem each:

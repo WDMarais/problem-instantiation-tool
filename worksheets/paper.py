@@ -1374,9 +1374,9 @@ def _print_warnings(warnings: list[str]) -> None:
 
 # The P1 paper is built up one question at a time; the renderer groups slots by
 # their leading number, so each question becomes its own block. Mark allocations
-# follow the paper skeleton (corpus-crosswalk.md). Where a generator's own marks
-# differ, build_paper() emits a loud calibration warning — a real gap for a
-# scoring-identical product, never silently reconciled.
+# follow the paper skeleton (docs/history/corpus-crosswalk.md). Where a
+# generator's own marks differ, build_paper() emits a loud calibration warning —
+# a real gap for a scoring-identical product, never silently reconciled.
 #
 # Q1 — render-free algebra (numbering, margin marks, memo, one resistant
 # passthrough at 1.3). Q2 — Sequences & Series, fully addressable (class a/b),
