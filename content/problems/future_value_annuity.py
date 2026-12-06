@@ -5,7 +5,7 @@ Regular equal deposits accumulating to a future value. The first archetype
 where **payment timing** (ordinary vs due) earns its keep — it is a param,
 stated in the stem, and changes the canonical by a factor of (1 + i).
 
-Formula (finance-family-spec.md, archetype 4):
+Formula (docs/history/finance-family-spec.md, archetype 4):
     ordinary:  F = x·[(1 + i)^N − 1] / i,   i = r/(100m),  N = m·n
     due:       F_due = F·(1 + i)             (deposits at the start of each period)
 
@@ -24,7 +24,8 @@ solve-N answer is a count, graded exactly.
 
 Guards: i > 0 always (positive rates); solve-N draws a true integer count and
 sets the target strictly between the (N−1)-th and N-th accumulated values, so
-the ceil is unambiguous. Params corpus-grounded (finance-family-spec.md §4):
+the ceil is unambiguous. Params corpus-grounded
+(docs/history/finance-family-spec.md §4):
 x ∈ {500 … 5 000}, r ∈ {5.8 … 9.5}%, m ∈ {4, 12}.
 Anchors: 2023 Nov Q6.2.2 (solve deposit), 2025 Nov Q7.2 (due, quarterly).
 """

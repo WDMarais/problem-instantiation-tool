@@ -6,7 +6,7 @@ payments ``x`` either repays (loan) or draws down (withdrawal fund). Highest
 recurrence in the corpus — all four papers carry it — and **solve-N is the
 load-bearing hard part** (the floor-vs-ceil distinction is the assessed idea).
 
-Formula (finance-family-spec.md, archetype 5):
+Formula (docs/history/finance-family-spec.md, archetype 5):
     ordinary:  P = x·[1 − (1 + i)^(−N)] / i,   i = r/(100m),  N = m·n
     due:       P_due = P·(1 + i)              (payments at the start of each period)
     solve-N:   N = −ln(1 − P·i/x) / ln(1 + i),  then floor OR ceil (see below)
@@ -30,7 +30,7 @@ Money verifier: ``numeric_equality`` with the absolute ±cent band and rel_tol
 1e-4 — this is the archetype that needs the relative band most (P runs to
 R1.6m). The solve-N answer is a count, graded exactly.
 
-Params corpus-grounded (finance-family-spec.md §5): P ∈ {100k … 1.6m},
+Params corpus-grounded (docs/history/finance-family-spec.md §5): P ∈ {100k … 1.6m},
 x ∈ {2 300.98, 10 000, 11 250, 20 000}, r ∈ {6, 6.8, 11.2, 13.5}%, m ∈ {4, 12}.
 Anchors: 2025 M/J Q7.2 (solve #withdrawals), 2024 Nov Q7.3.1 (loan total interest).
 """

@@ -5,7 +5,7 @@ The memo's *value* is trustworthy by construction (generators build the problem 
 its answer consistently, in either direction). The one mathematical failure mode is
 the **out-of-scope draw** (F1): an instance that is mathematically valid but
 pedagogically wrong — non-integer params, roots outside the intended band, a
-discriminant giving irrational/complex roots. See `mvp-scope.md` §1c/§1d.
+discriminant giving irrational/complex roots. See `docs/history/mvp-scope.md` §1c/§1d.
 
 An **in-scope predicate** turns F1 into a *checked* property. One predicate, two
 consumers:
