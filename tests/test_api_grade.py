@@ -1,0 +1,320 @@
+"""
+Grading over the JSON API: ``/api/answer_format`` and ``/api/grade``
+(``worksheets.grading``).
+
+What these pin:
+
+- the right answer, worked out from what the card prints (never from the
+  generator's params), earns every mark the engine grades;
+- value and reason are judged apart: the right value with the wrong theorem keeps
+  the value mark and is named ``semantic_error``, the "right answer, wrong reason"
+  signal an eval counts;
+- a reason is graded the same whether picked from the menu or typed as one of its
+  accepted wordings, and a correct reason in other words is (knowingly) wrong;
+- typed values are read by a whitelist, never evaluated, and text outside it is an
+  unreadable answer that scores nothing rather than an error;
+- a malformed request is refused with the reason, and the expected answers are
+  withheld unless asked for.
+"""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+from fastapi.testclient import TestClient
+
+from demo.app import app
+from worksheets.grading import (
+    UnreadableValueError,
+    answer_format,
+    read_value,
+    reason_problems,
+)
+from worksheets.variants import variant
+
+client = TestClient(app)
+SEEDS = [1, 2, 3]
+
+OPPOSITE = "cyclic_quad_opposite_angles"
+TANGENT = "tangent_chord_angle_chase"
+COINTERIOR = "parallelogram_cointerior"
+SEMICIRCLE = "semicircle_perp_chord"
+
+
+@pytest.fixture
+def token(monkeypatch):
+    monkeypatch.setenv("PIT_API_TOKENS", "sam:s3cret")
+    return {"Authorization": "Bearer s3cret"}
+
+
+def _post(token, problem_id, seed, answers, **extra):
+    body = {"problem_id": problem_id, "seed": seed, "answers": answers, **extra}
+    return client.post("/api/grade", json=body, headers=token)
+
+
+def _given_angle(text: str) -> int:
+    """The one angle size the card prints, read off its LaTeX: ``\\hat{D} =
+    76^\\circ`` or ``U\\hat{R}S = 30^\\circ`` (the letters vary by seed)."""
+    (size,) = re.findall(r"\\hat\{[A-Z]\}(?:_\d)?[A-Z]? = (\d+)\^\\circ", text)
+    return int(size)
+
+
+# ── the right answer, from the card ───────────────────────────────────────────
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_opposite_angles_answered_from_the_card_earns_every_mark(token, seed):
+    v = variant(OPPOSITE, seed)
+    a = _given_angle(v.instruction)
+    answers = [
+        {"value": f"{180 - a}°", "reason_id": "opp_angles_cyclic_quad"},
+        {"value": str(a), "reason": "ext ∠ of cyclic quad"},
+    ]
+    body = _post(token, OPPOSITE, seed, answers).json()
+    assert (body["marks_awarded"], body["marks_possible"]) == (4, 4)
+    assert all(s["mistake_type"] == "correct" for s in body["steps"])
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_tangent_chord_answered_from_the_card_earns_every_mark(token, seed):
+    v = variant(TANGENT, seed)
+    x = _given_angle(v.instruction)
+    answers = [
+        {"value": x, "reason_id": "tan_chord"},
+        {"value": f"y = {2 * x}", "reason_id": "centre_double_circumference"},
+    ]
+    body = _post(token, TANGENT, seed, answers).json()
+    assert body["marks_awarded"] == body["marks_possible"] == 4
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_a_flat_reason_problem_is_one_step(token, seed):
+    v = variant(COINTERIOR, seed)
+    d = _given_angle(v.display_math)
+    (slot,) = answer_format(COINTERIOR)
+    assert slot["suffix"] is None
+    ids = [r["id"] for r in slot["reasons"]]
+    # whichever menu entry is the co-interior theorem, by its own wording
+    (cointerior,) = [r["id"] for r in slot["reasons"] if "co-int" in r["text"]]
+    assert cointerior in ids
+    body = _post(
+        token, COINTERIOR, seed, [{"value": 180 - d, "reason_id": cointerior}]
+    ).json()
+    assert body["marks_awarded"] == body["marks_possible"] == 2
+
+
+def test_an_answer_in_terms_of_a_variable_is_read(token):
+    # semicircle_perp_chord answers in terms of the printed y (or x): 90° − y
+    v = variant(SEMICIRCLE, 1)
+    letter = re.search(r"\\hat\{B\}_1 = ([a-z])", v.instruction)[1]
+    answers = [
+        {"value": f"90° - {letter}", "reason_id": "angle_in_semicircle"},
+        {"value": letter, "reason_id": "same_segment"},
+        {"value": f"90 - 2{letter}"},
+    ]
+    body = _post(token, SEMICIRCLE, 1, answers, reveal=True).json()
+    first = body["steps"][0]
+    assert first["value_ok"], body
+    assert first["expected_value"] == f"90 - {letter}"
+
+
+# ── value and reason, apart ───────────────────────────────────────────────────
+
+
+def test_the_right_value_with_the_wrong_theorem_keeps_only_the_value_mark(token):
+    v = variant(OPPOSITE, 1)
+    a = _given_angle(v.instruction)
+    answers = [
+        {"value": 180 - a, "reason_id": "ext_angle_cyclic_quad"},  # wrong theorem
+        {"value": a + 1, "reason_id": "ext_angle_cyclic_quad"},  # wrong value
+    ]
+    first, second = _post(token, OPPOSITE, 1, answers).json()["steps"]
+    assert first["mistake_type"] == "semantic_error"
+    assert (first["value_ok"], first["reason_ok"], first["marks_awarded"]) == (
+        True,
+        False,
+        1,
+    )
+    assert second["mistake_type"] == "computation_error"
+    assert (second["value_ok"], second["reason_ok"], second["marks_awarded"]) == (
+        False,
+        True,
+        1,
+    )
+
+
+def test_a_correct_reason_in_other_words_is_marked_wrong(token):
+    # the grader's known false negative: aliases are a closed list, not NLP
+    v = variant(OPPOSITE, 1)
+    a = _given_angle(v.instruction)
+    answers = [
+        {"value": 180 - a, "reason": "the opposite angles of a cyclic quad add to 180"},
+        {"value": a, "reason_id": "ext_angle_cyclic_quad"},
+    ]
+    first = _post(token, OPPOSITE, 1, answers).json()["steps"][0]
+    assert (first["value_ok"], first["reason_ok"]) == (True, False)
+
+
+def test_a_pick_off_the_menu_is_a_wrong_reason_not_a_bad_request(token):
+    answers = [
+        {"value": 1, "reason_id": "no_such_theorem"},
+        {"value": 1, "reason_id": "ext_angle_cyclic_quad"},
+    ]
+    r = _post(token, OPPOSITE, 1, answers)
+    assert r.status_code == 200
+    assert r.json()["steps"][0]["reason_ok"] is False
+
+
+@pytest.mark.parametrize("problem_id", ["cyclic_quad_opposite_angles", TANGENT])
+def test_every_menu_holds_the_right_reason_among_others(problem_id):
+    for slot in answer_format(problem_id):
+        ids = [r["id"] for r in slot["reasons"]]
+        assert len(ids) > 2 and len(set(ids)) == len(ids)
+
+
+def test_the_reason_problems_are_the_geometry_families():
+    found = set(reason_problems())
+    assert {OPPOSITE, TANGENT, COINTERIOR, SEMICIRCLE} <= found
+    for problem_id in found:
+        assert any(s["kind"] == "value_and_reason" for s in answer_format(problem_id))
+
+
+# ── reading what was typed ────────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize(
+    "typed, want",
+    [
+        ("121", "121"),
+        ("121°", "121"),
+        ("x = 121^\\circ", "121"),
+        ("2,5", "5/2"),
+        ("9/7", "9/7"),
+        ("90 − 2y", "90 - 2*y"),
+        ("√60", "2*sqrt(15)"),
+        ("2√3", "2*sqrt(3)"),
+    ],
+)
+def test_a_value_is_read_as_typed(typed, want):
+    assert str(read_value(typed)) == want
+
+
+@pytest.mark.parametrize(
+    "typed",
+    [
+        "__import__('os').system('true')",
+        "().__class__",
+        "lambda: 1",
+        "abc",
+        "2**3**4",
+        "",
+        "1" * 300,
+    ],
+)
+def test_text_outside_the_grammar_is_unreadable_and_never_run(typed):
+    with pytest.raises(UnreadableValueError):
+        read_value(typed)
+
+
+def test_an_unreadable_value_scores_nothing_and_says_so(token):
+    answers = [
+        {"value": "about a hundred", "reason_id": "opp_angles_cyclic_quad"},
+        {"value": "__import__('os')", "reason_id": "ext_angle_cyclic_quad"},
+    ]
+    body = _post(token, OPPOSITE, 1, answers).json()
+    for step in body["steps"]:
+        assert (step["value_read"], step["value_ok"], step["reason_ok"]) == (
+            False,
+            False,
+            True,
+        )
+
+
+# ── the request ───────────────────────────────────────────────────────────────
+
+
+def test_grading_wants_a_token(token):
+    body = {"problem_id": OPPOSITE, "seed": 1, "answers": []}
+    assert client.post("/api/grade", json=body).status_code == 401
+    assert client.get(f"/api/answer_format/{OPPOSITE}").status_code == 401
+
+
+def test_the_answer_format_route_matches_the_module(token):
+    body = client.get(f"/api/answer_format/{OPPOSITE}", headers=token).json()
+    assert body["steps"] == answer_format(OPPOSITE)
+    assert [s["suffix"] for s in body["steps"]] == ["1", "2"]
+
+
+@pytest.mark.parametrize(
+    "answers, problem",
+    [
+        ([{"value": 1, "reason_id": "x"}], "one answer per step"),
+        (
+            [{"value": 1}, {"value": 1, "reason_id": "x"}],
+            "one of 'reason' or 'reason_id'",
+        ),
+        (
+            [
+                {"value": 1, "reason": "a", "reason_id": "b"},
+                {"value": 1, "reason": "a"},
+            ],
+            "one of 'reason' or 'reason_id'",
+        ),
+        ([{"value": [1], "reason": "a"}, {"value": 1, "reason": "a"}], "'value'"),
+        ([{"value": 1, "reason": "a", "why": 1}, {"value": 1, "reason": "a"}], "why"),
+    ],
+)
+def test_a_malformed_answer_is_refused_with_the_reason(token, answers, problem):
+    r = _post(token, OPPOSITE, 1, answers)
+    assert r.status_code == 422
+    assert problem in r.json()["detail"]
+
+
+def test_a_value_only_step_takes_no_reason(token):
+    slots = answer_format("parallel_lines_ratio_area")
+    answers = [{"value": 1, "reason": "a"} for _ in slots]
+    r = _post(token, "parallel_lines_ratio_area", 1, answers)
+    assert r.status_code == 422 and "value only" in r.json()["detail"]
+
+
+def test_unknown_problem_and_bad_seed(token):
+    assert _post(token, "no_such_problem", 1, []).status_code == 404
+    assert client.get("/api/answer_format/nope", headers=token).status_code == 404
+    answers = [{"value": 1, "reason": "a"}] * 2
+    assert _post(token, OPPOSITE, 0, answers).status_code == 422
+
+
+def test_the_expected_answers_are_withheld_unless_asked_for(token):
+    answers = [{"value": 1, "reason": "a"}] * 2
+    plain = _post(token, OPPOSITE, 1, answers).json()["steps"][0]
+    shown = _post(token, OPPOSITE, 1, answers, reveal=True).json()["steps"][0]
+    assert "expected_value" not in plain and "expected_reason_id" not in plain
+    assert shown["expected_reason_id"] == "opp_angles_cyclic_quad"
+
+
+def test_a_missed_reason_says_whether_it_named_another_theorem(token):
+    # a wrong theorem and an unrecognised wording are different misses: only the
+    # second can be the right theorem in other words
+    answers = [
+        {"value": 1, "reason": "ext ∠ of cyclic quad"},  # another theorem's wording
+        {"value": 1, "reason": "because the quad is cyclic"},  # no theorem's
+    ]
+    first, second = _post(token, OPPOSITE, 1, answers).json()["steps"]
+    assert first["reason_ok"] is False
+    assert first["reason_named"] == "ext_angle_cyclic_quad"
+    assert second["reason_ok"] is False
+    assert second["reason_named"] is None
+
+
+def test_a_right_reason_names_its_own_theorem(token):
+    answers = [
+        {"value": 1, "reason_id": "opp_angles_cyclic_quad"},
+        {"value": 1, "reason": "EXT ∠  of cyclic quad"},
+    ]
+    first, second = _post(token, OPPOSITE, 1, answers).json()["steps"]
+    assert first["reason_named"] == "opp_angles_cyclic_quad"
+    assert (second["reason_ok"], second["reason_named"]) == (
+        True,
+        "ext_angle_cyclic_quad",
+    )
