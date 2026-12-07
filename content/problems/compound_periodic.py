@@ -5,7 +5,7 @@ The Gr10 annual ``compound_growth`` / ``compound_reverse`` lifted to non-annual
 compounding (``m`` times a year), plus the two modes the Gr10 file never had:
 **solve-for-rate** and the **appreciation / inflation** framing.
 
-Formula (family finance-family-spec.md, archetype 1):
+Formula (family docs/history/finance-family-spec.md, archetype 1):
     A = P·(1 + i/m)^(m·n),   i = r/100
 
 Four modes, one Problem each (each carries its own DBE-calibrated marks):

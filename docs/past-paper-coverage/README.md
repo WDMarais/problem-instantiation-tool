@@ -2,7 +2,7 @@
 
 Can the parameterised library we have produce the *other* NSC papers, not just the 2025
 M/J pair it was built around? This was checked before any engine-level generalisation.
-It supersedes the July numbers in `corpus-crosswalk.md`, which were measured against 32
+It supersedes the July numbers in `docs/history/corpus-crosswalk.md`, which were measured against 32
 archetypes; the library now has 148 problem ids.
 
 ## Method
