@@ -35,8 +35,16 @@ from functools import lru_cache
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, Field
 
+from problem_instantiation_tool.exceptions import ProblemNotFoundError
 from worksheets.generate import PROBLEMS
+from worksheets.grading import (
+    GradeRequestError,
+    SeedOutOfScopeError,
+    answer_format,
+    grade,
+)
 from worksheets.paper import PAPERS
 from worksheets.variants import Variant, variants
 
@@ -228,3 +236,46 @@ def problem_variants(
             {"seed": r.seed, "reasons": list(r.reasons)} for r in swept.out_of_scope
         ],
     }
+
+
+# ── answering one ─────────────────────────────────────────────────────────────
+
+
+@router.get("/answer_format/{problem_id}")
+def problem_answer_format(problem_id: str, who: Caller) -> dict:
+    """What ``/api/grade`` wants for this type: one entry per graded step, in order.
+
+    A ``value_and_reason`` step lists its reason menu. The menu is the closed set
+    the reason is graded against: the right reason among real theorems that are
+    wrong here, and nothing on it says which is which.
+    """
+    try:
+        steps = answer_format(problem_id)
+    except ProblemNotFoundError:
+        raise HTTPException(404, f"no problem type {problem_id!r}") from None
+    return {"problem_id": problem_id, "steps": steps}
+
+
+class GradeRequest(BaseModel):
+    problem_id: str = Field(max_length=100)
+    seed: int
+    answers: list = Field(max_length=30)
+    reveal: bool = False
+
+
+@router.post("/grade")
+def grade_answer(body: GradeRequest, who: Caller) -> dict:
+    """One variant's answer, graded by the engine, step by step.
+
+    ``answers`` follows ``/api/answer_format``: ``{"value": ...}`` per step, plus
+    ``"reason"`` (free text, matched against the accepted wordings) or
+    ``"reason_id"`` (a pick from the menu) where the step grades a reason.
+    ``reveal`` adds the expected answers, for reading a transcript afterwards.
+    """
+    log.info("api: %s graded %s seed %d", who, body.problem_id, body.seed)
+    try:
+        return grade(body.problem_id, body.seed, body.answers, reveal=body.reveal)
+    except ProblemNotFoundError:
+        raise HTTPException(404, f"no problem type {body.problem_id!r}") from None
+    except (GradeRequestError, SeedOutOfScopeError) as e:
+        raise HTTPException(422, str(e)) from e
