@@ -3,7 +3,8 @@ F1 scope sweep — every trust-gated generator must produce only in-scope draws.
 
 This is the test-time consumer of the in-scope predicate (the per-draw guard,
 `assert_in_scope`, is the runtime consumer). A green here is the CI half of the
-"no generator ships without a green sweep" acceptance bar (`mvp-scope.md` §4c).
+"no generator ships without a green sweep" acceptance bar
+(`docs/history/mvp-scope.md` §4c).
 
 Spec section: F1 trust harness (`problem_instantiation_tool/scope.py`).
 """

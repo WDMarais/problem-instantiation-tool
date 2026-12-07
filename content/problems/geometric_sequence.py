@@ -8,7 +8,7 @@ sub-competency, symbolic_equality throughout). Two archetypes:
   variable n. symbolic_equality accepts any algebraically equivalent form.
 - find_term: integer answer T_n = a·r^(n-1) for a given n.
 
-Guards (per family-build-specs.md Family 1 #2): r ≠ 0 and r ≠ 1 (a ratio of
+Guards (per docs/history/family-build-specs.md Family 1 #2): r ≠ 0 and r ≠ 1 (a ratio of
 1 is not geometric in the exam sense; 0 collapses the sequence). Integer r is
 kept small so a computed term stays legible on a printed page.
 """

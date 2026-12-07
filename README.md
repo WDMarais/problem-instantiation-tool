@@ -204,8 +204,8 @@ order.
 
 Before deploying a change to a served generator, run the seed sweep
 (`tools/dev/heavy.sh uv run python -m worksheets.sweep_seeds paper sheet`, about 2½
-hours) and the pin check (`uv run python -m worksheets.pin_outputs check`, about an
-hour). See `AGENTS.md` for when each is needed.
+hours) and the pin check (`tools/dev/heavy.sh uv run python -m worksheets.pin_outputs
+check`, about an hour), one at a time. See `AGENTS.md` for when each is needed.
 
 ## Docs
 
@@ -221,14 +221,16 @@ Current:
   people working with the library from outside.
 - `deploy/README.md`: the box.
 
-History (kept for the reasoning; the code and tests are the current truth):
+History, in `docs/history/` (kept for the reasoning; the code and tests are the
+current truth):
 
 - `spec.md`, `ARCHITECTURE.md`: the original behavioural spec and architecture
-  (May 2026), written before the first code.
+  (May 2026), written before the first code. `case-interview-prompt.md` and
+  `case-interview-prompt-mvp.md` are the prompts that set up the spec interviews.
 - `mvp-scope.md`, `family-build-specs.md`, `finance-family-spec.md`,
   `reason-verifier-spec.md`, `corpus-crosswalk.md` (superseded by
-  `docs/past-paper-coverage/`), `INCOMING.md`, `docs/generalisation-checkpoint.md`:
-  planning notes from the build-up, July to October 2026.
+  `docs/past-paper-coverage/`), `INCOMING.md`: planning notes from the build-up,
+  July to October 2026. `docs/generalisation-checkpoint.md` is from the same time.
 
 ## License
 

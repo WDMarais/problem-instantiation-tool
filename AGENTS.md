@@ -4,6 +4,28 @@
 file is the working rules a fresh session (or a worktree) needs and would not find
 in the code.
 
+## Product stance
+
+Check a feature against these before building it.
+
+- **Operations, not topics.** The unit of practice, evidence and scheduling is a
+  move in a problem's method (an operation), not a chapter or a whole question.
+- **Five-minute snippets.** Students already have class, extra lessons and video
+  explanations; what they lack is tracked work in short pieces. A unit of work
+  finishes in about five minutes, starts with almost no setup, prefers taps to
+  typing on a phone, gives feedback at once and ends with a clear "done".
+- **Link out rather than explain.** Don't write explanations; point to existing
+  ones.
+- **Understanding over exam-gaming.** Variants may go past the source's exact case
+  so students learn the point, not the paper. Edge cases come at their natural rate,
+  never over-weighted.
+- **Stateless is free, state is the product** (a direction, not settled).
+  Generation, papers and class sets stay free; profiles, SRS and tailored papers are
+  the paid side. Never write copy promising that the site is free.
+- **Aggregates over individuals.** No third-party analytics. Anything that sends a
+  student's answers or marks to the server is opt-in and anonymous, and the privacy
+  text on `/help` changes first.
+
 ## Building a problem
 
 - Start with `tools/dev/scaffold.py`; end with `tools/dev/finish.py`. Use the tools
@@ -34,8 +56,8 @@ in the code.
 - Refactors go in small behaviour-preserving steps, each checked: pin the current
   output (a characterization test or a dump) before touching code, and change
   behaviour only in a separate, deliberate step.
-- Ruff (`E`/`F`/`I`, line length 88) runs in the pre-commit hook. `finish.py` lints
-  changed files in the right order (fix, format, check).
+- Ruff runs in the pre-commit hook; lint through `finish.py`, which runs fix,
+  format and check in the right order.
 - Ask before adding a dependency or installing a tool. Ask, rather than hand-rolling
   something a standard tool does.
 
@@ -43,15 +65,15 @@ in the code.
 
 - 7.8 GB of RAM. One heavy run at a time: never the full suite and the seed sweep
   together, and never stack a rerun on a slow run (suspect swap first).
-  `finish.py`'s suite and browser steps take a lock shared by every worktree
-  (`heavy.lock` in git's common directory); run the full suite or the seed sweep
-  by hand through `tools/dev/heavy.sh` so it takes the same lock. It also logs the
-  run to `var/heavy/latest.log`: read progress there, and never start a long run
-  whose only output goes through `| tail`.
-- The suite runs in parallel (`-n auto --dist worksteal`) under a memory budget
-  (`tests/conftest.py`); `-n0` to debug one test.
-- Local servers: `tools/dev/server.sh` picks a free port in 8790–8799 per checkout;
-  never assume a port. Check listeners with `ss -ltn`; never `pkill -f`.
+- Run the full suite, the seed sweep and the pin check by hand only through
+  `tools/dev/heavy.sh`, so they take the lock every worktree and `finish.py` share.
+  Read progress in `var/heavy/latest.log`; never start a long run whose only output
+  goes through `| tail`.
+- `-n0` to debug one test (the suite otherwise runs in parallel under the memory
+  budget in `tests/conftest.py`).
+- Local servers: start them with `tools/dev/server.sh` and read the port from
+  `var/server.port`; never assume one. Check listeners with `ss -ltn`; never
+  `pkill -f`.
 - Open files in the user's browser with `wslview <file>`.
 - Leave `git stash` entries alone unless asked.
 
