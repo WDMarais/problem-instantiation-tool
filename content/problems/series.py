@@ -5,7 +5,7 @@ infinite geometric S∞.
 Mirrors the sequence examples (one Problem per exam sub-competency,
 symbolic_equality throughout, canonical in the ``answer`` param).
 
-Formulae (family-build-specs.md Family 1 #1/#3/#4):
+Formulae (docs/history/family-build-specs.md Family 1 #1/#3/#4):
 - arithmetic_series_sum:      Sₙ = n/2 · [2a + (n-1)d]           → integer
 - geometric_series_finite:    Sₙ = a(rⁿ − 1)/(r − 1)             → integer (int r)
 - geometric_series_infinite:  S∞ = a/(1 − r),  guarded |r| < 1   → Rational

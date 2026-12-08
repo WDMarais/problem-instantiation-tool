@@ -27,8 +27,7 @@ of matric tutees, shippable by **September 2026**.
   read off the picture).
 
 Read before interviewing: `spec.md` (historical context), `ARCHITECTURE.md`,
-`problem_instantiation_tool/verifier.py`, `worksheets/generate.py`,
-`~/.claude/projects/-home-sitrosi-coding-projects/memory/project_side_hustle_strategy.md`.
+`problem_instantiation_tool/verifier.py`, `worksheets/generate.py`.
 
 ## The MVP to scope
 
