@@ -1,7 +1,7 @@
 # P1 & P2 loose-ends strategy (2026-09-09)
 
 How we close out the two 2025 M/J variable papers. Grounded in the *current*
-manifests (`worksheets/paper.py`) and `corpus-crosswalk.md`, not memory.
+manifests (`worksheets/paper.py`) and `docs/history/corpus-crosswalk.md`, not memory.
 
 ## Where the two papers actually stand
 
@@ -25,7 +25,7 @@ is a review pass, possibly a no-op — NOT new archetypes.
 
 ### P2 — three genuine gaps (all trig, the middle third)
 Renders `… 5.1.3 → 7 …` — a **visible hole**: no 5.2, no 5.3, no Q6. Crosswalk
-(`corpus-crosswalk.md:303`) says what belongs there:
+(`docs/history/corpus-crosswalk.md:303`) says what belongs there:
 
 | slot | topic | marks | class | buildable? |
 |---|---|---|---|---|

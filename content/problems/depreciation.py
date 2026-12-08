@@ -23,7 +23,8 @@ Verifier: ``numeric_equality`` abs ±cent / rel 1e-4 for the money answer; the
 rate mode is a 2-dp percentage (small, absolute band only); the to-zero mode is
 an exact integer count.
 
-Params corpus-grounded (finance-family-spec.md §depreciation): P ∈ {5k … 200k},
+Params corpus-grounded (docs/history/finance-family-spec.md §depreciation):
+P ∈ {5k … 200k},
 r ∈ {5 … 25}% (whole and one-decimal), n ∈ {3 … 8}. Anchors: 2024 Nov Q7.2
 (determine the rate),
 2023 Nov Q6.2.1 (straight-line to zero).
