@@ -144,8 +144,8 @@ def test_the_right_value_with_the_wrong_theorem_keeps_only_the_value_mark(token)
     )
 
 
-def test_a_correct_reason_in_other_words_is_marked_wrong(token):
-    # the grader's known false negative: aliases are a closed list, not NLP
+def test_a_wording_inside_a_longer_reason_is_marked_right(token):
+    # the wording "opposite angles of a cyclic quad" occurs whole inside the gloss
     v = variant(OPPOSITE, 1)
     a = _given_angle(v.instruction)
     answers = [
@@ -153,7 +153,36 @@ def test_a_correct_reason_in_other_words_is_marked_wrong(token):
         {"value": a, "reason_id": "ext_angle_cyclic_quad"},
     ]
     first = _post(token, OPPOSITE, 1, answers).json()["steps"][0]
+    assert (first["value_ok"], first["reason_ok"]) == (True, True)
+    assert first["reasons_named"] == ["opp_angles_cyclic_quad"]
+
+
+def test_a_correct_reason_in_other_words_is_marked_wrong(token):
+    # the grader's known false negative: wordings are a closed list, not NLP
+    v = variant(OPPOSITE, 1)
+    a = _given_angle(v.instruction)
+    answers = [
+        {"value": 180 - a, "reason": "the angles across from each other add to 180"},
+        {"value": a, "reason_id": "ext_angle_cyclic_quad"},
+    ]
+    first = _post(token, OPPOSITE, 1, answers).json()["steps"][0]
     assert (first["value_ok"], first["reason_ok"]) == (True, False)
+    assert (first["reason_named"], first["reasons_named"]) == (None, [])
+
+
+def test_naming_a_second_theorem_loses_the_reason_mark(token):
+    # listing theorems must not pay: the right one plus a wrong one earns nothing
+    v = variant(OPPOSITE, 1)
+    a = _given_angle(v.instruction)
+    both = "opp angles of cyclic quad; ext angle of cyclic quad"
+    answers = [
+        {"value": 180 - a, "reason": both},
+        {"value": a, "reason_id": "ext_angle_cyclic_quad"},
+    ]
+    first = _post(token, OPPOSITE, 1, answers).json()["steps"][0]
+    assert (first["value_ok"], first["reason_ok"]) == (True, False)
+    assert first["reason_named"] is None
+    assert len(first["reasons_named"]) == 2
 
 
 def test_a_pick_off_the_menu_is_a_wrong_reason_not_a_bad_request(token):

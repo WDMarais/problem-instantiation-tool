@@ -2,8 +2,10 @@
 The ``value_and_reason`` compound step — DBE two-column (statement/reason)
 marking. A geometry angle-chase scores value + reason: the right angle with no
 cited theorem is the classic "knows the number, not the why" case and must lose
-the reason mark (and, fused, the whole mark). The reason is graded by closed-set
-alias membership — never NLP — so a phrasing outside the curated list is wrong.
+the reason mark (and, fused, the whole mark). The reason is graded against a closed
+set of curated wordings, never NLP: a wording must occur in the reason as whole
+words (a gloss around it is fine), the reason must name the expected theorem and no
+other, and a phrasing outside the list is wrong.
 """
 
 import pytest
@@ -110,6 +112,44 @@ def test_a_phrasing_outside_the_set_is_wrong_not_fuzzy_matched():
     r = _rate(prob, 118, "opposite angles because it's a parallelogram shape")
     assert r.marks_awarded == 1  # value kept, reason rejected
     assert r.steps[0].mistake_type == MistakeType.semantic_error
+
+
+def test_a_wording_inside_a_gloss_is_accepted():
+    # the alias occurs whole inside the reason; the explanation around it is ignored
+    prob = _problem("vr_gloss", 118, "opp_angles")
+    for reason in (
+        "ABCD is a parallelogram, so opposite angles of a parallelogram are equal",
+        "Opposite angles of a parallelogram (ABCD).",
+        "opposite angles of parallelogram",  # a filler word left out
+        "opposite-angles of a parallelogram",  # a hyphen for a space
+    ):
+        assert _rate(prob, 118, reason).marks_awarded == 2, reason
+
+
+def test_a_wording_must_be_whole_words():
+    # "z angles" is an alias; "z angle" or the letters inside "baz angles" are not
+    prob = _problem("vr_words", 40, "alternate")
+    assert _rate(prob, 40, "baz angles").marks_awarded == 1
+    assert _rate(prob, 40, "alternate anglesx").marks_awarded == 1
+
+
+def test_naming_another_theorem_as_well_loses_the_reason_mark():
+    # listing the menu must not pay
+    prob = _problem("vr_shotgun", 118, "opp_angles")
+    r = _rate(prob, 118, "opposite angles of a parallelogram or co-interior angles")
+    assert r.marks_awarded == 1
+    assert r.steps[0].mistake_type == MistakeType.semantic_error
+
+
+def test_a_wording_inside_a_longer_wording_names_only_the_longer():
+    from problem_instantiation_tool.verifier import reasons_named
+
+    nested = {
+        "same_segment": ["angles in the same segment"],
+        "angles": ["angles"],
+    }
+    assert reasons_named("∴ angles in the same segment", nested, []) == {"same_segment"}
+    assert reasons_named("angles", nested, []) == {"angles"}
 
 
 # --- fused (all-or-nothing) marking -----------------------------------------

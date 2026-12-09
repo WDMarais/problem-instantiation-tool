@@ -49,7 +49,7 @@ from problem_instantiation_tool.schemas import (
 
 # the verifier's own reason matcher, so "which theorem did this name" agrees with
 # "was it the right one" by construction
-from problem_instantiation_tool.verifier import _reason_facet_ok
+from problem_instantiation_tool.verifier import reasons_named
 from worksheets.generate import PROBLEMS
 from worksheets.variants import _draw, _engine, _entry
 
@@ -291,19 +291,22 @@ def _facets(slot: dict, mistake: MistakeType, marks: int) -> dict:
 
 
 def _reason_named(spec: dict, reason: str) -> str | None:
-    """The theorem a reason names: the id of the menu entry whose wordings it
-    matches, or None where it matches none.
+    """The theorem a reason names: the id of the one menu entry whose wordings it
+    contains, or None where it names none or several (``_reasons_named`` has
+    them all).
 
     A miss is two different things. Naming another theorem on the menu is a
     confident wrong reason; matching nothing may be the right theorem in other
     words. The second is where free-text grading's false negatives are, so a
     caller counting them needs the two apart.
     """
-    reason_set, normalize = spec["reason_set"], spec.get("normalize", [])
-    for rid in reason_set:
-        if _reason_facet_ok(reason, rid, reason_set, normalize):
-            return rid
-    return None
+    named = _reasons_named(spec, reason)
+    return named[0] if len(named) == 1 else None
+
+
+def _reasons_named(spec: dict, reason: str) -> list[str]:
+    """Every theorem on the step's menu that ``reason`` names, sorted."""
+    return sorted(reasons_named(reason, spec["reason_set"], spec.get("normalize", [])))
 
 
 def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) -> dict:
@@ -348,6 +351,7 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
         }
         if slot["kind"] == "value_and_reason":
             step["reason_named"] = _reason_named(specs[r.index], value["reason"])
+            step["reasons_named"] = _reasons_named(specs[r.index], value["reason"])
         if reveal:
             expected = instance.verifier.canonicals[r.index]
             if isinstance(expected, dict):
