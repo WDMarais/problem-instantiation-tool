@@ -1,0 +1,369 @@
+"""
+Grading one variant's answer from outside: the shape an answer takes, and its marks.
+
+``worksheets.variants`` hands a variant out as data; this takes an answer back in.
+The marks come from the engine's own ``VerifierChain.rate``, the path a worksheet
+attempt takes, so a caller outside Python (an eval harness, a pipeline) gets the
+same per-step rating a Python caller would: marks awarded and possible, the mistake
+type, and for a ``value_and_reason`` step the value and the reason judged apart.
+
+Three things are deliberate:
+
+**An answer is a list in verifier-step order, one entry per graded step.** The
+step, not the printed part, is the unit the engine grades, and a part can own
+several steps or none (a "prove that" part is marked by hand). ``answer_format``
+says what each step wants and which printed part it belongs to.
+
+**Typed text is read, never evaluated.** The verifier's own coercion goes through
+``sympify``, which evaluates Python; that is fine for values a generator drew and
+not for text from outside. A value is read here by a whitelist walk over Python's
+``ast`` (numbers, one-letter names, + − × ÷, powers, brackets, ``sqrt``) and only
+the SymPy object that walk builds reaches the verifier. Text outside that grammar
+is an *unreadable* answer, which scores like a wrong one and says so
+(``value_read``), the way a script with an illegible answer earns nothing.
+
+**A reason is either free text or a pick from the step's menu.** Free text is
+matched against the curated aliases, exactly as the verifier matches a typed
+reason, so a correct reason in other words scores wrong (that is the grader's
+known false-negative risk, and a caller measuring it needs both modes). A pick
+(``reason_id``) is graded as that reason's first listed wording, so it measures
+the choice of theorem and nothing about phrasing. The menu holds the right reason
+among real theorems that are wrong for the step; it never says which is right.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+import unicodedata
+from typing import Any
+
+import sympy
+
+from content.scope_predicates import PREDICATES
+from problem_instantiation_tool.schemas import (
+    MistakeType,
+    SolutionAttempt,
+    SubmittedStep,
+)
+
+# the verifier's own reason matcher, so "which theorem did this name" agrees with
+# "was it the right one" by construction
+from problem_instantiation_tool.verifier import reasons_named
+from worksheets.generate import PROBLEMS
+from worksheets.variants import _draw, _engine, _entry
+
+MAX_VALUE_CHARS = 200  # an answer, not an essay
+MAX_REASON_CHARS = 300
+
+
+class GradeRequestError(ValueError):
+    """An answer that does not fit its problem's answer format: the wrong number
+    of steps, a reason where the step takes none, both a reason and a reason id,
+    or a field of the wrong type. A malformed request, not a wrong answer."""
+
+
+class SeedOutOfScopeError(ValueError):
+    """The seed's draw is one the problem's F1 predicate refuses, so it serves no
+    variant to answer (see ``worksheets.variants``)."""
+
+
+class UnreadableValueError(ValueError):
+    """Typed text outside the value grammar (see ``read_value``)."""
+
+
+# ── reading a typed value ─────────────────────────────────────────────────────
+
+# what a model or a student types for a maths symbol, as the grammar's ASCII
+_GLYPHS = str.maketrans(
+    {"−": "-", "–": "-", "×": "*", "·": "*", "÷": "/", "√": "sqrt", "^": "**"}
+)
+# √60 and √x take their operand bare; √(…) already has its brackets
+_BARE_ROOT = re.compile(r"√\s*(\d+(?:[.,]\d+)?|[A-Za-z])")
+_DEGREES = re.compile(r"\s*(?:°|º|\^\\circ|\\circ|degrees?)")
+_DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
+# "2y" and "3(x + 1)": juxtaposition is multiplication, as on paper
+_IMPLICIT = re.compile(r"(?<=[\d)])\s*(?=[A-Za-z(])")
+
+
+def _number(node: ast.Constant) -> sympy.Rational:
+    if isinstance(node.value, bool) or not isinstance(node.value, int | float):
+        raise UnreadableValueError(f"{node.value!r} is not a number")
+    # through its printed digits, so 2.5 is exactly 5/2
+    return (
+        sympy.Rational(str(node.value))
+        if isinstance(node.value, float)
+        else (sympy.Integer(node.value))
+    )
+
+
+_BINARY = {
+    ast.Add: lambda a, b: a + b,
+    ast.Sub: lambda a, b: a - b,
+    ast.Mult: lambda a, b: a * b,
+    ast.Div: lambda a, b: a / b,
+}
+
+
+def _walk(node: ast.AST) -> sympy.Expr:
+    if isinstance(node, ast.Expression):
+        return _walk(node.body)
+    if isinstance(node, ast.Constant):
+        return _number(node)
+    if isinstance(node, ast.Name):
+        if len(node.id) != 1:
+            raise UnreadableValueError(f"{node.id!r}: a variable is one letter")
+        return sympy.Symbol(node.id)
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub | ast.UAdd):
+        inner = _walk(node.operand)
+        return -inner if isinstance(node.op, ast.USub) else inner
+    if isinstance(node, ast.BinOp) and type(node.op) in _BINARY:
+        return _BINARY[type(node.op)](_walk(node.left), _walk(node.right))
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+        # a power of a power is how a short string becomes a huge number
+        if any(
+            isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow)
+            for side in (node.left, node.right)
+            for n in ast.walk(side)
+        ):
+            raise UnreadableValueError("a power inside a power")
+        exponent = _walk(node.right)
+        if not (exponent.is_Rational and abs(exponent) <= 10):
+            raise UnreadableValueError("a power is a small whole number or fraction")
+        return _walk(node.left) ** exponent
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "sqrt"
+        and len(node.args) == 1
+        and not node.keywords
+    ):
+        return sympy.sqrt(_walk(node.args[0]))
+    raise UnreadableValueError(f"{type(node).__name__} is not part of a value")
+
+
+def read_value(text: str | int | float) -> sympy.Expr:
+    """A typed value as SymPy, built by walking its syntax tree and never by
+    evaluating it: ``121``, ``121°``, ``2,5``, ``9/7``, ``90 - 2y``, ``√60``,
+    ``x = 121°`` (the right-hand side).
+
+    Raises ``UnreadableValueError`` for anything else. A JSON number is read
+    through its printed digits, as typed text is.
+    """
+    if isinstance(text, bool):
+        raise UnreadableValueError("true/false is not a value")
+    if isinstance(text, int | float):
+        text = repr(text)
+    if len(text) > MAX_VALUE_CHARS:
+        raise UnreadableValueError(f"longer than {MAX_VALUE_CHARS} characters")
+    # "x = 121°" answers with its right-hand side, as on a script
+    s = unicodedata.normalize("NFKC", text).rpartition("=")[2]
+    s = _DEGREES.sub(" ", s)  # before the glyphs, which make ^\circ a power
+    s = _BARE_ROOT.sub(r"sqrt(\1)", s).translate(_GLYPHS)
+    s = _DECIMAL_COMMA.sub(".", s)
+    s = _IMPLICIT.sub("*", s.strip())
+    if not s:
+        raise UnreadableValueError("nothing typed")
+    try:
+        tree = ast.parse(s, mode="eval")
+    except SyntaxError as e:
+        raise UnreadableValueError(f"{text!r} does not parse") from e
+    return _walk(tree)
+
+
+# ── the shape of an answer ────────────────────────────────────────────────────
+
+
+def _steps(problem_id: str) -> list[dict]:
+    spec = _entry(problem_id).problem.verifier_spec
+    return spec if isinstance(spec, list) else [spec]
+
+
+def answer_format(problem_id: str) -> list[dict]:
+    """What each graded step of ``problem_id`` wants, in the order to send it.
+
+    A property of the problem type, not the seed: the part a step belongs to, its
+    marks and, for a ``value_and_reason`` step, its split and its reason menu
+    (``id`` and a wording for each). ``suffix`` is the printed part number ("2"
+    for 9.2) where the type is a compound, else None. Raises
+    ``ProblemNotFoundError`` for a type we do not have.
+    """
+    _, card = _draw(_entry(problem_id), 1)
+    suffix = {sp.part: sp.suffix for sp in card.subparts or []}
+    out = []
+    for i, step in enumerate(_steps(problem_id)):
+        kind = step.get("kind", "symbolic_equality")
+        slot: dict[str, Any] = {
+            "index": i,
+            "part": step.get("part"),
+            "suffix": suffix.get(step.get("part")),
+            "kind": kind,
+            "marks": step.get("marks_possible", 1),
+        }
+        if kind == "value_and_reason":
+            value_marks = step.get("value_marks", 1)
+            slot["value_marks"] = value_marks
+            # the verifier's own rule: partial credit only where there is a split
+            slot["fused"] = not (step.get("partial_credit", True) and slot["marks"] > 1)
+            slot["reason_marks"] = step.get("reason_marks", slot["marks"] - value_marks)
+            slot["reasons"] = [
+                {"id": rid, "text": surfaces[0]}
+                for rid, surfaces in step["reason_set"].items()
+            ]
+        out.append(slot)
+    return out
+
+
+def reason_problems() -> list[str]:
+    """Every problem type with at least one ``value_and_reason`` step."""
+    return sorted(
+        pid
+        for pid in PROBLEMS
+        if any(s.get("kind") == "value_and_reason" for s in _steps(pid))
+    )
+
+
+# ── grading ───────────────────────────────────────────────────────────────────
+
+_NEVER_EQUAL = sympy.Dummy("unreadable")  # equal to no answer, by construction
+
+
+def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
+    """One answer entry as the value the verifier grades, and whether the typed
+    value could be read at all."""
+    where = f"answer {slot['index']}"
+    if not isinstance(answer, dict) or "value" not in answer:
+        raise GradeRequestError(f"{where}: want an object with a 'value'")
+    allowed = {"value", "reason", "reason_id"}
+    if extra := set(answer) - allowed:
+        raise GradeRequestError(f"{where}: unknown fields {sorted(extra)}")
+    raw = answer["value"]
+    if not isinstance(raw, str | int | float) or isinstance(raw, bool):
+        raise GradeRequestError(f"{where}: 'value' is a string or a number")
+    try:
+        value, read = read_value(raw), True
+    except UnreadableValueError:
+        value, read = _NEVER_EQUAL, False
+
+    if slot["kind"] != "value_and_reason":
+        if "reason" in answer or "reason_id" in answer:
+            raise GradeRequestError(f"{where}: this step takes a value only")
+        return value, read
+
+    given = [k for k in ("reason", "reason_id") if k in answer]
+    if len(given) != 1:
+        raise GradeRequestError(f"{where}: send one of 'reason' or 'reason_id'")
+    reason = answer[given[0]]
+    if not isinstance(reason, str) or len(reason) > MAX_REASON_CHARS:
+        raise GradeRequestError(
+            f"{where}: {given[0]!r} is a string of at most {MAX_REASON_CHARS} chars"
+        )
+    if given[0] == "reason_id":
+        menu = {r["id"]: r["text"] for r in slot["reasons"]}
+        # an id off the menu is a wrong pick, not a malformed request
+        reason = menu.get(reason, "")
+    return {"value": value, "reason": reason}, read
+
+
+def _facets(slot: dict, mistake: MistakeType, marks: int) -> dict:
+    """Value and reason judged apart, read back off the rating.
+
+    With partial credit (all of today's reason steps) the marks are value_ok ·
+    value_marks + reason_ok · reason_marks, and the mistake type separates
+    "value right, reason wrong" (semantic_error) from the rest. A fused step
+    (one mark for both) cannot say whether the reason was right when the value
+    was wrong, and says so with None.
+    """
+    if slot["kind"] != "value_and_reason":
+        return {"value_ok": mistake in (MistakeType.correct, MistakeType.ca_correct)}
+    if mistake == MistakeType.correct:
+        return {"value_ok": True, "reason_ok": True}
+    if mistake == MistakeType.semantic_error:
+        return {"value_ok": True, "reason_ok": False}
+    if slot["fused"]:
+        return {"value_ok": False, "reason_ok": None}
+    if marks not in (0, slot["reason_marks"]) or slot["reason_marks"] == 0:
+        raise GradeRequestError(
+            f"step {slot['index']}: {marks} marks with the value wrong does not "
+            "separate the reason; this step's split cannot be read back"
+        )
+    return {"value_ok": False, "reason_ok": marks == slot["reason_marks"]}
+
+
+def _reason_named(spec: dict, reason: str) -> str | None:
+    """The theorem a reason names: the id of the one menu entry whose wordings it
+    contains, or None where it names none or several (``_reasons_named`` has
+    them all).
+
+    A miss is two different things. Naming another theorem on the menu is a
+    confident wrong reason; matching nothing may be the right theorem in other
+    words. The second is where free-text grading's false negatives are, so a
+    caller counting them needs the two apart.
+    """
+    named = _reasons_named(spec, reason)
+    return named[0] if len(named) == 1 else None
+
+
+def _reasons_named(spec: dict, reason: str) -> list[str]:
+    """Every theorem on the step's menu that ``reason`` names, sorted."""
+    return sorted(reasons_named(reason, spec["reason_set"], spec.get("normalize", [])))
+
+
+def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) -> dict:
+    """``answers`` graded against ``problem_id`` at ``seed``, step by step.
+
+    Raises ``ProblemNotFoundError`` for an unknown type, ``SeedOutOfScopeError``
+    for a seed that serves no variant, and ``GradeRequestError`` for answers that
+    do not fit ``answer_format``. ``reveal`` adds each step's expected value (as
+    text) and reason id, for reading a transcript afterwards; like ``memo=1`` on
+    the variants route, it is never the default.
+    """
+    slots = answer_format(problem_id)
+    if seed < 1:
+        raise GradeRequestError("seeds start at 1")
+    if not isinstance(answers, list) or len(answers) != len(slots):
+        raise GradeRequestError(
+            f"{problem_id} grades {len(slots)} steps; send one answer per step, "
+            "in answer_format order"
+        )
+    instance = _engine().instantiate(problem_id, seed=seed)
+    predicate = PREDICATES.get(problem_id)
+    if predicate is not None and (reasons := predicate(instance)):
+        raise SeedOutOfScopeError(f"{problem_id} seed {seed}: {'; '.join(reasons)}")
+
+    submitted = [_submitted(slot, a) for slot, a in zip(slots, answers)]
+    rating = instance.verifier.rate(
+        SolutionAttempt(steps=[SubmittedStep(value) for value, _ in submitted])
+    )
+    specs = _steps(problem_id)
+    steps = []
+    for slot, (value, read), r in zip(slots, submitted, rating.steps):
+        step = {
+            "index": r.index,
+            "part": slot["part"],
+            "suffix": slot["suffix"],
+            "kind": slot["kind"],
+            "marks_awarded": r.marks_awarded,
+            "marks_possible": r.marks_possible,
+            "mistake_type": r.mistake_type.value,
+            "value_read": read,
+            **_facets(slot, r.mistake_type, r.marks_awarded),
+        }
+        if slot["kind"] == "value_and_reason":
+            step["reason_named"] = _reason_named(specs[r.index], value["reason"])
+            step["reasons_named"] = _reasons_named(specs[r.index], value["reason"])
+        if reveal:
+            expected = instance.verifier.canonicals[r.index]
+            if isinstance(expected, dict):
+                step["expected_value"] = str(expected["value"])
+                step["expected_reason_id"] = expected["reason"]
+            else:
+                step["expected_value"] = str(expected)
+        steps.append(step)
+    return {
+        "problem_id": problem_id,
+        "seed": seed,
+        "marks_awarded": rating.marks_awarded,
+        "marks_possible": rating.marks_possible,
+        "steps": steps,
+    }

@@ -37,6 +37,7 @@ import random
 from content.problems.cyclic_quad_equal_chords import REASONS as _CYCLIC_REASONS
 from content.problems.semicircle_perp_chord import REASONS as _PERP_CHORD_REASONS
 from content.problems.tangent_chord_angle_chase import TANGENT_CHORD_REASONS
+from content.reasons import widen
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 THETAS = range(20, 34)
@@ -69,22 +70,26 @@ _EXTERIOR_ANGLE = [
 
 # Real circle theorems shared by both parts: each one a right answer for one and
 # a distractor for the other.
-_SHARED: dict[str, list[str]] = {
-    **TANGENT_CHORD_REASONS,
-    "angles_sum_triangle": _CYCLIC_REASONS["angles_sum_triangle"],
-    "angles_opp_equal_sides": _PERP_CHORD_REASONS["angles_opp_equal_sides"],
-    "tan_perp_radius": _TAN_PERP_RADIUS,
-}
+_SHARED: dict[str, list[str]] = widen(
+    {
+        **TANGENT_CHORD_REASONS,
+        "angles_sum_triangle": _CYCLIC_REASONS["angles_sum_triangle"],
+        "angles_opp_equal_sides": _PERP_CHORD_REASONS["angles_opp_equal_sides"],
+        "tan_perp_radius": _TAN_PERP_RADIUS,
+    }
+)
 
 # 9.2.1: the centre theorem, or (the memo's other route) the exterior angle of the
 # isosceles △OLP.
-CENTRAL_REASONS: dict[str, list[str]] = {
-    **_SHARED,
-    "centre_double_circumference": [
-        *TANGENT_CHORD_REASONS["centre_double_circumference"],
-        *_EXTERIOR_ANGLE,
-    ],
-}
+CENTRAL_REASONS: dict[str, list[str]] = widen(
+    {
+        **_SHARED,
+        "centre_double_circumference": [
+            *TANGENT_CHORD_REASONS["centre_double_circumference"],
+            *_EXTERIOR_ANGLE,
+        ],
+    }
+)
 TANGENT_REASONS: dict[str, list[str]] = _SHARED
 
 # Letters by role: P and F the diameter's ends, L on the circle, M on the
