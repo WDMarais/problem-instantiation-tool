@@ -33,6 +33,7 @@ import random
 
 import sympy
 
+from content.reasons import widen
 from problem_instantiation_tool.schemas import Problem
 
 # Closed reason-set for the parallelogram configuration: canonical theorem id →
@@ -41,30 +42,32 @@ from problem_instantiation_tool.schemas import Problem
 # distractor for the others — a student can't win the reason mark by always
 # writing the same theorem. v1 grades the theorem name only; the parallel-lines
 # citation ("; AD ∥ BC") is accepted but not required (spec scope cut §5.1).
-PARALLELOGRAM_REASONS: dict[str, list[str]] = {
-    "opp_angles_parallelogram": [
-        "opposite angles of a parallelogram",
-        "opp angles of a parallelogram",
-        "opp angles of a parm",
-        "opp ∠s of parm",
-        "opposite angles of parm",
-        "opposite angles parallelogram",
-    ],
-    "cointerior_angles": [
-        "co-interior angles",
-        "cointerior angles",
-        "co-int angles",
-        "coint angles",
-        "co-interior angles; ad ∥ bc",
-        "allied angles",
-    ],
-    "alternate_angles": [
-        "alternate angles",
-        "alt angles",
-        "z angles",
-        "alternate angles; ab ∥ dc",
-    ],
-}
+PARALLELOGRAM_REASONS: dict[str, list[str]] = widen(
+    {
+        "opp_angles_parallelogram": [
+            "opposite angles of a parallelogram",
+            "opp angles of a parallelogram",
+            "opp angles of a parm",
+            "opp ∠s of parm",
+            "opposite angles of parm",
+            "opposite angles parallelogram",
+        ],
+        "cointerior_angles": [
+            "co-interior angles",
+            "cointerior angles",
+            "co-int angles",
+            "coint angles",
+            "co-interior angles; ad ∥ bc",
+            "allied angles",
+        ],
+        "alternate_angles": [
+            "alternate angles",
+            "alt angles",
+            "z angles",
+            "alternate angles; ab ∥ dc",
+        ],
+    }
+)
 
 
 def _value_and_reason_spec(reason_set: dict) -> list[dict]:
