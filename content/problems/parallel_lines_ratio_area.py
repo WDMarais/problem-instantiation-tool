@@ -39,6 +39,7 @@ from fractions import Fraction
 
 import sympy
 
+from content.reasons import widen
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 MN_RANGE = (1, 5)  # CG : GA = m : n
@@ -62,35 +63,37 @@ _NAMINGS: tuple[tuple[str, ...], ...] = (
 # FD/CF's and BA/EA's reason: the proportionality theorem (a line parallel to one
 # side of a triangle). The rest are real theorems about ratios that do not give
 # these lines.
-REASONS: dict[str, list[str]] = {
-    "prop_theorem": [
-        "prop theorem",
-        "prop th",
-        "prop thm",
-        "proportionality theorem",
-        "proportional intercept theorem",
-        "line ∥ one side of △",
-        "line ∥ one side of Δ",
-        "line || one side of △",
-        "line || one side of Δ",
-        "line || one side of triangle",
-        "line parallel to one side of a triangle",
-        "line parallel to one side of triangle",
-    ],
-    "midpoint_theorem": ["midpoint theorem", "midpt theorem", "midpt th"],
-    "converse_prop_theorem": [
-        "converse prop theorem",
-        "converse proportionality theorem",
-        "line divides two sides in prop",
-    ],
-    "similar_triangles": [
-        "similar triangles",
-        "||| △s",
-        "|||△s",
-        "△s similar",
-        "equiangular triangles",
-    ],
-}
+REASONS: dict[str, list[str]] = widen(
+    {
+        "prop_theorem": [
+            "prop theorem",
+            "prop th",
+            "prop thm",
+            "proportionality theorem",
+            "proportional intercept theorem",
+            "line ∥ one side of △",
+            "line ∥ one side of Δ",
+            "line || one side of △",
+            "line || one side of Δ",
+            "line || one side of triangle",
+            "line parallel to one side of a triangle",
+            "line parallel to one side of triangle",
+        ],
+        "midpoint_theorem": ["midpoint theorem", "midpt theorem", "midpt th"],
+        "converse_prop_theorem": [
+            "converse prop theorem",
+            "converse proportionality theorem",
+            "line divides two sides in prop",
+        ],
+        "similar_triangles": [
+            "similar triangles",
+            "||| △s",
+            "|||△s",
+            "△s similar",
+            "equiangular triangles",
+        ],
+    }
+)
 
 
 def answers(m: int, n: int, p: int, q: int) -> tuple[Fraction, Fraction, Fraction]:
