@@ -32,48 +32,51 @@ import random
 
 import sympy
 
+from content.reasons import widen
 from problem_instantiation_tool.schemas import Problem
 
 # Canonical circle-theorem id → accepted student phrasings (matched after NFC +
 # lowercase + whitespace normalisation). The first two are the answers; the rest are
 # valid theorems that are *wrong here* — distractors that keep the reason mark honest.
-CYCLIC_QUAD_REASONS: dict[str, list[str]] = {
-    "opp_angles_cyclic_quad": [
-        "opposite angles of a cyclic quadrilateral",
-        "opposite angles of a cyclic quad",
-        "opp angles of a cyclic quad",
-        "opp ∠s of cyclic quad",
-        "opp ∠s of a cyclic quad",
-        "opposite angles of cyclic quad",
-        "opp ∠s cyclic quad",
-    ],
-    "ext_angle_cyclic_quad": [
-        "exterior angle of a cyclic quadrilateral",
-        "exterior angle of a cyclic quad",
-        "exterior angle of cyclic quad",
-        "ext angle of cyclic quad",
-        "ext ∠ of cyclic quad",
-        "ext ∠ of a cyclic quad",
-        "exterior angle of a cyclic quad = interior opposite angle",
-        "ext ∠ cyclic quad",
-    ],
-    # ── load-bearing distractors: real circle theorems, wrong for these parts ──
-    "same_segment": [
-        "angles in the same segment",
-        "∠s in the same segment",
-        "same segment",
-    ],
-    "centre_double_circumference": [
-        "angle at centre = 2 × angle at circumference",
-        "∠ at centre = 2 × ∠ at circumference",
-        "angle at centre",
-    ],
-    "tan_chord": [
-        "tan-chord angle",
-        "tangent-chord angle",
-        "angle between tangent and chord",
-    ],
-}
+CYCLIC_QUAD_REASONS: dict[str, list[str]] = widen(
+    {
+        "opp_angles_cyclic_quad": [
+            "opposite angles of a cyclic quadrilateral",
+            "opposite angles of a cyclic quad",
+            "opp angles of a cyclic quad",
+            "opp ∠s of cyclic quad",
+            "opp ∠s of a cyclic quad",
+            "opposite angles of cyclic quad",
+            "opp ∠s cyclic quad",
+        ],
+        "ext_angle_cyclic_quad": [
+            "exterior angle of a cyclic quadrilateral",
+            "exterior angle of a cyclic quad",
+            "exterior angle of cyclic quad",
+            "ext angle of cyclic quad",
+            "ext ∠ of cyclic quad",
+            "ext ∠ of a cyclic quad",
+            "exterior angle of a cyclic quad = interior opposite angle",
+            "ext ∠ cyclic quad",
+        ],
+        # ── load-bearing distractors: real circle theorems, wrong for these parts ──
+        "same_segment": [
+            "angles in the same segment",
+            "∠s in the same segment",
+            "same segment",
+        ],
+        "centre_double_circumference": [
+            "angle at centre = 2 × angle at circumference",
+            "∠ at centre = 2 × ∠ at circumference",
+            "angle at centre",
+        ],
+        "tan_chord": [
+            "tan-chord angle",
+            "tangent-chord angle",
+            "angle between tangent and chord",
+        ],
+    }
+)
 
 
 def _verifier_spec() -> list[dict]:

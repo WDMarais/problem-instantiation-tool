@@ -36,30 +36,33 @@ import random
 import sympy
 
 from content.problems.cyclic_quad_opposite_angles import CYCLIC_QUAD_REASONS
+from content.reasons import widen
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 # The two cyclic-quad theorems and their distractors, plus the equal-chords theorem
 # and the triangle sum — each a right answer for one part and a wrong one elsewhere.
-REASONS: dict[str, list[str]] = {
-    **CYCLIC_QUAD_REASONS,
-    "equal_chords_equal_angles": [
-        "equal chords subtend equal angles",
-        "equal chords, equal angles",
-        "equal chords; equal angles",
-        "equal chords equal ∠s",
-        "equal chords; equal ∠s",
-        "equal chords, equal ∠s",
-        "equal chords subtend equal ∠s",
-    ],
-    "angles_sum_triangle": [
-        "sum of angles in a triangle",
-        "sum of ∠s in a △",
-        "∠s of a △",
-        "∠s of △",
-        "angles of a triangle",
-        "interior angles of a triangle",
-    ],
-}
+REASONS: dict[str, list[str]] = widen(
+    {
+        **CYCLIC_QUAD_REASONS,
+        "equal_chords_equal_angles": [
+            "equal chords subtend equal angles",
+            "equal chords, equal angles",
+            "equal chords; equal angles",
+            "equal chords equal ∠s",
+            "equal chords; equal ∠s",
+            "equal chords, equal ∠s",
+            "equal chords subtend equal ∠s",
+        ],
+        "angles_sum_triangle": [
+            "sum of angles in a triangle",
+            "sum of ∠s in a △",
+            "∠s of a △",
+            "∠s of △",
+            "angles of a triangle",
+            "interior angles of a triangle",
+        ],
+    }
+)
 
 # Letters by role, in the source's order: A, B, C, D, E on the circle and F on BA
 # produced. O and I are left out (read as 0 and 1).

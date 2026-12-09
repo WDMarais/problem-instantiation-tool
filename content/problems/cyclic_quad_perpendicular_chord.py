@@ -47,6 +47,7 @@ import random
 
 from content.problems.diameter_tangent_angles import TANGENT_REASONS
 from content.problems.semicircle_perp_chord import REASONS as _SEMICIRCLE_REASONS
+from content.reasons import widen
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 ALPHAS = range(20, 41)
@@ -90,14 +91,16 @@ _SAME_SEGMENT = [
     *_SEMICIRCLE_REASONS["same_segment"],
     *_SEMICIRCLE_REASONS["angles_sum_triangle"],
 ]
-REASONS: dict[str, list[str]] = {
-    **{
-        k: v
-        for k, v in {**_SEMICIRCLE_REASONS, **TANGENT_REASONS}.items()
-        if k not in ("same_segment", "angles_sum_triangle")
-    },
-    "same_segment": _SAME_SEGMENT,
-}
+REASONS: dict[str, list[str]] = widen(
+    {
+        **{
+            k: v
+            for k, v in {**_SEMICIRCLE_REASONS, **TANGENT_REASONS}.items()
+            if k not in ("same_segment", "angles_sum_triangle")
+        },
+        "same_segment": _SAME_SEGMENT,
+    }
+)
 
 
 def layout(alpha: int, u: float) -> dict[str, float]:

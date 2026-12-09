@@ -32,46 +32,49 @@ import random
 
 import sympy
 
+from content.reasons import widen
 from problem_instantiation_tool.schemas import Problem
 
 # Canonical circle-theorem id → accepted student phrasings (matched after NFC +
 # lowercase + whitespace normalisation). The first two are the answers; the rest are
 # valid theorems that are *wrong here* — distractors that keep the reason mark honest.
-TANGENT_CHORD_REASONS: dict[str, list[str]] = {
-    "tan_chord": [
-        "tan-chord angle",
-        "tangent-chord angle",
-        "angle between tangent and chord",
-        "tan chord",
-        "angle between a tangent and a chord",
-        "tangent chord angle",
-    ],
-    "centre_double_circumference": [
-        "angle at centre = 2 × angle at circumference",
-        "angle at the centre is twice the angle at the circumference",
-        "angle at centre = 2 angle at circumference",
-        "angle at centre = twice angle at circumference",
-        "∠ at centre = 2 × ∠ at circumference",
-        "∠ at centre = 2∠ at circumference",
-        "angle at centre",
-    ],
-    # ── load-bearing distractors: real circle theorems, wrong for these parts ──
-    "same_segment": [
-        "angles in the same segment",
-        "∠s in the same segment",
-        "same segment",
-    ],
-    "opp_angles_cyclic_quad": [
-        "opposite angles of a cyclic quadrilateral",
-        "opp angles of a cyclic quad",
-        "opp ∠s of cyclic quad",
-    ],
-    "angle_in_semicircle": [
-        "angle in a semi-circle",
-        "angle in semicircle",
-        "∠ in semi-circle",
-    ],
-}
+TANGENT_CHORD_REASONS: dict[str, list[str]] = widen(
+    {
+        "tan_chord": [
+            "tan-chord angle",
+            "tangent-chord angle",
+            "angle between tangent and chord",
+            "tan chord",
+            "angle between a tangent and a chord",
+            "tangent chord angle",
+        ],
+        "centre_double_circumference": [
+            "angle at centre = 2 × angle at circumference",
+            "angle at the centre is twice the angle at the circumference",
+            "angle at centre = 2 angle at circumference",
+            "angle at centre = twice angle at circumference",
+            "∠ at centre = 2 × ∠ at circumference",
+            "∠ at centre = 2∠ at circumference",
+            "angle at centre",
+        ],
+        # ── load-bearing distractors: real circle theorems, wrong for these parts ──
+        "same_segment": [
+            "angles in the same segment",
+            "∠s in the same segment",
+            "same segment",
+        ],
+        "opp_angles_cyclic_quad": [
+            "opposite angles of a cyclic quadrilateral",
+            "opp angles of a cyclic quad",
+            "opp ∠s of cyclic quad",
+        ],
+        "angle_in_semicircle": [
+            "angle in a semi-circle",
+            "angle in semicircle",
+            "∠ in semi-circle",
+        ],
+    }
+)
 
 
 def _verifier_spec() -> list[dict]:

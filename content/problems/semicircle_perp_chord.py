@@ -49,39 +49,42 @@ import sympy
 
 from content.problems.cyclic_quad_equal_chords import REASONS as _CYCLIC_REASONS
 from content.problems.tangent_chord_angle_chase import TANGENT_CHORD_REASONS
+from content.reasons import widen
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 # The two theorems the angle parts turn on, and real circle theorems that are wrong
 # for them — each a right answer for one part and a distractor for the other.
-REASONS: dict[str, list[str]] = {
-    **TANGENT_CHORD_REASONS,
-    "angle_in_semicircle": [
-        "angle in a semi-circle",
-        "angle in a semicircle",
-        "angle in semicircle",
-        "angle in semi-circle",
-        "∠ in semi-circle",
-        "∠ in semicircle",
-        "∠ in a semi-circle",
-        "∠s in semi-circle",
-    ],
-    "same_segment": [
-        "angles in the same segment",
-        "∠s in the same segment",
-        "∠s in same segment",
-        "angles in same segment",
-        "same segment",
-        "∠s in the same seg",
-    ],
-    "angles_sum_triangle": _CYCLIC_REASONS["angles_sum_triangle"],
-    "angles_opp_equal_sides": [
-        "angles opposite equal sides",
-        "∠s opp equal sides",
-        "∠s opposite equal sides",
-        "isosceles triangle",
-        "base angles of an isosceles triangle",
-    ],
-}
+REASONS: dict[str, list[str]] = widen(
+    {
+        **TANGENT_CHORD_REASONS,
+        "angle_in_semicircle": [
+            "angle in a semi-circle",
+            "angle in a semicircle",
+            "angle in semicircle",
+            "angle in semi-circle",
+            "∠ in semi-circle",
+            "∠ in semicircle",
+            "∠ in a semi-circle",
+            "∠s in semi-circle",
+        ],
+        "same_segment": [
+            "angles in the same segment",
+            "∠s in the same segment",
+            "∠s in same segment",
+            "angles in same segment",
+            "same segment",
+            "∠s in the same seg",
+        ],
+        "angles_sum_triangle": _CYCLIC_REASONS["angles_sum_triangle"],
+        "angles_opp_equal_sides": [
+            "angles opposite equal sides",
+            "∠s opp equal sides",
+            "∠s opposite equal sides",
+            "isosceles triangle",
+            "base angles of an isosceles triangle",
+        ],
+    }
+)
 
 # The theorem statements 10.1 may ask to complete: each one the figure uses.
 THEOREMS = (
