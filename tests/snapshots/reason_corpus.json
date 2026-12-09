@@ -804,64 +804,64 @@
   "step": 1,
   "reason": "Equal chords ED = DC subtend equal angles at the circumference (angles at B): B̂₃ = B̂₂ = 25°.",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
   "step": 1,
   "reason": "Equal chords ED and DC subtend equal angles at the circumference (at B), so B3 = B2 = 22 degrees.",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
   "step": 1,
   "reason": "Equal chords ED and DC subtend equal angles at the circumference (at B): B̂₃ = B̂₂ = 22°",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
   "step": 1,
   "reason": "Equal chords ED and DC subtend equal angles at the circumference (at B): angle EBD = angle DBC, and B2 = 19 degrees.",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
   "step": 1,
   "reason": "Equal chords ED and DC subtend equal angles at the circumference.",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
   "step": 1,
   "reason": "Equal chords PN and NM subtend equal angles at the circumference.",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
   "step": 1,
   "reason": "Equal chords TS = SR subtend equal angles at the circumference (angles at Q subtended by TS and SR are equal), so Q3 = Q2 = 25",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
   "step": 1,
   "reason": "Equal chords TS and SR subtend equal angles at the circumference.",
   "expected": "equal_chords_equal_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "equal_chords_equal_angles"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
@@ -1124,8 +1124,8 @@
   "step": 2,
   "reason": "In ΔBED, D̂₁ = 180° − 19° − 114° = 47° (angle sum of a triangle). The exterior angle Â₂ of cyclic quadrilateral ABED equals the interior opposite angle at D, so Â₂ = D̂₁ = 47°.",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "ext_angle_cyclic_quad"
  },
  {
   "problem_id": "cyclic_quad_equal_chords",
@@ -2477,7 +2477,7 @@
   "reason": "Angle HOG = 180 - 136 = 44 degrees (straight angle on diameter EG); tangent JG is perpendicular to radius OG so angle JGO = 90 degrees; angles of triangle JGO sum to 180 degrees, so J = 180 - 90 - 44 = 46 degrees",
   "expected": "tan_perp_radius",
   "ok": false,
-  "named": "angles_sum_triangle"
+  "named": null
  },
  {
   "problem_id": "diameter_tangent_angles",
@@ -2525,7 +2525,7 @@
   "reason": "Radius ⟂ tangent at point of contact; sum of angles of a triangle",
   "expected": "tan_perp_radius",
   "ok": false,
-  "named": "angles_sum_triangle"
+  "named": null
  },
  {
   "problem_id": "diameter_tangent_angles",
@@ -2612,8 +2612,8 @@
   "step": 1,
   "reason": "Tangent ⟂ radius gives ONS = 90°; NOS = NOR = 180 - 122 = 58° (straight line KON); angle sum of triangle ONS gives S = 180 - 90 - 58 = 32°.",
   "expected": "tan_perp_radius",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "tan_perp_radius"
  },
  {
   "problem_id": "diameter_tangent_angles",
@@ -2629,7 +2629,7 @@
   "reason": "The radius OG is perpendicular to tangent JG, so angle OGJ = 90°. Since J, O and H are collinear, angle JOG = O2 = 44°. The angles of triangle JOG sum to 180°, so J = 46°.",
   "expected": "tan_perp_radius",
   "ok": false,
-  "named": "angles_sum_triangle"
+  "named": null
  },
  {
   "problem_id": "diameter_tangent_angles",
@@ -4436,40 +4436,40 @@
   "step": 0,
   "reason": "Tangent-chord theorem: the angle between tangent NK and chord KL equals the angle in the alternate segment, so K̂ML = N̂KL = 45°.",
   "expected": "tan_chord",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "tan_chord"
  },
  {
   "problem_id": "tangent_chord_angle_chase",
   "step": 0,
   "reason": "Tangent-chord theorem: the angle between tangent TA and chord AB (TÂB) equals the angle in the alternate segment (ÂCB)",
   "expected": "tan_chord",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "tan_chord"
  },
  {
   "problem_id": "tangent_chord_angle_chase",
   "step": 0,
   "reason": "Tangent-chord theorem: the angle between tangent UR and chord RS (U\\hat{R}S) equals the angle in the alternate segment (R\\hat{T}S)",
   "expected": "tan_chord",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "tan_chord"
  },
  {
   "problem_id": "tangent_chord_angle_chase",
   "step": 0,
   "reason": "Tangent-chord theorem: the angle between tangent UR and chord RS (ÛRS) equals the angle in the alternate segment (R̂TS)",
   "expected": "tan_chord",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "tan_chord"
  },
  {
   "problem_id": "tangent_chord_angle_chase",
   "step": 0,
   "reason": "Tangent-chord theorem: the angle between tangent UR and chord RS equals the angle in the alternate segment, so RTS = URS = 30 degrees.",
   "expected": "tan_chord",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "tan_chord"
  },
  {
   "problem_id": "tangent_chord_angle_chase",
@@ -4500,8 +4500,8 @@
   "step": 0,
   "reason": "Tangent–chord theorem: the angle between tangent NK and chord KL (N\\hat{K}L = 45°) equals the angle in the alternate segment, K\\hat{M}L.",
   "expected": "tan_chord",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "tan_chord"
  },
  {
   "problem_id": "tangent_chord_angle_chase",
