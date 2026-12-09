@@ -1,0 +1,4834 @@
+[
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semi-circle",
+  "expected": "angle_in_semicircle",
+  "ok": true,
+  "named": "angle_in_semicircle"
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle",
+  "expected": "angle_in_semicircle",
+  "ok": true,
+  "named": "angle_in_semicircle"
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle (OB is a diameter of the smaller circle and M lies on the smaller circle)",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle (OB is a diameter of the smaller circle, M lies on the smaller circle)",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle (OD is a diameter of the smaller circle and E lies on the circle)",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle (OL is a diameter of the smaller circle and N lies on the smaller circle)",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle (ON L subtends the diameter OL of the smaller circle)",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle (angle subtended by a diameter of the smaller circle at a point on that circle is 90°)",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle is 90°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle is a right angle, since OD is a diameter of the smaller circle.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle is a right angle.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle: OB is a diameter of the smaller circle and M lies on the smaller circle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "Angle in a semicircle: OD is a diameter of the smaller circle and E lies on the smaller circle.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "O ângulo subtendido por um diâmetro numa circunferência é reto.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "The angle in a semicircle is a right angle.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "angle in a semi-circle",
+  "expected": "angle_in_semicircle",
+  "ok": true,
+  "named": "angle_in_semicircle"
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "angle in a semicircle",
+  "expected": "angle_in_semicircle",
+  "ok": true,
+  "named": "angle_in_semicircle"
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "angle in semi-circle",
+  "expected": "angle_in_semicircle",
+  "ok": true,
+  "named": "angle_in_semicircle"
+ },
+ {
+  "problem_id": "chord_through_small_circle",
+  "step": 0,
+  "reason": "angle in semicircle",
+  "expected": "angle_in_semicircle",
+  "ok": true,
+  "named": "angle_in_semicircle"
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles in the same segment",
+  "expected": "same_segment",
+  "ok": true,
+  "named": "same_segment"
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles in the same segment are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles in the same segment are equal; angles in opposite segments of a cyclic quadrilateral are supplementary. The position of U is not specified.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles in the same segment are equal; angles subtended by the same chord in opposite segments are supplementary. The text does not specify which case applies.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles in the same segment are equal; opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles in the same segment subtended by chord AB are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles in the same segment; opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord AB on the same side of the chord are equal (A\\hat{D}B = A\\hat{C}B)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord AB on the same side of the chord are equal (∠ADB = ∠ACB)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord KL in the same segment (K̂NL = K̂ML) are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord KL in the same segment are equal (K\\hat{N}L = K\\hat{M}L)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord KL in the same segment are equal (K\\hat{N}L = K\\hat{M}L).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord KL in the same segment are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord RS in the same segment (equal angles in the same segment) are equal: RÛS = RT̂S = 28°",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord RS in the same segment (of the circle) are equal: R\\hat{U}S = R\\hat{T}S = 31°.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord RS in the same segment are equal (RÛS = RTS = 31°)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord RS in the same segment are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord in the same segment are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord in the same segment are equal; angles in opposite segments are supplementary.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Angles subtended by the same chord in the same segment are equal; angles subtended by a chord in opposite segments are supplementary.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Insufficient information: angles subtended by chord KL are equal if M and N are in the same segment; if they are in opposite segments, they are supplementary.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral KMLN are supplementary: x = 180 - 43 = 137 (M and N lie on opposite sides of chord KL).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral RTSU are supplementary: x = 180 - 28 = 152",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "angles in the same segment",
+  "expected": "same_segment",
+  "ok": true,
+  "named": "same_segment"
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "angles in the same segment (equal angles subtended by the same chord AB)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "angles subtended by equal chords (or: angles in the same segment)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "angles subtended by the same chord (RS) in the same segment are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "angles subtended by the same chord (arc) RS are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "angles subtended by the same chord (equal angles in the same segment)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "angles subtended by the same chord in the same segment are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 0,
+  "reason": "opposite angles of a cyclic quadrilateral",
+  "expected": "same_segment",
+  "ok": false,
+  "named": "opp_angles_cyclic_quad"
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "Angle at centre is twice angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre is twice the angle at the circumference",
+  "expected": "centre_double_circumference",
+  "ok": true,
+  "named": "centre_double_circumference"
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference standing on the same arc.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same arc AB.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same arc KL.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same arc RS (RÔS = 2 × RTS = 62°)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same arc.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same arc/chord AB (∠AOB = 2∠ACB)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord AB.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord KL.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord RS.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre subtended by chord KL is twice the angle at the circumference subtended by KL (K\\hat{O}L = 2 K\\hat{M}L).",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre subtended by chord KL is twice the angle at the circumference subtended by the same chord (K\\hat{O}L = 2 K\\hat{M}L)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre subtended by chord KL is twice the angle at the circumference subtended by the same chord (angle at centre = 2 × angle at circumference)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre subtended by chord KL is twice the inscribed angle KML: y = 2 x 43 = 86 (angle at centre theorem).",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre subtended by chord RS is twice the angle at the circumference subtended by RS (angle RTS = 28)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre subtended by chord RS is twice the angle at the circumference subtended by the same chord (angle at centre theorem): RÔS = 2 × RT̂S = 2 × 28° = 56°",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle subtended by a chord at the centre is twice the angle subtended at the circumference (A\\hat{O}B = 2 A\\hat{C}B)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "The angle subtended by a chord at the centre is twice the angle subtended at the circumference by the same chord (arc RS): R\\hat{O}S = 2 × R\\hat{T}S = 2 × 31° = 62°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "angle at centre = 2 × angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": true,
+  "named": "centre_double_circumference"
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "angle at centre is twice the angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "angle at centre is twice the angle at the circumference (subtended by the same arc)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "angle at the centre is twice the angle at the circumference",
+  "expected": "centre_double_circumference",
+  "ok": true,
+  "named": "centre_double_circumference"
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "angle at the centre is twice the angle at the circumference (subtended by the same arc AB)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "angle at the centre is twice the angle at the circumference (subtended by the same arc)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "circle_geometry_angle_chase",
+  "step": 1,
+  "reason": "the angle at the centre is twice the angle at the circumference subtended by the same arc (RS)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Angles subtended by the same chord LN from the same segment are equal: ∠LPN = ∠LMN (= 89°).",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "BCDE is a cyclic quadrilateral, so opposite angles are supplementary: E2 = 180 - C = 180 - 130 = 50 degrees.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral BCDE are supplementary: E2 = 180 - C = 180 - 66 = 114 degrees.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (BCDE is cyclic): Ê₂ = 180° − Ĉ = 180° − 130° = 40°",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (BCDE is cyclic, so angle BED = 180 - angle BCD = 180 - 99)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (BEDC is cyclic): Ê₂ + Ĉ = 180°, so Ê₂ = 180° − 66° = 114°.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (QRST is cyclic): T2 = 180 - R = 180 - 130 = 50",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary: LPNM is cyclic, so P2 = 180 - M = 180 - 89 = 91",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of cyclic quadrilateral BCDE are supplementary.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of cyclic quadrilateral BCDE are supplementary: Ê₂ + Ĉ = 180°, so Ê₂ = 180° − 99° = 81°.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of cyclic quadrilateral LMNP are supplementary.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of cyclic quadrilateral QRST are supplementary.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "Opposite angles of cyclic quadrilateral QRST are supplementary: T2 = 180 - R = 180 - 130 = 50",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "[Opposite angles of a cyclic quadrilateral are supplementary]",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "angles subtended by equal chords (arcs) at the circumference / angles in the same segment",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "angles subtended by the same chord (LN) in the same segment are equal",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary (BCDE)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 0,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary (BCDE; Ĉ = 130°, so Ê₂ = 180° − 130°)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Angles subtended by equal chords at the circumference are equal",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "ED = DC, so triangle EDC is isosceles; using angles subtended by the same chords ED and DC gives ∠DBC = ∠DEC = 25°.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords ED = DC subtend equal angles at the circumference (angles at B): B̂₃ = B̂₂ = 25°.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords ED and DC subtend equal angles at the circumference (at B), so B3 = B2 = 22 degrees.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords ED and DC subtend equal angles at the circumference (at B): B̂₃ = B̂₂ = 22°",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords ED and DC subtend equal angles at the circumference (at B): angle EBD = angle DBC, and B2 = 19 degrees.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords ED and DC subtend equal angles at the circumference.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords PN and NM subtend equal angles at the circumference.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords TS = SR subtend equal angles at the circumference (angles at Q subtended by TS and SR are equal), so Q3 = Q2 = 25",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords TS and SR subtend equal angles at the circumference.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference (ED = DC, so angle CBD = angle EBD)",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference (TS = SR, so angle TQS = angle SQR)",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference: ED = DC, so B̂₃ = B̂₂ = 19°.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference: PN = NM, so L3 = L2 = 37",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference: chord PN = chord NM, so ∠PLN = ∠NLM.",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "[Sum of the angles of a triangle]; [Angles opposite equal sides are equal]; [Angles subtended by the same chord are equal]",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "equal chords subtend equal angles",
+  "expected": "equal_chords_equal_angles",
+  "ok": true,
+  "named": "equal_chords_equal_angles"
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "equal chords subtend equal angles (at the circumference)",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "equal chords subtend equal angles at the circumference",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "equal chords subtend equal angles at the circumference (same segment)",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 1,
+  "reason": "equal chords subtend equal angles on the circle",
+  "expected": "equal_chords_equal_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Angle sum of a triangle; exterior angle of a cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Angle sum of triangle LPN gives ∠LNP = 180° − 37° − 89° = 54°; ∠LKP = ∠LNP as angles subtended by chord LP from the same segment.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Angles in a triangle; exterior angle of a cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Angles in triangle LPN sum to 180°, and the exterior angle of a cyclic quadrilateral equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Angles in triangle QTS sum to 180°; the exterior angle of cyclic quadrilateral PQST equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Angles of triangle QST sum to 180°; the exterior angle of a cyclic quadrilateral equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Angles subtended by the same chord QS on the same side of it are equal: P2 = T2 = 50 (angle in the same segment)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Exterior angle of a cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": true,
+  "named": "ext_angle_cyclic_quad"
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle (angle BDE = 74, from the angle sum of triangle BDE: 180 - 25 - 81)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: K2 = N1 (= LNP); in triangle PLN, LNP = 180 - 37 - 91 = 52",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: Â₂ = B̂D E = 180° − 22° − 40° = 118° (angles of triangle BED; ABDE cyclic)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Exterior angle theorem and the inscribed-angle theorem.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In triangle BDE, angle BDE = 180 - 22 - 50 = 108 degrees (angle sum of triangle). ABDE is a cyclic quadrilateral, so opposite angles A2 and BDE are supplementary: A2 = 180 - 108 = 72 degrees.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In triangle BDE, angle BDE = 180° − 114° − 19° = 47°; the exterior angle of cyclic quadrilateral ABDE equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In triangle BDE, angle BDE = 180° − 22° − 50° = 108°. The exterior angle of cyclic quadrilateral ABDE equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In triangle BDE, ∠BDE = 74°. Angles subtended by chord BE are equal, so ∠BAE = 74°; ∠FAE and ∠BAE form a linear pair.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In triangle QST, angle QST = 180 - 25 - 50 = 105; exterior angle of cyclic quadrilateral QSTP equals the interior opposite angle at S (angle P2 = angle QST)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In ΔBDE, angle BDE = 180 - 19 - 114 = 47 degrees; opposite angles of cyclic quadrilateral ABDE are supplementary, so A2 = 180 - 47 = 133 degrees.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In ΔBED, D̂ = 180° − 25° − 81° = 74° (angle sum of a triangle). Opposite angles of cyclic quadrilateral ABDE are supplementary: Â₂ + D̂ = 180°, so Â₂ = 106°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "In ΔBED, D̂₁ = 180° − 19° − 114° = 47° (angle sum of a triangle). The exterior angle Â₂ of cyclic quadrilateral ABED equals the interior opposite angle at D, so Â₂ = D̂₁ = 47°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Sum of angles in a triangle; angles in the same segment are equal",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Sum of angles in a triangle; exterior angle of a cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Sum of angles in a triangle; exterior angle of a cyclic quadrilateral equals the opposite interior angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "Sum of the angles of a triangle; exterior angle of a cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "The angles of triangle BDE sum to 180°, giving D1 = 74°; the exterior angle of cyclic quadrilateral BAED equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "The angles of triangle LPN sum to 180 degrees, and the exterior angle of cyclic quadrilateral KLNP equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "The exterior angle of cyclic quadrilateral ABDE equals its opposite interior angle; in triangle BDE, angle D1 = 180 - 22 - 50 = 108 degrees.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "[Exterior angle of a cyclic quadrilateral is equal to the opposite interior angle]",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "angle at the circumference; angles on a straight line (with opposite angle subtended by arc BCDE)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "angles subtended by the same chord (LP) in the same segment are equal; angles of a triangle sum to 180°",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "exterior angle of a cyclic quadrilateral equals the interior opposite angle (angle QST = 180 - 25 - 50 = 105, angles in a triangle)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary (ABDE cyclic); angle sum of triangle BED",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary (ABDE), with angle sum of triangle BED",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary (ABDE; angle BDE = 108° from the angle sum of triangle BDE)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_equal_chords",
+  "step": 2,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary (exterior angle of cyclic quadrilateral)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "(Sum of angles of a triangle)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Angles in a triangle add up to 180°; also, B = 2A₁.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Angles in triangle DEF sum to 180°; use D₁ = ½E and F₁ = 83°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Angles on a straight line; opposite angles of a cyclic quadrilateral are supplementary; angles of a triangle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Assuming M1 = ∠PMN: the exterior angle of a cyclic quadrilateral equals its opposite interior angle, so K1 + K2 = M1; hence K1 = 110° − 87° = 23°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": true,
+  "named": "ext_angle_cyclic_quad"
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral equals opposite interior angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: C1 = A1 + A2, so A1 = 85 - 15 = 70",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: F1 = EDG = D1 + D2, so D1 = 83 - 53 = 30",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: F1 = angle GFH = angle EDG = D1 + D2, so 83 = D1 + 53, giving D1 = 30.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: K1 + K2 = M1 = 110°, so K1 = 110° − 87° = 23°",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: X = Y1 = 85°, and X = 2W1, so W1 = 85/2 = 42.5°",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the opposite interior angle; angle addition",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a cyclic quadrilateral is equal to the opposite interior angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a triangle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a triangle equals the sum of the interior opposite angles: M1 = K1 + L = K1 + 2K1 = 3K1, so K1 = 110/3 degrees",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a triangle equals the sum of the two interior opposite angles (exterior angle at Y of triangle WXY: Ŷ₁ = X̂ + Ŵ₁, with X̂ = 2Ŵ₁, so 3Ŵ₁ = 85°)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Exterior angle of a triangle equals the sum of the two interior opposite angles: M1 = K1 + L, with L = 2K1, so 120 = 3K1 and K1 = 40.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (ABC + ADC = 180°), with ADC = 80° from the angle sum of triangle ACD; so B = 100° and A1 = (1/2)B = 50°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary: exterior angle at M is 120°, so interior angle LMN = 60°, hence angle LKN = 180° - 60° = 120° = K1 + K2, and K1 = 120° - 90° = 30°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "Sum of angles in a triangle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "The exterior angle of a cyclic quadrilateral equals its opposite interior angle.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "The exterior angle of a cyclic quadrilateral equals its opposite interior angle; hence Ŷ₁ = Ŵ₁ + Ŵ₂.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "The exterior angle of a cyclic quadrilateral equals the opposite interior angle; angles at D add to 83°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "The exterior angle of a cyclic quadrilateral equals the opposite interior angle; hence K̂₁ + 87° = 110°.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "The exterior angle of a triangle equals the sum of the two opposite interior angles.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "[Sum of angles in a triangle]; [Opposite angles of a cyclic quadrilateral are supplementary]; [Given]",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "angles of a triangle add up to 180 degrees",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "angles of a triangle add up to 180°",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "exterior angle of a cyclic quadrilateral (equal to interior opposite angle)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "exterior angle of cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_half_angle",
+  "step": 0,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary (with angle sum of triangle)",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral KLMN are supplementary (L M̂N + N K̂L = 180°, with N K̂L = 62°)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral KLMN are supplementary: x + NKL = 180°, so x = 180° - 74° = 106°.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral WXYZ are supplementary: x = 180 - 62 = 118 (Z-W-X = 62°).",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (ABCD is cyclic): x + 56 = 180",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (N\\hat{K}L + L\\hat{M}N = 180°)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (WXYZ is cyclic; ZWX + XYZ = 180°).",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (XYZW is cyclic, so x + 62° = 180°)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (ZWX + XYZ = 180°)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary (x + 74 = 180)",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary: x = 180 - 56 = 124",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of a cyclic quadrilateral are supplementary; angles subtended by the same chord in the same segment are equal.",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "Opposite angles of cyclic quadrilateral are supplementary",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "[Opposite angles of cyclic quadrilateral are supplementary]",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 0,
+  "reason": "opposite angles of cyclic quadrilateral are supplementary",
+  "expected": "opp_angles_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line (BCE): y = 180 - x = 56; equivalently, the exterior angle of a cyclic quadrilateral equals the interior opposite angle DAB",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line (XYV is a straight line), or exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line (XYV): y = 180 - x = 62; equivalently, the exterior angle of a cyclic quadrilateral equals the interior opposite angle at W (62°).",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line LMT are supplementary (y = 180° − x = 62°); equivalently, the exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line add up to 180° (XYV is a straight line), so y = 180° − x; equivalently exterior angle of cyclic quadrilateral equals interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line add up to 180° (x + y = 180), so y = 74",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line are supplementary (BCE is a straight line): y = 180 - x = 56; equivalently the exterior angle of a cyclic quadrilateral equals the interior opposite angle DAB",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line are supplementary (L\\hat{M}N + N\\hat{M}T = 180°); equivalently, the exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Angles on a straight line are supplementary.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle (ZYV = ZWX = 59°); equivalently, angles on a straight line: y = 180° − x.",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: NMT = NKL = 74° (equivalently y = 180° - x, straight line).",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "Exterior angle of cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "[Exterior angle of cyclic quadrilateral equals opposite interior angle]",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "angles on a straight line add up to 180°",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "exterior angle of a cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": true,
+  "named": "ext_angle_cyclic_quad"
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "exterior angle of a cyclic quadrilateral equals interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "exterior angle of a cyclic quadrilateral equals the interior opposite angle",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_opposite_angles",
+  "step": 1,
+  "reason": "exterior angle of cyclic quadrilateral",
+  "expected": "ext_angle_cyclic_quad",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "(Sum of angles in a triangle); (Angles in the same segment)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angle sum of triangle LRM gives M = 180 - 90 - 39 = 51; angles subtended by the same chord LN in the same segment (angles in the same segment) are equal, so LWN = LMN = 51",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles in a right-angled triangle sum to 180°; angles subtended by the same chord in the same segment are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles in a triangle sum to 180° (triangle WRN: ∠WRN = 90° since LW ⊥ NM, ∠RNW = ∠WLM = 21° angles subtended by chord WM in the same segment)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles in a triangle sum to 180°; angles in the same segment subtended by chord BD are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles in right-angled triangle BCF; angles in the same segment subtended by chord BD",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles in the same segment",
+  "expected": "same_segment",
+  "ok": true,
+  "named": "same_segment"
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles in triangle LRM sum to 180°; angles subtended by the same chord LN are equal (same segment theorem).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles of a right-angled triangle; angles subtended by the same chord are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles subtended by chord HF in the same segment are equal; EH ⟂ GF; angles in a triangle sum to 180°; H, K and E are collinear.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles subtended by the same chord BD in the same segment are equal (B\\hat{E}D = B\\hat{C}D = 63°, where B\\hat{C}D = 180° - 90° - 27° from triangle BFC)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles subtended by the same chord EG on the same side of the chord are equal (angles in the same segment): E-hat-H-G = E-hat-F-G, and E-hat-F-G = 63 from triangle KEF (angle sum: 180 - 90 - 27).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles subtended by the same chord LN from the same segment are equal (∠s in the same segment): ∠LŴN = ∠LMN = 51°, where ∠LMN = 180° − 90° − 39° = 51° from right-angled triangle LRM.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles subtended by the same chord LN on the same side of it are equal (angles in the same segment): LŴN = LM̂N = M̂ = N̂1 = 69°, where N̂1 = 180° − 90° − 21° = 69° from the right-angled triangle LRN.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Angles subtended by the same chord WM in the same segment are equal; angles in triangle WNR sum to 180°.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Assuming L₂ = ∠WLM and N₁ = ∠MNW: angles subtended by the same chord WM are equal, so N₁ = L₂ = 21°. Given M = N₁, M = 21°. In right triangle WRN, ∠WRN = 90°, so ∠RWN = 180° − 90° − 21° = 69°. Since L, W and R are collinear, ∠LWN = ∠RWN.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "In right triangle EKF (EH ⊥ GF at K), F-hat = 180 - 90 - 27 = 63 degrees. Angles EHG and EFG are inscribed angles subtending the same chord EG from the same side of the circle, so they are equal (angles in the same segment).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "In right triangle LMR, ∠LMR = 180° − 90° − 39° = 51°. Since ∠LMN and ∠LWN subtend chord LN in the same segment, they are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "In triangle BFC, BF ⊥ DC gives angle BFC = 90°, and angle EBC = 27°, so angle C = angle BCD = 63°. Angles subtended by chord BD in the same segment are equal, so angle BED = angle BCD = 63°.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "In triangle QVR, angle QVR = 90 (QT perpendicular to SR) and angle VQR = 24, so angle QRS = 66. Angles subtended by chord QS from the same segment are equal, so angle QTS = angle QRS = 66 (angles in the same segment).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "In triangle QVR, angle QVR = 90° (QT ⊥ SR) and angle RQT = 24°, so angle QRS = 66°. Angles subtended by chord QS at the circumference (in the same segment) are equal: angle QTS = angle QRS = 66°.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Perpendicular lines; sum of angles in a triangle; given",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Perpendicular lines; sum of angles of a triangle; angles in the same segment",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "QT ⟂ SR, so in right-angled triangle QVR, ∠QRV = 90° − 24° = 66°. Since R,V,S are collinear, ∠QRS = 66°. Opposite angles of cyclic quadrilateral QRST are supplementary, so ∠QTS = 180° − 66° = 114°. The text does not define Q̂₂, so this value depends on that intended interpretation.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "Sum of angles of a triangle; Angles in the same segment",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "The text does not define which angles are labelled E2 and G1.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "[Angles in the same segment are equal]; [Given]; [Angles in the same segment are equal]",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "[Sum of angles in a triangle]; [Angles in the same segment are equal]",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "[Sum of angles in a triangle]; [Opposite angles of a cyclic quadrilateral are supplementary]",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles in the same segment",
+  "expected": "same_segment",
+  "ok": true,
+  "named": "same_segment"
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles in the same segment (equal angles subtended by chord EG)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles in the same segment (equal angles subtended by chord LN; with ∠LRM = 90° and angle sum of triangle LRM giving M = 69°)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles of a triangle sum to 180°",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles subtended by the same chord (BD) in the same segment are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles subtended by the same chord (QS) are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles subtended by the same chord (equal angles in the same segment)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "cyclic_quad_perpendicular_chord",
+  "step": 0,
+  "reason": "angles subtended by the same chord (in the same segment) are equal",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Angle at centre is twice angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Angle at centre is twice the angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Angle at centre is twice the angle at the circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Angle at centre is twice the angle at the circumference subtended by the same arc",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Angle at the centre is twice the angle at the circumference",
+  "expected": "centre_double_circumference",
+  "ok": true,
+  "named": "centre_double_circumference"
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Angle at the centre theorem: the angle at the centre subtended by arc LF is twice the angle at the circumference (angle LPF = 33°), so O2 = 2 × 33° = 66°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Assuming O₂ = ∠FOL: OP = OL, so ∠POL = 180° − 2(33°) = 114° (base angles of an isosceles triangle); ∠FOL and ∠POL are supplementary because P, O, F are collinear.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Assuming O₂ = ∠RON: OK = OR (radii), so the base angles of △KOR are equal. Hence ∠KOR = 180° − 23° − 23° = 134°. Since K, O and N are collinear, ∠RON = 180° − 134° = 46°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Base angles of an isosceles triangle are equal; Sum of angles of a triangle",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Base angles of an isosceles triangle; sum of angles in a triangle; angles on a straight line",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Base angles of isosceles triangle KOR are equal; angles on a straight line are supplementary.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Exterior angle of triangle EHO equals the sum of the interior opposite angles (OE = OH radii, so base angles Ê = Ĥ₁ = 23°; 23° + 23° = 46°)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Exterior angle of triangle OEH equals the sum of the interior opposite angles: OE = OH (radii) so base angles are 23 each, giving 23 + 23 = 46",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Exterior angle of triangle ORK equals the sum of the interior opposite angles: OK = OR (radii) so angle ORK = angle OKR = 29 degrees, giving O2 = 29 + 29 = 58 degrees",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "OE = OH (radii) so triangle EOH is isosceles with base angles E = H = 22 degrees; angles of a triangle sum to 180 degrees, so O2 = 180 - 22 - 22 = 136 degrees",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "OE = OH (radii), so triangle EOH is isosceles and angle EHO = angle HEO = 22°. Hence angle EOH = 136°. Since E, O and G are collinear, angle EOH and O2 are supplementary, so O2 = 44°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "OK = OR (radii) so triangle KOR is isosceles with angle ORK = angle OKR = 23 degrees; angles of a triangle sum to 180, so O2 = 180 - 23 - 23 = 134 degrees.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "OK = OR (radii), so triangle KOR is isosceles with base angles ORK = OKR = 29°; angle sum of triangle KOR gives O2 = 180 - 29 - 29 = 122°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "OP = OL (radii), so the base angles of isosceles triangle POL are equal. The angles of a triangle sum to 180°, and P, O, F are collinear (straight angle).",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same arc GH.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same arc.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord GH.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord RN.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "The text does not specify which angle at O is labelled O₂. Since ∠HEG = 23°, the central angle ∠HOG subtending the same chord HG is twice the inscribed angle: 46°. The adjacent angle ∠EOH is supplementary, so is 134°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Triangle KOR is isosceles (OK = OR radii), so angle ORK = angle OKR = 23°, hence angle KOR = 134°; KON is a straight line (KN diameter), so angle O2 = 180° − 134° = 46° (equivalently, angle at centre = 2 × angle at circumference: 2 × 23°).",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Triangle OEH is isosceles (OE = OH, radii), so angle OHE = angle E = 22 degrees; exterior angle O1 = 22 + 22 = 136 degrees; angles on a straight line EOG: O2 = 180 - 136 = 44 degrees",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "Triangle POL is isosceles (OP = OL, radii) so OPL = OLP = 33 degrees; angles of a triangle sum to 180 degrees, so O2 = 180 - 33 - 33 = 114 degrees.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "[Angle at centre = 2 x angle at circumference]",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "[Angle at centre is twice the angle at the circumference]",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "angle at centre = 2 × angle at circumference (subtended by the same arc HG)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "angle at centre equals twice angle at circumference (subtended by the same arc HG)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "angle at centre theorem (angle at centre is twice the angle at the circumference)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "angle at the centre is twice the angle at the circumference",
+  "expected": "centre_double_circumference",
+  "ok": true,
+  "named": "centre_double_circumference"
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "angle at the centre is twice the angle at the circumference (subtended by the same arc LF)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "angles on a straight line",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "angles on a straight line (∠ at centre = 2 × ∠ at circumference)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "base angles of isosceles triangle equal (radii); angles of a triangle sum to 180°",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "exterior angle of a triangle equals sum of interior opposite angles (equal angles opposite equal radii)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 0,
+  "reason": "isosceles triangle (OK = OR, radii) with base angles equal, and angles of a triangle sum to 180°",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "A radius is perpendicular to the tangent at the point of contact, so ∠SNO = 90°. By the angle sum of △SNO, ∠S = 180° − 90° − 46° = 44°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "A radius is perpendicular to the tangent at the point of contact; angles in triangle SNO sum to 180°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "A tangent is perpendicular to the radius at the point of contact, so OF ⟂ MF. The angles of triangle MOF sum to 180°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "A tangent is perpendicular to the radius at the point of contact; angles in a triangle add up to 180°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Angle FOM = 180 - 114 = 66 degrees (straight line PF); tangent is perpendicular to radius so angle MFO = 90 degrees; angles of triangle MFO sum to 180 degrees, so M = 180 - 90 - 66 = 24 degrees.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Angle HOG = 180 - 136 = 44 degrees (straight angle on diameter EG); tangent JG is perpendicular to radius OG so angle JGO = 90 degrees; angles of triangle JGO sum to 180 degrees, so J = 180 - 90 - 44 = 46 degrees",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Angles on a straight line; Tangent perpendicular to radius; Sum of angles of a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "KON is a straight line so angle RON = 180 - 134 = 46 degrees; the tangent is perpendicular to the radius so angle ONS = 90 degrees; angles of triangle SON sum to 180, so S = 180 - 90 - 46 = 44 degrees.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "OG is perpendicular to the tangent JG, so ∠JGO = 90°. Since J, O and H are collinear, ∠JOG = ∠HOG = 46°. Therefore, in triangle JOG, ∠J = 180° − 90° − 46° = 44°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "OG is perpendicular to the tangent JG; angles in triangle JOG add up to 180°, and J, O, H are collinear.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Radius perpendicular to tangent; sum of angles of a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Radius ⟂ tangent at point of contact; sum of angles of a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent is perpendicular to radius (angle OGJ = 90), and angles of a triangle sum to 180 in triangle OGJ: 180 - 90 - 46 = 44",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent is perpendicular to radius; angle sum of a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent is perpendicular to the radius at the point of contact; sum of angles in a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent perpendicular to radius (OFM = 90°), and angle sum of triangle OFM: M = 180° − 90° − 66°, where FOM = O2 = 66° because M, L, O are collinear.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent perpendicular to radius (Ĝ = 90°), and angle sum of triangle JGO: 180° − 90° − 46° = 44°",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent perpendicular to radius at point of contact; sum of angles of a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent perpendicular to radius gives angle SNO = 90 degrees; angle sum of triangle SNO: S = 180 - 90 - 58 = 32 degrees (angle NOS = O2 = 58 degrees)",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent perpendicular to radius, so angle OGJ = 90 degrees; O, H, J collinear so angle GOJ = 44 degrees; angle sum of triangle OGJ: J = 180 - 90 - 44 = 46 degrees",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent perpendicular to radius; sum of angles in a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent ⊥ radius at N gives angle ONS = 90°; in triangle ONS, angle O = angle O2 = 46° (R lies on OS); angle sum of triangle: S = 180° − 90° − 46° = 44°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "Tangent ⟂ radius gives ONS = 90°; NOS = NOR = 180 - 122 = 58° (straight line KON); angle sum of triangle ONS gives S = 180 - 90 - 58 = 32°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "The radius OF is perpendicular to the tangent MF at F, so ∠MFO = 90°; angles in triangle MOF sum to 180°, giving ∠M = 180° − 90° − 66° = 24°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "The radius OG is perpendicular to tangent JG, so angle OGJ = 90°. Since J, O and H are collinear, angle JOG = O2 = 44°. The angles of triangle JOG sum to 180°, so J = 46°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "The radius is perpendicular to the tangent at the point of contact; S, O and R are collinear, so ∠SON = O₂; angles in a triangle sum to 180°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "The radius is perpendicular to the tangent at the point of contact; angles in a triangle sum to 180°.",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "[Radius perpendicular to tangent; sum of angles of a triangle]",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "[Radius perpendicular to tangent]; [Sum of angles of a triangle]",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent perpendicular to radius (tangent ⊥ radius), and angles of a triangle sum to 180°",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent perpendicular to radius, and angle sum of triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent perpendicular to radius; angle sum of triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent perpendicular to radius; angles of a triangle add up to 180 degrees",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent perpendicular to radius; angles of a triangle add up to 180°",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent perpendicular to radius; angles of a triangle sum to 180°",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent perpendicular to radius; sum of angles of a triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "diameter_tangent_angles",
+  "step": 1,
+  "reason": "tangent ⊥ radius; angle sum of triangle",
+  "expected": "tan_perp_radius",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "AA",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "AA similarity: triangles TXW and TRU are similar because XW is parallel to RU; use TX/TR = 3/7, then WU = TU - TW.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "BPT",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Basic Proportionality Theorem",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Basic proportionality theorem",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Basic proportionality theorem; corresponding sides of similar triangles.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Intercept theorem (line parallel to one side of a triangle divides the other sides proportionally)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "KJ ∥ DG in triangle FDG (HJ ∥ DG), so by the theorem of the line parallel to one side (proportionality), FK/KD = FJ/JG; hence JG/FJ = KD/FK = 2/3.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Line GF ∥ AD (EF ∥ AD) in triangle CAD, so CG/GA = CF/FD (line parallel to one side of a triangle divides the other sides proportionally). Since CG/GA = 3, CF/FD = 3, so FD/CF = 1/3.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Line HJ ∥ GD in triangle FGD (K on FD, J on FG), so by the intercept theorem FJ/JG = FK/KD = 3/2, giving JG/FJ = 2/3.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Line UV parallel to side SP of triangle RSP (TU ∥ PS), so by the proportionality theorem (intercept theorem) RU/US = RV/VP = 2/1, hence US/RU = 1/2",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Line XW is parallel to RU in triangle TRU, so by the proportionality theorem (intercept theorem) TX/XR = TW/WU, giving WU/TW = XR/TX = 2/3.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Line XW parallel to side RU in triangle TRU, so the line divides the sides proportionally: TX/TR = TW/TU (line parallel to one side of a triangle). With TX/TR = 3/5, TW/TU = 3/5, so WU/TW = 2/3.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Line parallel to one side of a triangle divides the other sides proportionally (GF || AD in triangle CAD), so CG/CA = CF/CD; CD = 4/3 CF, hence FD = 1/3 CF.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Line parallel to one side of a triangle divides the other sides proportionally (in triangle CAD, GF || AD)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Menelaus' theorem; Similar triangles",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Menelaus’ theorem and similarity of triangles QPS and QUT.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Proportion theorem (line parallel to one side of a triangle divides the other two sides proportionally)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Proportion theorem (line parallel to one side of a triangle)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Proportionality theorem (a line parallel to one side of a triangle divides the other two sides proportionally): WX ∥ RU in triangle TRU, so TW/TU = TX/TR = 3/7, giving WU/TW = 4/3.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Proportionality theorem (line parallel to one side of a triangle divides the other sides proportionally)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Proportionality theorem (line parallel to one side of a triangle divides the other two sides proportionally)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Proportionality theorem (line parallel to one side of a triangle)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Similar triangles",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": "similar_triangles"
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Similar triangles (RU ∥ VW)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Similar triangles CDA and CFG (AD ∥ FG); segment addition on BC.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Similarity of ΔRUV and ΔRSP (AA).",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Since FG ∥ AD, △CFG ~ △CDA; therefore CF/CD = CG/CA = 3/4, and FD = CD − CF.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Since XW ∥ RU, ΔTXW ~ ΔTRU by AA similarity; therefore TW/TU = TX/TR = 3/5.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Theorem of Intercepts (line parallel to RU through X on TR, meeting TU at W): TW/WU = TX/XR = 3/4, so WU/TW = 4/3",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Theorem of intercepts (Thales' theorem)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Theorem of the intercept (Thales): VU || PS in triangle RPS, so RU/US = RV/VP = 2/1",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "Theorem of the line parallel to one side of a triangle (proportionality theorem)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "ΔFJK ~ ΔFGD (DG ∥ JK), so corresponding sides are proportional.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 0,
+  "reason": "△TXW ∼ △TRU (AA), so TW/TU = TX/TR = 3/7; by segment addition, WU = TU − TW.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "AA",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "AA similarity: triangles SVW and SRU are similar because VW is parallel to RU; SW/SU = 3/2, so SV/SR = 3/2 and VR = SV - SR.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "AD ∥ EF in triangle BEF, so BA/BE = BD/BF (line parallel to one side of a triangle, proportionality theorem). With BD = 2 and BF = 3 this gives BA/BE = 2/3, so EA = BA/2 and BA/EA = 2.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "BPT",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Basic proportionality theorem",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Corresponding sides of similar triangles; HD = EH - ED.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "DG ∥ HJ in triangle EHJ, so by the intercept theorem (line parallel to one side of a triangle) ED/EH = EG/EJ = 3/5, hence HD = 2ED/3 and ED/HD = 3/2.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "DG ∥ HJ in triangle EHJ, so by the proportionality theorem ED/EH = EG/EJ = 3/5 (with EG = 3, EJ = 5 when FJ = 3); thus HD = 2 parts and ED = 3 parts, giving ED/HD = 3/2.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Line RU parallel to side VW in triangle SVW, so SR/SV = SU/SW (line parallel to one side of a triangle, proportion theorem). With SU/SW = 3/8, SR/SV = 3/8, so SR/VR = 3/5.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Line parallel to one side of a triangle (AD || EF in triangle BEF) gives BA/BE = BD/BF = 2/3, so BE = 3/2 BA and EA = 1/2 BA.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Line parallel to one side of a triangle divides the other sides proportionally (in triangle BEF, AD || EF)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Menelaus theorem",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Menelaus' theorem",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Menelaus' theorem in triangle SRT with transversal VXW: (SV/VR)(RX/XT)(TW/WS) = 1, so SV/VR = 3, hence SR = 2VR and SR/VR = 2.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Menelaus' theorem in triangle SRT; VS = VR + RS",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Menelaus' theorem in triangle STR with transversal VWX: (SW/WT)(TX/XR)(RV/VS) = 1, so RV/VS = 2/5; with SV = SR + RV this gives SR/VR = 3/2.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Menelaus’ theorem in △ABC gives (BE/EA)(AG/GC)(CF/FB) = 1. Then BE/EA = 3, and BE = BA + EA.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Menelaus’ theorem; QT = QP + TP because T lies on QP produced.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "PS ∥ TU in triangle QTU, so by the proportionality theorem QP/PT = QS/SU; with RU = 2k, UQ = 3k, US = k we get QS = 2k, SU = k, so QP/TP = 2",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Proportion theorem (line parallel to one side of a triangle divides the other two sides proportionally)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Proportionality theorem (line parallel to one side of a triangle divides the other sides proportionally)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Proportionality theorem (line parallel to one side of a triangle divides the other two sides proportionally)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Proportionality theorem (line parallel to one side of a triangle)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Similar triangles BDA and BFE (AD ∥ EF); segment addition on BE.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Similarity of ΔQTU and ΔQPS (AA), followed by segment addition since T lies beyond Q.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Theorem of Intercepts in △SVW (RU ∥ VW): SR/RV = SU/UW = (8/3)/(4/3) = 2",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Theorem of Menelaus",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Theorem of intercepts (Thales' theorem)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Theorem of the intercept (Thales): PS || TU in triangle QTU, so QP/PT = QS/SU = 2/1",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "Theorem of the line parallel to one side of a triangle (proportionality theorem)",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "ΔEDG ~ ΔEHJ (DG ∥ HJ), so corresponding sides are proportional; also HD = EH - ED.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "ΔSRU ~ ΔSVW by AA similarity; with V beyond R, VR = SV − SR.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallel_lines_ratio_area",
+  "step": 1,
+  "reason": "△SVW ∼ △SRU (AA), so SV/SR = SW/SU = 3/2; by segment addition, SV = VR + SR.",
+  "expected": "prop_theorem",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles",
+  "expected": "alternate_angles",
+  "ok": true,
+  "named": "alternate_angles"
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal (AB || DC, transversal AC): BAC = DCA",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal (EF || HG, opposite sides of a parallelogram; EG is the transversal)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal (PQ || SR, opposite sides of a parallelogram; PR is the transversal)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal (PQ ∥ SR, opposite sides of a parallelogram are parallel; transversal PR)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal (WX || ZY, opposite sides of a parallelogram; WY is a transversal)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal (WX || ZY, opposite sides of a parallelogram; WY is the transversal)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal, since TU || WV (opposite sides of a parallelogram) and TV is a transversal; so UTV = TVW = 30 degrees.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate angles are equal: AB ∥ DC (opposite sides of parallelogram ABCD are parallel), with transversal AC, so B\\hat{A}C = A\\hat{C}D = D\\hat{C}A = 38°.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal (AB ∥ DC).",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal (EF || HG, opposite sides of a parallelogram; transversal EG)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal (EF ∥ HG).",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal (TU || VW, opposite sides of a parallelogram; transversal TV)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal since WX ∥ YZ.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal, since AB ∥ DC.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal, since EF ∥ HG.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal, since PQ ∥ RS.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal, since PQ ∥ SR and PR is a transversal.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal, since TU is parallel to WV and TV is a transversal.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal, since TU ∥ VW.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "Alternate interior angles are equal, since WX ∥ YZ.",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles (AB || DC)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles (AB ∥ DC)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles (EF || HG)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles (EF ∥ HG)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles (PQ || SR)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles (TU || VW)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles (WX || ZY)",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_alternate",
+  "step": 0,
+  "reason": "alternate angles, TU || VW",
+  "expected": "alternate_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles in a parallelogram are supplementary.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles of a parallelogram are supplementary",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles of a parallelogram are supplementary (co-interior angles, TW || UV with transversal TU): Û = 180 - 62 = 118",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles of a parallelogram are supplementary (co-interior angles, TW || UV): angle T + angle U = 180 degrees",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles of a parallelogram are supplementary (co-interior angles, WX || ZY): angle X + angle W = 180 degrees, so angle X = 180 - 105 = 75 degrees.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles of a parallelogram are supplementary (co-interior angles, WZ || XY)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles of a parallelogram are supplementary (co-interior angles, WZ || XY): X = 180 - 34 = 146 degrees",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent angles of a parallelogram are supplementary.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Adjacent interior angles of a parallelogram are supplementary.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Co-interior angles are supplementary",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Co-interior angles are supplementary (DG ∥ EF, transversal DE); i.e. consecutive angles of a parallelogram are supplementary: 180° − 76° = 104°",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Co-interior angles are supplementary (TW || UV, transversal TU); adjacent angles of a parallelogram are supplementary",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Co-interior angles are supplementary (TW ∥ UV, with TU as transversal), so x = 180° − 62° = 118°.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Co-interior angles are supplementary (WZ || XY), so X = 180 - W = 180 - 34 = 146",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Co-interior angles are supplementary (XY ∥ WZ, so ∠X + ∠W = 180°; consecutive angles of a parallelogram are supplementary)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Co-interior angles are supplementary (adjacent angles of a parallelogram are supplementary, since DG || EF): angle D + angle E = 180 degrees.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Consecutive angles of a parallelogram are supplementary",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Consecutive interior angles of a parallelogram are supplementary.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "Opposite angles of a parallelogram are equal.",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "[Adjacent angles of a parallelogram are supplementary]",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "[Opposite angles of a parallelogram are equal]",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles (TW ∥ UV); adjacent angles of a parallelogram are supplementary",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles are supplementary",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles supplementary (WZ || XY)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles, DG || EF (adjacent angles of a parallelogram are supplementary)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles, DG || EF (co-interior angles supplementary)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles, TW || UV",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles, TW || UV (adjacent angles of a parallelogram are supplementary)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles, TW ∥ UV (supplementary)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_cointerior",
+  "step": 0,
+  "reason": "co-interior angles, WZ || XY (supplementary)",
+  "expected": "cointerior_angles",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "(Opposite angles of a parallelogram are equal)",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "Opposite angles of a parallelogram are equal",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "Opposite angles of a parallelogram are equal (D and F are opposite vertices in parallelogram DEFG).",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "Opposite angles of a parallelogram are equal (T and V are opposite vertices)",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "Opposite angles of a parallelogram are equal (W and Y are opposite vertices)",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "Opposite angles of a parallelogram are equal (angle F = angle D)",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "Opposite angles of a parallelogram are equal.",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "[Opposite angles of a parallelogram are equal]",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "parallelogram_opposite",
+  "step": 0,
+  "reason": "opposite angles of a parallelogram are equal",
+  "expected": "opp_angles_parallelogram",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "(Angle in a semicircle); (sum of angles in a triangle)",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semi-circle; Sum of angles of a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semi-circle; sum of angles in a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle",
+  "expected": "angle_in_semicircle",
+  "ok": true,
+  "named": "angle_in_semicircle"
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle (DE is a diameter) gives angle DCE = 90°; angles of triangle DCE sum to 180°, so E = 90° - y.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle (FG is a diameter) gives angle FEG = 90°, and the angles of triangle FEG sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle (angle E = 90°) and angles of a triangle sum to 180°",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle gives E = 90 degrees (FG is a diameter), and the angle sum of triangle FEG gives F1 = 180 - 90 - x.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle is 90°; angles in a triangle sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle is 90°; angles in triangle FEG sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle is 90°; angles of a triangle sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle: angle A = 90 degrees (BD is a diameter), and the angle sum of triangle ABD gives D = 180 - 90 - y.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle: angle FEG = 90°, so in triangle FEG the remaining angle F1 = 180° - 90° - x = 90° - x.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle; angles of a triangle sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle; sum of angles in a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angle in a semicircle; sum of angles of a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Angles of a triangle sum to 180 degrees: in triangle LKM, angle K = 90 degrees (angle in a semicircle, LM is a diameter) and angle L = x, so M = 90 - x.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "LM is a diameter, so angle LKM = 90 (angle in a semicircle); angles of triangle LKM add to 180, so M = 180 - 90 - x.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "The angle at the centre is twice the angle at the circumference: ∠E = ½∠COD, where ∠COD = 180° − 2y because triangle OCD is isosceles (OC = OD, radii) with base angles y.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "The angle in a semicircle is 90°, and the angles in triangle EFG sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "The angle in a semicircle is 90°, and the angles of triangle LKM sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "The angle in a semicircle is a right angle; angles in a triangle sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "The angle subtended by diameter BD is 90°, so the angles in triangle ABD sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "The angle subtended by diameter DE is 90°, so the angles in triangle DCE sum to 180°.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "Triangle AOB is isosceles (OA = OB, radii) so angle AOB = 180 - 2y; the angle at the centre is twice the angle at the circumference subtended by the same arc AB, so angle D = (180 - 2y)/2 = 90 - y.",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle (FEG = 90°) and sum of angles of a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle (FG is a diameter, so angle FEG = 90°) and angles of a triangle sum to 180°",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle (∠ in semi-circle) and angle sum of a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle and angle sum of a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle and angles of a triangle add up to 180 degrees",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle; angles of a triangle",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle; angles of a triangle add up to 180 degrees",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 0,
+  "reason": "angle in a semicircle; angles of a triangle sum to 180",
+  "expected": "angle_in_semicircle",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "(Perpendicular from centre to chord bisects chord); (RHS)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "A diameter perpendicular to a chord bisects the chord, giving ∠FGK = x; also, the angle in a semicircle is 90°.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "A diameter perpendicular to a chord bisects the chord, so reflection across LM gives ∠MLQ = ∠KLM.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "A perpendicular from the centre to a chord bisects the chord; the median to the base of an isosceles triangle bisects the vertex angle.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "A perpendicular from the centre to a chord bisects the chord; the perpendicular bisector of the base of an isosceles triangle bisects the vertex angle.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "A perpendicular from the centre to a chord bisects the chord; the right triangles FHE and FHK are congruent by RHS, so corresponding angles are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "A perpendicular from the centre to a chord bisects the chord; triangles FHE and FHK are congruent, so corresponding angles F1 and F2 are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "Angles in a right-angled triangle; angles in the same segment",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "Angles in the same segment; Sum of angles of a triangle",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "BD bisects chord AS; right triangles ABK and SBK are congruent, so their angles at B are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "BD is a diameter perpendicular to chord AS, so it bisects the chord and arc AD = arc SD; equal chords AD = SD subtend equal angles at the circumference, so B2 = B1 = y.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "BD is a diameter perpendicular to chord AS, so it is the perpendicular bisector of AS and AB = BS; in isosceles triangle ABS the line BD bisects the apex angle, so B2 = B1 = y.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "DE is the perpendicular bisector of chord CH, so EC = EH; equal chords subtend equal angles at the circumference, so D2 = D1 = y.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "DE ⊥ CH and DE passes through the centre, so it bisects CH (CF = FH). Triangles CFD and HFD are congruent (RHS), so ∠D₂ = ∠D₁ = y.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "Diameter perpendicular to a chord bisects the chord and the arcs subtended by the chord",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "EK is perpendicular to the diameter FG, so G lies on the perpendicular bisector of EK and GE = GK. Equal chords subtend equal angles at the circumference (F2 = F1).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "Equal chords subtend equal angles at the circumference (GE = GK since the diameter FG is perpendicular to the chord EK, so G is the midpoint of arc EK)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "FG is a diameter perpendicular to chord EK, so it bisects EK and EG = GK. Equal chords subtend equal angles at the circumference, so angle GFK = angle EFG = 90° - x.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "FG is perpendicular to chord EK and passes through O, so F is the midpoint of arc EK; equal arcs FE and FK subtend equal angles at G, so F2 = F1 (equivalently, angles subtended by chord KG in the same segment: F2 = KEG = 90 - x).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "LM is a diameter perpendicular to chord KQ, so it bisects KQ and LK = LQ; equal chords subtend equal angles at the circumference (or: equal chords LK = LQ give equal angles).",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "LM is the perpendicular bisector of chord KQ, so LK = LQ (equal chords). Equal chords subtend equal angles at the centre: angle LOQ = angle LOK = 2(90 - x) = 180 - 2x. Triangle LOQ is isosceles (OL = OQ radii), so the base angles are equal: L2 = (180 - (180 - 2x))/2 = x.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "Perpendicular from centre to chord bisects chord; RHS; CPCTC",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "Perpendicular from centre to chord bisects chord; RHS; corresponding angles of congruent triangles",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "Perpendicular from centre to chord bisects chord; SAS",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "The perpendicular from the centre to a chord bisects the chord; RHS congruence of triangles DFC and DFH.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "The perpendicular from the centre to a chord bisects the chord; the perpendicular bisector of EK bisects angle EFK.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "The perpendicular from the centre to a chord bisects the chord; triangles DFC and DFH are congruent by RHS, so the corresponding angles are equal.",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "angles subtended by equal chords",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "equal chords subtend equal angles",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "equal chords subtend equal angles (FG ⊥ EK so EF = FK, hence F1 = F2)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "equal chords subtend equal angles at the circumference",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "equal chords subtend equal angles at the circumference (congruent triangles, SSS)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "semicircle_perp_chord",
+  "step": 1,
+  "reason": "equal chords/arcs subtend equal angles at the circumference (arc EG = arc GK, since FG is a diameter perpendicular to chord EK)",
+  "expected": "same_segment",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Alternate Segment Theorem",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Alternate segment theorem if M lies on the major arc KL; if M lies on the minor arc KL, it subtends the major arc KL, so the inscribed angle is 147°.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Angle between tangent and chord UR-RS equals the angle in the alternate segment (tangent-chord theorem): ÛRS = R̂TS",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Angle between tangent and chord equals the angle in the alternate segment (N̂KL = K̂ML)",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "By the tangent-chord theorem, x = 27° if C is on the major arc AB; if C is on the minor arc AB, the inscribed angle subtends the major arc and is 153°.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "By the tangent–chord theorem, the angle in the alternate segment is 45°; an angle in the other segment is supplementary. The position of M is not specified.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "By the tangent–chord theorem, x = 33° if T lies in the alternate segment; if T lies in the other segment, x = 147° by the supplementary opposite angles of a cyclic quadrilateral.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between a tangent and a chord (N̂KL) equals the angle in the alternate segment (K̂ML)",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between a tangent and a chord equals the angle in the alternate segment (A\\hat{C}B = T\\hat{A}B).",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between tangent NK and chord KL equals the angle in the alternate segment, so K̂ML = N̂KL = 45°.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between tangent TA and chord AB (TÂB) equals the angle in the alternate segment (ÂCB)",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between tangent UR and chord RS (U\\hat{R}S) equals the angle in the alternate segment (R\\hat{T}S)",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between tangent UR and chord RS (ÛRS) equals the angle in the alternate segment (R̂TS)",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between tangent UR and chord RS equals the angle in the alternate segment, so RTS = URS = 30 degrees.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem: the angle between the tangent and chord AB equals the angle in the alternate segment.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem; angles in opposite segments are supplementary",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent-chord theorem; opposite angles of a cyclic quadrilateral are supplementary",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "Tangent–chord theorem: the angle between tangent NK and chord KL (N\\hat{K}L = 45°) equals the angle in the alternate segment, K\\hat{M}L.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "The angle between a tangent and a chord equals the angle in the alternate segment.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "The tangent–chord theorem gives 30° for the angle in the alternate segment; the angle subtending the other arc is supplementary.",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "[Tangent-chord theorem]; [Angle at centre theorem]",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "angle between tangent and chord equals angle in alternate segment",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "tangent-chord theorem",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "tangent-chord theorem (alternate segment theorem)",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 0,
+  "reason": "tangent-chord theorem (angle between tangent and chord equals angle in alternate segment)",
+  "expected": "tan_chord",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "A radius is perpendicular to the tangent at the point of contact; using this with ∠URS = 30° and OR = OS gives the base angles of triangle ORS as 60°, so ∠ROS = 60°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at centre = 2 × angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": true,
+  "named": "centre_double_circumference"
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at centre is twice angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at centre is twice the angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at centre is twice the angle at the circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at centre theorem",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre is twice the angle at the circumference subtended by the same arc (K̂OL = 2K̂ML)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre is twice the angle at the circumference subtended by the same arc RS (R̂OS = 2 × R̂TS = 2 × 30°)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre is twice the angle at the circumference subtended by the same chord KL (K̂OL = 2K̂ML)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre is twice the angle at the circumference subtended by the same chord RS: R̂OS = 2 R̂TS",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre theorem: the angle at the centre subtended by chord AB is twice the angle at the circumference subtended by AB (y = 2x = 54°).",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre theorem: the angle at the centre subtended by chord KL is twice the angle at the circumference subtended by KL, so y = 2x = 90°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre theorem: the angle at the centre subtended by chord KL is twice the angle at the circumference, K\\hat{O}L = 2 × K\\hat{M}L = 2 × 45°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre theorem: the angle at the centre subtended by chord RS is twice the angle at the circumference, so y = 2x = 60 degrees.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre theorem: the angle subtended by arc AB at the centre is twice the angle subtended at the circumference (ÂOB = 2ÂCB = 2 × 27°)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Angle at the centre theorem: the angle subtended by chord RS at the centre (R\\hat{O}S) is twice the angle subtended at the circumference (R\\hat{T}S = 33°)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "OA is perpendicular to the tangent at A, so the base angle of isosceles triangle OAB is 90° − 27° = 63°; hence y = 180° − 2(63°) = 54°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Radius is perpendicular to tangent; base angles of an isosceles triangle are equal",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "Tangent-chord theorem",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord AB.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtended by the same chord.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "The angle at the centre is twice the angle at the circumference subtending the same chord.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "The radius is perpendicular to the tangent, and OK = OL; hence the base angles of triangle KOL are 57° each and the central angle is 66°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "The radius is perpendicular to the tangent, and OR = OS; hence the base angles of triangle ORS are 57°, so the smaller central angle is 66°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "The radius is perpendicular to the tangent, so the base angle of isosceles triangle KOL is 45°; hence the angle at O is 180° − 45° − 45° = 90°.",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "[A tangent is perpendicular to the radius at the point of contact]; [Base angles of an isosceles triangle are equal]",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at centre is twice the angle at circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at centre is twice the angle at circumference (subtended by the same arc)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at centre is twice the angle at the circumference",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at centre is twice the angle at the circumference (subtended by the same arc)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at centre theorem (angle at centre is twice angle at circumference subtended by same arc)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at centre theorem (angle at centre is twice angle at circumference)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at centre theorem (angle subtended by arc at centre is twice angle at circumference)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ },
+ {
+  "problem_id": "tangent_chord_angle_chase",
+  "step": 1,
+  "reason": "angle at the centre is twice the angle at the circumference (subtended by the same arc)",
+  "expected": "centre_double_circumference",
+  "ok": false,
+  "named": null
+ }
+]
