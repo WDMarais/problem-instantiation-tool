@@ -493,13 +493,42 @@ def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
 _REASON_FILLER = frozenset({"a", "an", "the", "of", "in", "on", "at", "is", "are"})
 _REASON_TOKEN = re.compile(r"[^\W_]+|[^\w\s]")
 _REASON_PUNCTUATION = frozenset(",.;:()[]{}'\"!?")
+# One spelling per symbol: dashes read as a hyphen, ⟂ (U+27C2) as ⊥ (U+22A5), the
+# three triangles (∆ U+2206, Greek Δ, △) as △, and ∥ as ||.
+_REASON_SYMBOLS = str.maketrans(
+    {"–": "-", "—": "-", "⟂": "⊥", "∆": "△", "Δ": "△", "δ": "△", "∥": "||"}
+)
+# A point label (B, ED, ABCD, B̂₃) and a run of them joined by "and", "=" or a
+# comma: "equal chords ED and DC subtend equal angles" reads as the wording.
+_LABEL = r"[A-Z](?:[A-Z\d̀-ͯ₀-₉]){0,5}"
+_LABEL_RUN = re.compile(rf"\b{_LABEL}(?:\s*(?:and|=|,)\s*{_LABEL})*\b")
 
 
-def _reason_tokens(text: str, normalize: list[str]) -> tuple[str, ...]:
-    """``text`` as the words a reason is matched on: normalised, hyphens split
-    ("semi-circle" → semi circle), punctuation and filler words dropped. Symbols
-    such as ∠ and ⊥ stay, each its own token."""
-    s = _normalize_string(text, normalize).replace("-", " ")
+def _without_labels(text: str, vocabulary: frozenset[str]) -> str:
+    """``text`` with its point labels taken out. A capitalised word that a wording
+    uses ("EXT ∠ of cyclic quad") is a word, not a label; and in a reason typed all
+    in capitals ("TAN ⊥ RADIUS") every capital is a word."""
+    s = unicodedata.normalize("NFD", text)
+    if not any(c.islower() for c in s):
+        return text
+
+    def _drop(m: re.Match) -> str:
+        labels = re.findall(_LABEL, m.group(0))
+        words = [re.sub(r"[^A-Za-z]", "", lab).lower() for lab in labels]
+        return m.group(0) if any(w in vocabulary for w in words) else " "
+
+    return _LABEL_RUN.sub(_drop, s)
+
+
+def _reason_tokens(
+    text: str, normalize: list[str], vocabulary: frozenset[str] = frozenset()
+) -> tuple[str, ...]:
+    """``text`` as the words a reason is matched on: point labels taken out (but
+    not a word in ``vocabulary``), normalised, hyphens split ("semi-circle" → semi
+    circle), punctuation and filler words dropped. Symbols such as ∠ and ⊥ stay,
+    each its own token."""
+    s = _without_labels(text.translate(_REASON_SYMBOLS), vocabulary)
+    s = _normalize_string(s, normalize).replace("-", " ")
     return tuple(
         t
         for t in _REASON_TOKEN.findall(s)
@@ -538,7 +567,13 @@ def reasons_named(
     wording sits inside a longer wording of another id, only the longer one is
     named ("angles in the same segment" is not also a bare "angles").
     """
-    tokens = _reason_tokens(str(student_reason), normalize)
+    vocabulary = frozenset(
+        t
+        for wordings in reason_set.values()
+        for wording in wordings
+        for t in _reason_tokens(str(wording), normalize)
+    )
+    tokens = _reason_tokens(str(student_reason), normalize, vocabulary)
     spans = _wording_spans(tokens, reason_set, normalize)
     return frozenset(
         rid

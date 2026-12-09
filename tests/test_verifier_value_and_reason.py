@@ -133,6 +133,35 @@ def test_a_wording_must_be_whole_words():
     assert _rate(prob, 40, "alternate anglesx").marks_awarded == 1
 
 
+def test_point_labels_inside_a_wording_are_skipped():
+    # "alternate angles" with the lines named in the middle, as a learner writes it
+    prob = _problem("vr_labels", 40, "alternate")
+    for reason in (
+        "alternate AB and CD angles",
+        "Alternate B̂₂ = Ĉ₃ angles",
+        "alternate PQ = RS angles",
+    ):
+        assert _rate(prob, 40, reason).marks_awarded == 2, reason
+
+
+def test_capitals_are_words_when_the_whole_reason_is_in_capitals():
+    prob = _problem("vr_caps", 40, "alternate")
+    assert _rate(prob, 40, "ALT ANGLES").marks_awarded == 2
+
+
+def test_dash_and_perpendicular_variants_read_as_one_symbol():
+    from problem_instantiation_tool.verifier import reasons_named
+
+    rs = {"tan_perp": ["tan ⊥ radius"], "tc": ["tan-chord angle"]}
+    assert reasons_named("Tan ⟂ radius", rs, []) == {"tan_perp"}
+    assert reasons_named("tan–chord angle", rs, []) == {"tc"}
+    assert reasons_named("tan—chord angle", rs, []) == {"tc"}
+    tri = {"sum": ["sum of ∠s in △"], "prop": ["line || one side of △"]}
+    for reason in ("sum of ∠s in ∆", "sum of ∠s in Δ", "Sum of ∠s in Δ"):
+        assert reasons_named(reason, tri, []) == {"sum"}, reason
+    assert reasons_named("line ∥ one side of ∆", tri, []) == {"prop"}
+
+
 def test_naming_another_theorem_as_well_loses_the_reason_mark():
     # listing the menu must not pay
     prob = _problem("vr_shotgun", 118, "opp_angles")
