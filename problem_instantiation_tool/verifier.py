@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import unicodedata
 from collections.abc import Callable
 from decimal import Decimal
@@ -487,14 +488,78 @@ def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
     return ok
 
 
+# Words a reason can drop or add without changing the theorem it names: "angle in
+# a semicircle" and "angle in semicircle" are one wording.
+_REASON_FILLER = frozenset({"a", "an", "the", "of", "in", "on", "at", "is", "are"})
+_REASON_TOKEN = re.compile(r"[^\W_]+|[^\w\s]")
+_REASON_PUNCTUATION = frozenset(",.;:()[]{}'\"!?")
+
+
+def _reason_tokens(text: str, normalize: list[str]) -> tuple[str, ...]:
+    """``text`` as the words a reason is matched on: normalised, hyphens split
+    ("semi-circle" → semi circle), punctuation and filler words dropped. Symbols
+    such as ∠ and ⊥ stay, each its own token."""
+    s = _normalize_string(text, normalize).replace("-", " ")
+    return tuple(
+        t
+        for t in _REASON_TOKEN.findall(s)
+        if t not in _REASON_PUNCTUATION and t not in _REASON_FILLER
+    )
+
+
+def _wording_spans(
+    tokens: tuple[str, ...], reason_set: dict, normalize: list[str]
+) -> list[tuple[int, int, str]]:
+    """Every place a wording from ``reason_set`` occurs in ``tokens`` as a run of
+    whole words: ``(start, end, reason id)``."""
+    spans = []
+    for rid, wordings in reason_set.items():
+        for wording in wordings:
+            want = _reason_tokens(str(wording), normalize)
+            n = len(want)
+            if n == 0:
+                continue
+            spans += [
+                (i, i + n, rid)
+                for i in range(len(tokens) - n + 1)
+                if tokens[i : i + n] == want
+            ]
+    return spans
+
+
+def reasons_named(
+    student_reason: Any, reason_set: dict, normalize: list[str]
+) -> frozenset[str]:
+    """The theorems a reason names: the ids whose wordings occur in it as whole
+    words, anywhere, so a gloss around the name ("OL is a diameter, so ∠ in
+    semicircle") does not hide it.
+
+    Still closed-set, not NLP: only the curated wordings count. Where one id's
+    wording sits inside a longer wording of another id, only the longer one is
+    named ("angles in the same segment" is not also a bare "angles").
+    """
+    tokens = _reason_tokens(str(student_reason), normalize)
+    spans = _wording_spans(tokens, reason_set, normalize)
+    return frozenset(
+        rid
+        for start, end, rid in spans
+        if not any(
+            s <= start and end <= e and (e - s) > (end - start) and r != rid
+            for s, e, r in spans
+        )
+    )
+
+
 def _reason_facet_ok(
     student_reason: Any, canonical_id: Any, reason_set: dict, normalize: list[str]
 ) -> bool:
-    """The reason half: closed-set membership, not NLP. A phrasing outside the
-    curated alias list for this reason id is wrong — the fix is to widen the
-    list, never to fuzzy-match."""
-    accepted = {_normalize_string(str(s), normalize) for s in reason_set[canonical_id]}
-    return _normalize_string(str(student_reason), normalize) in accepted
+    """The reason half: the reason names the expected theorem and no other.
+
+    Naming another theorem from the set as well loses the mark, so listing every
+    theorem on the menu earns nothing. A phrasing whose words are not a curated
+    wording is wrong: the fix is to widen the list, never to fuzzy-match.
+    """
+    return reasons_named(student_reason, reason_set, normalize) == {canonical_id}
 
 
 def _rate_submitted_step(
