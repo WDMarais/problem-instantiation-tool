@@ -14,8 +14,11 @@ Check a feature against these before building it.
   explanations; what they lack is tracked work in short pieces. A unit of work
   finishes in about five minutes, starts with almost no setup, prefers taps to
   typing on a phone, gives feedback at once and ends with a clear "done".
-- **Link out rather than explain.** Don't write explanations; point to existing
-  ones.
+- **Explain the units, link out for the rest** (a leaning, not a hard rule).
+  Quick explanations at the level of a term or an operation are ours: the glossary
+  layer (a term, its symbolic form, its graph) and bite-sized automaticity. Long
+  topic-level teaching that ties those together already exists online; point to it
+  rather than rewrite it.
 - **Understanding over exam-gaming.** Variants may go past the source's exact case
   so students learn the point, not the paper. Edge cases come at their natural rate,
   never over-weighted.
