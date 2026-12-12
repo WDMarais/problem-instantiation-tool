@@ -92,9 +92,9 @@ evaluation needs:
   the seed sweep builds every servable page, and pins hash every served link, so a
   change to what an item asks shows up as a named diff.
 
-What isn't there yet: a grading route on the API (today `rate` is Python only) and a
-structured answer format per family for model output. Both are the next step for
-running models against pit from an external harness.
+An external harness grades through the API: `GET /api/answer_format/{id}` says what an
+answer looks like, and `POST /api/grade` rates it step by step. `docs/tour.md` covers
+one such harness (reason-check).
 
 ## Quickstart
 
@@ -126,8 +126,8 @@ in `PIT_API_TOKENS` as `name:token` pairs.
 |---|---|
 | `GET /api/problems` | The catalogue: every problem id with its marks, parts, whether it has a diagram, and which paper slots use it. |
 | `GET /api/variants/{problem_id}?seeds=1-200` | One variant per seed: instruction, display maths, params, marks per part. `memo=1` adds the worked memo, `diagrams=1` the SVG. |
-
-There is no grading route yet; the engine's `rate` is reachable from Python only.
+| `GET /api/answer_format/{problem_id}` | The structured answer the grader takes: one entry per marked step, with a reason menu where a step asks for one. |
+| `POST /api/grade` | Grades an answer for a problem id and seed: marks per step, mistake type, the value/reason split, which theorem a reason named, and carry-forward marks. |
 
 `docs/collaborator-brief.md` is the guide for someone calling it; `docs/api-brief.md`
 is the brief for auditing the library at scale with it.

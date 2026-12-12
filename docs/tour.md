@@ -204,16 +204,23 @@ known-wrong answers before its greens are trusted.
 
 ## 8. Reason matching
 
-> **Placeholder.** How a free-text reason is matched against the accepted theorems
-> is changing (December 2026): the matcher is becoming more generous with how a
-> correct theorem is worded, while still refusing answers that list several
-> theorems in the hope one is accepted. This section will describe the matcher once
-> it lands.
+A reason is graded against a closed set of accepted theorems, each with curated
+wordings: the memo's shorthand, the statement from the DBE examination guidelines
+(§4.1) and the names other curricula use (`content/reasons.py`). A reason earns its
+mark when a wording of the expected theorem occurs in it as whole words, with case,
+filler words, hyphens, symbol variants (∥, ⟂, Δ) and point labels ignored. It must
+name no other theorem on the step's menu, so listing several theorems in the hope one
+is accepted earns nothing. It is never fuzzy matching.
 
-What holds today: a reason is graded against a closed set of accepted theorems, each
-with curated wordings. A miss is reported as either a different theorem or no
-recognised theorem at all, so grader false negatives can be counted. The first
-free-text runs showed why this matters: most reasons marked wrong were the right
-theorem stated in full, where the accepted wordings held only the memo's shorthand.
-That was the grader, not the models. Measuring the grader comes before reporting a
-model's score.
+A miss is reported as either a different theorem or no recognised theorem at all, so
+grader false negatives can be counted. The first free-text runs showed why this
+matters: most reasons marked wrong were the right theorem stated in full, where the
+accepted wordings held only the memo's shorthand. That was the grader, not the models.
+Measuring the grader comes before reporting a model's score.
+
+So the matcher was changed against a pinned corpus: 604 distinct free-text reasons from
+those runs, each recorded with whether it earns the mark and which theorem it is read
+as naming (`tests/snapshots/reason_corpus.json`). Exact matching passed 22 of them; the
+current matcher passes 363, and every change moved reasons in one direction only. The
+remaining misses that name the right theorem mostly add a second one, "angle sum of a
+triangle", as a working step; a step that accepts a set of reasons is the planned fix.
