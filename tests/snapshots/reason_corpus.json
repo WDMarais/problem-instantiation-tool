@@ -3516,16 +3516,16 @@
   "step": 0,
   "reason": "Adjacent angles in a parallelogram are supplementary.",
   "expected": "cointerior_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "cointerior_angles"
  },
  {
   "problem_id": "parallelogram_cointerior",
   "step": 0,
   "reason": "Adjacent angles of a parallelogram are supplementary",
   "expected": "cointerior_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "cointerior_angles"
  },
  {
   "problem_id": "parallelogram_cointerior",
@@ -3572,8 +3572,8 @@
   "step": 0,
   "reason": "Adjacent angles of a parallelogram are supplementary.",
   "expected": "cointerior_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "cointerior_angles"
  },
  {
   "problem_id": "parallelogram_cointerior",
@@ -3644,8 +3644,8 @@
   "step": 0,
   "reason": "Consecutive angles of a parallelogram are supplementary",
   "expected": "cointerior_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "cointerior_angles"
  },
  {
   "problem_id": "parallelogram_cointerior",
@@ -3668,8 +3668,8 @@
   "step": 0,
   "reason": "[Adjacent angles of a parallelogram are supplementary]",
   "expected": "cointerior_angles",
-  "ok": false,
-  "named": null
+  "ok": true,
+  "named": "cointerior_angles"
  },
  {
   "problem_id": "parallelogram_cointerior",

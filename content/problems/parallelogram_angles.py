@@ -59,6 +59,11 @@ PARALLELOGRAM_REASONS: dict[str, list[str]] = widen(
             "coint angles",
             "co-interior angles; ad ∥ bc",
             "allied angles",
+            # the parallelogram property the co-interior angles give: true, and
+            # what a learner writes for this step, though not on the DBE list
+            "adjacent angles of a parallelogram",
+            "consecutive angles of a parallelogram",
+            "adj angles of a parm",
         ],
         "alternate_angles": [
             "alternate angles",
