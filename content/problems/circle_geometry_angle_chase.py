@@ -50,7 +50,9 @@ CIRCLE_ANGLE_REASONS: dict[str, list[str]] = widen(
             "angles subtended by the same arc",
             "angles on the same arc",
             "angles subtended by the same chord",
-            "same arc",
+            # not bare "same arc": the centre theorem's own statement says it
+            # ("twice the angle at the circumference subtended by the same arc"),
+            # so a right reason for the centre step read as naming both
         ],
         "centre_double_circumference": [
             "angle at centre = 2 × angle at circumference",
