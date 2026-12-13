@@ -48,7 +48,10 @@ import random
 import sympy
 
 from content.problems.cyclic_quad_equal_chords import REASONS as _CYCLIC_REASONS
-from content.problems.tangent_chord_angle_chase import TANGENT_CHORD_REASONS
+from content.problems.tangent_chord_angle_chase import (
+    ANGLES_OPP_EQUAL_SIDES,
+    TANGENT_CHORD_REASONS,
+)
 from content.reasons import widen
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
@@ -76,13 +79,7 @@ REASONS: dict[str, list[str]] = widen(
             "∠s in the same seg",
         ],
         "angles_sum_triangle": _CYCLIC_REASONS["angles_sum_triangle"],
-        "angles_opp_equal_sides": [
-            "angles opposite equal sides",
-            "∠s opp equal sides",
-            "∠s opposite equal sides",
-            "isosceles triangle",
-            "base angles of an isosceles triangle",
-        ],
+        "angles_opp_equal_sides": ANGLES_OPP_EQUAL_SIDES,
     }
 )
 

@@ -35,27 +35,16 @@ from __future__ import annotations
 import random
 
 from content.problems.cyclic_quad_equal_chords import REASONS as _CYCLIC_REASONS
-from content.problems.semicircle_perp_chord import REASONS as _PERP_CHORD_REASONS
-from content.problems.tangent_chord_angle_chase import TANGENT_CHORD_REASONS
+from content.problems.tangent_chord_angle_chase import (
+    ANGLES_OPP_EQUAL_SIDES,
+    TAN_PERP_RADIUS,
+    TANGENT_CHORD_REASONS,
+)
 from content.reasons import widen
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 THETAS = range(20, 34)
 
-_TAN_PERP_RADIUS = [
-    "tan ⊥ radius",
-    "tan ⊥ diameter",
-    "tangent ⊥ radius",
-    "tangent ⊥ diameter",
-    "radius ⊥ tangent",
-    "diameter ⊥ tangent",
-    "tan perp radius",
-    "tangent perpendicular to radius",
-    "tangent perpendicular to the radius",
-    "tangent perpendicular to diameter",
-    "tangent perpendicular to the diameter",
-    "radius perpendicular to tangent",
-]
 
 _EXTERIOR_ANGLE = [
     "ext ∠ of △",
@@ -74,8 +63,8 @@ _SHARED: dict[str, list[str]] = widen(
     {
         **TANGENT_CHORD_REASONS,
         "angles_sum_triangle": _CYCLIC_REASONS["angles_sum_triangle"],
-        "angles_opp_equal_sides": _PERP_CHORD_REASONS["angles_opp_equal_sides"],
-        "tan_perp_radius": _TAN_PERP_RADIUS,
+        "angles_opp_equal_sides": ANGLES_OPP_EQUAL_SIDES,
+        "tan_perp_radius": TAN_PERP_RADIUS,
     }
 )
 
