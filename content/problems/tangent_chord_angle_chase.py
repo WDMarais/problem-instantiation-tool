@@ -35,6 +35,31 @@ import sympy
 from content.reasons import widen
 from problem_instantiation_tool.schemas import Problem
 
+# Wordings of two theorems the circle families share; they live here because
+# the other circle families already import this one.
+TAN_PERP_RADIUS = [
+    "tan ⊥ radius",
+    "tan ⊥ diameter",
+    "tangent ⊥ radius",
+    "tangent ⊥ diameter",
+    "radius ⊥ tangent",
+    "diameter ⊥ tangent",
+    "tan perp radius",
+    "tangent perpendicular to radius",
+    "tangent perpendicular to the radius",
+    "tangent perpendicular to diameter",
+    "tangent perpendicular to the diameter",
+    "radius perpendicular to tangent",
+]
+
+ANGLES_OPP_EQUAL_SIDES = [
+    "angles opposite equal sides",
+    "∠s opp equal sides",
+    "∠s opposite equal sides",
+    "isosceles triangle",
+    "base angles of an isosceles triangle",
+]
+
 # Canonical circle-theorem id → accepted student phrasings (matched after NFC +
 # lowercase + whitespace normalisation). The first two are the answers; the rest are
 # valid theorems that are *wrong here* — distractors that keep the reason mark honest.
