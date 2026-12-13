@@ -30,7 +30,7 @@ from pathlib import Path
 
 import pytest
 
-from problem_instantiation_tool.verifier import _reason_facet_ok
+from problem_instantiation_tool.verifier import _reason_facet_ok, reason_routes
 from worksheets.grading import _reason_named, _steps, reason_problems
 
 SNAPSHOT = Path(__file__).parent / "snapshots" / "reason_corpus.json"
@@ -48,7 +48,11 @@ def _reason_steps() -> list[tuple[str, int, dict]]:
 def _outcome(row: dict) -> dict:
     spec = _steps(row["problem_id"])[row["step"]]
     ok = _reason_facet_ok(
-        row["reason"], row["expected"], spec["reason_set"], spec.get("normalize", [])
+        row["reason"],
+        row["expected"],
+        spec["reason_set"],
+        spec.get("normalize", []),
+        reason_routes(spec, row["expected"]),
     )
     return {"ok": ok, "named": _reason_named(spec, row["reason"])}
 

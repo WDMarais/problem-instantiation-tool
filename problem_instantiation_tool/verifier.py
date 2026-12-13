@@ -277,7 +277,34 @@ def _value_and_reason_canonical(spec: dict, params: dict) -> dict:
             list(reason_set.keys()),
             f"canonical reason id '{reason_id}' is not a key in the reason_set",
         )
+    for needs, may_add in reason_routes(spec, reason_id):
+        unknown = sorted((needs | may_add) - reason_set.keys())
+        if unknown:
+            raise CanonicalResolutionError(
+                "value_and_reason",
+                list(reason_set.keys()),
+                f"a reason route names {unknown}, not keys in the reason_set",
+            )
     return {"value": params[vkey], "reason": reason_id}
+
+
+def reason_routes(spec: dict, canonical_id: str) -> list[tuple[frozenset, frozenset]]:
+    """The ways a ``value_and_reason`` step's reason earns its mark, each a pair
+    ``(needs, may_add)``: the reason names every theorem in ``needs`` and nothing
+    outside ``needs | may_add``.
+
+    The first route is the expected theorem, with ``reason_may_add``: the theorems
+    the part's own working also writes (the triangle after "tan ⊥ radius" gives
+    M̂), which a reason may name beside it but which earn nothing alone.
+    ``reason_routes`` adds the other valid routes, each ``{"needs": [...],
+    "may_add": [...]}``. They are fixed per step, so they suit a step whose
+    expected theorem is the same in every variant. Without either key the one
+    route is the expected theorem alone.
+    """
+    routes = [(frozenset({canonical_id}), frozenset(spec.get("reason_may_add", ())))]
+    for route in spec.get("reason_routes", ()):
+        routes.append((frozenset(route["needs"]), frozenset(route.get("may_add", ()))))
+    return routes
 
 
 def _compute_canonicals(specs: list[dict], params: dict) -> list[Any]:
@@ -462,6 +489,11 @@ class _StepSpec:
         self.value_kind: str = spec_dict.get("value_kind", "symbolic_equality")
         self.value_marks: int = spec_dict.get("value_marks", 1)
         self.reason_set: dict = spec_dict.get("reason_set") or {}
+        self.reason_routes = (
+            reason_routes(spec_dict, canonical["reason"])
+            if self.kind == "value_and_reason"
+            else []
+        )
         self.reason_marks: int = spec_dict.get(
             "reason_marks", self.marks_possible - self.value_marks
         )
@@ -586,15 +618,23 @@ def reasons_named(
 
 
 def _reason_facet_ok(
-    student_reason: Any, canonical_id: Any, reason_set: dict, normalize: list[str]
+    student_reason: Any,
+    canonical_id: Any,
+    reason_set: dict,
+    normalize: list[str],
+    routes: list[tuple[frozenset, frozenset]] | None = None,
 ) -> bool:
-    """The reason half: the reason names the expected theorem and no other.
+    """The reason half: the theorems the reason names fit one of the step's
+    ``routes`` (``reason_routes``); by default, the expected theorem and no other.
 
-    Naming another theorem from the set as well loses the mark, so listing every
-    theorem on the menu earns nothing. A phrasing whose words are not a curated
-    wording is wrong: the fix is to widen the list, never to fuzzy-match.
+    Naming a theorem outside every route loses the mark, so listing every theorem
+    on the menu earns nothing. A phrasing whose words are not a curated wording is
+    wrong: the fix is to widen the list, never to fuzzy-match.
     """
-    return reasons_named(student_reason, reason_set, normalize) == {canonical_id}
+    if routes is None:
+        routes = [(frozenset({canonical_id}), frozenset())]
+    named = reasons_named(student_reason, reason_set, normalize)
+    return any(needs <= named <= needs | may_add for needs, may_add in routes)
 
 
 def _rate_submitted_step(
@@ -673,6 +713,7 @@ def _rate_submitted_step(
             canonical["reason"],
             spec.reason_set,
             spec.normalize,
+            spec.reason_routes,
         )
         if spec.partial_credit and spec.marks_possible > 1:
             marks = value_ok * spec.value_marks + reason_ok * spec.reason_marks
