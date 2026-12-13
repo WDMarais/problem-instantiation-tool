@@ -32,6 +32,7 @@ import random
 
 import sympy
 
+from content.problems.cyclic_quad_equal_chords import REASONS as _CYCLIC_REASONS
 from content.reasons import widen
 from problem_instantiation_tool.schemas import Problem
 
@@ -102,6 +103,17 @@ TANGENT_CHORD_REASONS: dict[str, list[str]] = widen(
 )
 
 
+# AÔB's set: the tangent-chord one, plus the theorems of the radius route.
+CENTRAL_REASONS: dict[str, list[str]] = widen(
+    {
+        **TANGENT_CHORD_REASONS,
+        "tan_perp_radius": TAN_PERP_RADIUS,
+        "angles_opp_equal_sides": ANGLES_OPP_EQUAL_SIDES,
+        "angles_sum_triangle": _CYCLIC_REASONS["angles_sum_triangle"],
+    }
+)
+
+
 def _verifier_spec() -> list[dict]:
     """Two DBE two-column parts: value (1) + reason (1) each, partial credit."""
     return [
@@ -122,8 +134,16 @@ def _verifier_spec() -> list[dict]:
             "part": "central",
             "value_kind": "symbolic_equality",
             "reason_key": "reason_central",
-            "reason_set": TANGENT_CHORD_REASONS,
+            "reason_set": CENTRAL_REASONS,
             "normalize": ["whitespace"],
+            # the other route: OÂB = 90° − t (tan ⊥ radius), OB̂A = OÂB (OA =
+            # OB), then the angles of △OAB
+            "reason_routes": [
+                {
+                    "needs": ["tan_perp_radius", "angles_opp_equal_sides"],
+                    "may_add": ["angles_sum_triangle"],
+                }
+            ],
         },
     ]
 

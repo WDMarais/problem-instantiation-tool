@@ -140253,6 +140253,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -140624,6 +140627,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -140995,6 +141001,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -141366,6 +141375,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -141737,6 +141749,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -142108,6 +142123,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -142479,6 +142497,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -142850,6 +142871,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -143221,6 +143245,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -143592,6 +143619,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -143963,6 +143993,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -144334,6 +144367,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -144705,6 +144741,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -145076,6 +145115,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -145447,6 +145489,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -145818,6 +145863,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -146189,6 +146237,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -146560,6 +146611,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -146931,6 +146985,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -147302,6 +147359,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -147673,6 +147733,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -148044,6 +148107,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -148415,6 +148481,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -148786,6 +148855,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -149157,6 +149229,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -149528,6 +149603,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -149899,6 +149977,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -150270,6 +150351,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -150641,6 +150725,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -151012,6 +151099,9 @@
        "whitespace"
       ],
       "reason_key": "reason_exterior",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angles_sum_triangle": [
         "sum of angles in a triangle",
@@ -181202,6 +181292,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -181308,6 +181409,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -181499,6 +181603,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -181605,6 +181720,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -181796,6 +181914,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -181902,6 +182031,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -182093,6 +182225,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -182199,6 +182342,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -182390,6 +182536,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -182496,6 +182653,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -182687,6 +182847,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -182793,6 +182964,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -182984,6 +183158,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -183090,6 +183275,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -183281,6 +183469,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -183387,6 +183586,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -183578,6 +183780,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -183684,6 +183897,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -183875,6 +184091,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -183981,6 +184208,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -184172,6 +184402,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -184278,6 +184519,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -184469,6 +184713,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -184575,6 +184830,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -184766,6 +185024,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -184872,6 +185141,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -185063,6 +185335,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -185169,6 +185452,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -185360,6 +185646,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -185466,6 +185763,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -185657,6 +185957,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -185763,6 +186074,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -185954,6 +186268,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -186060,6 +186385,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -186251,6 +186579,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -186357,6 +186696,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -186548,6 +186890,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -186654,6 +187007,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -186845,6 +187201,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -186951,6 +187318,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -187142,6 +187512,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -187248,6 +187629,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -187439,6 +187823,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -187545,6 +187940,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -187736,6 +188134,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -187842,6 +188251,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -188033,6 +188445,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -188139,6 +188562,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -188330,6 +188756,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -188436,6 +188873,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -188627,6 +189067,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -188733,6 +189184,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -188924,6 +189378,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -189030,6 +189495,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -189221,6 +189689,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -189327,6 +189806,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -189518,6 +190000,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -189624,6 +190117,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -189815,6 +190311,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_may_add": [
+       "angles_opp_equal_sides"
+      ],
+      "reason_routes": [
+       {
+        "needs": [
+         "angles_opp_equal_sides",
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -189921,6 +190428,9 @@
        "whitespace"
       ],
       "reason_key": "reason_tangent",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -466042,6 +466552,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -466131,6 +466644,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -466391,6 +466907,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -466480,6 +466999,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -466740,6 +467262,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -466829,6 +467354,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -467089,6 +467617,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -467178,6 +467709,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -467438,6 +467972,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -467527,6 +468064,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -467787,6 +468327,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -467876,6 +468419,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -468136,6 +468682,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -468225,6 +468774,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -468485,6 +469037,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -468574,6 +469129,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -468834,6 +469392,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -468923,6 +469484,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -469183,6 +469747,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -469272,6 +469839,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -469532,6 +470102,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -469621,6 +470194,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -469881,6 +470457,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -469970,6 +470549,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -470230,6 +470812,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -470319,6 +470904,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -470579,6 +471167,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -470668,6 +471259,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -470928,6 +471522,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -471017,6 +471614,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -471277,6 +471877,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -471366,6 +471969,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -471626,6 +472232,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -471715,6 +472324,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -471975,6 +472587,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -472064,6 +472679,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -472324,6 +472942,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -472413,6 +473034,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -472673,6 +473297,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -472762,6 +473389,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -473022,6 +473652,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -473111,6 +473744,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -473371,6 +474007,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -473460,6 +474099,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -473720,6 +474362,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -473809,6 +474454,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -474069,6 +474717,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -474158,6 +474809,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -474418,6 +475072,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -474507,6 +475164,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -474767,6 +475427,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -474856,6 +475519,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -475116,6 +475782,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -475205,6 +475874,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -475465,6 +476137,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -475554,6 +476229,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -475814,6 +476492,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -475903,6 +476584,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -476163,6 +476847,9 @@
        "whitespace"
       ],
       "reason_key": "reason_semicircle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -476252,6 +476939,9 @@
        "whitespace"
       ],
       "reason_key": "reason_same_segment",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -514356,6 +515046,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -514366,6 +515067,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -514406,6 +515128,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -514572,6 +515309,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -514582,6 +515330,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -514622,6 +515391,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -514788,6 +515572,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -514798,6 +515593,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -514838,6 +515654,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -515004,6 +515835,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -515014,6 +515856,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -515054,6 +515917,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -515220,6 +516098,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -515230,6 +516119,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -515270,6 +516180,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -515436,6 +516361,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -515446,6 +516382,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -515486,6 +516443,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -515652,6 +516624,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -515662,6 +516645,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -515702,6 +516706,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -515868,6 +516887,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -515878,6 +516908,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -515918,6 +516969,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -516084,6 +517150,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -516094,6 +517171,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -516134,6 +517232,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -516300,6 +517413,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -516310,6 +517434,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -516350,6 +517495,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -516516,6 +517676,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -516526,6 +517697,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -516566,6 +517758,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -516732,6 +517939,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -516742,6 +517960,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -516782,6 +518021,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -516948,6 +518202,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -516958,6 +518223,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -516998,6 +518284,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -517164,6 +518465,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -517174,6 +518486,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -517214,6 +518547,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -517380,6 +518728,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -517390,6 +518749,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -517430,6 +518810,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -517596,6 +518991,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -517606,6 +519012,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -517646,6 +519073,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -517812,6 +519254,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -517822,6 +519275,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -517862,6 +519336,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -518028,6 +519517,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -518038,6 +519538,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -518078,6 +519599,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -518244,6 +519780,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -518254,6 +519801,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -518294,6 +519862,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -518460,6 +520043,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -518470,6 +520064,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -518510,6 +520125,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -518676,6 +520306,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -518686,6 +520327,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -518726,6 +520388,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -518892,6 +520569,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -518902,6 +520590,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -518942,6 +520651,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -519108,6 +520832,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -519118,6 +520853,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -519158,6 +520914,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -519324,6 +521095,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -519334,6 +521116,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -519374,6 +521177,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -519540,6 +521358,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -519550,6 +521379,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -519590,6 +521440,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -519756,6 +521621,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -519766,6 +521642,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -519806,6 +521703,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -519972,6 +521884,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -519982,6 +521905,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -520022,6 +521966,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -520188,6 +522147,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -520198,6 +522168,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -520238,6 +522229,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -520404,6 +522410,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -520414,6 +522431,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -520454,6 +522492,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",
@@ -520620,6 +522673,17 @@
        "whitespace"
       ],
       "reason_key": "reason_central",
+      "reason_routes": [
+       {
+        "may_add": [
+         "angles_sum_triangle"
+        ],
+        "needs": [
+         "tan_perp_radius",
+         "angles_opp_equal_sides"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -520630,6 +522694,27 @@
         "\u2220 in \u00bd \u25cb",
         "angle subtended by the diameter",
         "angle subtended by a diameter"
+       ],
+       "angles_opp_equal_sides": [
+        "angles opposite equal sides",
+        "\u2220s opp equal sides",
+        "\u2220s opposite equal sides",
+        "isosceles triangle",
+        "base angles of an isosceles triangle",
+        "angles opposite the equal sides",
+        "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -520670,6 +522755,21 @@
         "angle in the alternate segment",
         "tangent chord theorem",
         "alternate segment theorem"
+       ],
+       "tan_perp_radius": [
+        "tan \u22a5 radius",
+        "tan \u22a5 diameter",
+        "tangent \u22a5 radius",
+        "tangent \u22a5 diameter",
+        "radius \u22a5 tangent",
+        "diameter \u22a5 tangent",
+        "tan perp radius",
+        "tangent perpendicular to radius",
+        "tangent perpendicular to the radius",
+        "tangent perpendicular to diameter",
+        "tangent perpendicular to the diameter",
+        "radius perpendicular to tangent",
+        "tangent to a circle is perpendicular to the radius"
        ]
       },
       "value_key": "answer_central",

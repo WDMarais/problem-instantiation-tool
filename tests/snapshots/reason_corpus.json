@@ -972,7 +972,7 @@
   "step": 2,
   "reason": "Angle sum of a triangle; exterior angle of a cyclic quadrilateral",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -988,7 +988,7 @@
   "step": 2,
   "reason": "Angles in a triangle; exterior angle of a cyclic quadrilateral",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -996,7 +996,7 @@
   "step": 2,
   "reason": "Angles in triangle LPN sum to 180°, and the exterior angle of a cyclic quadrilateral equals its opposite interior angle.",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1004,7 +1004,7 @@
   "step": 2,
   "reason": "Angles in triangle QTS sum to 180°; the exterior angle of cyclic quadrilateral PQST equals its opposite interior angle.",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1012,7 +1012,7 @@
   "step": 2,
   "reason": "Angles of triangle QST sum to 180°; the exterior angle of a cyclic quadrilateral equals its opposite interior angle.",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1036,7 +1036,7 @@
   "step": 2,
   "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle (angle BDE = 74, from the angle sum of triangle BDE: 180 - 25 - 81)",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1052,7 +1052,7 @@
   "step": 2,
   "reason": "Exterior angle of a cyclic quadrilateral equals the interior opposite angle: Â₂ = B̂D E = 180° − 22° − 40° = 118° (angles of triangle BED; ABDE cyclic)",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1124,7 +1124,7 @@
   "step": 2,
   "reason": "In ΔBED, D̂₁ = 180° − 19° − 114° = 47° (angle sum of a triangle). The exterior angle Â₂ of cyclic quadrilateral ABED equals the interior opposite angle at D, so Â₂ = D̂₁ = 47°.",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1140,7 +1140,7 @@
   "step": 2,
   "reason": "Sum of angles in a triangle; exterior angle of a cyclic quadrilateral",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1148,7 +1148,7 @@
   "step": 2,
   "reason": "Sum of angles in a triangle; exterior angle of a cyclic quadrilateral equals the opposite interior angle",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1156,7 +1156,7 @@
   "step": 2,
   "reason": "Sum of the angles of a triangle; exterior angle of a cyclic quadrilateral",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1164,7 +1164,7 @@
   "step": 2,
   "reason": "The angles of triangle BDE sum to 180°, giving D1 = 74°; the exterior angle of cyclic quadrilateral BAED equals its opposite interior angle.",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1172,7 +1172,7 @@
   "step": 2,
   "reason": "The angles of triangle LPN sum to 180 degrees, and the exterior angle of cyclic quadrilateral KLNP equals its opposite interior angle.",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -1220,7 +1220,7 @@
   "step": 2,
   "reason": "exterior angle of a cyclic quadrilateral equals the interior opposite angle (angle QST = 180 - 25 - 50 = 105, angles in a triangle)",
   "expected": "ext_angle_cyclic_quad",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2188,7 +2188,7 @@
   "step": 0,
   "reason": "Base angles of an isosceles triangle are equal; Sum of angles of a triangle",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2196,7 +2196,7 @@
   "step": 0,
   "reason": "Base angles of an isosceles triangle; sum of angles in a triangle; angles on a straight line",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2268,7 +2268,7 @@
   "step": 0,
   "reason": "OP = OL (radii), so the base angles of isosceles triangle POL are equal. The angles of a triangle sum to 180°, and P, O, F are collinear (straight angle).",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2412,7 +2412,7 @@
   "step": 0,
   "reason": "base angles of isosceles triangle equal (radii); angles of a triangle sum to 180°",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2428,7 +2428,7 @@
   "step": 0,
   "reason": "isosceles triangle (OK = OR, radii) with base angles equal, and angles of a triangle sum to 180°",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2444,7 +2444,7 @@
   "step": 1,
   "reason": "A radius is perpendicular to the tangent at the point of contact; angles in triangle SNO sum to 180°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2452,7 +2452,7 @@
   "step": 1,
   "reason": "A tangent is perpendicular to the radius at the point of contact, so OF ⟂ MF. The angles of triangle MOF sum to 180°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2460,7 +2460,7 @@
   "step": 1,
   "reason": "A tangent is perpendicular to the radius at the point of contact; angles in a triangle add up to 180°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2468,7 +2468,7 @@
   "step": 1,
   "reason": "Angle FOM = 180 - 114 = 66 degrees (straight line PF); tangent is perpendicular to radius so angle MFO = 90 degrees; angles of triangle MFO sum to 180 degrees, so M = 180 - 90 - 66 = 24 degrees.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2476,7 +2476,7 @@
   "step": 1,
   "reason": "Angle HOG = 180 - 136 = 44 degrees (straight angle on diameter EG); tangent JG is perpendicular to radius OG so angle JGO = 90 degrees; angles of triangle JGO sum to 180 degrees, so J = 180 - 90 - 44 = 46 degrees",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2484,7 +2484,7 @@
   "step": 1,
   "reason": "Angles on a straight line; Tangent perpendicular to radius; Sum of angles of a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2492,7 +2492,7 @@
   "step": 1,
   "reason": "KON is a straight line so angle RON = 180 - 134 = 46 degrees; the tangent is perpendicular to the radius so angle ONS = 90 degrees; angles of triangle SON sum to 180, so S = 180 - 90 - 46 = 44 degrees.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2516,7 +2516,7 @@
   "step": 1,
   "reason": "Radius perpendicular to tangent; sum of angles of a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2524,7 +2524,7 @@
   "step": 1,
   "reason": "Radius ⟂ tangent at point of contact; sum of angles of a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2532,7 +2532,7 @@
   "step": 1,
   "reason": "Tangent is perpendicular to radius (angle OGJ = 90), and angles of a triangle sum to 180 in triangle OGJ: 180 - 90 - 46 = 44",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2540,7 +2540,7 @@
   "step": 1,
   "reason": "Tangent is perpendicular to radius; angle sum of a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2548,7 +2548,7 @@
   "step": 1,
   "reason": "Tangent is perpendicular to the radius at the point of contact; sum of angles in a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2556,7 +2556,7 @@
   "step": 1,
   "reason": "Tangent perpendicular to radius (OFM = 90°), and angle sum of triangle OFM: M = 180° − 90° − 66°, where FOM = O2 = 66° because M, L, O are collinear.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2564,7 +2564,7 @@
   "step": 1,
   "reason": "Tangent perpendicular to radius (Ĝ = 90°), and angle sum of triangle JGO: 180° − 90° − 46° = 44°",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2572,7 +2572,7 @@
   "step": 1,
   "reason": "Tangent perpendicular to radius at point of contact; sum of angles of a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2580,7 +2580,7 @@
   "step": 1,
   "reason": "Tangent perpendicular to radius gives angle SNO = 90 degrees; angle sum of triangle SNO: S = 180 - 90 - 58 = 32 degrees (angle NOS = O2 = 58 degrees)",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2588,7 +2588,7 @@
   "step": 1,
   "reason": "Tangent perpendicular to radius, so angle OGJ = 90 degrees; O, H, J collinear so angle GOJ = 44 degrees; angle sum of triangle OGJ: J = 180 - 90 - 44 = 46 degrees",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2596,7 +2596,7 @@
   "step": 1,
   "reason": "Tangent perpendicular to radius; sum of angles in a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2604,7 +2604,7 @@
   "step": 1,
   "reason": "Tangent ⊥ radius at N gives angle ONS = 90°; in triangle ONS, angle O = angle O2 = 46° (R lies on OS); angle sum of triangle: S = 180° − 90° − 46° = 44°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2612,7 +2612,7 @@
   "step": 1,
   "reason": "Tangent ⟂ radius gives ONS = 90°; NOS = NOR = 180 - 122 = 58° (straight line KON); angle sum of triangle ONS gives S = 180 - 90 - 58 = 32°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2620,7 +2620,7 @@
   "step": 1,
   "reason": "The radius OF is perpendicular to the tangent MF at F, so ∠MFO = 90°; angles in triangle MOF sum to 180°, giving ∠M = 180° − 90° − 66° = 24°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2628,7 +2628,7 @@
   "step": 1,
   "reason": "The radius OG is perpendicular to tangent JG, so angle OGJ = 90°. Since J, O and H are collinear, angle JOG = O2 = 44°. The angles of triangle JOG sum to 180°, so J = 46°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2636,7 +2636,7 @@
   "step": 1,
   "reason": "The radius is perpendicular to the tangent at the point of contact; S, O and R are collinear, so ∠SON = O₂; angles in a triangle sum to 180°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2644,7 +2644,7 @@
   "step": 1,
   "reason": "The radius is perpendicular to the tangent at the point of contact; angles in a triangle sum to 180°.",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2652,7 +2652,7 @@
   "step": 1,
   "reason": "[Radius perpendicular to tangent; sum of angles of a triangle]",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2660,7 +2660,7 @@
   "step": 1,
   "reason": "[Radius perpendicular to tangent]; [Sum of angles of a triangle]",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2668,7 +2668,7 @@
   "step": 1,
   "reason": "tangent perpendicular to radius (tangent ⊥ radius), and angles of a triangle sum to 180°",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2676,7 +2676,7 @@
   "step": 1,
   "reason": "tangent perpendicular to radius, and angle sum of triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2684,7 +2684,7 @@
   "step": 1,
   "reason": "tangent perpendicular to radius; angle sum of triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2692,7 +2692,7 @@
   "step": 1,
   "reason": "tangent perpendicular to radius; angles of a triangle add up to 180 degrees",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2700,7 +2700,7 @@
   "step": 1,
   "reason": "tangent perpendicular to radius; angles of a triangle add up to 180°",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2708,7 +2708,7 @@
   "step": 1,
   "reason": "tangent perpendicular to radius; angles of a triangle sum to 180°",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2716,7 +2716,7 @@
   "step": 1,
   "reason": "tangent perpendicular to radius; sum of angles of a triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -2724,7 +2724,7 @@
   "step": 1,
   "reason": "tangent ⊥ radius; angle sum of triangle",
   "expected": "tan_perp_radius",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3828,7 +3828,7 @@
   "step": 0,
   "reason": "(Angle in a semicircle); (sum of angles in a triangle)",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3836,7 +3836,7 @@
   "step": 0,
   "reason": "Angle in a semi-circle; Sum of angles of a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3844,7 +3844,7 @@
   "step": 0,
   "reason": "Angle in a semi-circle; sum of angles in a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3860,7 +3860,7 @@
   "step": 0,
   "reason": "Angle in a semicircle (DE is a diameter) gives angle DCE = 90°; angles of triangle DCE sum to 180°, so E = 90° - y.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3868,7 +3868,7 @@
   "step": 0,
   "reason": "Angle in a semicircle (FG is a diameter) gives angle FEG = 90°, and the angles of triangle FEG sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3876,7 +3876,7 @@
   "step": 0,
   "reason": "Angle in a semicircle (angle E = 90°) and angles of a triangle sum to 180°",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3884,7 +3884,7 @@
   "step": 0,
   "reason": "Angle in a semicircle gives E = 90 degrees (FG is a diameter), and the angle sum of triangle FEG gives F1 = 180 - 90 - x.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3892,7 +3892,7 @@
   "step": 0,
   "reason": "Angle in a semicircle is 90°; angles in a triangle sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3900,7 +3900,7 @@
   "step": 0,
   "reason": "Angle in a semicircle is 90°; angles in triangle FEG sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3908,7 +3908,7 @@
   "step": 0,
   "reason": "Angle in a semicircle is 90°; angles of a triangle sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3916,7 +3916,7 @@
   "step": 0,
   "reason": "Angle in a semicircle: angle A = 90 degrees (BD is a diameter), and the angle sum of triangle ABD gives D = 180 - 90 - y.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3932,7 +3932,7 @@
   "step": 0,
   "reason": "Angle in a semicircle; angles of a triangle sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3940,7 +3940,7 @@
   "step": 0,
   "reason": "Angle in a semicircle; sum of angles in a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3948,7 +3948,7 @@
   "step": 0,
   "reason": "Angle in a semicircle; sum of angles of a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3956,7 +3956,7 @@
   "step": 0,
   "reason": "Angles of a triangle sum to 180 degrees: in triangle LKM, angle K = 90 degrees (angle in a semicircle, LM is a diameter) and angle L = x, so M = 90 - x.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3964,7 +3964,7 @@
   "step": 0,
   "reason": "LM is a diameter, so angle LKM = 90 (angle in a semicircle); angles of triangle LKM add to 180, so M = 180 - 90 - x.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3980,7 +3980,7 @@
   "step": 0,
   "reason": "The angle in a semicircle is 90°, and the angles in triangle EFG sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3988,7 +3988,7 @@
   "step": 0,
   "reason": "The angle in a semicircle is 90°, and the angles of triangle LKM sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -3996,7 +3996,7 @@
   "step": 0,
   "reason": "The angle in a semicircle is a right angle; angles in a triangle sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4004,7 +4004,7 @@
   "step": 0,
   "reason": "The angle subtended by diameter BD is 90°, so the angles in triangle ABD sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4012,7 +4012,7 @@
   "step": 0,
   "reason": "The angle subtended by diameter DE is 90°, so the angles in triangle DCE sum to 180°.",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4028,7 +4028,7 @@
   "step": 0,
   "reason": "angle in a semicircle (FEG = 90°) and sum of angles of a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4036,7 +4036,7 @@
   "step": 0,
   "reason": "angle in a semicircle (FG is a diameter, so angle FEG = 90°) and angles of a triangle sum to 180°",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4044,7 +4044,7 @@
   "step": 0,
   "reason": "angle in a semicircle (∠ in semi-circle) and angle sum of a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4052,7 +4052,7 @@
   "step": 0,
   "reason": "angle in a semicircle and angle sum of a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4060,7 +4060,7 @@
   "step": 0,
   "reason": "angle in a semicircle and angles of a triangle add up to 180 degrees",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4068,7 +4068,7 @@
   "step": 0,
   "reason": "angle in a semicircle; angles of a triangle",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4076,7 +4076,7 @@
   "step": 0,
   "reason": "angle in a semicircle; angles of a triangle add up to 180 degrees",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4084,7 +4084,7 @@
   "step": 0,
   "reason": "angle in a semicircle; angles of a triangle sum to 180",
   "expected": "angle_in_semicircle",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4156,7 +4156,7 @@
   "step": 1,
   "reason": "Angles in the same segment; Sum of angles of a triangle",
   "expected": "same_segment",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4693,14 +4693,14 @@
   "reason": "OA is perpendicular to the tangent at A, so the base angle of isosceles triangle OAB is 90° − 27° = 63°; hence y = 180° − 2(63°) = 54°.",
   "expected": "centre_double_circumference",
   "ok": false,
-  "named": null
+  "named": "angles_opp_equal_sides"
  },
  {
   "problem_id": "tangent_chord_angle_chase",
   "step": 1,
   "reason": "Radius is perpendicular to tangent; base angles of an isosceles triangle are equal",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4756,7 +4756,7 @@
   "step": 1,
   "reason": "The radius is perpendicular to the tangent, so the base angle of isosceles triangle KOL is 45°; hence the angle at O is 180° − 45° − 45° = 90°.",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {
@@ -4764,7 +4764,7 @@
   "step": 1,
   "reason": "[A tangent is perpendicular to the radius at the point of contact]; [Base angles of an isosceles triangle are equal]",
   "expected": "centre_double_circumference",
-  "ok": false,
+  "ok": true,
   "named": null
  },
  {

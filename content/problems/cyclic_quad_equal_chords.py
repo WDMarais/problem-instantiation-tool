@@ -77,7 +77,7 @@ _ROLES = ("A", "B", "C", "D", "E", "F")
 _MIN_SIDE = 30  # degrees of arc each of EA and AB keeps
 
 
-def _step(part: str, value_key: str, reason_key: str) -> dict:
+def _step(part: str, value_key: str, reason_key: str, **routes) -> dict:
     return {
         "kind": "value_and_reason",
         "marks_possible": 2,
@@ -87,6 +87,7 @@ def _step(part: str, value_key: str, reason_key: str) -> dict:
         "reason_key": reason_key,
         "reason_set": REASONS,
         "normalize": ["whitespace"],
+        **routes,
     }
 
 
@@ -144,7 +145,13 @@ cyclic_quad_equal_chords = Problem(
     verifier_spec=[
         _step("opposite", "answer_opposite", "reason_opposite"),
         _step("equal_chords", "answer_equal_chords", "reason_equal_chords"),
-        _step("exterior", "answer_exterior", "reason_exterior"),
+        # the part's own working: ∠s of △BDE for D̂₁, then the exterior angle
+        _step(
+            "exterior",
+            "answer_exterior",
+            "reason_exterior",
+            reason_may_add=["angles_sum_triangle"],
+        ),
     ],
     corpus_anchor=CorpusAnchor(paper="2026 May/June P2", question="9.2", marks=7),
 )

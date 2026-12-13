@@ -116,6 +116,8 @@ def _step(part: str, key: str) -> dict:
         "reason_key": f"reason_{key}",
         "reason_set": REASONS,
         "normalize": ["whitespace"],
+        # each part's working is the theorem, then a triangle to the angle asked
+        "reason_may_add": ["angles_sum_triangle"],
     }
 
 

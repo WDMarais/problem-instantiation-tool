@@ -93,7 +93,7 @@ _NAMINGS: tuple[tuple[str, ...], ...] = (
 _ROLES = ("P", "F", "L", "M")
 
 
-def _step(part: str, reasons: dict[str, list[str]]) -> dict:
+def _step(part: str, reasons: dict[str, list[str]], **routes) -> dict:
     return {
         "kind": "value_and_reason",
         "marks_possible": 2,
@@ -103,6 +103,7 @@ def _step(part: str, reasons: dict[str, list[str]]) -> dict:
         "reason_key": f"reason_{part}",
         "reason_set": reasons,
         "normalize": ["whitespace"],
+        **routes,
     }
 
 
@@ -135,8 +136,19 @@ diameter_tangent_angles = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("central", CENTRAL_REASONS),
-        _step("tangent", TANGENT_REASONS),
+        # Ô₂: the centre theorem, or the memo's other route, OL̂P = P̂ (∠s opp
+        # equal radii) then the exterior angle of △OLP (its wordings count as
+        # the centre theorem's) or, unfolded, the angles of △OLP
+        _step(
+            "central",
+            CENTRAL_REASONS,
+            reason_may_add=["angles_opp_equal_sides"],
+            reason_routes=[
+                {"needs": ["angles_opp_equal_sides", "angles_sum_triangle"]}
+            ],
+        ),
+        # M̂: tan ⊥ radius, then the angles of △MOF
+        _step("tangent", TANGENT_REASONS, reason_may_add=["angles_sum_triangle"]),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P2", question="9.2", marks=5),
 )
