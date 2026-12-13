@@ -170,6 +170,49 @@ def test_naming_another_theorem_as_well_loses_the_reason_mark():
     assert r.steps[0].mistake_type == MistakeType.semantic_error
 
 
+# --- routes: what else a reason may name ------------------------------------
+
+
+def test_may_add_accepts_the_parts_own_working_beside_the_theorem():
+    # the part's working also uses the companion, so naming both is the method
+    prob = _problem("vr_may_add", 118, "opp_angles", {"reason_may_add": ["cointerior"]})
+    both = "opposite angles of a parallelogram; co-interior angles"
+    assert _rate(prob, 118, both).marks_awarded == 2
+    assert _rate(prob, 118, "opposite angles of a parallelogram").marks_awarded == 2
+
+
+def test_may_add_alone_earns_nothing():
+    prob = _problem(
+        "vr_may_alone", 118, "opp_angles", {"reason_may_add": ["cointerior"]}
+    )
+    assert _rate(prob, 118, "co-interior angles").marks_awarded == 1
+
+
+def test_a_theorem_outside_every_route_still_loses_the_mark():
+    prob = _problem("vr_outside", 118, "opp_angles", {"reason_may_add": ["cointerior"]})
+    r = _rate(prob, 118, "opposite angles of a parallelogram; alternate angles")
+    assert r.marks_awarded == 1
+
+
+def test_another_route_needs_all_of_its_theorems():
+    route = {"reason_routes": [{"needs": ["cointerior", "alternate"]}]}
+    prob = _problem("vr_route", 118, "opp_angles", route)
+    assert (
+        _rate(prob, 118, "co-interior angles and alternate angles").marks_awarded == 2
+    )
+    assert _rate(prob, 118, "co-interior angles").marks_awarded == 1
+    # the routes are alternatives, not a pool: mixing them names too much
+    mixed = "opposite angles of a parallelogram, co-interior angles, alt angles"
+    assert _rate(prob, 118, mixed).marks_awarded == 1
+
+
+def test_a_route_naming_an_unknown_theorem_raises_at_instantiation():
+    prob = _problem("vr_badroute", 118, "opp_angles", {"reason_may_add": ["nope"]})
+    eng = Engine(registry=InMemoryRegistry({prob.id: prob}))
+    with pytest.raises(CanonicalResolutionError):
+        eng.instantiate(prob.id, seed=0)
+
+
 def test_a_wording_inside_a_longer_wording_names_only_the_longer():
     from problem_instantiation_tool.verifier import reasons_named
 
