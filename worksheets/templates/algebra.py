@@ -32,6 +32,7 @@ from content.problems.nonlinear_simultaneous import (
 from content.problems.nonlinear_simultaneous_words import nonlinear_simultaneous_words
 from content.problems.quadratic_formula import quadratic_formula
 from content.problems.quadratic_inequality import (
+    _factor_latex,
     quadratic_inequality,
     quadratic_inequality_rational,
 )
@@ -49,6 +50,7 @@ from content.problems.zero_product_rule import (
 from content.steps.simultaneous import letters
 from content.steps.zero_product import factor
 from worksheets.cards import (
+    MemoLine,
     ProblemCard,
 )
 from worksheets.registration import registers
@@ -87,8 +89,9 @@ def template_monic_factorise(params: dict, detail: str = "full") -> ProblemCard:
     factor_sum = r1 + r2  # = -b
     factor_prod = c  # = mn
 
-    factored_eq = sympy.latex(params["answer"]) + " = 0"
-    solutions = rf"x = {r1} \quad \text{{or}} \quad x = {r2}"
+    factored_eq = MemoLine(sympy.latex(params["answer"]) + " = 0", engine=1)
+    # the roots' mark, by hand: the verifier grades only the factors
+    solutions = MemoLine(rf"x = {r1} \quad \text{{or}} \quad x = {r2}", hand=1)
 
     if detail == "full":
         # "-(m+n) = b ⟹ m+n = -b" makes the one sign flip in the method explicit.
@@ -455,15 +458,15 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
         # Δ = 0), and a marker may look for the word.
         # (r1 == r2 == 0 is never drawn, so _factor is always bracketed here.)
         full = [
-            rf"{_lead(a)}{_factor(r1)}^2 = 0",
+            MemoLine(rf"{_lead(a)}{_factor(r1)}^2 = 0", engine=1),
             rf"{_zero(r1)} \quad \text{{(repeated real roots)}}",
-            rf"x = {r1}",
+            MemoLine(rf"x = {r1}", engine=2),
         ]
     else:
         full = [
-            rf"{_lead(a)}{_factor(r1)}{_factor(r2)} = 0",
+            MemoLine(rf"{_lead(a)}{_factor(r1)}{_factor(r2)} = 0", engine=1),
             rf"{_zero(r1)} \;\text{{ or }}\; {_zero(r2)}",
-            rf"x = {r1} \;\text{{ or }}\; x = {r2}",
+            MemoLine(rf"x = {r1} \;\text{{ or }}\; x = {r2}", engine=2),
         ]
     return ProblemCard(
         instruction="Solve for $x$ by factorising:",
@@ -488,15 +491,36 @@ def template_quadratic_inequality(
     lo, hi = (sympy.latex(params[k]) for k in ("root1", "root2"))
     opens = "upwards" if a > 0 else "downwards"
     full = [
-        rf"Critical values: $x = {lo}$ or $x = {hi}$.",
+        MemoLine(rf"Critical values: $x = {lo}$ or $x = {hi}$.", engine=2),
         rf"The parabola opens {opens}, so the solution lies {params['region']} "
         rf"the critical values $x = {lo}$ and $x = {hi}$.",
-        rf"$\therefore\; {params['solution_latex']}$",
+        MemoLine(rf"$\therefore\; {params['solution_latex']}$", engine=1),
     ]
+    # One method mark, by hand: the collecting where the paper prints terms on
+    # both sides, otherwise the factors (the DBE memos tick whichever comes first)
     if "factored_latex" in params:  # the p/q variant: factorising is the work
-        full.insert(0, rf"Factorise: ${params['factored_latex']}$.")
+        factored = params["factored_latex"]
+    else:
+        rel = params["polynomial_latex"].rsplit(" ", 2)[-2]
+        roots = [sympy.Rational(params[k]) for k in ("root1", "root2")]
+        factored = rf"{_factor_latex(a, roots)} {rel} 0"
+    full.insert(
+        0,
+        MemoLine(
+            rf"Factorise: ${factored}$.",
+            hand=int(display != "rearrange"),
+            key="factorise",
+        ),
+    )
     if display == "rearrange":
-        full.insert(0, rf"Collect to one side: ${params['polynomial_latex']}$.")
+        full.insert(
+            0,
+            MemoLine(
+                rf"Collect to one side: ${params['polynomial_latex']}$.",
+                hand=1,
+                key="collect",
+            ),
+        )
     return ProblemCard(
         instruction="Solve for $x$:",
         display_math=(
@@ -556,15 +580,25 @@ def template_surd_equation(
     sq_c = c * c - b
     cand_str = r" \;\text{ or }\; ".join(rf"x = {t}" for t in cands)
     valid_str = r" \;\text{ or }\; ".join(rf"x = {t}" for t in valids)
+    # one method mark, by hand: isolating the radical where the paper prints it
+    # not isolated, otherwise the squaring (the first step the DBE memo ticks)
     full = [
-        rf"\text{{square both sides: }} {_term(a, 'x')} {_add_const(b)} = {rhs_sq}",
+        MemoLine(
+            rf"\text{{square both sides: }} {_term(a, 'x')} {_add_const(b)} = {rhs_sq}",
+            hand=int(display != "rearrange"),
+        ),
         rf"x^2 {_add_term(sq_x, 'x')} {_add_const(sq_c)} = 0",
-        rf"\text{{candidate roots: }} {cand_str}",
+        MemoLine(rf"\text{{candidate roots: }} {cand_str}", engine=2),
         rf"\text{{keep only where }} {rhs} \ge 0",
-        rf"\therefore {valid_str}",
+        MemoLine(rf"\therefore {valid_str}", engine=1),
     ]
     if display == "rearrange":
-        full.insert(0, rf"\text{{isolate the radical: }} {params['equation_latex']}")
+        full.insert(
+            0,
+            MemoLine(
+                rf"\text{{isolate the radical: }} {params['equation_latex']}", hand=1
+            ),
+        )
     return ProblemCard(
         instruction="Solve for $x$ (reject any extraneous roots):",
         display_math=(
@@ -584,12 +618,18 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
         rf"{params['line_latex']} \quad \text{{and}} \quad {params['parabola_latex']}"
     )
     full = [
-        rf"\text{{equate: }} x^2 {_add_term(p, 'x')} {_add_const(q)} "
-        rf"= {_term(m, 'x')} {_add_const(k)}",
-        rf"x^2 {_add_term(p - m, 'x')} {_add_const(q - k)} = 0",
-        rf"x = {x1} \;\text{{ or }}\; x = {x2}",
-        rf"\text{{substitute into }} y = {_term(m, 'x')} {_add_const(k)}:\; "
-        rf"({x1};\ {y1}) \;\text{{ and }}\; ({x2};\ {y2})",
+        MemoLine(
+            rf"\text{{equate: }} x^2 {_add_term(p, 'x')} {_add_const(q)} "
+            rf"= {_term(m, 'x')} {_add_const(k)}",
+            hand=1,
+        ),
+        MemoLine(rf"x^2 {_add_term(p - m, 'x')} {_add_const(q - k)} = 0", hand=1),
+        MemoLine(rf"x = {x1} \;\text{{ or }}\; x = {x2}", engine=2),
+        MemoLine(
+            rf"\text{{substitute into }} y = {_term(m, 'x')} {_add_const(k)}:\; "
+            rf"({x1};\ {y1}) \;\text{{ and }}\; ({x2};\ {y2})",
+            engine=2,
+        ),
     ]
     return ProblemCard(
         instruction="Solve the system simultaneously:",
@@ -611,12 +651,21 @@ def template_nonlinear_simultaneous_conic(
     lx1, ly1, lx2, ly2 = (sympy.latex(v) for v in (x1, y1, x2, y2))
     var = params["isolate_latex"].split("=")[0].strip()
     other = "x" if var == "y" else "y"
+    # the x-values' 2 marks sit on the line that shows them: the solved line when
+    # it solves for x, otherwise the pairs
+    x_marks = 2 if other == "x" else 0
     full = [
-        rf"\text{{from the line: }} {params['isolate_latex']}",
+        MemoLine(rf"\text{{from the line: }} {params['isolate_latex']}", hand=1),
         rf"\text{{substitute: }} {params['quadratic_latex']}",
-        rf"{other} = {sympy.latex(x1 if other == 'x' else y1)} \;\text{{ or }}\; "
-        rf"{other} = {sympy.latex(x2 if other == 'x' else y2)}",
-        rf"({lx1};\ {ly1}) \;\text{{ and }}\; ({lx2};\ {ly2})",
+        MemoLine(
+            rf"{other} = {sympy.latex(x1 if other == 'x' else y1)} \;\text{{ or }}\; "
+            rf"{other} = {sympy.latex(x2 if other == 'x' else y2)}",
+            engine=x_marks,
+        ),
+        MemoLine(
+            rf"({lx1};\ {ly1}) \;\text{{ and }}\; ({lx2};\ {ly2})",
+            engine=4 - x_marks,
+        ),
     ]
     return ProblemCard(
         instruction="Solve the system simultaneously:",
@@ -642,14 +691,24 @@ def template_quadratic_formula(
     two_a = 2 * a
     steps = [
         # 1. substitute a, b, c into the quadratic formula (the by-hand method line)
-        r"x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}"
-        rf" = \dfrac{{{-b} \pm \sqrt{{{disc}}}}}{{{two_a}}}",
+        MemoLine(
+            r"x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}"
+            rf" = \dfrac{{{-b} \pm \sqrt{{{disc}}}}}{{{two_a}}}",
+            hand=1,
+        ),
         # 2. the two roots, correct to two decimal places
-        rf"x = {_numtex(f'{rs:.2f}')} \text{{ or }} x = {_numtex(f'{rl:.2f}')}",
+        MemoLine(
+            rf"x = {_numtex(f'{rs:.2f}')} \text{{ or }} x = {_numtex(f'{rl:.2f}')}",
+            engine=2,
+        ),
     ]
     if display == "rearrange":
         steps.insert(
-            0, rf"\text{{collect to standard form: }} {params['equation_latex']}"
+            0,
+            MemoLine(
+                rf"\text{{collect to standard form: }} {params['equation_latex']}",
+                hand=1,
+            ),
         )
     return ProblemCard(
         instruction=r"Solve for $x$ (correct to two decimal places):",
@@ -719,24 +778,31 @@ def template_surd_identity_coefficients(
     if sur.replace(" ", "") == p["combo"].replace(" ", ""):
         answer += rf"\quad\text{{(read straight off the }}\sqrt{{{b}}}\text{{ parts)}}"
     steps = [
-        rf"{product} = {square} - {k} = {p['rational']}",
+        # the expanding, by hand
+        MemoLine(rf"{product} = {square} - {k} = {p['rational']}", hand=1),
         rf"\sqrt{{{radicand}}} = \sqrt{{{s * s} \times {b}}} = {s}\sqrt{{{b}}}",
         rf"{p['rational']} {sign} {s}\sqrt{{{b}}} = {rhs}",
-        r"\text{rational parts: }"
-        + _chain(
-            rat, p["rational"], p["alpha"], "p", p["rational"] - p["beta"], p["p"]
+        MemoLine(
+            r"\text{rational parts: }"
+            + _chain(
+                rat, p["rational"], p["alpha"], "p", p["rational"] - p["beta"], p["p"]
+            ),
+            engine=1,
         ),
-        rf"\sqrt{{{b}}}\text{{ parts: }}"
-        + _chain(
-            rf"{_term(p['gamma'], 'a')} {_add_const(p['delta'] * p['p'])}",
-            surd_val,
-            p["gamma"],
-            "a",
-            gamma_a,
-            p["a"],
-            given=rf"{sur} = {surd_val}",
+        MemoLine(
+            rf"\sqrt{{{b}}}\text{{ parts: }}"
+            + _chain(
+                rf"{_term(p['gamma'], 'a')} {_add_const(p['delta'] * p['p'])}",
+                surd_val,
+                p["gamma"],
+                "a",
+                gamma_a,
+                p["a"],
+                given=rf"{sur} = {surd_val}",
+            ),
+            engine=1,
         ),
-        answer,
+        MemoLine(answer, engine=1),
     ]
     if detail != "full":
         steps = [steps[0], steps[1], steps[3], steps[4], steps[5]]
@@ -801,13 +867,13 @@ def template_reciprocal_simultaneous(params: dict, detail: str = "full") -> Prob
         for x, y in sorted(params["solution_pairs"])
     )
     steps = [
-        rf"{u} = {sub_tex}",
-        rf"{_reciprocals(p, q, *bare)} = {k}",
+        MemoLine(rf"{u} = {sub_tex}", hand=1),
+        MemoLine(rf"{_reciprocals(p, q, *bare)} = {k}", hand=1),
         rf"\times xy:\quad {_term(p, ys)} {_then(q, xs)} = {_term(k, product)}",
-        rf"{sympy.latex(quadratic)} = 0",
+        MemoLine(rf"{sympy.latex(quadratic)} = 0", hand=1),  # standard form
         rf"{sympy.latex(sympy.factor(quadratic))} = 0",
-        v_line,
-        u_line,
+        MemoLine(v_line, engine=1),
+        MemoLine(u_line, engine=1),
         answer,
     ]
     return ProblemCard(
@@ -841,7 +907,10 @@ def template_factorised_roots(params: dict, detail: str = "full") -> ProblemCard
         if first != factor(0):
             steps.append(rf"{sympy.latex(first)} = 0")
         steps.append(
-            rf"x = {params['first_root']}\quad \text{{(equal roots: one value)}}"
+            MemoLine(
+                rf"x = {params['first_root']}\quad \text{{(equal roots: one value)}}",
+                engine=2,
+            )
         )
     else:
         steps.append(
@@ -849,8 +918,11 @@ def template_factorised_roots(params: dict, detail: str = "full") -> ProblemCard
         )
         # in the order of their factors, as the student reads them off
         steps.append(
-            rf"x = {params['first_root']} \;\text{{ or }}\; "
-            rf"x = {params['second_root']}"
+            MemoLine(
+                rf"x = {params['first_root']} \;\text{{ or }}\; "
+                rf"x = {params['second_root']}",
+                engine=2,
+            )
         )
     return ProblemCard(
         instruction="Solve for $x$:",
@@ -899,11 +971,17 @@ def template_telescoping_product(params: dict, detail: str = "full") -> ProblemC
             rf"{big} = {params['first']} + {params['period']}j,\ j \ge 0"
         )
     steps = [
-        rf"= {frac(s + d, s)} \times {frac(s + 2 * d, s + d)} \times "
-        rf"{frac(s + 3 * d, s + 2 * d)} \times \cdots \times "
-        rf"{frac(big, f'{big} - {d}')} \times {frac(top, big)} = {frac(top, s)}",
-        rf"{frac(top, s)} \text{{ is an integer when {s} divides }} {top}{on_list}",
-        last,
+        MemoLine(
+            rf"= {frac(s + d, s)} \times {frac(s + 2 * d, s + d)} \times "
+            rf"{frac(s + 3 * d, s + 2 * d)} \times \cdots \times "
+            rf"{frac(big, f'{big} - {d}')} \times {frac(top, big)} = {frac(top, s)}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"{frac(top, s)} \text{{ is an integer when {s} divides }} {top}{on_list}",
+            hand=1,
+        ),
+        MemoLine(last, hand=1),
     ]
     return ProblemCard(
         instruction=(
@@ -926,16 +1004,17 @@ def template_nonlinear_simultaneous_words(
     (xa, ya), (xb, yb) = sorted(params["solution_pairs"], key=lambda p: p[1])
     t = sympy.latex
     full = [
-        rf"{params['line_latex']} \quad \ldots (1)",
-        rf"{params['product_latex']} \quad \ldots (2)",
-        rf"\text{{(1) in (2): }} {params['substituted_latex']}",
-        params["quadratic_latex"],
+        MemoLine(rf"{params['line_latex']} \quad \ldots (1)", hand=1),
+        MemoLine(rf"{params['product_latex']} \quad \ldots (2)", hand=1),
+        MemoLine(rf"\text{{(1) in (2): }} {params['substituted_latex']}", hand=1),
+        MemoLine(params["quadratic_latex"], hand=1),  # standard form
     ]
     if params["reduced_latex"] != params["quadratic_latex"]:
         full.append(params["reduced_latex"])
     full += [
-        rf"y = {t(ya)} \;\text{{ or }}\; y = {t(yb)}",
-        rf"x = {t(xa)} \;\text{{ or }}\; x = {t(xb)}",
+        MemoLine(rf"y = {t(ya)} \;\text{{ or }}\; y = {t(yb)}", engine=1),
+        # the pairs' mark, where the memo ticks it: on the x-values
+        MemoLine(rf"x = {t(xa)} \;\text{{ or }}\; x = {t(xb)}", engine=1),
         rf"({t(xa)};\ {t(ya)}) \;\text{{ and }}\; ({t(xb)};\ {t(yb)})",
     ]
     return ProblemCard(
@@ -965,17 +1044,24 @@ def template_nested_radical_equation(params: dict, detail: str = "full") -> Prob
     a2 = r"\dfrac{1}{x}" if a == 1 else rf"\dfrac{{{a * a}}}{{x}}"
     rej, ans = _nr_frac(p["rejected"]), _nr_frac(p["x"])
     full = [
-        rf"\left(\sqrt{{{inner} + {q}}}\right)^{{2}} = "
-        rf"\left(\dfrac{{1}}{{\sqrt{{x}}}}\right)^{{2}}: \quad "
-        rf"{inner} + {q} = {over_x}",
-        rf"{inner} = {over_x} - {q}",
-        rf"\left({inner}\right)^{{2}} = \left({over_x} - {q}\right)^{{2}}: \quad "
-        rf"{a2} = \dfrac{{1}}{{x^{{2}}}} - \dfrac{{{2 * q}}}{{x}} + {q * q}",
-        rf"{p['x2']}x^{{2}} - {-p['x1']}x + 1 = 0",
+        MemoLine(
+            rf"\left(\sqrt{{{inner} + {q}}}\right)^{{2}} = "
+            rf"\left(\dfrac{{1}}{{\sqrt{{x}}}}\right)^{{2}}: \quad "
+            rf"{inner} + {q} = {over_x}",
+            hand=1,
+        ),
+        MemoLine(rf"{inner} = {over_x} - {q}", hand=1),
+        MemoLine(
+            rf"\left({inner}\right)^{{2}} = \left({over_x} - {q}\right)^{{2}}: \quad "
+            rf"{a2} = \dfrac{{1}}{{x^{{2}}}} - \dfrac{{{2 * q}}}{{x}} + {q * q}",
+            hand=1,
+        ),
+        MemoLine(rf"{p['x2']}x^{{2}} - {-p['x1']}x + 1 = 0", hand=1),
         rf"({_nr_coeff_x(r * r)} - 1)({_nr_coeff_x(s * s)} - 1) = 0",
         rf"x = {ans} \text{{ or }} x = {rej}; \text{{ at }} x = {rej}: "
         rf"{over_x} - {q} = {s * s} - {q} < 0, \text{{ so it is rejected}}",
-        rf"\therefore x = {ans}",
+        # the memo's "answer with selection"
+        MemoLine(rf"\therefore x = {ans}", engine=1),
     ]
     return ProblemCard(
         instruction="Solve for $x$:",

@@ -22,6 +22,7 @@ from content.problems.exponential_equation_two_unknowns import (
     exponential_equation_two_unknowns,
 )
 from worksheets.cards import (
+    MemoLine,
     ProblemCard,
 )
 from worksheets.registration import registers
@@ -113,25 +114,33 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
     quad += " = 0"
     steps = [
         rf"\text{{Let }} u = {k}^{{x}}\ (u > 0):\quad {quad}",
-        r"\text{ or }".join(rf"u = {u}" for u in cands),
+        MemoLine(r"\text{ or }".join(rf"u = {u}" for u in cands), engine=2),
     ]
     if j := params.get("fold_exponent"):
         # the printed middle term is k^(x+j); splitting it is the first mark, so
         # the marker's copy shows it before the substitution
         steps.insert(
             0,
-            rf"{k}^{{x + {j}}} = {k}^{{{j}}} \cdot {k}^{{x}}"
-            rf" = {k**j} \cdot {k}^{{x}}",
+            MemoLine(
+                rf"{k}^{{x + {j}}} = {k}^{{{j}}} \cdot {k}^{{x}}"
+                rf" = {k**j} \cdot {k}^{{x}}",
+                hand=1,
+            ),
         )
+    # the kept u's mark on the rejecting line, or on the first back-substitution
+    # when both are kept; the x-values' mark on the last line
     if rejected:
         rej = r",\ ".join(str(u) for u in rejected)
-        steps.append(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)")
-    for u in valid:
+        steps.append(
+            MemoLine(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)", engine=1)
+        )
+    for i, u in enumerate(valid):
         m, v = 0, 1
         while v < u:
             v *= k
             m += 1
-        steps.append(rf"{k}^x = {u} \Rightarrow x = {m}")
+        ticks = int(i == len(valid) - 1) + int(i == 0 and not rejected)
+        steps.append(MemoLine(rf"{k}^x = {u} \Rightarrow x = {m}", engine=ticks))
     return ProblemCard(
         instruction=r"Solve for $x$:",
         display_math=params["equation_latex"],
@@ -146,12 +155,18 @@ def template_exponential_common_base(params: dict, detail: str = "full") -> Prob
     coeff, power, total = params["coeff"], params["power"], params["total"]
     steps = [
         # 1. factor out the shared power (the by-hand method line)
-        rf"{a}^{{x + {k}}} + {a}^{{x}} = {a}^{{x}}\left({a}^{{{k}}} + 1\right)"
-        rf" = {total}",
+        MemoLine(
+            rf"{a}^{{x + {k}}} + {a}^{{x}} = {a}^{{x}}\left({a}^{{{k}}} + 1\right)"
+            rf" = {total}",
+            hand=1,
+        ),
         # 2. divide by the constant → isolate the power
-        rf"{coeff} \cdot {a}^{{x}} = {total} \;\Rightarrow\; {a}^{{x}} = {power}",
+        MemoLine(
+            rf"{coeff} \cdot {a}^{{x}} = {total} \;\Rightarrow\; {a}^{{x}} = {power}",
+            engine=1,
+        ),
         # 3. write as a like power and equate exponents
-        rf"{a}^{{x}} = {a}^{{{n}}} \;\Rightarrow\; x = {n}",
+        MemoLine(rf"{a}^{{x}} = {a}^{{{n}}} \;\Rightarrow\; x = {n}", engine=1),
     ]
     return ProblemCard(
         instruction=r"Solve for $x$:",
@@ -169,10 +184,13 @@ def template_exponent_simplify_constant(
     expr = rf"\dfrac{{{a}^{{x+{m}}} - {a}^{{x}}}}{{{a}^{{x+{k}}}}}"
     steps = [
         # 1. factor the shared power out of the numerator (the by-hand method line)
-        rf"{expr} = \dfrac{{{a}^{{x}}\left({a}^{{{m}}} - 1\right)}}"
-        rf"{{{a}^{{x}}\cdot {a}^{{{k}}}}}",
+        MemoLine(
+            rf"{expr} = \dfrac{{{a}^{{x}}\left({a}^{{{m}}} - 1\right)}}"
+            rf"{{{a}^{{x}}\cdot {a}^{{{k}}}}}",
+            hand=1,
+        ),
         # 2. cancel aˣ and evaluate the constant
-        rf"= \dfrac{{{a**m} - 1}}{{{a**k}}} = {sympy.latex(ans)}",
+        MemoLine(rf"= \dfrac{{{a**m} - 1}}{{{a**k}}} = {sympy.latex(ans)}", engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -198,15 +216,18 @@ def template_exponential_equation_two_unknowns(
     lhs, rhs = sides["m"], sides["n"]
     valued = rf"{lhs['low']}\cdot {p['bracket_m']} = {rhs['low']}\cdot {p['bracket_n']}"
     primed = rf"{lhs['low']}\cdot {lhs['other']} = {rhs['low']}\cdot {rhs['other']}"
+    # the brackets as powers of the primes, when they are not primes already; the
+    # prime-base mark, by hand, on the last of them
+    *bracketed, as_primes = dict.fromkeys([valued, primed])
     steps = [
-        rf"{lhs['factored']} = {rhs['factored']}",
-        # the brackets as powers of the primes, when they are not primes already
-        *dict.fromkeys([valued, primed]),
+        MemoLine(rf"{lhs['factored']} = {rhs['factored']}", hand=1),
+        *bracketed,
+        MemoLine(as_primes, hand=1),
         rf"{_power(p['base_m'], _lin('m', p['lo_m'] - p['i']))} = "
         rf"{_power(p['base_n'], _lin('n', p['lo_n'] - p['j']))}"
         r"\quad \text{(different primes: both exponents are } 0)",
-        rf"m = {m},\quad n = {n}",
-        rf"m + n = {p['answer']}",
+        MemoLine(rf"m = {m},\quad n = {n}", engine=1),
+        MemoLine(rf"m + n = {p['answer']}", engine=1),
     ]
     return ProblemCard(
         instruction=(
@@ -264,17 +285,28 @@ def template_exponential_equation_lead(
     steps = [
         rf"\text{{Let }} u = {k}^{{x}}\ (u > 0):\quad {params['quadratic_latex']}",
         rf"{factors} = 0",
-        rf"u = {_tex_rational(frac)} \text{{ or }} u = {whole}",
+        MemoLine(rf"u = {_tex_rational(frac)} \text{{ or }} u = {whole}", engine=2),
     ]
+    # the kept u's mark on the rejecting line, or on the first back-substitution
+    # when both are kept; the x-values' mark on the last line
     rejected = sorted(params["rejected_u"])
     if rejected:
         rej = r",\ ".join(_tex_rational(u) for u in rejected)
-        steps.append(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)")
-    for u in sorted(params["valid_u"]):
+        steps.append(
+            MemoLine(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)", engine=1)
+        )
+    valid = sorted(params["valid_u"])
+    for i, u in enumerate(valid):
         x = sympy.log(u, k)
         x = int(sympy.nsimplify(x))
         power = rf"{k}^{{{x}}}"
-        steps.append(rf"{k}^x = {_tex_rational(u)} = {power} \Rightarrow x = {x}")
+        ticks = int(i == len(valid) - 1) + int(i == 0 and not rejected)
+        steps.append(
+            MemoLine(
+                rf"{k}^x = {_tex_rational(u)} = {power} \Rightarrow x = {x}",
+                engine=ticks,
+            )
+        )
     return ProblemCard(
         instruction=r"Solve for $x$:",
         display_math=params["equation_latex"],

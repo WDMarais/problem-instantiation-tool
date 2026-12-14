@@ -86,6 +86,7 @@ from content.problems.slow_clock_series import model as slow_clock_series_model
 from content.steps.sequences import first as sequences_first
 from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import (
+    MemoLine,
     ProblemCard,
 )
 from worksheets.registration import register, registers
@@ -135,10 +136,10 @@ def template_arith_nth_term_formula(
             rf"a = {a}, \quad d = {d}",
             r"T_n = a + (n-1)d",
             rf"T_n = {a} + (n-1)({d})",
-            rf"T_n = {ans}",
+            MemoLine(rf"T_n = {ans}", engine=2),
         ]
     else:
-        steps = [rf"a = {a}, \quad d = {d}", rf"T_n = {ans}"]
+        steps = [rf"a = {a}, \quad d = {d}", MemoLine(rf"T_n = {ans}", engine=2)]
     return ProblemCard(
         instruction=(
             f"Determine the general term $T_n$ of {_seq_noun('arithmetic', labeled)}:"
@@ -183,10 +184,14 @@ def template_arith_find_n(params: dict, detail: str = "full") -> ProblemCard:
         steps = [
             rf"a = {a}, \quad d = {d}",
             rf"T_n = {a} + (n-1)({d}) = {target}",
-            rf"n = {ans}",
+            MemoLine(rf"n = {ans}", engine=2),
         ]
     else:
-        steps = [rf"{a} + (n-1)({d}) = {target} \;\Rightarrow\; n = {ans}"]
+        steps = [
+            MemoLine(
+                rf"{a} + (n-1)({d}) = {target} \;\Rightarrow\; n = {ans}", engine=2
+            )
+        ]
     return ProblemCard(
         instruction=rf"Which term of the arithmetic sequence is equal to ${target}$?",
         display_math=_seq_display([t1, t2, t3]),
@@ -248,10 +253,10 @@ def template_geo_nth_term_formula(
             rf"a = {a}, \quad r = {r}",
             r"T_n = a \cdot r^{\,n-1}",
             rf"T_n = ({a})({r})^{{\,n-1}}",
-            rf"T_n = {ans}",
+            MemoLine(rf"T_n = {ans}", engine=2),
         ]
     else:
-        steps = [rf"a = {a}, \quad r = {r}", rf"T_n = {ans}"]
+        steps = [rf"a = {a}, \quad r = {r}", MemoLine(rf"T_n = {ans}", engine=2)]
     return ProblemCard(
         instruction=(
             f"Determine the general term $T_n$ of {_seq_noun('geometric', labeled)}:"
@@ -317,10 +322,10 @@ def template_quad_nth_term_formula(
             rf"2a = {2 * a} \;\Rightarrow\; a = {a}",
             rf"3a + b = {d1} \;\Rightarrow\; b = {b}",
             rf"a + b + c = {t1} \;\Rightarrow\; c = {c}",
-            rf"T_n = {ans}",
+            MemoLine(rf"T_n = {ans}", engine=3),
         ]
     else:
-        steps = [rf"a = {a},\ b = {b},\ c = {c}", rf"T_n = {ans}"]
+        steps = [rf"a = {a},\ b = {b},\ c = {c}", MemoLine(rf"T_n = {ans}", engine=3)]
     return ProblemCard(
         instruction=(
             f"Determine the general term $T_n$ of {_seq_noun('quadratic', labeled)}:"
@@ -374,13 +379,13 @@ def template_quad_consecutive_diff(params: dict, detail: str = "full") -> Proble
         steps = [
             rf"T_n = {f_l}",
             rf"T_{{n+1}} - T_n = 2an + (a+b) = {2 * a}n {ab_str}",
-            rf"{2 * a}n {ab_str} = {d} \;\Rightarrow\; n = {n}",
-            rf"\text{{larger term}} = T_{{{n + 1}}} = {larger}",
+            MemoLine(rf"{2 * a}n {ab_str} = {d} \;\Rightarrow\; n = {n}", engine=1),
+            MemoLine(rf"\text{{larger term}} = T_{{{n + 1}}} = {larger}", engine=2),
         ]
     else:
         steps = [
-            rf"{2 * a}n {ab_str} = {d} \;\Rightarrow\; n = {n}",
-            rf"T_{{{n + 1}}} = {larger}",
+            MemoLine(rf"{2 * a}n {ab_str} = {d} \;\Rightarrow\; n = {n}", engine=1),
+            MemoLine(rf"T_{{{n + 1}}} = {larger}", engine=2),
         ]
     return ProblemCard(
         instruction=(
@@ -402,14 +407,20 @@ def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemC
     m_lo, m_hi = ask.result("m_low"), ask.result("m_high")
     if detail == "full":
         steps = [
-            rf"T_2 = T_{{{last - 1}}} = {ti}\ \text{{(largest interior term)}};\ "
-            rf"{ti} + m < 0 \;\Rightarrow\; m < {m_hi}",
-            rf"T_1 = T_{{{last}}} = {tb}\ \text{{must stay}} \ge 0;\ "
-            rf"{tb} + m \ge 0 \;\Rightarrow\; m \ge {m_lo}",
-            rf"\therefore\ {m_lo} \le m < {m_hi}",
+            MemoLine(
+                rf"T_2 = T_{{{last - 1}}} = {ti}\ \text{{(largest interior term)}};\ "
+                rf"{ti} + m < 0 \;\Rightarrow\; m < {m_hi}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"T_1 = T_{{{last}}} = {tb}\ \text{{must stay}} \ge 0;\ "
+                rf"{tb} + m \ge 0 \;\Rightarrow\; m \ge {m_lo}",
+                engine=1,
+            ),
+            MemoLine(rf"\therefore\ {m_lo} \le m < {m_hi}", engine=1),
         ]
     else:
-        steps = [rf"{m_lo} \le m < {m_hi}"]
+        steps = [MemoLine(rf"{m_lo} \le m < {m_hi}", engine=3)]
     return ProblemCard(
         instruction=(
             rf"The value of $m$ is added to each term of the quadratic sequence "
@@ -615,12 +626,12 @@ def template_arith_series_sum(
             rf"a = {a}, \quad d = {d}, \quad n = {n}",
             r"S_n = \frac{n}{2}\left[\,2a + (n-1)d\,\right]",
             rf"S_{{{n}}} = \frac{{{n}}}{{2}}\left[\,2({a}) + ({n}-1)({d})\,\right]",
-            rf"S_{{{n}}} = {ans}",
+            MemoLine(rf"S_{{{n}}} = {ans}", engine=3),
         ]
     else:
         steps = [
             r"S_n = \frac{n}{2}\left[\,2a + (n-1)d\,\right]",
-            rf"S_{{{n}}} = {ans}",
+            MemoLine(rf"S_{{{n}}} = {ans}", engine=3),
         ]
     if display == "stated":
         return ProblemCard(
@@ -653,12 +664,12 @@ def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCar
             r"S_n = \frac{a\left(r^{\,n} - 1\right)}{r - 1}",
             rf"S_{{{n}}} = \frac{{({a})\left(\left({r_l}\right)^{{{n}}} - 1\right)}}"
             rf"{{{r_l} - 1}}",
-            rf"S_{{{n}}} = {ans_l}",
+            MemoLine(rf"S_{{{n}}} = {ans_l}", engine=3),
         ]
     else:
         steps = [
             r"S_n = \frac{a\left(r^{\,n} - 1\right)}{r - 1}",
-            rf"S_{{{n}}} = {ans_l}",
+            MemoLine(rf"S_{{{n}}} = {ans_l}", engine=3),
         ]
     return ProblemCard(
         instruction=(
@@ -681,12 +692,15 @@ def template_geo_series_infinite(params: dict, detail: str = "full") -> ProblemC
             rf"|r| = {abs_r_l} < 1 \;\Rightarrow\; S_\infty \text{{ exists}}",
             r"S_\infty = \frac{a}{1 - r}",
             rf"S_\infty = \frac{{{a}}}{{1 - \left({r_l}\right)}}",
-            rf"S_\infty = {ans_l}",
+            MemoLine(rf"S_\infty = {ans_l}", engine=3),
         ]
     else:
         steps = [
             r"S_\infty = \frac{a}{1 - r}",
-            rf"S_\infty = \frac{{{a}}}{{1 - \left({r_l}\right)}} = {ans_l}",
+            MemoLine(
+                rf"S_\infty = \frac{{{a}}}{{1 - \left({r_l}\right)}} = {ans_l}",
+                engine=3,
+            ),
         ]
     return ProblemCard(
         instruction=r"Calculate $S_\infty$ of the convergent geometric series:",
@@ -784,13 +798,19 @@ def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
         steps = [
             rf"a = {a}, \quad r = {r_l}",
             rf"T_n = ({a})\left({r_l}\right)^{{\,n-1}} = {target_l}",
-            rf"\left({r_l}\right)^{{\,n-1}} = {quotient}"
-            rf" \;\Rightarrow\; n = {ans}",
+            MemoLine(
+                rf"\left({r_l}\right)^{{\,n-1}} = {quotient}"
+                rf" \;\Rightarrow\; n = {ans}",
+                engine=3,
+            ),
         ]
     else:
         steps = [
-            rf"({a})\left({r_l}\right)^{{\,n-1}} = {target_l}"
-            rf" \;\Rightarrow\; n = {ans}"
+            MemoLine(
+                rf"({a})\left({r_l}\right)^{{\,n-1}} = {target_l}"
+                rf" \;\Rightarrow\; n = {ans}",
+                engine=3,
+            )
         ]
     return ProblemCard(
         instruction=(
@@ -916,12 +936,20 @@ def _quad_x_value(p: dict) -> PartText:
     return PartText(
         "Determine the value of $x$.",
         [
-            r"\text{First differences: } "
-            + r";\ ".join(f"{{{_lin(*di)}}}" for di in d),
-            rf"\text{{Second differences: }} {{{_lin(*s[0])}}};\ {_lin(*s[1])}",
-            rf"{_lin(*s[0])} = {_lin(*s[1])}",
+            MemoLine(
+                r"\text{First differences: } "
+                + r";\ ".join(f"{{{_lin(*di)}}}" for di in d),
+                hand=1,
+            ),
+            MemoLine(
+                rf"\text{{Second differences: }} {{{_lin(*s[0])}}};\ {_lin(*s[1])}",
+                hand=1,
+            ),
+            MemoLine(rf"{_lin(*s[0])} = {_lin(*s[1])}", hand=1),
             rf"{_lin(coef, 0)} = {rhs}",
-            rf"x = {quad_pattern_in_x_model(p).ask('x').result('x')}",
+            MemoLine(
+                rf"x = {quad_pattern_in_x_model(p).ask('x').result('x')}", engine=1
+            ),
         ],
     )
 
@@ -939,7 +967,7 @@ def _quad_x_general(p: dict) -> PartText:
             rf"2a = {2 * a} \;\Rightarrow\; a = {a}",
             rf"3a + b = {d[0]} \;\Rightarrow\; b = {b}",
             rf"a + b + c = {t[0]} \;\Rightarrow\; c = {c}",
-            rf"T_n = {sympy.latex(ask.result('general_term'))}",
+            MemoLine(rf"T_n = {sympy.latex(ask.result('general_term'))}", engine=3),
         ],
     )
 
@@ -965,12 +993,20 @@ def _quad_x_sum(p: dict) -> PartText:
         [
             rf"\text{{First differences: }} {{{d1}}};\ {d1 + 2 * a};\ {d1 + 4 * a};\ "
             rf"\dots\quad d = {2 * a}",
-            rf"S_n = \frac{{n}}{{2}}\left[\,2({d1}) + (n-1)({2 * a})\,\right] "
-            rf"= {sympy.latex(s_n)}",
+            MemoLine(
+                rf"S_n = \frac{{n}}{{2}}\left[\,2({d1}) + (n-1)({2 * a})\,\right] "
+                rf"= {sympy.latex(s_n)}",
+                hand=1,
+            ),
             rf"{sympy.latex(s_n)} {rel} {k}",
-            rf"{sympy.latex(standard)} > 0",
+            MemoLine(rf"{sympy.latex(standard)} > 0", hand=1),
             rf"n < {_root_tex(lo, n_ans)} \ \text{{or}}\ n > {_root_tex(hi, n_ans)}",
-            rf"n > {_root_tex(hi, n_ans)}\ \ (n > 0) \;\Rightarrow\; n = {n_ans}",
+            # the memo's two marks here: the selection (n > 0) by hand, the n graded
+            MemoLine(
+                rf"n > {_root_tex(hi, n_ans)}\ \ (n > 0) \;\Rightarrow\; n = {n_ans}",
+                engine=1,
+                hand=1,
+            ),
         ],
     )
 
@@ -1027,13 +1063,25 @@ def _clock_time(p: dict) -> PartText:
         f"Determine the time clock B shows when clock A shows {p['end']}. Give "
         "the time to the nearest minute.",
         [
-            rf"n = \frac{{{d}}}{{{b}}} = {n} \ \text{{intervals of {b} minutes}}",
-            rf"a = {sympy.latex(f)} \times {b} = {a_l}, \quad r = {r_l}",
+            MemoLine(
+                rf"n = \frac{{{d}}}{{{b}}} = {n} \ \text{{intervals of {b} minutes}}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"a = {sympy.latex(f)} \times {b} = {a_l}, \quad r = {r_l}", engine=2
+            ),
             r"S_n = \frac{a\left(1 - r^{\,n}\right)}{1 - r}",
-            rf"S_{{{n}}} = \frac{{{a_l}\left(1 - \left({r_l}\right)^{{{n}}}\right)}}"
-            rf"{{1 - {r_l}}} = {s_n} \ \text{{minutes}}",
-            rf"\text{{{p['start']} + {_num_text(s_n)} minutes}} \approx "
-            rf"\text{{{ask.result('time')}}}",
+            MemoLine(
+                rf"S_{{{n}}} = \frac{{{a_l}\left(1 - "
+                rf"\left({r_l}\right)^{{{n}}}\right)}}"
+                rf"{{1 - {r_l}}} = {s_n} \ \text{{minutes}}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{{p['start']} + {_num_text(s_n)} minutes}} \approx "
+                rf"\text{{{ask.result('time')}}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1052,19 +1100,26 @@ def _clock_ever(p: dict) -> PartText:
     if ask.result("ever") == "yes":
         verdict = [
             rf"{k} < {inf_v}",
-            rf"\text{{Yes: the sums pass {k} minutes, so clock B shows {target}}}",
+            MemoLine(
+                rf"\text{{Yes: the sums pass {k} minutes, so clock B shows {target}}}",
+                engine=1,
+            ),
         ]
     else:
         verdict = [
             rf"{k} > {inf_v}",
-            rf"\text{{No: clock B never shows {target}}}",
+            MemoLine(rf"\text{{No: clock B never shows {target}}}", engine=1),
         ]
     return PartText(
         f"If both clocks keep running in this way, will clock B ever show "
         f"{target}? Support your answer with a calculation.",
         [
-            rf"S_\infty = \frac{{a}}{{1 - r}} = \frac{{{a_l}}}{{1 - {r_l}}} = {inf_l}"
-            r" \ \text{minutes}",
+            MemoLine(
+                rf"S_\infty = \frac{{a}}{{1 - r}} = "
+                rf"\frac{{{a_l}}}{{1 - {r_l}}} = {inf_l}"
+                r" \ \text{minutes}",
+                engine=1,
+            ),
             r"S_n < S_\infty \ \text{for every } n",
             rf"\text{{{target} is {k} minutes after {p['start']}}}",
             *verdict,
@@ -1130,9 +1185,9 @@ def _as_term(p: dict) -> PartText:
     return PartText(
         f"Which term of the series is equal to ${v}$?",
         [
-            rf"T_n = {a} + (n - 1)({d}) = {v}",
+            MemoLine(rf"T_n = {a} + (n - 1)({d}) = {v}", hand=1),
             rf"{_lin_n(d, a - d)} = {v}",
-            rf"n = {n}",
+            MemoLine(rf"n = {n}", engine=1),
         ],
     )
 
@@ -1145,9 +1200,11 @@ def _as_sum(p: dict) -> PartText:
         r"Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify "
         "fully.",
         [
-            rf"S_n = \frac{{n}}{{2}}\left[2({a}) + (n - 1)({d})\right]",
+            MemoLine(
+                rf"S_n = \frac{{n}}{{2}}\left[2({a}) + (n - 1)({d})\right]", hand=1
+            ),
             rf"S_n = \frac{{n}}{{2}}\left[{_lin_n(d, 2 * a - d)}\right]",
-            rf"S_n = {sympy.latex(ask.result('sum_expr'))}",
+            MemoLine(rf"S_n = {sympy.latex(ask.result('sum_expr'))}", engine=1),
         ],
     )
 
@@ -1160,9 +1217,9 @@ def _as_sigma(p: dict) -> PartText:
     return PartText(
         "Calculate the value of:",
         [
-            rf"S_{{{big_n}}} - S_{{{below}}}",
+            MemoLine(rf"S_{{{big_n}}} - S_{{{below}}}", hand=1),
             rf"= \left[{_s_at(s, big_n)}\right] - \left[{_s_at(s, below)}\right]",
-            rf"= {ask.result('sigma')}",
+            MemoLine(rf"= {ask.result('sigma')}", engine=1),
         ],
         display_math=_arith_sigma_tex(p),
     )
@@ -1267,9 +1324,9 @@ def _arithmetic_series_term(v: dict) -> PartText:
     return PartText(
         f"Determine $T_{{{k}}}$.",
         [
-            _as_d_line(v),
-            rf"T_{{{k}}} = {a} + ({k} - 1)({d})",
-            rf"T_{{{k}}} = {v['T_k']}",
+            MemoLine(_as_d_line(v), engine=1),
+            MemoLine(rf"T_{{{k}}} = {a} + ({k} - 1)({d})", hand=1),
+            MemoLine(rf"T_{{{k}}} = {v['T_k']}", engine=1),
         ],
     )
 
@@ -1281,7 +1338,13 @@ def _arithmetic_series_sum(v: dict) -> PartText:
         if v["display"] == "stated"
         else f"Calculate $S_{{{k}}}$."
     )
-    return PartText(ask, [_sum_line(a, d, k), rf"S_{{{k}}} = {v['S_k']}"])
+    return PartText(
+        ask,
+        [
+            MemoLine(_sum_line(a, d, k), hand=1),
+            MemoLine(rf"S_{{{k}}} = {v['S_k']}", engine=1),
+        ],
+    )
 
 
 def _arithmetic_series_which_term(v: dict) -> PartText:
@@ -1289,9 +1352,9 @@ def _arithmetic_series_which_term(v: dict) -> PartText:
     return PartText(
         f"Determine the value of $n$ for which $T_n = {value}$.",
         [
-            rf"T_n = {a} + (n - 1)({d}) = {value}",
-            rf"{_lin_n(d, a - d)} = {value}",
-            rf"n = {v['n_value']}",
+            MemoLine(rf"T_n = {a} + (n - 1)({d}) = {value}", hand=1),
+            MemoLine(rf"{_lin_n(d, a - d)} = {value}", engine=1),
+            MemoLine(rf"n = {v['n_value']}", engine=1),
         ],
     )
 
@@ -1304,10 +1367,17 @@ def _arithmetic_series_added_sigma(v: dict) -> PartText:
         f"terms is ${s_n}$. Write down, in sigma notation, an equation for the sum "
         "of the terms that were added.",
         [
-            rf"T_n = {a} + (n - 1)({d}) = {general}",
+            MemoLine(rf"T_n = {a} + (n - 1)({d}) = {general}", hand=1),
             rf"{_sum_line(a, d, k)} = {v['S_k']}",
-            rf"S_{{{big_n}}} - S_{{{k}}} = {s_n} - {_paren(v['S_k'])} = {v['added']}",
-            rf"\sum_{{n={k + 1}}}^{{{big_n}}}\left({general}\right) = {v['added']}",
+            MemoLine(
+                rf"S_{{{big_n}}} - S_{{{k}}} = "
+                rf"{s_n} - {_paren(v['S_k'])} = {v['added']}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\sum_{{n={k + 1}}}^{{{big_n}}}\left({general}\right) = {v['added']}",
+                hand=2,
+            ),
         ],
     )
 
@@ -1356,9 +1426,17 @@ def _quad_pattern_from_differences_previous(v: dict) -> PartText:
         f"Given that $T_{{{k}}} = {v['T_K']}$, calculate $T_{{{k - 1}}}$.",
         [
             rf"\text{{second difference}} = {_paren(t2)} - {_paren(t1)} = {s}",
-            rf"T_{{{k}}} - T_{{{k - 1}}} = {f1} + ({k - 1} - 1)({s})"
-            rf" = {v['f_into']}",
-            rf"T_{{{k - 1}}} = {v['T_K']} - {_lx(v['f_into'])} = {v['T_prev']}",
+            MemoLine(
+                rf"T_{{{k}}} - T_{{{k - 1}}} = {f1} + ({k - 1} - 1)({s})"
+                rf" = {v['f_into']}",
+                engine=1,
+            ),
+            # the memo's method and answer marks on this line
+            MemoLine(
+                rf"T_{{{k - 1}}} = {v['T_K']} - {_lx(v['f_into'])} = {v['T_prev']}",
+                engine=1,
+                hand=1,
+            ),
         ],
     )
 
@@ -1369,12 +1447,20 @@ def _quad_pattern_from_differences_general_term(v: dict) -> PartText:
     return PartText(
         f"Given that $T_{{{mm}}} = {v['T_m']}$, determine the general term $T_n$.",
         [
-            rf"2a = {v['s']} \Rightarrow a = {lx(a)}",
-            rf"3a + b = {v['f1']} \Rightarrow 3\left({lx(a)}\right) + b = {v['f1']}"
-            rf" \Rightarrow b = {lx(b)}",
-            rf"T_{{{mm}}} = {_lx(a)}({mm})^2 + {_lx(b)}({mm}) + c = {v['T_m']}"
-            rf" \Rightarrow c = {lx(c)}",
-            rf"T_n = {lx(v['general_term'])}",
+            # a: the memo's two marks, one graded and the second difference by hand
+            MemoLine(rf"2a = {v['s']} \Rightarrow a = {lx(a)}", engine=1, hand=1),
+            MemoLine(
+                rf"3a + b = {v['f1']} \Rightarrow 3\left({lx(a)}\right) + b = {v['f1']}"
+                rf" \Rightarrow b = {lx(b)}",
+                engine=1,
+            ),
+            # c: the method by hand; its value is graded within T_n
+            MemoLine(
+                rf"T_{{{mm}}} = {_lx(a)}({mm})^2 + {_lx(b)}({mm}) + c = {v['T_m']}"
+                rf" \Rightarrow c = {lx(c)}",
+                hand=1,
+            ),
+            MemoLine(rf"T_n = {lx(v['general_term'])}", engine=1),
         ],
     )
 
@@ -1416,8 +1502,14 @@ def _quad_pattern_show_show_term(v: dict) -> PartText:
     return PartText(
         f"Show that $T_{{{p}}} = {v['claimed_T_p']}$.",
         [
-            rf"\text{{second difference}} = {_paren(f2)} - {_paren(f1)} = {s}",
-            r"\text{first differences: } " + r";\ ".join(f"{{{x}}}" for x in diffs),
+            MemoLine(
+                rf"\text{{second difference}} = {_paren(f2)} - {_paren(f1)} = {s}",
+                hand=1,
+            ),
+            MemoLine(
+                r"\text{first differences: } " + r";\ ".join(f"{{{x}}}" for x in diffs),
+                engine=1,
+            ),
             rf"T_{{{p}}} = {added} = {v['T_p']}",
         ],
     )
@@ -1429,11 +1521,17 @@ def _quad_pattern_show_show_general(v: dict) -> PartText:
     return PartText(
         f"Show that $T_n = {lx(v['claimed_general'])}$.",
         [
-            rf"2a = {v['s']} \Rightarrow a = {lx(a)}",
-            rf"3a + b = {v['f1']} \Rightarrow 3\left({lx(a)}\right) + b = {v['f1']}"
-            rf" \Rightarrow b = {lx(b)}",
-            rf"a + b + c = {v['t1']} \Rightarrow {lx(a)} + {_lx(b)} + c = {v['t1']}"
-            rf" \Rightarrow c = {lx(c)}",
+            MemoLine(rf"2a = {v['s']} \Rightarrow a = {lx(a)}", hand=1),
+            MemoLine(
+                rf"3a + b = {v['f1']} \Rightarrow 3\left({lx(a)}\right) + b = {v['f1']}"
+                rf" \Rightarrow b = {lx(b)}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"a + b + c = {v['t1']} \Rightarrow {lx(a)} + {_lx(b)} + c = {v['t1']}"
+                rf" \Rightarrow c = {lx(c)}",
+                hand=1,
+            ),
             rf"T_n = {lx(v['general_term'])}",
         ],
     )
@@ -1447,10 +1545,13 @@ def _quad_pattern_show_show_monotone(v: dict) -> PartText:
     return PartText(
         rf"Show that the pattern is {word} for all $n \in \mathbb{{N}}$.",
         [
-            rf"T_n' = {sympy.latex(v['dT'])} {sign} 0",
-            rf"n > {bound}",
-            rf"\therefore T_n \text{{ is {word} for all }} n \in \mathbb{{N}}"
-            rf"\text{{, since every }} n \geq 1 > {bound}",
+            MemoLine(rf"T_n' = {sympy.latex(v['dT'])} {sign} 0", engine=1),
+            MemoLine(rf"n > {bound}", engine=1),
+            MemoLine(
+                rf"\therefore T_n \text{{ is {word} for all }} n \in \mathbb{{N}}"
+                rf"\text{{, since every }} n \geq 1 > {bound}",
+                hand=1,
+            ),
         ],
     )
 
@@ -1500,7 +1601,10 @@ def _shrinking_circles_radius(v: dict) -> PartText:
             rf"r_2 = {_halved(big_r, v['r_2'])}"
             r" \text{ (its diameter is circle 1's radius)}",
             rf"r = {lx(v['ratio'])}",
-            rf"r_{{{k}}} = {big_r}{_HALF}^{{{k - 1}}} = {lx(v['r_k'])}\text{{ cm}}",
+            MemoLine(
+                rf"r_{{{k}}} = {big_r}{_HALF}^{{{k - 1}}} = {lx(v['r_k'])}\text{{ cm}}",
+                engine=2,
+            ),
         ],
     )
 
@@ -1513,13 +1617,26 @@ def _shrinking_circles_area_sum(v: dict) -> PartText:
     return PartText(
         f"Find the total area of the first {n_circles} circles.",
         [
-            rf"\text{{areas: }} {lx(a1)};\ {lx(v['area_2'])};\ {lx(third)};\ \ldots",
-            rf"a = {lx(a1)},\ r = {_HALF}^2 = {lx(q)}"
-            r" \text{ (each radius is half the last)}",
-            rf"S_{{{n_circles}}} = \frac{{{lx(a1)}\left(\left({lx(q)}\right)"
-            rf"^{{{n_circles}}} - 1\right)}}{{{lx(q)} - 1}}",
-            rf"= {lx(v['S_N'])} \approx "
-            rf"{_dp2tex(_half_up(float(v['S_N'].evalf(30)), 2))}\text{{ cm}}^2",
+            MemoLine(
+                rf"\text{{areas: }} {lx(a1)};\ {lx(v['area_2'])};\ "
+                rf"{lx(third)};\ \ldots",
+                engine=1,
+            ),
+            MemoLine(
+                rf"a = {lx(a1)},\ r = {_HALF}^2 = {lx(q)}"
+                r" \text{ (each radius is half the last)}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"S_{{{n_circles}}} = \frac{{{lx(a1)}\left(\left({lx(q)}\right)"
+                rf"^{{{n_circles}}} - 1\right)}}{{{lx(q)} - 1}}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"= {lx(v['S_N'])} \approx "
+                rf"{_dp2tex(_half_up(float(v['S_N'].evalf(30)), 2))}\text{{ cm}}^2",
+                engine=1,
+            ),
         ],
     )
 
@@ -1530,10 +1647,18 @@ def _shrinking_circles_which_circle(v: dict) -> PartText:
     return PartText(
         f"Which circle's diameter is ${lx(v['D'])}$ cm?",
         [
-            rf"r = \frac{{1}}{{2}} \times {lx(v['D'])} = {lx(v['r_target'])}",
-            rf"{v['R']}{_HALF}^{{n - 1}} = {lx(v['r_target'])}",
-            rf"{_HALF}^{{n - 1}} = {lx(power)} = {_HALF}^{{{n_c - 1}}}",
-            rf"n - 1 = {n_c - 1} \Rightarrow n = {n_c}\text{{: circle {n_c}}}",
+            MemoLine(
+                rf"r = \frac{{1}}{{2}} \times {lx(v['D'])} = {lx(v['r_target'])}",
+                engine=1,
+            ),
+            MemoLine(rf"{v['R']}{_HALF}^{{n - 1}} = {lx(v['r_target'])}", hand=1),
+            MemoLine(
+                rf"{_HALF}^{{n - 1}} = {lx(power)} = {_HALF}^{{{n_c - 1}}}", engine=1
+            ),
+            MemoLine(
+                rf"n - 1 = {n_c - 1} \Rightarrow n = {n_c}\text{{: circle {n_c}}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1581,7 +1706,7 @@ def _geo_sigma_upper_limit_general_term(v: dict) -> PartText:
         r"Write $T_n$, the general term of the series.",
         [
             rf"r = \frac{{{t2}}}{{{t1}}} = {r}",
-            rf"T_n = {t1}({r})^{{n - 1}}",
+            MemoLine(rf"T_n = {t1}({r})^{{n - 1}}", engine=1),
         ],
     )
 
@@ -1595,11 +1720,21 @@ def _geo_sigma_upper_limit_sigma_limit(v: dict) -> PartText:
     return PartText(
         rf"Find $k$ if ${sigma}$.",
         [
-            rf"{a} + {v['s_second']} + \ldots\ (p = 1, 2, \ldots):\ "
-            rf"a = {a},\ r = {r}",
-            rf"S_k = \frac{{{a}\left({r}^{{k}} - 1\right)}}{{{r} - 1}} = {g(total)}",
+            MemoLine(
+                rf"{a} + {v['s_second']} + \ldots\ (p = 1, 2, \ldots):\ "
+                rf"a = {a},\ r = {r}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"S_k = \frac{{{a}\left({r}^{{k}} - 1\right)}}"
+                rf"{{{r} - 1}} = {g(total)}",
+                hand=1,
+            ),
             rf"{r}^{{k}} - 1 = {g(power - 1)}",
-            rf"{r}^{{k}} = {g(power)} = {r}^{{{k}}} \Rightarrow k = {k}",
+            # the power and k, both graded, on the one line that shows them
+            MemoLine(
+                rf"{r}^{{k}} = {g(power)} = {r}^{{{k}}} \Rightarrow k = {k}", engine=2
+            ),
         ],
     )
 
@@ -1633,17 +1768,27 @@ def template_linked_series_first_term(
     lhs = sympy.expand(clear * s_n)
     rhs = sympy.expand(clear * (s_inf + gap))
     steps = [
-        rf"S_{{{big_n}}} = \frac{{{big_n}}}{{2}}\left[2a + {big_n - 1}({d})\right]"
-        rf" = {lx(s_n)}",
-        rf"S_\infty = \frac{{a}}{{1 - \left({lx(r)}\right)}} = {lx(s_inf)}",
-        rf"{lx(s_n)} = {lx(s_inf)} {'+' if gap >= 0 else '-'} {abs(gap)}",
+        # the sum's two marks: the substitution by hand, the simplified sum graded
+        MemoLine(
+            rf"S_{{{big_n}}} = \frac{{{big_n}}}{{2}}\left[2a + {big_n - 1}({d})\right]"
+            rf" = {lx(s_n)}",
+            engine=1,
+            hand=1,
+        ),
+        MemoLine(
+            rf"S_\infty = \frac{{a}}{{1 - \left({lx(r)}\right)}} = {lx(s_inf)}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"{lx(s_n)} = {lx(s_inf)} {'+' if gap >= 0 else '-'} {abs(gap)}", hand=1
+        ),
     ]
     if clear != 1:
         steps.append(rf"{lx(lhs)} = {lx(rhs)}")
     steps += [
         rf"{lx(sympy.expand(clear * (big_n - k)) * sequences_first)}"
         rf" = {lx(clear * (gap - c))}",
-        rf"a = {v['a']}",
+        MemoLine(rf"a = {v['a']}", engine=1),
     ]
     return ProblemCard(
         instruction=(
@@ -1708,11 +1853,19 @@ def _geo_series_in_t_t(p: dict) -> PartText:
     return PartText(
         f"Show that $t = {p['t']}$.",
         [
-            rf"\dfrac{{{_t_plus(u2)}}}{{{_t_plus(u1)}}} = "
-            rf"\dfrac{{{_t_plus(u3)}}}{{{_t_plus(u2)}}}",
-            rf"{_t_factor(u2)}^{{2}} = "
-            + "".join(sorted((_t_factor(u1), _t_factor(u3)), key=lambda f: f != "t")),
-            rf"{sympy.latex(left)} = {sympy.latex(right)}",
+            MemoLine(
+                rf"\dfrac{{{_t_plus(u2)}}}{{{_t_plus(u1)}}} = "
+                rf"\dfrac{{{_t_plus(u3)}}}{{{_t_plus(u2)}}}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{_t_factor(u2)}^{{2}} = "
+                + "".join(
+                    sorted((_t_factor(u1), _t_factor(u3)), key=lambda f: f != "t")
+                ),
+                hand=1,
+            ),
+            MemoLine(rf"{sympy.latex(left)} = {sympy.latex(right)}", hand=1),
             rf"{sympy.latex(coef * t)} = {rhs}",
             rf"t = {p['t']}",
         ],
@@ -1725,13 +1878,18 @@ def _geo_series_in_t_term(p: dict) -> PartText:
     return PartText(
         f"Calculate $T_{{{n}}}$. Write your answer in the form $b^{{x}}$.",
         [
-            rf"t = {p['t']}:\quad "
-            + r";\ ".join(sympy.latex(v) for v in terms)
-            + r";\ \dots",
-            rf"r = \dfrac{{{sympy.latex(terms[1])}}}{{{a}}} = {_big(r)}",
+            MemoLine(
+                rf"t = {p['t']}:\quad "
+                + r";\ ".join(sympy.latex(v) for v in terms)
+                + r";\ \dots",
+                hand=1,
+            ),
+            MemoLine(
+                rf"r = \dfrac{{{sympy.latex(terms[1])}}}{{{a}}} = {_big(r)}", engine=1
+            ),
             rf"T_{{{n}}} = {a}{_bracketed(r)}^{{{n - 1}}}",
             rf"= {q}^{{{j}}} \cdot {q}^{{{-(n - 1)}}} = {q}^{{{-m}}}",
-            rf"T_{{{n}}} = \left(\frac{{1}}{{{q}}}\right)^{{{m}}}",
+            MemoLine(rf"T_{{{n}}} = \left(\frac{{1}}{{{q}}}\right)^{{{m}}}", engine=1),
         ],
     )
 
@@ -1741,8 +1899,11 @@ def _geo_series_in_t_s_inf(p: dict) -> PartText:
         "Calculate the sum of the infinite series.",
         [
             r"S_{\infty} = \dfrac{a}{1 - r}",
-            rf"S_{{\infty}} = \dfrac{{{p['a']}}}{{1 - {_bracketed(p['r'])}}}",
-            rf"S_{{\infty}} = {_big(p['s_inf'])}",
+            MemoLine(
+                rf"S_{{\infty}} = \dfrac{{{p['a']}}}{{1 - {_bracketed(p['r'])}}}",
+                hand=1,
+            ),
+            MemoLine(rf"S_{{\infty}} = {_big(p['s_inf'])}", engine=1),
         ],
     )
 
@@ -1782,7 +1943,10 @@ def _arith_sigma_lower_limit_diff(p: dict) -> PartText:
         f"Write down the difference between $T_{{{i}}}$ and $T_{{{j}}}$.",
         [
             rf"d = {alpha}",
-            rf"T_{{{j}}} - T_{{{i}}} = {j - i} \times {alpha} = {p['diff']}",
+            MemoLine(
+                rf"T_{{{j}}} - T_{{{i}}} = {j - i} \times {alpha} = {p['diff']}",
+                engine=2,
+            ),
         ],
     )
 
@@ -1800,16 +1964,25 @@ def _arith_sigma_lower_limit_k(p: dict) -> PartText:
     return PartText(
         "Calculate the value of $k$.",
         [
-            rf"n = {sympy.latex(n)}",
-            rf"T_{{1}} = {sympy.latex(first)},\quad T_{{n}} = {alpha}({upper})"
-            rf" {'+' if beta > 0 else '-'} {abs(beta)} = {p['last']}",
-            rf"{_grouped(S)} = \dfrac{{{sympy.latex(n)}}}{{2}}"
-            rf"\left[{sympy.latex(first)} + {p['last']}\right]",
+            MemoLine(rf"n = {sympy.latex(n)}", engine=1),
+            MemoLine(
+                rf"T_{{1}} = {sympy.latex(first)},\quad T_{{n}} = {alpha}({upper})"
+                rf" {'+' if beta > 0 else '-'} {abs(beta)} = {p['last']}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"{_grouped(S)} = \dfrac{{{sympy.latex(n)}}}{{2}}"
+                rf"\left[{sympy.latex(first)} + {p['last']}\right]",
+                hand=1,
+            ),
             rf"{_grouped(2 * S)} = ({sympy.latex(n)})({sympy.latex(bracket)})",
-            rf"{sympy.latex(quad)} = 0",
+            MemoLine(rf"{sympy.latex(quad)} = 0", hand=1),  # standard form
             rf"{sympy.latex(sympy.factor(quad))} = 0",
-            rf"k = {p['k']} \ \text{{or}}\ k = {sympy.latex(other)}"
-            r"\ \text{(not whole: rejected)}",
+            MemoLine(
+                rf"k = {p['k']} \ \text{{or}}\ k = {sympy.latex(other)}"
+                r"\ \text{(not whole: rejected)}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1862,10 +2035,13 @@ def _quad_pattern_context_max_next(p: dict) -> PartText:
         f"Calculate {ctx['noun']} {at}.",
         [
             r"T:\ " + r";\ ".join(str(v) for v in upto),
-            r"\Delta:\ "
-            + r";\ ".join(str(d) for d in diffs)
-            + rf"\qquad \Delta^{{2}} = {2 * p['a']}",
-            rf"T_{{{p['p']}}} = {p['next']}",
+            MemoLine(
+                r"\Delta:\ "
+                + r";\ ".join(str(d) for d in diffs)
+                + rf"\qquad \Delta^{{2}} = {2 * p['a']}",
+                hand=1,
+            ),
+            MemoLine(rf"T_{{{p['p']}}} = {p['next']}", engine=1),
         ],
     )
 
@@ -1879,9 +2055,9 @@ def _quad_pattern_context_max_general(p: dict) -> PartText:
     return PartText(
         f"Show that {ctx['noun']} {at} is $T_n = {formula}$.",
         [
-            rf"2a = {2 * a} \;\Rightarrow\; a = {a}",
-            rf"3({a}) + b = {t2 - t1} \;\Rightarrow\; b = {b}",
-            rf"{a} + {b} + c = {t1} \;\Rightarrow\; c = {c}",
+            MemoLine(rf"2a = {2 * a} \;\Rightarrow\; a = {a}", hand=1),
+            MemoLine(rf"3({a}) + b = {t2 - t1} \;\Rightarrow\; b = {b}", hand=1),
+            MemoLine(rf"{a} + {b} + c = {t1} \;\Rightarrow\; c = {c}", hand=1),
             rf"T_n = {formula}",
         ],
     )
@@ -1894,9 +2070,14 @@ def _quad_pattern_context_max_max(p: dict) -> PartText:
     return PartText(
         f"Calculate {ctx['max']}.",
         [
-            rf"n = -\dfrac{{b}}{{2a}} = -\dfrac{{{b}}}{{2({a})}} = {v}",
+            # the method by hand and n graded, on the one line
+            MemoLine(
+                rf"n = -\dfrac{{b}}{{2a}} = -\dfrac{{{b}}}{{2({a})}} = {v}",
+                engine=1,
+                hand=1,
+            ),
             rf"T_{{{v}}} = {_qcm_times(a)}({v})^{{2}} + {b}({v}) {sign} {abs(c)}",
-            rf"= {p['max']}" + rf"\text{{{ctx['unit']}}}",
+            MemoLine(rf"= {p['max']}" + rf"\text{{{ctx['unit']}}}", engine=1),
         ],
     )
 
@@ -1908,9 +2089,11 @@ def _quad_pattern_context_max_again(p: dict) -> PartText:
     return PartText(
         ctx["again"].format(value=value),
         [
-            rf"T_{{{i}}} = {value}:\quad \dfrac{{n + {i}}}{{2}} = {v}",
+            MemoLine(
+                rf"T_{{{i}}} = {value}:\quad \dfrac{{n + {i}}}{{2}} = {v}", hand=1
+            ),
             rf"n + {i} = {2 * v}",
-            rf"n = {p['again']}",
+            MemoLine(rf"n = {p['again']}", engine=1),
         ],
     )
 
