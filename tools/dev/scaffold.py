@@ -22,6 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from worksheets.slot_number import BadSlotNumber, SlotNumber
+
 ROOT = Path(__file__).resolve().parents[2]
 PROBLEMS = ROOT / "content" / "problems"
 TEMPLATES = ROOT / "worksheets" / "templates"
@@ -316,6 +318,10 @@ def main() -> None:
     ap.add_argument("--type-id", help="defaults to the id")
     a = ap.parse_args()
     try:
+        question = SlotNumber.parse(a.question).question
+    except BadSlotNumber as e:
+        sys.exit(f"scaffold: --question: {e}")
+    try:
         written = scaffold(a)
     except ScaffoldError as e:
         sys.exit(f"scaffold: {e}")
@@ -330,8 +336,7 @@ def main() -> None:
         "worksheets/audit_hand_marks.py\n"
         "      and the mark count in tests/test_audit_hand_marks.py"
     )
-    q = a.question.split(".")[0]
-    paper = f" --paper {a.paper} --q {q}" if a.paper else ""
+    paper = f" --paper {a.paper} --q {question}" if a.paper else ""
     print(f"finish: uv run python tools/dev/finish.py{paper}")
 
 

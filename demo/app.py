@@ -61,6 +61,7 @@ from worksheets.paper import (
     _memo_step_html,
     _tex_html,
     build_paper,
+    question_of,
     render_class_print_html,
     render_paper_html,
     select_parts,
@@ -842,10 +843,6 @@ def _preview_tags(title: str, path: str, *, base: str = PUBLIC_URL) -> str:
 # stays as dense as the job needs; this one only has to show why you'd open it.
 
 
-def _top(number: str) -> str:
-    return number.split(".")[0]
-
-
 @lru_cache(maxsize=None)
 def _home_questions(pid: str) -> tuple[str, ...]:
     """The paper's questions that change with the seed, in paper order.
@@ -856,7 +853,7 @@ def _home_questions(pid: str) -> tuple[str, ...]:
     seen: dict[str, None] = {}
     for rs in build_paper(spec, seed=1):
         if rs.generated:
-            seen.setdefault(_top(rs.slot.number))
+            seen.setdefault(question_of(rs.slot.number))
     return tuple(seen)
 
 
@@ -904,7 +901,7 @@ def home_question(
     slots = [
         rs
         for rs in _build_paper(pid, spec, seed)
-        if _top(rs.slot.number) == q and (rs.generated or rs.is_stem)
+        if question_of(rs.slot.number) == q and (rs.generated or rs.is_stem)
     ]
     return HTMLResponse(prerender_body("".join(_home_part(rs) for rs in slots)))
 

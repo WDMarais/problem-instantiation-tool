@@ -30,6 +30,7 @@ from worksheets.paper import (
     _masthead_html,
     _slot_html,
     build_paper,
+    question_of,
 )
 
 _STATIC = StaticContent(
@@ -753,7 +754,7 @@ def test_shipped_q4_is_one_shared_hyperbola_across_subparts():
     # the whole point of the compound: 4.6's AA' is built from 4.5's A, so the
     # sub-parts must come from ONE instantiation. Re-derive the link from the memos.
     built = build_paper(_MJ2025_P1, seed=3)
-    q4 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "4"}
+    q4 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "4"}
     assert set(q4) == {"4", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6"}
     assert q4["4"].is_stem and q4["4"].graph_svg  # diagram shown once, on the stem
     # A appears in 4.5's memo and its reflection drives 4.6 — a shared-f coupling
@@ -774,7 +775,7 @@ def test_shipped_q5_is_one_shared_parabola_across_subparts():
     # the second compound: one downward f is instantiated once; 5.1 finds it, 5.2
     # reads its no-real-roots k region, 5.3 reflects it — all off a single stem.
     built = build_paper(_MJ2025_P1, seed=3)
-    q5 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "5"}
+    q5 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "5"}
     assert set(q5) == {"5", "5.1", "5.2", "5.3"}
     assert q5["5"].is_stem and q5["5"].graph_svg  # diagram shown once, on the stem
     # header marks are counted once (stem is 0): 3 + 2 + 4 = 9
@@ -792,7 +793,7 @@ def test_shipped_q6_is_two_functions_on_one_shared_stem():
     # the third compound, and the first with TWO curves: f (exponential) and g
     # (line) meeting at A, coupled through the g⁻¹-through-B hook (6.3 reads B off f).
     built = build_paper(_MJ2025_P1, seed=3)
-    q6 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "6"}
+    q6 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "6"}
     assert set(q6) == {"6", "6.1", "6.2", "6.3", "6.4"}
     assert q6["6"].is_stem and q6["6"].graph_svg  # both curves drawn once, on the stem
     assert sum(rs.slot.marks for rs in built if rs.slot.number.startswith("6")) == 11
@@ -808,7 +809,7 @@ def test_shipped_q6_auto_manual_split():
 def test_shipped_q8_is_four_independent_derivative_slots():
     # unlike Q4-Q6, Q8 is NOT a compound: four separate functions, no shared stem
     built = build_paper(_MJ2025_P1, seed=2)
-    q8 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "8"}
+    q8 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "8"}
     assert set(q8) == {"8.1", "8.2.1", "8.2.2", "8.3"}
     assert not any(rs.is_stem for rs in q8.values())  # no stem → not a compound
     assert sum(rs.slot.marks for rs in q8.values()) == 17
@@ -816,7 +817,7 @@ def test_shipped_q8_is_four_independent_derivative_slots():
 
 def test_shipped_q8_auto_manual_split():
     built = build_paper(_MJ2025_P1, seed=2)
-    q8 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "8"}
+    q8 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "8"}
     # the three differentiations grade their whole answer-value (fully auto)
     for n in ("8.1", "8.2.1", "8.2.2"):
         assert q8[n].manual_marks == 0
@@ -828,7 +829,7 @@ def test_shipped_q8_auto_manual_split():
 def test_shipped_q9_is_one_shared_cubic_across_subparts():
     # a compound like Q4-Q6, but with NO stem diagram (9.4 asks the student to draw)
     built = build_paper(_MJ2025_P1, seed=2)
-    q9 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "9"}
+    q9 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "9"}
     assert set(q9) == {"9", "9.1", "9.2", "9.3", "9.4", "9.5"}
     assert q9["9"].is_stem and not q9["9"].graph_svg  # shared stem, no diagram
     assert sum(rs.slot.marks for rs in built if rs.slot.number.startswith("9.")) == 18
@@ -863,7 +864,7 @@ def test_no_static_slots_remain():
 def test_shipped_q10_is_two_independent_probability_slots():
     # like Q8, Q10 is NOT a compound: two separate contexts, no shared stem
     built = build_paper(_MJ2025_P1, seed=2)
-    q10 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "10"}
+    q10 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "10"}
     assert set(q10) == {"10.1", "10.2"}
     assert not any(rs.is_stem for rs in q10.values())  # no stem → not a compound
     assert sum(rs.slot.marks for rs in q10.values()) == 8
@@ -871,7 +872,7 @@ def test_shipped_q10_is_two_independent_probability_slots():
 
 def test_shipped_q10_auto_manual_split():
     built = build_paper(_MJ2025_P1, seed=2)
-    q10 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "10"}
+    q10 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "10"}
     # 10.1's single answer is graded whole (fully auto)
     assert q10["10.1"].manual_marks == 0
     assert q10["10.1"].auto_marks == q10["10.1"].slot.marks
@@ -882,7 +883,7 @@ def test_shipped_q10_auto_manual_split():
 def test_shipped_q11_is_one_shared_count_compound():
     # a compound (shared range across 11.1/11.2), with NO diagram
     built = build_paper(_MJ2025_P1, seed=2)
-    q11 = {rs.slot.number: rs for rs in built if rs.slot.number.split(".")[0] == "11"}
+    q11 = {rs.slot.number: rs for rs in built if question_of(rs.slot.number) == "11"}
     assert set(q11) == {"11", "11.1", "11.2"}
     assert q11["11"].is_stem and not q11["11"].graph_svg  # shared stem, no diagram
     assert sum(rs.slot.marks for rs in q11.values() if rs.slot.number != "11") == 7
@@ -925,7 +926,7 @@ def test_a_memo_page_break_starts_its_question_once_and_nowhere_else():
         r'<div class="memo-row memo-break"><span class="memo-num">([\d.]+)<', html
     )
     assert broken == [
-        min(n for n in nums if n.split(".")[0] == q)
+        min(n for n in nums if question_of(n) == q)
         for q in spec.memo_page_breaks
         for nums in [re.findall(r'class="memo-num">([\d.]+)<', html)]
     ]

@@ -10,7 +10,7 @@ import pytest
 
 from content.renderers.katex_static import _deno_bin
 from worksheets.generate import _chrome_slot
-from worksheets.paper import PAPERS, build_paper, render_paper_html
+from worksheets.paper import PAPERS, build_paper, question_of, render_paper_html
 
 playwright = pytest.importorskip("playwright.sync_api")
 
@@ -103,7 +103,7 @@ def test_a_question_shows_its_own_memo_and_the_memo_tab_stays_whole(browser, pag
     assert toggle.inner_text() == "Show the memo for Q4"
     assert page.locator("#q4 .q-memo").is_hidden()
     toggle.click()
-    assert page.evaluate(ROWS, "#q4") == [n for n in whole if n.split(".")[0] == "4"]
+    assert page.evaluate(ROWS, "#q4") == [n for n in whole if question_of(n) == "4"]
     # the Memo tab has every line again, in order, and Q4 still has it open after
     page.click('.qnav a[data-target="memo"]')
     assert page.evaluate(ROWS, "#memo") == whole

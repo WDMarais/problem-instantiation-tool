@@ -201,10 +201,10 @@ def test_template_builds_four_parts_and_is_registered():
 
 
 def test_the_paper_slot_takes_the_whole_question():
-    from worksheets.paper import PAPERS, build_paper
+    from worksheets.paper import PAPERS, build_paper, question_of
 
     rendered = build_paper(PAPERS["2026_mj_p1"], seed=4)
-    rows = [rs for rs in rendered if rs.slot.number.split(".")[0] == "8"]
+    rows = [rs for rs in rendered if question_of(rs.slot.number) == "8"]
     assert [rs.slot.number for rs in rows] == ["8", "8.1", "8.2", "8.3", "8.4"]
     assert [rs.slot.marks for rs in rows[1:]] == [3, 1, 4, 5]
     assert not any(rs.warnings or rs.mark_warning for rs in rows)

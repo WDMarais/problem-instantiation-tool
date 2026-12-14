@@ -54,6 +54,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
+from worksheets.slot_number import SlotNumber
 
 _DISCLAIMER = (
     "Practice worksheet, not an official DBE/NSC paper. Question numbers and mark "
@@ -124,7 +125,7 @@ STAND_IN_KINDS = (
 def question_of(number: str) -> str:
     """The question a slot number belongs to: ``"1"`` of ``"1.1.1"``, and, in a
     Cambridge-style number, ``"5"`` of ``"5(a)"`` or ``"14(a)(i)"``."""
-    return re.split(r"[.(]", number, maxsplit=1)[0]
+    return SlotNumber.parse(number).question
 
 
 def _check_stand_in(number: str, kind: str | None) -> None:
@@ -159,7 +160,9 @@ class PaperSlot:
     never silently reconciled).
     """
 
-    number: str  # NSC dotted number, e.g. "1.1.1", "1.2", "1.3"
+    # the printed number: "1.1.1" (NSC), "6.2.2(a)", "14(a)(i)" (Cambridge); read
+    # its parts through SlotNumber (worksheets/slot_number.py), not by splitting
+    number: str
     marks: int  # the paper's part-mark — authoritative for what the page prints
     topic: str  # short human label (facts only, not the exam's wording)
     problem_id: str | None = (
@@ -179,6 +182,7 @@ class PaperSlot:
     stand_in: str | None = None
 
     def __post_init__(self) -> None:
+        SlotNumber.parse(self.number)  # BadSlotNumber for a malformed one
         if (self.problem_id is None) == (self.static is None):
             raise ValueError(
                 f"slot {self.number}: set exactly one of problem_id / static"
@@ -292,11 +296,11 @@ def _picks(slot) -> list[PartPick]:
 def part_number(parent: str, suffix: str) -> str:
     """A sub-part's printed number: ``"4"`` + ``"1"`` → ``"4.1"``, and a lettered
     suffix joins as written, ``"6.2.2"`` + ``"(a)"`` → ``"6.2.2(a)"``."""
-    return f"{parent}{suffix}" if suffix.startswith("(") else f"{parent}.{suffix}"
+    return str(SlotNumber.parse(parent).child(suffix))
 
 
 def _is_part_of(number: str, parent: str) -> bool:
-    return number.startswith(parent + ".") or number.startswith(parent + "(")
+    return SlotNumber.parse(number).is_part_of(SlotNumber.parse(parent))
 
 
 def _pick_subparts(slot, subparts) -> list:
