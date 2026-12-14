@@ -51,12 +51,15 @@ PARALLELOGRAM_REASONS: dict[str, list[str]] = widen(
             "opp ∠s of parm",
             "opposite angles of parm",
             "opposite angles parallelogram",
+            # the memo's own shorthand (∥ᵐ read as "parm")
+            "opposite ∠s of parm",
         ],
         "cointerior_angles": [
             "co-interior angles",
             "cointerior angles",
             "co-int angles",
             "coint angles",
+            "co-interior ∠s",
             "co-interior angles; ad ∥ bc",
             "allied angles",
             # the parallelogram property the co-interior angles give: true, and
@@ -70,6 +73,7 @@ PARALLELOGRAM_REASONS: dict[str, list[str]] = widen(
             "alt angles",
             "z angles",
             "alternate angles; ab ∥ dc",
+            "alternate ∠s",
         ],
     }
 )

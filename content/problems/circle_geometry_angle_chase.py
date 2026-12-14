@@ -61,6 +61,7 @@ CIRCLE_ANGLE_REASONS: dict[str, list[str]] = widen(
             "angle at centre = twice angle at circumference",
             "∠ at centre = 2 × ∠ at circumference",
             "∠ at centre = 2∠ at circumference",
+            "∠ centre = 2∠ circ.",
             "angle at centre",
         ],
         # ── load-bearing distractors: real circle theorems, wrong for these parts ──
