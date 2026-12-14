@@ -64,11 +64,11 @@ def _h(text: str) -> str:
 def paper_hashes(name: str, seed: int) -> dict[str, str]:
     """{question: hash} for a served paper at *seed*; a question is a top-level
     number ("4" holds 4's stem and 4.1–4.9)."""
-    from worksheets.paper import PAPERS, build_paper
+    from worksheets.paper import PAPERS, build_paper, question_of
 
     parts: dict[str, list[str]] = {}
     for rs in build_paper(PAPERS[name], seed=seed):
-        q = rs.slot.number.split(".")[0]
+        q = question_of(rs.slot.number)
         parts.setdefault(q, []).append(
             repr(
                 (

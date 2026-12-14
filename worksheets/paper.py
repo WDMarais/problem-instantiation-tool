@@ -121,6 +121,12 @@ STAND_IN_KINDS = (
 )
 
 
+def question_of(number: str) -> str:
+    """The question a slot number belongs to: ``"1"`` of ``"1.1.1"``, and, in a
+    Cambridge-style number, ``"5"`` of ``"5(a)"`` or ``"14(a)(i)"``."""
+    return re.split(r"[.(]", number, maxsplit=1)[0]
+
+
 def _check_stand_in(number: str, kind: str | None) -> None:
     if kind is not None and kind not in STAND_IN_KINDS:
         raise ValueError(
@@ -226,7 +232,7 @@ class PaperSpec:
     memo_page_breaks: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        heads = {s.number.split(".")[0] for s in self.slots}
+        heads = {question_of(s.number) for s in self.slots}
         unknown = [q for q in self.memo_page_breaks if q not in heads]
         if unknown:
             raise UnknownMemoBreak(
@@ -1055,7 +1061,7 @@ def _question_sections(rendered: list[RenderedSlot]) -> list[tuple[str, str]]:
     their leading question number ("1" of "1.1.1")."""
     groups: list[tuple[str, list[RenderedSlot]]] = []
     for rs in rendered:
-        head = rs.slot.number.split(".")[0]
+        head = question_of(rs.slot.number)
         if not groups or groups[-1][0] != head:
             groups.append((head, []))
         groups[-1][1].append(rs)
@@ -1087,7 +1093,7 @@ def _memo_section_html(
     for rs in rendered:
         if rs.is_stem:
             continue
-        head = rs.slot.number.split(".")[0]
+        head = question_of(rs.slot.number)
         first = head in page_breaks and head not in broken
         broken.add(head)
         rows.append(_memo_row_html(rs, page_break=first, anchor=anchors))
