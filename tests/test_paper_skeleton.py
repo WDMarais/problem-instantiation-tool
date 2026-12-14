@@ -44,6 +44,7 @@ from dataclasses import dataclass, field
 import pytest
 
 from worksheets.paper import (
+    _C0580_P4,
     _MJ2025_P1,
     _MJ2025_P2,
     _NOV2025_P1,
@@ -202,8 +203,23 @@ P2 = Pin(
 NOV_P1 = Pin(name="2025_nov_p1", spec=_NOV2025_P1)
 NOV_P2 = Pin(name="2025_nov_p2", spec=_NOV2025_P2)
 
+# A draft (DRAFT_PAPERS), and our first Cambridge paper: 100 marks, parts numbered
+# "5(a)" and "14(a)(i)". Built item for item, so it carries the specimen's own
+# numbers and marks throughout; its STAND-IN slots differ in what they ask, not in
+# what they are worth.
+C0580_P4 = Pin(name="0580_2025_specimen_p4", spec=_C0580_P4)
 
-PINS = (P1, P2, NOV_P1, NOV_P2)
+
+PINS = (P1, P2, NOV_P1, NOV_P2, C0580_P4)
+
+# What each source paper is worth: an NSC paper 150, a Cambridge Paper 4 100.
+_TOTALS = {
+    "2025_mayjune_p1": 150,
+    "2025_mayjune_p2": 150,
+    "2025_nov_p1": 150,
+    "2025_nov_p2": 150,
+    "0580_2025_specimen_p4": 100,
+}
 
 _PAPERS = [pytest.param(p, id=p.name) for p in PINS]
 _QUESTIONS = [
@@ -311,7 +327,8 @@ def test_a_block_that_matches_the_paper_again_is_dissolved_not_left_lying(
 
 @pytest.mark.parametrize("pin", _PAPERS)
 def test_the_paper_is_worth_the_marks_the_real_one_is_worth(pin: Pin):
-    assert sum(m for _, m in _built(pin)) == pin.skeleton["total_marks"] == 150
+    assert sum(m for _, m in _built(pin)) == pin.skeleton["total_marks"]
+    assert pin.skeleton["total_marks"] == _TOTALS[pin.name]
 
 
 @pytest.mark.parametrize("pin", _PAPERS)
