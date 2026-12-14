@@ -86,11 +86,8 @@ NUMBERED: tuple[tuple[str, str, str, str], ...] = (
 )
 
 # QT̂S's reason: the same segment, or (the memo's other route, through Ŝ₂) the
-# angles of △SVT. The rest are real theorems that do not give QT̂S.
-_SAME_SEGMENT = [
-    *_SEMICIRCLE_REASONS["same_segment"],
-    *_SEMICIRCLE_REASONS["angles_sum_triangle"],
-]
+# angles of △SVT; the step's routes accept either, each with the other beside
+# it. The rest are real theorems that do not give QT̂S.
 REASONS: dict[str, list[str]] = widen(
     {
         **{
@@ -98,7 +95,8 @@ REASONS: dict[str, list[str]] = widen(
             for k, v in {**_SEMICIRCLE_REASONS, **TANGENT_REASONS}.items()
             if k not in ("same_segment", "angles_sum_triangle")
         },
-        "same_segment": _SAME_SEGMENT,
+        "same_segment": _SEMICIRCLE_REASONS["same_segment"],
+        "angles_sum_triangle": _SEMICIRCLE_REASONS["angles_sum_triangle"],
     }
 )
 
@@ -179,6 +177,12 @@ cyclic_quad_perpendicular_chord = Problem(
             "reason_key": "reason_angle",
             "reason_set": REASONS,
             "normalize": ["whitespace"],
+            # R̂ from △QVR then the same segment; or Ŝ₂ by the same segment,
+            # then the angles of △SVT
+            "reason_may_add": ["angles_sum_triangle"],
+            "reason_routes": [
+                {"needs": ["angles_sum_triangle"], "may_add": ["same_segment"]}
+            ],
         },
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P2", question="10", marks=8),

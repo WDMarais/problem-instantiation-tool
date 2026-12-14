@@ -106,10 +106,17 @@ def test_both_routes_score_full_and_a_slip_loses_only_its_mark():
     assert _rate(inst, value=alpha).marks_awarded == 1
 
 
-def test_the_triangle_route_is_folded_into_same_segment():
-    assert "angles_sum_triangle" not in REASONS
-    assert "∠s in the same segment" in REASONS["same_segment"]
-    assert any("triangle" in s for s in REASONS["same_segment"])
+def test_the_triangle_route_is_its_own_theorem():
+    assert not any("triangle" in s for s in REASONS["same_segment"])
+    inst = _eng().instantiate(_ID, seed=3)
+    # either route's closing theorem, alone or with the other route's
+    for reason in (
+        "∠s in the same segment",
+        "sum of ∠s in △",
+        "∠s of △QVR; ∠s in the same segment",
+    ):
+        assert _rate(inst, reason=reason).marks_awarded == 2, reason
+    assert _rate(inst, reason="∠s of △; opp ∠s of cyclic quad").marks_awarded == 1
 
 
 # --- F1 predicate (independent, both directions) ----------------------------
