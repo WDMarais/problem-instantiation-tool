@@ -50,6 +50,7 @@ from worksheets.paper import (
     _NOV2025_P2,
     PaperSpec,
     build_paper,
+    question_of,
 )
 
 _SKELETONS = pathlib.Path(__file__).parent / "skeletons"
@@ -101,7 +102,7 @@ def _built(pin: Pin) -> list[tuple[str, int]]:
 
 
 def _question(number: str) -> str:
-    return number.split(".")[0]
+    return question_of(number)
 
 
 def _blocked(pin: Pin) -> tuple[frozenset[str], frozenset[str]]:
