@@ -664,6 +664,7 @@ body.tabbed .qsection.active { display: block; }
    a line that earns nothing is fine to write, so it is shown quieter */
 .memo-steps > .ml { display: flex; align-items: baseline; overflow: visible; }
 .ml-body { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.mt { color: var(--tick); }
 .ml-ticks { flex: none; margin-left: 2mm; color: var(--tick); font-size: 11pt;
             font-family: 'Segoe UI Symbol', 'DejaVu Sans', system-ui, sans-serif;
             letter-spacing: 1px; }
@@ -1057,15 +1058,42 @@ def _ticked_line_html(line: str) -> str:
     """One memo line of a ticked slot: a ✓ per mark it earns, after it; a line
     that earns nothing is marked quiet."""
     n = sum(line_ticks(line))
-    body = f'<span class="ml-body">{_memo_step_html(line)}</span>'
+    at = getattr(line, "at", ())
+    body = f'<span class="ml-body">{_memo_step_html(_with_term_ticks(line))}</span>'
     if not n:
         return f'<div class="ml quiet">{body}</div>'
     label = f"{n} mark" + ("" if n == 1 else "s")
+    rest = n - sum(e + h for _, e, h in at)  # ticks no term carries: at the end
     return (
         f'<div class="ml earns">{body}<span class="ml-ticks">'
         f'<span class="sr-only">{label}</span>'
-        f'<span aria-hidden="true">{"✓" * n}</span></span></div>'
+        f'<span aria-hidden="true">{"✓" * rest}</span></span></div>'
     )
+
+
+_TERM_TICK_TEX = r"\htmlClass{mt}{\,%s}"  # KaTeX trusts exactly this (prerender.ts)
+
+
+def _with_term_ticks(line: str) -> str:
+    """``line``'s text with a ✓ per tick straight after each term that earns it
+    (``MemoLine.at``): inside the maths where the term is maths, as text in a
+    line's prose. A line with no term ticks comes back as it is."""
+    at = getattr(line, "at", ())
+    if not at:
+        return line
+    text, out, prev = str(line), [], 0
+    bare = "$" not in text  # a bare-LaTeX line is maths throughout
+    for offset, e, h in at:
+        out.append(text[prev:offset])
+        if bare or text[:offset].count("$") % 2:
+            out.append(_TERM_TICK_TEX % (r"\checkmark" * (e + h)))
+        else:
+            out.append(
+                '<span class="mt" aria-hidden="true">' + "✓" * (e + h) + "</span>"
+            )
+        prev = offset
+    out.append(text[prev:])
+    return "".join(out)
 
 
 def _memo_qtotal_html(head: str, q_marks: int) -> str:

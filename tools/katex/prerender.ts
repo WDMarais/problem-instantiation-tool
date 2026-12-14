@@ -56,6 +56,8 @@ function renderJobs(jobs: { tex: string; display: boolean }[]): string[] {
       return katex.renderToString(j.tex, {
         throwOnError: true,
         displayMode: j.display,
+        // term ticks on memo lines (worksheets/paper.py _TERM_TICK_TEX), nothing else
+        trust: (ctx) => ctx.command === "\\htmlClass" && ctx.class === "mt",
       });
     } catch (e) {
       return `KaTeX FAIL: ${j.tex} :: ${(e as Error).message}`;
