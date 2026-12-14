@@ -47,7 +47,7 @@ from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
 from render.geometry import GeometryFigure, Point, Segment, render_figure
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
-from worksheets.cards import ProblemCard
+from worksheets.cards import MemoLine, ProblemCard
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -135,8 +135,11 @@ def template_independent_intersection(
 ) -> ProblemCard:
     pa, pb, ans = params["p_a"], params["p_b"], params["answer"]
     full = [
-        r"P(A \cap B) = P(A)\cdot P(B)",
-        rf"= {sympy.latex(pa)} \times {sympy.latex(pb)} = {sympy.latex(ans)}",
+        MemoLine(r"P(A \cap B) = P(A)\cdot P(B)", hand=1),
+        MemoLine(
+            rf"= {sympy.latex(pa)} \times {sympy.latex(pb)} = {sympy.latex(ans)}",
+            engine=1,
+        ),
     ]
     return ProblemCard(
         instruction=r"$A$ and $B$ are independent events. Determine $P(A \cap B)$.",
@@ -150,9 +153,12 @@ def template_independent_union(params: dict, detail: str = "full") -> ProblemCar
     pa, pb, ans = params["p_a"], params["p_b"], params["answer"]
     full = [
         r"P(A \cup B) = P(A) + P(B) - P(A)\cdot P(B)",
-        rf"= {sympy.latex(pa)} + {sympy.latex(pb)} "
-        rf"- {sympy.latex(pa)}\times {sympy.latex(pb)}",
-        rf"= {sympy.latex(ans)}",
+        MemoLine(
+            rf"= {sympy.latex(pa)} + {sympy.latex(pb)} "
+            rf"- {sympy.latex(pa)}\times {sympy.latex(pb)}",
+            hand=1,
+        ),
+        MemoLine(rf"= {sympy.latex(ans)}", engine=1),
     ]
     return ProblemCard(
         instruction=r"$A$ and $B$ are independent events. Determine $P(A \cup B)$.",
@@ -282,16 +288,25 @@ def template_tree_total_backwards(params: dict, detail: str = "full") -> Problem
     full = [
         rf"\text{{Let }} P(\text{{{ev}}} \mid \text{{{c['no']}}}) = x"
         rf"\text{{, so }} P(\text{{{ev}}} \mid \text{{{c['yes']}}}) = {t}x",
-        rf"{tex(r)}({t}x) + {tex(1 - r)}x = {tex(q)}",
+        # both branch products and their total: a mark each, by hand
+        MemoLine(rf"{tex(r)}({t}x) + {tex(1 - r)}x = {tex(q)}", hand=3),
         rf"{tex(r * t)}x + {tex(1 - r)}x = {tex(q)}",
         rf"{tex(coef)}x = {tex(q)} \quad\Rightarrow\quad x = {tex(x)}",
     ]
     if p["day"] == "no":
-        full.append(rf"{tex(x)} \times {n} = {tex(p['count'])} \text{{ {c['units']}}}")
+        full.append(
+            MemoLine(
+                rf"{tex(x)} \times {n} = {tex(p['count'])} \text{{ {c['units']}}}",
+                engine=1,
+            )
+        )
     else:
         full.append(
-            rf"{t} \times {tex(x)} \times {n} = {tex(p['count'])} "
-            rf"\text{{ {c['units']}}}"
+            MemoLine(
+                rf"{t} \times {tex(x)} \times {n} = {tex(p['count'])} "
+                rf"\text{{ {c['units']}}}",
+                engine=1,
+            )
         )
     day = c["yes"] if p["day"] == "yes" else c["no"]
     return ProblemCard(
@@ -360,7 +375,7 @@ def template_prob_mutually_exclusive(params: dict, detail: str = "full") -> Prob
         r"\text{mutually exclusive: } P(A \text{ or } B) = P(A) + P(B)",
         rf"P(B) = P(A \text{{ or }} B) - P(A) = {_numtex(float(p_aub))} "
         rf"- {_numtex(float(p_a))}",
-        rf"= {_numtex(float(ans))}",
+        MemoLine(rf"= {_numtex(float(ans))}", engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -384,19 +399,38 @@ def template_game_expected_payout(params: dict, detail: str = "full") -> Problem
     max_payout = params["max_payout"]
     keep_pct = 100 - int(profit * 100)  # % of revenue that forms the payout pool
     full = [
-        rf"P(\text{{odd}}) = \tfrac{{{params['odd_faces']}}}{{{params['die_sides']}}}"
-        rf" = \tfrac12,\quad P(\text{{picture}}) = "
-        rf"\tfrac{{{params['picture']}}}{{{params['deck']}}} = \tfrac{{4}}{{13}}",
-        rf"P(\text{{win}}) = \tfrac12 \times \tfrac{{4}}{{13}} = "
-        rf"{sympy.latex(p_win)}",
-        rf"\text{{revenue}} = {players} \times {_zar(float(price), 0)} = "
-        rf"{_zar(float(revenue), 0)}",
-        rf"\text{{payout pool}} = {keep_pct}\% \times {_zar(float(revenue), 0)} = "
-        rf"{_zar(float(pool))}",
-        rf"\text{{expected winners}} = {players} \times {sympy.latex(p_win)} = "
-        rf"{winners}",
-        rf"\text{{max payout}} = \dfrac{{{_zar(float(pool))}}}{{{winners}}} = "
-        rf"{_zar(float(max_payout))}",
+        MemoLine(
+            rf"P(\text{{odd}}) = "
+            rf"\tfrac{{{params['odd_faces']}}}{{{params['die_sides']}}}"
+            rf" = \tfrac12,\quad P(\text{{picture}}) = "
+            rf"\tfrac{{{params['picture']}}}{{{params['deck']}}} = \tfrac{{4}}{{13}}",
+            hand=1,
+        ),
+        MemoLine(
+            rf"P(\text{{win}}) = \tfrac12 \times \tfrac{{4}}{{13}} = "
+            rf"{sympy.latex(p_win)}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"\text{{revenue}} = {players} \times {_zar(float(price), 0)} = "
+            rf"{_zar(float(revenue), 0)}",
+            hand=1,
+        ),
+        MemoLine(
+            rf"\text{{payout pool}} = {keep_pct}\% \times {_zar(float(revenue), 0)} = "
+            rf"{_zar(float(pool))}",
+            hand=1,
+        ),
+        MemoLine(
+            rf"\text{{expected winners}} = {players} \times {sympy.latex(p_win)} = "
+            rf"{winners}",
+            hand=1,
+        ),
+        MemoLine(
+            rf"\text{{max payout}} = \dfrac{{{_zar(float(pool))}}}{{{winners}}} = "
+            rf"{_zar(float(max_payout))}",
+            engine=1,
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -468,9 +502,18 @@ def _digit_count_values(params: dict) -> _DigitCountValues:
 def _digit_count_count(v: _DigitCountValues) -> PartText:
     k, t, others = v.k, v.t, v.others
     k00 = 100 * k
+    # a hand mark per case; where H can't be t, the third sits on saying so
     casework = [
-        rf"H \neq {t},\ T = {t},\ U \neq {t}:\ {others}\times 1\times 9 = {9 * others}",
-        rf"H \neq {t},\ T \neq {t},\ U = {t}:\ {others}\times 9\times 1 = {9 * others}",
+        MemoLine(
+            rf"H \neq {t},\ T = {t},\ U \neq {t}:\ "
+            rf"{others}\times 1\times 9 = {9 * others}",
+            hand=1,
+        ),
+        MemoLine(
+            rf"H \neq {t},\ T \neq {t},\ U = {t}:\ "
+            rf"{others}\times 9\times 1 = {9 * others}",
+            hand=1,
+        ),
     ]
     if v.hundreds_can_be_t:
         opening = (
@@ -478,21 +521,30 @@ def _digit_count_count(v: _DigitCountValues) -> PartText:
             rf"\text{{count over }} [{k00}; 999]"
         )
         casework.insert(
-            0, rf"H = {t},\ T \neq {t},\ U \neq {t}:\ 1 \times 9 \times 9 = 81"
+            0,
+            MemoLine(
+                rf"H = {t},\ T \neq {t},\ U \neq {t}:\ 1 \times 9 \times 9 = 81",
+                hand=1,
+            ),
         )
         subtotal = rf"81 + 2\times {9 * others} = {81 + 18 * others}"
     else:
-        opening = (
+        opening = MemoLine(
             rf"\text{{hundreds }} H \in \{{{k}, \dots, 9\}},\ \text{{so }} H \neq {t};"
-            rf"\ \text{{count over }} [{k00}; 999]"
+            rf"\ \text{{count over }} [{k00}; 999]",
+            hand=1,
         )
         subtotal = rf"2\times {9 * others} = {18 * others}"
     if v.drop_k00:
-        closing = (
-            rf"{subtotal};\ \text{{drop }} {k00}\ (\text{{one }} {t}):\ = {v.count}"
+        closing = MemoLine(
+            rf"{subtotal};\ \text{{drop }} {k00}\ (\text{{one }} {t}):\ = {v.count}",
+            engine=1,
         )
     else:
-        closing = rf"{subtotal}\ ({k00} \text{{ is not counted, so none to drop}})"
+        closing = MemoLine(
+            rf"{subtotal}\ ({k00} \text{{ is not counted, so none to drop}})",
+            engine=1,
+        )
     return PartText(
         f"How many of these numbers have EXACTLY one digit equal to ${t}$?",
         [opening, *casework, closing],
@@ -504,10 +556,18 @@ def _digit_count_complement(v: _DigitCountValues) -> PartText:
         "Calculate the probability that a number chosen from this range does "
         "NOT satisfy the condition in 11.1.",
         [
-            rf"\text{{numbers from }} {v.start} \text{{ to }} {v.end}:\ "
-            rf"{v.end} - {v.start} + 1 = {v.total}",
-            rf"P(\text{{not}}) = \frac{{{v.total} - {v.count}}}{{{v.total}}} = "
-            rf"{sympy.latex(v.prob)} \approx {_numtex(round(float(v.prob), 2))}",
+            MemoLine(
+                rf"\text{{numbers from }} {v.start} \text{{ to }} {v.end}:\ "
+                rf"{v.end} - {v.start} + 1 = {v.total}",
+                hand=1,
+            ),
+            # the complement's numerator by hand, the probability by the engine
+            MemoLine(
+                rf"P(\text{{not}}) = \frac{{{v.total} - {v.count}}}{{{v.total}}} = "
+                rf"{sympy.latex(v.prob)} \approx {_numtex(round(float(v.prob), 2))}",
+                engine=1,
+                hand=1,
+            ),
         ],
     )
 
@@ -620,7 +680,7 @@ def _oc_total(v: _OutfitValues) -> PartText:
         "How many different outfits can be made from this wardrobe?",
         [
             rf"\text{{ties }} {t},\ \text{{trousers }} {r},\ \text{{shirts }} {s}",
-            rf"{t} \times {r} \times {s} = {v.total}",
+            MemoLine(rf"{t} \times {r} \times {s} = {v.total}", engine=1),
         ],
     )
 
@@ -632,9 +692,12 @@ def _oc_restricted(v: _OutfitValues) -> PartText:
         f"How many different outfits are possible if {p0} and {p1} are never worn "
         "together?",
         [
-            rf"\text{{{v.c1} with {v.c2}: a {v.c1} tie and a {v.c2} shirt: }} "
-            rf"{v.c1_ties} \times {r} \times {v.c2_shirts} = {v.forbidden}",
-            rf"{v.total} - {v.forbidden} = {v.restricted}",
+            MemoLine(
+                rf"\text{{{v.c1} with {v.c2}: a {v.c1} tie and a {v.c2} shirt: }} "
+                rf"{v.c1_ties} \times {r} \times {v.c2_shirts} = {v.forbidden}",
+                hand=1,
+            ),
+            MemoLine(rf"{v.total} - {v.forbidden} = {v.restricted}", engine=1),
         ],
     )
 
@@ -646,10 +709,16 @@ def _oc_only_prob(v: _OutfitValues) -> PartText:
         "An outfit is chosen at random. Calculate the probability that it uses only "
         f"{s1} and {s2} items.",
         [
-            rf"\text{{{s1} or {s2}: ties }} {t},\ \text{{trousers }} {r},\ "
-            rf"\text{{shirts }} {s}",
-            rf"P = \dfrac{{{t} \times {r} \times {s}}}{{{v.total}}} = "
-            rf"{_dfrac(v.only_prob)} {_exact_or_approx(v.only_prob)}",
+            MemoLine(
+                rf"\text{{{s1} or {s2}: ties }} {t},\ \text{{trousers }} {r},\ "
+                rf"\text{{shirts }} {s}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"P = \dfrac{{{t} \times {r} \times {s}}}{{{v.total}}} = "
+                rf"{_dfrac(v.only_prob)} {_exact_or_approx(v.only_prob)}",
+                engine=1,
+            ),
         ],
     )
 
@@ -709,11 +778,17 @@ def _venn_n_a(p: dict) -> PartText:
         [
             rf"n(A \text{{ and }} B \text{{ and }} C) = {_dfrac(p['p_abc'])} "
             rf"\times {n} = {p['abc']}",
-            rf"n(A \text{{ and }} B) = {p['ab_only']} + {p['abc']} = {p['n_ab']}",
+            MemoLine(
+                rf"n(A \text{{ and }} B) = {p['ab_only']} + {p['abc']} = {p['n_ab']}",
+                hand=1,
+            ),
             r"P(A \text{ and } B) = P(A) \times P(B)",
-            rf"\dfrac{{{p['n_ab']}}}{{{n}}} = \dfrac{{n(A)}}{{{n}}} \times "
-            rf"\dfrac{{{p['n_b']}}}{{{n}}}",
-            rf"n(A) = {p['n_a']}",
+            MemoLine(
+                rf"\dfrac{{{p['n_ab']}}}{{{n}}} = \dfrac{{n(A)}}{{{n}}} \times "
+                rf"\dfrac{{{p['n_b']}}}{{{n}}}",
+                hand=1,
+            ),
+            MemoLine(rf"n(A) = {p['n_a']}", engine=1),
         ],
     )
 
@@ -731,17 +806,27 @@ def _venn_diagram(p: dict) -> PartText:
     return PartText(
         "Complete the Venn diagram with the number of people in each region.",
         [
-            r"\text{only A and C: } 0",
-            rf"\text{{A, B and C: }} {p['abc']}",
-            rf"\text{{only B and C: }} {p['n_bc']} - {p['abc']} = {p['bc_only']}",
-            rf"\text{{only B: }} {p['n_b']} - {p['ab_only']} - {p['abc']} - "
-            rf"{p['bc_only']} = {p['b_only']}",
+            MemoLine(r"\text{only A and C: } 0", engine=1),
+            MemoLine(rf"\text{{A, B and C: }} {p['abc']}", engine=1),
+            MemoLine(
+                rf"\text{{only B and C: }} {p['n_bc']} - {p['abc']} = {p['bc_only']}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{only B: }} {p['n_b']} - {p['ab_only']} - {p['abc']} - "
+                rf"{p['bc_only']} = {p['b_only']}",
+                engine=1,
+            ),
             rf"\text{{only A: }} {p['n_a']} - {p['ab_only']} - {p['abc']} - 0 = "
             rf"{p['a_only']}",
             r"P(\text{not } (A \text{ or } B)) = 2\,P(\text{none}) \Rightarrow "
             r"\text{only C} = \text{none}",
-            rf"\text{{only C}} = \text{{none}} = \dfrac{{{n} - {inner}}}{{2}} = "
-            rf"{p['none']}",
+            # two regions' answers: only C and none
+            MemoLine(
+                rf"\text{{only C}} = \text{{none}} = \dfrac{{{n} - {inner}}}{{2}} = "
+                rf"{p['none']}",
+                engine=2,
+            ),
         ],
         memo_svg=filled_venn3({region: p[region] for region in REGION_SPOTS}),
     )
@@ -780,7 +865,7 @@ def _line_gap_all(p: dict) -> PartText:
         f"In how many different ways can the {n} {p['noun']} be arranged?",
         [
             rf"\text{{{n} different {p['noun']} in {n} places: }} {n}!",
-            rf"n(S) = {n}! = {_grouped(p['total'])}",
+            MemoLine(rf"n(S) = {n}! = {_grouped(p['total'])}", engine=1),
         ],
     )
 
@@ -818,13 +903,25 @@ def _line_gap_gap(p: dict) -> PartText:
         f"Calculate the probability that {_gap_event(p)}.",
         [
             rf"{fill} \text{{ places}}",
-            rf"\text{{the first of the pair stands in }} {_gap_places(pos)}: "
-            rf"{pos} \text{{ {_positions(pos)}}}",
-            rf"\text{{the pair can swap: }} 2;\ \text{{the other }} {rest} "
-            rf"\text{{ fill the rest: }} {rest}!",
-            rf"n(E) = {pos} \times 2 \times {rest}! = {_grouped(p['event'])}",
-            rf"P(E) = \dfrac{{{_grouped(p['event'])}}}{{{n}!}} = "
-            rf"{_dfrac(p['p_gap'])}",
+            MemoLine(
+                rf"\text{{the first of the pair stands in }} {_gap_places(pos)}: "
+                rf"{pos} \text{{ {_positions(pos)}}}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\text{{the pair can swap: }} 2;\ \text{{the other }} {rest} "
+                rf"\text{{ fill the rest: }} {rest}!",
+                hand=1,
+            ),
+            MemoLine(
+                rf"n(E) = {pos} \times 2 \times {rest}! = {_grouped(p['event'])}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"P(E) = \dfrac{{{_grouped(p['event'])}}}{{{n}!}} = "
+                rf"{_dfrac(p['p_gap'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -871,7 +968,7 @@ def _order_block(p: dict) -> PartText:
         [
             rf"\text{{{a} then {b} as one unit, in that order: }} {n - 1} "
             r"\text{ units}",
-            rf"{n - 1}! = {_grouped(p['block'])}",
+            MemoLine(rf"{n - 1}! = {_grouped(p['block'])}", engine=2),
         ],
     )
 
@@ -929,9 +1026,17 @@ def _order_at_least(p: dict) -> PartText:
             sum_line,
             rf"\text{{the other }} {rest} \text{{ finish in }} {rest}! "
             r"\text{ ways}",
-            rf"n(E) = {pos} \times {rest}! = {_grouped(p['event'])}",
-            rf"P(E) = \dfrac{{{pos} \times {rest}!}}{{{n}!}} = "
-            rf"{_dfrac(p['p_at_least'])}",
+            MemoLine(
+                rf"n(E) = {pos} \times {rest}! = {_grouped(p['event'])}", engine=2
+            ),
+            # the n! below by hand (the memo ticks the denominator), the answer by
+            # the engine
+            MemoLine(
+                rf"P(E) = \dfrac{{{pos} \times {rest}!}}{{{n}!}} = "
+                rf"{_dfrac(p['p_at_least'])}",
+                engine=1,
+                hand=1,
+            ),
         ],
     )
 
@@ -1066,12 +1171,21 @@ def _conditional_tree_tree(p: dict) -> PartText:
         "Draw a tree diagram to show this information, with the probability on "
         "every branch.",
         [
-            rf"\text{{first fork: {a} }} {_dec(p['p'])},\ \text{{{a_not} }} "
-            rf"1 - {_dec(p['p'])} = {_dec(p['p_not'])}",
-            rf"\text{{after {a}: {b} }} {_dec(p['q1'])},\ \text{{{b_not} }} "
-            rf"1 - {_dec(p['q1'])} = {_dec(p['q1_not'])}",
-            rf"\text{{after {a_not}: {b} }} {_dec(p['q2'])},\ \text{{{b_not} }} "
-            rf"1 - {_dec(p['q2'])} = {_dec(p['q2_not'])}",
+            MemoLine(
+                rf"\text{{first fork: {a} }} {_dec(p['p'])},\ \text{{{a_not} }} "
+                rf"1 - {_dec(p['p'])} = {_dec(p['p_not'])}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{after {a}: {b} }} {_dec(p['q1'])},\ \text{{{b_not} }} "
+                rf"1 - {_dec(p['q1'])} = {_dec(p['q1_not'])}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{after {a_not}: {b} }} {_dec(p['q2'])},\ \text{{{b_not} }} "
+                rf"1 - {_dec(p['q2'])} = {_dec(p['q2_not'])}",
+                engine=1,
+            ),
         ],
         memo_svg=_tree_figure(p),
     )
@@ -1088,9 +1202,17 @@ def _conditional_tree_total(p: dict) -> PartText:
         [
             rf"P(\text{{{out}}}) = P(\text{{{a}; {out}}}) + "
             rf"P(\text{{{a_not}; {out}}})",
-            rf"= {_dec(p['p'])} \times {_dec(q1)} + {_dec(p['p_not'])} \times "
-            rf"{_dec(q2)}",
-            rf"= {_dec(p['via_first'])} + {_dec(p['via_other'])} = {_dec(p['answer'])}",
+            # a path product each, by hand
+            MemoLine(
+                rf"= {_dec(p['p'])} \times {_dec(q1)} + {_dec(p['p_not'])} \times "
+                rf"{_dec(q2)}",
+                hand=2,
+            ),
+            MemoLine(
+                rf"= {_dec(p['via_first'])} + {_dec(p['via_other'])} "
+                rf"= {_dec(p['answer'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1157,20 +1279,30 @@ def _vt_pairs_of(s: str) -> list[str]:
 def _vt_diagram(p: dict) -> PartText:
     key = p["key"]
     k1, k2 = _vt_pairs_of(key)
+    # the placed pair counts earn a mark by hand (on the first); the engine grades
+    # the centre and the two "only" regions (on the last)
     lines = [
-        rf"\text{{{_vt_both(q)} only: }} {p[q + '_only']}" for q in ("ab", "ac", "bc")
+        MemoLine(
+            rf"\text{{{_vt_both(q)} only: }} {p[q + '_only']}", hand=int(q == "ab")
+        )
+        for q in ("ab", "ac", "bc")
     ]
     lines.append(
-        rf"\text{{all three: }} {p['n_' + key]} - {p[key + '_only']} - "
-        rf"{p[k1 + '_only']} - {p[k2 + '_only']} = {p['abc']}"
+        MemoLine(
+            rf"\text{{all three: }} {p['n_' + key]} - {p[key + '_only']} - "
+            rf"{p[k1 + '_only']} - {p[k2 + '_only']} = {p['abc']}",
+            engine=1,
+        )
     )
-    for s in "abc":
-        if s == key:
-            continue
+    rest = [s for s in "abc" if s != key]
+    for s in rest:
         q1, q2 = _vt_pairs_of(s)
         lines.append(
-            rf"\text{{{_vt_set(s)} only: }} {p['n_' + s]} - {p[q1 + '_only']} - "
-            rf"{p[q2 + '_only']} - {p['abc']} = {p[s + '_only']}"
+            MemoLine(
+                rf"\text{{{_vt_set(s)} only: }} {p['n_' + s]} - {p[q1 + '_only']} - "
+                rf"{p[q2 + '_only']} - {p['abc']} = {p[s + '_only']}",
+                engine=int(s == rest[-1]),
+            )
         )
     counts = {r: p[r] for r in REGION_SPOTS if r != "none"} | {"none": 0}
     return PartText(
@@ -1191,10 +1323,13 @@ def _vt_at_least_two(p: dict) -> PartText:
         "A member is chosen at random. Calculate the probability that they play "
         "at least two of the sports.",
         [
-            rf"n(S) = {_vt_regions_sum(p, every)} = {p['n_total']}",
-            rf"P(\text{{at least two}}) = \dfrac{{{_vt_regions_sum(p, two)}}}"
-            rf"{{{p['n_total']}}} = \dfrac{{{p['n_two']}}}{{{p['n_total']}}}"
-            rf" = {_dfrac(p['p_two'])}",
+            MemoLine(rf"n(S) = {_vt_regions_sum(p, every)} = {p['n_total']}", engine=1),
+            MemoLine(
+                rf"P(\text{{at least two}}) = \dfrac{{{_vt_regions_sum(p, two)}}}"
+                rf"{{{p['n_total']}}} = \dfrac{{{p['n_two']}}}{{{p['n_total']}}}"
+                rf" = {_dfrac(p['p_two'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1209,12 +1344,22 @@ def _vt_independence(p: dict) -> PartText:
         f"Are playing {X} and playing {Y} independent? Show calculations to "
         "support your answer.",
         [
-            rf"P({X}) \times P({Y}) = \dfrac{{{p['n_' + x]}}}{{{n}}} \times "
-            rf"\dfrac{{{p['n_' + y]}}}{{{n}}} = {_dfrac(p['product'])}",
-            rf"P({X} \text{{ and }} {Y}) = \dfrac{{{p[p['pair'] + '_only']} + "
-            rf"{p['abc']}}}{{{n}}} = {_dfrac(p['p_xy'])}",
+            # the set-up by hand, the product by the engine
+            MemoLine(
+                rf"P({X}) \times P({Y}) = \dfrac{{{p['n_' + x]}}}{{{n}}} \times "
+                rf"\dfrac{{{p['n_' + y]}}}{{{n}}} = {_dfrac(p['product'])}",
+                engine=1,
+                hand=1,
+            ),
+            MemoLine(
+                rf"P({X} \text{{ and }} {Y}) = \dfrac{{{p[p['pair'] + '_only']} + "
+                rf"{p['abc']}}}{{{n}}} = {_dfrac(p['p_xy'])}",
+                engine=1,
+            ),
             rf"P({X} \text{{ and }} {Y}) {rel} P({X}) \times P({Y})",
-            rf"\therefore\ {X} \text{{ and }} {Y} \text{{ are {concl}}}",
+            MemoLine(
+                rf"\therefore\ {X} \text{{ and }} {Y} \text{{ are {concl}}}", engine=1
+            ),
         ],
     )
 
@@ -1272,7 +1417,13 @@ def template_code_slot_counting(params: dict, detail: str = "full") -> ProblemCa
 def _cc_free(p: dict) -> PartText:
     return PartText(
         "How many codes are possible if letters and digits may be repeated?",
-        [rf"26 \times 10 \times 26 \times 10 = {_cc_int(p['n_free'])}"],
+        [
+            MemoLine(
+                rf"26 \times 10 \times 26 \times 10 = {_cc_int(p['n_free'])}",
+                engine=1,
+                hand=1,
+            )
+        ],
     )
 
 
@@ -1292,12 +1443,20 @@ def _cc_restricted(p: dict) -> PartText:
         f'How many codes are possible under these rules?<ul class="clues">{rules}</ul>',
         [
             rf"\text{{letters allowed: }} 26 - {n_b} = {p['allowed']}",
-            rf"\text{{first letter: }} {p['allowed']} - {n_s} = {p['first']}",
+            MemoLine(
+                rf"\text{{first letter: }} {p['allowed']} - {n_s} = {p['first']}",
+                hand=1,
+            ),
             rf"\text{{last digit: }} {p['last']}",
-            rf"\text{{first digit: }} 10 - 1 = {p['second']}",
-            rf"\text{{second letter: }} {p['allowed']} - 1 = {p['third']}",
-            rf"{p['first']} \times {p['second']} \times {p['third']} \times "
-            rf"{p['last']} = {_cc_int(p['n_restricted'])}",
+            MemoLine(rf"\text{{first digit: }} 10 - 1 = {p['second']}", hand=1),
+            MemoLine(
+                rf"\text{{second letter: }} {p['allowed']} - 1 = {p['third']}", hand=1
+            ),
+            MemoLine(
+                rf"{p['first']} \times {p['second']} \times {p['third']} \times "
+                rf"{p['last']} = {_cc_int(p['n_restricted'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1337,10 +1496,16 @@ def _cc_relaxed(p: dict) -> PartText:
         "correct to two decimal places.",
         [
             *_cc_changed(p),
-            rf"{p['r_first']} \times {p['r_second']} \times {p['r_third']} \times "
-            rf"{p['last']} = {_cc_int(p['n_relaxed'])}",
-            rf"\dfrac{{{_cc_int(p['n_relaxed'])} - {_cc_int(p['n_restricted'])}}}"
-            rf"{{{_cc_int(p['n_restricted'])}}} \times 100 = {pct}\%",
+            MemoLine(
+                rf"{p['r_first']} \times {p['r_second']} \times {p['r_third']} \times "
+                rf"{p['last']} = {_cc_int(p['n_relaxed'])}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\dfrac{{{_cc_int(p['n_relaxed'])} - {_cc_int(p['n_restricted'])}}}"
+                rf"{{{_cc_int(p['n_restricted'])}}} \times 100 = {pct}\%",
+                engine=1,
+            ),
         ],
     )
 
@@ -1395,9 +1560,13 @@ def _tw_show(p: dict) -> PartText:
     return PartText(
         f'The events "{row}" and "{col}" are independent. Show that $e = {p["col1"]}$.',
         [
-            rf"{event} = P(\text{{{row}}}) \times P(\text{{{col}}})",
-            rf"f = {m1} + {p['m2']} = {f}, \quad \dfrac{{{m1}}}{{{n}}} = "
-            rf"\dfrac{{{f}}}{{{n}}} \times \dfrac{{e}}{{{n}}}",
+            MemoLine(rf"{event} = P(\text{{{row}}}) \times P(\text{{{col}}})", hand=1),
+            # the joint and the row's probability, a mark each
+            MemoLine(
+                rf"f = {m1} + {p['m2']} = {f}, \quad \dfrac{{{m1}}}{{{n}}} = "
+                rf"\dfrac{{{f}}}{{{n}}} \times \dfrac{{e}}{{{n}}}",
+                engine=2,
+            ),
             rf"e = \dfrac{{{m1} \times {n}}}{{{f}}} = {p['col1']}",
         ],
     )
@@ -1418,9 +1587,9 @@ def _tw_joint(p: dict) -> PartText:
         f"probability that the learner is {ctx['row_noun'][0]} and "
         f"{ctx['col_noun'][1]}.",
         [
-            rf"d = {n} - {p['col1']} = {p['d']}",
-            rf"b = {p['d']} - {p['m2']} = {b}",
-            rf"P = {answer} {approx}",
+            MemoLine(rf"d = {n} - {p['col1']} = {p['d']}", hand=1),
+            MemoLine(rf"b = {p['d']} - {p['m2']} = {b}", engine=1),
+            MemoLine(rf"P = {answer} {approx}", engine=1),
         ],
     )
 

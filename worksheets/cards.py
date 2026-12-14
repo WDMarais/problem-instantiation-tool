@@ -12,6 +12,54 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 
+class MemoLine(str):
+    """A memo line that earns marks: its LaTeX body, plus the ticks it carries.
+
+    ``engine`` ticks are marks a verifier step grades (the answer this line
+    shows); ``hand`` ticks are marks the paper gives for the line that no verifier
+    step covers, marked by hand. A plain ``str`` line earns nothing: fine to
+    write, no tick.
+
+    It is a ``str`` so every consumer of memo lines (rendering, KaTeX, the API,
+    the pins' ``repr``) reads an annotated line exactly as before; only code that
+    asks for the ticks (``line_ticks``) sees them. Building a new string from one
+    (concatenation, an f-string) drops the ticks, which is the point: the ticks
+    belong to the line as the template wrote it.
+
+    ``key`` names a method line whose hand ticks a paper may set differently (a
+    slot's ``hand_ticks``): where one paper pays for the factorising and another
+    doesn't."""
+
+    engine: int
+    hand: int
+    key: str | None
+
+    def __new__(
+        cls, text: str, *, engine: int = 0, hand: int = 0, key: str | None = None
+    ) -> MemoLine:
+        if engine < 0 or hand < 0:
+            raise ValueError(f"negative ticks on memo line {text!r}")
+        line = super().__new__(cls, text)
+        line.engine = engine
+        line.hand = hand
+        line.key = key
+        return line
+
+    def __getnewargs_ex__(self):  # pickle (xdist, multiprocessing) keeps the ticks
+        return (str(self),), {"engine": self.engine, "hand": self.hand, "key": self.key}
+
+    @property
+    def ticks(self) -> int:
+        return self.engine + self.hand
+
+
+def line_ticks(line: str) -> tuple[int, int]:
+    """``(engine, hand)`` ticks on a memo line; ``(0, 0)`` for a plain string."""
+    if isinstance(line, MemoLine):
+        return line.engine, line.hand
+    return 0, 0
+
+
 @dataclass
 class WorksheetEntry:
     problem: object  # Problem

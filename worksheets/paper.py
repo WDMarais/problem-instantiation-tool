@@ -42,6 +42,7 @@ from pathlib import Path
 from problem_instantiation_tool.engine import Engine, select_part_steps
 from problem_instantiation_tool.registry import InMemoryRegistry
 from render.euclid_theorems import svg_for as _theorem_svg
+from worksheets.cards import MemoLine
 from worksheets.generate import (
     PROBLEMS,
     REGISTRY,
@@ -54,6 +55,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
+from worksheets.ticks import retick
 
 _DISCLAIMER = (
     "Practice worksheet, not an official DBE/NSC paper. Question numbers and mark "
@@ -74,6 +76,39 @@ class StaticContent:
     memo_steps: tuple[str, ...]  # LaTeX bodies (no $ delimiters) — the fixed memo
     display_math: str = ""  # optional givens, LaTeX body (no $$ delimiters)
     figure_svg: str = ""  # optional inline SVG (e.g. a theorem-proof diagram)
+    # (price, ticks per memo line): where the marks are earned when a slot serves
+    # this item at that price. A pool's proofs are served at several prices, so
+    # each price the item is served at names its own split (see _tick_pool).
+    ticks: tuple[tuple[int, tuple[int, ...]], ...] = ()
+
+    def __post_init__(self) -> None:
+        for price, per_line in self.ticks:
+            if len(per_line) != len(self.memo_steps) or sum(per_line) != price:
+                raise ValueError(
+                    f"static item {self.instruction[:40]!r}: ticks {per_line} at "
+                    f"{price} marks must give each of its {len(self.memo_steps)} "
+                    f"memo lines a count and add up to {price}"
+                )
+
+    def memo_at(self, price: int) -> list[str]:
+        """The memo lines with the hand ticks this item earns at ``price``; plain
+        lines where no split is declared at all. Raises ``UnknownStaticPrice``
+        for an item ticked at other prices but not this one."""
+        if not self.ticks:
+            return list(self.memo_steps)
+        split = dict(self.ticks)
+        if price not in split:
+            raise UnknownStaticPrice(
+                f"static item {self.instruction[:40]!r} is served at {price} marks "
+                f"but its ticks name only {sorted(split)}"
+            )
+        return [
+            MemoLine(line, hand=n) for line, n in zip(self.memo_steps, split[price])
+        ]
+
+
+class UnknownStaticPrice(LookupError):
+    """A static item is served at a price its ``ticks`` don't split."""
 
 
 @dataclass(frozen=True)
@@ -106,6 +141,8 @@ class PartPick:
     marks: int | None = None
     suffix: str | None = None
     stand_in: str | None = None  # a STAND_IN_KINDS entry; None → the slot's own
+    # this paper's hand ticks on the part's keyed memo lines (see PaperSlot)
+    hand_ticks: tuple[tuple[str, int], ...] = ()
 
 
 # What a STAND-IN slot differs from its source item in, as ``PaperSlot.stand_in``
@@ -171,6 +208,9 @@ class PaperSlot:
     # a STAND_IN_KINDS entry when the slot stands in for its source item rather
     # than setting it; a compound's PartPick can name its own
     stand_in: str | None = None
+    # (key, n): this paper's hand ticks on the memo lines keyed ``key``, where it
+    # pays for a method line differently from the template's own (worksheets.ticks)
+    hand_ticks: tuple[tuple[str, int], ...] = ()
 
     def __post_init__(self) -> None:
         if (self.problem_id is None) == (self.static is None):
@@ -399,7 +439,11 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
                 ),
                 instruction=sp.instruction,
                 display_math=sp.display_math,
-                memo_steps=list(sp.memo_steps),
+                memo_steps=retick(
+                    sp.memo_steps,
+                    getattr(picks.get(sp.part), "hand_ticks", ()),
+                    where=f"slot {part_number(slot.number, sp.suffix)}: ",
+                ),
                 generated=True,
                 auto_marks=sp.auto_marks,
                 memo_svg=sp.memo_svg,
@@ -441,6 +485,11 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                         f"slot ({slot.problem_id}) — each of its parts declares the "
                         f"marks the engine grades"
                     )
+                if slot.hand_ticks:
+                    raise ValueError(
+                        f"slot {slot.number}: hand_ticks on a compound slot "
+                        f"({slot.problem_id}) — a part's PartPick sets its own"
+                    )
                 if slot.parts is not None:
                     gen_marks = _picked_marks(entry.problem, slot)
                 out.extend(_expand_compound(slot, card, gen_marks))
@@ -478,7 +527,11 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                     slot=slot,
                     instruction=card.instruction,
                     display_math=card.display_math,
-                    memo_steps=list(card.worked_steps),
+                    memo_steps=retick(
+                        card.worked_steps,
+                        slot.hand_ticks,
+                        where=f"slot {slot.number}: ",
+                    ),
                     graph_svg=card.graph_svg,
                     generated=True,
                     auto_marks=resolved_auto,
@@ -496,7 +549,7 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                     slot=slot,
                     instruction=s.instruction,
                     display_math=s.display_math,
-                    memo_steps=list(s.memo_steps),
+                    memo_steps=s.memo_at(slot.marks),
                     graph_svg=s.figure_svg or None,
                     generated=False,
                 )
@@ -1418,8 +1471,13 @@ _MJ2025_P1 = PaperSpec(
             problem_id="exponential_common_base",
             auto_marks=2,
         ),
+        # all three marks are graded: the factors earn no tick of their own here
         PaperSlot(
-            "1.1.4", 3, "quadratic inequality", problem_id="quadratic_inequality"
+            "1.1.4",
+            3,
+            "quadratic inequality",
+            problem_id="quadratic_inequality",
+            hand_ticks=(("factorise", 0),),
         ),
         # auto_marks = candidates (2) + valid (1); the 4th is the squaring-setup
         # method line, marked by hand (documented in surd_equation.py).
@@ -2038,6 +2096,48 @@ _Q10_PROPORTION_PROOFS = StaticPool(
         _equiangular_at("B", "A", "C"),
         _equiangular_at("C", "A", "B"),
     )
+)
+
+
+def _tick_pool(pool: StaticPool, price: int, per_variant) -> StaticPool:
+    """``pool`` with each variant's hand ticks at ``price``, one tuple per variant
+    in order (a tuple per memo line)."""
+    if len(per_variant) != len(pool.variants):
+        raise ValueError(f"{len(per_variant)} tick splits for {len(pool.variants)}")
+    return StaticPool(
+        tuple(
+            replace(v, ticks=v.ticks + ((price, tuple(t)),))
+            for v, t in zip(pool.variants, per_variant)
+        )
+    )
+
+
+# Where a static item's marks are earned, per price it is served at. The DBE
+# memos tick an identity proof's substitutions as they happen and a bookwork
+# proof's construction and each statement-with-reason; the given earns nothing.
+# STAND-IN prices: 2025 MJ P2 serves bookwork proofs at 8 and 10 marks, standing
+# in for riders worth that much, so those splits weight the same lines more.
+_Q6_IDENTITY_PROOFS = _tick_pool(_Q6_IDENTITY_PROOFS, 4, [(2, 2)] * 5)
+_Q6_IDENTITY_PROOFS = _tick_pool(_Q6_IDENTITY_PROOFS, 5, [(3, 2)] * 5)
+_COMPOUND_ANGLE_DERIVATIONS = _tick_pool(_COMPOUND_ANGLE_DERIVATIONS, 2, [(1, 1)] * 3)
+# the reductions on the first line, the compound angle on the second
+_COMPOUND_ANGLE_IDENTITY_PROOFS = _tick_pool(
+    _COMPOUND_ANGLE_IDENTITY_PROOFS, 6, [(5, 1), (5, 1), (2, 1, 2, 1)]
+)
+_Q9_CIRCLE_PROOFS = _tick_pool(
+    _Q9_CIRCLE_PROOFS, 5, [(0, 1, 2, 2), (0, 2, 2, 1), (0, 1, 2, 2), (0, 1, 2, 2)]
+)
+_Q9_CIRCLE_PROOFS = _tick_pool(
+    _Q9_CIRCLE_PROOFS, 10, [(0, 2, 4, 4), (0, 4, 4, 2), (0, 2, 4, 4), (0, 2, 4, 4)]
+)
+_Q10_CIRCLE_PROOFS = _tick_pool(
+    _Q10_CIRCLE_PROOFS, 8, [(0, 2, 3, 3), (0, 3, 3, 2), (0, 3, 3, 2), (0, 2, 3, 3)]
+)
+_Q11_SIMILARITY_PROOFS = _tick_pool(_Q11_SIMILARITY_PROOFS, 10, [(0, 2, 4, 4)] * 2)
+_Q10_PROPORTION_PROOFS = _tick_pool(
+    _Q10_PROPORTION_PROOFS,
+    6,
+    [(0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 2, 2, 1), (0, 1, 2, 2, 1)],
 )
 
 
@@ -3311,6 +3411,9 @@ _NOV2023_P1 = PaperSpec(
             3,
             "differentiate a root of a power and a negative power",
             problem_id="derivative_rules_rational_power",
+            # 3 marks, all engine-graded: the rewrite-as-powers line earns no hand
+            # mark here (2024 Nov 8.1.2 and 2026 MJ 7.2.2 pay one for it).
+            hand_ticks=(("rewrite", 0),),
         ),
         # 7.3 — cubic_positive_gradient, built for it (2026-11-11): f′ against 0,
         # surd critical values (the user's OK, 2026-11-11), the sign from f′'s shape.

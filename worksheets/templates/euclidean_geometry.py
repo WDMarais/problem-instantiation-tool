@@ -84,7 +84,7 @@ from render.geometry import (
     tangent_point,
 )
 from render.geometry import Circle as EuclidCircle
-from worksheets.cards import ProblemCard
+from worksheets.cards import MemoLine, ProblemCard
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
@@ -462,8 +462,11 @@ def _same_segment_x(v: _SameSegmentValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $x = {a}\hat{{{dd}}}{b}$.",
         [
-            rf"x = {a}\hat{{{dd}}}{b} = {a}\hat{{{cc}}}{b} = {v.c}^\circ"
-            rf"\quad(\angle\text{{s in the same segment}})",
+            MemoLine(
+                rf"x = {a}\hat{{{dd}}}{b} = {a}\hat{{{cc}}}{b} = {v.c}^\circ"
+                rf"\quad(\angle\text{{s in the same segment}})",
+                engine=2,
+            ),
         ],
     )
 
@@ -473,9 +476,12 @@ def _same_segment_central(v: _SameSegmentValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
         [
-            rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
-            rf"= 2 \times {v.c}^\circ = {v.central}^\circ"
-            rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
+            MemoLine(
+                rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
+                rf"= 2 \times {v.c}^\circ = {v.central}^\circ"
+                rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
+                engine=2,
+            ),
         ],
     )
 
@@ -601,8 +607,11 @@ def _tangent_chord_x(v: _TangentChordValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $x = {a}\hat{{{cc}}}{b}$.",
         [
-            rf"x = {a}\hat{{{cc}}}{b} = {m}\hat{{{a}}}{b} = {v.t}^\circ"
-            rf"\quad(\text{{tan-chord angle}})",
+            MemoLine(
+                rf"x = {a}\hat{{{cc}}}{b} = {m}\hat{{{a}}}{b} = {v.t}^\circ"
+                rf"\quad(\text{{tan-chord angle}})",
+                engine=2,
+            ),
         ],
     )
 
@@ -612,9 +621,12 @@ def _tangent_chord_central(v: _TangentChordValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
         [
-            rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
-            rf"= 2 \times {v.t}^\circ = {v.central}^\circ"
-            rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
+            MemoLine(
+                rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
+                rf"= 2 \times {v.t}^\circ = {v.central}^\circ"
+                rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
+                engine=2,
+            ),
         ],
     )
 
@@ -754,9 +766,12 @@ def _cyclic_quad_opposite(v: _CyclicQuadValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $x = {bb}\hat{{{cc}}}{dd}$.",
         [
-            rf"x = {bb}\hat{{{cc}}}{dd} = 180^\circ - {dd}\hat{{{aa}}}{bb} "
-            rf"= 180^\circ - {v.a}^\circ = {v.opp}^\circ"
-            rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad}})",
+            MemoLine(
+                rf"x = {bb}\hat{{{cc}}}{dd} = 180^\circ - {dd}\hat{{{aa}}}{bb} "
+                rf"= 180^\circ - {v.a}^\circ = {v.opp}^\circ"
+                rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad}})",
+                engine=2,
+            ),
         ],
     )
 
@@ -766,8 +781,11 @@ def _cyclic_quad_exterior(v: _CyclicQuadValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $y = {dd}\hat{{{cc}}}{ee}$.",
         [
-            rf"y = {dd}\hat{{{cc}}}{ee} = {dd}\hat{{{aa}}}{bb} = {v.a}^\circ"
-            rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
+            MemoLine(
+                rf"y = {dd}\hat{{{cc}}}{ee} = {dd}\hat{{{aa}}}{bb} = {v.a}^\circ"
+                rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
+                engine=2,
+            ),
         ],
     )
 
@@ -927,9 +945,12 @@ def _equal_chords_opposite(v: _EqualChordsValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $\hat{{{v.ee}}}_2$.",
         [
-            rf"\hat{{{v.ee}}}_2 = 180^\circ - \hat{{{v.cc}}} = 180^\circ - {v.c}^\circ"
-            rf" = {v.e2}^\circ\quad(\text{{opp }}\angle\text{{s of cyclic quad }}"
-            rf"{quad})",
+            MemoLine(
+                rf"\hat{{{v.ee}}}_2 = 180^\circ - \hat{{{v.cc}}} = "
+                rf"180^\circ - {v.c}^\circ = {v.e2}^\circ"
+                rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad }}{quad})",
+                engine=2,
+            ),
         ],
     )
 
@@ -939,8 +960,11 @@ def _equal_chords_equal_chords(v: _EqualChordsValues) -> PartText:
         rf"Given that ${v.ee}{v.dd} = {v.dd}{v.cc}$, write down, with a reason, the "
         rf"size of $\hat{{{v.bb}}}_3$.",
         [
-            rf"\hat{{{v.bb}}}_3 = \hat{{{v.bb}}}_2 = {v.b}^\circ"
-            r"\quad(\text{equal chords; equal }\angle\text{s})",
+            MemoLine(
+                rf"\hat{{{v.bb}}}_3 = \hat{{{v.bb}}}_2 = {v.b}^\circ"
+                r"\quad(\text{equal chords; equal }\angle\text{s})",
+                engine=2,
+            ),
         ],
     )
 
@@ -949,11 +973,17 @@ def _equal_chords_exterior(v: _EqualChordsValues) -> PartText:
     tri = f"{v.bb}{v.dd}{v.ee}"
     quad = f"{v.aa}{v.bb}{v.dd}{v.ee}"
     steps = [
-        rf"\hat{{{v.dd}}}_1 = 180^\circ - (\hat{{{v.ee}}}_2 + \hat{{{v.bb}}}_2)"
-        rf" = 180^\circ - ({v.e2}^\circ + {v.b}^\circ) = {v.d1}^\circ"
-        rf"\quad(\angle\text{{s of }}\triangle {tri})",
-        rf"\hat{{{v.aa}}}_2 = \hat{{{v.dd}}}_1 = {v.d1}^\circ"
-        rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad }}{quad})",
+        MemoLine(
+            rf"\hat{{{v.dd}}}_1 = 180^\circ - (\hat{{{v.ee}}}_2 + \hat{{{v.bb}}}_2)"
+            rf" = 180^\circ - ({v.e2}^\circ + {v.b}^\circ) = {v.d1}^\circ"
+            rf"\quad(\angle\text{{s of }}\triangle {tri})",
+            hand=1,
+        ),
+        MemoLine(
+            rf"\hat{{{v.aa}}}_2 = \hat{{{v.dd}}}_1 = {v.d1}^\circ"
+            rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad }}{quad})",
+            engine=2,
+        ),
     ]
     # a well-posed coincidence the student may doubt: c = 2b or 2c = 180 + b
     same = [
@@ -1156,20 +1186,30 @@ def _in_terms(v: _PerpChordValues, angle: str) -> str:
 def _semicircle_perp_chord_theorem(v: _PerpChordValues) -> PartText:
     statement, completion = _PERP_CHORD_THEOREMS[v.theorem]
     return PartText(
-        f"Complete the following theorem statement: {statement}", [completion]
+        f"Complete the following theorem statement: {statement}",
+        [MemoLine(completion, hand=1)],
     )
 
 
 def _semicircle_perp_chord_semicircle(v: _PerpChordValues) -> PartText:
     tri = f"{v.a}{v.b}{v.d}"
-    right = rf"{v.d}\hat{{{v.a}}}{v.b} = 90^\circ\quad(\angle\text{{ in semi-circle}})"
+    # the step's reason here, the statement by hand (S and R, as the paper ticks
+    # this line); its value is the asked angle below
+    right = MemoLine(
+        rf"{v.d}\hat{{{v.a}}}{v.b} = 90^\circ\quad(\angle\text{{ in semi-circle}})",
+        engine=1,
+        hand=1,
+    )
     asked = _hat(v.d) if v.mode == "b1" else _hat(v.b, "1")
     return PartText(
         _in_terms(v, asked),
         [
             right,
-            rf"{asked} = 180^\circ - 90^\circ - {v.x} = 90^\circ - {v.x}"
-            rf"\quad(\angle\text{{s of }}\triangle {tri})",
+            MemoLine(
+                rf"{asked} = 180^\circ - 90^\circ - {v.x} = 90^\circ - {v.x}"
+                rf"\quad(\angle\text{{s of }}\triangle {tri})",
+                engine=1,
+            ),
         ],
     )
 
@@ -1184,11 +1224,18 @@ def _semicircle_perp_chord_same_segment(v: _PerpChordValues) -> PartText:
     return PartText(
         _in_terms(v, _hat(v.b, "2")),
         [
-            rf"{s12} = {_hat(v.d)} = {segment}"
-            r"\quad(\angle\text{s in the same segment})",
+            MemoLine(
+                rf"{s12} = {_hat(v.d)} = {segment}"
+                r"\quad(\angle\text{s in the same segment})",
+                engine=1,
+                hand=1,
+            ),
             rf"{v.b}\hat{{{v.k}}}{v.s} = 90^\circ\quad({v.a}{v.s} \perp {v.b}{v.d})",
-            rf"{_hat(v.b, '2')} = 180^\circ - 90^\circ - {last}"
-            rf"\quad(\angle\text{{s of }}\triangle {tri})",
+            MemoLine(
+                rf"{_hat(v.b, '2')} = 180^\circ - 90^\circ - {last}"
+                rf"\quad(\angle\text{{s of }}\triangle {tri})",
+                engine=1,
+            ),
         ],
     )
 
@@ -1202,10 +1249,16 @@ def _semicircle_perp_chord_isosceles(v: _PerpChordValues) -> PartText:
     return PartText(
         _in_terms(v, _hat(v.s, "1")),
         [
-            rf"{_hat(v.s, '2')} = {_hat(v.b, '2')} = {b2}"
-            rf"\quad(\angle\text{{s opp equal sides; }}{v.o}{v.b} = {v.o}{v.s})",
-            rf"{_hat(v.s, '1')} = ({_hat(v.s, '1')} + {_hat(v.s, '2')}) - "
-            rf"{_hat(v.s, '2')} = {last}",
+            MemoLine(
+                rf"{_hat(v.s, '2')} = {_hat(v.b, '2')} = {b2}"
+                rf"\quad(\angle\text{{s opp equal sides; }}{v.o}{v.b} = {v.o}{v.s})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{_hat(v.s, '1')} = ({_hat(v.s, '1')} + {_hat(v.s, '2')}) - "
+                rf"{_hat(v.s, '2')} = {last}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1216,12 +1269,18 @@ def _semicircle_perp_chord_cyclic(v: _PerpChordValues) -> PartText:
         rf"It is further given that ${v.b}{v.r} = {v.r}{v.s}$. Prove that ${quad}$ "
         "is a cyclic quadrilateral.",
         [
-            rf"{_hat(v.r, '2')} = 90^\circ\quad(\text{{line from centre to midpt of "
-            rf"chord; }}{v.b}{v.r} = {v.r}{v.s})",
+            MemoLine(
+                rf"{_hat(v.r, '2')} = 90^\circ\quad(\text{{line from centre to midpt "
+                rf"of chord; }}{v.b}{v.r} = {v.r}{v.s})",
+                hand=2,
+            ),
             rf"{_hat(v.k, '3')} = 90^\circ\quad({v.a}{v.s} \perp {v.b}{v.d})",
             rf"{_hat(v.r, '2')} + {_hat(v.k, '3')} = 180^\circ",
-            rf"\therefore {quad}\text{{ is a cyclic quad}}\quad(\text{{converse opp }}"
-            r"\angle\text{s of cyclic quad})",
+            MemoLine(
+                rf"\therefore {quad}\text{{ is a cyclic quad}}\quad(\text{{converse "
+                r"opp }\angle\text{s of cyclic quad})",
+                hand=1,
+            ),
         ],
     )
 
@@ -1362,15 +1421,27 @@ def _touching_similar(v: _TouchingValues) -> PartText:
         rf"Prove that $\triangle {a}{d}{e}\ |||\ \triangle {a}{b}{c}$.",
         [
             rf"\text{{In }}\triangle {a}{d}{e}\text{{ and }}\triangle {a}{b}{c}:",
-            rf"\hat{{{a}}}_2 = \hat{{{a}}}_2\quad(\text{{common}})",
-            rf"\hat{{{a}}}_1 = \hat{{{e}}}_1\quad(\text{{tan-chord theorem}})",
-            rf"\hat{{{a}}}_1 = \hat{{{c}}}_1\quad(\text{{tan-chord theorem}})",
+            MemoLine(
+                rf"\hat{{{a}}}_2 = \hat{{{a}}}_2\quad(\text{{common}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\hat{{{a}}}_1 = \hat{{{e}}}_1\quad(\text{{tan-chord theorem}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\hat{{{a}}}_1 = \hat{{{c}}}_1\quad(\text{{tan-chord theorem}})",
+                hand=1,
+            ),
             rf"\therefore \hat{{{e}}}_1 = \hat{{{c}}}_1",
             rf"\hat{{{a}}}_3 = \hat{{{d}}}_1\text{{ and }}\hat{{{a}}}_3 = \hat{{{b}}}"
             r"\quad(\text{tan-chord theorem})",
             rf"\therefore \hat{{{d}}}_1 = \hat{{{b}}}",
-            rf"\therefore \triangle {a}{d}{e}\ |||\ \triangle {a}{b}{c}"
-            r"\quad(\angle\angle\angle)",
+            MemoLine(
+                rf"\therefore \triangle {a}{d}{e}\ |||\ \triangle {a}{b}{c}"
+                r"\quad(\angle\angle\angle)",
+                hand=1,
+            ),
         ],
     )
 
@@ -1414,12 +1485,21 @@ def _touching_length(v: _TouchingValues) -> PartText:
         rf"Calculate the length of ${asked}$.",
         [
             rf"\hat{{{d}}}_1 = \hat{{{b}}}\quad(\text{{proved}})",
-            rf"\therefore {d}{e} \parallel {b}{c}\quad(\text{{corresp }}"
-            r"\angle\text{s equal})",
-            rf"{_frac(f'{a}{d}', f'{d}{b}')} = {_frac(f'{a}{e}', f'{e}{c}')}"
-            rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
+            MemoLine(
+                rf"\therefore {d}{e} \parallel {b}{c}\quad(\text{{corresp }}"
+                r"\angle\text{s equal})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{_frac(f'{a}{d}', f'{d}{b}')} = {_frac(f'{a}{e}', f'{e}{c}')}"
+                rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
+                hand=2,
+            ),
             rf"{_lowest(v.m, v.n - v.m)} = {sub}",
-            rf"{last}\text{{ cm}}",
+            MemoLine(
+                rf"{last}\text{{ cm}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1434,13 +1514,22 @@ def _touching_ratio(v: _TouchingValues) -> PartText:
         f"Prove that ${claim}$.",
         [
             rf"\text{{In }}\triangle {e}{c}{h}\text{{ and }}\triangle {c}{b}{a}:",
-            rf"\hat{{{e}}}_3 = \hat{{{c}}}_1\quad(\text{{alt }}\angle\text{{s; }}"
-            rf"{d}{e} \parallel {b}{c})",
-            rf"\hat{{{c}}}_2 = \hat{{{b}}}\quad(\text{{tan-chord theorem}})",
+            MemoLine(
+                rf"\hat{{{e}}}_3 = \hat{{{c}}}_1\quad(\text{{alt }}\angle\text{{s; }}"
+                rf"{d}{e} \parallel {b}{c})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\hat{{{c}}}_2 = \hat{{{b}}}\quad(\text{{tan-chord theorem}})",
+                hand=2,
+            ),
             rf"\therefore \hat{{{h}}}_1 = \hat{{{a}}}_2"
             r"\quad(\angle\text{s of }\triangle)",
-            rf"\therefore \triangle {e}{c}{h}\ |||\ \triangle {c}{b}{a}"
-            r"\quad(\angle\angle\angle)",
+            MemoLine(
+                rf"\therefore \triangle {e}{c}{h}\ |||\ \triangle {c}{b}{a}"
+                r"\quad(\angle\angle\angle)",
+                hand=1,
+            ),
             rf"\therefore {_frac(f'{e}{h}', f'{c}{a}')} = "
             rf"{_frac(f'{e}{c}', f'{c}{b}')}",
             rf"\therefore {claim}",
@@ -1459,15 +1548,30 @@ def _touching_product(v: _TouchingValues) -> PartText:
     return PartText(
         f"Prove that ${claim}$.",
         [
-            rf"{e}{c} = {_frac(eh_cb, f'{c}{a}')}"
-            r"\quad(\text{from the previous part})",
-            rf"{_frac(f'{e}{c}', f'{a}{c}')} = {_frac(f'{d}{b}', f'{a}{b}')}"
-            rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
-            rf"\therefore {e}{c} = {_frac(ac_db, f'{a}{b}')}",
-            rf"{e}{c}^2 = {_frac(eh_cb, f'{c}{a}')} \times "
-            rf"{_frac(ac_db, f'{a}{b}')} = "
-            rf"{_frac(top, f'{a}{b}')}",
-            rf"{a}{b} = {ab}\quad({a}{d} : {a}{b} = {v.m} : {v.n})",
+            MemoLine(
+                rf"{e}{c} = {_frac(eh_cb, f'{c}{a}')}"
+                r"\quad(\text{from the previous part})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{_frac(f'{e}{c}', f'{a}{c}')} = {_frac(f'{d}{b}', f'{a}{b}')}"
+                rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {e}{c} = {_frac(ac_db, f'{a}{b}')}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{e}{c}^2 = {_frac(eh_cb, f'{c}{a}')} \times "
+                rf"{_frac(ac_db, f'{a}{b}')} = "
+                rf"{_frac(top, f'{a}{b}')}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{a}{b} = {ab}\quad({a}{d} : {a}{b} = {v.m} : {v.n})",
+                hand=1,
+            ),
             rf"\therefore {claim}",
         ],
     )
@@ -1639,7 +1743,15 @@ def _tangent_four_angles(v: _TangentCirclesValues) -> PartText:
     }[v.given]
     return PartText(
         rf"Determine, with reasons, FOUR other angles equal to ${x}$.",
-        [rf"{new} = {known} = {x}{why}" for new, known, why in chains],
+        # the paper's S and R on each tan-chord line, one on the vertically opposite
+        # line, and one on the last (its reason is the same theorem again)
+        [
+            MemoLine(
+                rf"{new} = {known} = {x}{why}",
+                hand=1 if why == vert or i == len(chains) - 1 else 2,
+            )
+            for i, (new, known, why) in enumerate(chains)
+        ],
     )
 
 
@@ -1648,16 +1760,22 @@ def _tangent_product(v: _TangentCirclesValues) -> PartText:
     ratio = rf"{_frac(f'{a}{g}', f'{a}{c}')} = {_frac(f'{a}{f}', f'{a}{d}')}"
     why = rf"\quad(\text{{prop theorem; }}{d}{c} \parallel {f}{g})"
     steps = [
-        rf"{_hat(d, '1')} = {v.afg()} = {v.x}\quad(\text{{proved}})",
-        rf"\therefore {d}{c} \parallel {f}{g}"
-        r"\quad(\text{corresp }\angle\text{s equal})",
+        MemoLine(
+            rf"{_hat(d, '1')} = {v.afg()} = {v.x}\quad(\text{{proved}})",
+            hand=1,
+        ),
+        MemoLine(
+            rf"\therefore {d}{c} \parallel {f}{g}"
+            r"\quad(\text{corresp }\angle\text{s equal})",
+            hand=1,
+        ),
     ]
     if v.product_form == "product":
         claim = rf"{a}{g} \cdot {a}{d} = {a}{c} \cdot {a}{f}"
-        steps += [ratio + why, rf"\therefore {claim}"]
+        steps += [MemoLine(ratio + why, hand=2), rf"\therefore {claim}"]
     else:
         claim = ratio
-        steps.append(rf"\therefore {ratio}{why}")
+        steps.append(MemoLine(rf"\therefore {ratio}{why}", hand=2))
     return PartText(f"Prove that ${claim}$.", steps)
 
 
@@ -1667,13 +1785,25 @@ def _tangent_similar(v: _TangentCirclesValues) -> PartText:
         rf"Prove that $\triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c}$.",
         [
             rf"\text{{In }}\triangle {a}{g}{f}\text{{ and }}\triangle {a}{b}{c}:",
-            rf"\hat{{{g}}} = {_hat(b, '2')}"
-            r"\quad(\angle\text{s in the same segment})",
-            rf"{v.afg()} = {_hat(c, '1')} = {v.x}\quad(\text{{proved}})",
-            rf"\therefore {_hat(a, '3')} = {_hat(a, '2')}"
-            r"\quad(\angle\text{s of }\triangle)",
-            rf"\therefore \triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c}"
-            r"\quad(\angle\angle\angle)",
+            MemoLine(
+                rf"\hat{{{g}}} = {_hat(b, '2')}"
+                r"\quad(\angle\text{s in the same segment})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{v.afg()} = {_hat(c, '1')} = {v.x}\quad(\text{{proved}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {_hat(a, '3')} = {_hat(a, '2')}"
+                r"\quad(\angle\text{s of }\triangle)",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore \triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c}"
+                r"\quad(\angle\angle\angle)",
+                hand=1,
+            ),
         ],
     )
 
@@ -1690,20 +1820,35 @@ def _tangent_square(v: _TangentCirclesValues) -> PartText:
     return PartText(
         f"Prove that ${claim}$.",
         [
-            rf"{_frac(f'{g}{f}', f'{b}{c}')} = {_frac(f'{a}{f}', f'{a}{c}')}"
-            rf"\quad(\triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c})",
-            rf"\therefore {g}{f} = {_frac(bc_af, f'{a}{c}')}",
+            MemoLine(
+                rf"{_frac(f'{g}{f}', f'{b}{c}')} = {_frac(f'{a}{f}', f'{a}{c}')}"
+                rf"\quad(\triangle {a}{g}{f}\ |||\ \triangle {a}{b}{c})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {g}{f} = {_frac(bc_af, f'{a}{c}')}",
+                hand=1,
+            ),
             rf"\text{{In }}\triangle {a}{c}{d}\text{{ and }}\triangle {f}{g}{c}:",
             rf"{_hat(d, '1')} = {_hat(c, '4')} = {v.x}\quad(\text{{proved}})",
             rf"{_hat(a, '3')} = {_hat(a, '2')} = {_hat(f, '2')}"
             r"\quad(\text{proved; }\angle\text{s in the same segment})",
-            rf"\therefore \triangle {a}{c}{d}\ |||\ \triangle {f}{g}{c}"
-            r"\quad(\angle\angle\angle)",
-            rf"\therefore {_frac(f'{a}{c}', f'{g}{f}')} = "
-            rf"{_frac(f'{a}{d}', f'{f}{c}')},\ \text{{so }}{a}{c} = "
-            rf"{_frac(ad_gf, f'{f}{c}')}",
-            rf"\therefore {g}{f} = {_frac(bc_af, ad_gf)} \cdot {f}{c}",
-            rf"\therefore {claim}",
+            MemoLine(
+                rf"\therefore \triangle {a}{c}{d}\ |||\ \triangle {f}{g}{c}"
+                r"\quad(\angle\angle\angle)",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {_frac(f'{a}{c}', f'{g}{f}')} = "
+                rf"{_frac(f'{a}{d}', f'{f}{c}')},\ \text{{so }}{a}{c} = "
+                rf"{_frac(ad_gf, f'{f}{c}')}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {g}{f} = {_frac(bc_af, ad_gf)} \cdot {f}{c}",
+                hand=1,
+            ),
+            MemoLine(rf"\therefore {claim}", hand=1),
         ],
     )
 
@@ -1858,10 +2003,16 @@ def _cyclic_quad_half_angle_exterior(v: _HalfAngleValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $\hat{{{aa}}}_1$.",
         [
-            rf"\hat{{{cc}}}_1 = {v.dd}\hat{{{aa}}}{v.bb} = \hat{{{aa}}}_1 + "
-            rf"\hat{{{aa}}}_2\quad(\text{{ext }}\angle\text{{ of cyclic quad }}"
-            rf"{quad})",
-            rf"\hat{{{aa}}}_1 = {v.c1}^\circ - {v.a2}^\circ = {v.t}^\circ",
+            # the reason on this line, the value on the next
+            MemoLine(
+                rf"\hat{{{cc}}}_1 = {v.dd}\hat{{{aa}}}{v.bb} = \hat{{{aa}}}_1 + "
+                rf"\hat{{{aa}}}_2\quad(\text{{ext }}\angle\text{{ of cyclic quad }}"
+                rf"{quad})",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\hat{{{aa}}}_1 = {v.c1}^\circ - {v.a2}^\circ = {v.t}^\circ", engine=1
+            ),
         ],
     )
 
@@ -1872,14 +2023,26 @@ def _cyclic_quad_half_angle_isosceles(v: _HalfAngleValues) -> PartText:
     return PartText(
         rf"Hence prove that ${aa}{dd} = {dd}{cc}$.",
         [
-            rf"\hat{{{bb}}} = 2\hat{{{aa}}}_1 = 2 \times {v.t}^\circ = {2 * v.t}^\circ"
-            r"\quad(\text{given})",
-            rf"\hat{{{dd}}} = 180^\circ - {2 * v.t}^\circ = {180 - 2 * v.t}^\circ"
-            rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad }}{quad})",
-            rf"\hat{{{cc}}}_2 = 180^\circ - {180 - 2 * v.t}^\circ - {v.t}^\circ "
-            rf"= {v.t}^\circ\quad(\angle\text{{s of }}\triangle {aa}{cc}{dd})",
-            rf"\hat{{{cc}}}_2 = \hat{{{aa}}}_1,\ \text{{so }}{aa}{dd} = {dd}{cc}"
-            r"\quad(\text{sides opp equal }\angle\text{s})",
+            MemoLine(
+                rf"\hat{{{bb}}} = 2\hat{{{aa}}}_1 = 2 \times {v.t}^\circ "
+                rf"= {2 * v.t}^\circ\quad(\text{{given}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\hat{{{dd}}} = 180^\circ - {2 * v.t}^\circ = {180 - 2 * v.t}^\circ"
+                rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad }}{quad})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\hat{{{cc}}}_2 = 180^\circ - {180 - 2 * v.t}^\circ - {v.t}^\circ "
+                rf"= {v.t}^\circ\quad(\angle\text{{s of }}\triangle {aa}{cc}{dd})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\hat{{{cc}}}_2 = \hat{{{aa}}}_1,\ \text{{so }}{aa}{dd} = {dd}{cc}"
+                r"\quad(\text{sides opp equal }\angle\text{s})",
+                hand=1,
+            ),
         ],
     )
 
@@ -2008,11 +2171,20 @@ def _diameter_chord_proportion_ratio(v: _DiameterChordValues) -> PartText:
     return PartText(
         rf"Prove that $O{rr} : {ww}{ss} = 1 : 2$, giving reasons.",
         [
-            rf"{pp}{rr} = {rr}{ss}\quad(\text{{line from centre}} \perp "
-            r"\text{chord})",
-            rf"{pp}O = O{ww}\quad(\text{{radii}})",
-            rf"O{rr} \parallel {ww}{ss}\ \text{{and}}\ O{rr} = \tfrac{{1}}{{2}}"
-            rf"{ww}{ss}\quad(\text{{midpoint theorem in }}\triangle {pp}{ww}{ss})",
+            MemoLine(
+                rf"{pp}{rr} = {rr}{ss}\quad(\text{{line from centre}} \perp "
+                r"\text{chord})",
+                hand=2,
+            ),
+            MemoLine(
+                rf"{pp}O = O{ww}\quad(\text{{radii}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"O{rr} \parallel {ww}{ss}\ \text{{and}}\ O{rr} = \tfrac{{1}}{{2}}"
+                rf"{ww}{ss}\quad(\text{{midpoint theorem in }}\triangle {pp}{ww}{ss})",
+                hand=2,
+            ),
             rf"O{rr} : {ww}{ss} = 1 : 2",
         ],
     )
@@ -2031,25 +2203,39 @@ def _diameter_chord_proportion_length(v: _DiameterChordValues) -> PartText:
             rf"\quad(O{vv} : O{tt} = 1 : {v.n})"
         )
     steps.append(
-        rf"\frac{{{rr}{ss}}}{{{ss}{tt}}} = \frac{{O{vv}}}{{{vv}{tt}}} = "
-        rf"\frac{{1}}{{{k}}}\quad(\text{{prop theorem; }}{ss}{vv} \parallel {rr}O)"
+        MemoLine(
+            rf"\frac{{{rr}{ss}}}{{{ss}{tt}}} = \frac{{O{vv}}}{{{vv}{tt}}} = "
+            rf"\frac{{1}}{{{k}}}\quad(\text{{prop theorem; }}{ss}{vv} \parallel {rr}O)",
+            hand=1,
+        )
     )
     if k == 1:
-        steps.append(rf"{rr}{ss} = {ss}{tt} = {v.rs}")
+        steps.append(MemoLine(rf"{rr}{ss} = {ss}{tt} = {v.rs}", hand=1))
     else:
-        steps.append(rf"{rr}{ss} = \frac{{{v.st}}}{{{k}}} = {v.rs}")
+        steps.append(MemoLine(rf"{rr}{ss} = \frac{{{v.st}}}{{{k}}} = {v.rs}", hand=1))
     if v.ask == "PT":
         steps += [
-            rf"{pp}{rr} = {rr}{ss} = {v.rs}\quad(\text{{line from centre}} \perp "
-            r"\text{chord})",
-            rf"{pp}{tt} = {pp}{rr} + {rr}{ss} + {ss}{tt} = {v.rs} + {v.rs} + {v.st}"
-            rf" = {2 * v.rs + v.st}\text{{ units}}",
+            MemoLine(
+                rf"{pp}{rr} = {rr}{ss} = {v.rs}\quad(\text{{line from centre}} \perp "
+                r"\text{chord})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{pp}{tt} = {pp}{rr} + {rr}{ss} + {ss}{tt} = {v.rs} + {v.rs} + "
+                rf"{v.st} = {2 * v.rs + v.st}\text{{ units}}",
+                engine=1,
+            ),
         ]
         asked = f"{pp}{tt}"
     else:
+        # no line-from-centre step on this ask: the sum carries that mark
         steps.append(
-            rf"{rr}{tt} = {rr}{ss} + {ss}{tt} = {v.rs} + {v.st} = "
-            rf"{v.rs + v.st}\text{{ units}}"
+            MemoLine(
+                rf"{rr}{tt} = {rr}{ss} + {ss}{tt} = {v.rs} + {v.st} = "
+                rf"{v.rs + v.st}\text{{ units}}",
+                engine=1,
+                hand=1,
+            )
         )
         asked = f"{rr}{tt}"
     return PartText(rf"Calculate the length of ${asked}$.", steps)
@@ -2138,14 +2324,24 @@ def template_centre_cyclic_quad_in_x(params: dict, **_) -> ProblemCard:
         ),
         display_math="",
         worked_steps=[
-            rf"{hat_a} = \tfrac{{1}}{{2}}\hat{{O}}_1 = \tfrac{{1}}{{2}}({centre}) = "
-            rf"{at_a}\quad(\angle\text{{ at centre}} = 2 \times \angle"
-            r"\text{ at circumference})",
-            rf"{hat_a} + {hat_c} = 180^\circ\quad(\text{{opp }}\angle\text{{s of "
-            r"cyclic quad})",
+            MemoLine(
+                rf"{hat_a} = \tfrac{{1}}{{2}}\hat{{O}}_1 = "
+                rf"\tfrac{{1}}{{2}}({centre}) = {at_a}"
+                r"\quad(\angle\text{ at centre} = 2 \times \angle"
+                r"\text{ at circumference})",
+                hand=2,
+            ),
+            MemoLine(
+                rf"{hat_a} + {hat_c} = 180^\circ\quad(\text{{opp }}\angle\text{{s of "
+                r"cyclic quad})",
+                hand=2,
+            ),
             rf"({at_a}) + ({at_c}) = 180^\circ",
             rf"{_linear_deg(k, 0, v)} = {rhs}^\circ",
-            rf"{v} = {params['x']}^\circ",
+            MemoLine(
+                rf"{v} = {params['x']}^\circ",
+                engine=1,
+            ),
         ],
         graph_svg=_centre_cyclic_quad_scene(params),
     )
@@ -2247,8 +2443,11 @@ def _chord_through_small_circle_right(v: _ChordSmallValues) -> PartText:
     return PartText(
         f"Write down the size of ${angle}$, with a reason.",
         [
-            rf"{angle} = 90^\circ\quad(\angle\text{{ in semi-circle; }}{v.o}{v.b}"
-            r"\text{ a diameter})"
+            MemoLine(
+                rf"{angle} = 90^\circ\quad(\angle\text{{ in semi-circle; }}{v.o}{v.b}"
+                r"\text{ a diameter})",
+                engine=2,
+            ),
         ],
     )
 
@@ -2263,18 +2462,30 @@ def _chord_through_small_circle_length(v: _ChordSmallValues) -> PartText:
     if v.mode == "OB":
         given, asked = rf"{om} = {v.om}", ob
         last = [
-            rf"{ob}^2 = {om}^2 + {mb}^2\quad(\text{{Pythagoras}})",
+            MemoLine(
+                rf"{ob}^2 = {om}^2 + {mb}^2\quad(\text{{Pythagoras}})",
+                hand=1,
+            ),
             rf"{ob}^2 = {v.om}^2 + {mb_term}^2 = {v.om * v.om} + {mb_sq} "
             rf"= {v.ob * v.ob}",
-            rf"{ob} = {v.ob}\text{{ units}}",
+            MemoLine(
+                rf"{ob} = {v.ob}\text{{ units}}",
+                engine=1,
+            ),
         ]
     else:
         given, asked = rf"{ob} = {v.ob}", om
         last = [
-            rf"{om}^2 = {ob}^2 - {mb}^2\quad(\text{{Pythagoras}})",
+            MemoLine(
+                rf"{om}^2 = {ob}^2 - {mb}^2\quad(\text{{Pythagoras}})",
+                hand=1,
+            ),
             rf"{om}^2 = {v.ob}^2 - {mb_term}^2 = {v.ob * v.ob} - {mb_sq} "
             rf"= {v.om * v.om}",
-            rf"{om} = {v.om}\text{{ units}}",
+            MemoLine(
+                rf"{om} = {v.om}\text{{ units}}",
+                engine=1,
+            ),
         ]
     steps = [] if whole_ab else [rf"{ab} = {printed_ab} = {_surd_tex(v.ab_sq)}"]
     return PartText(
@@ -2282,8 +2493,11 @@ def _chord_through_small_circle_length(v: _ChordSmallValues) -> PartText:
         rf"with reasons, the length of ${asked}$.",
         [
             *steps,
-            rf"{mb} = \tfrac{{1}}{{2}}{ab} = {mb_val}\quad(\text{{line from centre }}"
-            r"\perp\text{ chord bisects chord})",
+            MemoLine(
+                rf"{mb} = \tfrac{{1}}{{2}}{ab} = {mb_val}"
+                r"\quad(\text{line from centre }\perp\text{ chord bisects chord})",
+                hand=2,
+            ),
             *last,
         ],
     )
@@ -2425,12 +2639,18 @@ def _parallelogram_produced_side_prop(v: _ParallelogramProducedValues) -> PartTe
     return PartText(
         rf"Calculate, with reasons, the length of ${asked}$.",
         [
-            rf"\frac{{{asked}}}{{{e}{b}}} = \frac{{{top}}}{{{a}{e}}}\quad"
-            rf"(\text{{prop theorem; }}{d}{f} \parallel {a}{b})",
+            MemoLine(
+                rf"\frac{{{asked}}}{{{e}{b}}} = \frac{{{top}}}{{{a}{e}}}\quad"
+                rf"(\text{{prop theorem; }}{d}{f} \parallel {a}{b})",
+                hand=2,
+            ),
             _pps_in_p(v),
             rf"\frac{{{asked}}}{{{v.eb}}} = \frac{{{num}p}}{{{k}p}}",
-            rf"{asked} = \frac{{{num}}}{{{k}}} \times {v.eb} = {num * v.eb // k}"
-            r"\text{ units}",
+            MemoLine(
+                rf"{asked} = \frac{{{num}}}{{{k}}} \times {v.eb} = {num * v.eb // k}"
+                r"\text{ units}",
+                engine=1,
+            ),
         ],
     )
 
@@ -2445,11 +2665,20 @@ def _parallelogram_produced_side_similar(
         rf"Prove that $\triangle {small}\ |||\ \triangle {big}$.",
         [
             rf"\text{{In }}\triangle {small}\text{{ and }}\triangle {big}:",
-            rf"\hat{{{e}}}\text{{ is common}}",
-            rf"{e}\hat{{{d}}}{f} = {e}\hat{{{a}}}{b}\quad(\text{{corresp }}"
-            rf"\angle\text{{s; }}{par})",
-            rf"{e}\hat{{{f}}}{d} = {e}\hat{{{b}}}{a}\quad(\text{{corresp }}"
-            rf"\angle\text{{s; }}{par})",
+            MemoLine(
+                rf"\hat{{{e}}}\text{{ is common}}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{e}\hat{{{d}}}{f} = {e}\hat{{{a}}}{b}\quad(\text{{corresp }}"
+                rf"\angle\text{{s; }}{par})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{e}\hat{{{f}}}{d} = {e}\hat{{{b}}}{a}\quad(\text{{corresp }}"
+                rf"\angle\text{{s; }}{par})",
+                hand=1,
+            ),
             rf"\therefore \triangle {small}\ |||\ \triangle {big}"
             r"\quad(\angle\angle\angle)",
         ],
@@ -2462,22 +2691,39 @@ def _parallelogram_produced_side_length(
     a, b, c, d, e, f = v.a, v.b, v.c, v.d, v.e, v.f
     k = v.m + v.n
     df = v.n * v.ab // k
+    # two hand marks: the ratio, then the substitution (DF) or the opposite
+    # sides (FC), whichever the ask needs
     steps = [
-        rf"\frac{{{d}{f}}}{{{a}{b}}} = \frac{{{e}{d}}}{{{e}{a}}}\quad"
-        r"(|||\ \triangle\text{s})",
-        rf"\frac{{{d}{f}}}{{{v.ab}}} = \frac{{{v.n}p}}{{{k}p}}",
+        MemoLine(
+            rf"\frac{{{d}{f}}}{{{a}{b}}} = \frac{{{e}{d}}}{{{e}{a}}}\quad"
+            r"(|||\ \triangle\text{s})",
+            hand=1,
+        ),
+        MemoLine(
+            rf"\frac{{{d}{f}}}{{{v.ab}}} = \frac{{{v.n}p}}{{{k}p}}",
+            hand=int(v.length_ask == "DF"),
+        ),
     ]
     if v.length_ask == "DF":
         steps.append(
-            rf"{d}{f} = \frac{{{v.n}}}{{{k}}} \times {v.ab} = {df}\text{{ units}}"
+            MemoLine(
+                rf"{d}{f} = \frac{{{v.n}}}{{{k}}} \times {v.ab} = {df}\text{{ units}}",
+                engine=1,
+            )
         )
         asked = f"{d}{f}"
     else:
         steps += [
             rf"{d}{f} = \frac{{{v.n}}}{{{k}}} \times {v.ab} = {df}",
-            rf"{d}{c} = {a}{b} = {v.ab}\quad(\text{{opp sides of parallelogram}})",
-            rf"{f}{c} = {d}{c} - {d}{f} = {v.ab} - {df} = {v.ab - df}"
-            r"\text{ units}",
+            MemoLine(
+                rf"{d}{c} = {a}{b} = {v.ab}\quad(\text{{opp sides of parallelogram}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{f}{c} = {d}{c} - {d}{f} = {v.ab} - {df} = {v.ab - df}"
+                r"\text{ units}",
+                engine=1,
+            ),
         ]
         asked = f"{f}{c}"
     return PartText(rf"Calculate, with reasons, the length of ${asked}$.", steps)
@@ -2602,10 +2848,20 @@ def _isosceles_tangents_equal(v: _IsoscelesTangentsValues) -> PartText:
     return PartText(
         rf"Prove that ${s2} = {s3}$.",
         [
-            rf"{s2} = {pqr}\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
-            rf"{r3} = {pqr}\quad(\angle\text{{s opp equal sides; }}{p}{q} = {p}{r})",
+            MemoLine(
+                rf"{s2} = {pqr}\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
+                hand=2,
+            ),
+            MemoLine(
+                rf"{r3} = {pqr}"
+                rf"\quad(\angle\text{{s opp equal sides; }}{p}{q} = {p}{r})",
+                hand=1,
+            ),
             rf"\therefore {s2} = {r3}",
-            rf"{s3} = {r3}\quad(\angle\text{{s in the same segment}})",
+            MemoLine(
+                rf"{s3} = {r3}\quad(\angle\text{{s in the same segment}})",
+                hand=2,
+            ),
             rf"\therefore {s2} = {s3}",
         ],
     )
@@ -2619,11 +2875,20 @@ def _isosceles_tangents_cyclic(v: _IsoscelesTangentsValues) -> PartText:
     return PartText(
         rf"Prove that ${s}{m}{r}{c}$ is a cyclic quadrilateral.",
         [
-            rf"{r12} = {pqr}\quad(\text{{tan-chord theorem}})",
-            rf"{s3} = {pqr}\quad(\text{{proved in the first part}})",
+            MemoLine(
+                rf"{r12} = {pqr}\quad(\text{{tan-chord theorem}})",
+                hand=2,
+            ),
+            MemoLine(
+                rf"{s3} = {pqr}\quad(\text{{proved in the first part}})",
+                hand=1,
+            ),
             rf"\therefore {s3} = {r12}",
-            rf"\therefore {s}{m}{r}{c}\text{{ is a cyclic quad}}\quad"
-            r"(\text{converse ext }\angle\text{ of cyclic quad})",
+            MemoLine(
+                rf"\therefore {s}{m}{r}{c}\text{{ is a cyclic quad}}\quad"
+                r"(\text{converse ext }\angle\text{ of cyclic quad})",
+                hand=1,
+            ),
         ],
     )
 
@@ -2636,16 +2901,28 @@ def _isosceles_tangents_tangent(v: _IsoscelesTangentsValues) -> PartText:
         rf"Prove that ${r}{p}$ is a tangent at ${p}$ to the circle through ${p}$, "
         rf"${s}$ and ${a}$.",
         [
-            rf"{s2} = {r2} + {p2}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
-            rf"{p}{s}{r})",
-            rf"{s3} = {p1} + {a1}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
-            rf"{p}{s}{a})",
+            MemoLine(
+                rf"{s2} = {r2} + {p2}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
+                rf"{p}{s}{r})",
+                hand=2,
+            ),
+            MemoLine(
+                rf"{s3} = {p1} + {a1}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
+                rf"{p}{s}{a})",
+                hand=1,
+            ),
             rf"{s2} = {s3}\quad(\text{{proved in the first part}})",
             rf"\therefore {r2} + {p2} = {p1} + {a1}",
-            rf"{p1} = {r2}\quad(\text{{tan-chord theorem}})",
+            MemoLine(
+                rf"{p1} = {r2}\quad(\text{{tan-chord theorem}})",
+                hand=2,
+            ),
             rf"\therefore {p2} = {a1}",
-            rf"\therefore {r}{p}\text{{ is a tangent to circle }}{p}{s}{a}"
-            rf"\text{{ at }}{p}\quad(\text{{converse tan-chord theorem}})",
+            MemoLine(
+                rf"\therefore {r}{p}\text{{ is a tangent to circle }}{p}{s}{a}"
+                rf"\text{{ at }}{p}\quad(\text{{converse tan-chord theorem}})",
+                hand=1,
+            ),
         ],
     )
 
@@ -2778,9 +3055,13 @@ def _diameter_tangent_angles_central(v: _DiameterTangentValues) -> PartText:
     return PartText(
         rf"Calculate, with a reason, the size of ${_hat(o, '2')}$.",
         [
-            rf"{_hat(o, '2')} = 2\hat{{{p}}} = 2 \times {v.theta}^\circ "
-            rf"= {v.central}^\circ"
-            r"\quad(\angle\text{ at centre} = 2 \times \angle\text{ at circumference})",
+            MemoLine(
+                rf"{_hat(o, '2')} = 2\hat{{{p}}} = 2 \times {v.theta}^\circ "
+                rf"= {v.central}^\circ"
+                r"\quad(\angle\text{ at centre} = 2 \times \angle\text{ at "
+                r"circumference})",
+                engine=2,
+            ),
             rf"\text{{or: }} {o}\hat{{{lp}}}{p} = \hat{{{p}}} = {v.theta}^\circ"
             rf"\ (\angle\text{{s opp equal radii}}),\ "
             rf"{_hat(o, '2')} = {v.theta}^\circ + {v.theta}^\circ = {v.central}^\circ"
@@ -2794,9 +3075,17 @@ def _diameter_tangent_angles_tangent(v: _DiameterTangentValues) -> PartText:
     return PartText(
         rf"Calculate, with reasons, the size of $\hat{{{m}}}$.",
         [
-            rf"{p}\hat{{{f}}}{m} = 90^\circ\quad(\text{{tan}} \perp \text{{diameter}})",
-            rf"\hat{{{m}}} = 180^\circ - 90^\circ - {v.central}^\circ "
-            rf"= {v.tangent}^\circ\quad(\angle\text{{s of }}\triangle {m}{o}{f})",
+            MemoLine(
+                rf"{p}\hat{{{f}}}{m} = 90^\circ"
+                r"\quad(\text{tan} \perp \text{diameter})",
+                engine=1,
+                hand=1,
+            ),
+            MemoLine(
+                rf"\hat{{{m}}} = 180^\circ - 90^\circ - {v.central}^\circ "
+                rf"= {v.tangent}^\circ\quad(\angle\text{{s of }}\triangle {m}{o}{f})",
+                engine=1,
+            ),
         ],
     )
 
@@ -2939,10 +3228,16 @@ def _cyclic_quad_perpendicular_chord_angle(v: _PerpendicularChordValues) -> Part
     return PartText(
         rf"Calculate, with reasons, the size of ${qts}$.",
         [
-            rf"\hat{{{r}}} = 180^\circ - 90^\circ - {v.alpha}^\circ = {v.angle}^\circ"
-            rf"\quad(\angle\text{{s of }}\triangle {q}{vv}{r})",
-            rf"{qts} = \hat{{{r}}} = {v.angle}^\circ"
-            r"\quad(\angle\text{s in the same segment})",
+            MemoLine(
+                rf"\hat{{{r}}} = 180^\circ - 90^\circ - {v.alpha}^\circ "
+                rf"= {v.angle}^\circ\quad(\angle\text{{s of }}\triangle {q}{vv}{r})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{qts} = \hat{{{r}}} = {v.angle}^\circ"
+                r"\quad(\angle\text{s in the same segment})",
+                engine=2,
+            ),
             rf"\text{{or: }} {_hat(s, '2')} = {_hat(q, '2')} = {v.alpha}^\circ"
             r"\ (\angle\text{s in the same segment}),\ "
             rf"{qts} = 180^\circ - 90^\circ - {v.alpha}^\circ = {v.angle}^\circ"
@@ -2960,12 +3255,18 @@ def _cyclic_quad_perpendicular_chord_parallel(
     return PartText(
         rf"Prove that ${p}{q} \parallel {s}{r}$.",
         [
-            rf"{spq} = 180^\circ - \hat{{{r}}} = {180 - v.angle}^\circ"
-            r"\quad(\text{opp }\angle\text{s of cyclic quad})",
+            MemoLine(
+                rf"{spq} = 180^\circ - \hat{{{r}}} = {180 - v.angle}^\circ"
+                r"\quad(\text{opp }\angle\text{s of cyclic quad})",
+                hand=2,
+            ),
             rf"{s1} = \hat{{{r}}} = {v.angle}^\circ\quad(\text{{given}})",
             rf"\therefore {spq} + {s1} = 180^\circ",
-            rf"\therefore {p}{q} \parallel {s}{r}"
-            r"\quad(\text{co-int }\angle\text{s supplementary})",
+            MemoLine(
+                rf"\therefore {p}{q} \parallel {s}{r}"
+                r"\quad(\text{co-int }\angle\text{s supplementary})",
+                hand=1,
+            ),
         ],
     )
 
@@ -2978,10 +3279,16 @@ def _cyclic_quad_perpendicular_chord_diameter(
     return PartText(
         rf"Prove that ${p}{t}$ is a diameter of the circle.",
         [
-            rf"{q1} = 180^\circ - {v1} = 90^\circ"
-            rf"\quad(\text{{co-int }}\angle\text{{s; }}{p}{q} \parallel {s}{r})",
-            rf"\therefore {p}{t}\text{{ is a diameter}}"
-            r"\quad(\text{converse }\angle\text{ in semi-circle})",
+            MemoLine(
+                rf"{q1} = 180^\circ - {v1} = 90^\circ"
+                rf"\quad(\text{{co-int }}\angle\text{{s; }}{p}{q} \parallel {s}{r})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {p}{t}\text{{ is a diameter}}"
+                r"\quad(\text{converse }\angle\text{ in semi-circle})",
+                hand=1,
+            ),
         ],
     )
 
@@ -3111,9 +3418,15 @@ def _parallel_lines_ratio_area_ratio(v: _ParallelLinesValues) -> PartText:
     return PartText(
         rf"Calculate, with reasons, the value of ${_frac(f + d, c + f)}$.",
         [
-            rf"{_frac(f + d, c + f)} = {_frac(g + a, c + g)}\quad"
-            rf"(\text{{prop theorem; }}{a}{d} \parallel {e}{f})",
-            rf"= {_q_tex(Fraction(v.n, v.m))}",
+            MemoLine(
+                rf"{_frac(f + d, c + f)} = {_frac(g + a, c + g)}\quad"
+                rf"(\text{{prop theorem; }}{a}{d} \parallel {e}{f})",
+                engine=1,
+            ),
+            MemoLine(
+                rf"= {_q_tex(Fraction(v.n, v.m))}",
+                engine=1,
+            ),
         ],
     )
 
@@ -3128,12 +3441,22 @@ def _parallel_lines_ratio_area_produced(v: _ParallelLinesValues) -> PartText:
         rf"Calculate, with reasons, the value of ${_frac(b + a, e + a)}$.",
         [
             rf"{c}{f} = {cf_x},\ {f}{b} = {fb_x}",
-            rf"{f}{d} = {_q_tex(Fraction(v.n, v.m))}\,{c}{f}"
-            rf" = {fd_x}\quad(\text{{from the previous part}})",
+            MemoLine(
+                rf"{f}{d} = {_q_tex(Fraction(v.n, v.m))}\,{c}{f}"
+                rf" = {fd_x}\quad(\text{{from the previous part}})",
+                hand=1,
+            ),
             rf"{b}{d} = {f}{b} - {f}{d} = {fb_x} - {fd_x} = {bd_x}",
-            rf"{_frac(b + a, e + a)} = {_frac(b + d, d + f)}\quad"
-            rf"(\text{{prop theorem; }}{a}{d} \parallel {e}{f})",
-            rf"= {_frac(bd_x, fd_x)} = {_q_tex(bd / fd)}",
+            MemoLine(
+                rf"{_frac(b + a, e + a)} = {_frac(b + d, d + f)}\quad"
+                rf"(\text{{prop theorem; }}{a}{d} \parallel {e}{f})",
+                engine=1,
+            ),
+            MemoLine(
+                rf"= {_frac(bd_x, fd_x)} = {_q_tex(bd / fd)}",
+                engine=1,
+                hand=1,
+            ),
         ],
     )
 
@@ -3153,11 +3476,20 @@ def _parallel_lines_ratio_area_area(v: _ParallelLinesValues) -> PartText:
         [
             rf"{c}{g} = {mk},\ {c}{a} = {k}k\ \text{{(given) and }}{c}{f} = "
             rf"{mt},\ {c}{d} = {k}t\ \text{{(from the first part)}}",
-            rf"\text{{Area }}{quad} = \text{{Area }}\triangle {a}{c}{d}"
-            rf" - \text{{Area }}{tri}",
-            rf"{ratio} = {_frac(small, big + ' - ' + small)}",
-            rf"= {_frac(str(v.m * v.m), f'{k * k} - {v.m * v.m}')}"
-            rf" = {_q_tex(Fraction(v.m * v.m, k * k - v.m * v.m))}",
+            MemoLine(
+                rf"\text{{Area }}{quad} = \text{{Area }}\triangle {a}{c}{d}"
+                rf" - \text{{Area }}{tri}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{ratio} = {_frac(small, big + ' - ' + small)}",
+                hand=2,
+            ),
+            MemoLine(
+                rf"= {_frac(str(v.m * v.m), f'{k * k} - {v.m * v.m}')}"
+                rf" = {_q_tex(Fraction(v.m * v.m, k * k - v.m * v.m))}",
+                engine=1,
+            ),
         ],
     )
 
@@ -3292,8 +3624,11 @@ def _tangent_proportion_length(v: _TangentProportionValues) -> PartText:
     return PartText(
         rf"Prove that ${p}{r} = {claim}$.",
         [
-            rf"{_frac(p + r, p + w)} = {_frac(q + r, q + e)}\quad"
-            rf"(\text{{prop theorem; }}{w}{e} \parallel {p}{q})",
+            MemoLine(
+                rf"{_frac(p + r, p + w)} = {_frac(q + r, q + e)}\quad"
+                rf"(\text{{prop theorem; }}{w}{e} \parallel {p}{q})",
+                hand=2,
+            ),
             rf"\therefore {p}{r} = {claim}",
         ],
     )
@@ -3305,8 +3640,11 @@ def _tangent_proportion_square(v: _TangentProportionValues) -> PartText:
         rf"Given that $\triangle {p}{q}{z}\ |||\ \triangle {r}{q}{p}$, prove that "
         rf"${p}{q}^2 = {_dot(r + q, q + z)}$.",
         [
-            rf"{_frac(p + q, r + q)} = {_frac(q + z, q + p)}\quad"
-            rf"(|||\ \triangle\text{{s}})",
+            MemoLine(
+                rf"{_frac(p + q, r + q)} = {_frac(q + z, q + p)}\quad"
+                rf"(|||\ \triangle\text{{s}})",
+                hand=1,
+            ),
             rf"\therefore {p}{q}^2 = {_dot(r + q, q + z)}",
         ],
     )
@@ -3320,11 +3658,20 @@ def _tangent_proportion_similar(v: _TangentProportionValues) -> PartText:
         rf"Prove that $\triangle {q}{s}{z}\ |||\ \triangle {q}{r}{s}$.",
         [
             rf"\text{{In }}\triangle {q}{s}{z}\text{{ and }}\triangle {q}{r}{s}:",
-            rf"{q2} = {q2}\quad(\text{{common}})",
-            rf"{s1} = {r2}\quad(\text{{tan-chord theorem}})",
+            MemoLine(
+                rf"{q2} = {q2}\quad(\text{{common}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{s1} = {r2}\quad(\text{{tan-chord theorem}})",
+                hand=1,
+            ),
             rf"{z1} = {qsr}\quad(\text{{sum of }}\angle\text{{s in }}\triangle)",
-            rf"\therefore \triangle {q}{s}{z}\ |||\ \triangle {q}{r}{s}"
-            r"\quad(\angle\angle\angle)",
+            MemoLine(
+                rf"\therefore \triangle {q}{s}{z}\ |||\ \triangle {q}{r}{s}"
+                r"\quad(\angle\angle\angle)",
+                hand=1,
+            ),
         ],
     )
 
@@ -3334,10 +3681,19 @@ def _tangent_proportion_equal(v: _TangentProportionValues) -> PartText:
     return PartText(
         rf"Prove that ${p}{q} = {q}{s}$.",
         [
-            rf"{_frac(q + s, q + r)} = {_frac(q + z, q + s)}\quad"
-            rf"(|||\ \triangle\text{{s}})",
-            rf"\therefore {q}{s}^2 = {_dot(q + r, q + z)}",
-            rf"{p}{q}^2 = {_dot(r + q, q + z)}\quad(\text{{the second part}})",
+            MemoLine(
+                rf"{_frac(q + s, q + r)} = {_frac(q + z, q + s)}\quad"
+                rf"(|||\ \triangle\text{{s}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {q}{s}^2 = {_dot(q + r, q + z)}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{p}{q}^2 = {_dot(r + q, q + z)}\quad(\text{{the second part}})",
+                hand=1,
+            ),
             rf"\therefore {p}{q}^2 = {q}{s}^2",
             rf"\therefore {p}{q} = {q}{s}",
         ],
@@ -3352,13 +3708,25 @@ def _tangent_proportion_combined(v: _TangentProportionValues) -> PartText:
         [
             rf"{_frac(p + q, r + q)} = {_frac(p + z, r + p)}\quad"
             rf"(\triangle {p}{q}{z}\ |||\ \triangle {r}{q}{p})",
-            rf"\therefore {p}{r} = {_frac(_dot(q + r, p + z), p + q)}",
+            MemoLine(
+                rf"\therefore {p}{r} = {_frac(_dot(q + r, p + z), p + q)}",
+                hand=1,
+            ),
             rf"{p}{r} = {_frac(_dot(p + w, q + r), q + e)}\quad"
             rf"(\text{{the first part}})",
-            rf"\therefore {_frac(_dot(p + w, q + r), q + e)} = "
-            rf"{_frac(_dot(q + r, p + z), p + q)}",
-            rf"\therefore {p}{w} = {_frac(_dot(q + e, p + z), p + q)}",
-            rf"{p}{q} = {root}\quad(\text{{the second part}})",
+            MemoLine(
+                rf"\therefore {_frac(_dot(p + w, q + r), q + e)} = "
+                rf"{_frac(_dot(q + r, p + z), p + q)}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\therefore {p}{w} = {_frac(_dot(q + e, p + z), p + q)}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{p}{q} = {root}\quad(\text{{the second part}})",
+                hand=1,
+            ),
             rf"\therefore {p}{w} = {_frac(_dot(q + e, p + z), root)}",
         ],
     )
