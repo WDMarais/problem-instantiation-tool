@@ -1829,7 +1829,7 @@
   "reason": "(Sum of angles in a triangle); (Angles in the same segment)",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1837,7 +1837,7 @@
   "reason": "Angle sum of triangle LRM gives M = 180 - 90 - 39 = 51; angles subtended by the same chord LN in the same segment (angles in the same segment) are equal, so LWN = LMN = 51",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1853,7 +1853,7 @@
   "reason": "Angles in a triangle sum to 180° (triangle WRN: ∠WRN = 90° since LW ⊥ NM, ∠RNW = ∠WLM = 21° angles subtended by chord WM in the same segment)",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1861,7 +1861,7 @@
   "reason": "Angles in a triangle sum to 180°; angles in the same segment subtended by chord BD are equal.",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1885,7 +1885,7 @@
   "reason": "Angles in triangle LRM sum to 180°; angles subtended by the same chord LN are equal (same segment theorem).",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1901,7 +1901,7 @@
   "reason": "Angles subtended by chord HF in the same segment are equal; EH ⟂ GF; angles in a triangle sum to 180°; H, K and E are collinear.",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1917,7 +1917,7 @@
   "reason": "Angles subtended by the same chord EG on the same side of the chord are equal (angles in the same segment): E-hat-H-G = E-hat-F-G, and E-hat-F-G = 63 from triangle KEF (angle sum: 180 - 90 - 27).",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1941,7 +1941,7 @@
   "reason": "Angles subtended by the same chord WM in the same segment are equal; angles in triangle WNR sum to 180°.",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -1997,7 +1997,7 @@
   "reason": "Perpendicular lines; sum of angles in a triangle; given",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": "angles_sum_triangle"
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -2005,7 +2005,7 @@
   "reason": "Perpendicular lines; sum of angles of a triangle; angles in the same segment",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -2021,7 +2021,7 @@
   "reason": "Sum of angles of a triangle; Angles in the same segment",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -2045,7 +2045,7 @@
   "reason": "[Sum of angles in a triangle]; [Angles in the same segment are equal]",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -2077,7 +2077,7 @@
   "reason": "angles in the same segment (equal angles subtended by chord LN; with ∠LRM = 90° and angle sum of triangle LRM giving M = 69°)",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": null
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",
@@ -2085,7 +2085,7 @@
   "reason": "angles of a triangle sum to 180°",
   "expected": "same_segment",
   "ok": true,
-  "named": "same_segment"
+  "named": "angles_sum_triangle"
  },
  {
   "problem_id": "cyclic_quad_perpendicular_chord",

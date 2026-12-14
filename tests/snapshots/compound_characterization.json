@@ -162437,6 +162437,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -162456,6 +162469,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -162484,17 +162509,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -162653,6 +162668,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -162672,6 +162700,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -162700,17 +162740,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -162869,6 +162899,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -162888,6 +162931,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -162916,17 +162971,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -163085,6 +163130,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -163104,6 +163162,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -163132,17 +163202,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -163301,6 +163361,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -163320,6 +163393,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -163348,17 +163433,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -163517,6 +163592,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -163536,6 +163624,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -163564,17 +163664,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -163733,6 +163823,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -163752,6 +163855,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -163780,17 +163895,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -163949,6 +164054,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -163968,6 +164086,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -163996,17 +164126,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -164165,6 +164285,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -164184,6 +164317,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -164212,17 +164357,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -164381,6 +164516,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -164400,6 +164548,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -164428,17 +164588,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -164597,6 +164747,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -164616,6 +164779,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -164644,17 +164819,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -164813,6 +164978,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -164832,6 +165010,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -164860,17 +165050,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -165029,6 +165209,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -165048,6 +165241,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -165076,17 +165281,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -165245,6 +165440,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -165264,6 +165472,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -165292,17 +165512,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -165461,6 +165671,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -165480,6 +165703,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -165508,17 +165743,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -165677,6 +165902,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -165696,6 +165934,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -165724,17 +165974,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -165893,6 +166133,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -165912,6 +166165,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -165940,17 +166205,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -166109,6 +166364,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -166128,6 +166396,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -166156,17 +166436,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -166325,6 +166595,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -166344,6 +166627,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -166372,17 +166667,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -166541,6 +166826,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -166560,6 +166858,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -166588,17 +166898,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -166757,6 +167057,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -166776,6 +167089,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -166804,17 +167129,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -166973,6 +167288,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -166992,6 +167320,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -167020,17 +167360,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -167189,6 +167519,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -167208,6 +167551,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -167236,17 +167591,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -167405,6 +167750,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -167424,6 +167782,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -167452,17 +167822,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -167621,6 +167981,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -167640,6 +168013,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -167668,17 +168053,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -167837,6 +168212,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -167856,6 +168244,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -167884,17 +168284,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -168053,6 +168443,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -168072,6 +168475,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -168100,17 +168515,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -168269,6 +168674,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -168288,6 +168706,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -168316,17 +168746,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -168485,6 +168905,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -168504,6 +168937,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -168532,17 +168977,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
@@ -168701,6 +169136,19 @@
        "whitespace"
       ],
       "reason_key": "reason_angle",
+      "reason_may_add": [
+       "angles_sum_triangle"
+      ],
+      "reason_routes": [
+       {
+        "may_add": [
+         "same_segment"
+        ],
+        "needs": [
+         "angles_sum_triangle"
+        ]
+       }
+      ],
       "reason_set": {
        "angle_in_semicircle": [
         "angle in a semi-circle",
@@ -168720,6 +169168,18 @@
         "base angles of an isosceles triangle",
         "angles opposite the equal sides",
         "isosceles triangle theorem"
+       ],
+       "angles_sum_triangle": [
+        "sum of angles in a triangle",
+        "sum of \u2220s in a \u25b3",
+        "\u2220s of a \u25b3",
+        "\u2220s of \u25b3",
+        "angles of a triangle",
+        "interior angles of a triangle",
+        "sum of \u2220s in \u25b3",
+        "int \u2220s \u25b3",
+        "angle sum of a triangle",
+        "triangle angle sum"
        ],
        "centre_double_circumference": [
         "angle at centre = 2 \u00d7 angle at circumference",
@@ -168748,17 +169208,7 @@
         "\u2220s in the same seg",
         "angles subtended by a chord of the circle, on the same side",
         "angles subtended by the same chord",
-        "angles subtended by the same arc",
-        "sum of angles in a triangle",
-        "sum of \u2220s in a \u25b3",
-        "\u2220s of a \u25b3",
-        "\u2220s of \u25b3",
-        "angles of a triangle",
-        "interior angles of a triangle",
-        "sum of \u2220s in \u25b3",
-        "int \u2220s \u25b3",
-        "angle sum of a triangle",
-        "triangle angle sum"
+        "angles subtended by the same arc"
        ],
        "tan_chord": [
         "tan-chord angle",
