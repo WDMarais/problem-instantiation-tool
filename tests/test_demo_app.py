@@ -41,7 +41,7 @@ from demo.app import (
     app,
 )
 from demo.app import _THEME_PICKED as THEME_PICKED
-from worksheets.paper import PAPERS, build_paper, render_paper_html
+from worksheets.paper import PAPERS, build_paper, question_of, render_paper_html
 
 
 def _have_deno() -> bool:
@@ -772,7 +772,7 @@ def test_the_front_page_has_an_entry_per_paper_listing_its_generated_questions()
         entry = re.search(rf'data-pid="{pid}" data-qs="([^"]+)"', page)
         assert entry, pid
         generated = {
-            rs.slot.number.split(".")[0]
+            question_of(rs.slot.number)
             for rs in build_paper(PAPERS[pid], seed=1)
             if rs.generated
         }

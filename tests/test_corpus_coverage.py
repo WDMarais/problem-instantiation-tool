@@ -22,6 +22,7 @@ from corpus.coverage import (
     tag_paper_id,
 )
 from corpus.funnel import Method, Record
+from worksheets.paper import question_of
 
 
 def _rec(paper: str, q: str, marks: int, obj: str, asks: str) -> Record:
@@ -166,7 +167,7 @@ def test_the_real_papers_teach_the_matcher_and_leave_little_unplaced():
     # unplaced: 2025 P2's renumbered Euclidean block. A new one means a built number
     # drifted from its tag. (2023 Nov P2 1.5 left on 2026-11-06, when one slot for
     # three tagged parts became 1.5.1–1.5.3.)
-    assert {(s.paper, s.number.split(".")[0]) for s in learned.unplaced} == {
+    assert {(s.paper, question_of(s.number)) for s in learned.unplaced} == {
         ("2025_may_p2", "9"),
         ("2025_may_p2", "10"),
         ("2025_may_p2", "11"),
