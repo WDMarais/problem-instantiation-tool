@@ -71,6 +71,59 @@ def test_a_short_line_is_a_loud_error(tmp_path, monkeypatch):
         po.read_pins(_DOC)
 
 
+# ── a saved check, accepted without a second run ────────────────────────────
+
+
+def test_a_saved_check_loads_back_while_the_code_is_unchanged(tmp_path, monkeypatch):
+    monkeypatch.setattr(po, "tree_state", lambda root=None: "same")
+    found = {_DOC: _pins(s1=["aaa", "bbb"], s2=["ccc", "ddd"])}
+    po.save_check(found, range(1, 3), "same", tmp_path)
+    assert po.load_check(tmp_path) == (found, range(1, 3))
+
+
+def test_a_saved_check_is_refused_once_the_code_changes(tmp_path, monkeypatch):
+    monkeypatch.setattr(po, "tree_state", lambda root=None: "before")
+    po.save_check({_DOC: _pins(s1=["aaa", "bbb"])}, range(1, 2), "before", tmp_path)
+    monkeypatch.setattr(po, "tree_state", lambda root=None: "after")
+    with pytest.raises(po.StaleCheckError, match="changed since"):
+        po.load_check(tmp_path)
+
+
+def test_no_saved_check_is_a_loud_error(tmp_path):
+    with pytest.raises(po.StaleCheckError, match="run `check` first"):
+        po.load_check(tmp_path)
+
+
+def test_the_tree_state_leaves_out_the_pins_and_sees_any_other_change(tmp_path):
+    import subprocess
+
+    def git(*a):
+        subprocess.run(["git", *a], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    (tmp_path / "tests" / "pins").mkdir(parents=True)
+    (tmp_path / "code.py").write_text("x = 1\n")
+    (tmp_path / "tests" / "pins" / "paper-p.txt").write_text("old\n")
+    git("add", ".")
+    before = po.tree_state(tmp_path)
+    (tmp_path / "tests" / "pins" / "paper-p.txt").write_text("accepted\n")
+    assert po.tree_state(tmp_path) == before
+    (tmp_path / "new.py").write_text("")  # untracked code counts too
+    assert po.tree_state(tmp_path) != before
+
+
+def test_check_then_accept_writes_what_the_check_found(tmp_path, monkeypatch):
+    monkeypatch.setattr(po, "PIN_DIR", tmp_path / "pins")
+    monkeypatch.setattr(po, "FOUND_DIR", tmp_path / "found")
+    sheet = po.docs(["sheet"])[0]
+    run = ["--kind", "sheet", "--only", sheet.name, "--last", "2", "--workers", "1"]
+    assert po.main(["check", *run]) == 1  # never pinned: moved
+    assert po.read_pins(sheet) is None  # a check writes nothing
+    assert po.main(["accept"]) == 0
+    assert po.read_pins(sheet) == po.read_pins(sheet, tmp_path / "found")
+    assert po.main(["check", *run]) == 0  # nothing moved now
+
+
 # ── the committed pins, at a few seeds ───────────────────────────────────────
 
 
@@ -82,6 +135,6 @@ def test_served_links_match_their_pins(doc):
     m = compare(doc, pins, now)
     assert not m.any, (
         "served links moved; if that is meant, run "
-        "`uv run python -m worksheets.pin_outputs check --accept`: "
+        "`pin_outputs check` (heavy.sh) and then `pin_outputs accept`: "
         + "; ".join(report(m, 3))
     )
