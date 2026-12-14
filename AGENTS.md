@@ -102,5 +102,6 @@ Check a feature against these before building it.
   paper's seeds are links people hold, so changing what a seed draws is a decision.
   `tests/pins/` holds a hash of every served link (document, seed, question);
   `uv run python -m worksheets.pin_outputs check` (about 65 minutes) names what a
-  change moved, and `--accept` rewrites the pins once that is the change meant.
+  change moved, and `pin_outputs accept` then writes what that check found (no second
+  run; refused if the code changed since) once that is the change meant.
   The suite checks seeds 1–3 against them.

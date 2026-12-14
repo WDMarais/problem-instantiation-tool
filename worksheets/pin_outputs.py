@@ -17,6 +17,12 @@ and hash seeds (checked 2026-10-28), so an unchanged generator always pins the s
     uv run python -m worksheets.pin_outputs check
     uv run python -m worksheets.pin_outputs check --only 2025_mj_p2 --last 200
     uv run python -m worksheets.pin_outputs check --accept
+    uv run python -m worksheets.pin_outputs accept   # what the last check found
+
+``check`` saves what it found under ``var/pins-found/``, with a hash of the code it
+ran on; ``accept`` writes those pins without regenerating anything, and refuses
+(``StaleCheckError``) if the code has changed since. So a check that names the
+moves meant is accepted in seconds, not with a second run.
 
 About 65 minutes for everything at 4 workers (eight papers); not part of the test
 suite (which checks a few seeds against the pins). The exit status of ``check`` is 1
@@ -26,6 +32,8 @@ if anything moved and was not accepted.
 from __future__ import annotations
 
 import hashlib
+import json
+import subprocess
 import sys
 import time
 from collections.abc import Iterable
@@ -35,13 +43,19 @@ from pathlib import Path
 
 from worksheets.progress import Progress
 
-PIN_DIR = Path(__file__).resolve().parent.parent / "tests" / "pins"
+ROOT = Path(__file__).resolve().parent.parent
+PIN_DIR = ROOT / "tests" / "pins"
+FOUND_DIR = ROOT / "var" / "pins-found"  # what the last check found (accept)
 KINDS = ("paper", "sheet")
 WIDTH = 7  # hex digits per hash: a changed item slips through 1 time in 268 million
 
 
 class PinFileError(ValueError):
     """A pin file is not in the format this module writes."""
+
+
+class StaleCheckError(RuntimeError):
+    """There is no saved check to accept, or the code has changed since it ran."""
 
 
 @dataclass(frozen=True)
@@ -51,7 +65,10 @@ class Doc:
 
     @property
     def path(self) -> Path:
-        return PIN_DIR / f"{self.kind}-{self.name}.txt"
+        return self.path_in(PIN_DIR)
+
+    def path_in(self, folder: Path) -> Path:
+        return folder / f"{self.kind}-{self.name}.txt"
 
 
 def _h(text: str) -> str:
@@ -118,37 +135,107 @@ class Pins:
     seeds: dict[int, tuple[str, ...]]
 
 
-def read_pins(doc: Doc) -> Pins | None:
-    """The committed pins of *doc*, or None when it has never been pinned."""
-    if not doc.path.exists():
+def read_pins(doc: Doc, folder: Path | None = None) -> Pins | None:
+    """The committed pins of *doc* (or those in *folder*), or None when it has
+    never been pinned."""
+    path = doc.path_in(folder or PIN_DIR)
+    if not path.exists():
         return None
-    lines = doc.path.read_text().splitlines()
+    lines = path.read_text().splitlines()
     if (
         len(lines) < 2
         or not lines[0].startswith("#")
         or not lines[1].startswith("seed")
     ):
-        raise PinFileError(f"{doc.path}: no header")
+        raise PinFileError(f"{path}: no header")
     questions = tuple(lines[1].split()[1:])
     seeds = {}
     for n, line in enumerate(lines[2:], 3):
         seed, *hashes = line.split()
         if len(hashes) != len(questions):
             raise PinFileError(
-                f"{doc.path}:{n}: {len(hashes)} hashes, not {len(questions)}"
+                f"{path}:{n}: {len(hashes)} hashes, not {len(questions)}"
             )
         seeds[int(seed)] = tuple(hashes)
     return Pins(questions, seeds)
 
 
-def write_pins(doc: Doc, pins: Pins) -> None:
-    PIN_DIR.mkdir(parents=True, exist_ok=True)
+def write_pins(doc: Doc, pins: Pins, folder: Path | None = None) -> None:
+    folder = folder or PIN_DIR
+    folder.mkdir(parents=True, exist_ok=True)
     lines = [
         f"# {doc.kind} {doc.name}: a hash per seed and question (pin_outputs)",
         "seed " + " ".join(pins.questions),
         *(f"{s} " + " ".join(pins.seeds[s]) for s in sorted(pins.seeds)),
     ]
-    doc.path.write_text("\n".join(lines) + "\n")
+    doc.path_in(folder).write_text("\n".join(lines) + "\n")
+
+
+# ── the saved check ───────────────────────────────────────────────────────────
+
+
+def tree_state(root: Path | None = None) -> str:
+    """A hash of the code as it stands: every tracked or untracked (not ignored)
+    file's path and bytes, the pins themselves left out (accepting changes them)."""
+    root = root or ROOT
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+    ).stdout
+    h = hashlib.sha256()
+    for rel in sorted(set(filter(None, listed.decode().split("\0")))):
+        if rel.startswith("tests/pins/"):
+            continue
+        path = root / rel
+        h.update(rel.encode() + b"\0")
+        h.update(path.read_bytes() if path.is_file() else b"<missing>")
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def save_check(
+    found: dict[Doc, Pins], seeds: range, tree: str, folder: Path | None = None
+) -> None:
+    """Keep what a check found, and *tree*, the code it ran on (``tree_state``
+    taken before generating), for ``accept``."""
+    folder = folder or FOUND_DIR
+    record = folder / "check.json"
+    record.unlink(missing_ok=True)  # never a record over half-written pins
+    for doc, pins in found.items():
+        write_pins(doc, pins, folder)
+    record.write_text(
+        json.dumps(
+            {
+                "tree": tree,
+                "seeds": [seeds.start, seeds.stop - 1],
+                "docs": [[d.kind, d.name] for d in found],
+            }
+        )
+    )
+
+
+def load_check(folder: Path | None = None) -> tuple[dict[Doc, Pins], range]:
+    """What the last check found, if the code is still what it ran on."""
+    folder = folder or FOUND_DIR
+    record = folder / "check.json"
+    if not record.exists():
+        raise StaleCheckError(f"no saved check in {folder}: run `check` first")
+    saved = json.loads(record.read_text())
+    if saved["tree"] != tree_state():
+        raise StaleCheckError(
+            "the code has changed since the last check: run `check` again"
+        )
+    found = {}
+    for kind, name in saved["docs"]:
+        doc = Doc(kind, name)
+        pins = read_pins(doc, folder)
+        if pins is None:
+            raise StaleCheckError(f"the saved check lost {doc.path_in(folder)}")
+        found[doc] = pins
+    first, last = saved["seeds"]
+    return found, range(first, last + 1)
 
 
 # ── comparing ─────────────────────────────────────────────────────────────────
@@ -269,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
     from demo.guard import ENV
 
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    parser.add_argument("command", choices=["check"])
+    parser.add_argument("command", choices=["check", "accept"])
     parser.add_argument("--kind", nargs="*", choices=KINDS, default=list(KINDS))
     parser.add_argument("--first", type=int, default=1)
     parser.add_argument("--last", type=int, default=MAX_SEED)
@@ -290,7 +377,18 @@ def main(argv: list[str] | None = None) -> int:
     seeds = range(args.first, args.last + 1)
 
     t = time.perf_counter()
-    found = generate(todo, seeds, args.workers)
+    if args.command == "accept":  # what the last check found: no regenerating
+        args.accept = True
+        found, seeds = load_check()  # StaleCheckError if the code has moved on
+        if args.only:
+            if missing := sorted(d.name for d in set(todo) - set(found)):
+                parser.error(f"the last check did not cover {missing}")
+        else:
+            todo = list(found)
+    else:
+        tree = tree_state()  # before: a file edited mid-run must not be trusted
+        found = generate(todo, seeds, args.workers)
+        save_check(found, seeds, tree)
     lines, moved = [], False
     for doc in todo:
         old = read_pins(doc)
