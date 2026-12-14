@@ -24,6 +24,7 @@ from content.problems.exponential_equation_two_unknowns import (
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
+    Ticked,
 )
 from worksheets.registration import registers
 from worksheets.templates._format import (
@@ -114,7 +115,7 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
     quad += " = 0"
     steps = [
         rf"\text{{Let }} u = {k}^{{x}}\ (u > 0):\quad {quad}",
-        MemoLine(r"\text{ or }".join(rf"u = {u}" for u in cands), engine=2),
+        _each_u(cands),
     ]
     if j := params.get("fold_exponent"):
         # the printed middle term is k^(x+j); splitting it is the first mark, so
@@ -139,8 +140,15 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
         while v < u:
             v *= k
             m += 1
-        ticks = int(i == len(valid) - 1) + int(i == 0 and not rejected)
-        steps.append(MemoLine(rf"{k}^x = {u} \Rightarrow x = {m}", engine=ticks))
+        kept, last = int(i == 0 and not rejected), int(i == len(valid) - 1)
+        head = rf"{k}^x = {u}"
+        steps.append(
+            MemoLine.of(
+                Ticked(head, engine=kept) if kept else head,
+                rf" \Rightarrow x = {m}",
+                engine=last,
+            )
+        )
     return ProblemCard(
         instruction=r"Solve for $x$:",
         display_math=params["equation_latex"],
@@ -190,7 +198,10 @@ def template_exponent_simplify_constant(
             hand=1,
         ),
         # 2. cancel aˣ and evaluate the constant
-        MemoLine(rf"= \dfrac{{{a**m} - 1}}{{{a**k}}} = {sympy.latex(ans)}", engine=2),
+        MemoLine.of(
+            Ticked(rf"= \dfrac{{{a**m} - 1}}{{{a**k}}}", engine=1),
+            Ticked(rf" = {sympy.latex(ans)}", engine=1),
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -285,7 +296,11 @@ def template_exponential_equation_lead(
     steps = [
         rf"\text{{Let }} u = {k}^{{x}}\ (u > 0):\quad {params['quadratic_latex']}",
         rf"{factors} = 0",
-        MemoLine(rf"u = {_tex_rational(frac)} \text{{ or }} u = {whole}", engine=2),
+        MemoLine.of(  # a tick per root
+            Ticked(rf"u = {_tex_rational(frac)}", engine=1),
+            r" \text{ or } ",
+            Ticked(rf"u = {whole}", engine=1),
+        ),
     ]
     # the kept u's mark on the rejecting line, or on the first back-substitution
     # when both are kept; the x-values' mark on the last line
@@ -300,11 +315,13 @@ def template_exponential_equation_lead(
         x = sympy.log(u, k)
         x = int(sympy.nsimplify(x))
         power = rf"{k}^{{{x}}}"
-        ticks = int(i == len(valid) - 1) + int(i == 0 and not rejected)
+        kept, last = int(i == 0 and not rejected), int(i == len(valid) - 1)
+        head = rf"{k}^x = {_tex_rational(u)} = {power}"
         steps.append(
-            MemoLine(
-                rf"{k}^x = {_tex_rational(u)} = {power} \Rightarrow x = {x}",
-                engine=ticks,
+            MemoLine.of(
+                Ticked(head, engine=kept) if kept else head,
+                rf" \Rightarrow x = {x}",
+                engine=last,
             )
         )
     return ProblemCard(
@@ -312,6 +329,14 @@ def template_exponential_equation_lead(
         display_math=params["equation_latex"],
         worked_steps=steps if detail == "full" else steps[1:],
     )
+
+
+def _each_u(cands: list) -> MemoLine:
+    """The u-values, two marks: a tick on each when there are two."""
+    us = [rf"u = {u}" for u in cands]
+    if len(us) != 2:
+        return MemoLine(r"\text{ or }".join(us), engine=2)
+    return MemoLine.of(Ticked(us[0], engine=1), r"\text{ or }", Ticked(us[1], engine=1))
 
 
 def _tex_rational(v) -> str:

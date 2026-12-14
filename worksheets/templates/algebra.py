@@ -52,6 +52,7 @@ from content.steps.zero_product import factor
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
+    Ticked,
 )
 from worksheets.registration import registers
 from worksheets.templates._format import _numtex
@@ -466,7 +467,11 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
         full = [
             MemoLine(rf"{_lead(a)}{_factor(r1)}{_factor(r2)} = 0", engine=1),
             rf"{_zero(r1)} \;\text{{ or }}\; {_zero(r2)}",
-            MemoLine(rf"x = {r1} \;\text{{ or }}\; x = {r2}", engine=2),
+            MemoLine.of(  # a tick per root
+                Ticked(rf"x = {r1}", engine=1),
+                r" \;\text{ or }\; ",
+                Ticked(rf"x = {r2}", engine=1),
+            ),
         ]
     return ProblemCard(
         instruction="Solve for $x$ by factorising:",
@@ -491,7 +496,13 @@ def template_quadratic_inequality(
     lo, hi = (sympy.latex(params[k]) for k in ("root1", "root2"))
     opens = "upwards" if a > 0 else "downwards"
     full = [
-        MemoLine(rf"Critical values: $x = {lo}$ or $x = {hi}$.", engine=2),
+        MemoLine.of(  # a tick per critical value
+            "Critical values: $",
+            Ticked(rf"x = {lo}", engine=1),
+            "$ or $",
+            Ticked(rf"x = {hi}", engine=1),
+            "$.",
+        ),
         rf"The parabola opens {opens}, so the solution lies {params['region']} "
         rf"the critical values $x = {lo}$ and $x = {hi}$.",
         MemoLine(rf"$\therefore\; {params['solution_latex']}$", engine=1),
@@ -578,7 +589,7 @@ def template_surd_equation(
     # squared quadratic: x² + (2sc − a)x + (c² − b) = 0
     sq_x = 2 * s * c - a
     sq_c = c * c - b
-    cand_str = r" \;\text{ or }\; ".join(rf"x = {t}" for t in cands)
+    c1, c2 = cands  # two distinct candidates, by the generator
     valid_str = r" \;\text{ or }\; ".join(rf"x = {t}" for t in valids)
     # one method mark, by hand: isolating the radical where the paper prints it
     # not isolated, otherwise the squaring (the first step the DBE memo ticks)
@@ -588,7 +599,12 @@ def template_surd_equation(
             hand=int(display != "rearrange"),
         ),
         rf"x^2 {_add_term(sq_x, 'x')} {_add_const(sq_c)} = 0",
-        MemoLine(rf"\text{{candidate roots: }} {cand_str}", engine=2),
+        MemoLine.of(  # a tick per candidate root
+            r"\text{candidate roots: } ",
+            Ticked(rf"x = {c1}", engine=1),
+            r" \;\text{ or }\; ",
+            Ticked(rf"x = {c2}", engine=1),
+        ),
         rf"\text{{keep only where }} {rhs} \ge 0",
         MemoLine(rf"\therefore {valid_str}", engine=1),
     ]
@@ -624,11 +640,16 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
             hand=1,
         ),
         MemoLine(rf"x^2 {_add_term(p - m, 'x')} {_add_const(q - k)} = 0", hand=1),
-        MemoLine(rf"x = {x1} \;\text{{ or }}\; x = {x2}", engine=2),
-        MemoLine(
-            rf"\text{{substitute into }} y = {_term(m, 'x')} {_add_const(k)}:\; "
-            rf"({x1};\ {y1}) \;\text{{ and }}\; ({x2};\ {y2})",
-            engine=2,
+        MemoLine.of(  # a tick per root
+            Ticked(rf"x = {x1}", engine=1),
+            r" \;\text{ or }\; ",
+            Ticked(rf"x = {x2}", engine=1),
+        ),
+        MemoLine.of(  # a tick per point
+            rf"\text{{substitute into }} y = {_term(m, 'x')} {_add_const(k)}:\; ",
+            Ticked(rf"({x1};\ {y1})", engine=1),
+            r" \;\text{ and }\; ",
+            Ticked(rf"({x2};\ {y2})", engine=1),
         ),
     ]
     return ProblemCard(
@@ -636,6 +657,11 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
         display_math=display,
         worked_steps=full if detail == "full" else full[-2:],
     )
+
+
+def _tick_if(text: str, engine: int) -> str | Ticked:
+    """``text`` as a part earning ``engine`` ticks; plain where it earns none."""
+    return Ticked(text, engine=engine) if engine else text
 
 
 @registers(nonlinear_simultaneous_conic)
@@ -657,14 +683,19 @@ def template_nonlinear_simultaneous_conic(
     full = [
         MemoLine(rf"\text{{from the line: }} {params['isolate_latex']}", hand=1),
         rf"\text{{substitute: }} {params['quadratic_latex']}",
-        MemoLine(
-            rf"{other} = {sympy.latex(x1 if other == 'x' else y1)} \;\text{{ or }}\; "
-            rf"{other} = {sympy.latex(x2 if other == 'x' else y2)}",
-            engine=x_marks,
+        MemoLine.of(  # a tick per root, where the x-values' marks sit here
+            _tick_if(
+                rf"{other} = {sympy.latex(x1 if other == 'x' else y1)}", x_marks // 2
+            ),
+            r" \;\text{ or }\; ",
+            _tick_if(
+                rf"{other} = {sympy.latex(x2 if other == 'x' else y2)}", x_marks // 2
+            ),
         ),
-        MemoLine(
-            rf"({lx1};\ {ly1}) \;\text{{ and }}\; ({lx2};\ {ly2})",
-            engine=4 - x_marks,
+        MemoLine.of(  # each pair earns its share: its pair mark (and its x-value's)
+            Ticked(rf"({lx1};\ {ly1})", engine=(4 - x_marks) // 2),
+            r" \;\text{ and }\; ",
+            Ticked(rf"({lx2};\ {ly2})", engine=(4 - x_marks) // 2),
         ),
     ]
     return ProblemCard(
@@ -697,9 +728,10 @@ def template_quadratic_formula(
             hand=1,
         ),
         # 2. the two roots, correct to two decimal places
-        MemoLine(
-            rf"x = {_numtex(f'{rs:.2f}')} \text{{ or }} x = {_numtex(f'{rl:.2f}')}",
-            engine=2,
+        MemoLine.of(  # a tick per root
+            Ticked(rf"x = {_numtex(f'{rs:.2f}')}", engine=1),
+            r" \text{ or } ",
+            Ticked(rf"x = {_numtex(f'{rl:.2f}')}", engine=1),
         ),
     ]
     if display == "rearrange":
@@ -918,10 +950,10 @@ def template_factorised_roots(params: dict, detail: str = "full") -> ProblemCard
         )
         # in the order of their factors, as the student reads them off
         steps.append(
-            MemoLine(
-                rf"x = {params['first_root']} \;\text{{ or }}\; "
-                rf"x = {params['second_root']}",
-                engine=2,
+            MemoLine.of(  # a tick per root
+                Ticked(rf"x = {params['first_root']}", engine=1),
+                r" \;\text{ or }\; ",
+                Ticked(rf"x = {params['second_root']}", engine=1),
             )
         )
     return ProblemCard(

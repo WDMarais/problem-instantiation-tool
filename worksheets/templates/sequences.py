@@ -88,6 +88,7 @@ from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
+    Ticked,
 )
 from worksheets.registration import register, registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
@@ -1002,10 +1003,10 @@ def _quad_x_sum(p: dict) -> PartText:
             MemoLine(rf"{sympy.latex(standard)} > 0", hand=1),
             rf"n < {_root_tex(lo, n_ans)} \ \text{{or}}\ n > {_root_tex(hi, n_ans)}",
             # the memo's two marks here: the selection (n > 0) by hand, the n graded
-            MemoLine(
-                rf"n > {_root_tex(hi, n_ans)}\ \ (n > 0) \;\Rightarrow\; n = {n_ans}",
+            MemoLine.of(
+                Ticked(rf"n > {_root_tex(hi, n_ans)}\ \ (n > 0)", hand=1),
+                rf" \;\Rightarrow\; n = {n_ans}",
                 engine=1,
-                hand=1,
             ),
         ],
     )
@@ -1067,8 +1068,9 @@ def _clock_time(p: dict) -> PartText:
                 rf"n = \frac{{{d}}}{{{b}}} = {n} \ \text{{intervals of {b} minutes}}",
                 engine=1,
             ),
-            MemoLine(
-                rf"a = {sympy.latex(f)} \times {b} = {a_l}, \quad r = {r_l}", engine=2
+            MemoLine.of(  # a tick each for a and r
+                Ticked(rf"a = {sympy.latex(f)} \times {b} = {a_l}", engine=1),
+                Ticked(rf", \quad r = {r_l}", engine=1),
             ),
             r"S_n = \frac{a\left(1 - r^{\,n}\right)}{1 - r}",
             MemoLine(
@@ -1432,10 +1434,10 @@ def _quad_pattern_from_differences_previous(v: dict) -> PartText:
                 engine=1,
             ),
             # the memo's method and answer marks on this line
-            MemoLine(
-                rf"T_{{{k - 1}}} = {v['T_K']} - {_lx(v['f_into'])} = {v['T_prev']}",
+            MemoLine.of(
+                Ticked(rf"T_{{{k - 1}}} = {v['T_K']} - {_lx(v['f_into'])}", hand=1),
+                rf" = {v['T_prev']}",
                 engine=1,
-                hand=1,
             ),
         ],
     )
@@ -1448,7 +1450,11 @@ def _quad_pattern_from_differences_general_term(v: dict) -> PartText:
         f"Given that $T_{{{mm}}} = {v['T_m']}$, determine the general term $T_n$.",
         [
             # a: the memo's two marks, one graded and the second difference by hand
-            MemoLine(rf"2a = {v['s']} \Rightarrow a = {lx(a)}", engine=1, hand=1),
+            MemoLine.of(
+                Ticked(rf"2a = {v['s']}", hand=1),
+                rf" \Rightarrow a = {lx(a)}",
+                engine=1,
+            ),
             MemoLine(
                 rf"3a + b = {v['f1']} \Rightarrow 3\left({lx(a)}\right) + b = {v['f1']}"
                 rf" \Rightarrow b = {lx(b)}",
@@ -1732,8 +1738,10 @@ def _geo_sigma_upper_limit_sigma_limit(v: dict) -> PartText:
             ),
             rf"{r}^{{k}} - 1 = {g(power - 1)}",
             # the power and k, both graded, on the one line that shows them
-            MemoLine(
-                rf"{r}^{{k}} = {g(power)} = {r}^{{{k}}} \Rightarrow k = {k}", engine=2
+            MemoLine.of(
+                Ticked(rf"{r}^{{k}} = {g(power)}", engine=1),
+                rf" = {r}^{{{k}}} \Rightarrow k = {k}",
+                engine=1,
             ),
         ],
     )
@@ -1769,11 +1777,14 @@ def template_linked_series_first_term(
     rhs = sympy.expand(clear * (s_inf + gap))
     steps = [
         # the sum's two marks: the substitution by hand, the simplified sum graded
-        MemoLine(
-            rf"S_{{{big_n}}} = \frac{{{big_n}}}{{2}}\left[2a + {big_n - 1}({d})\right]"
+        MemoLine.of(
+            Ticked(
+                rf"S_{{{big_n}}} = \frac{{{big_n}}}{{2}}"
+                rf"\left[2a + {big_n - 1}({d})\right]",
+                hand=1,
+            ),
             rf" = {lx(s_n)}",
             engine=1,
-            hand=1,
         ),
         MemoLine(
             rf"S_\infty = \frac{{a}}{{1 - \left({lx(r)}\right)}} = {lx(s_inf)}",
@@ -2071,10 +2082,10 @@ def _quad_pattern_context_max_max(p: dict) -> PartText:
         f"Calculate {ctx['max']}.",
         [
             # the method by hand and n graded, on the one line
-            MemoLine(
-                rf"n = -\dfrac{{b}}{{2a}} = -\dfrac{{{b}}}{{2({a})}} = {v}",
+            MemoLine.of(
+                Ticked(rf"n = -\dfrac{{b}}{{2a}} = -\dfrac{{{b}}}{{2({a})}}", hand=1),
+                rf" = {v}",
                 engine=1,
-                hand=1,
             ),
             rf"T_{{{v}}} = {_qcm_times(a)}({v})^{{2}} + {b}({v}) {sign} {abs(c)}",
             MemoLine(rf"= {p['max']}" + rf"\text{{{ctx['unit']}}}", engine=1),

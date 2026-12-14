@@ -46,6 +46,7 @@ from content.problems.present_value_annuity import (
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
+    Ticked,
 )
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
@@ -324,9 +325,10 @@ def template_pv_annuity_amount(params: dict, detail: str = "full") -> ProblemCar
     )
     full = [
         # i and N, a mark each, where the paper pays for them by hand
-        MemoLine(
-            rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}, \quad N = {periods}",
-            hand=2,
+        MemoLine.of(
+            Ticked(rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}", hand=1),
+            r", \quad ",
+            Ticked(rf"N = {periods}", hand=1),
         ),
         rf"P = x\cdot\frac{{1 - (1 + i)^{{-N}}}}{{i}}{due}",
         sub,
@@ -415,7 +417,11 @@ def template_pv_annuity_total_interest(
     full = [
         r"\text{Total interest} = xN - P",
         rf"= {_zar(x)}\times {periods} - {_zar(p, 0)}",
-        MemoLine(rf"= {_zar(x * periods)} - {_zar(p, 0)} = {_zar(ans)}", engine=2),
+        MemoLine.of(  # the total paid, then the interest
+            Ticked(rf"= {_zar(x * periods)}", engine=1),
+            rf" - {_zar(p, 0)} = ",
+            Ticked(_zar(ans), engine=1),
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -473,12 +479,13 @@ def _loan_term(p: dict) -> PartText:
             rf"\left(1 + {i}\right)^{{-n}} = 1 - \dfrac{{{_zar(loan, 0)} \times {i}}}"
             rf"{{{_zar(x, 0)}}} = {rest_tex}",
             # the use of logs by hand, the months graded
-            MemoLine(
-                rf"n = -\dfrac{{\log {rest_tex}}}{{\log\left(1 + {i}\right)}} = "
-                rf"{months}"
-                r" \ \text{months}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(
+                    rf"n = -\dfrac{{\log {rest_tex}}}{{\log\left(1 + {i}\right)}}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(rf"{months} \ \text{{months}}", engine=1),
             ),
             MemoLine(
                 rf"\dfrac{{n}}{{12}} = \dfrac{{{months}}}{{12}} = {years} "
@@ -496,11 +503,12 @@ def _loan_total(p: dict) -> PartText:
         f"{y} years after the loan is granted?",
         [
             # the instalments' count by hand, their sum graded
-            MemoLine(
-                rf"\text{{Instalments}} = {_zar(x, 0)} \times 12 \times {y} = "
-                rf"{_zar(p['paid'], 0)}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(
+                    rf"\text{{Instalments}} = {_zar(x, 0)} \times 12 \times {y}", hand=1
+                ),
+                " = ",
+                Ticked(_zar(p["paid"], 0), engine=1),
             ),
             MemoLine(
                 rf"\text{{Total}} = {_zar(p['paid'], 0)} + {_zar(p['deposit'], 0)} = "
@@ -837,10 +845,10 @@ def _lx_months_earlier(p: dict) -> PartText:
                 rf"\text{{ so }} {p['months']} - {k} = {left} \text{{ remain}}",
                 hand=1,
             ),
-            MemoLine(
-                rf"\text{{Balance}} = {_lx_annuity(x, i, left)} = {_zar(p['owed'])}",
-                engine=1,
-                hand=2,
+            MemoLine.of(
+                Ticked(rf"\text{{Balance}} = {_lx_annuity(x, i, left)}", hand=2),
+                " = ",
+                Ticked(_zar(p["owed"]), engine=1),
             ),
             MemoLine(
                 rf"{_zar(p['owed'])} - {_zar(p['extra'], 0)} = {_zar(p['reduced'])}",
@@ -917,11 +925,14 @@ def _ld_months(p: dict) -> PartText:
             ),
             MemoLine(rf"{a} = {_lx_annuity(x, i, 'n')}", hand=1),  # substitution
             # the use of logs by hand, n graded
-            MemoLine(
-                rf"n = -\dfrac{{\log\left(1 - \dfrac{{{a} \times {i}}}{{{x}}}"
-                rf"\right)}}{{\log\left(1 + {i}\right)}} = {n}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(
+                    rf"n = -\dfrac{{\log\left(1 - \dfrac{{{a} \times {i}}}{{{x}}}"
+                    rf"\right)}}{{\log\left(1 + {i}\right)}}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(n, engine=1),
             ),
             MemoLine(
                 rf"\text{{{p['full']} full payments and a smaller one: }} "
@@ -940,11 +951,14 @@ def _ld_final(p: dict) -> PartText:
         [
             MemoLine(rf"n - {p['full']} = {part}", engine=1),
             # the substitution by hand, the balance graded
-            MemoLine(
-                rf"\text{{Owed after {p['full']} payments}} = "
-                rf"{_lx_annuity(x, i, part)} = {left}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(
+                    rf"\text{{Owed after {p['full']} payments}} = "
+                    rf"{_lx_annuity(x, i, part)}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(left, engine=1),
             ),
             MemoLine(
                 rf"\text{{Final payment}} = {left} \times \left(1 + {i}\right) = "

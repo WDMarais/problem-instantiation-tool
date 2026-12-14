@@ -54,7 +54,7 @@ from content.problems.statistics_one_var import problem as stats_one_var
 from content.steps import stats
 from render.box_whisker import BoxLabel, box_whisker
 from render.cartesian import CartesianScene, Point, Polyline, render_scene
-from worksheets.cards import MemoLine, ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -216,11 +216,14 @@ def _premium_mean(v: _PremiumValues) -> PartText:
     return PartText(
         "Calculate the mean of the data.",
         [
-            MemoLine(
-                rf"\bar{{x}} = \frac{{\sum x}}{{n}} = \frac{{{sum(v.data)}}}{{{v.n}}} "
-                rf"= {_numtex(v.mean_dec)}",
+            MemoLine.of(
+                Ticked(
+                    rf"\bar{{x}} = \frac{{\sum x}}{{n}} = "
+                    rf"\frac{{{sum(v.data)}}}{{{v.n}}}",
+                    hand=1,
+                ),
+                rf" = {_numtex(v.mean_dec)}",
                 engine=1,
-                hand=1,
             ),
         ],
     )
@@ -434,10 +437,16 @@ def _regression_line_part(v: _RegressionValues) -> PartText:
         r"$\hat{y} = A + Bx$.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
-            MemoLine(
-                rf"B = \frac{{\sum(x-\bar{{x}})(y-\bar{{y}})}}{{\sum(x-\bar{{x}})^2}} "
-                rf"= {_dp2tex(v.b)},\quad A = \bar{{y}} - B\bar{{x}} = {_dp2tex(v.a)}",
-                engine=2,
+            MemoLine.of(  # a tick each for B and A
+                Ticked(
+                    rf"B = \frac{{\sum(x-\bar{{x}})(y-\bar{{y}})}}"
+                    rf"{{\sum(x-\bar{{x}})^2}} "
+                    rf"= {_dp2tex(v.b)}",
+                    engine=1,
+                ),
+                Ticked(
+                    rf",\quad A = \bar{{y}} - B\bar{{x}} = {_dp2tex(v.a)}", engine=1
+                ),
             ),
             MemoLine(rf"\hat{{y}} = {_dp2tex(v.a)} {_signed_dp2(v.b)}x", hand=1),
         ],
@@ -456,11 +465,14 @@ def _regression_predict(v: _RegressionValues) -> PartText:
         rf"Use the regression line to predict $\hat{{y}}$ when $x = {v.x_pred}$.",
         [
             # the substitution (by hand) and the answer, on one line
-            MemoLine(
-                rf"\hat{{y}}({v.x_pred}) = {_dp2tex(v.a)} "
-                rf"{_signed_dp2(v.b)}({v.x_pred}) = {_dp2tex(v.pred)}",
+            MemoLine.of(
+                Ticked(
+                    rf"\hat{{y}}({v.x_pred}) = {_dp2tex(v.a)} "
+                    rf"{_signed_dp2(v.b)}({v.x_pred})",
+                    hand=1,
+                ),
+                rf" = {_dp2tex(v.pred)}",
                 engine=1,
-                hand=1,
             )
         ],
     )
@@ -570,9 +582,9 @@ def template_started_block_charge(params: dict, detail: str = "full") -> Problem
         rf"{minutes} - {free} = {over}\ \text{{minutes after the free period}}",
         rf"{over} = {whole} \times {block} + {extra} \;\Rightarrow\; "
         rf"{started}\ \text{{blocks started}}",
-        MemoLine(
-            rf"\text{{charge}} = {started} \times {_zar(rate, 0)} = {_zar(charge, 0)}",
-            engine=2,
+        MemoLine.of(  # the blocks started, then the charge
+            Ticked(rf"\text{{charge}} = {started} \times {_zar(rate, 0)}", engine=1),
+            Ticked(rf" = {_zar(charge, 0)}", engine=1),
         ),
     ]
     return ProblemCard(
@@ -936,7 +948,10 @@ def _regression_outlier_line(p: dict) -> PartText:
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
-            MemoLine(rf"A = {_dp2tex(a)},\quad B = {_dp2tex(b)}", engine=2),
+            MemoLine.of(  # a tick each for A and B
+                Ticked(rf"A = {_dp2tex(a)}", engine=1),
+                Ticked(rf",\quad B = {_dp2tex(b)}", engine=1),
+            ),
             MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x", hand=1),
         ],
     )
@@ -1083,7 +1098,10 @@ def _regression_target_line(p: dict) -> PartText:
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
-            MemoLine(rf"A = {_dp2tex(a)},\quad B = {_dp2tex(b)}", engine=2),
+            MemoLine.of(  # a tick each for A and B
+                Ticked(rf"A = {_dp2tex(a)}", engine=1),
+                Ticked(rf",\quad B = {_dp2tex(b)}", engine=1),
+            ),
             MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x", hand=1),
         ],
     )
@@ -1531,7 +1549,10 @@ def _regression_spread_line(p: dict) -> PartText:
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
-            MemoLine(rf"A = {_dp2tex(a)},\quad B = {_dp2tex(b)}", engine=2),
+            MemoLine.of(  # a tick each for A and B
+                Ticked(rf"A = {_dp2tex(a)}", engine=1),
+                Ticked(rf",\quad B = {_dp2tex(b)}", engine=1),
+            ),
             MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x", hand=1),
         ],
     )
@@ -1712,7 +1733,10 @@ def _regression_depreciation_line(p: dict) -> PartText:
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
-            MemoLine(rf"A = {_money(a)},\quad B = -{_money(-b)}", engine=2),
+            MemoLine.of(  # a tick each for A and B
+                Ticked(rf"A = {_money(a)}", engine=1),
+                Ticked(rf",\quad B = -{_money(-b)}", engine=1),
+            ),
             MemoLine(rf"\hat{{y}} = {_money(a)} - {_money(-b)}x", hand=1),
         ],
     )

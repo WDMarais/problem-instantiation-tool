@@ -82,7 +82,9 @@ def retick(memo_steps, hand_ticks, where: str = "") -> list:
         key = getattr(line, "key", None)
         if key in wanted:
             seen.add(key)
-            line = MemoLine(str(line), engine=line.engine, hand=wanted[key], key=key)
+            line = MemoLine(
+                str(line), engine=line.engine, hand=wanted[key], key=key, at=line.at
+            )
         out.append(line)
     missing = sorted(set(wanted) - seen)
     if missing:
