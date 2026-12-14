@@ -96,3 +96,33 @@ def test_plain_memo_lines_print_as_before():
     )
     html = _memo_row_html(rs)
     assert '<div class="ml' not in html and "<div>$x = 1$</div>" in html
+
+
+# ── term ticks ───────────────────────────────────────────────────────────────
+
+
+def test_a_line_built_from_parts_reads_as_its_joined_text():
+    from worksheets.cards import MemoLine, Ticked
+
+    line = MemoLine.of(
+        Ticked("x = 1", engine=1), r" \text{ or } ", Ticked("x = 2", hand=1)
+    )
+    assert line == r"x = 1 \text{ or } x = 2"  # the text, and so the pins, as before
+    assert (line.engine, line.hand) == (1, 1)
+    assert line.at == ((5, 1, 0), (len(line), 0, 1))
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"engine": 1, "at": ((9, 1, 0),)},  # off the end of the line
+        {"engine": 2, "at": ((3, 1, 0), (1, 1, 0))},  # out of order
+        {"engine": 1, "at": ((1, 0, 0),)},  # an anchor with no ticks
+        {"engine": 1, "at": ((1, 2, 0),)},  # more placed than the line carries
+    ],
+)
+def test_term_ticks_that_do_not_fit_the_line_raise(kwargs):
+    from worksheets.cards import MemoLine, TickAnchorError
+
+    with pytest.raises(TickAnchorError):
+        MemoLine("x = 1", **kwargs)

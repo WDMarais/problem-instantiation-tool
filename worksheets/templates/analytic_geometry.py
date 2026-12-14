@@ -49,7 +49,7 @@ from render.cartesian import (
     render_scene,
 )
 from render.cartesian import Point as ScenePoint
-from worksheets.cards import MemoLine, ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -79,6 +79,67 @@ _AG_PERP_COLOR = "#DC2626"  # the perpendicular VR (red)
 def _ml(text: str, e: int = 0, h: int = 0) -> MemoLine:
     """A memo line with ``e`` engine ticks and ``h`` hand ticks."""
     return MemoLine(text, engine=e, hand=h)
+
+
+class TermCutError(ValueError):
+    """A memo line has no term where its ticks were to be placed: the marker a
+    cut looks for is missing, or the line doesn't end in the point it should."""
+
+
+def _cut(text: str, marker: str, *, last: bool = False) -> int:
+    """The offset of ``marker`` in ``text`` (its last occurrence if ``last``): a
+    term ends there, so its ticks sit there."""
+    at = text.rfind(marker) if last else text.find(marker)
+    if at < 0:
+        raise TermCutError(f"no {marker!r} in memo line {text!r}")
+    return at
+
+
+def _ticks_at(text: str, *cuts: tuple[int, int, int]) -> MemoLine:
+    """``text`` with ``(offset, engine, hand)`` ticks straight after the term
+    ending at each offset; whatever follows the last cut earns nothing."""
+    parts: list[str | Ticked] = []
+    prev = 0
+    for at, e, h in cuts:
+        parts.append(Ticked(text[prev:at], engine=e, hand=h))
+        prev = at
+    parts.append(text[prev:])
+    return MemoLine.of(*parts)
+
+
+def _sub_then_value_parts(
+    text: str, sub: tuple[int, int] = (0, 1), value: tuple[int, int] = (1, 0)
+) -> tuple[Ticked, Ticked]:
+    """``… = value`` as two ``MemoLine.of`` parts: the substitution (everything
+    before the last ``=``) earning ``sub`` (engine, hand) ticks, then the value
+    earning ``value`` (the DBE's "substitution ✓, answer ✓")."""
+    cut = _cut(text, " = ", last=True)
+    return Ticked(text[:cut], *sub), Ticked(text[cut:], *value)
+
+
+def _sub_then_value(
+    text: str, sub: tuple[int, int] = (0, 1), value: tuple[int, int] = (1, 0)
+) -> MemoLine:
+    """``… = value``, a tick on the substitution and one on the value: by
+    default the substitution by hand, the value by the engine."""
+    return MemoLine.of(*_sub_then_value_parts(text, sub, value))
+
+
+def _length_ticked(text: str) -> MemoLine:
+    """A ``length_memo`` line: the substitution (through the first root) by
+    hand, the length at the end by the engine."""
+    return _ticks_at(text, (_cut(text, "} = ") + 1, 0, 1), (len(text), 1, 0))
+
+
+def _each_coordinate(text: str) -> MemoLine:
+    """A line ending in a point ``(x;y)``: an engine tick after each coordinate
+    (the DBE ticks x and y apart)."""
+    if not text.endswith(")"):
+        raise TermCutError(f"memo line {text!r} doesn't end in a point")
+    semi = _cut(text, ";", last=True)
+    if semi < _cut(text, "(", last=True):
+        raise TermCutError(f"memo line {text!r} doesn't end in a point (x;y)")
+    return _ticks_at(text, (semi, 1, 0), (len(text) - 1, 1, 0))
 
 
 def _ticked(lines_: list[str], *ticks: tuple[int, int]) -> list[str]:
@@ -257,9 +318,15 @@ def _srt_vr(v: _SrtValues) -> PartText:
         r"$V$ lies on $ST$ such that $VR \perp ST$. Determine the equation of "
         r"$VR$ in the form $y = mx + c$.",
         [
-            _ml(gradient_memo("ST", (0, v.t), (v.m, v.s_y)), h=2),
+            _sub_then_value(  # the substitution, then m_ST, a tick each by hand
+                gradient_memo("ST", (0, v.t), (v.m, v.s_y)), value=(0, 1)
+            ),
             _ml(perpendicular_memo("VR", "ST", v.grad_st), e=1),
-            _ml(rf"0 = ({vg_l})({v.r}) + c \Rightarrow {vr_eq}", e=1, h=1),
+            MemoLine.of(  # the substitution by hand, the equation by the engine
+                Ticked(rf"0 = ({vg_l})({v.r}) + c", hand=1),
+                r" \Rightarrow ",
+                Ticked(vr_eq, engine=1),
+            ),
         ],
     )
 
@@ -409,7 +476,7 @@ def _acd_values(params: dict) -> _AcdValues:
 def _acd_grad_dc(v: _AcdValues) -> PartText:
     return PartText(
         r"Calculate the gradient of $DC$.",
-        [_ml(gradient_memo("DC", (v.d_x, v.d_y), (v.c, 0)), e=1, h=1)],
+        [_sub_then_value(gradient_memo("DC", (v.d_x, v.d_y), (v.c, 0)))],
     )
 
 
@@ -434,7 +501,7 @@ def _acd_dc(v: _AcdValues) -> PartText:
     surd = "" if v.dc.is_integer else " Leave your answer in simplest surd form."
     return PartText(
         rf"Calculate the length of $DC$.{surd}",
-        [_ml(length_memo("DC", (v.d_x, v.d_y), (v.c, 0)), e=1, h=1)],
+        [_length_ticked(length_memo("DC", (v.d_x, v.d_y), (v.c, 0)))],
     )
 
 
@@ -469,13 +536,15 @@ def _acd_area_ratio(v: _AcdValues) -> PartText:
             r"(\text{line} \parallel \text{one side of } \triangle)",
             h=1,
         ),
-        _ml(
-            rf"\frac{{{dbe}}}{{{dca}}} = "
-            rf"\frac{{\frac12 \cdot DB \cdot DE \sin\hat{{D}}}}"
-            rf"{{\frac12 \cdot DC \cdot DA \sin\hat{{D}}}} = {r_l} \times {r_l} = "
-            rf"{sympy.latex(r2)}",
-            e=int(not quad),
-            h=2,
+        MemoLine.of(
+            Ticked(
+                rf"\frac{{{dbe}}}{{{dca}}} = "
+                rf"\frac{{\frac12 \cdot DB \cdot DE \sin\hat{{D}}}}"
+                rf"{{\frac12 \cdot DC \cdot DA \sin\hat{{D}}}}",
+                hand=2,
+            ),
+            rf" = {r_l} \times {r_l} = ",
+            sympy.latex(r2) if quad else Ticked(sympy.latex(r2), engine=1),
         ),
     ]
     if quad:
@@ -517,10 +586,9 @@ def _acd_a(v: _AcdValues) -> PartText:
                 rf"\text{{ or }} ({c - step};{-rise})",
                 h=1,
             ),
-            _ml(
+            _each_coordinate(
                 rf"A \text{{ {v.side} the }} x\text{{-axis}} \Rightarrow "
-                rf"A = ({v.a_x};{v.a_y})",
-                e=2,
+                rf"A = ({v.a_x};{v.a_y})"
             ),
         ],
     )
@@ -684,12 +752,13 @@ def _circle_chain_tangent(v: _CircleChainValues) -> PartText:
         r"Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
         [
             # the radius's gradient by hand, the tangent's by the engine
-            _ml(
-                rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {_par(a)}}} = "
-                rf"{sympy.latex(m_me)}"
-                rf"\Rightarrow m_{{EC}} = {m_l}",
-                e=1,
-                h=1,
+            MemoLine.of(
+                Ticked(
+                    rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {_par(a)}}} = "
+                    rf"{sympy.latex(m_me)}",
+                    hand=1,
+                ),
+                Ticked(rf"\Rightarrow m_{{EC}} = {m_l}", engine=1),
             ),
             _ml(rf"{ey} = ({m_l})({ex}) + c \Rightarrow c = {c_l}", h=1),
             _ml(line_memo(None, v.m, v.c), e=1),
@@ -728,7 +797,7 @@ def _circle_chain_s(v: _CircleChainValues) -> PartText:
                 rf"= ({ex} - {_par(a)} + {_par(cx)};\ {ey} - 0 + {_par(p)})",
                 h=1,
             ),
-            _ml(rf"S = ({sx};{sy})", e=2),
+            _each_coordinate(rf"S = ({sx};{sy})"),
         ],
     )
 
@@ -920,7 +989,7 @@ def _diameter_tangent_values(params: dict) -> _DiameterTangentValues:
 def _dt_centre(v: _DiameterTangentValues) -> PartText:
     return PartText(
         r"Write down the coordinates of $M$, the centre of the circle.",
-        [_ml(rf"M({v.a};{v.b})", e=2)],
+        [_each_coordinate(rf"M({v.a};{v.b})")],
     )
 
 
@@ -973,7 +1042,7 @@ def _dt_v(v: _DiameterTangentValues) -> PartText:
         r"Write down the coordinates of $V$.",
         [
             rf"x_V = {vx}:\ " + on_line_memo("y_V", m, c, vx),
-            _ml(rf"V({vx};{vy})", e=2),
+            _each_coordinate(rf"V({vx};{vy})"),
         ],
     )
 
@@ -998,16 +1067,16 @@ def _dt_tangent(v: _DiameterTangentValues) -> PartText:
         r"Determine the equation of $SR$, the tangent to the circle at $R$, in the "
         r"form $y = mx + c$.",
         [
-            _ml(
+            _each_coordinate(
                 rf"M \text{{ is the midpoint of }} TR:\ R = (2({v.a}) - {_par(tx)};\ "
-                rf"2({v.b}) - {_par(ty)}) = ({rx};{ry})",
-                e=2,
+                rf"2({v.b}) - {_par(ty)}) = ({rx};{ry})"
             ),
-            _ml(
-                rf"m_{{SR}} = -\frac{{1}}{{m_{{TR}}}} = {sympy.latex(v.tangent_m)}"
-                r"\quad (\text{tangent} \perp \text{radius})",
-                e=1,
-                h=1,
+            MemoLine.of(  # the gradient by the engine, the reason by hand
+                Ticked(
+                    rf"m_{{SR}} = -\frac{{1}}{{m_{{TR}}}} = {sympy.latex(v.tangent_m)}",
+                    engine=1,
+                ),
+                Ticked(r"\quad (\text{tangent} \perp \text{radius})", hand=1),
             ),
             intercept_memo(v.tangent_m, v.rr),
             _ml(line_memo("SR", v.tangent_m, v.tangent_c), e=1),
@@ -1214,7 +1283,10 @@ def _pl_a(v: _ParallelValues) -> PartText:
         r"Calculate the coordinates of $A$.",
         [
             # the midpoint formula by hand, each coordinate by the engine
-            _ml(rf"\frac{{x_A + 0}}{{2}} = {bx} \Rightarrow x_A = {ax}", e=1, h=1),
+            MemoLine.of(
+                Ticked(rf"\frac{{x_A + 0}}{{2}} = {bx}", hand=1),
+                Ticked(rf" \Rightarrow x_A = {ax}", engine=1),
+            ),
             _ml(rf"\frac{{y_A + {_par(v.c)}}}{{2}} = {by} \Rightarrow y_A = {ay}", e=1),
             rf"A({ax};{ay})",
         ],
@@ -1658,10 +1730,9 @@ def _perp_tangents_diameter_end(v: _PerpTangentsValues) -> PartText:
     return PartText(
         r"Write down the coordinates of $L$.",
         [
-            _ml(
+            _each_coordinate(
                 rf"M \text{{ is the midpoint of }} PL:\ L = "
-                rf"(2({a}) - {_par(px)};\ 2({b}) - {_par(py)}) = ({lx};{ly})",
-                e=2,
+                rf"(2({a}) - {_par(px)};\ 2({b}) - {_par(py)}) = ({lx};{ly})"
             ),
         ],
     )
@@ -1904,7 +1975,7 @@ def _circle_common_tangent_f(v: _CommonTangentValues) -> PartText:
                 rf"\frac{{{dy} + y_F}}{{2}} = {ey} \Rightarrow y_F = {fy}",
                 h=1,
             ),
-            _ml(rf"F({fx};{fy})", e=2),
+            _each_coordinate(rf"F({fx};{fy})"),
         ],
     )
 
@@ -1915,10 +1986,9 @@ def _circle_common_tangent_tangent(v: _CommonTangentValues) -> PartText:
     return PartText(
         r"Determine the equation of $DF$ in the form $y = mx + c$.",
         [
-            _ml(
-                gradient_memo("DE", v.d, v.e) + r"\quad (E \text{ lies on } DF)",
-                e=1,
-                h=1,
+            MemoLine.of(  # the substitution by hand, the gradient by the engine
+                *_sub_then_value_parts(gradient_memo("DE", v.d, v.e)),
+                r"\quad (E \text{ lies on } DF)",
             ),
             _ml(intercept_memo(m, v.d), h=1),
             _ml(line_memo("DF", m, c), e=1),
@@ -1940,11 +2010,12 @@ def _circle_common_tangent_t(v: _CommonTangentValues) -> PartText:
                 + r"\quad (\text{tangent} \perp \text{radius})",
                 e=1,
             ),
-            _ml(
-                rf"\frac{{0 - {_par(fy)}}}{{t - {_par(fx)}}} = {sympy.latex(m_gf)} "
-                rf"\Rightarrow t = {t}",
-                e=1,
-                h=1,
+            MemoLine.of(
+                Ticked(
+                    rf"\frac{{0 - {_par(fy)}}}{{t - {_par(fx)}}} = {sympy.latex(m_gf)}",
+                    hand=1,
+                ),
+                Ticked(rf" \Rightarrow t = {t}", engine=1),
             ),
         ],
     )
@@ -1956,10 +2027,8 @@ def _circle_common_tangent_large_circle(v: _CommonTangentValues) -> PartText:
     return PartText(
         r"Determine the equation of the larger circle in general form.",
         [
-            _ml(
-                rf"R^2 = GF^2 = ({fx} - {_par(t)})^2 + ({fy} - 0)^2 = {v.large_r_sq}",
-                e=1,
-                h=1,
+            _sub_then_value(
+                rf"R^2 = GF^2 = ({fx} - {_par(t)})^2 + ({fy} - 0)^2 = {v.large_r_sq}"
             ),
             _ml(rf"{_shift_sq('x', t)} + y^2 = {v.large_r_sq}", h=1),
             _ml(rf"{_general_form_tex(circle)} = 0", e=1),
@@ -1996,7 +2065,7 @@ def _circle_common_tangent_translate(v: _CommonTangentValues) -> PartText:
                 rf"|k {_signed(-t)}| = R - r = {sympy.latex(gap)}",
                 h=1,
             ),
-            _ml(ks, e=2),
+            _ticks_at(ks, (_cut(ks, r" \text{ or }"), 1, 0), (len(ks), 1, 0)),
         ],
     )
 
@@ -2085,7 +2154,7 @@ def _rt_gradient(p: dict) -> PartText:
         [
             r"m_{SN} = \frac{y_S - y_N}{x_S - x_N}",
             # the substitution by hand, the gradient by the engine
-            _ml(gradient_memo("SN", p["S"], p["N"]), e=1, h=1),
+            _sub_then_value(gradient_memo("SN", p["S"], p["N"])),
         ],
     )
 
@@ -2154,11 +2223,9 @@ def _rt_area(p: dict) -> PartText:
             r"S\hat{L}N = 90^\circ \Rightarrow SL \perp LN",
             *_ticked(_rt_length("LN", p["L"], p["N"]), (0, 0), (1, 0)),
             # the substitution by hand, the area by the engine
-            _ml(
+            _sub_then_value(
                 rf"\text{{area}} = \tfrac12 \cdot SL \cdot LN = \tfrac12({sl})({ln}) = "
-                rf"{sympy.latex(p['area'])}",
-                e=1,
-                h=1,
+                rf"{sympy.latex(p['area'])}"
             ),
         ],
     )
@@ -2174,7 +2241,7 @@ def _rt_centre(p: dict) -> PartText:
                 r"\quad(\text{converse } \angle \text{ in semicircle})",
                 h=1,
             ),
-            _ml(midpoint_memo("P", p["S"], p["N"]), e=2),
+            _each_coordinate(midpoint_memo("P", p["S"], p["N"])),
         ],
     )
 
@@ -2268,7 +2335,7 @@ def _pfa_gradient(p: dict) -> PartText:
         [
             r"m_{QR} = \frac{y_Q - y_R}{x_Q - x_R}",
             # the substitution by hand, the gradient by the engine
-            _ml(gradient_memo("QR", p["Q"], p["R"]), e=1, h=1),
+            _sub_then_value(gradient_memo("QR", p["Q"], p["R"])),
         ],
     )
 
@@ -2301,10 +2368,9 @@ def _pfa_fourth(p: dict) -> PartText:
             r"PS \parallel QR \text{ and } PS = QR\text{: } P \to S \text{ is the "
             r"same shift as } Q \to R",
             rf"Q \to R:\ (x;y) \to (x {_signed(dx)};\ y {_signed(dy)})",
-            _ml(
+            _each_coordinate(
                 rf"S = ({px} {_signed(dx)};\ {py} {_signed(dy)}) = "
-                rf"({p['S_x']};\ {p['S_y']})",
-                e=2,
+                rf"({p['S_x']};\ {p['S_y']})"
             ),
         ],
     )
@@ -2339,11 +2405,9 @@ def _pfa_area(p: dict) -> PartText:
             r"PT \perp QR\text{: } PT \text{ is the height on the base } QR",
             *_ticked(_rt_length("PT", p["P"], p["T"]), (0, 0), (1, 0)),
             # the substitution by hand, the area by the engine
-            _ml(
+            _sub_then_value(
                 rf"\text{{area}} = QR \cdot PT = ({qr})({pt}) = "
-                rf"{sympy.latex(p['area'])}\text{{ units}}^2",
-                e=1,
-                h=1,
+                rf"{sympy.latex(p['area'])}\text{{ units}}^2"
             ),
         ],
     )
@@ -2450,10 +2514,11 @@ def _cta_q(p: dict) -> PartText:
         [
             r"M\hat{D}A = 90^\circ\quad(MC \parallel y\text{-axis})",
             # AM and MD a mark each, the substitution, then the standard form
-            _ml(
-                rf"AM = ME = q {_signed(-e)}\quad(\text{{radii}});\quad MD = q;\quad "
-                rf"{_cta_ad(k)}",
-                h=2,
+            MemoLine.of(
+                Ticked(rf"AM = ME = q {_signed(-e)}\quad(\text{{radii}})", hand=1),
+                r";\quad ",
+                Ticked("MD = q", hand=1),
+                rf";\quad {_cta_ad(k)}",
             ),
             _ml(
                 rf"(q {_signed(-e)})^2 = (q {_signed(-k)})^2 + q^2"
@@ -2510,7 +2575,11 @@ def _cta_intercepts(p: dict) -> PartText:
             rf"(x {_signed(-pp)})^2 = {a * a}\ \Rightarrow\ x {_signed(-pp)} = "
             rf"\pm {a}",
             rf"x = {p['A_x']} \text{{ or }} x = {p['B_x']}",
-            _ml(rf"A({p['A_x']};\ 0),\quad B({p['B_x']};\ 0)", e=2),
+            MemoLine.of(  # a tick per point
+                Ticked(rf"A({p['A_x']};\ 0)", engine=1),
+                r",\quad ",
+                Ticked(rf"B({p['B_x']};\ 0)", engine=1),
+            ),
         ],
     )
 

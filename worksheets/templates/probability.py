@@ -47,7 +47,7 @@ from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
 from render.geometry import GeometryFigure, Point, Segment, render_figure
 from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
-from worksheets.cards import MemoLine, ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -289,7 +289,11 @@ def template_tree_total_backwards(params: dict, detail: str = "full") -> Problem
         rf"\text{{Let }} P(\text{{{ev}}} \mid \text{{{c['no']}}}) = x"
         rf"\text{{, so }} P(\text{{{ev}}} \mid \text{{{c['yes']}}}) = {t}x",
         # both branch products and their total: a mark each, by hand
-        MemoLine(rf"{tex(r)}({t}x) + {tex(1 - r)}x = {tex(q)}", hand=3),
+        MemoLine.of(
+            Ticked(rf"{tex(r)}({t}x)", hand=1),
+            Ticked(rf" + {tex(1 - r)}x", hand=1),
+            Ticked(rf" = {tex(q)}", hand=1),
+        ),
         rf"{tex(r * t)}x + {tex(1 - r)}x = {tex(q)}",
         rf"{tex(coef)}x = {tex(q)} \quad\Rightarrow\quad x = {tex(x)}",
     ]
@@ -562,11 +566,14 @@ def _digit_count_complement(v: _DigitCountValues) -> PartText:
                 hand=1,
             ),
             # the complement's numerator by hand, the probability by the engine
-            MemoLine(
-                rf"P(\text{{not}}) = \frac{{{v.total} - {v.count}}}{{{v.total}}} = "
-                rf"{sympy.latex(v.prob)} \approx {_numtex(round(float(v.prob), 2))}",
+            MemoLine.of(
+                Ticked(
+                    rf"P(\text{{not}}) = \frac{{{v.total} - {v.count}}}{{{v.total}}}",
+                    hand=1,
+                ),
+                rf" = {sympy.latex(v.prob)} \approx "
+                rf"{_numtex(round(float(v.prob), 2))}",
                 engine=1,
-                hand=1,
             ),
         ],
     )
@@ -1026,16 +1033,16 @@ def _order_at_least(p: dict) -> PartText:
             sum_line,
             rf"\text{{the other }} {rest} \text{{ finish in }} {rest}! "
             r"\text{ ways}",
-            MemoLine(
-                rf"n(E) = {pos} \times {rest}! = {_grouped(p['event'])}", engine=2
+            MemoLine.of(  # the memo's ✓✓ sit on the product
+                Ticked(rf"n(E) = {pos} \times {rest}!", engine=2),
+                rf" = {_grouped(p['event'])}",
             ),
             # the n! below by hand (the memo ticks the denominator), the answer by
             # the engine
-            MemoLine(
-                rf"P(E) = \dfrac{{{pos} \times {rest}!}}{{{n}!}} = "
-                rf"{_dfrac(p['p_at_least'])}",
+            MemoLine.of(
+                Ticked(rf"P(E) = \dfrac{{{pos} \times {rest}!}}{{{n}!}}", hand=1),
+                rf" = {_dfrac(p['p_at_least'])}",
                 engine=1,
-                hand=1,
             ),
         ],
     )
@@ -1203,10 +1210,11 @@ def _conditional_tree_total(p: dict) -> PartText:
             rf"P(\text{{{out}}}) = P(\text{{{a}; {out}}}) + "
             rf"P(\text{{{a_not}; {out}}})",
             # a path product each, by hand
-            MemoLine(
-                rf"= {_dec(p['p'])} \times {_dec(q1)} + {_dec(p['p_not'])} \times "
-                rf"{_dec(q2)}",
-                hand=2,
+            MemoLine.of(
+                "= ",
+                Ticked(rf"{_dec(p['p'])} \times {_dec(q1)}", hand=1),
+                " + ",
+                Ticked(rf"{_dec(p['p_not'])} \times {_dec(q2)}", hand=1),
             ),
             MemoLine(
                 rf"= {_dec(p['via_first'])} + {_dec(p['via_other'])} "
@@ -1345,11 +1353,14 @@ def _vt_independence(p: dict) -> PartText:
         "support your answer.",
         [
             # the set-up by hand, the product by the engine
-            MemoLine(
-                rf"P({X}) \times P({Y}) = \dfrac{{{p['n_' + x]}}}{{{n}}} \times "
-                rf"\dfrac{{{p['n_' + y]}}}{{{n}}} = {_dfrac(p['product'])}",
+            MemoLine.of(
+                Ticked(
+                    rf"P({X}) \times P({Y}) = \dfrac{{{p['n_' + x]}}}{{{n}}} \times "
+                    rf"\dfrac{{{p['n_' + y]}}}{{{n}}}",
+                    hand=1,
+                ),
+                rf" = {_dfrac(p['product'])}",
                 engine=1,
-                hand=1,
             ),
             MemoLine(
                 rf"P({X} \text{{ and }} {Y}) = \dfrac{{{p[p['pair'] + '_only']} + "
@@ -1418,10 +1429,10 @@ def _cc_free(p: dict) -> PartText:
     return PartText(
         "How many codes are possible if letters and digits may be repeated?",
         [
-            MemoLine(
-                rf"26 \times 10 \times 26 \times 10 = {_cc_int(p['n_free'])}",
+            MemoLine.of(
+                Ticked(r"26 \times 10 \times 26 \times 10", hand=1),
+                rf" = {_cc_int(p['n_free'])}",
                 engine=1,
-                hand=1,
             )
         ],
     )
@@ -1562,10 +1573,12 @@ def _tw_show(p: dict) -> PartText:
         [
             MemoLine(rf"{event} = P(\text{{{row}}}) \times P(\text{{{col}}})", hand=1),
             # the joint and the row's probability, a mark each
-            MemoLine(
-                rf"f = {m1} + {p['m2']} = {f}, \quad \dfrac{{{m1}}}{{{n}}} = "
-                rf"\dfrac{{{f}}}{{{n}}} \times \dfrac{{e}}{{{n}}}",
-                engine=2,
+            MemoLine.of(
+                rf"f = {m1} + {p['m2']} = {f}, \quad ",
+                Ticked(rf"\dfrac{{{m1}}}{{{n}}}", engine=1),
+                " = ",
+                Ticked(rf"\dfrac{{{f}}}{{{n}}}", engine=1),
+                rf" \times \dfrac{{e}}{{{n}}}",
             ),
             rf"e = \dfrac{{{m1} \times {n}}}{{{f}}} = {p['col1']}",
         ],

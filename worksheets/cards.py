@@ -12,6 +12,20 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 
+class TickAnchorError(ValueError):
+    """A memo line's term ticks (``at``) don't fit the line: an offset off the
+    text or out of order, an empty anchor, or more ticks placed than it carries."""
+
+
+@dataclass(frozen=True)
+class Ticked:
+    """A part of a ``MemoLine.of`` line that earns ticks, shown straight after it."""
+
+    text: str
+    engine: int = 0
+    hand: int = 0
+
+
 class MemoLine(str):
     """A memo line that earns marks: its LaTeX body, plus the ticks it carries.
 
@@ -28,25 +42,80 @@ class MemoLine(str):
 
     ``key`` names a method line whose hand ticks a paper may set differently (a
     slot's ``hand_ticks``): where one paper pays for the factorising and another
-    doesn't."""
+    doesn't.
+
+    ``at`` places some of the ticks on the terms that earn them: ``(offset,
+    engine, hand)``, the ticks shown at that offset in the text. Ticks not
+    placed there show at the end of the line. Build such lines with ``of``."""
 
     engine: int
     hand: int
     key: str | None
 
+    at: tuple[tuple[int, int, int], ...]
+
     def __new__(
-        cls, text: str, *, engine: int = 0, hand: int = 0, key: str | None = None
+        cls,
+        text: str,
+        *,
+        engine: int = 0,
+        hand: int = 0,
+        key: str | None = None,
+        at: tuple[tuple[int, int, int], ...] = (),
     ) -> MemoLine:
         if engine < 0 or hand < 0:
             raise ValueError(f"negative ticks on memo line {text!r}")
+        at = tuple(at)
+        offsets = [o for o, _, _ in at]
+        if offsets != sorted(offsets) or any(not 0 <= o <= len(text) for o in offsets):
+            raise TickAnchorError(f"anchors {offsets} out of order or off {text!r}")
+        if any(e < 0 or h < 0 or not e + h for _, e, h in at):
+            raise TickAnchorError(f"an anchor on {text!r} carries no ticks: {at}")
+        if sum(e for _, e, _ in at) > engine or sum(h for _, _, h in at) > hand:
+            raise TickAnchorError(
+                f"anchors {at} place more ticks than {text!r} carries "
+                f"(engine {engine}, hand {hand})"
+            )
         line = super().__new__(cls, text)
         line.engine = engine
         line.hand = hand
         line.key = key
+        line.at = at
         return line
 
+    @classmethod
+    def of(
+        cls,
+        *parts: str | Ticked,
+        engine: int = 0,
+        hand: int = 0,
+        key: str | None = None,
+    ) -> MemoLine:
+        """A line built from parts: its text is the parts joined, and each
+        ``Ticked`` part's ticks sit straight after it (the term that earns them).
+        ``engine``/``hand`` add ticks with no term of their own, shown at the end."""
+        text, at = "", []
+        for part in parts:
+            if isinstance(part, Ticked):
+                text += part.text
+                at.append((len(text), part.engine, part.hand))
+            else:
+                text += part
+        return cls(
+            text,
+            engine=engine + sum(e for _, e, _ in at),
+            hand=hand + sum(h for _, _, h in at),
+            key=key,
+            at=tuple(at),
+        )
+
     def __getnewargs_ex__(self):  # pickle (xdist, multiprocessing) keeps the ticks
-        return (str(self),), {"engine": self.engine, "hand": self.hand, "key": self.key}
+        return (str(self),), {
+            "engine": self.engine,
+            "hand": self.hand,
+            "key": self.key,
+            "at": self.at,
+        }
 
     @property
     def ticks(self) -> int:

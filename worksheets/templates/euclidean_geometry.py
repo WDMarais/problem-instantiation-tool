@@ -84,7 +84,7 @@ from render.geometry import (
     tangent_point,
 )
 from render.geometry import Circle as EuclidCircle
-from worksheets.cards import MemoLine, ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
@@ -462,10 +462,12 @@ def _same_segment_x(v: _SameSegmentValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $x = {a}\hat{{{dd}}}{b}$.",
         [
-            MemoLine(
-                rf"x = {a}\hat{{{dd}}}{b} = {a}\hat{{{cc}}}{b} = {v.c}^\circ"
-                rf"\quad(\angle\text{{s in the same segment}})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"x = {a}\hat{{{dd}}}{b} = {a}\hat{{{cc}}}{b} = {v.c}^\circ",
+                    engine=1,
+                ),
+                Ticked(r"\quad(\angle\text{s in the same segment})", engine=1),
             ),
         ],
     )
@@ -476,11 +478,15 @@ def _same_segment_central(v: _SameSegmentValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
         [
-            MemoLine(
-                rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
-                rf"= 2 \times {v.c}^\circ = {v.central}^\circ"
-                rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
+                    rf"= 2 \times {v.c}^\circ = {v.central}^\circ",
+                    engine=1,
+                ),
+                Ticked(
+                    r"\quad(\angle\text{ centre} = 2 \angle\text{ circ.})", engine=1
+                ),
             ),
         ],
     )
@@ -607,10 +613,12 @@ def _tangent_chord_x(v: _TangentChordValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $x = {a}\hat{{{cc}}}{b}$.",
         [
-            MemoLine(
-                rf"x = {a}\hat{{{cc}}}{b} = {m}\hat{{{a}}}{b} = {v.t}^\circ"
-                rf"\quad(\text{{tan-chord angle}})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"x = {a}\hat{{{cc}}}{b} = {m}\hat{{{a}}}{b} = {v.t}^\circ",
+                    engine=1,
+                ),
+                Ticked(r"\quad(\text{tan-chord angle})", engine=1),
             ),
         ],
     )
@@ -621,11 +629,15 @@ def _tangent_chord_central(v: _TangentChordValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $y = {a}\hat{{{o}}}{b}$.",
         [
-            MemoLine(
-                rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
-                rf"= 2 \times {v.t}^\circ = {v.central}^\circ"
-                rf"\quad(\angle\text{{ centre}} = 2 \angle\text{{ circ.}})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"y = {a}\hat{{{o}}}{b} = 2 \times {a}\hat{{{cc}}}{b} "
+                    rf"= 2 \times {v.t}^\circ = {v.central}^\circ",
+                    engine=1,
+                ),
+                Ticked(
+                    r"\quad(\angle\text{ centre} = 2 \angle\text{ circ.})", engine=1
+                ),
             ),
         ],
     )
@@ -766,11 +778,13 @@ def _cyclic_quad_opposite(v: _CyclicQuadValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $x = {bb}\hat{{{cc}}}{dd}$.",
         [
-            MemoLine(
-                rf"x = {bb}\hat{{{cc}}}{dd} = 180^\circ - {dd}\hat{{{aa}}}{bb} "
-                rf"= 180^\circ - {v.a}^\circ = {v.opp}^\circ"
-                rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad}})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"x = {bb}\hat{{{cc}}}{dd} = 180^\circ - {dd}\hat{{{aa}}}{bb} "
+                    rf"= 180^\circ - {v.a}^\circ = {v.opp}^\circ",
+                    engine=1,
+                ),
+                Ticked(r"\quad(\text{opp }\angle\text{s of cyclic quad})", engine=1),
             ),
         ],
     )
@@ -781,10 +795,12 @@ def _cyclic_quad_exterior(v: _CyclicQuadValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $y = {dd}\hat{{{cc}}}{ee}$.",
         [
-            MemoLine(
-                rf"y = {dd}\hat{{{cc}}}{ee} = {dd}\hat{{{aa}}}{bb} = {v.a}^\circ"
-                rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"y = {dd}\hat{{{cc}}}{ee} = {dd}\hat{{{aa}}}{bb} = {v.a}^\circ",
+                    engine=1,
+                ),
+                Ticked(r"\quad(\text{ext }\angle\text{ of cyclic quad})", engine=1),
             ),
         ],
     )
@@ -945,11 +961,16 @@ def _equal_chords_opposite(v: _EqualChordsValues) -> PartText:
     return PartText(
         rf"Calculate, giving a reason, the size of $\hat{{{v.ee}}}_2$.",
         [
-            MemoLine(
-                rf"\hat{{{v.ee}}}_2 = 180^\circ - \hat{{{v.cc}}} = "
-                rf"180^\circ - {v.c}^\circ = {v.e2}^\circ"
-                rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad }}{quad})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each (one 2-mark verifier step)
+                Ticked(
+                    rf"\hat{{{v.ee}}}_2 = 180^\circ - \hat{{{v.cc}}} = "
+                    rf"180^\circ - {v.c}^\circ = {v.e2}^\circ",
+                    engine=1,
+                ),
+                Ticked(
+                    rf"\quad(\text{{opp }}\angle\text{{s of cyclic quad }}{quad})",
+                    engine=1,
+                ),
             ),
         ],
     )
@@ -960,10 +981,9 @@ def _equal_chords_equal_chords(v: _EqualChordsValues) -> PartText:
         rf"Given that ${v.ee}{v.dd} = {v.dd}{v.cc}$, write down, with a reason, the "
         rf"size of $\hat{{{v.bb}}}_3$.",
         [
-            MemoLine(
-                rf"\hat{{{v.bb}}}_3 = \hat{{{v.bb}}}_2 = {v.b}^\circ"
-                r"\quad(\text{equal chords; equal }\angle\text{s})",
-                engine=2,
+            MemoLine.of(
+                Ticked(rf"\hat{{{v.bb}}}_3 = \hat{{{v.bb}}}_2 = {v.b}^\circ", engine=1),
+                Ticked(r"\quad(\text{equal chords; equal }\angle\text{s})", engine=1),
             ),
         ],
     )
@@ -979,10 +999,12 @@ def _equal_chords_exterior(v: _EqualChordsValues) -> PartText:
             rf"\quad(\angle\text{{s of }}\triangle {tri})",
             hand=1,
         ),
-        MemoLine(
-            rf"\hat{{{v.aa}}}_2 = \hat{{{v.dd}}}_1 = {v.d1}^\circ"
-            rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad }}{quad})",
-            engine=2,
+        MemoLine.of(
+            Ticked(rf"\hat{{{v.aa}}}_2 = \hat{{{v.dd}}}_1 = {v.d1}^\circ", engine=1),
+            Ticked(
+                rf"\quad(\text{{ext }}\angle\text{{ of cyclic quad }}{quad})",
+                engine=1,
+            ),
         ),
     ]
     # a well-posed coincidence the student may doubt: c = 2b or 2c = 180 + b
@@ -1195,10 +1217,9 @@ def _semicircle_perp_chord_semicircle(v: _PerpChordValues) -> PartText:
     tri = f"{v.a}{v.b}{v.d}"
     # the step's reason here, the statement by hand (S and R, as the paper ticks
     # this line); its value is the asked angle below
-    right = MemoLine(
-        rf"{v.d}\hat{{{v.a}}}{v.b} = 90^\circ\quad(\angle\text{{ in semi-circle}})",
-        engine=1,
-        hand=1,
+    right = MemoLine.of(
+        Ticked(rf"{v.d}\hat{{{v.a}}}{v.b} = 90^\circ", hand=1),
+        Ticked(r"\quad(\angle\text{ in semi-circle})", engine=1),
     )
     asked = _hat(v.d) if v.mode == "b1" else _hat(v.b, "1")
     return PartText(
@@ -1224,11 +1245,9 @@ def _semicircle_perp_chord_same_segment(v: _PerpChordValues) -> PartText:
     return PartText(
         _in_terms(v, _hat(v.b, "2")),
         [
-            MemoLine(
-                rf"{s12} = {_hat(v.d)} = {segment}"
-                r"\quad(\angle\text{s in the same segment})",
-                engine=1,
-                hand=1,
+            MemoLine.of(  # S by hand, R by the engine (its value is the last line)
+                Ticked(rf"{s12} = {_hat(v.d)} = {segment}", hand=1),
+                Ticked(r"\quad(\angle\text{s in the same segment})", engine=1),
             ),
             rf"{v.b}\hat{{{v.k}}}{v.s} = 90^\circ\quad({v.a}{v.s} \perp {v.b}{v.d})",
             MemoLine(
@@ -1269,10 +1288,13 @@ def _semicircle_perp_chord_cyclic(v: _PerpChordValues) -> PartText:
         rf"It is further given that ${v.b}{v.r} = {v.r}{v.s}$. Prove that ${quad}$ "
         "is a cyclic quadrilateral.",
         [
-            MemoLine(
-                rf"{_hat(v.r, '2')} = 90^\circ\quad(\text{{line from centre to midpt "
-                rf"of chord; }}{v.b}{v.r} = {v.r}{v.s})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{_hat(v.r, '2')} = 90^\circ", hand=1),
+                Ticked(
+                    rf"\quad(\text{{line from centre to midpt "
+                    rf"of chord; }}{v.b}{v.r} = {v.r}{v.s})",
+                    hand=1,
+                ),
             ),
             rf"{_hat(v.k, '3')} = 90^\circ\quad({v.a}{v.s} \perp {v.b}{v.d})",
             rf"{_hat(v.r, '2')} + {_hat(v.k, '3')} = 180^\circ",
@@ -1490,10 +1512,14 @@ def _touching_length(v: _TouchingValues) -> PartText:
                 r"\angle\text{s equal})",
                 hand=1,
             ),
-            MemoLine(
-                rf"{_frac(f'{a}{d}', f'{d}{b}')} = {_frac(f'{a}{e}', f'{e}{c}')}"
-                rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"{_frac(f'{a}{d}', f'{d}{b}')} = {_frac(f'{a}{e}', f'{e}{c}')}",
+                    hand=1,
+                ),
+                Ticked(
+                    rf"\quad(\text{{prop theorem; }}{d}{e} \parallel {b}{c})", hand=1
+                ),
             ),
             rf"{_lowest(v.m, v.n - v.m)} = {sub}",
             MemoLine(
@@ -1519,9 +1545,9 @@ def _touching_ratio(v: _TouchingValues) -> PartText:
                 rf"{d}{e} \parallel {b}{c})",
                 hand=1,
             ),
-            MemoLine(
-                rf"\hat{{{c}}}_2 = \hat{{{b}}}\quad(\text{{tan-chord theorem}})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"\hat{{{c}}}_2 = \hat{{{b}}}", hand=1),
+                Ticked(r"\quad(\text{tan-chord theorem})", hand=1),
             ),
             rf"\therefore \hat{{{h}}}_1 = \hat{{{a}}}_2"
             r"\quad(\angle\text{s of }\triangle)",
@@ -1746,9 +1772,10 @@ def _tangent_four_angles(v: _TangentCirclesValues) -> PartText:
         # the paper's S and R on each tan-chord line, one on the vertically opposite
         # line, and one on the last (its reason is the same theorem again)
         [
-            MemoLine(
-                rf"{new} = {known} = {x}{why}",
-                hand=1 if why == vert or i == len(chains) - 1 else 2,
+            MemoLine(rf"{new} = {known} = {x}{why}", hand=1)
+            if why == vert or i == len(chains) - 1
+            else MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{new} = {known} = {x}", hand=1), Ticked(why, hand=1)
             )
             for i, (new, known, why) in enumerate(chains)
         ],
@@ -1772,10 +1799,15 @@ def _tangent_product(v: _TangentCirclesValues) -> PartText:
     ]
     if v.product_form == "product":
         claim = rf"{a}{g} \cdot {a}{d} = {a}{c} \cdot {a}{f}"
-        steps += [MemoLine(ratio + why, hand=2), rf"\therefore {claim}"]
+        steps += [  # S then R, a tick each
+            MemoLine.of(Ticked(ratio, hand=1), Ticked(why, hand=1)),
+            rf"\therefore {claim}",
+        ]
     else:
         claim = ratio
-        steps.append(MemoLine(rf"\therefore {ratio}{why}", hand=2))
+        steps.append(  # S then R, a tick each
+            MemoLine.of(Ticked(rf"\therefore {ratio}", hand=1), Ticked(why, hand=1))
+        )
     return PartText(f"Prove that ${claim}$.", steps)
 
 
@@ -2171,19 +2203,24 @@ def _diameter_chord_proportion_ratio(v: _DiameterChordValues) -> PartText:
     return PartText(
         rf"Prove that $O{rr} : {ww}{ss} = 1 : 2$, giving reasons.",
         [
-            MemoLine(
-                rf"{pp}{rr} = {rr}{ss}\quad(\text{{line from centre}} \perp "
-                r"\text{chord})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{pp}{rr} = {rr}{ss}", hand=1),
+                Ticked(r"\quad(\text{line from centre} \perp \text{chord})", hand=1),
             ),
             MemoLine(
                 rf"{pp}O = O{ww}\quad(\text{{radii}})",
                 hand=1,
             ),
-            MemoLine(
-                rf"O{rr} \parallel {ww}{ss}\ \text{{and}}\ O{rr} = \tfrac{{1}}{{2}}"
-                rf"{ww}{ss}\quad(\text{{midpoint theorem in }}\triangle {pp}{ww}{ss})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"O{rr} \parallel {ww}{ss}\ \text{{and}}\ O{rr} = \tfrac{{1}}{{2}}"
+                    rf"{ww}{ss}",
+                    hand=1,
+                ),
+                Ticked(
+                    rf"\quad(\text{{midpoint theorem in }}\triangle {pp}{ww}{ss})",
+                    hand=1,
+                ),
             ),
             rf"O{rr} : {ww}{ss} = 1 : 2",
         ],
@@ -2324,17 +2361,21 @@ def template_centre_cyclic_quad_in_x(params: dict, **_) -> ProblemCard:
         ),
         display_math="",
         worked_steps=[
-            MemoLine(
-                rf"{hat_a} = \tfrac{{1}}{{2}}\hat{{O}}_1 = "
-                rf"\tfrac{{1}}{{2}}({centre}) = {at_a}"
-                r"\quad(\angle\text{ at centre} = 2 \times \angle"
-                r"\text{ at circumference})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"{hat_a} = \tfrac{{1}}{{2}}\hat{{O}}_1 = "
+                    rf"\tfrac{{1}}{{2}}({centre}) = {at_a}",
+                    hand=1,
+                ),
+                Ticked(
+                    r"\quad(\angle\text{ at centre} = 2 \times \angle"
+                    r"\text{ at circumference})",
+                    hand=1,
+                ),
             ),
-            MemoLine(
-                rf"{hat_a} + {hat_c} = 180^\circ\quad(\text{{opp }}\angle\text{{s of "
-                r"cyclic quad})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{hat_a} + {hat_c} = 180^\circ", hand=1),
+                Ticked(r"\quad(\text{opp }\angle\text{s of cyclic quad})", hand=1),
             ),
             rf"({at_a}) + ({at_c}) = 180^\circ",
             rf"{_linear_deg(k, 0, v)} = {rhs}^\circ",
@@ -2443,10 +2484,13 @@ def _chord_through_small_circle_right(v: _ChordSmallValues) -> PartText:
     return PartText(
         f"Write down the size of ${angle}$, with a reason.",
         [
-            MemoLine(
-                rf"{angle} = 90^\circ\quad(\angle\text{{ in semi-circle; }}{v.o}{v.b}"
-                r"\text{ a diameter})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{angle} = 90^\circ", engine=1),
+                Ticked(
+                    rf"\quad(\angle\text{{ in semi-circle; }}{v.o}{v.b}"
+                    r"\text{ a diameter})",
+                    engine=1,
+                ),
             ),
         ],
     )
@@ -2493,10 +2537,12 @@ def _chord_through_small_circle_length(v: _ChordSmallValues) -> PartText:
         rf"with reasons, the length of ${asked}$.",
         [
             *steps,
-            MemoLine(
-                rf"{mb} = \tfrac{{1}}{{2}}{ab} = {mb_val}"
-                r"\quad(\text{line from centre }\perp\text{ chord bisects chord})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{mb} = \tfrac{{1}}{{2}}{ab} = {mb_val}", hand=1),
+                Ticked(
+                    r"\quad(\text{line from centre }\perp\text{ chord bisects chord})",
+                    hand=1,
+                ),
             ),
             *last,
         ],
@@ -2639,10 +2685,13 @@ def _parallelogram_produced_side_prop(v: _ParallelogramProducedValues) -> PartTe
     return PartText(
         rf"Calculate, with reasons, the length of ${asked}$.",
         [
-            MemoLine(
-                rf"\frac{{{asked}}}{{{e}{b}}} = \frac{{{top}}}{{{a}{e}}}\quad"
-                rf"(\text{{prop theorem; }}{d}{f} \parallel {a}{b})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"\frac{{{asked}}}{{{e}{b}}} = \frac{{{top}}}{{{a}{e}}}", hand=1
+                ),
+                Ticked(
+                    rf"\quad(\text{{prop theorem; }}{d}{f} \parallel {a}{b})", hand=1
+                ),
             ),
             _pps_in_p(v),
             rf"\frac{{{asked}}}{{{v.eb}}} = \frac{{{num}p}}{{{k}p}}",
@@ -2848,9 +2897,9 @@ def _isosceles_tangents_equal(v: _IsoscelesTangentsValues) -> PartText:
     return PartText(
         rf"Prove that ${s2} = {s3}$.",
         [
-            MemoLine(
-                rf"{s2} = {pqr}\quad(\text{{ext }}\angle\text{{ of cyclic quad}})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{s2} = {pqr}", hand=1),
+                Ticked(r"\quad(\text{ext }\angle\text{ of cyclic quad})", hand=1),
             ),
             MemoLine(
                 rf"{r3} = {pqr}"
@@ -2858,9 +2907,9 @@ def _isosceles_tangents_equal(v: _IsoscelesTangentsValues) -> PartText:
                 hand=1,
             ),
             rf"\therefore {s2} = {r3}",
-            MemoLine(
-                rf"{s3} = {r3}\quad(\angle\text{{s in the same segment}})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{s3} = {r3}", hand=1),
+                Ticked(r"\quad(\angle\text{s in the same segment})", hand=1),
             ),
             rf"\therefore {s2} = {s3}",
         ],
@@ -2875,9 +2924,9 @@ def _isosceles_tangents_cyclic(v: _IsoscelesTangentsValues) -> PartText:
     return PartText(
         rf"Prove that ${s}{m}{r}{c}$ is a cyclic quadrilateral.",
         [
-            MemoLine(
-                rf"{r12} = {pqr}\quad(\text{{tan-chord theorem}})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{r12} = {pqr}", hand=1),
+                Ticked(r"\quad(\text{tan-chord theorem})", hand=1),
             ),
             MemoLine(
                 rf"{s3} = {pqr}\quad(\text{{proved in the first part}})",
@@ -2901,10 +2950,12 @@ def _isosceles_tangents_tangent(v: _IsoscelesTangentsValues) -> PartText:
         rf"Prove that ${r}{p}$ is a tangent at ${p}$ to the circle through ${p}$, "
         rf"${s}$ and ${a}$.",
         [
-            MemoLine(
-                rf"{s2} = {r2} + {p2}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
-                rf"{p}{s}{r})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{s2} = {r2} + {p2}", hand=1),
+                Ticked(
+                    rf"\quad(\text{{ext }}\angle\text{{ of }}\triangle {p}{s}{r})",
+                    hand=1,
+                ),
             ),
             MemoLine(
                 rf"{s3} = {p1} + {a1}\quad(\text{{ext }}\angle\text{{ of }}\triangle "
@@ -2913,9 +2964,9 @@ def _isosceles_tangents_tangent(v: _IsoscelesTangentsValues) -> PartText:
             ),
             rf"{s2} = {s3}\quad(\text{{proved in the first part}})",
             rf"\therefore {r2} + {p2} = {p1} + {a1}",
-            MemoLine(
-                rf"{p1} = {r2}\quad(\text{{tan-chord theorem}})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{p1} = {r2}", hand=1),
+                Ticked(r"\quad(\text{tan-chord theorem})", hand=1),
             ),
             rf"\therefore {p2} = {a1}",
             MemoLine(
@@ -3055,12 +3106,17 @@ def _diameter_tangent_angles_central(v: _DiameterTangentValues) -> PartText:
     return PartText(
         rf"Calculate, with a reason, the size of ${_hat(o, '2')}$.",
         [
-            MemoLine(
-                rf"{_hat(o, '2')} = 2\hat{{{p}}} = 2 \times {v.theta}^\circ "
-                rf"= {v.central}^\circ"
-                r"\quad(\angle\text{ at centre} = 2 \times \angle\text{ at "
-                r"circumference})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"{_hat(o, '2')} = 2\hat{{{p}}} = 2 \times {v.theta}^\circ "
+                    rf"= {v.central}^\circ",
+                    engine=1,
+                ),
+                Ticked(
+                    r"\quad(\angle\text{ at centre} = 2 \times \angle\text{ at "
+                    r"circumference})",
+                    engine=1,
+                ),
             ),
             rf"\text{{or: }} {o}\hat{{{lp}}}{p} = \hat{{{p}}} = {v.theta}^\circ"
             rf"\ (\angle\text{{s opp equal radii}}),\ "
@@ -3075,11 +3131,9 @@ def _diameter_tangent_angles_tangent(v: _DiameterTangentValues) -> PartText:
     return PartText(
         rf"Calculate, with reasons, the size of $\hat{{{m}}}$.",
         [
-            MemoLine(
-                rf"{p}\hat{{{f}}}{m} = 90^\circ"
-                r"\quad(\text{tan} \perp \text{diameter})",
-                engine=1,
-                hand=1,
+            MemoLine.of(  # S by hand, R by the engine (its value is the next line)
+                Ticked(rf"{p}\hat{{{f}}}{m} = 90^\circ", hand=1),
+                Ticked(r"\quad(\text{tan} \perp \text{diameter})", engine=1),
             ),
             MemoLine(
                 rf"\hat{{{m}}} = 180^\circ - 90^\circ - {v.central}^\circ "
@@ -3233,10 +3287,9 @@ def _cyclic_quad_perpendicular_chord_angle(v: _PerpendicularChordValues) -> Part
                 rf"= {v.angle}^\circ\quad(\angle\text{{s of }}\triangle {q}{vv}{r})",
                 hand=1,
             ),
-            MemoLine(
-                rf"{qts} = \hat{{{r}}} = {v.angle}^\circ"
-                r"\quad(\angle\text{s in the same segment})",
-                engine=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{qts} = \hat{{{r}}} = {v.angle}^\circ", engine=1),
+                Ticked(r"\quad(\angle\text{s in the same segment})", engine=1),
             ),
             rf"\text{{or: }} {_hat(s, '2')} = {_hat(q, '2')} = {v.alpha}^\circ"
             r"\ (\angle\text{s in the same segment}),\ "
@@ -3255,10 +3308,11 @@ def _cyclic_quad_perpendicular_chord_parallel(
     return PartText(
         rf"Prove that ${p}{q} \parallel {s}{r}$.",
         [
-            MemoLine(
-                rf"{spq} = 180^\circ - \hat{{{r}}} = {180 - v.angle}^\circ"
-                r"\quad(\text{opp }\angle\text{s of cyclic quad})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(
+                    rf"{spq} = 180^\circ - \hat{{{r}}} = {180 - v.angle}^\circ", hand=1
+                ),
+                Ticked(r"\quad(\text{opp }\angle\text{s of cyclic quad})", hand=1),
             ),
             rf"{s1} = \hat{{{r}}} = {v.angle}^\circ\quad(\text{{given}})",
             rf"\therefore {spq} + {s1} = 180^\circ",
@@ -3452,10 +3506,9 @@ def _parallel_lines_ratio_area_produced(v: _ParallelLinesValues) -> PartText:
                 rf"(\text{{prop theorem; }}{a}{d} \parallel {e}{f})",
                 engine=1,
             ),
-            MemoLine(
-                rf"= {_frac(bd_x, fd_x)} = {_q_tex(bd / fd)}",
-                engine=1,
-                hand=1,
+            MemoLine.of(  # the substitution by hand, the answer by the engine
+                Ticked(rf"= {_frac(bd_x, fd_x)}", hand=1),
+                Ticked(rf" = {_q_tex(bd / fd)}", engine=1),
             ),
         ],
     )
@@ -3624,10 +3677,11 @@ def _tangent_proportion_length(v: _TangentProportionValues) -> PartText:
     return PartText(
         rf"Prove that ${p}{r} = {claim}$.",
         [
-            MemoLine(
-                rf"{_frac(p + r, p + w)} = {_frac(q + r, q + e)}\quad"
-                rf"(\text{{prop theorem; }}{w}{e} \parallel {p}{q})",
-                hand=2,
+            MemoLine.of(  # S then R, a tick each
+                Ticked(rf"{_frac(p + r, p + w)} = {_frac(q + r, q + e)}", hand=1),
+                Ticked(
+                    rf"\quad(\text{{prop theorem; }}{w}{e} \parallel {p}{q})", hand=1
+                ),
             ),
             rf"\therefore {p}{r} = {claim}",
         ],

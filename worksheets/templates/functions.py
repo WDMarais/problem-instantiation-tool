@@ -55,7 +55,7 @@ from render.exponential import exponential_scene
 from render.hyperbola import hyperbola_scene
 from render.line import line_scene
 from render.parabola import parabola_scene, parabola_vertex_scene
-from worksheets.cards import MemoLine, ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -303,10 +303,11 @@ def _hyperbola_m(v: _HyperbolaValues) -> PartText:
     return PartText(
         "Write down the coordinates of M.",
         [
-            MemoLine(
-                rf"\text{{asymptotes }} x = {mx},\ y = {my}\;\Rightarrow\; "
-                rf"M = ({mx};\ {my})",
-                engine=2,
+            MemoLine.of(  # a tick per coordinate
+                rf"\text{{asymptotes }} x = {mx},\ y = {my}\;\Rightarrow\; M = (",
+                Ticked(f"{mx}", engine=1),
+                r";\ ",
+                Ticked(f"{my})", engine=1),
             )
         ],
     )
@@ -334,11 +335,13 @@ def _hyperbola_t(v: _HyperbolaValues) -> PartText:
         "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
         [
             # the substitution (by hand) and t (graded) on the one line
-            MemoLine(
-                rf"\text{{through }} M({mx};\ {my}):\quad "
-                rf"{my} = {mx} + t \;\Rightarrow\; t = {v.t}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(
+                    rf"\text{{through }} M({mx};\ {my}):\quad {my} = {mx} + t",
+                    hand=1,
+                ),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"t = {v.t}", engine=1),
             )
         ],
     )
@@ -371,10 +374,11 @@ def _hyperbola_a(v: _HyperbolaValues) -> PartText:
                 rf"\left(\dfrac{{{a}}}{{{v.denom}}}\right)^2",
                 hand=1,
             ),
-            MemoLine(
-                rf"u^4 = {a}^2 \;\Rightarrow\; u = {v.sqrt_a},"
-                rf"\quad A = ({v.ax};\ {v.ay})",
-                engine=2,
+            MemoLine.of(  # a tick per coordinate
+                rf"u^4 = {a}^2 \;\Rightarrow\; u = {v.sqrt_a},\quad A = (",
+                Ticked(f"{v.ax}", engine=1),
+                r";\ ",
+                Ticked(f"{v.ay})", engine=1),
             ),
         ],
     )
@@ -676,11 +680,14 @@ def _parabola_f_formula(v: _ParabolaValues) -> PartText:
                 rf"\;\Rightarrow\; f(x) = a(x {_signed(p)})^2 + {q}",
                 hand=1,
             ),
-            MemoLine(
-                rf"\text{{sub }} B({bx};\ {by}):\quad {by} = a({bx} {_signed(p)})^2"
-                rf" + {q} \;\Rightarrow\; a = {a}",
-                engine=1,
-                hand=1,
+            MemoLine.of(  # the substitution by hand, a graded
+                Ticked(
+                    rf"\text{{sub }} B({bx};\ {by}):\quad "
+                    rf"{by} = a({bx} {_signed(p)})^2 + {q}",
+                    hand=1,
+                ),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"a = {a}", engine=1),
             ),
             rf"f(x) = {a}(x {_signed(p)})^2 + {q} = {f_tex}",
         ],
@@ -849,12 +856,17 @@ def _exponential_p_q(v: _ExponentialValues) -> PartText:
         "Calculate the values of $p$ and $q$.",
         [
             # each line: the substitution by hand, the value graded
-            MemoLine(rf"f(0) = 1 + q = {by} \;\Rightarrow\; q = {q}", engine=1, hand=1),
-            MemoLine(
-                rf"f({ax}) = p^{{{ax}}} {_signed(q) if q else ''} = {ay} "
-                rf"\;\Rightarrow\; p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(rf"f(0) = 1 + q = {by}", hand=1),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"q = {q}", engine=1),
+            ),
+            MemoLine.of(
+                Ticked(
+                    rf"f({ax}) = p^{{{ax}}} {_signed(q) if q else ''} = {ay}", hand=1
+                ),
+                rf" \;\Rightarrow\; p^{{{ax}}} = {ay - q} \;\Rightarrow\; ",
+                Ticked(solve_p, engine=1),
             ),
         ],
     )
@@ -1147,10 +1159,12 @@ def _pl_turning_point(v: _ParabolaLineValues) -> PartText:
         "Calculate the coordinates of D.",
         [
             # the formula by hand, x graded (the DBE memo ticks this line twice)
-            MemoLine(
-                rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2({v.a})}} = {v.dx}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(
+                    rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2({v.a})}}", hand=1
+                ),
+                " = ",
+                Ticked(f"{v.dx}", engine=1),
             ),
             MemoLine(rf"f({v.dx}) = {f_at} = {v.dy}", engine=1),
             rf"D = ({v.dx};\ {v.dy})",
@@ -1236,8 +1250,10 @@ def _pl_tangent_point(v: _ParabolaLineValues) -> PartText:
         "is parallel to $g$.",
         [
             MemoLine(rf"f'(x) = {_desc(sympy.diff(v.f, x))}", hand=1),
-            MemoLine(
-                rf"f'(x) = m_g = {v.m} \;\Rightarrow\; x = {v.tx}", engine=1, hand=1
+            MemoLine.of(
+                Ticked(rf"f'(x) = m_g = {v.m}", hand=1),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"x = {v.tx}", engine=1),
             ),
             MemoLine(
                 rf"f({v.tx}) = {v.ty} \;\Rightarrow\; ({v.tx};\ {v.ty})", engine=1
@@ -1515,10 +1531,14 @@ def _hl_k_area(v: _HyperbolaLineValues) -> PartText:
         rf"area is {v.area} square units.",
         [
             # the base and the height, a mark each
-            MemoLine(
-                rf"AD = \lvert k {_signed(-v.xa)} \rvert,\quad \text{{height}} = "
-                rf"\lvert g(k) \rvert = {m_abs}\lvert k {_signed(-v.xa)} \rvert",
-                hand=2,
+            MemoLine.of(
+                Ticked(rf"AD = \lvert k {_signed(-v.xa)} \rvert", hand=1),
+                r",\quad ",
+                Ticked(
+                    rf"\text{{height}} = \lvert g(k) \rvert = "
+                    rf"{m_abs}\lvert k {_signed(-v.xa)} \rvert",
+                    hand=1,
+                ),
             ),
             MemoLine(rf"\tfrac{{1}}{{2}}{times}{base}^2 = {v.area}", hand=1),
             rf"{base}^2 = {v.d * v.d} \;\Rightarrow\; k {_signed(-v.xa)} = \pm {v.d}",
@@ -1632,7 +1652,11 @@ def _meetings_equation(p: dict) -> PartText:
             rf"{'' if k == 1 else _par(k)}({x_f} + c) = {_c_term(-h)}",
             rf"{k * x_f} {'+' if k > 0 else '-'} {_c_term(abs(k))} = {_c_term(-h)}",
             rf"{_c_term(x_f)} = {-k * x_f} \;\Rightarrow\; c = {c}",
-            MemoLine(rf"a = {a},\quad q = {h} {_signed(c)} = {q}", engine=2),
+            MemoLine.of(
+                Ticked(rf"a = {a}", engine=1),
+                r",\quad ",
+                Ticked(rf"q = {h} {_signed(c)} = {q}", engine=1),
+            ),
             rf"f(x) = \dfrac{{{a}}}{{x {_signed(c)}}} {_signed(q)}",
         ],
     )
@@ -1804,10 +1828,13 @@ def _pe_turning_point(v: _ParabolaExpValues) -> PartText:
     return PartText(
         "Calculate the coordinates of D.",
         [
-            MemoLine(
-                rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2{_par(v.a)}}} = {v.xd}",
-                engine=1,
-                hand=1,
+            MemoLine.of(
+                Ticked(
+                    rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2{_par(v.a)}}}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(f"{v.xd}", engine=1),
             ),
             MemoLine(rf"g({v.xd}) = {g_at} = {v.yd}", engine=1),
             rf"D = ({v.xd};\ {v.yd})",
@@ -2035,7 +2062,12 @@ def _ph_turning_point(p: dict) -> PartText:
         "Write down the coordinates of B.",
         [
             r"f(x) = a(x - p)^2 + q \text{ has its turning point at } (p;\ q)",
-            MemoLine(rf"B = ({p['tp_x']};\ {p['tp_y']})", engine=2),
+            MemoLine.of(  # a tick per coordinate
+                "B = (",
+                Ticked(f"{p['tp_x']}", engine=1),
+                r";\ ",
+                Ticked(f"{p['tp_y']})", engine=1),
+            ),
         ],
     )
 
@@ -2152,7 +2184,11 @@ def _ph_shift_to_tangent(p: dict) -> PartText:
             hand=1,
         ),
         # R's y and f there, a mark each
-        MemoLine(rf"R = ({s};\ {r_y}),\quad f({s}) = {f_r}", hand=2),
+        MemoLine.of(
+            Ticked(rf"R = ({s};\ {r_y})", hand=1),
+            r",\quad ",
+            Ticked(rf"f({s}) = {f_r}", hand=1),
+        ),
         MemoLine(rf"{f_r} + t = {r_y} \;\Rightarrow\; t = {t}", engine=1),
     ]
     if (s, p["r_y"]) == (p["tp_x"], p["tp_y"]):
@@ -2823,7 +2859,11 @@ def _pc_below_d(p: dict) -> PartText:
             rf"f({p['d_x']}) = {p['d_y']},\ \text{{and by symmetry in }} x = {h}:\ "
             rf"f({h - s}) = {p['d_y']}",
             r"f \text{ opens downwards}",
-            MemoLine(rf"x < {h - s} \text{{ or }} x > {p['d_x']}", engine=2),
+            MemoLine.of(  # a tick per interval
+                Ticked(rf"x < {h - s}", engine=1),
+                r" \text{ or } ",
+                Ticked(rf"x > {p['d_x']}", engine=1),
+            ),
         ],
     )
 
