@@ -930,7 +930,10 @@ _TABS_JS = """
 
 
 def _slot_html(rs: RenderedSlot) -> str:
-    depth = rs.slot.number.count(".") + 1
+    # one more than the levels below the question, capped at 3, the deepest the CSS
+    # indents: NSC's 1.1.1 and its lettered 6.2.2(a) are 3, Cambridge's 14(a)(i) is
+    # 3 under its 14(a)'s 2
+    depth = min(len(SlotNumber.parse(rs.slot.number).levels) + 1, 3)
     eq = (
         f'<div class="slot-eq">$${_tex_html(rs.display_math)}$$</div>'
         if rs.display_math
