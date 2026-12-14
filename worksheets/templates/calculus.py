@@ -160,18 +160,24 @@ def template_derivative_rules(params: dict, detail: str = "full") -> ProblemCard
 def template_derivative_rules_rational_power(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
-    full = [
-        MemoLine(params["rewrite_latex"], hand=1, key="rewrite"),
-        # a tick per derived term; the third (a power-form mark) on the line
-        _tick_terms("f'(x) = ", params["derivative_latex"], 2, engine=3),
-    ]
+    der = params["derivative_latex"]
+    if detail == "full":
+        # The power-form mark sits on the rewrite, as the NSC memo ticks it
+        # (2026 MJ 7.2.2: (1)(1) on the rewrite, (1)(1) on the derivative); the
+        # engine earns it from the derivative's powers. Then a tick per derived term.
+        steps = [
+            MemoLine(params["rewrite_latex"], engine=1, hand=1, key="rewrite"),
+            _tick_terms("f'(x) = ", der, 2, engine=2),
+        ]
+    else:  # no rewrite line: its engine mark stays on the derivative's line
+        steps = [_tick_terms("f'(x) = ", der, 2, engine=3)]
     return ProblemCard(
         instruction=(
             r"Differentiate $f$. Rewrite each quotient and root as a power of $x$ "
             r"first."
         ),
         display_math=params["function_latex"],
-        worked_steps=full if detail == "full" else full[1:],
+        worked_steps=steps,
     )
 
 
