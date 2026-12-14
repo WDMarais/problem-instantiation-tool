@@ -6,8 +6,9 @@ Drafting a paper cold is the exact measure, and it costs an evening a paper. Thi
 the cheap one. A sub-question's tag names its **object** (what it is about: a cubic,
 a loan) and what it **asks** (the roots, the term number), and the built papers
 already pair tagged sub-questions with generators. So the pairs are learned from the
-papers in ``PAPERS`` and ``DRAFT_PAPERS``, and every tagged sub-question whose
-(object, asks) some built paper fills counts as **covered**, in any year.
+NSC papers in ``PAPERS`` and ``DRAFT_PAPERS`` (the tags are NSC's), and every tagged
+sub-question whose (object, asks) some built paper fills counts as **covered**, in any
+year.
 
 That is an estimate, and it leans optimistic: a pair seen once says a generator can
 set *a* question of that shape, not that it prints this year's givens (terms on both
@@ -117,6 +118,8 @@ def built_slots(seed: int = 1) -> list[Filled]:
 
     out = []
     for pid, spec in {**PAPERS, **DRAFT_PAPERS}.items():
+        if spec.curriculum != "nsc":
+            continue  # the tags are the NSC corpus: nothing to place another paper on
         for rs in build_paper(spec, seed=seed):
             if rs.is_stem:
                 continue

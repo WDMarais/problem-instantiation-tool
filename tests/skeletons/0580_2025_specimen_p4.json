@@ -1,0 +1,196 @@
+{
+  "source": "Cambridge 0580 2025 Specimen P4",
+  "total_marks": 100,
+  "question_marks": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 4,
+    "6": 4,
+    "7": 6,
+    "8": 4,
+    "9": 3,
+    "10": 2,
+    "11": 3,
+    "12": 4,
+    "13": 9,
+    "14": 13,
+    "15": 4,
+    "16": 7,
+    "17": 2,
+    "18": 3,
+    "19": 4,
+    "20": 2,
+    "21": 3,
+    "22": 6,
+    "23": 3,
+    "24": 6
+  },
+  "slots": [
+    {
+      "number": "1",
+      "marks": 2
+    },
+    {
+      "number": "2",
+      "marks": 2
+    },
+    {
+      "number": "3",
+      "marks": 2
+    },
+    {
+      "number": "4",
+      "marks": 2
+    },
+    {
+      "number": "5(a)",
+      "marks": 1
+    },
+    {
+      "number": "5(b)",
+      "marks": 1
+    },
+    {
+      "number": "5(c)",
+      "marks": 2
+    },
+    {
+      "number": "6(a)",
+      "marks": 2
+    },
+    {
+      "number": "6(b)",
+      "marks": 2
+    },
+    {
+      "number": "7(a)",
+      "marks": 1
+    },
+    {
+      "number": "7(b)",
+      "marks": 2
+    },
+    {
+      "number": "7(c)",
+      "marks": 3
+    },
+    {
+      "number": "8(a)",
+      "marks": 3
+    },
+    {
+      "number": "8(b)",
+      "marks": 1
+    },
+    {
+      "number": "9(a)",
+      "marks": 1
+    },
+    {
+      "number": "9(b)",
+      "marks": 2
+    },
+    {
+      "number": "10",
+      "marks": 2
+    },
+    {
+      "number": "11(a)",
+      "marks": 2
+    },
+    {
+      "number": "11(b)",
+      "marks": 1
+    },
+    {
+      "number": "12",
+      "marks": 4
+    },
+    {
+      "number": "13(a)",
+      "marks": 2
+    },
+    {
+      "number": "13(b)",
+      "marks": 4
+    },
+    {
+      "number": "13(c)",
+      "marks": 3
+    },
+    {
+      "number": "14(a)(i)",
+      "marks": 5
+    },
+    {
+      "number": "14(a)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "14(a)(iii)",
+      "marks": 3
+    },
+    {
+      "number": "14(b)",
+      "marks": 3
+    },
+    {
+      "number": "15(a)",
+      "marks": 2
+    },
+    {
+      "number": "15(b)",
+      "marks": 2
+    },
+    {
+      "number": "16(a)",
+      "marks": 3
+    },
+    {
+      "number": "16(b)",
+      "marks": 4
+    },
+    {
+      "number": "17",
+      "marks": 2
+    },
+    {
+      "number": "18",
+      "marks": 3
+    },
+    {
+      "number": "19",
+      "marks": 4
+    },
+    {
+      "number": "20",
+      "marks": 2
+    },
+    {
+      "number": "21",
+      "marks": 3
+    },
+    {
+      "number": "22(a)(i)",
+      "marks": 2
+    },
+    {
+      "number": "22(a)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "22(b)",
+      "marks": 2
+    },
+    {
+      "number": "23",
+      "marks": 3
+    },
+    {
+      "number": "24",
+      "marks": 6
+    }
+  ]
+}

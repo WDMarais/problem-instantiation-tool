@@ -456,6 +456,14 @@ def test_a_paper_is_named_by_its_sitting_and_number():
         app_module._paper_label("2024 November Grade 11")
 
 
+def test_a_cambridge_paper_is_named_by_its_syllabus_sitting_and_number():
+    assert app_module._paper_label("Cambridge 0580 2025 Specimen P4") == (
+        "0580 · Specimen 2025 · Paper 4"
+    )
+    with pytest.raises(app_module.UnlabelledPaper, match="Paper 4"):
+        app_module._paper_label("Cambridge 0580 2025 specimen Paper 4")
+
+
 @needs_deno
 def test_the_menu_names_no_paper_in_house_jargon():
     menu = _menu_html()

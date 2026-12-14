@@ -213,6 +213,9 @@ class PaperSlot:
                 )
 
 
+CURRICULA = ("nsc", "cambridge")
+
+
 class UnknownMemoBreak(ValueError):
     """A PaperSpec's memo_page_breaks names a question the paper does not have."""
 
@@ -230,8 +233,17 @@ class PaperSpec:
     # page boundary across seeds needs a break that fixes where its last pages
     # start. Named by question ("11"), not part.
     memo_page_breaks: tuple[str, ...] = ()
+    # Whose paper this mirrors: "nsc" (the DBE's NSC) or "cambridge" (IGCSE). What
+    # reads it: the NSC corpus tags (corpus/coverage.py), which a Cambridge paper
+    # has none of.
+    curriculum: str = "nsc"
 
     def __post_init__(self) -> None:
+        if self.curriculum not in CURRICULA:
+            raise ValueError(
+                f"{self.source}: curriculum {self.curriculum!r} is not one of "
+                f"{CURRICULA}"
+            )
         heads = {question_of(s.number) for s in self.slots}
         unknown = [q for q in self.memo_page_breaks if q not in heads]
         if unknown:
@@ -4401,6 +4413,747 @@ _NOV2025_P2 = PaperSpec(
     ),
 )
 
+# ── Cambridge IGCSE 0580 Paper 4 (Extended): draft ────────────────────────────
+#
+# Held to the 2025 specimen Paper 4's numbers and marks
+# (tests/skeletons/0580_2025_specimen_p4.json). Cambridge numbers its parts "5(a)"
+# and "14(a)(i)"; question_of() groups them. First pass, static first (the user's
+# call, 2026-12-14): most items have no pit family yet, so they are hand-authored
+# static slots with our own numbers, chosen so every answer is exact. The paper wants
+# non-exact answers to 3 significant figures; until the user decides how pit handles
+# that, items that need it are set with exact answers and say so in a STAND-IN
+# comment. Static slots give way to families one at a time.
+#
+# A dollar amount is written &#36; in instruction text (a bare $ opens inline maths
+# for the prerenderer) and \text{\textdollar} inside memo LaTeX.
+
+_C0580_DISCLAIMER = (
+    "Practice paper, not an official Cambridge paper. Question numbers and mark "
+    "allocations mirror the structure of a published specimen paper for revision "
+    "only; all wording and numeric values are independently written."
+)
+
+
+def _north(x: float, y: float) -> str:
+    """A north arrow standing on (x, y), in the map's millimetres."""
+    return (
+        f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y - 11}" stroke="#000" '
+        'stroke-width="0.3"/>'
+        f'<path d="M{x - 1.2},{y - 9} L{x},{y - 11.5} L{x + 1.2},{y - 9}" '
+        'fill="none" stroke="#000" stroke-width="0.3"/>'
+        f'<text x="{x - 1.3}" y="{y - 12.5}" font-size="3.5">N</text>'
+    )
+
+
+def _scale_bar(x: float, y: float) -> str:
+    """A 4 cm scale bar from (x, y), one segment per centimetre (2 km), labelled in km.
+    It is part of the drawing, so if a printer shrinks the page it shrinks with the
+    map and the answer still comes out right."""
+    out = []
+    for i in range(4):
+        fill = "#000" if i % 2 == 0 else "#fff"
+        out.append(
+            f'<rect x="{x + 10 * i}" y="{y}" width="10" height="1.5" fill="{fill}" '
+            'stroke="#000" stroke-width="0.25"/>'
+        )
+    for i in range(5):
+        out.append(
+            f'<text x="{x + 10 * i}" y="{y + 4.8}" font-size="3" '
+            f'text-anchor="middle">{2 * i}</text>'
+        )
+    out.append(f'<text x="{x + 43}" y="{y + 4.8}" font-size="3">km</text>')
+    return "".join(out)
+
+
+# The map to scale: PQ = 6.5 cm on a bearing of 064°, drawn in millimetres so the page
+# prints it true size, with a scale bar in case a printer shrinks it.
+_C0580_MAP_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="50mm" '
+    'viewBox="0 0 80 50" font-family="serif">'
+    '<line x1="10" y1="44" x2="68.42" y2="15.51" stroke="#000" stroke-width="0.4"/>'
+    '<circle cx="10" cy="44" r="0.8"/><circle cx="68.42" cy="15.51" r="0.8"/>'
+    '<text x="5" y="47.5" font-size="4">P</text>'
+    '<text x="71" y="19" font-size="4">Q</text>'
+    + _north(10, 44)
+    + _north(68.42, 15.51)
+    + _scale_bar(28, 42)
+    + "</svg>"
+)
+
+_C0580_P4 = PaperSpec(
+    title="Mathematics 0580 P4 · Specimen 2025 · Extended",
+    source="Cambridge 0580 2025 Specimen P4",
+    disclaimer=_C0580_DISCLAIMER,
+    curriculum="cambridge",
+    slots=(
+        PaperSlot(
+            "1",
+            2,
+            "integers satisfying a double inequality",
+            static=StaticContent(
+                instruction="List the integers $n$ that satisfy the inequality.",
+                display_math=r"-3 < n \leqslant 2",
+                memo_steps=(
+                    r"-3 \text{ is excluded } (<),\ 2 \text{ is included } (\leqslant)",
+                    r"n = -2,\ -1,\ 0,\ 1,\ 2",
+                ),
+            ),
+        ),
+        # STAND-IN: the source prints one side for the student to build on; ours has
+        # the student draw it first.
+        PaperSlot(
+            "2",
+            2,
+            "construct a triangle from three sides",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "Draw a line $AB$ of length 8 cm. Then, using a ruler and "
+                    "compasses only, construct triangle $ABC$ with $BC = 6$ cm and "
+                    "$AC = 9$ cm. Leave your construction arcs."
+                ),
+                memo_steps=(
+                    r"\text{arc of radius } 6\text{ cm centred on } B",
+                    r"\text{arc of radius } 9\text{ cm centred on } A",
+                    r"C \text{ where the arcs cross; join } AC \text{ and } BC",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "3",
+            2,
+            "laws of indices: a quotient of monomials",
+            static=StaticContent(
+                instruction="Simplify.",
+                display_math=r"\left(a^{6}b^{5}\right) \div \left(a^{-2}b^{2}\right)",
+                memo_steps=(
+                    r"a^{6-(-2)}\,b^{5-2}",
+                    r"= a^{8}b^{3}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "4",
+            2,
+            "range of a linear function on a finite domain",
+            static=StaticContent(
+                instruction=(
+                    "$f(x) = 4x - 7$, and the domain of $f$ is $\\{-2,\\ 1,\\ 3\\}$. "
+                    "Find the range of $f$."
+                ),
+                memo_steps=(
+                    r"f(-2) = -15,\quad f(1) = -3,\quad f(3) = 5",
+                    r"\text{range} = \{-15,\ -3,\ 5\}",
+                ),
+            ),
+        ),
+        # STAND-IN: the source states the scale in words only; ours also draws a
+        # scale bar, so the item survives a printer's "fit to page".
+        PaperSlot(
+            "5(a)",
+            1,
+            "map scale: actual distance",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "The map shows two villages, $P$ and $Q$. The scale of the map "
+                    "is 1 cm to 2 km. Find the actual distance between $P$ and $Q$, "
+                    "in km."
+                ),
+                figure_svg=_C0580_MAP_SVG,
+                memo_steps=(
+                    r"PQ = 6.5\text{ cm on the map (accept 6.4 to 6.6)}",
+                    r"6.5 \times 2 = 13\text{ km (accept 12.8 to 13.2)}",
+                    r"\text{or read against the scale bar: } 13\text{ km}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "5(b)",
+            1,
+            "measure a bearing",
+            static=StaticContent(
+                instruction="Measure the bearing of $Q$ from $P$.",
+                memo_steps=(
+                    r"064^\circ \text{ (accept } 062^\circ \text{ to } 066^\circ)",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "5(c)",
+            2,
+            "back bearing by calculation",
+            static=StaticContent(
+                instruction=(
+                    "Calculate the bearing of $P$ from $Q$. Show all your working."
+                ),
+                memo_steps=(
+                    r"\text{the back bearing differs by } 180^\circ",
+                    r"064^\circ + 180^\circ = 244^\circ \quad"
+                    r"\text{(follow through their (b) } + 180^\circ)",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "6(a)",
+            2,
+            "cuboid: height from volume",
+            static=StaticContent(
+                instruction=(
+                    "A solid metal cuboid has a volume of 720 cm³ and a base of 8 cm "
+                    "by 9 cm. Calculate the height of the cuboid."
+                ),
+                memo_steps=(
+                    r"8 \times 9 \times h = 720",
+                    r"h = 10\text{ cm}",
+                ),
+            ),
+        ),
+        # STAND-IN: the source wants the answer to 3 significant figures; ours asks
+        # for it in terms of π until pit has a 3-sf answer kind.
+        PaperSlot(
+            "6(b)",
+            2,
+            "spheres cast from the cuboid: volume left over",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "The cuboid is melted down and made into 400 spheres, each of "
+                    "radius 0.6 cm. Find the volume of metal not used, in cm³. Give "
+                    "your answer in terms of $\\pi$."
+                ),
+                memo_steps=(
+                    r"400 \times \tfrac{4}{3}\pi (0.6)^3 = 115.2\pi",
+                    r"720 - 115.2\pi\ \text{cm}^3",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "7(a)",
+            1,
+            "expected frequency",
+            static=StaticContent(
+                instruction=(
+                    "On any day, the probability that it is windy is $\\frac{2}{5}$. "
+                    "When it is windy, the probability that Tomas goes sailing is "
+                    "$\\frac{1}{4}$; when it is not windy, it is $\\frac{2}{3}$. In a "
+                    "period of 30 days, on how many days would you expect it to be "
+                    "windy?"
+                ),
+                memo_steps=(r"30 \times \tfrac{2}{5} = 12",),
+            ),
+        ),
+        # STAND-IN: the source prints a part-filled tree to complete; ours has the
+        # student draw the whole tree.
+        PaperSlot(
+            "7(b)",
+            2,
+            "tree diagram",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "Draw a tree diagram for the weather and whether Tomas goes "
+                    "sailing, with the probability on every branch."
+                ),
+                memo_steps=(
+                    r"\text{windy } \tfrac{2}{5},\quad \text{not windy } \tfrac{3}{5}",
+                    r"\text{windy: sails } \tfrac{1}{4},"
+                    r"\ \text{does not } \tfrac{3}{4}",
+                    r"\text{not windy: sails } \tfrac{2}{3},"
+                    r"\ \text{does not } \tfrac{1}{3}",
+                    r"\text{M1 for 2 or 3 of the four new probabilities right}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "7(c)",
+            3,
+            "total probability from a tree",
+            static=StaticContent(
+                instruction=(
+                    "Find the probability that, on any day, Tomas goes sailing."
+                ),
+                memo_steps=(
+                    r"\tfrac{2}{5}\times\tfrac{1}{4} + \tfrac{3}{5}\times\tfrac{2}{3}"
+                    r"\quad\text{(M1 for one product)}",
+                    r"= \tfrac{1}{10} + \tfrac{2}{5}",
+                    r"= \tfrac{1}{2}",
+                ),
+            ),
+        ),
+        # STAND-IN: the source prints the grid; ours names it and the student draws
+        # it.
+        PaperSlot(
+            "8(a)",
+            3,
+            "draw two straight lines",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "On a grid with $0 \\leqslant x \\leqslant 8$ and "
+                    "$0 \\leqslant y \\leqslant 8$, draw the lines $y = 2x$ and "
+                    "$x + y = 6$."
+                ),
+                memo_steps=(
+                    r"y = 2x \text{ ruled through } (0, 0) \text{ and } (4, 8)"
+                    r"\quad\text{(B1)}",
+                    r"x + y = 6 \text{ ruled through } (0, 6) \text{ and } (6, 0)"
+                    r"\quad\text{(B2; B1 for gradient } -1"
+                    r"\text{ or through one intercept)}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "8(b)",
+            1,
+            "label a region",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "Region $R$ satisfies $x \\geqslant 0$, $y \\geqslant 2x$ and "
+                    "$x + y \\leqslant 6$. Label $R$ on your grid."
+                ),
+                memo_steps=(
+                    r"R \text{ is the triangle with vertices }"
+                    r" (0, 0),\ (2, 4),\ (0, 6)",
+                ),
+            ),
+        ),
+        # STAND-IN: the source gives the journey as a graph; ours describes it.
+        PaperSlot(
+            "9(a)",
+            1,
+            "speed-time: deceleration",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "A cyclist travels at a constant 12 m/s for 15 seconds, then "
+                    "slows down at a constant rate and stops 20 seconds after the "
+                    "start. Find the deceleration in the last 5 seconds, in m/s²."
+                ),
+                memo_steps=(r"\dfrac{12}{20 - 15} = \dfrac{12}{5}\ \text{m/s}^2",),
+            ),
+        ),
+        PaperSlot(
+            "9(b)",
+            2,
+            "speed-time: distance as area",
+            stand_in="given",
+            static=StaticContent(
+                instruction="Calculate the total distance travelled in the 20 seconds.",
+                memo_steps=(
+                    r"\text{area} = 15 \times 12 + \tfrac{1}{2} \times 5 \times 12",
+                    r"= 180 + 30 = 210\ \text{m}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "10",
+            2,
+            "factorise four terms by grouping",
+            static=StaticContent(
+                instruction="Factorise completely.",
+                display_math=r"3x + 12 - 2xy - 8y",
+                memo_steps=(
+                    r"3(x + 4) - 2y(x + 4)",
+                    r"(x + 4)(3 - 2y)",
+                ),
+            ),
+        ),
+        # STAND-IN: the source prints a part-filled Venn diagram; ours gives the
+        # counts only.
+        PaperSlot(
+            "11(a)",
+            2,
+            "two-set Venn counts: the intersection",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "$n(\\mathscr{E}) = 30$, $n\\left((A \\cup B)'\\right) = 4$, "
+                    "$n(A) = 15$ and $n(B) = 18$. Find $n(A \\cap B)$."
+                ),
+                memo_steps=(
+                    r"n(A \cup B) = 30 - 4 = 26",
+                    r"n(A \cap B) = 15 + 18 - 26 = 7",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "11(b)",
+            1,
+            "two-set Venn counts: one set only",
+            stand_in="given",
+            static=StaticContent(
+                instruction="Find $n(A' \\cap B)$.",
+                memo_steps=(r"18 - 7 = 11 \quad\text{(follow through their (a))}",),
+            ),
+        ),
+        PaperSlot(
+            "12",
+            4,
+            "estimated mean from grouped data",
+            static=StaticContent(
+                instruction=(
+                    "The masses, $m$ kg, of 50 parcels are recorded in the table. "
+                    "Calculate an estimate of the mean mass."
+                ),
+                # one row per class: a row per column overflowed the A4 print
+                # width, and Chrome then shrank every page (and the Q5 map) to fit
+                display_math=(
+                    r"\begin{array}{c|c}"
+                    r"\text{mass } (m\text{ kg}) & \text{frequency} \\ \hline "
+                    r"0 < m \leqslant 20 & 5 \\ 20 < m \leqslant 30 & 12 \\ "
+                    r"30 < m \leqslant 35 & 18 \\ 35 < m \leqslant 50 & 15"
+                    r"\end{array}"
+                ),
+                memo_steps=(
+                    r"\text{mid-values } 10,\ 25,\ 32.5,\ 42.5",
+                    r"\Sigma f x = 5(10) + 12(25) + 18(32.5) + 15(42.5) = 1572.5",
+                    r"1572.5 \div 50",
+                    r"= 31.45\ \text{kg}",
+                ),
+            ),
+        ),
+        # STAND-IN (13(a)–(c)): the source's answers are to 3 sf and 1 dp; ours are
+        # built on 60° angles so every answer is exact.
+        PaperSlot(
+            "13(a)",
+            2,
+            "right-angled triangle: an angle from tan",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "Quadrilateral $ABCD$ is made of triangles $ABC$ and $ACD$. "
+                    "Triangle $ABC$ has a right angle at $B$, with $AB = 6$ cm and "
+                    "$BC = 6\\sqrt{3}$ cm. In triangle $ACD$, $AD = 8$ cm and "
+                    "$D\\hat{A}C = 60^\\circ$. $B$ and $D$ are on opposite sides of "
+                    "$AC$. Calculate angle $BAC$."
+                ),
+                memo_steps=(
+                    r"\tan B\hat{A}C = \dfrac{6\sqrt{3}}{6} = \sqrt{3}",
+                    r"B\hat{A}C = 60^\circ",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "13(b)",
+            4,
+            "cosine rule across the quadrilateral",
+            stand_in="given",
+            static=StaticContent(
+                instruction="Calculate $BD$, as an exact value.",
+                memo_steps=(
+                    r"B\hat{A}D = 60^\circ + 60^\circ = 120^\circ"
+                    r"\quad\text{(B1, follow through their (a))}",
+                    r"BD^2 = 6^2 + 8^2 - 2(6)(8)\cos 120^\circ \quad\text{(M2)}",
+                    r"= 36 + 64 + 48 = 148",
+                    r"BD = \sqrt{148} = 2\sqrt{37}\ \text{cm}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "13(c)",
+            3,
+            "shortest distance to a line",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "Calculate the shortest distance from $D$ to $AC$, as an exact "
+                    "value."
+                ),
+                memo_steps=(
+                    r"\text{the shortest distance is perpendicular to } AC",
+                    r"\sin 60^\circ = \dfrac{d}{8}",
+                    r"d = 8 \times \tfrac{\sqrt{3}}{2} = 4\sqrt{3}\ \text{cm}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "14(a)(i)",
+            5,
+            "simple and compound interest: final values",
+            static=StaticContent(
+                instruction=(
+                    "Lerato invests &#36;3000 at 3% per year simple interest and "
+                    "another &#36;3000 at 2.5% per year compound interest. Find the "
+                    "value of each investment at the end of 6 years."
+                ),
+                memo_steps=(
+                    r"\text{simple: } 3000 \times 3 \times 6 \div 100 = 540"
+                    r"\quad\text{(M1; B2 for 540)}",
+                    r"3000 + 540 = \text{\textdollar}3540 \quad\text{(B3)}",
+                    r"\text{compound: } 3000 \times 1.025^{6}\quad\text{(M1)}",
+                    r"= \text{\textdollar}3479.08 \quad\text{(B2)}",
+                ),
+            ),
+        ),
+        # STAND-IN: the source asks the overall percentage increase, to 3 sf; ours
+        # asks the total interest, which is exact to the cent.
+        PaperSlot(
+            "14(a)(ii)",
+            2,
+            "total interest earned",
+            stand_in="given",
+            static=StaticContent(
+                instruction=(
+                    "Find the total interest earned by the &#36;6000 over the 6 years."
+                ),
+                memo_steps=(
+                    r"(3540 - 3000) + (3479.08 - 3000)\quad\text{(M1, their (i))}",
+                    r"= \text{\textdollar}1019.08",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "14(a)(iii)",
+            3,
+            "compound interest: whole years to pass a target",
+            static=StaticContent(
+                instruction=(
+                    "Find the number of complete years it takes for the compound "
+                    "interest investment of &#36;3000 to become greater than &#36;3500."
+                ),
+                memo_steps=(
+                    r"3000 \times 1.025^{6} = 3479.08 < 3500",
+                    r"3000 \times 1.025^{7} = 3566.06 > 3500"
+                    r"\quad\text{(M2 for trials either side of 7)}",
+                    r"7 \text{ years}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "14(b)",
+            3,
+            "compound interest: find the rate",
+            static=StaticContent(
+                instruction=(
+                    "Sipho invests &#36;4000 at $r$% per year compound interest. At "
+                    "the end of 10 years the investment is worth &#36;5375.67. Find "
+                    "the value of $r$."
+                ),
+                memo_steps=(
+                    r"4000\left(1 + \tfrac{r}{100}\right)^{10} = 5375.67",
+                    r"1 + \tfrac{r}{100} = \sqrt[10]{\dfrac{5375.67}{4000}}"
+                    r" \quad\text{(M2)}",
+                    r"r = 3",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "15(a)",
+            2,
+            "substitute into a formula",
+            static=StaticContent(
+                instruction="$v = \\sqrt{2as}$. Find $v$ when $a = 4$ and $s = 8$.",
+                memo_steps=(
+                    r"v = \sqrt{2 \times 4 \times 8} = \sqrt{64}"
+                    r"\quad\text{(B1 for 64)}",
+                    r"v = 8",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "15(b)",
+            2,
+            "change the subject of a formula",
+            static=StaticContent(
+                instruction="Rearrange the formula to make $s$ the subject.",
+                memo_steps=(
+                    r"v^2 = 2as",
+                    r"s = \dfrac{v^2}{2a}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "16(a)",
+            3,
+            "length of a line segment",
+            static=StaticContent(
+                instruction=(
+                    "$A$ is the point $(5, -1)$ and $B$ is the point $(-3, 5)$. "
+                    "Calculate the length of $AB$."
+                ),
+                memo_steps=(
+                    r"AB = \sqrt{(-3 - 5)^2 + (5 - (-1))^2}"
+                    r"\quad\text{(M2; M1 for the sum of squares)}",
+                    r"= \sqrt{64 + 36} = 10",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "16(b)",
+            4,
+            "perpendicular line through a point",
+            static=StaticContent(
+                instruction=(
+                    "Find the equation of the line perpendicular to $AB$ that "
+                    "passes through $(2, -4)$. Give your answer in the form "
+                    "$y = mx + c$."
+                ),
+                memo_steps=(
+                    r"m_{AB} = \dfrac{5 - (-1)}{-3 - 5} = -\tfrac{3}{4}",
+                    r"m_\perp = -1 \div \left(-\tfrac{3}{4}\right) = \tfrac{4}{3}",
+                    r"-4 = \tfrac{4}{3}(2) + c \;\Rightarrow\; c = -\tfrac{20}{3}",
+                    r"y = \tfrac{4}{3}x - \tfrac{20}{3}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "17",
+            2,
+            "area of a triangle: solve for sin",
+            static=StaticContent(
+                instruction=(
+                    "A triangle has sides of 12 cm and 15 cm with the angle $x$ "
+                    "between them. Its area is 40 cm². Calculate the value of "
+                    "$\\sin x$."
+                ),
+                memo_steps=(
+                    r"\tfrac{1}{2} \times 12 \times 15 \sin x = 40",
+                    r"\sin x = \dfrac{40}{90} = \dfrac{4}{9}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "18",
+            3,
+            "equation with an algebraic fraction",
+            static=StaticContent(
+                instruction="Solve.",
+                display_math=r"\dfrac{2y}{3y + 1} = \dfrac{2}{5}",
+                memo_steps=(
+                    r"5 \times 2y = 2(3y + 1)\quad\text{(M1)}",
+                    r"10y = 6y + 2 \quad\text{(B2)}",
+                    r"y = \tfrac{1}{2}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "19",
+            4,
+            "surface area of a triangular prism",
+            static=StaticContent(
+                instruction=(
+                    "A prism has a cross-section that is an equilateral triangle of "
+                    "side 4 cm, and a length of 15 cm. Calculate its total surface "
+                    "area, as an exact value."
+                ),
+                memo_steps=(
+                    r"\text{rectangles: } 3 \times 4 \times 15 = 180",
+                    r"\text{triangles: } 2 \times \tfrac{1}{2} \times 4 \times 4"
+                    r"\sin 60^\circ = 8\sqrt{3}",
+                    r"180 + 8\sqrt{3}\ \text{cm}^2",
+                ),
+            ),
+        ),
+        # STAND-IN: the source gives the derivative and asks for the unknown power and
+        # coefficient; derivative_polynomial asks it the other way round.
+        PaperSlot(
+            "20",
+            2,
+            "differentiate powers of x",
+            problem_id="derivative_polynomial",
+            stand_in="direction",
+        ),
+        PaperSlot(
+            "21",
+            3,
+            "simplify an algebraic fraction",
+            static=StaticContent(
+                instruction="Simplify.",
+                display_math=r"\dfrac{3a^2 - 12a}{a^2 - 16}",
+                memo_steps=(
+                    r"3a(a - 4) \quad\text{(B1)}",
+                    r"(a - 4)(a + 4) \quad\text{(B1)}",
+                    r"\dfrac{3a}{a + 4}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "22(a)(i)",
+            2,
+            "vectors: a part of a side",
+            static=StaticContent(
+                instruction=(
+                    "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and "
+                    "$\\overrightarrow{OB} = \\mathbf{b}$. $M$ is the midpoint of "
+                    "$OB$, and $N$ is on $AB$ with $BN : NA = 2 : 1$. Find "
+                    "$\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and "
+                    "$\\mathbf{b}$, in its simplest form."
+                ),
+                memo_steps=(
+                    r"\overrightarrow{AB} = \mathbf{b} - \mathbf{a}",
+                    r"\overrightarrow{AN} = \tfrac{1}{3}(\mathbf{b} - \mathbf{a})",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "22(a)(ii)",
+            2,
+            "vectors: a route through the triangle",
+            static=StaticContent(
+                instruction=(
+                    "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and "
+                    "$\\mathbf{b}$, in its simplest form."
+                ),
+                memo_steps=(
+                    r"\overrightarrow{MN} = \overrightarrow{MB} + \overrightarrow{BN}"
+                    r" = \tfrac{1}{2}\mathbf{b}"
+                    r" + \tfrac{2}{3}(\mathbf{a} - \mathbf{b})",
+                    r"= \tfrac{2}{3}\mathbf{a} - \tfrac{1}{6}\mathbf{b}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "22(b)",
+            2,
+            "vectors: show a point lies on a line",
+            static=StaticContent(
+                instruction=(
+                    "$MN$ is extended to the point $Q$, where "
+                    "$\\overrightarrow{MQ} = 2\\mathbf{a} - \\tfrac{1}{2}\\mathbf{b}$. "
+                    "Show that $Q$ lies on $OA$ extended."
+                ),
+                memo_steps=(
+                    r"\overrightarrow{OQ} = \overrightarrow{OM} + \overrightarrow{MQ}"
+                    r" = \tfrac{1}{2}\mathbf{b} + 2\mathbf{a} - \tfrac{1}{2}\mathbf{b}",
+                    r"\overrightarrow{OQ} = 2\mathbf{a}, \text{ a multiple of }"
+                    r" \overrightarrow{OA}, \text{ so } Q \text{ is on } OA"
+                    r"\text{ extended}",
+                ),
+            ),
+        ),
+        PaperSlot(
+            "23",
+            3,
+            "upper and lower bounds: greatest speed",
+            static=StaticContent(
+                instruction=(
+                    "Ayesha runs 6.3 km, correct to the nearest 100 metres, in 64 "
+                    "minutes, correct to the nearest minute. Calculate the greatest "
+                    "possible average speed, in kilometres per hour."
+                ),
+                memo_steps=(
+                    r"\text{upper bound of the distance } 6.35\text{ km, lower bound "
+                    r"of the time } 63.5\text{ min} \quad\text{(B1)}",
+                    r"6.35 \div \tfrac{63.5}{60}\quad\text{(M1)}",
+                    r"= 6\ \text{km/h}",
+                ),
+            ),
+        ),
+        # STAND-IN: the source's roots are irrational and wanted to 2 dp, priced 6;
+        # nonlinear_simultaneous draws integer roots and engine-grades 4 of the 6.
+        PaperSlot(
+            "24",
+            6,
+            "a line meets a parabola",
+            problem_id="nonlinear_simultaneous",
+            auto_marks=4,
+            stand_in="given",
+        ),
+    ),
+)
+
 # newest first: the site's menu lists them in this order, and a bare link opens the
 # first
 PAPERS: dict[str, PaperSpec] = {
@@ -4417,7 +5170,9 @@ PAPERS: dict[str, PaperSpec] = {
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
-DRAFT_PAPERS: dict[str, PaperSpec] = {}
+DRAFT_PAPERS: dict[str, PaperSpec] = {
+    "0580_2025_specimen_p4": _C0580_P4,
+}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────

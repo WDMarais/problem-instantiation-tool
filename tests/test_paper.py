@@ -733,10 +733,17 @@ def test_a_paper_heading_names_its_sitting_in_plain_words(pid):
     # "Mathematics P1 · May/June 2026", from the paper's own source; no em dashes
     # and no "variable instantiation" in what prints at the top
     spec = {**PAPERS, **DRAFT_PAPERS}[pid]
-    year, sitting, n = re.match(
-        r"(\d{4}) (May/June|November) P(\d)", spec.source
-    ).groups()
-    assert spec.title.startswith(f"Mathematics P{n} · {sitting} {year}")
+    if spec.curriculum == "cambridge":
+        # "Mathematics 0580 P4 · Specimen 2025", from "Cambridge 0580 2025 Specimen P4"
+        syllabus, year, sitting, n = re.match(
+            r"Cambridge (\d{4}) (\d{4}) (\S+) P(\d)", spec.source
+        ).groups()
+        assert spec.title.startswith(f"Mathematics {syllabus} P{n} · {sitting} {year}")
+    else:
+        year, sitting, n = re.match(
+            r"(\d{4}) (May/June|November) P(\d)", spec.source
+        ).groups()
+        assert spec.title.startswith(f"Mathematics P{n} · {sitting} {year}")
     head = _masthead_html(spec, seed=7)
     assert "—" not in head and "instantiation" not in head.lower()
     assert f"{spec.total_marks} marks" in head

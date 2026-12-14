@@ -1011,18 +1011,26 @@ def _section(heading: str, tier: str, buttons: list[str]) -> str:
 
 
 class UnlabelledPaper(ValueError):
-    """A paper's source doesn't read as "<year> <May/June|November> P<n>"."""
+    """A paper's source doesn't read as "<year> <May/June|November> P<n>" (NSC) or
+    "Cambridge <syllabus> <year> <sitting> P<n>"."""
 
 
 _SOURCE = re.compile(r"^(\d{4}) (May/June|November) P([12])$")
+_CAMBRIDGE_SOURCE = re.compile(
+    r"^Cambridge (\d{4}) (\d{4}) (Specimen|Feb/March|May/June|Oct/Nov) P([1-6])$"
+)
 
 
 def _paper_label(source: str) -> str:
-    """The menu's name for a paper: "May/June 2026 · Paper 1", from its source."""
+    """The menu's name for a paper: "May/June 2026 · Paper 1", from its source;
+    a Cambridge one leads with its syllabus, "0580 · Specimen 2025 · Paper 4"."""
     m = _SOURCE.match(source.removesuffix(" (partial)"))
-    if m is None:
-        raise UnlabelledPaper(f"can't name the paper from its source {source!r}")
-    return f"{m[2]} {m[1]} · Paper {m[3]}"
+    if m is not None:
+        return f"{m[2]} {m[1]} · Paper {m[3]}"
+    m = _CAMBRIDGE_SOURCE.match(source)
+    if m is not None:
+        return f"{m[1]} · {m[3]} {m[2]} · Paper {m[4]}"
+    raise UnlabelledPaper(f"can't name the paper from its source {source!r}")
 
 
 @lru_cache(maxsize=1)
