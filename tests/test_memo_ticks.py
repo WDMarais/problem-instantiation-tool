@@ -126,3 +126,34 @@ def test_term_ticks_that_do_not_fit_the_line_raise(kwargs):
 
     with pytest.raises(TickAnchorError):
         MemoLine("x = 1", **kwargs)
+
+
+def test_a_term_tick_sits_after_its_term_and_the_rest_at_the_end():
+    from worksheets.cards import MemoLine, Ticked
+    from worksheets.paper import _ticked_line_html
+
+    line = MemoLine.of(Ticked("x = 1", engine=1), r" \text{ or } x = 2", engine=1)
+    html = _ticked_line_html(line)
+    assert r"x = 1\htmlClass{mt}{\,\checkmark} \text{ or } x = 2$" in html
+    assert '<span aria-hidden="true">✓</span>' in html  # the untermed one
+    assert '<span class="sr-only">2 marks</span>' in html  # readers hear the total
+
+
+def test_a_term_tick_in_prose_is_text_and_in_maths_is_maths():
+    from worksheets.cards import MemoLine, Ticked
+    from worksheets.paper import _with_term_ticks
+
+    line = MemoLine.of(Ticked("$x = 1$", engine=1), " (", Ticked("radii", hand=1), ")")
+    out = _with_term_ticks(line)
+    assert out.startswith("$x = 1$<span")  # after the closing $: prose
+    line = MemoLine.of("$", Ticked("x = 1", engine=1), "$")
+    assert _with_term_ticks(line) == r"$x = 1\htmlClass{mt}{\,\checkmark}$"
+
+
+def test_the_pinned_katex_renders_a_term_tick_and_trusts_nothing_else():
+    from content.renderers.katex_static import prerender_body
+
+    assert "enclosing mt" in prerender_body(r"$x = 1\htmlClass{mt}{\,\checkmark}$")
+    # any other class stays untrusted: KaTeX shows the command as red source text
+    other = prerender_body(r"$\htmlClass{other}{x}$")
+    assert "enclosing other" not in other and "#cc0000" in other
