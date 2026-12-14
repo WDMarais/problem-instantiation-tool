@@ -7,6 +7,8 @@ per Playwright upgrade).
     uv run python tools/dev/shot.py label /paper/2026_mj_p2?seed=4 3.4 out.png \
         --tab memo --height 900
     uv run python tools/dev/shot.py memo /paper/2026_mj_p2?seed=4 7 out.png
+    uv run python tools/dev/shot.py memo /paper/2026_mj_p2?seed=4 7 out.png \
+        --width 390 --dark
     uv run python tools/dev/shot.py svg parallel_lines_circle out.png --seeds 0 1 2
     uv run python tools/dev/shot.py menu / out.png --width 390 --height 844
     uv run python tools/dev/shot.py page /srs/simulated?day=3 out.png --width 390
@@ -18,7 +20,7 @@ per Playwright upgrade).
 - **label**: the full page clipped from just above the first element whose whole
   text is ``LABEL`` (a part number such as 3.4), on the paper or a nav tab;
 - **memo**: the memo rows of question ``QNUM`` (7 → 7, 7.1, 7.2, …), clipped
-  together from the memo tab;
+  together from the memo tab (``--width 390`` as a phone, ``--dark``);
 - **svg**: the template diagrams (``card.graph_svg``) of a problem for a few
   seeds, side by side; no server needed.
 - **menu**: the page with its chooser clicked open, the viewport as it is (a phone
@@ -55,7 +57,11 @@ def _url(u: str) -> str:
 
 
 def _open_tab(page, tab: str) -> None:
-    page.click(f'.qnav a[data-target="{tab}"]')
+    link = page.locator(f'.qnav a[data-target="{tab}"]')
+    if link.is_visible():
+        link.click()
+    else:  # a phone: the tabs are one dropdown
+        page.select_option(".qnav select", tab)
     page.wait_for_timeout(300)
 
 
@@ -111,8 +117,8 @@ _ROWS = """(q) => {
 }"""
 
 
-def memo(page, url: str, qnum: str, out: str) -> None:
-    page.set_viewport_size({"width": 1200, "height": 1400})
+def memo(page, url: str, qnum: str, out: str, width: int = 1200) -> None:
+    page.set_viewport_size({"width": width, "height": 1400})
     page.goto(_url(url))
     page.wait_for_timeout(600)
     _open_tab(page, "memo")
@@ -120,7 +126,7 @@ def memo(page, url: str, qnum: str, out: str) -> None:
     if span is None:
         raise LabelNotFoundError(f"no memo row is numbered {qnum} or {qnum}.*")
     top, height = span
-    clip = {"x": 0, "y": max(0, top - 10), "width": 1200, "height": height + 20}
+    clip = {"x": 0, "y": max(0, top - 10), "width": width, "height": height + 20}
     page.screenshot(path=out, full_page=True, clip=clip)
 
 
@@ -223,6 +229,8 @@ def main() -> None:
     mm.add_argument("url")
     mm.add_argument("qnum")
     mm.add_argument("out")
+    mm.add_argument("--width", type=int, default=1200, help="390: as a phone")
+    mm.add_argument("--dark", action="store_true", help="as a system set to dark")
     sv = sub.add_parser("svg")
     sv.add_argument("problem_id")
     sv.add_argument("out")
@@ -251,7 +259,7 @@ def main() -> None:
                 browser.close()
             return
         # a phone honours (or lacks) the viewport meta tag; a desktop page ignores it
-        on_phone = a.cmd == "page" and a.width <= 600
+        on_phone = a.cmd in ("page", "memo") and a.width <= 600
         phone = {"is_mobile": True, "has_touch": True} if on_phone else {}
         if getattr(a, "dark", False):
             phone["color_scheme"] = "dark"
@@ -260,7 +268,7 @@ def main() -> None:
             if a.cmd == "question":
                 question(page, a.url, a.qid, a.out)
             elif a.cmd == "memo":
-                memo(page, a.url, a.qnum, a.out)
+                memo(page, a.url, a.qnum, a.out, a.width)
             elif a.cmd == "label":
                 label(page, a.url, a.label, a.out, a.tab, a.height)
             elif a.cmd == "page":

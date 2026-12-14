@@ -39,3 +39,60 @@ def test_every_marked_slot_is_ticked_and_adds_up(paper):
             except TickMismatch as e:
                 failures.append(str(e))
     assert not failures, "\n".join(failures)
+
+
+# ── rendering ────────────────────────────────────────────────────────────────
+
+
+def test_a_line_that_earns_marks_ends_in_a_tick_per_mark():
+    from worksheets.cards import MemoLine
+    from worksheets.paper import _ticked_line_html
+
+    html = _ticked_line_html(MemoLine("x = 2", engine=1, hand=1))
+    assert 'class="ml earns"' in html
+    assert '<span aria-hidden="true">✓✓</span>' in html
+    assert '<span class="sr-only">2 marks</span>' in html
+    # the tick sits after the line's body, outside the part that scrolls
+    assert html.index("ml-body") < html.index("ml-ticks")
+
+
+@pytest.mark.parametrize("line", ["x = 2", "MEMO"])
+def test_a_line_that_earns_nothing_is_quiet(line):
+    from worksheets.cards import MemoLine
+    from worksheets.paper import _ticked_line_html
+
+    plain = line if line != "MEMO" else MemoLine("x = 2", key="factorise")
+    html = _ticked_line_html(plain)
+    assert 'class="ml quiet"' in html and "✓" not in html
+
+
+def test_the_memo_prints_each_question_total_after_its_lines():
+    import re
+
+    from worksheets.paper import _memo_section_html
+
+    rendered = _rendered("2025_nov_p1", 1)
+    html = _memo_section_html(rendered)
+    totals = re.findall(r'<div class="memo-qtotal" data-q="(\d+)">.*?\[(\d+)\]', html)
+    want: dict[str, int] = {}
+    for rs in rendered:
+        want[rs.slot.number.split(".")[0]] = (
+            want.get(rs.slot.number.split(".")[0], 0) + rs.slot.marks
+        )
+    assert [(q, int(m)) for q, m in totals] == list(want.items())
+    # after the question's last line, before the next question's first
+    assert html.index('data-q="1"') < html.index('<span class="memo-num">2.1.1')
+
+
+def test_plain_memo_lines_print_as_before():
+    # a memo with no MemoLine (an unticked worksheet card, a slot not yet done)
+    from worksheets.paper import PaperSlot, RenderedSlot, _memo_row_html
+
+    rs = RenderedSlot(
+        slot=PaperSlot("1.1", 2, "t", problem_id="quadratic_formula"),
+        instruction="",
+        display_math="",
+        memo_steps=["x = 1", "x = 2"],
+    )
+    html = _memo_row_html(rs)
+    assert '<div class="ml' not in html and "<div>$x = 1$</div>" in html

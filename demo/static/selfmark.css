@@ -124,8 +124,9 @@
   color: var(--ink-on, #fff);
 }
 
-/* a marked line steps back, so the ones still to do stand out */
-.memo-row.sm-done .memo-steps { opacity: .62; }
+/* a marked line steps back, so the ones still to do stand out: greyed as a line
+   that earns nothing is, not faded, so its quiet lines keep their contrast */
+.memo-row.sm-done .memo-steps { color: var(--quiet, #767676); }
 
 /* a phone: the row's own number already says which line it is, and a 6-mark line's
    seven buttons fit on one line without the label */
@@ -148,5 +149,5 @@
 
 @media print {
   .sm-tally, .sm-intro, .sm-pick { display: none; }
-  .memo-row.sm-done .memo-steps { opacity: 1; }
+  .memo-row.sm-done .memo-steps { color: inherit; }
 }

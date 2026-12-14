@@ -42,7 +42,7 @@ from pathlib import Path
 from problem_instantiation_tool.engine import Engine, select_part_steps
 from problem_instantiation_tool.registry import InMemoryRegistry
 from render.euclid_theorems import svg_for as _theorem_svg
-from worksheets.cards import MemoLine
+from worksheets.cards import MemoLine, line_ticks
 from worksheets.generate import (
     PROBLEMS,
     REGISTRY,
@@ -55,7 +55,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
-from worksheets.ticks import retick
+from worksheets.ticks import is_ticked, retick
 
 _DISCLAIMER = (
     "Practice worksheet, not an official DBE/NSC paper. Question numbers and mark "
@@ -566,7 +566,8 @@ _PAPER_CSS = """
         --muted: #555; --faint: #666; --tab-ink: #333; --rule-strong: #999;
         --rule: #ccc; --rule-soft: #ddd; --rule-faint: #e3e3e3; --rule-memo: #eee;
         --tint: #fafafa; --shadow: rgba(0,0,0,.15);
-        --badge-bg: #fef3c7; --badge-ink: #92400e; }
+        --badge-bg: #fef3c7; --badge-ink: #92400e; --tick: #15803d;
+        --quiet: #767676; }
 body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
        background: var(--desk); }
 
@@ -658,6 +659,19 @@ body.tabbed .qsection.active { display: block; }
 .memo-steps > div { margin: .5mm 0; overflow-x: auto; overflow-y: hidden; }
 /* a filled diagram under the memo lines: whole, never scrolled */
 .memo-steps > .memo-figure { margin: 1.5mm 0; overflow: visible; }
+/* where the marks are earned: a tick per mark right after the line that earns it,
+   kept in view when a long line scrolls (the line's body scrolls, not the tick);
+   a line that earns nothing is fine to write, so it is shown quieter */
+.memo-steps > .ml { display: flex; align-items: baseline; overflow: visible; }
+.ml-body { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.ml-ticks { flex: none; margin-left: 2mm; color: var(--tick); font-size: 11pt;
+            font-family: 'Segoe UI Symbol', 'DejaVu Sans', system-ui, sans-serif;
+            letter-spacing: 1px; }
+.memo-steps > .ml.quiet { color: var(--quiet); }
+.memo-qtotal { text-align: right; font-weight: bold; font-size: 10pt;
+               padding: 1mm 0 3mm; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+           clip: rect(0 0 0 0); white-space: nowrap; }
 .memo-meta { position: absolute; right: 0; top: 1.5mm; white-space: nowrap; }
 .memo-marks { font-weight: bold; font-size: 9.5pt; }
 .memo-badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px;
@@ -705,6 +719,7 @@ body.tabbed .qsection.active { display: block; }
     .qsection { margin-bottom: 0; break-before: page; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
+    .memo-qtotal { break-before: avoid; }
     .memo-num.jump { text-decoration: none; }
     .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break { break-before: page; }
@@ -722,7 +737,7 @@ _DARK_TOKENS = """
     --muted: #a8a8a8; --faint: #9c9c9c; --tab-ink: #d4d4d4; --rule-strong: #6b7280;
     --rule: #4b5160; --rule-soft: #3d424b; --rule-faint: #2d3139; --rule-memo: #2a2e35;
     --tint: #21252b; --shadow: rgba(0,0,0,.5);
-    --badge-bg: #4a3712; --badge-ink: #fcd34d;
+    --badge-bg: #4a3712; --badge-ink: #fcd34d; --tick: #4ade80; --quiet: #8f949c;
     --ui-line: #475569; --ui-tint: #20262f; --ui-muted: #cbd5e1;
     --ui-line-strong: #64748b; --ui-faint: #94a3b8; --ui-hover: #cbd5e1;
     --alert-bg: #3a1618; --alert-line: #7f1d1d; --alert-ink: #fca5a5;
@@ -830,6 +845,9 @@ _TABS_JS = """
       }
     );
     if (!rows.length) return;
+    // the question's total goes with its lines
+    var total = memoBox.querySelector('.memo-qtotal[data-q="' + head + '"]');
+    if (total) rows.push(total);
     var q = {rows: rows, open: false, home: document.createComment('Q' + head)};
     memoBox.insertBefore(q.home, rows[0]);
     q.button = document.createElement('button');
@@ -948,7 +966,8 @@ _TABS_JS = """
   // only those, so the rest add no stops. Measured on the tab showing (a hidden one
   // has no width), so again on each tab change and resize.
   function reachable() {
-    var lines = document.querySelectorAll('.memo-steps > div, .slot-eq');
+    var lines = document.querySelectorAll(
+      '.memo-steps > div:not(.ml), .ml-body, .slot-eq');
     for (var i = 0; i < lines.length; i++) {
       var e = lines[i];
       if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;
@@ -1002,7 +1021,10 @@ def _slot_html(rs: RenderedSlot) -> str:
 def _memo_row_html(
     rs: RenderedSlot, *, page_break: bool = False, anchor: bool = False
 ) -> str:
-    steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
+    if is_ticked(rs.memo_steps):
+        steps = "".join(_ticked_line_html(s) for s in rs.memo_steps)
+    else:
+        steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
     if rs.memo_svg:
         steps += f'<div class="memo-figure">{rs.memo_svg}</div>'
     # The engine's auto/manual split is deliberately *not* published. It describes
@@ -1028,6 +1050,29 @@ def _memo_row_html(
         f"{badges}"
         f"</span>"
         f"</div>"
+    )
+
+
+def _ticked_line_html(line: str) -> str:
+    """One memo line of a ticked slot: a ✓ per mark it earns, after it; a line
+    that earns nothing is marked quiet."""
+    n = sum(line_ticks(line))
+    body = f'<span class="ml-body">{_memo_step_html(line)}</span>'
+    if not n:
+        return f'<div class="ml quiet">{body}</div>'
+    label = f"{n} mark" + ("" if n == 1 else "s")
+    return (
+        f'<div class="ml earns">{body}<span class="ml-ticks">'
+        f'<span class="sr-only">{label}</span>'
+        f'<span aria-hidden="true">{"✓" * n}</span></span></div>'
+    )
+
+
+def _memo_qtotal_html(head: str, q_marks: int) -> str:
+    """The question's total under its last memo line, as a memo prints it."""
+    return (
+        f'<div class="memo-qtotal" data-q="{head}">'
+        f'<span class="sr-only">Question {head} total: </span>[{q_marks}]</div>'
     )
 
 
@@ -1137,13 +1182,21 @@ def _memo_section_html(
     # *anchors* ids each row by its number: only where one memo is on the page, as
     # the class print stacks several, whose ids would repeat.
     rows, broken = [], set()
+    q_marks: dict[str, int] = {}
     for rs in rendered:
         if rs.is_stem:
             continue
         head = rs.slot.number.split(".")[0]
+        if q_marks and head not in q_marks:  # the last question ended
+            last = next(reversed(q_marks))
+            rows.append(_memo_qtotal_html(last, q_marks[last]))
+        q_marks[head] = q_marks.get(head, 0) + rs.slot.marks
         first = head in page_breaks and head not in broken
         broken.add(head)
         rows.append(_memo_row_html(rs, page_break=first, anchor=anchors))
+    if q_marks:
+        last = next(reversed(q_marks))
+        rows.append(_memo_qtotal_html(last, q_marks[last]))
     memo_rows = "".join(rows)
     heading = "Marking Memorandum"
     if seed is not None:
