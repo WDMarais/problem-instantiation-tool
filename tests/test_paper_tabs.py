@@ -10,7 +10,13 @@ import pytest
 
 from content.renderers.katex_static import _deno_bin
 from worksheets.generate import _chrome_slot
-from worksheets.paper import PAPERS, build_paper, question_of, render_paper_html
+from worksheets.paper import (
+    DRAFT_PAPERS,
+    PAPERS,
+    build_paper,
+    question_of,
+    render_paper_html,
+)
 
 playwright = pytest.importorskip("playwright.sync_api")
 
@@ -40,6 +46,15 @@ WHERE = """sel => {
 def page_file(tmp_path_factory):
     spec = PAPERS["2026_mj_p1"]
     path = tmp_path_factory.mktemp("tabs") / "paper.html"
+    path.write_text(render_paper_html(spec, build_paper(spec, seed=7), seed=7))
+    return path.as_uri()
+
+
+@pytest.fixture(scope="module")
+def cambridge_file(tmp_path_factory):
+    # lettered parts with no dots in their numbers: 5(a), 14(a)(ii)
+    spec = DRAFT_PAPERS["0580_2025_specimen_p4"]
+    path = tmp_path_factory.mktemp("tabs") / "c0580.html"
     path.write_text(render_paper_html(spec, build_paper(spec, seed=7), seed=7))
     return path.as_uri()
 
@@ -144,4 +159,28 @@ def test_a_link_to_a_tab_opens_it_at_the_top(browser, page_file, tab):
     # the masthead in view, not the browser's own jump to the section
     assert page.evaluate("scrollY") == 0
     assert page.evaluate(WHERE, ".qsection.active")["tab"] == tab
+    page.close()
+
+
+def test_a_cambridge_question_shows_its_own_lettered_memo_lines(
+    browser, cambridge_file
+):
+    page = browser.new_page(viewport={"width": 1100, "height": 800})
+    page.goto(cambridge_file)
+    whole = page.evaluate(ROWS, "#memo")
+    page.click('.qnav a[data-target="q14"]')
+    page.locator("#q14 .q-memo-toggle").click()
+    assert page.evaluate(ROWS, "#q14") == [n for n in whole if question_of(n) == "14"]
+    assert len(page.evaluate(ROWS, "#q14")) > 1
+    page.close()
+
+
+def test_a_cambridge_memo_number_goes_back_to_its_part(browser, cambridge_file):
+    page = browser.new_page(viewport={"width": 1100, "height": 800})
+    page.goto(cambridge_file + "#memo")
+    page.click('[id="m14(a)(ii)"] .memo-num')
+    num = page.locator("#q14 .slot-num", has_text="14(a)(ii)")
+    num.evaluate("el => el.parentNode.setAttribute('data-probe', '')")
+    where = page.evaluate(WHERE, "[data-probe]")
+    assert where["tab"] == "q14" and _under_the_tabs(where)
     page.close()

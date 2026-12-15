@@ -797,10 +797,7 @@ _TABS_JS = """
     var head = sec.id.slice(1);
     var rows = Array.prototype.filter.call(
       memoBox.querySelectorAll('.memo-row'),
-      function (r) {
-        var num = r.querySelector('.memo-num').textContent.trim();
-        return num.split('.')[0] === head;
-      }
+      function (r) { return r.dataset.q === head; }
     );
     if (!rows.length) return;
     var q = {rows: rows, open: false, home: document.createComment('Q' + head)};
@@ -885,7 +882,7 @@ _TABS_JS = """
     document.querySelectorAll('#memo .memo-num'),
     function (num) {
       var part = num.textContent.trim();
-      var sec = document.getElementById('q' + part.split('.')[0]);
+      var sec = document.getElementById('q' + num.closest('.memo-row').dataset.q);
       if (!sec) return;
       var slot = Array.prototype.filter.call(
         sec.querySelectorAll('.slot-num'),
@@ -995,8 +992,12 @@ def _memo_row_html(
     badges = "" if rs.generated else '<span class="memo-badge static">static</span>'
     # m4.3: where the Memo tab opens from question 4, and a link into the memo
     row_id = f' id="m{rs.slot.number}"' if anchor else ""
+    # the question the line belongs to, for the page's scripts: "5" of "5(a)", so
+    # nothing on the page splits a number by hand
+    question = question_of(rs.slot.number)
     return (
-        f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}>'
+        f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}'
+        f' data-q="{question}">'
         f'<span class="memo-num">{rs.slot.number}</span>'
         f'<div class="memo-steps">{steps}</div>'
         f'<span class="memo-meta">'

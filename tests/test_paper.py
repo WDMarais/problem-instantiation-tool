@@ -923,7 +923,9 @@ def test_a_memo_page_break_starts_its_question_once_and_nowhere_else():
         build_paper(spec, seed=1), page_breaks=spec.memo_page_breaks
     )
     broken = re.findall(
-        r'<div class="memo-row memo-break"><span class="memo-num">([\d.]+)<', html
+        r'<div class="memo-row memo-break" data-q="\d+">'
+        r'<span class="memo-num">([\d.]+)<',
+        html,
     )
     assert broken == [
         min(n for n in nums if question_of(n) == q)

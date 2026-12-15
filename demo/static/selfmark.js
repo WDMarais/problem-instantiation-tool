@@ -24,7 +24,8 @@ function save(marks) {
 const parts = rows.map(row => {
   const num = row.querySelector('.memo-num').textContent.trim();
   const out = Number(row.querySelector('.memo-marks').textContent.replace(/\D/g, ''));
-  return { row, num, out, head: num.split('.')[0] };
+  // the server names each line's question: "5" of "5(a)", "1" of "1.2"
+  return { row, num, out, head: row.dataset.q };
 }).filter(p => p.out > 0);
 
 if (mount && parts.length) {
