@@ -57,6 +57,17 @@ if (mount && parts.length) {
     }),
     byQuestion, redo, clear,
   );
+  // past a row's worth of questions (the bar switches to a dropdown at the same
+  // point), the chips fold under one line, so the memo doesn't open on a wall of them
+  const left = el('span', { className: 'sm-left' });
+  const long = !!document.querySelector('.qnav.long');
+  if (long) {
+    const fold = el('details', { className: 'sm-fold' });
+    const head = el('summary');
+    head.append(el('span', { className: 'sm-fold-name', textContent: 'Marks by question' }), left);
+    byQuestion.replaceWith(fold);
+    fold.append(head, byQuestion);
+  }
 
   const MAX_SEED = 9999;
   const seed = Number(mount.dataset.seed);
@@ -160,11 +171,9 @@ if (mount && parts.length) {
     barRedo.replaceChildren(`Redo ${missed.length}`,
       el('span', { className: 'sm-wide', textContent: ' dropped' }), ' →');
     barRedo.title = redo.textContent;
-    const left = parts.length - done.length;
-    byQuestion.append(el('span', {
-      className: 'sm-left',
-      textContent: left ? `${left} of ${parts.length} lines still to mark` : 'All marked',
-    }));
+    const open = parts.length - done.length;
+    left.textContent = open ? `${open} of ${parts.length} lines still to mark` : 'All marked';
+    if (!long) byQuestion.append(left);
   }
 
   // the tabs script shows one section at a time; before any mark is given, the total
