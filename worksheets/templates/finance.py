@@ -44,7 +44,9 @@ from content.problems.present_value_annuity import (
     pv_annuity_total_interest,
 )
 from worksheets.cards import (
+    MemoLine,
     ProblemCard,
+    Ticked,
 )
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
@@ -105,7 +107,7 @@ def template_compound_amount(params: dict, detail: str = "full") -> ProblemCard:
         rf"\quad N = {m}\times{n} = {periods}",
         r"A = P(1 + i)^{N}",
         sub,
-        rf"A = {_zar(ans)}",
+        MemoLine(rf"A = {_zar(ans)}", engine=3),
     ]
     return ProblemCard(
         instruction=(
@@ -127,7 +129,7 @@ def template_compound_principal(params: dict, detail: str = "full") -> ProblemCa
         rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}, \quad N = {periods}",
         r"P = \frac{A}{(1 + i)^{N}}",
         sub,
-        rf"P = {_zar(ans)}",
+        MemoLine(rf"P = {_zar(ans)}", engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -149,7 +151,7 @@ def template_compound_rate(params: dict, detail: str = "full") -> ProblemCard:
         r"A = P(1 + i)^{N}",
         rf"(1 + i)^{{{periods}}} = \frac{{A}}{{P}} = {_dec(ratio)}",
         rf"i = {_dec(ratio)}^{{1/{periods}}} - 1 = {_dec(i)}",
-        rf"r = i \times {m} \times 100 = {_numtex(ans)}\%",
+        MemoLine(rf"r = i \times {m} \times 100 = {_numtex(ans)}\%", engine=3),
     ]
     return ProblemCard(
         instruction=(
@@ -170,7 +172,7 @@ def template_appreciation(params: dict, detail: str = "full") -> ProblemCard:
         params["answer"],
     )
     sub = rf"A = {_zar(price, 0)}(1 + {_dec(r / 100)})^{{{n}}}"
-    full = [r"A = P(1 + i)^{n}", sub, rf"A = {_zar(ans)}"]
+    full = [r"A = P(1 + i)^{n}", sub, MemoLine(rf"A = {_zar(ans)}", engine=2)]
     return ProblemCard(
         instruction=(
             f"An item costing {_rand(price, 0)} rises in price by {_num(r)}% per year. "
@@ -196,7 +198,7 @@ def template_nominal_to_effective(params: dict, detail: str = "full") -> Problem
         r"1 + i_{\text{eff}} = \left(1 + \frac{i^{(m)}}{m}\right)^{m}",
         rf"1 + i_{{\text{{eff}}}} = "
         rf"\left(1 + \frac{{{_numtex(i_nom)}\%}}{{{m}}}\right)^{{{m}}}",
-        rf"i_{{\text{{eff}}}} = {_rate2(ans)}\%",
+        MemoLine(rf"i_{{\text{{eff}}}} = {_rate2(ans)}\%", engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -216,7 +218,7 @@ def template_effective_to_nominal(params: dict, detail: str = "full") -> Problem
     full = [
         r"1 + i_{\text{eff}} = \left(1 + \frac{i^{(m)}}{m}\right)^{m}",
         rf"i^{{(m)}} = {m}\left[(1 + {_dec(i_eff / 100)})^{{1/{m}}} - 1\right]",
-        rf"i^{{(m)}} = {_rate2(ans)}\%",
+        MemoLine(rf"i^{{(m)}} = {_rate2(ans)}\%", engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -245,7 +247,7 @@ def template_fv_annuity_amount(params: dict, detail: str = "full") -> ProblemCar
         rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}, \quad N = {periods}",
         rf"F = x\cdot\frac{{(1 + i)^{{N}} - 1}}{{i}}{due}",
         sub,
-        rf"F = {_zar(ans)}",
+        MemoLine(rf"F = {_zar(ans)}", engine=4),
     ]
     return ProblemCard(
         instruction=(
@@ -271,7 +273,7 @@ def template_fv_annuity_deposit(params: dict, detail: str = "full") -> ProblemCa
         rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}, \quad N = {periods}",
         rf"x = \frac{{F\cdot i}}{{(1 + i)^{{N}} - 1}}{due}",
         sub,
-        rf"x = {_zar(ans)}",
+        MemoLine(rf"x = {_zar(ans)}", engine=4),
     ]
     return ProblemCard(
         instruction=(
@@ -292,8 +294,11 @@ def template_fv_annuity_n(params: dict, detail: str = "full") -> ProblemCard:
     full = [
         rf"F = x\cdot\frac{{(1 + i)^{{n}} - 1}}{{i}}, \quad i = {_dec(i)}",
         r"n = \frac{\ln\left(1 + \frac{F\,i}{x}\right)}{\ln(1 + i)}",
-        rf"n \approx {_numtex(f'{solved:.2f}')} \;\Rightarrow\; "
-        rf"n = {ans}\ \text{{deposits (round up)}}",
+        MemoLine(
+            rf"n \approx {_numtex(f'{solved:.2f}')} \;\Rightarrow\; "
+            rf"n = {ans}\ \text{{deposits (round up)}}",
+            engine=4,
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -319,10 +324,15 @@ def template_pv_annuity_amount(params: dict, detail: str = "full") -> ProblemCar
         rf"{{{_dec(i)}}}{due}"
     )
     full = [
-        rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}, \quad N = {periods}",
+        # i and N, a mark each, where the paper pays for them by hand
+        MemoLine.of(
+            Ticked(rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}", hand=1),
+            r", \quad ",
+            Ticked(rf"N = {periods}", hand=1),
+        ),
         rf"P = x\cdot\frac{{1 - (1 + i)^{{-N}}}}{{i}}{due}",
         sub,
-        rf"P = {_zar(ans)}",
+        MemoLine(rf"P = {_zar(ans)}", engine=3),
     ]
     return ProblemCard(
         instruction=(
@@ -349,7 +359,7 @@ def template_pv_annuity_payment(params: dict, detail: str = "full") -> ProblemCa
         rf"i = \frac{{{_numtex(r)}\%}}{{{m}}} = {_dec(i)}, \quad N = {periods}",
         rf"x = \frac{{P\cdot i}}{{1 - (1 + i)^{{-N}}}}{due}",
         sub,
-        rf"x = {_zar(ans)}",
+        MemoLine(rf"x = {_zar(ans)}", engine=4),
     ]
     return ProblemCard(
         instruction=(
@@ -372,8 +382,11 @@ def template_pv_annuity_n(params: dict, detail: str = "full") -> ProblemCard:
     full = [
         rf"P = x\cdot\frac{{1 - (1 + i)^{{-n}}}}{{i}}, \quad i = {_dec(i)}",
         r"n = \frac{-\ln\left(1 - \frac{P\,i}{x}\right)}{\ln(1 + i)}",
-        rf"n \approx {_numtex(f'{solved:.2f}')} \;\Rightarrow\; "
-        rf"n = {ans}\ \text{{payments ({rounding})}}",
+        MemoLine(
+            rf"n \approx {_numtex(f'{solved:.2f}')} \;\Rightarrow\; "
+            rf"n = {ans}\ \text{{payments ({rounding})}}",
+            engine=5,
+        ),
     ]
     if mode == "loan":
         instruction = (
@@ -404,7 +417,11 @@ def template_pv_annuity_total_interest(
     full = [
         r"\text{Total interest} = xN - P",
         rf"= {_zar(x)}\times {periods} - {_zar(p, 0)}",
-        rf"= {_zar(x * periods)} - {_zar(p, 0)} = {_zar(ans)}",
+        MemoLine.of(  # the total paid, then the interest
+            Ticked(rf"= {_zar(x * periods)}", engine=1),
+            rf" - {_zar(p, 0)} = ",
+            Ticked(_zar(ans), engine=1),
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -448,14 +465,33 @@ def _loan_term(p: dict) -> PartText:
         "How long, in years, will it take to pay off the loan? Give your answer "
         "correct to two decimal places.",
         [
-            rf"P = {_zar(p['price'], 0)} - {_zar(p['deposit'], 0)} = {_zar(loan, 0)}",
-            rf"{_zar(loan, 0)} = \dfrac{{{_zar(x, 0)}\left[1 - \left(1 + {i}\right)"
-            rf"^{{-n}}\right]}}{{{i}}}",
+            MemoLine(
+                rf"P = {_zar(p['price'], 0)} - {_zar(p['deposit'], 0)} = "
+                rf"{_zar(loan, 0)}",
+                engine=1,
+            ),
+            # the substitution, by hand
+            MemoLine(
+                rf"{_zar(loan, 0)} = \dfrac{{{_zar(x, 0)}\left[1 - \left(1 + {i}"
+                rf"\right)^{{-n}}\right]}}{{{i}}}",
+                hand=1,
+            ),
             rf"\left(1 + {i}\right)^{{-n}} = 1 - \dfrac{{{_zar(loan, 0)} \times {i}}}"
             rf"{{{_zar(x, 0)}}} = {rest_tex}",
-            rf"n = -\dfrac{{\log {rest_tex}}}{{\log\left(1 + {i}\right)}} = {months}"
-            r" \ \text{months}",
-            rf"\dfrac{{n}}{{12}} = \dfrac{{{months}}}{{12}} = {years} \ \text{{years}}",
+            # the use of logs by hand, the months graded
+            MemoLine.of(
+                Ticked(
+                    rf"n = -\dfrac{{\log {rest_tex}}}{{\log\left(1 + {i}\right)}}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(rf"{months} \ \text{{months}}", engine=1),
+            ),
+            MemoLine(
+                rf"\dfrac{{n}}{{12}} = \dfrac{{{months}}}{{12}} = {years} "
+                r"\ \text{years}",
+                engine=1,
+            ),
         ],
     )
 
@@ -466,10 +502,19 @@ def _loan_total(p: dict) -> PartText:
         f"How much will the buyer have paid in total towards the house by the end of "
         f"{y} years after the loan is granted?",
         [
-            rf"\text{{Instalments}} = {_zar(x, 0)} \times 12 \times {y} = "
-            rf"{_zar(p['paid'], 0)}",
-            rf"\text{{Total}} = {_zar(p['paid'], 0)} + {_zar(p['deposit'], 0)} = "
-            rf"{_zar(p['total'], 0)}",
+            # the instalments' count by hand, their sum graded
+            MemoLine.of(
+                Ticked(
+                    rf"\text{{Instalments}} = {_zar(x, 0)} \times 12 \times {y}", hand=1
+                ),
+                " = ",
+                Ticked(_zar(p["paid"], 0), engine=1),
+            ),
+            MemoLine(
+                rf"\text{{Total}} = {_zar(p['paid'], 0)} + {_zar(p['deposit'], 0)} = "
+                rf"{_zar(p['total'], 0)}",
+                engine=1,
+            ),
         ],
     )
 
@@ -487,7 +532,7 @@ def template_effective_rate(params: dict, detail: str = "full") -> ProblemCard:
     full = [
         r"1 + i_{\text{eff}} = \left(1 + \frac{i^{(m)}}{m}\right)^{m}",
         rf"i_{{\text{{eff}}}} = \left(1 + {_dec(i)}\right)^{{{m}}} - 1",
-        rf"i_{{\text{{eff}}}} = {_numtex(f'{ans:.2f}')}\%",
+        MemoLine(rf"i_{{\text{{eff}}}} = {_numtex(f'{ans:.2f}')}\%", engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -512,7 +557,10 @@ def template_lump_plus_annuity(params: dict, detail: str = "full") -> ProblemCar
         rf"\text{{lump: }} {_zar(p, 0)}(1 + {_dec(i)})^{{{n_lump}}} = {_zar(lump_fv)}",
         rf"\text{{deposits: }} {_zar(x)}\cdot"
         rf"\frac{{(1 + {_dec(i)})^{{{n_ann}}} - 1}}{{{_dec(i)}}} = {_zar(annuity_fv)}",
-        rf"\text{{total}} = {_zar(lump_fv)} + {_zar(annuity_fv)} = {_zar(ans)}",
+        MemoLine(
+            rf"\text{{total}} = {_zar(lump_fv)} + {_zar(annuity_fv)} = {_zar(ans)}",
+            engine=6,
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -542,7 +590,7 @@ def template_depreciation_amount(params: dict, detail: str = "full") -> ProblemC
         word = "reducing-balance"
         sub = rf"A = {_zar(p, 0)}(1 - {_dec(r / 100)})^{{{n}}}"
         formula = r"A = P(1 - i)^{n}"
-    full = [formula, sub, rf"A = {_zar(ans)}"]
+    full = [formula, sub, MemoLine(rf"A = {_zar(ans)}", engine=2)]
     return ProblemCard(
         instruction=(
             f"A {_rand(p, 0)} asset depreciates at {_num(r)}% p.a. on a {word} basis. "
@@ -564,7 +612,10 @@ def template_depreciation_rate(params: dict, detail: str = "full") -> ProblemCar
     full = [
         r"A = P(1 - i\cdot n)",
         rf"{_zar(a)} = {_zar(p, 0)}(1 - i\times {n})",
-        rf"i = \frac{{1 - A/P}}{{{n}}} \;\Rightarrow\; r = {_numtex(ans)}\%",
+        MemoLine(
+            rf"i = \frac{{1 - A/P}}{{{n}}} \;\Rightarrow\; r = {_numtex(ans)}\%",
+            engine=2,
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -596,7 +647,11 @@ def template_depreciation_rate_ratio(params: dict, detail: str = "full") -> Prob
     full = [
         setup,
         rf"{_frac_tex(k)}P = P(1 - i\times {n})",
-        rf"i = \frac{{1 - {_frac_tex(k)}}}{{{n}}} \;\Rightarrow\; r = {_numtex(ans)}\%",
+        MemoLine(
+            rf"i = \frac{{1 - {_frac_tex(k)}}}{{{n}}} \;\Rightarrow\; "
+            rf"r = {_numtex(ans)}\%",
+            engine=2,
+        ),
     ]
     return ProblemCard(
         instruction=(
@@ -621,7 +676,7 @@ def template_depreciation_to_zero(params: dict, detail: str = "full") -> Problem
     full = [
         r"A = P(1 - i\cdot n) = 0",
         rf"n = \frac{{1}}{{i}} = \frac{{100}}{{{_numtex(r)}}} = {shown}",
-        rf"n = {ans}\ \text{{years{rounding}}}",
+        MemoLine(rf"n = {ans}\ \text{{years{rounding}}}", engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -677,12 +732,12 @@ def _monthly_growth_rate_rate(p: dict) -> PartText:
         r"Calculate $r$, correct to one decimal place.",
         [
             rf"A = P{_PER_MONTH}^{{n}}",
-            rf"{_zar(a)} = {_zar(big_p, 0)}{_PER_MONTH}^{{{n}}}",
+            MemoLine(rf"{_zar(a)} = {_zar(big_p, 0)}{_PER_MONTH}^{{{n}}}", hand=1),
             rf"{_PER_MONTH}^{{{n}}} = \frac{{{_zar(a)}}}{{{_zar(big_p, 0)}}} = "
             rf"{_dots(p['factor'], 5)}",
-            rf"1 + \frac{{r}}{{1200}} = {_dots(1 + p['i'], 5)}",
+            MemoLine(rf"1 + \frac{{r}}{{1200}} = {_dots(1 + p['i'], 5)}", hand=1),
             rf"r = 1200 \times {_dots(p['i'], 5)} = {_dots(p['rate_exact'], 2)}",
-            rf"r = {_rate1(p['rate'])}\%",
+            MemoLine(rf"r = {_rate1(p['rate'])}\%", engine=1),
         ],
     )
 
@@ -694,9 +749,13 @@ def _monthly_growth_rate_effective(p: dict) -> PartText:
         "interest rate, correct to two decimal places.",
         [
             rf"1 + i_{{\text{{eff}}}} = {_PER_MONTH}^{{12}}",
-            rf"1 + i_{{\text{{eff}}}} = \left(1 + \frac{{{rate}}}{{1200}}\right)^{{12}}"
-            rf" = {_dots(1 + p['effective'] / 100, 5)}",
-            rf"i_{{\text{{eff}}}} = {_rate2(p['effective'])}\%",
+            MemoLine(
+                rf"1 + i_{{\text{{eff}}}} = "
+                rf"\left(1 + \frac{{{rate}}}{{1200}}\right)^{{12}}"
+                rf" = {_dots(1 + p['effective'] / 100, 5)}",
+                hand=1,
+            ),
+            MemoLine(rf"i_{{\text{{eff}}}} = {_rate2(p['effective'])}\%", engine=1),
         ],
     )
 
@@ -751,10 +810,16 @@ def _lx_total_interest(p: dict) -> PartText:
     return PartText(
         f"Calculate the total interest paid over the {p['years']} years.",
         [
-            rf"\text{{Total paid}} = {_zar(p['instalment'])} \times {p['months']} = "
-            rf"{_zar(p['paid'])}",
-            rf"\text{{Interest}} = {_zar(p['paid'])} - {_zar(p['loan'], 0)} = "
-            rf"{_zar(p['interest'])}",
+            MemoLine(
+                rf"\text{{Total paid}} = {_zar(p['instalment'])} \times "
+                rf"{p['months']} = {_zar(p['paid'])}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{Interest}} = {_zar(p['paid'])} - {_zar(p['loan'], 0)} = "
+                rf"{_zar(p['interest'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -774,15 +839,29 @@ def _lx_months_earlier(p: dict) -> PartText:
         f"plus an extra {_rand(p['extra'], 0)}. After that the instalments carry "
         "on as before. How many months earlier will the loan be paid off?",
         [
-            rf"\text{{Instalments paid by {_lx_date(p, k)}: }} {k}, \text{{ so }} "
-            rf"{p['months']} - {k} = {left} \text{{ remain}}",
-            rf"\text{{Balance}} = {_lx_annuity(x, i, left)} = {_zar(p['owed'])}",
-            rf"{_zar(p['owed'])} - {_zar(p['extra'], 0)} = {_zar(p['reduced'])}",
-            rf"{_zar(p['reduced'])} = {_lx_annuity(x, i, 'n')}",
+            # n by hand; then i and the substitution by hand, the balance graded
+            MemoLine(
+                rf"\text{{Instalments paid by {_lx_date(p, k)}: }} {k}, "
+                rf"\text{{ so }} {p['months']} - {k} = {left} \text{{ remain}}",
+                hand=1,
+            ),
+            MemoLine.of(
+                Ticked(rf"\text{{Balance}} = {_lx_annuity(x, i, left)}", hand=2),
+                " = ",
+                Ticked(_zar(p["owed"]), engine=1),
+            ),
+            MemoLine(
+                rf"{_zar(p['owed'])} - {_zar(p['extra'], 0)} = {_zar(p['reduced'])}",
+                engine=1,
+            ),
+            MemoLine(rf"{_zar(p['reduced'])} = {_lx_annuity(x, i, 'n')}", hand=1),
             rf"n = -\dfrac{{\log\left(1 - \dfrac{{{_zar(p['reduced'])} \times {i}}}"
             rf"{{{x}}}\right)}}{{\log\left(1 + {i}\right)}} = {n}",
-            rf"\text{{{p['payments']} more payments, the last a smaller one: }} "
-            rf"{left} - {p['payments']} = {p['earlier']} \text{{ months earlier}}",
+            MemoLine(
+                rf"\text{{{p['payments']} more payments, the last a smaller one: }} "
+                rf"{left} - {p['payments']} = {p['earlier']} \text{{ months earlier}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -839,12 +918,27 @@ def _ld_months(p: dict) -> PartText:
     return PartText(
         "How many months after the loan is granted will the final payment be made?",
         [
-            rf"A = {_zar(p['loan'], 0)}\left(1 + {i}\right)^{{{p['missed']}}} = {a}",
-            rf"{a} = {_lx_annuity(x, i, 'n')}",
-            rf"n = -\dfrac{{\log\left(1 - \dfrac{{{a} \times {i}}}{{{x}}}\right)}}"
-            rf"{{\log\left(1 + {i}\right)}} = {n}",
-            rf"\text{{{p['full']} full payments and a smaller one: }} "
-            rf"{p['missed']} + {p['payments']} = {p['months']} \text{{ months}}",
+            MemoLine(
+                rf"A = {_zar(p['loan'], 0)}\left(1 + {i}\right)^{{{p['missed']}}} "
+                rf"= {a}",
+                engine=1,
+            ),
+            MemoLine(rf"{a} = {_lx_annuity(x, i, 'n')}", hand=1),  # substitution
+            # the use of logs by hand, n graded
+            MemoLine.of(
+                Ticked(
+                    rf"n = -\dfrac{{\log\left(1 - \dfrac{{{a} \times {i}}}{{{x}}}"
+                    rf"\right)}}{{\log\left(1 + {i}\right)}}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(n, engine=1),
+            ),
+            MemoLine(
+                rf"\text{{{p['full']} full payments and a smaller one: }} "
+                rf"{p['missed']} + {p['payments']} = {p['months']} \text{{ months}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -855,11 +949,22 @@ def _ld_final(p: dict) -> PartText:
     return PartText(
         "Calculate the amount of the final payment.",
         [
-            rf"n - {p['full']} = {part}",
-            rf"\text{{Owed after {p['full']} payments}} = {_lx_annuity(x, i, part)}"
-            rf" = {left}",
-            rf"\text{{Final payment}} = {left} \times \left(1 + {i}\right) = "
-            rf"{_zar(p['final'])}",
+            MemoLine(rf"n - {p['full']} = {part}", engine=1),
+            # the substitution by hand, the balance graded
+            MemoLine.of(
+                Ticked(
+                    rf"\text{{Owed after {p['full']} payments}} = "
+                    rf"{_lx_annuity(x, i, part)}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(left, engine=1),
+            ),
+            MemoLine(
+                rf"\text{{Final payment}} = {left} \times \left(1 + {i}\right) = "
+                rf"{_zar(p['final'])}",
+                engine=1,
+            ),
         ],
     )
 

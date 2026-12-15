@@ -55,7 +55,7 @@ from render.exponential import exponential_scene
 from render.hyperbola import hyperbola_scene
 from render.line import line_scene
 from render.parabola import parabola_scene, parabola_vertex_scene
-from worksheets.cards import ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -303,8 +303,12 @@ def _hyperbola_m(v: _HyperbolaValues) -> PartText:
     return PartText(
         "Write down the coordinates of M.",
         [
-            rf"\text{{asymptotes }} x = {mx},\ y = {my}\;\Rightarrow\; "
-            rf"M = ({mx};\ {my})"
+            MemoLine.of(  # a tick per coordinate
+                rf"\text{{asymptotes }} x = {mx},\ y = {my}\;\Rightarrow\; M = (",
+                Ticked(f"{mx}", engine=1),
+                r";\ ",
+                Ticked(f"{my})", engine=1),
+            )
         ],
     )
 
@@ -315,9 +319,12 @@ def _hyperbola_d(v: _HyperbolaValues) -> PartText:
     return PartText(
         "Calculate the coordinates of D, the $y$-intercept of $f$.",
         [
-            rf"x = 0:\quad f(0) = \dfrac{{{a}}}{{0 {_signed(p)}}} {_signed(q)} "
-            rf"= {dy_tex}",
-            rf"D = (0;\ {dy_tex})",
+            MemoLine(
+                rf"x = 0:\quad f(0) = \dfrac{{{a}}}{{0 {_signed(p)}}} {_signed(q)} "
+                rf"= {dy_tex}",
+                hand=1,
+            ),
+            MemoLine(rf"D = (0;\ {dy_tex})", engine=1),
         ],
     )
 
@@ -327,8 +334,15 @@ def _hyperbola_t(v: _HyperbolaValues) -> PartText:
     return PartText(
         "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
         [
-            rf"\text{{through }} M({mx};\ {my}):\quad "
-            rf"{my} = {mx} + t \;\Rightarrow\; t = {v.t}"
+            # the substitution (by hand) and t (graded) on the one line
+            MemoLine.of(
+                Ticked(
+                    rf"\text{{through }} M({mx};\ {my}):\quad {my} = {mx} + t",
+                    hand=1,
+                ),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"t = {v.t}", engine=1),
+            )
         ],
     )
 
@@ -340,9 +354,12 @@ def _hyperbola_f_le_0(v: _HyperbolaValues) -> PartText:
     return PartText(
         rf"Determine the values of $x$ for which $f(x) {v.ineq} 0$.",
         [
-            rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)} {v.ineq} 0 \;\Rightarrow\; "
-            rf"x\text{{-intercept }} C = {cx_tex}",
-            rf"\therefore\; {region}",
+            MemoLine(
+                rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)} {v.ineq} 0 "
+                rf"\;\Rightarrow\; x\text{{-intercept }} C = {cx_tex}",
+                hand=2,
+            ),
+            MemoLine(rf"\therefore\; {region}", engine=2),
         ],
     )
 
@@ -352,10 +369,17 @@ def _hyperbola_a(v: _HyperbolaValues) -> PartText:
     return PartText(
         "Calculate the coordinates of A, the point on $f$ closest to M.",
         [
-            rf"\text{{minimise }} D^2 = {_factor_tex(v.mx)}^2 + "
-            rf"\left(\dfrac{{{a}}}{{{v.denom}}}\right)^2",
-            rf"u^4 = {a}^2 \;\Rightarrow\; u = {v.sqrt_a},"
-            rf"\quad A = ({v.ax};\ {v.ay})",
+            MemoLine(
+                rf"\text{{minimise }} D^2 = {_factor_tex(v.mx)}^2 + "
+                rf"\left(\dfrac{{{a}}}{{{v.denom}}}\right)^2",
+                hand=1,
+            ),
+            MemoLine.of(  # a tick per coordinate
+                rf"u^4 = {a}^2 \;\Rightarrow\; u = {v.sqrt_a},\quad A = (",
+                Ticked(f"{v.ax}", engine=1),
+                r";\ ",
+                Ticked(f"{v.ay})", engine=1),
+            ),
         ],
     )
 
@@ -369,9 +393,12 @@ def _hyperbola_aa(v: _HyperbolaValues) -> PartText:
         rf"$h(x) = \dfrac{{-{v.a}}}{{{h_denom}}} {_signed(v.q)}$. "
         r"If $A'$ is the image of A, calculate the length of $AA'$.",
         [
-            r"h(x) = f(-x):\ \text{reflection in the }y\text{-axis}",
-            rf"A' = ({-ax};\ {v.ay}) \;\Rightarrow\; "
-            rf"AA' = 2\lvert {ax} \rvert = {v.aap}",
+            MemoLine(r"h(x) = f(-x):\ \text{reflection in the }y\text{-axis}", hand=1),
+            MemoLine(
+                rf"A' = ({-ax};\ {v.ay}) \;\Rightarrow\; "
+                rf"AA' = 2\lvert {ax} \rvert = {v.aap}",
+                engine=1,
+            ),
         ],
     )
 
@@ -448,7 +475,12 @@ def _features_values(model: ProblemModel) -> _FeaturesValues:
 def _features_p(v: _FeaturesValues) -> PartText:
     return PartText(
         "Write down the value of $p$.",
-        [rf"x + p = 0 \text{{ at }} x = {v.mx} \;\Rightarrow\; p = {v.p}"],
+        [
+            MemoLine(
+                rf"x + p = 0 \text{{ at }} x = {v.mx} \;\Rightarrow\; p = {v.p}",
+                engine=1,
+            )
+        ],
     )
 
 
@@ -459,9 +491,12 @@ def _features_q(v: _FeaturesValues) -> PartText:
     return PartText(
         "Determine the value of $q$.",
         [
-            rf"\text{{the asymptotes meet at }} ({v.mx};\ q)"
-            rf"\text{{, which lies on }} {v.line_tex}",
-            rf"{through} = {v.q}",
+            MemoLine(
+                rf"\text{{the asymptotes meet at }} ({v.mx};\ q)"
+                rf"\text{{, which lies on }} {v.line_tex}",
+                hand=1,
+            ),
+            MemoLine(rf"{through} = {v.q}", engine=1),
         ],
     )
 
@@ -470,8 +505,11 @@ def _features_a(v: _FeaturesValues) -> PartText:
     return PartText(
         "Calculate the value of $a$.",
         [
-            rf"f(0) = \dfrac{{a}}{{{v.p}}} {_signed(v.q)} = {v.y0}",
-            rf"a = {_par(v.p)}\left({v.y0} {_signed(-v.q)}\right) = {v.a}",
+            MemoLine(rf"f(0) = \dfrac{{a}}{{{v.p}}} {_signed(v.q)} = {v.y0}", hand=1),
+            MemoLine(
+                rf"a = {_par(v.p)}\left({v.y0} {_signed(-v.q)}\right) = {v.a}",
+                engine=1,
+            ),
         ],
     )
 
@@ -485,9 +523,12 @@ def _features_sign(v: _FeaturesValues) -> PartText:
         rf"Determine the values of $x$ for which $f(x) {rel} 0$.",
         [
             rf"f(x) = {f_tex}",
-            rf"f(x) = 0:\quad \dfrac{{{v.a}}}{{{v.denom}}} = {-v.q}"
-            rf" \;\Rightarrow\; x = {cx}",
-            rf"\therefore\; {region}",
+            MemoLine(
+                rf"f(x) = 0:\quad \dfrac{{{v.a}}}{{{v.denom}}} = {-v.q}"
+                rf" \;\Rightarrow\; x = {cx}",
+                hand=1,
+            ),
+            MemoLine(rf"\therefore\; {region}", engine=2),
         ],
     )
 
@@ -524,9 +565,13 @@ def _features_transform(v: _FeaturesValues) -> PartText:
             rf"h'(x) {h_rel} 0 \text{{ turns }} f \text{{ the other way}}",
             rf"\text{{keep the asymptotes }} x = {v.mx} \text{{ and }} y = {v.q}"
             rf":\quad h(x) = {h_tex}",
-            r"\text{any one of:}\quad\begin{array}{l}"
-            + r" \\ \text{or } ".join(ways)
-            + r"\end{array}",
+            # the DBE memo's two marks sit on the transformation named
+            MemoLine(
+                r"\text{any one of:}\quad\begin{array}{l}"
+                + r" \\ \text{or } ".join(ways)
+                + r"\end{array}",
+                hand=2,
+            ),
         ],
     )
 
@@ -630,10 +675,20 @@ def _parabola_f_formula(v: _ParabolaValues) -> PartText:
     return PartText(
         rf"Show that $f(x) = {f_tex}$.",
         [
-            rf"\text{{turning point }} C({h};\ {q})"
-            rf"\;\Rightarrow\; f(x) = a(x {_signed(p)})^2 + {q}",
-            rf"\text{{sub }} B({bx};\ {by}):\quad {by} = a({bx} {_signed(p)})^2"
-            rf" + {q} \;\Rightarrow\; a = {a}",
+            MemoLine(
+                rf"\text{{turning point }} C({h};\ {q})"
+                rf"\;\Rightarrow\; f(x) = a(x {_signed(p)})^2 + {q}",
+                hand=1,
+            ),
+            MemoLine.of(  # the substitution by hand, a graded
+                Ticked(
+                    rf"\text{{sub }} B({bx};\ {by}):\quad "
+                    rf"{by} = a({bx} {_signed(p)})^2 + {q}",
+                    hand=1,
+                ),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"a = {a}", engine=1),
+            ),
             rf"f(x) = {a}(x {_signed(p)})^2 + {q} = {f_tex}",
         ],
     )
@@ -646,10 +701,16 @@ def _parabola_k_no_roots(v: _ParabolaValues) -> PartText:
         r"Determine the value(s) of $k$ for which $h(x) = f(x) + k$ "
         r"will have no real roots.",
         [
-            rf"h(x) = {f_tex} + k;\quad "
-            rf"\text{{maximum value }} = {q} + k \ (\text{{at }} x = {h})",
-            rf"\text{{downward, no real roots}} \Rightarrow {q} + k < 0"
-            rf" \;\Rightarrow\; k < {-q}",
+            MemoLine(
+                rf"h(x) = {f_tex} + k;\quad "
+                rf"\text{{maximum value }} = {q} + k \ (\text{{at }} x = {h})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\text{{downward, no real roots}} \Rightarrow {q} + k < 0"
+                rf" \;\Rightarrow\; k < {-q}",
+                engine=1,
+            ),
         ],
     )
 
@@ -664,11 +725,18 @@ def _parabola_sketch_g(v: _ParabolaValues) -> PartText:
         [
             rf"\text{{reflect in }} y = {q}:\quad "
             rf"g'(x) = 2({q}) - f(x) = {gp_tex}",
-            rf"g'(x) = {gp_tex} > 0 \text{{ for all }} x"
-            rf"\ (\text{{minimum }} = {q} > 0)",
-            rf"$\therefore g$ is strictly increasing: no stationary points, "
-            rf"inflection at $x = {h}$.",
-            r"Sketch: an always-increasing cubic with $g(0) < 0$.",
+            MemoLine(
+                rf"g'(x) = {gp_tex} > 0 \text{{ for all }} x"
+                rf"\ (\text{{minimum }} = {q} > 0)",
+                hand=1,
+            ),
+            MemoLine(
+                rf"$\therefore g$ is strictly increasing: no stationary points, "
+                rf"inflection at $x = {h}$.",
+                hand=1,
+            ),
+            # the shape, and g(0) < 0
+            MemoLine(r"Sketch: an always-increasing cubic with $g(0) < 0$.", hand=2),
         ],
     )
 
@@ -787,9 +855,19 @@ def _exponential_p_q(v: _ExponentialValues) -> PartText:
     return PartText(
         "Calculate the values of $p$ and $q$.",
         [
-            rf"f(0) = 1 + q = {by} \;\Rightarrow\; q = {q}",
-            rf"f({ax}) = p^{{{ax}}} {_signed(q) if q else ''} = {ay} \;\Rightarrow\; "
-            rf"p^{{{ax}}} = {ay - q} \;\Rightarrow\; {solve_p}",
+            # each line: the substitution by hand, the value graded
+            MemoLine.of(
+                Ticked(rf"f(0) = 1 + q = {by}", hand=1),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"q = {q}", engine=1),
+            ),
+            MemoLine.of(
+                Ticked(
+                    rf"f({ax}) = p^{{{ax}}} {_signed(q) if q else ''} = {ay}", hand=1
+                ),
+                rf" \;\Rightarrow\; p^{{{ax}}} = {ay - q} \;\Rightarrow\; ",
+                Ticked(solve_p, engine=1),
+            ),
         ],
     )
 
@@ -803,7 +881,7 @@ def _exponential_range(v: _ExponentialValues) -> PartText:
     )
     return PartText(
         "Write down the range of $f$.",
-        [rf"{direction} y = {q}: \quad y > {q}"],
+        [MemoLine(rf"{direction} y = {q}: \quad y > {q}", engine=1)],
     )
 
 
@@ -814,11 +892,14 @@ def _exponential_g(v: _ExponentialValues) -> PartText:
         r"The graph of $g^{-1}$, the inverse of $g$, also passes through B. "
         r"Determine the equation of $g$ in the form $y = \ldots$",
         [
-            rf"g^{{-1}} \text{{ through }} B(0;\ {by}) \;\Rightarrow\; "
-            rf"g \text{{ through }} ({by};\ 0)",
-            rf"m = \dfrac{{{ay} - 0}}{{{ax} - ({by})}} = {m_tex}",
-            rf"0 = {m_tex}({by}) + c \;\Rightarrow\; c = {c_tex}",
-            rf"g(x) = {g_tex}",
+            MemoLine(
+                rf"g^{{-1}} \text{{ through }} B(0;\ {by}) \;\Rightarrow\; "
+                rf"g \text{{ through }} ({by};\ 0)",
+                hand=1,
+            ),
+            MemoLine(rf"m = \dfrac{{{ay} - 0}}{{{ax} - ({by})}} = {m_tex}", engine=1),
+            MemoLine(rf"0 = {m_tex}({by}) + c \;\Rightarrow\; c = {c_tex}", hand=1),
+            MemoLine(rf"g(x) = {g_tex}", engine=1),
         ],
     )
 
@@ -828,9 +909,12 @@ def _exponential_g_inverse(v: _ExponentialValues) -> PartText:
     return PartText(
         r"Write down the equation of $g^{-1}$ in the form $y = \ldots$",
         [
-            r"\text{swap } x \leftrightarrow y \text{ in } "
-            rf"y = {g_tex}, \text{{ solve for }} y",
-            rf"g^{{-1}}(x) = {ginv_tex}",
+            MemoLine(
+                r"\text{swap } x \leftrightarrow y \text{ in } "
+                rf"y = {g_tex}, \text{{ solve for }} y",
+                hand=1,
+            ),
+            MemoLine(rf"g^{{-1}}(x) = {ginv_tex}", engine=1),
         ],
     )
 
@@ -1056,12 +1140,12 @@ def _pl_intercepts(v: _ParabolaLineValues) -> PartText:
     f_tex = _desc(v.f)
     factors = _factor_tex(v.r) + _factor_tex(v.s)
     monic = _desc(sympy.expand(v.f / v.a))
-    steps = [rf"{f_tex} = 0"]
+    steps = [MemoLine(rf"{f_tex} = 0", hand=1)]
     if v.a != 1:
         steps.append(rf"{monic} = 0 \quad (\div {_par(v.a)})")
     steps += [
-        rf"{factors} = 0",
-        rf"x = {min(v.r, v.s)} \text{{ or }} x = {max(v.r, v.s)}",
+        MemoLine(rf"{factors} = 0", hand=1),
+        MemoLine(rf"x = {min(v.r, v.s)} \text{{ or }} x = {max(v.r, v.s)}", engine=1),
     ]
     return PartText("Calculate the $x$-coordinates of A and B.", steps)
 
@@ -1074,8 +1158,15 @@ def _pl_turning_point(v: _ParabolaLineValues) -> PartText:
     return PartText(
         "Calculate the coordinates of D.",
         [
-            rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2({v.a})}} = {v.dx}",
-            rf"f({v.dx}) = {f_at} = {v.dy}",
+            # the formula by hand, x graded (the DBE memo ticks this line twice)
+            MemoLine.of(
+                Ticked(
+                    rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2({v.a})}}", hand=1
+                ),
+                " = ",
+                Ticked(f"{v.dx}", engine=1),
+            ),
+            MemoLine(rf"f({v.dx}) = {f_at} = {v.dy}", engine=1),
             rf"D = ({v.dx};\ {v.dy})",
         ],
     )
@@ -1087,7 +1178,8 @@ def _pl_range(v: _ParabolaLineValues) -> PartText:
     else:
         why, rel = r"a > 0:\ \text{D is a minimum}", r"\ge"
     return PartText(
-        "Write down the range of $f$.", [rf"{why} \;\Rightarrow\; y {rel} {v.dy}"]
+        "Write down the range of $f$.",
+        [MemoLine(rf"{why} \;\Rightarrow\; y {rel} {v.dy}", engine=1)],
     )
 
 
@@ -1095,9 +1187,9 @@ def _pl_g(v: _ParabolaLineValues) -> PartText:
     return PartText(
         "Determine the equation of $g$.",
         [
-            rf"C = (0;\ {v.cy}),\ B = ({v.r};\ 0)",
-            rf"m = \dfrac{{{v.cy} - 0}}{{0 - {_par(v.r)}}} = {v.m}",
-            rf"g(x) = {_desc(v.g)}",
+            MemoLine(rf"C = (0;\ {v.cy}),\ B = ({v.r};\ 0)", hand=1),
+            MemoLine(rf"m = \dfrac{{{v.cy} - 0}}{{0 - {_par(v.r)}}} = {v.m}", engine=1),
+            MemoLine(rf"g(x) = {_desc(v.g)}", engine=1),
         ],
     )
 
@@ -1108,10 +1200,16 @@ def _pl_f_vs_g(v: _ParabolaLineValues) -> PartText:
     return PartText(
         rf"Determine the values of $x$ for which $f(x) {rel} g(x)$.",
         [
-            rf"f \text{{ and }} g \text{{ meet at C }} (x = 0) "
-            rf"\text{{ and B }} (x = {v.r})",
-            rf"f \text{{ lies {side} }} g \text{{ between them}}: \quad "
-            rf"{lo} \le x \le {hi}",
+            MemoLine(
+                rf"f \text{{ and }} g \text{{ meet at C }} (x = 0) "
+                rf"\text{{ and B }} (x = {v.r})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"f \text{{ lies {side} }} g \text{{ between them}}: \quad "
+                rf"{lo} \le x \le {hi}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1129,12 +1227,18 @@ def _pl_max_distance(v: _ParabolaLineValues) -> PartText:
         rf"Calculate the maximum vertical distance between $f$ and $g$ for "
         rf"${lo} \le x \le {hi}$.",
         [
-            rf"d(x) = {name}",
-            rf"d(x) = {_desc(gap)}",
-            rf"d'(x) = {_desc(sympy.diff(gap, x))} = 0 \;\Rightarrow\; "
-            rf"x = {v.tx}",
-            rf"d({v.tx}) = {_coef(lead)}({v.tx})^2 {_signed(gap.coeff(x, 1))}({v.tx}) "
-            rf"= {v.max_distance}",
+            MemoLine(rf"d(x) = {name}", hand=1),
+            MemoLine(rf"d(x) = {_desc(gap)}", hand=1),
+            MemoLine(
+                rf"d'(x) = {_desc(sympy.diff(gap, x))} = 0 \;\Rightarrow\; "
+                rf"x = {v.tx}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"d({v.tx}) = {_coef(lead)}({v.tx})^2 "
+                rf"{_signed(gap.coeff(x, 1))}({v.tx}) = {v.max_distance}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1145,9 +1249,15 @@ def _pl_tangent_point(v: _ParabolaLineValues) -> PartText:
         "Determine the coordinates of the point on $f$ at which the tangent to $f$ "
         "is parallel to $g$.",
         [
-            rf"f'(x) = {_desc(sympy.diff(v.f, x))}",
-            rf"f'(x) = m_g = {v.m} \;\Rightarrow\; x = {v.tx}",
-            rf"f({v.tx}) = {v.ty} \;\Rightarrow\; ({v.tx};\ {v.ty})",
+            MemoLine(rf"f'(x) = {_desc(sympy.diff(v.f, x))}", hand=1),
+            MemoLine.of(
+                Ticked(rf"f'(x) = m_g = {v.m}", hand=1),
+                r" \;\Rightarrow\; ",
+                Ticked(rf"x = {v.tx}", engine=1),
+            ),
+            MemoLine(
+                rf"f({v.tx}) = {v.ty} \;\Rightarrow\; ({v.tx};\ {v.ty})", engine=1
+            ),
         ],
     )
 
@@ -1164,13 +1274,20 @@ def _pl_k_tangent(v: _ParabolaLineValues) -> PartText:
     return PartText(
         rf"Determine the value of $k$ for which the line ${_pl_line(v)}$ is a "
         r"tangent to $f$.",
+        # ticked for 2024 November's five marks (the part's own default is 2)
         [
-            rf"f'(x) = {_desc(sympy.diff(v.f, x))}",
-            rf"{_desc(sympy.diff(v.f, x))} = {v.m}",
-            rf"x = {v.tx}",
-            rf"f({v.tx}) = {v.ty}:\ \text{{it touches }} f \text{{ at }} "
-            rf"({v.tx};\ {v.ty})",
-            rf"{v.ty} = {_par(v.m)}({v.tx}) + k \;\Rightarrow\; k = {v.k_tangent}",
+            MemoLine(rf"f'(x) = {_desc(sympy.diff(v.f, x))}", hand=1),
+            MemoLine(rf"{_desc(sympy.diff(v.f, x))} = {v.m}", hand=1),
+            MemoLine(rf"x = {v.tx}", hand=1),
+            MemoLine(
+                rf"f({v.tx}) = {v.ty}:\ \text{{it touches }} f \text{{ at }} "
+                rf"({v.tx};\ {v.ty})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{v.ty} = {_par(v.m)}({v.tx}) + k \;\Rightarrow\; k = {v.k_tangent}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1186,10 +1303,13 @@ def _pl_k_two_meets(v: _ParabolaLineValues) -> PartText:
         rf"Determine the values of $k$ for which the line ${_pl_line(v)}$ meets $f$ "
         r"at two points.",
         [
-            rf"{_desc(v.f)} = {_pl_line(v)[4:]} \;\Rightarrow\; "
-            rf"{_desc(eq)} - k = 0",
-            rf"\Delta = {_desc(disc)} > 0",
-            rf"\therefore\; k {k_rel} {v.k_tangent}",
+            MemoLine(
+                rf"{_desc(v.f)} = {_pl_line(v)[4:]} \;\Rightarrow\; "
+                rf"{_desc(eq)} - k = 0",
+                hand=1,
+            ),
+            MemoLine(rf"\Delta = {_desc(disc)} > 0", hand=1),
+            MemoLine(rf"\therefore\; k {k_rel} {v.k_tangent}", engine=1),
         ],
     )
 
@@ -1317,7 +1437,10 @@ def template_hyperbola_and_line(params: dict, detail: str = "full") -> ProblemCa
 def _hl_domain(v: _HyperbolaLineValues) -> PartText:
     return PartText(
         "Write down the domain of $f$.",
-        [rf"{v.denom} \ne 0", rf"x \in \mathbb{{R}},\ x \ne {-v.p}"],
+        [
+            rf"{v.denom} \ne 0",
+            MemoLine(rf"x \in \mathbb{{R}},\ x \ne {-v.p}", engine=1),
+        ],
     )
 
 
@@ -1326,7 +1449,7 @@ def _hl_b(v: _HyperbolaLineValues) -> PartText:
         "Calculate the coordinates of B.",
         [
             rf"f(0) = \dfrac{{{v.a}}}{{0 {_signed(v.p)}}} {_signed(v.q)} = {v.yb}",
-            rf"B = (0;\ {v.yb})",
+            MemoLine(rf"B = (0;\ {v.yb})", engine=1),
         ],
     )
 
@@ -1335,10 +1458,10 @@ def _hl_a(v: _HyperbolaLineValues) -> PartText:
     return PartText(
         "Calculate the coordinates of A.",
         [
-            rf"{_hl_f_tex(v)} = 0",
+            MemoLine(rf"{_hl_f_tex(v)} = 0", hand=1),
             rf"\dfrac{{{v.a}}}{{{v.denom}}} = {-v.q}",
             rf"{v.denom} = {sympy.Rational(v.a, -v.q)} \;\Rightarrow\; x = {v.xa}",
-            rf"A = ({v.xa};\ 0)",
+            MemoLine(rf"A = ({v.xa};\ 0)", engine=1),
         ],
     )
 
@@ -1350,8 +1473,11 @@ def _hl_h(v: _HyperbolaLineValues) -> PartText:
         r"the equation of $h$ in the form $h(x) = \ldots$",
         [
             rf"M = ({-v.p};\ {v.q})",
-            rf"y = x + c:\quad {v.q} = {-v.p} + c \;\Rightarrow\; c = {v.t}",
-            rf"h(x) = {h}",
+            MemoLine(
+                rf"y = x + c:\quad {v.q} = {-v.p} + c \;\Rightarrow\; c = {v.t}",
+                hand=1,
+            ),
+            MemoLine(rf"h(x) = {h}", engine=1),
         ],
     )
 
@@ -1361,11 +1487,14 @@ def _hl_g_h(v: _HyperbolaLineValues) -> PartText:
     return PartText(
         "Calculate the coordinates of the point where $g$ and $h$ intersect.",
         [
-            rf"{_line_tex(v.m, -v.yb)} = {h}",
+            MemoLine(rf"{_line_tex(v.m, -v.yb)} = {h}", hand=1),
             rf"{sympy.latex(v.m - 1)}x = {v.t + v.yb}",
-            rf"x = {v.gh_x}",
-            rf"y = {v.gh_x} {_signed(v.t)} = {v.gh_y}"
-            rf" \;\Rightarrow\; ({v.gh_x};\ {v.gh_y})",
+            MemoLine(rf"x = {v.gh_x}", engine=1),
+            MemoLine(
+                rf"y = {v.gh_x} {_signed(v.t)} = {v.gh_y}"
+                rf" \;\Rightarrow\; ({v.gh_x};\ {v.gh_y})",
+                engine=1,
+            ),
             # a coincidence, not a slip: say so, so a familiar answer isn't doubted
             *(
                 [r"\text{This is A: A lies on } g \text{ and on } h \text{.}"]
@@ -1381,9 +1510,12 @@ def _hl_f_plus_g(v: _HyperbolaLineValues) -> PartText:
         r"Use the graphs to determine the values of $x$ for which "
         r"$f(x) + g(x) \ge 0$.",
         [
-            r"f(x) + g(x) \ge 0 \iff f(x) \ge -g(x)",
+            MemoLine(r"f(x) + g(x) \ge 0 \iff f(x) \ge -g(x)", hand=1),
             rf"-g(x) = {_line_tex(-v.m, v.yb)}:\ \text{{the line through A and B}}",
-            rf"f \text{{ on or above }} {{-g}}:\quad {_ineq(v.f_plus_g_set)}",
+            MemoLine(
+                rf"f \text{{ on or above }} {{-g}}:\quad {_ineq(v.f_plus_g_set)}",
+                engine=2,
+            ),
         ],
     )
 
@@ -1398,11 +1530,19 @@ def _hl_k_area(v: _HyperbolaLineValues) -> PartText:
         rf"D and its third vertex on $g$. Calculate the values of $k$ for which its "
         rf"area is {v.area} square units.",
         [
-            rf"AD = \lvert k {_signed(-v.xa)} \rvert,\quad \text{{height}} = "
-            rf"\lvert g(k) \rvert = {m_abs}\lvert k {_signed(-v.xa)} \rvert",
-            rf"\tfrac{{1}}{{2}}{times}{base}^2 = {v.area}",
+            # the base and the height, a mark each
+            MemoLine.of(
+                Ticked(rf"AD = \lvert k {_signed(-v.xa)} \rvert", hand=1),
+                r",\quad ",
+                Ticked(
+                    rf"\text{{height}} = \lvert g(k) \rvert = "
+                    rf"{m_abs}\lvert k {_signed(-v.xa)} \rvert",
+                    hand=1,
+                ),
+            ),
+            MemoLine(rf"\tfrac{{1}}{{2}}{times}{base}^2 = {v.area}", hand=1),
             rf"{base}^2 = {v.d * v.d} \;\Rightarrow\; k {_signed(-v.xa)} = \pm {v.d}",
-            rf"k = {lo} \text{{ or }} k = {hi}",
+            MemoLine(rf"k = {lo} \text{{ or }} k = {hi}", engine=1),
         ],
     )
 
@@ -1483,7 +1623,10 @@ def template_hyperbola_from_line_meetings(
 def _meetings_x_int(p: dict) -> PartText:
     return PartText(
         "Write down the coordinates of the $x$-intercept of $g$ in terms of $p$.",
-        [r"g \text{ crosses the } x\text{-axis on } x = -p", r"(-p;\ 0)"],
+        [
+            r"g \text{ crosses the } x\text{-axis on } x = -p",
+            MemoLine(r"(-p;\ 0)", engine=1),
+        ],
     )
 
 
@@ -1497,16 +1640,23 @@ def _meetings_equation(p: dict) -> PartText:
         rf"of $f$.",
         [
             r"(-c;\ 0) \text{ is on } x = -p\text{, so } p = c",
-            rf"q = g({h}) = {h} + c",
-            rf"f(x) = {f_c}",
+            MemoLine(rf"q = g({h}) = {h} + c", hand=1),
+            MemoLine(rf"f(x) = {f_c}", hand=1),
             rf"(0;\ c):\ c = \dfrac{{a}}{{c}} {_signed(h)} + c \;\Rightarrow\; "
             rf"a = {_c_term(-h)}",
-            rf"({x_f};\ {x_f} + c):\ {x_f} + c = "
-            rf"\dfrac{{{_c_term(-h)}}}{{{x_f} + c}} {_signed(h)} + c",
+            MemoLine(
+                rf"({x_f};\ {x_f} + c):\ {x_f} + c = "
+                rf"\dfrac{{{_c_term(-h)}}}{{{x_f} + c}} {_signed(h)} + c",
+                hand=1,
+            ),
             rf"{'' if k == 1 else _par(k)}({x_f} + c) = {_c_term(-h)}",
             rf"{k * x_f} {'+' if k > 0 else '-'} {_c_term(abs(k))} = {_c_term(-h)}",
             rf"{_c_term(x_f)} = {-k * x_f} \;\Rightarrow\; c = {c}",
-            rf"a = {a},\quad q = {h} {_signed(c)} = {q}",
+            MemoLine.of(
+                Ticked(rf"a = {a}", engine=1),
+                r",\quad ",
+                Ticked(rf"q = {h} {_signed(c)} = {q}", engine=1),
+            ),
             rf"f(x) = \dfrac{{{a}}}{{x {_signed(c)}}} {_signed(q)}",
         ],
     )
@@ -1525,8 +1675,11 @@ def _meetings_shift(p: dict) -> PartText:
             rf"\text{{axes of symmetry: }} y = \pm(x {_signed(c)}) {_signed(q)}",
             rf"a > 0\text{{: the one that cuts }} f \text{{ is }} y = {axis}",
             rf"g(x) = x {_signed(c)} \to y = {axis}",
-            rf"\text{{{abs(q)} {units} {vert} (or {abs(q)} {units} to the "
-            rf"{horiz})}}",
+            MemoLine(
+                rf"\text{{{abs(q)} {units} {vert} (or {abs(q)} {units} to the "
+                rf"{horiz})}}",
+                hand=2,
+            ),
         ],
     )
 
@@ -1675,8 +1828,15 @@ def _pe_turning_point(v: _ParabolaExpValues) -> PartText:
     return PartText(
         "Calculate the coordinates of D.",
         [
-            rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2{_par(v.a)}}} = {v.xd}",
-            rf"g({v.xd}) = {g_at} = {v.yd}",
+            MemoLine.of(
+                Ticked(
+                    rf"x = -\dfrac{{b}}{{2a}} = -\dfrac{{{v.b}}}{{2{_par(v.a)}}}",
+                    hand=1,
+                ),
+                " = ",
+                Ticked(f"{v.xd}", engine=1),
+            ),
+            MemoLine(rf"g({v.xd}) = {g_at} = {v.yd}", engine=1),
             rf"D = ({v.xd};\ {v.yd})",
         ],
     )
@@ -1688,19 +1848,19 @@ def _pe_monotone(v: _ParabolaExpValues) -> PartText:
         rf"Write down the values of $x$ for which $g$ is {v.monotone}.",
         [
             rf"g \text{{ opens {opens}, its axis at }} x = {v.xd}",
-            _ineq(v.monotone_set),
+            MemoLine(_ineq(v.monotone_set), engine=1),
         ],
     )
 
 
 def _pe_roots(v: _ParabolaExpValues) -> PartText:
     g_tex = _desc(v.g)
-    steps = [rf"{g_tex} = 0"]
+    steps = [MemoLine(rf"{g_tex} = 0", hand=1)]
     if v.a != 1:
         steps.append(rf"{_desc(sympy.expand(v.g / v.a))} = 0 \quad (\div {_par(v.a)})")
     steps += [
-        rf"{_factor_tex(v.r)}{_factor_tex(v.s)} = 0",
-        rf"x = {v.r} \text{{ or }} x = {v.s}",
+        MemoLine(rf"{_factor_tex(v.r)}{_factor_tex(v.s)} = 0", hand=1),
+        MemoLine(rf"x = {v.r} \text{{ or }} x = {v.s}", engine=1),
     ]
     return PartText("Calculate the $x$-intercepts of $g$.", steps)
 
@@ -1714,7 +1874,7 @@ def _pe_k_roots(v: _ParabolaExpValues) -> PartText:
         [
             rf"g(0) = {v.cy},\quad \text{{{extreme} }} g({v.xd}) = {v.yd}",
             rf"y = k \text{{ cuts }} g \text{{ twice, {side} of the }} y\text{{-axis}}",
-            _ineq(v.k_set, "k"),
+            MemoLine(_ineq(v.k_set, "k"), engine=2),
         ],
     )
 
@@ -1726,7 +1886,7 @@ def _pe_range(v: _ParabolaExpValues) -> PartText:
         [
             rf"\text{{asymptote }} y = {v.yd} \text{{ (through D)}},\ f "
             rf"\text{{ {side} it}}",
-            _ineq(v.range_set, "y"),
+            MemoLine(_ineq(v.range_set, "y"), engine=1),
         ],
     )
 
@@ -1738,10 +1898,13 @@ def _pe_base_q(v: _ParabolaExpValues) -> PartText:
     return PartText(
         rf"If DT $= {dt}$ units, calculate the values of $a$ and $q$.",
         [
-            rf"q = {v.q} \quad (\text{{D lies on the asymptote}})",
-            rf"T = ({v.xd};\ {ty})",
-            rf"{ty} = {minus}a^{{{v.xd}}} {_signed(v.q)}",
-            rf"a^{{{v.xd}}} = {dt} \;\Rightarrow\; a = {sympy.latex(v.base)}{root}",
+            MemoLine(rf"q = {v.q} \quad (\text{{D lies on the asymptote}})", engine=1),
+            MemoLine(rf"T = ({v.xd};\ {ty})", hand=1),
+            MemoLine(rf"{ty} = {minus}a^{{{v.xd}}} {_signed(v.q)}", hand=1),
+            MemoLine(
+                rf"a^{{{v.xd}}} = {dt} \;\Rightarrow\; a = {sympy.latex(v.base)}{root}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1749,7 +1912,11 @@ def _pe_base_q(v: _ParabolaExpValues) -> PartText:
 def _pe_is_function(v: _ParabolaExpValues) -> PartText:
     return PartText(
         "Why is $f$ a function?",
-        [r"\text{Every } x\text{-value has exactly one } y\text{-value.}"],
+        [
+            MemoLine(
+                r"\text{Every } x\text{-value has exactly one } y\text{-value.}", hand=1
+            )
+        ],
     )
 
 
@@ -1764,9 +1931,9 @@ def _pe_h_inverse(v: _ParabolaExpValues) -> PartText:
         rf"$h(x) = {_pe_h_def(v)}$. Determine the equation of $h^{{-1}}$, the inverse "
         r"of $h$, in the form $y = \ldots$",
         [
-            rf"h(x) = {_pe_h_def(v)} = {base}^{{x}}",
-            rf"x = {base}^{{y}}",
-            rf"y = \log_{{{sympy.latex(v.base)}}} x",
+            MemoLine(rf"h(x) = {_pe_h_def(v)} = {base}^{{x}}", hand=1),
+            MemoLine(rf"x = {base}^{{y}}", hand=1),
+            MemoLine(rf"y = \log_{{{sympy.latex(v.base)}}} x", engine=1),
         ],
     )
 
@@ -1780,9 +1947,14 @@ def _pe_sketch(v: _ParabolaExpValues) -> PartText:
         r"on $h^{-1}$.",
         [
             rf"T' = ({v.xd};\ {dt}) \text{{ on }} h",
-            rf"T'' = ({dt};\ {v.xd}) \text{{ on }} h^{{-1}}",
-            r"x\text{-intercept } (1;\ 0),\quad \text{asymptote } x = 0",
-            rf"\text{{a log graph, {shape}, through }} (1;\ 0) \text{{ and }} T''",
+            MemoLine(rf"T'' = ({dt};\ {v.xd}) \text{{ on }} h^{{-1}}", hand=1),
+            MemoLine(
+                r"x\text{-intercept } (1;\ 0),\quad \text{asymptote } x = 0", hand=1
+            ),
+            MemoLine(
+                rf"\text{{a log graph, {shape}, through }} (1;\ 0) \text{{ and }} T''",
+                hand=1,
+            ),
         ],
     )
 
@@ -1890,7 +2062,12 @@ def _ph_turning_point(p: dict) -> PartText:
         "Write down the coordinates of B.",
         [
             r"f(x) = a(x - p)^2 + q \text{ has its turning point at } (p;\ q)",
-            rf"B = ({p['tp_x']};\ {p['tp_y']})",
+            MemoLine.of(  # a tick per coordinate
+                "B = (",
+                Ticked(f"{p['tp_x']}", engine=1),
+                r";\ ",
+                Ticked(f"{p['tp_y']})", engine=1),
+            ),
         ],
     )
 
@@ -1898,9 +2075,12 @@ def _ph_turning_point(p: dict) -> PartText:
 def _ph_c_point(p: dict) -> PartText:
     c = _ph_tex(p["c_y"])
     steps = [
-        rf"f(0) = {_ph_coef(p['a'])}(0 {_signed(-p['p'])})^2 {_signed(p['q'])}"
-        rf" = {c}",
-        rf"C = (0;\ {c})",
+        MemoLine(
+            rf"f(0) = {_ph_coef(p['a'])}(0 {_signed(-p['p'])})^2 {_signed(p['q'])}"
+            rf" = {c}",
+            hand=1,
+        ),
+        MemoLine(rf"C = (0;\ {c})", engine=1),
     ]
     if p["c_y"] == 0:
         steps.append(r"\text{C is the origin, an } x\text{-intercept too.}")
@@ -1912,7 +2092,7 @@ def _ph_d_value(p: dict) -> PartText:
         "Calculate the value of $d$.",
         [
             rf"{p['q']} = \dfrac{{d}}{{{p['p']}}}\quad(\text{{B on }} g)",
-            rf"d = {p['d']}",
+            MemoLine(rf"d = {p['d']}", engine=1),
         ],
     )
 
@@ -1920,7 +2100,12 @@ def _ph_d_value(p: dict) -> PartText:
 def _ph_g_range(p: dict) -> PartText:
     return PartText(
         "Write down the range of $g$.",
-        [r"y \in \mathbb{R},\ y \ne 0\quad(\text{the asymptote } y = 0)"],
+        [
+            MemoLine(
+                r"y \in \mathbb{R},\ y \ne 0\quad(\text{the asymptote } y = 0)",
+                engine=1,
+            )
+        ],
     )
 
 
@@ -1942,9 +2127,12 @@ def _ph_product_sign(p: dict) -> PartText:
         [
             r"f(x) = 0, \text{ or } f \text{ and } g \text{ of opposite signs}"
             r"\ (g(x) \ne 0,\ x \ne 0)",
-            f_sign,
-            rf"g(x) > 0 \text{{ for }} {pos},\ g(x) < 0 \text{{ for }} {neg}",
-            _ineq(p["product_set"]),
+            MemoLine(f_sign, hand=1),
+            MemoLine(
+                rf"g(x) > 0 \text{{ for }} {pos},\ g(x) < 0 \text{{ for }} {neg}",
+                hand=1,
+            ),
+            MemoLine(_ineq(p["product_set"]), engine=1),
         ],
     )
 
@@ -1965,12 +2153,18 @@ def _ph_k_no_meet(p: dict) -> PartText:
         rf"Calculate the values of $k$ for which $h(x) = {_ph_h_tex(m, 'k')}$ does "
         r"not meet $g$.",
         [
-            rf"{_ph_h_tex(m, 'k')} = {_ph_g_tex(d)}",
-            rf"{_coef(m)}x^2 + kx {_signed(-d)} = 0",
-            rf"\Delta = k^2 - 4({m})({-d}) < 0\quad(\text{{no real roots}})",
-            rf"k^2 {_signed(4 * m * d)} < 0:\quad \text{{critical values }} "
-            rf"k = \pm {bound}",
-            _ineq(p["k_set"], "k"),
+            MemoLine(rf"{_ph_h_tex(m, 'k')} = {_ph_g_tex(d)}", hand=1),
+            MemoLine(rf"{_coef(m)}x^2 + kx {_signed(-d)} = 0", hand=1),
+            MemoLine(
+                rf"\Delta = k^2 - 4({m})({-d}) < 0\quad(\text{{no real roots}})",
+                hand=1,
+            ),
+            MemoLine(
+                rf"k^2 {_signed(4 * m * d)} < 0:\quad \text{{critical values }} "
+                rf"k = \pm {bound}",
+                hand=1,
+            ),
+            MemoLine(_ineq(p["k_set"], "k"), engine=1),
         ],
     )
 
@@ -1984,10 +2178,18 @@ def _ph_shift_to_tangent(p: dict) -> PartText:
         rf"h(x) = {_line_tex(m, k)}",
         rf"{_line_tex(m, k)} = {_ph_g_tex(d)} \;\Rightarrow\; "
         rf"{_coef(m)}x^2 {_signed(k)}x {_signed(-d)} = 0",
-        rf"x^2 {_signed(-2 * s)}x + {s * s} = 0 \;\Rightarrow\; (x - {s})^2 = 0,\ "
-        rf"x = {s}",
-        rf"R = ({s};\ {r_y}),\quad f({s}) = {f_r}",
-        rf"{f_r} + t = {r_y} \;\Rightarrow\; t = {t}",
+        MemoLine(
+            rf"x^2 {_signed(-2 * s)}x + {s * s} = 0 \;\Rightarrow\; "
+            rf"(x - {s})^2 = 0,\ x = {s}",
+            hand=1,
+        ),
+        # R's y and f there, a mark each
+        MemoLine.of(
+            Ticked(rf"R = ({s};\ {r_y})", hand=1),
+            r",\quad ",
+            Ticked(rf"f({s}) = {f_r}", hand=1),
+        ),
+        MemoLine(rf"{f_r} + t = {r_y} \;\Rightarrow\; t = {t}", engine=1),
     ]
     if (s, p["r_y"]) == (p["tp_x"], p["tp_y"]):
         steps.append(r"\text{R is B: } f \text{ already passes through it.}")
@@ -2091,9 +2293,12 @@ def _el_asymptote(p: dict) -> PartText:
     return PartText(
         "Write down the equation of the asymptote of $f$.",
         [
-            rf"\text{{as }} x \to {'-' if p['b'] > 1 else ''}\infty:\ "
-            rf"{_el_base_tex(p['b'])}^{{x}} \to 0 \text{{, so }} f \to -{p['c']}:"
-            rf"\quad y = -{p['c']}"
+            MemoLine(
+                rf"\text{{as }} x \to {'-' if p['b'] > 1 else ''}\infty:\ "
+                rf"{_el_base_tex(p['b'])}^{{x}} \to 0 \text{{, so }} f \to -{p['c']}:"
+                rf"\quad y = -{p['c']}",
+                engine=1,
+            )
         ],
     )
 
@@ -2103,8 +2308,12 @@ def _el_x_intercept(p: dict) -> PartText:
     return PartText(
         "Calculate the coordinates of B.",
         [
-            rf"f(x) = 0:\quad {_el_base_tex(b)}^{{x}} = {c} = {_el_power_tex(b, xb)}",
-            rf"x = {xb}:\quad B = ({xb};\ 0)",
+            MemoLine(
+                rf"f(x) = 0:\quad {_el_base_tex(b)}^{{x}} = {c} = "
+                rf"{_el_power_tex(b, xb)}",
+                hand=1,
+            ),
+            MemoLine(rf"x = {xb}:\quad B = ({xb};\ 0)", engine=1),
         ],
     )
 
@@ -2115,9 +2324,12 @@ def _el_line_equation(p: dict) -> PartText:
     return PartText(
         r"Determine the equation of $h$ in the form $h(x) = \ldots$",
         [
-            rf"f(0) = {_el_power_tex(b, 0)} - {c} = {ay}:\quad A = (0;\ {ay})",
-            rf"m = \dfrac{{0 - ({ay})}}{{{xb} - 0}} = {m}",
-            rf"h(x) = {_ph_coef(p['m'])}x {_signed(ay)}",
+            MemoLine(
+                rf"f(0) = {_el_power_tex(b, 0)} - {c} = {ay}:\quad A = (0;\ {ay})",
+                hand=1,
+            ),
+            MemoLine(rf"m = \dfrac{{0 - ({ay})}}{{{xb} - 0}} = {m}", engine=1),
+            MemoLine(rf"h(x) = {_ph_coef(p['m'])}x {_signed(ay)}", engine=1),
         ],
     )
 
@@ -2131,10 +2343,19 @@ def _el_vertical_distance(p: dict) -> PartText:
     return PartText(
         rf"Calculate the vertical distance between $h$ and $f$ at $x = {x0}$.",
         [
-            rf"h({x0}) = {_ph_tex(p['m'])}({x0}) {_signed(p['a_y'])} = {_ph_tex(hx)}",
-            rf"f({x0}) = {_el_power_tex(b, x0)} - {c} = {_ph_tex(fx)}",
-            rf"{top} \text{{ is above }} {bottom} \text{{ {where} A and B: }}"
-            rf"{gap} = {_ph_tex(p['distance'])}",
+            MemoLine(
+                rf"h({x0}) = {_ph_tex(p['m'])}({x0}) {_signed(p['a_y'])} "
+                rf"= {_ph_tex(hx)}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"f({x0}) = {_el_power_tex(b, x0)} - {c} = {_ph_tex(fx)}", hand=1
+            ),
+            MemoLine(
+                rf"{top} \text{{ is above }} {bottom} \text{{ {where} A and B: }}"
+                rf"{gap} = {_ph_tex(p['distance'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -2144,8 +2365,11 @@ def _el_shifted(p: dict) -> PartText:
     return PartText(
         rf"$g(x) = f(x) + {c}$. Write down the equation of $g$, with its domain.",
         [
-            rf"g(x) = {_el_f_tex(p)} + {c} = {_el_base_tex(p['b'])}^{{x}},"
-            rf"\quad x \in {dom}"
+            MemoLine(
+                rf"g(x) = {_el_f_tex(p)} + {c} = {_el_base_tex(p['b'])}^{{x}},"
+                rf"\quad x \in {dom}",
+                engine=1,
+            )
         ],
     )
 
@@ -2157,10 +2381,16 @@ def _el_inverse_domain(p: dict) -> PartText:
     return PartText(
         r"Write down the domain of $g^{-1}$.",
         [
-            rf"g \text{{ {way}}}:\ g({lo}) = {_ph_tex(b**lo)},\ "
-            rf"g({hi}) = {_ph_tex(b**hi)}",
-            rf"\text{{range of }} g = \text{{domain of }} g^{{-1}}:\quad "
-            rf"x \in {_el_interval_tex(p['inv_domain'])}",
+            MemoLine(
+                rf"g \text{{ {way}}}:\ g({lo}) = {_ph_tex(b**lo)},\ "
+                rf"g({hi}) = {_ph_tex(b**hi)}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\text{{range of }} g = \text{{domain of }} g^{{-1}}:\quad "
+                rf"x \in {_el_interval_tex(p['inv_domain'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -2171,8 +2401,15 @@ def _el_inverse_equation(p: dict) -> PartText:
     return PartText(
         r"Write down the equation of $g^{-1}$ in the form $y = \ldots$",
         [
-            rf"\text{{swap }} x \text{{ and }} y:\quad x = {_el_base_tex(b)}^{{y}}",
-            rf"y = \log_{{{sub}}} x,\quad x \in {_el_interval_tex(p['inv_domain'])}",
+            MemoLine(
+                rf"\text{{swap }} x \text{{ and }} y:\quad x = {_el_base_tex(b)}^{{y}}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"y = \log_{{{sub}}} x,\quad x \in "
+                rf"{_el_interval_tex(p['inv_domain'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -2222,28 +2459,32 @@ def _exponential_point_image_base(p: dict) -> PartText:
     q, a = p["q"], p["a"]
     power = y_b - q
     steps = [
-        rf"f({k}) = a^{{{k}}} {_epi_q(q)} = {sympy.latex(y_b)}",
+        MemoLine(rf"f({k}) = a^{{{k}}} {_epi_q(q)} = {sympy.latex(y_b)}", hand=1),
         rf"a^{{{k}}} = {sympy.latex(power)}",
     ]
     if k < 0:  # a^{-k} = 1/power
         steps.append(rf"a^{{{-k}}} = {sympy.latex(1 / power)}")
-    steps.append(rf"a = {sympy.latex(a)} \quad (a > 0)")
+    steps.append(MemoLine(rf"a = {sympy.latex(a)} \quad (a > 0)", engine=1))
     return PartText("Calculate $a$.", steps)
 
 
 def _exponential_point_image_range(p: dict) -> PartText:
     return PartText(
         "Write down the range of $f$.",
-        [rf"y > {p['q']} \quad \text{{(}} a^x > 0 \text{{)}}"],
+        [MemoLine(rf"y > {p['q']} \quad \text{{(}} a^x > 0 \text{{)}}", engine=1)],
     )
 
 
 def _exponential_point_image_sketch(p: dict) -> PartText:
     a, q = p["a"], p["q"]
     y0 = p["y_intercept"]
+    # a mark each for the intercept, the asymptote and the shape
     steps = [
-        rf"\text{{y-intercept: }} f(0) = 1 {_epi_q(q)} = {y0}:\ (0;\ {y0})",
-        rf"\text{{asymptote: }} y = {q}",
+        MemoLine(
+            rf"\text{{y-intercept: }} f(0) = 1 {_epi_q(q)} = {y0}:\ (0;\ {y0})",
+            hand=1,
+        ),
+        MemoLine(rf"\text{{asymptote: }} y = {q}", hand=1),
     ]
     points = [(0, int(y0))]
     if q < 0:
@@ -2258,9 +2499,12 @@ def _exponential_point_image_sketch(p: dict) -> PartText:
         steps.append(rf"\text{{no x-intercept: }} f(x) > {q} > 0")
     rising = a > 1
     steps.append(
-        r"\text{shape: rising } (a > 1)"
-        if rising
-        else r"\text{shape: falling } (0 < a < 1)"
+        MemoLine(
+            r"\text{shape: rising } (a > 1)"
+            if rising
+            else r"\text{shape: falling } (0 < a < 1)",
+            hand=1,
+        )
     )
     scene = exponential_scene(1, float(a), q, points=tuple(points))
     return PartText(
@@ -2279,10 +2523,12 @@ def _exponential_point_image_image(p: dict) -> PartText:
         rf"$C$ is the point on $f$ where $y = {sympy.latex(y_c)}$. Reflect $C$ in "
         r"the line $y = x$ to get $C'$, and find the coordinates of $C'$.",
         [
-            rf"{base}^x {_epi_q(q)} = {sympy.latex(y_c)}",
+            MemoLine(rf"{base}^x {_epi_q(q)} = {sympy.latex(y_c)}", hand=1),
             rf"{base}^x = {sympy.latex(level)} = {base}^{{{x_c}}}",
-            rf"x = {x_c}, \quad C({x_c};\ {sympy.latex(y_c)})",
-            rf"C'({sympy.latex(image[0])};\ {sympy.latex(image[1])})",
+            MemoLine(rf"x = {x_c}, \quad C({x_c};\ {sympy.latex(y_c)})", engine=1),
+            MemoLine(
+                rf"C'({sympy.latex(image[0])};\ {sympy.latex(image[1])})", engine=1
+            ),
         ],
     )
 
@@ -2355,7 +2601,7 @@ def _log_inverse_shifted_range_t(p: dict) -> PartText:
             rf"t = \log_{{{_li_base(n)}}} {big_p}",
             rf"\left({_li_base(n)}\right)^{{t}} = {big_p} = {n}^{{{k}}} = "
             rf"\left({_li_base(n)}\right)^{{{-k}}}",
-            rf"t = {-k}",
+            MemoLine(rf"t = {-k}", engine=1),
         ],
     )
 
@@ -2367,7 +2613,7 @@ def _log_inverse_shifted_range_intercept(p: dict) -> PartText:
         [
             rf"\log_{{{_li_base(n)}}} x = 0 \;\Rightarrow\; x = "
             rf"\left({_li_base(n)}\right)^{{0}} = 1",
-            r"A(1;\ 0)",
+            MemoLine(r"A(1;\ 0)", engine=1),
         ],
     )
 
@@ -2379,8 +2625,14 @@ def _log_inverse_shifted_range_inverse(p: dict) -> PartText:
         r"$y = \ldots$",
         [
             rf"y = \log_{{{_li_base(n)}}} x",
-            rf"\text{{swap }} x \leftrightarrow y:\quad x = \log_{{{_li_base(n)}}} y",
-            rf"y = \left({_li_base(n)}\right)^{{x}} \quad (= {n}^{{-x}})",
+            MemoLine(
+                rf"\text{{swap }} x \leftrightarrow y:\quad "
+                rf"x = \log_{{{_li_base(n)}}} y",
+                hand=1,
+            ),
+            MemoLine(
+                rf"y = \left({_li_base(n)}\right)^{{x}} \quad (= {n}^{{-x}})", engine=1
+            ),
         ],
     )
 
@@ -2388,7 +2640,13 @@ def _log_inverse_shifted_range_inverse(p: dict) -> PartText:
 def _log_inverse_shifted_range_asymptote(p: dict) -> PartText:
     return PartText(
         r"Write down the equation of the asymptote of $f^{-1}$.",
-        [r"f \text{ has the asymptote } x = 0, \text{ so } f^{-1} \text{ has } y = 0"],
+        [
+            MemoLine(
+                r"f \text{ has the asymptote } x = 0, \text{ so } f^{-1} "
+                r"\text{ has } y = 0",
+                engine=1,
+            )
+        ],
     )
 
 
@@ -2402,14 +2660,25 @@ def _log_inverse_shifted_range_sketch(p: dict) -> PartText:
         r"Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other "
         "point on it, and its asymptote.",
         [
-            r"\text{shape: falling, since } 0 < \tfrac{1}{" + str(n) + r"} < 1",
-            r"\text{y-intercept: } \left(" + _li_base(n) + r"\right)^{0} = 1:\ "
-            r"(0;\ 1); \text{ no x-intercept}",
+            # the DBE memo's three: the shape (with the asymptote), the
+            # y-intercept, one other point
+            MemoLine(
+                r"\text{shape: falling, since } 0 < \tfrac{1}{" + str(n) + r"} < 1",
+                hand=1,
+            ),
+            MemoLine(
+                r"\text{y-intercept: } \left(" + _li_base(n) + r"\right)^{0} = 1:\ "
+                r"(0;\ 1); \text{ no x-intercept}",
+                hand=1,
+            ),
             r"\text{asymptote: } y = 0",
-            r"\text{another point: } \left("
-            + _li_base(n)
-            + r"\right)^{-1} = "
-            + rf"{n}:\ (-1;\ {n})",
+            MemoLine(
+                r"\text{another point: } \left("
+                + _li_base(n)
+                + r"\right)^{-1} = "
+                + rf"{n}:\ (-1;\ {n})",
+                hand=1,
+            ),
         ],
         memo_svg=render_scene(scene),
     )
@@ -2425,8 +2694,11 @@ def _log_inverse_shifted_range_shifted_range(p: dict) -> PartText:
             rf"h(x) = \left({_li_base(n)}\right)^{{x - {d}}}",
             rf"h({x_from}) = \left({_li_base(n)}\right)^{{{x_from - d}}} = {top}:\ "
             rf"({x_from};\ {top}) \text{{ lies on }} h",
-            rf"h \text{{ falls towards }} y = 0, \text{{ so for }} x > {x_from}:\quad "
-            rf"0 < y < {top}",
+            MemoLine(
+                rf"h \text{{ falls towards }} y = 0, \text{{ so for }} x > {x_from}:"
+                rf"\quad 0 < y < {top}",
+                engine=2,
+            ),
         ],
     )
 
@@ -2549,7 +2821,7 @@ def _pc_domain(p: dict) -> PartText:
         r"Write down the domain of $g$.",
         [
             rf"\text{{vertical asymptote: }} x = {p['p']}",
-            rf"x \in \mathbb{{R}},\ x \neq {p['p']}",
+            MemoLine(rf"x \in \mathbb{{R}},\ x \neq {p['p']}", engine=1),
         ],
     )
 
@@ -2561,7 +2833,7 @@ def _pc_range(p: dict) -> PartText:
             rf"P({p['p']};\ {p['q']}) \text{{, where the asymptotes }} "
             rf"x = {p['p']} \text{{ and }} y = {p['q']} \text{{ meet}}",
             r"f \text{ turns at } P \text{ and opens downwards}",
-            rf"y \le {p['q']}",
+            MemoLine(rf"y \le {p['q']}", engine=1),
         ],
     )
 
@@ -2574,7 +2846,7 @@ def _pc_g_below(p: dict) -> PartText:
             rf"x < {h}:\ g(x) > {q} \ge f(x)",
             rf"x > {h}:\ g \text{{ rises from below and meets }} f \text{{ only at }} "
             rf"D({p['d_x']};\ {p['d_y']})",
-            rf"{h} < x \le {p['d_x']}",
+            MemoLine(rf"{h} < x \le {p['d_x']}", engine=2),
         ],
     )
 
@@ -2587,7 +2859,11 @@ def _pc_below_d(p: dict) -> PartText:
             rf"f({p['d_x']}) = {p['d_y']},\ \text{{and by symmetry in }} x = {h}:\ "
             rf"f({h - s}) = {p['d_y']}",
             r"f \text{ opens downwards}",
-            rf"x < {h - s} \text{{ or }} x > {p['d_x']}",
+            MemoLine.of(  # a tick per interval
+                Ticked(rf"x < {h - s}", engine=1),
+                r" \text{ or } ",
+                Ticked(rf"x > {p['d_x']}", engine=1),
+            ),
         ],
     )
 
@@ -2599,11 +2875,13 @@ def _pc_show(p: dict) -> PartText:
         rf"Show that the equation of the parabola is "
         rf"$f(x) = {_pc_poly(a, p['b'], p['c'])}$.",
         [
-            rf"y = a(x {_signed(-h)})^2 + {q}",
-            rf"{p['d_y']} = a({p['d_x']} {_signed(-h)})^2 + {q}",
+            MemoLine(rf"y = a(x {_signed(-h)})^2 + {q}", hand=1),
+            MemoLine(rf"{p['d_y']} = a({p['d_x']} {_signed(-h)})^2 + {q}", hand=1),
             rf"{p['d_y'] - q} = {s * s}a \;\Rightarrow\; a = {sympy.latex(a)}",
             rf"y = {sympy.latex(a)}(x {_signed(-h)})^2 + {q}",
-            rf"y = {sympy.latex(a)}({_pc_poly(1, -2 * h, h * h)}) + {q}",
+            MemoLine(
+                rf"y = {sympy.latex(a)}({_pc_poly(1, -2 * h, h * h)}) + {q}", hand=1
+            ),
             rf"y = {_pc_poly(a, p['b'], p['c'])}",
         ],
     )
@@ -2616,15 +2894,21 @@ def _pc_mt(p: dict) -> PartText:
         r"Calculate the length of $MT$.",
         [
             rf"{_pc_poly(p['a'], p['b'], p['c'])} = 0",
-            rf"{_pc_poly(1, -2 * h, h * h - n * n)} = 0",
+            MemoLine(rf"{_pc_poly(1, -2 * h, h * h - n * n)} = 0", hand=1),
             rf"(x {_signed(-(h + n))})(x {_signed(-(h - n))}) = 0",
-            rf"x = {h + n} \text{{ or }} x = {m_x}",
-            rf"M({m_x};\ 0)",
-            rf"0 = -\dfrac{{{-k}}}{{x - {h}}} + {q}",
-            rf"{q}(x - {h}) = {-k} \;\Rightarrow\; x = {sympy.latex(t_x)}",
+            MemoLine(rf"x = {h + n} \text{{ or }} x = {m_x}", hand=1),
+            MemoLine(rf"M({m_x};\ 0)", engine=1),
+            MemoLine(rf"0 = -\dfrac{{{-k}}}{{x - {h}}} + {q}", hand=1),
+            MemoLine(
+                rf"{q}(x - {h}) = {-k} \;\Rightarrow\; x = {sympy.latex(t_x)}",
+                engine=1,
+            ),
             rf"T\left({sympy.latex(t_x)};\ 0\right)",
-            rf"MT = {sympy.latex(t_x)} - ({m_x}) = {sympy.latex(p['mt'])}"
-            r"\text{ units}",
+            MemoLine(
+                rf"MT = {sympy.latex(t_x)} - ({m_x}) = {sympy.latex(p['mt'])}"
+                r"\text{ units}",
+                engine=1,
+            ),
         ],
     )
 
@@ -2635,11 +2919,11 @@ def _pc_tangent(p: dict) -> PartText:
     return PartText(
         r"Determine the equation of the tangent to $f$ at $D$.",
         [
-            rf"f'(x) = {_pc_poly(2 * p['a'], p['b'])}",
-            rf"m = f'({d_x}) = {sympy.latex(grad)}",
+            MemoLine(rf"f'(x) = {_pc_poly(2 * p['a'], p['b'])}", hand=1),
+            MemoLine(rf"m = f'({d_x}) = {sympy.latex(grad)}", hand=1),
             rf"{d_y} = {sympy.latex(grad)}({d_x}) + c \;\Rightarrow\; "
             rf"c = {sympy.latex(c)}",
-            rf"y = {_pc_poly(grad, c)}",
+            MemoLine(rf"y = {_pc_poly(grad, c)}", engine=1),
         ],
     )
 

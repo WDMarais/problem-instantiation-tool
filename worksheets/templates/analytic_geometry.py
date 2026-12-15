@@ -49,7 +49,7 @@ from render.cartesian import (
     render_scene,
 )
 from render.cartesian import Point as ScenePoint
-from worksheets.cards import ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -74,6 +74,81 @@ from worksheets.templates._line_steps import (
 
 _AG_TRI_COLOR = "#2563EB"  # triangle edges (blue)
 _AG_PERP_COLOR = "#DC2626"  # the perpendicular VR (red)
+
+
+def _ml(text: str, e: int = 0, h: int = 0) -> MemoLine:
+    """A memo line with ``e`` engine ticks and ``h`` hand ticks."""
+    return MemoLine(text, engine=e, hand=h)
+
+
+class TermCutError(ValueError):
+    """A memo line has no term where its ticks were to be placed: the marker a
+    cut looks for is missing, or the line doesn't end in the point it should."""
+
+
+def _cut(text: str, marker: str, *, last: bool = False) -> int:
+    """The offset of ``marker`` in ``text`` (its last occurrence if ``last``): a
+    term ends there, so its ticks sit there."""
+    at = text.rfind(marker) if last else text.find(marker)
+    if at < 0:
+        raise TermCutError(f"no {marker!r} in memo line {text!r}")
+    return at
+
+
+def _ticks_at(text: str, *cuts: tuple[int, int, int]) -> MemoLine:
+    """``text`` with ``(offset, engine, hand)`` ticks straight after the term
+    ending at each offset; whatever follows the last cut earns nothing."""
+    parts: list[str | Ticked] = []
+    prev = 0
+    for at, e, h in cuts:
+        parts.append(Ticked(text[prev:at], engine=e, hand=h))
+        prev = at
+    parts.append(text[prev:])
+    return MemoLine.of(*parts)
+
+
+def _sub_then_value_parts(
+    text: str, sub: tuple[int, int] = (0, 1), value: tuple[int, int] = (1, 0)
+) -> tuple[Ticked, Ticked]:
+    """``… = value`` as two ``MemoLine.of`` parts: the substitution (everything
+    before the last ``=``) earning ``sub`` (engine, hand) ticks, then the value
+    earning ``value`` (the DBE's "substitution ✓, answer ✓")."""
+    cut = _cut(text, " = ", last=True)
+    return Ticked(text[:cut], *sub), Ticked(text[cut:], *value)
+
+
+def _sub_then_value(
+    text: str, sub: tuple[int, int] = (0, 1), value: tuple[int, int] = (1, 0)
+) -> MemoLine:
+    """``… = value``, a tick on the substitution and one on the value: by
+    default the substitution by hand, the value by the engine."""
+    return MemoLine.of(*_sub_then_value_parts(text, sub, value))
+
+
+def _length_ticked(text: str) -> MemoLine:
+    """A ``length_memo`` line: the substitution (through the first root) by
+    hand, the length at the end by the engine."""
+    return _ticks_at(text, (_cut(text, "} = ") + 1, 0, 1), (len(text), 1, 0))
+
+
+def _each_coordinate(text: str) -> MemoLine:
+    """A line ending in a point ``(x;y)``: an engine tick after each coordinate
+    (the DBE ticks x and y apart)."""
+    if not text.endswith(")"):
+        raise TermCutError(f"memo line {text!r} doesn't end in a point")
+    semi = _cut(text, ";", last=True)
+    if semi < _cut(text, "(", last=True):
+        raise TermCutError(f"memo line {text!r} doesn't end in a point (x;y)")
+    return _ticks_at(text, (semi, 1, 0), (len(text) - 1, 1, 0))
+
+
+def _ticked(lines_: list[str], *ticks: tuple[int, int]) -> list[str]:
+    """``lines_`` with ``(engine, hand)`` ticks on each line in turn; lines past the
+    ticks given stay plain."""
+    return [
+        _ml(line, *ticks[i]) if i < len(ticks) else line
+        for i, line in enumerate(lines_)
+    ]
 
 
 def _srt_scene(params: dict) -> str:
@@ -181,7 +256,12 @@ def _srt_r(v: _SrtValues) -> PartText:
     kc, r, t = v.kc, v.r, v.t
     return PartText(
         r"Calculate the coordinates of $R$.",
-        [rf"y = 0:\ {kc}x + {t} = 0 \Rightarrow x = {r} \Rightarrow R = ({r};0)"],
+        [
+            _ml(
+                rf"y = 0:\ {kc}x + {t} = 0 \Rightarrow x = {r} \Rightarrow R = ({r};0)",
+                e=2,
+            )
+        ],
     )
 
 
@@ -190,9 +270,12 @@ def _srt_rt(v: _SrtValues) -> PartText:
     return PartText(
         r"Calculate the length of $RT$. Leave your answer in surd form.",
         [
-            rf"T = (0;{t})",
-            rf"RT = \sqrt{{({r})^2 + ({t})^2}} = \sqrt{{{v.rt2}}} = "
-            rf"{sympy.latex(v.rt)}",
+            _ml(rf"T = (0;{t})", h=1),
+            _ml(
+                rf"RT = \sqrt{{({r})^2 + ({t})^2}} = \sqrt{{{v.rt2}}} = "
+                rf"{sympy.latex(v.rt)}",
+                e=2,
+            ),
         ],
     )
 
@@ -210,11 +293,20 @@ def _srt_m(v: _SrtValues) -> PartText:
         rf"If it is also given that ${qc}(RT)^2 = {pc}(SR)^2$, calculate the "
         r"value of $m$.",
         [
-            rf"{qc}(RT)^2 = {pc}(SR)^2:\ {q_rt2} = {pc}(SR)^2 "
-            rf"\Rightarrow (SR)^2 = {sr2}",
-            rf"(m - ({r}))^2 + {s_y}^2 = {sr2} \Rightarrow (m - ({r}))^2 = {diff}",
-            rf"m = {m} \text{{ or }} m = {other_m};\ "
-            rf"S \text{{ left of }} R \Rightarrow m = {m}",
+            _ml(
+                rf"{qc}(RT)^2 = {pc}(SR)^2:\ {q_rt2} = {pc}(SR)^2 "
+                rf"\Rightarrow (SR)^2 = {sr2}",
+                h=1,
+            ),
+            _ml(
+                rf"(m - ({r}))^2 + {s_y}^2 = {sr2} \Rightarrow (m - ({r}))^2 = {diff}",
+                h=1,
+            ),
+            _ml(
+                rf"m = {m} \text{{ or }} m = {other_m};\ "
+                rf"S \text{{ left of }} R \Rightarrow m = {m}",
+                e=2,
+            ),
         ],
     )
 
@@ -226,9 +318,15 @@ def _srt_vr(v: _SrtValues) -> PartText:
         r"$V$ lies on $ST$ such that $VR \perp ST$. Determine the equation of "
         r"$VR$ in the form $y = mx + c$.",
         [
-            gradient_memo("ST", (0, v.t), (v.m, v.s_y)),
-            perpendicular_memo("VR", "ST", v.grad_st),
-            rf"0 = ({vg_l})({v.r}) + c \Rightarrow {vr_eq}",
+            _sub_then_value(  # the substitution, then m_ST, a tick each by hand
+                gradient_memo("ST", (0, v.t), (v.m, v.s_y)), value=(0, 1)
+            ),
+            _ml(perpendicular_memo("VR", "ST", v.grad_st), e=1),
+            MemoLine.of(  # the substitution by hand, the equation by the engine
+                Ticked(rf"0 = ({vg_l})({v.r}) + c", hand=1),
+                r" \Rightarrow ",
+                Ticked(vr_eq, engine=1),
+            ),
         ],
     )
 
@@ -240,7 +338,8 @@ def _srt_v(v: _SrtValues) -> PartText:
         rf"Hence, show that the coordinates of $V$ are $({vx_l};{vy_l})$.",
         [
             rf"ST:\ y = {st}",
-            rf"{st} = {vr} \Rightarrow V = ({vx_l};{vy_l})",
+            # equate and solve, by hand: the coordinates are given
+            _ml(rf"{st} = {vr} \Rightarrow V = ({vx_l};{vy_l})", h=2),
         ],
     )
 
@@ -250,9 +349,13 @@ def _srt_area(v: _SrtValues) -> PartText:
         r"If $R'$ is the reflection of $R$ about the line $x = 0$, calculate "
         r"the area of $RVTR'$.",
         [
-            rf"R' = ({v.rr};0)",
-            rf"\text{{area}} = \tfrac12\left|\,x_R(y_V - y_{{R'}}) + \cdots"
-            rf"\,\right| = {sympy.latex(v.area)}",
+            _ml(rf"R' = ({v.rr};0)", h=1),
+            _ml(
+                rf"\text{{area}} = \tfrac12\left|\,x_R(y_V - y_{{R'}}) + \cdots"
+                rf"\,\right| = {sympy.latex(v.area)}",
+                e=2,
+                h=2,
+            ),
         ],
     )
 
@@ -373,21 +476,24 @@ def _acd_values(params: dict) -> _AcdValues:
 def _acd_grad_dc(v: _AcdValues) -> PartText:
     return PartText(
         r"Calculate the gradient of $DC$.",
-        [gradient_memo("DC", (v.d_x, v.d_y), (v.c, 0))],
+        [_sub_then_value(gradient_memo("DC", (v.d_x, v.d_y), (v.c, 0)))],
     )
 
 
 def _acd_line_dc(v: _AcdValues) -> PartText:
     return PartText(
         r"Determine the equation of $DC$ in the form $y = mx + c$.",
-        [intercept_memo(v.m_dc, (v.c, 0)), line_memo("DC", v.m_dc, v.c_dc)],
+        [
+            _ml(intercept_memo(v.m_dc, (v.c, 0)), h=1),
+            _ml(line_memo("DC", v.m_dc, v.c_dc), e=1),
+        ],
     )
 
 
 def _acd_k(v: _AcdValues) -> PartText:
     return PartText(
         r"Calculate the value of $k$.",
-        [on_line_memo("k", v.m_dc, v.c_dc, v.b_x)],
+        [_ml(on_line_memo("k", v.m_dc, v.c_dc, v.b_x), e=1)],
     )
 
 
@@ -395,7 +501,7 @@ def _acd_dc(v: _AcdValues) -> PartText:
     surd = "" if v.dc.is_integer else " Leave your answer in simplest surd form."
     return PartText(
         rf"Calculate the length of $DC$.{surd}",
-        [length_memo("DC", (v.d_x, v.d_y), (v.c, 0))],
+        [_length_ticked(length_memo("DC", (v.d_x, v.d_y), (v.c, 0)))],
     )
 
 
@@ -404,8 +510,12 @@ def _acd_db_dc(v: _AcdValues) -> PartText:
     return PartText(
         r"Calculate the value of $\dfrac{DB}{DC}$.",
         [
-            length_memo("DB", (v.d_x, v.d_y), (v.b_x, v.k)),
-            rf"\frac{{DB}}{{DC}} = \frac{{{db_l}}}{{{dc_l}}} = {sympy.latex(v.ratio)}",
+            _ml(length_memo("DB", (v.d_x, v.d_y), (v.b_x, v.k)), h=1),
+            _ml(
+                rf"\frac{{DB}}{{DC}} = \frac{{{db_l}}}{{{dc_l}}} = "
+                rf"{sympy.latex(v.ratio)}",
+                e=1,
+            ),
         ],
     )
 
@@ -417,18 +527,35 @@ def _acd_area_ratio(v: _AcdValues) -> PartText:
         r"\text{area of }\triangle DCA",
         r"\text{area of } BCAE",
     )
+    quad = v.area_ask == "quad"
+    # the ratio's two marks on the area rule, by hand; the answer by the engine,
+    # on whichever line ends the working
     memo = [
-        rf"\frac{{DE}}{{DA}} = \frac{{DB}}{{DC}} = {r_l}\quad"
-        r"(\text{line} \parallel \text{one side of } \triangle)",
-        rf"\frac{{{dbe}}}{{{dca}}} = \frac{{\frac12 \cdot DB \cdot DE \sin\hat{{D}}}}"
-        rf"{{\frac12 \cdot DC \cdot DA \sin\hat{{D}}}} = {r_l} \times {r_l} = "
-        rf"{sympy.latex(r2)}",
+        _ml(
+            rf"\frac{{DE}}{{DA}} = \frac{{DB}}{{DC}} = {r_l}\quad"
+            r"(\text{line} \parallel \text{one side of } \triangle)",
+            h=1,
+        ),
+        MemoLine.of(
+            Ticked(
+                rf"\frac{{{dbe}}}{{{dca}}} = "
+                rf"\frac{{\frac12 \cdot DB \cdot DE \sin\hat{{D}}}}"
+                rf"{{\frac12 \cdot DC \cdot DA \sin\hat{{D}}}}",
+                hand=2,
+            ),
+            rf" = {r_l} \times {r_l} = ",
+            sympy.latex(r2) if quad else Ticked(sympy.latex(r2), engine=1),
+        ),
     ]
-    if v.area_ask == "quad":
+    if quad:
         memo.append(
-            rf"{bcae} = \left(1 - {sympy.latex(r2)}\right) \times {dca} \Rightarrow "
-            rf"\frac{{{dbe}}}{{{bcae}}} = \frac{{{sympy.latex(r2)}}}"
-            rf"{{{sympy.latex(1 - r2)}}} = {sympy.latex(v.area_ratio)}"
+            _ml(
+                rf"{bcae} = \left(1 - {sympy.latex(r2)}\right) \times {dca} "
+                r"\Rightarrow "
+                rf"\frac{{{dbe}}}{{{bcae}}} = \frac{{{sympy.latex(r2)}}}"
+                rf"{{{sympy.latex(1 - r2)}}} = {sympy.latex(v.area_ratio)}",
+                e=1,
+            )
         )
     other = dca if v.area_ask == "triangle" else bcae
     return PartText(
@@ -447,14 +574,22 @@ def _acd_a(v: _AcdValues) -> PartText:
         rf"The gradient of $AC$ is ${m_l}$ and $AC = {sympy.latex(sympy.sqrt(v.ac2))}$."
         rf" If $A$ lies {v.side} the $x$-axis, calculate the coordinates of $A$.",
         [
-            rf"y_A = {_coef(v.m_ac)}{shift}",
-            rf"(AC)^2 = {shift}^2 + y_A^2 = {v.ac2}",
-            rf"\left(1 + {sympy.latex(v.m_ac**2)}\right){shift}^2 = {v.ac2} "
-            rf"\Rightarrow {shift}^2 = {step * step}",
-            rf"x_A = {c} \pm {step} \Rightarrow A = ({c + step};{rise}) "
-            rf"\text{{ or }} ({c - step};{-rise})",
-            rf"A \text{{ {v.side} the }} x\text{{-axis}} \Rightarrow "
-            rf"A = ({v.a_x};{v.a_y})",
+            _ml(rf"y_A = {_coef(v.m_ac)}{shift}", h=1),
+            _ml(rf"(AC)^2 = {shift}^2 + y_A^2 = {v.ac2}", h=1),
+            _ml(
+                rf"\left(1 + {sympy.latex(v.m_ac**2)}\right){shift}^2 = {v.ac2} "
+                rf"\Rightarrow {shift}^2 = {step * step}",
+                h=1,
+            ),
+            _ml(
+                rf"x_A = {c} \pm {step} \Rightarrow A = ({c + step};{rise}) "
+                rf"\text{{ or }} ({c - step};{-rise})",
+                h=1,
+            ),
+            _each_coordinate(
+                rf"A \text{{ {v.side} the }} x\text{{-axis}} \Rightarrow "
+                rf"A = ({v.a_x};{v.a_y})"
+            ),
         ],
     )
 
@@ -600,8 +735,11 @@ def _circle_chain_cem(v: _CircleChainValues) -> PartText:
     return PartText(
         r"Write down the size of $\hat{CEM}$.",
         [
-            r"EC \text{ tangent},\ ME \text{ radius} \Rightarrow ME \perp EC "
-            r"\Rightarrow \hat{CEM} = 90^\circ"
+            _ml(
+                r"EC \text{ tangent},\ ME \text{ radius} \Rightarrow ME \perp EC "
+                r"\Rightarrow \hat{CEM} = 90^\circ",
+                e=1,
+            )
         ],
     )
 
@@ -613,10 +751,17 @@ def _circle_chain_tangent(v: _CircleChainValues) -> PartText:
     return PartText(
         r"Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
         [
-            rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {_par(a)}}} = {sympy.latex(m_me)}"
-            rf"\Rightarrow m_{{EC}} = {m_l}",
-            rf"{ey} = ({m_l})({ex}) + c \Rightarrow c = {c_l}",
-            line_memo(None, v.m, v.c),
+            # the radius's gradient by hand, the tangent's by the engine
+            MemoLine.of(
+                Ticked(
+                    rf"m_{{ME}} = \frac{{{ey} - 0}}{{{ex} - {_par(a)}}} = "
+                    rf"{sympy.latex(m_me)}",
+                    hand=1,
+                ),
+                Ticked(rf"\Rightarrow m_{{EC}} = {m_l}", engine=1),
+            ),
+            _ml(rf"{ey} = ({m_l})({ex}) + c \Rightarrow c = {c_l}", h=1),
+            _ml(line_memo(None, v.m, v.c), e=1),
         ],
     )
 
@@ -627,8 +772,8 @@ def _circle_chain_dm(v: _CircleChainValues) -> PartText:
     return PartText(
         r"Calculate the length of $DM$.",
         [
-            rf"y = 0:\ {line_rhs(v.m, v.c)} = 0 \Rightarrow D = ({dxc_l};0)",
-            rf"DM = \left|{a} - {_par_tex(v.d_x)}\right| = {dm_l}",
+            _ml(rf"y = 0:\ {line_rhs(v.m, v.c)} = 0 \Rightarrow D = ({dxc_l};0)", h=1),
+            _ml(rf"DM = \left|{a} - {_par_tex(v.d_x)}\right| = {dm_l}", e=2),
         ],
     )
 
@@ -637,7 +782,7 @@ def _circle_chain_p(v: _CircleChainValues) -> PartText:
     cx, p = v.cx, v.p
     return PartText(
         rf"$C({cx};p)$ lies on the tangent. Show that $p = {p}$.",
-        [on_line_memo("p", v.m, v.c, cx)],
+        [_ml(on_line_memo("p", v.m, v.c, cx), h=1)],
     )
 
 
@@ -647,9 +792,12 @@ def _circle_chain_s(v: _CircleChainValues) -> PartText:
         r"Calculate the coordinates of $S$ if $SEMC$ is a parallelogram and "
         r"$x_S < 0$.",
         [
-            rf"\vec{{S}} = \vec{{E}} - \vec{{M}} + \vec{{C}} "
-            rf"= ({ex} - {_par(a)} + {_par(cx)};\ {ey} - 0 + {_par(p)})",
-            rf"S = ({sx};{sy})",
+            _ml(
+                rf"\vec{{S}} = \vec{{E}} - \vec{{M}} + \vec{{C}} "
+                rf"= ({ex} - {_par(a)} + {_par(cx)};\ {ey} - 0 + {_par(p)})",
+                h=1,
+            ),
+            _each_coordinate(rf"S = ({sx};{sy})"),
         ],
     )
 
@@ -664,11 +812,17 @@ def _circle_chain_s_inside(v: _CircleChainValues) -> PartText:
         r"whether $S$ lies inside or outside the new circle. Support your answer "
         r"with the necessary calculations.",
         [
-            rf"r_{{\text{{new}}}} = {r} + {delta} = {r_new}",
-            rf"MS = \sqrt{{({a} - ({sx}))^2 + (0 - ({sy}))^2}} "
-            rf"= \sqrt{{{ms2}}} = {ms_l}",
-            rf"{ms_l} {reg_sign} {r_new} \Rightarrow S \text{{ lies }} "
-            rf"\textbf{{{region}}} \text{{ the new circle}}",
+            _ml(rf"r_{{\text{{new}}}} = {r} + {delta} = {r_new}", h=1),
+            _ml(
+                rf"MS = \sqrt{{({a} - ({sx}))^2 + (0 - ({sy}))^2}} "
+                rf"= \sqrt{{{ms2}}} = {ms_l}",
+                e=1,
+            ),
+            _ml(
+                rf"{ms_l} {reg_sign} {r_new} \Rightarrow S \text{{ lies }} "
+                rf"\textbf{{{region}}} \text{{ the new circle}}",
+                e=1,
+            ),
         ],
     )
 
@@ -681,13 +835,22 @@ def _circle_chain_etm(v: _CircleChainValues) -> PartText:
     return PartText(
         r"If $ET$ is drawn, calculate the size of $\hat{ETM}$.",
         [
-            rf"ME = MT = {r}\ (\text{{radii}}) \Rightarrow \triangle EMT "
-            r"\text{ isosceles}",
-            rf"\cos\hat{{EMT}} = \frac{{\vec{{ME}}\cdot\vec{{MC}}}}"
-            rf"{{|\vec{{ME}}||\vec{{MC}}|}} = "
-            rf"\frac{{{dot}}}{{{r}\sqrt{{{wlen2}}}}}",
-            rf"\hat{{ETM}} = \frac{{180^\circ - \hat{{EMT}}}}{{2}} "
-            rf"\approx {_dp2tex(ang)}^\circ",
+            _ml(
+                rf"ME = MT = {r}\ (\text{{radii}}) \Rightarrow \triangle EMT "
+                r"\text{ isosceles}",
+                h=1,
+            ),
+            _ml(
+                rf"\cos\hat{{EMT}} = \frac{{\vec{{ME}}\cdot\vec{{MC}}}}"
+                rf"{{|\vec{{ME}}||\vec{{MC}}|}} = "
+                rf"\frac{{{dot}}}{{{r}\sqrt{{{wlen2}}}}}",
+                h=2,
+            ),
+            _ml(
+                rf"\hat{{ETM}} = \frac{{180^\circ - \hat{{EMT}}}}{{2}} "
+                rf"\approx {_dp2tex(ang)}^\circ",
+                e=2,
+            ),
         ],
     )
 
@@ -826,7 +989,7 @@ def _diameter_tangent_values(params: dict) -> _DiameterTangentValues:
 def _dt_centre(v: _DiameterTangentValues) -> PartText:
     return PartText(
         r"Write down the coordinates of $M$, the centre of the circle.",
-        [rf"M({v.a};{v.b})"],
+        [_each_coordinate(rf"M({v.a};{v.b})")],
     )
 
 
@@ -856,16 +1019,19 @@ def _dt_t(v: _DiameterTangentValues) -> PartText:
     monic = [k / lead for k in quad.all_coeffs()]
     (tx, ty), vx = v.t, v.v[0]
     steps = [
-        rf"{_shift_sq('x', a)} + ({line_rhs(m, c - b)})^2 = {r**2}",
-        rf"{_poly_tex(quad.all_coeffs())} = 0",
+        _ml(rf"{_shift_sq('x', a)} + ({line_rhs(m, c - b)})^2 = {r**2}", h=1),
+        _ml(rf"{_poly_tex(quad.all_coeffs())} = 0", h=1),  # standard form
     ]
     if lead != 1:
         steps.append(rf"{_poly_tex(monic)} = 0")
     steps += [
         rf"(x {_signed(-tx)})(x {_signed(-vx)}) = 0",
-        rf"x = {tx} \text{{ or }} x = {vx};\quad x_T {'<' if v.t_left else '>'} x_V "
-        rf"\Rightarrow x_T = {tx}",
-        on_line_memo("y_T", m, c, tx) + rf" \Rightarrow T({tx};{ty})",
+        _ml(
+            rf"x = {tx} \text{{ or }} x = {vx};\quad "
+            rf"x_T {'<' if v.t_left else '>'} x_V \Rightarrow x_T = {tx}",
+            e=1,
+        ),
+        _ml(on_line_memo("y_T", m, c, tx) + rf" \Rightarrow T({tx};{ty})", e=1),
     ]
     return PartText(r"Determine the coordinates of $T$.", steps)
 
@@ -876,7 +1042,7 @@ def _dt_v(v: _DiameterTangentValues) -> PartText:
         r"Write down the coordinates of $V$.",
         [
             rf"x_V = {vx}:\ " + on_line_memo("y_V", m, c, vx),
-            rf"V({vx};{vy})",
+            _each_coordinate(rf"V({vx};{vy})"),
         ],
     )
 
@@ -885,9 +1051,12 @@ def _dt_grad_tr(v: _DiameterTangentValues) -> PartText:
     return PartText(
         r"Calculate the gradient of $TR$.",
         [
-            rf"m_{{TR}} = m_{{TM}} = \frac{{{v.t[1]} - {_par(v.b)}}}"
-            rf"{{{v.t[0]} - {_par(v.a)}}}",
-            rf"m_{{TR}} = {sympy.latex(v.grad_tr)}",
+            _ml(
+                rf"m_{{TR}} = m_{{TM}} = \frac{{{v.t[1]} - {_par(v.b)}}}"
+                rf"{{{v.t[0]} - {_par(v.a)}}}",
+                h=1,
+            ),
+            _ml(rf"m_{{TR}} = {sympy.latex(v.grad_tr)}", e=1),
         ],
     )
 
@@ -898,12 +1067,19 @@ def _dt_tangent(v: _DiameterTangentValues) -> PartText:
         r"Determine the equation of $SR$, the tangent to the circle at $R$, in the "
         r"form $y = mx + c$.",
         [
-            rf"M \text{{ is the midpoint of }} TR:\ R = (2({v.a}) - {_par(tx)};\ "
-            rf"2({v.b}) - {_par(ty)}) = ({rx};{ry})",
-            rf"m_{{SR}} = -\frac{{1}}{{m_{{TR}}}} = {sympy.latex(v.tangent_m)}"
-            r"\quad (\text{tangent} \perp \text{radius})",
+            _each_coordinate(
+                rf"M \text{{ is the midpoint of }} TR:\ R = (2({v.a}) - {_par(tx)};\ "
+                rf"2({v.b}) - {_par(ty)}) = ({rx};{ry})"
+            ),
+            MemoLine.of(  # the gradient by the engine, the reason by hand
+                Ticked(
+                    rf"m_{{SR}} = -\frac{{1}}{{m_{{TR}}}} = {sympy.latex(v.tangent_m)}",
+                    engine=1,
+                ),
+                Ticked(r"\quad (\text{tangent} \perp \text{radius})", hand=1),
+            ),
             intercept_memo(v.tangent_m, v.rr),
-            line_memo("SR", v.tangent_m, v.tangent_c),
+            _ml(line_memo("SR", v.tangent_m, v.tangent_c), e=1),
         ],
     )
 
@@ -947,14 +1123,17 @@ def _dt_chord(v: _DiameterTangentValues) -> PartText:
         rf"${first} = 0$ at two points. Determine the equation of the line through "
         r"these two points, in the form $y = mx + c$.",
         [
-            midpoint_memo("N", A, C),
-            length_memo("AC", A, C),
-            rf"{_shift_sq('x', nx)} + {_shift_sq('y', ny)} = "
-            rf"\left(\frac{{AC}}{{2}}\right)^2 = {sympy.latex(rho_sq)}",
+            _ml(midpoint_memo("N", A, C), h=1),
+            _ml(length_memo("AC", A, C), h=1),
+            _ml(
+                rf"{_shift_sq('x', nx)} + {_shift_sq('y', ny)} = "
+                rf"\left(\frac{{AC}}{{2}}\right)^2 = {sympy.latex(rho_sq)}",
+                h=1,
+            ),
             rf"{second} = 0",
-            rf"{second} = {first}",
+            _ml(rf"{second} = {first}", h=1),  # the two circles equated
             rf"{_linear_xy(P - D, Q - E, G - F)} = 0",
-            line_memo(None, v.chord_m, v.chord_c),
+            _ml(line_memo(None, v.chord_m, v.chord_c), e=2),
         ],
     )
 
@@ -966,13 +1145,13 @@ def _dt_k_effect(v: _DiameterTangentValues) -> PartText:
         q = rf"${lhs} + k = {r_sq}$ with $0 < k < {r_sq}$"
         steps = [
             rf"{lhs} = {r_sq} - k,\quad 0 < {r_sq} - k < {r_sq}",
-            r"\text{the radius gets }\textbf{smaller}",
+            _ml(r"\text{the radius gets }\textbf{smaller}", e=1),
         ]
     else:
         q = rf"${lhs} - k = {r_sq}$ with $k > 0$"
         steps = [
             rf"{lhs} = {r_sq} + k > {r_sq}",
-            r"\text{the radius gets }\textbf{larger}",
+            _ml(r"\text{the radius gets }\textbf{larger}", e=1),
         ]
     return PartText(
         rf"When the circle's equation becomes {q}, does the circle get larger or "
@@ -1103,8 +1282,12 @@ def _pl_a(v: _ParallelValues) -> PartText:
     return PartText(
         r"Calculate the coordinates of $A$.",
         [
-            rf"\frac{{x_A + 0}}{{2}} = {bx} \Rightarrow x_A = {ax}",
-            rf"\frac{{y_A + {_par(v.c)}}}{{2}} = {by} \Rightarrow y_A = {ay}",
+            # the midpoint formula by hand, each coordinate by the engine
+            MemoLine.of(
+                Ticked(rf"\frac{{x_A + 0}}{{2}} = {bx}", hand=1),
+                Ticked(rf" \Rightarrow x_A = {ax}", engine=1),
+            ),
+            _ml(rf"\frac{{y_A + {_par(v.c)}}}{{2}} = {by} \Rightarrow y_A = {ay}", e=1),
             rf"A({ax};{ay})",
         ],
     )
@@ -1114,10 +1297,15 @@ def _pl_lf(v: _ParallelValues) -> PartText:
     return PartText(
         r"Determine the equation of $LF$.",
         [
-            gradient_memo("AS", v.B, (0, v.c)),
-            rf"m_{{LF}} = m_{{AS}} = {sympy.latex(v.m)}\quad (LF \parallel AS)",
-            rf"c = {v.f}\ (F \text{{ on the }} y\text{{-axis}}):\ "
-            + line_memo("LF", v.m, v.f),
+            _ml(gradient_memo("AS", v.B, (0, v.c)), h=1),
+            _ml(
+                rf"m_{{LF}} = m_{{AS}} = {sympy.latex(v.m)}\quad (LF \parallel AS)", e=1
+            ),
+            _ml(
+                rf"c = {v.f}\ (F \text{{ on the }} y\text{{-axis}}):\ "
+                + line_memo("LF", v.m, v.f),
+                e=1,
+            ),
         ],
     )
 
@@ -1127,10 +1315,13 @@ def _pl_e(v: _ParallelValues) -> PartText:
     return PartText(
         r"Calculate the coordinates of $E$.",
         [
-            rf"{line_rhs(v.ae_m, v.ae_c)} = {line_rhs(v.m, v.f)}",
-            rf"{_coef(v.ae_m - v.m)}x = {sympy.latex(v.f - v.ae_c)} "
-            rf"\Rightarrow x_E = {ex}",
-            on_line_memo("y_E", v.m, v.f, ex) + rf" \Rightarrow E({ex};{ey})",
+            _ml(rf"{line_rhs(v.ae_m, v.ae_c)} = {line_rhs(v.m, v.f)}", h=1),
+            _ml(
+                rf"{_coef(v.ae_m - v.m)}x = {sympy.latex(v.f - v.ae_c)} "
+                rf"\Rightarrow x_E = {ex}",
+                e=1,
+            ),
+            _ml(on_line_memo("y_E", v.m, v.f, ex) + rf" \Rightarrow E({ex};{ey})", e=1),
         ],
     )
 
@@ -1142,15 +1333,27 @@ def _pl_circle(v: _ParallelValues) -> PartText:
         rf"Given that $S{_pt(v.S)}$, determine the equation of the circle that "
         r"passes through $C$, $S$ and $F$.",
         [
-            rf"m_{{FS}} = \frac{{{sympy.latex(v.S[1])} - {_par(v.f)}}}"
-            rf"{{{sympy.latex(v.S[0])} - 0}} = {sympy.latex(v.m_fs)}",
-            rf"m_{{AS}} \times m_{{FS}} = ({sympy.latex(v.m)})"
-            rf"({sympy.latex(v.m_fs)}) = -1 \Rightarrow \hat{{CSF}} = 90^\circ",
-            r"CF \text{ is a diameter}\quad (\text{converse } \angle \text{ in "
-            r"semicircle})",
-            midpoint_memo(r"\text{centre}", C, F)
-            + rf",\quad r = \frac{{CF}}{{2}} = {sympy.latex(r)}",
-            rf"x^2 + {_shift_sq('y', v.circle_k)} = {sympy.latex(v.r_sq)}",
+            _ml(
+                rf"m_{{FS}} = \frac{{{sympy.latex(v.S[1])} - {_par(v.f)}}}"
+                rf"{{{sympy.latex(v.S[0])} - 0}} = {sympy.latex(v.m_fs)}",
+                h=1,
+            ),
+            _ml(
+                rf"m_{{AS}} \times m_{{FS}} = ({sympy.latex(v.m)})"
+                rf"({sympy.latex(v.m_fs)}) = -1 \Rightarrow \hat{{CSF}} = 90^\circ",
+                h=1,
+            ),
+            _ml(
+                r"CF \text{ is a diameter}\quad (\text{converse } \angle \text{ in "
+                r"semicircle})",
+                h=1,
+            ),
+            _ml(
+                midpoint_memo(r"\text{centre}", C, F)
+                + rf",\quad r = \frac{{CF}}{{2}} = {sympy.latex(r)}",
+                e=1,
+            ),
+            _ml(rf"x^2 + {_shift_sq('y', v.circle_k)} = {sympy.latex(v.r_sq)}", e=1),
         ],
     )
 
@@ -1169,10 +1372,15 @@ def _pl_angle(v: _ParallelValues) -> PartText:
     return PartText(
         r"Calculate the size of $\hat{AEG}$.",
         [
-            *inclination_memo(v.ae_m, "m_{AE}", r"\theta_{AE}"),
-            *inclination_memo(v.m, "m_{LF}", r"\theta_{LF}"),
-            rf"\hat{{AEG}} = {hi} - {lo} = {max(t_ae, t_lf)}^\circ - "
-            rf"{min(t_ae, t_lf)}^\circ = {v.angle}^\circ",
+            *_ticked(
+                inclination_memo(v.ae_m, "m_{AE}", r"\theta_{AE}"), (0, 1), (1, 0)
+            ),
+            *_ticked(inclination_memo(v.m, "m_{LF}", r"\theta_{LF}"), (0, 0), (1, 0)),
+            _ml(
+                rf"\hat{{AEG}} = {hi} - {lo} = {max(t_ae, t_lf)}^\circ - "
+                rf"{min(t_ae, t_lf)}^\circ = {v.angle}^\circ",
+                e=1,
+            ),
         ],
     )
 
@@ -1522,8 +1730,10 @@ def _perp_tangents_diameter_end(v: _PerpTangentsValues) -> PartText:
     return PartText(
         r"Write down the coordinates of $L$.",
         [
-            rf"M \text{{ is the midpoint of }} PL:\ L = "
-            rf"(2({a}) - {_par(px)};\ 2({b}) - {_par(py)}) = ({lx};{ly})",
+            _each_coordinate(
+                rf"M \text{{ is the midpoint of }} PL:\ L = "
+                rf"(2({a}) - {_par(px)};\ 2({b}) - {_par(py)}) = ({lx};{ly})"
+            ),
         ],
     )
 
@@ -1534,11 +1744,14 @@ def _perp_tangents_tangent(v: _PerpTangentsValues) -> PartText:
     return PartText(
         r"Determine the equation of the tangent $ST$ in the form $y = mx + c$.",
         [
-            gradient_memo("MP", v.p, v.m),
-            perpendicular_memo("ST", "MP", m_mp)
-            + r"\quad (\text{tangent} \perp \text{radius})",
-            intercept_memo(m, v.p),
-            line_memo("ST", m, c),
+            _ml(gradient_memo("MP", v.p, v.m), e=1),
+            _ml(
+                perpendicular_memo("ST", "MP", m_mp)
+                + r"\quad (\text{tangent} \perp \text{radius})",
+                e=1,
+            ),
+            _ml(intercept_memo(m, v.p), h=1),
+            _ml(line_memo("ST", m, c), e=1),
         ],
     )
 
@@ -1553,11 +1766,14 @@ def _perp_tangents_equation(v: _PerpTangentsValues) -> PartText:
     return PartText(
         rf"Show that the equation of the circle is ${shown} = 0$.",
         [
-            rf"r^2 = MP^2 = ({px} - {_par(a)})^2 + ({py} - {_par(b)})^2 "
-            rf"= {v.radius_sq}",
-            rf"{_shift_sq('x', a)} + {_shift_sq('y', b)} = {v.radius_sq}",
-            rf"{opened('x', a)} + {opened('y', b)} = {v.radius_sq}",
-            rf"{shown} = 0",
+            _ml(
+                rf"r^2 = MP^2 = ({px} - {_par(a)})^2 + ({py} - {_par(b)})^2 "
+                rf"= {v.radius_sq}",
+                e=1,
+            ),
+            _ml(rf"{_shift_sq('x', a)} + {_shift_sq('y', b)} = {v.radius_sq}", h=1),
+            _ml(rf"{opened('x', a)} + {opened('y', b)} = {v.radius_sq}", h=1),
+            _ml(rf"{shown} = 0", h=1),
         ],
     )
 
@@ -1571,9 +1787,15 @@ def _perp_tangents_d(v: _PerpTangentsValues) -> PartText:
     return PartText(
         rf"Show that $d = {d}$.",
         [
-            rf"y = {ry}:\ {sympy.latex(quad, order='lex').replace('x', 'd')} = 0",
+            _ml(
+                rf"y = {ry}:\ {sympy.latex(quad, order='lex').replace('x', 'd')} = 0",
+                h=1,
+            ),
             rf"(d {_signed(-d)})(d {_signed(-other)}) = 0",
-            rf"d = {d} \text{{ or }} d = {other};\ d {sign} 0 \Rightarrow d = {d}",
+            _ml(
+                rf"d = {d} \text{{ or }} d = {other};\ d {sign} 0 \Rightarrow d = {d}",
+                h=1,
+            ),
         ],
     )
 
@@ -1585,12 +1807,15 @@ def _perp_tangents_angle_l(v: _PerpTangentsValues) -> PartText:
     return PartText(
         r"Calculate the size of $\hat{L}$.",
         [
-            gradient_memo("PL", v.p, v.end),
-            *inclination_memo(m_pl, "m_{PL}", r"\alpha"),
-            gradient_memo("RL", v.r, v.end),
-            *inclination_memo(m_rl, "m_{RL}", r"\beta"),
-            acute_between_memo(r"\hat{L}", (r"\alpha", t_pl), (r"\beta", t_rl))
-            + r"\quad (\text{ext } \angle \text{ of } \triangle)",
+            _ml(gradient_memo("PL", v.p, v.end), e=1),
+            *_ticked(inclination_memo(m_pl, "m_{PL}", r"\alpha"), (0, 0), (1, 0)),
+            _ml(gradient_memo("RL", v.r, v.end), e=1),
+            *_ticked(inclination_memo(m_rl, "m_{RL}", r"\beta"), (0, 0), (1, 0)),
+            _ml(
+                acute_between_memo(r"\hat{L}", (r"\alpha", t_pl), (r"\beta", t_rl))
+                + r"\quad (\text{ext } \angle \text{ of } \triangle)",
+                e=1,
+            ),
         ],
     )
 
@@ -1602,11 +1827,18 @@ def _perp_tangents_perp(v: _PerpTangentsValues) -> PartText:
     return PartText(
         r"$TR$ is the tangent to the circle at $R$. Prove that $PT \perp RT$.",
         [
-            gradient_memo("RM", v.r, v.m),
-            perpendicular_memo("RT", "RM", m_rm)
-            + r"\quad (\text{tangent} \perp \text{radius})",
-            rf"m_{{PT}} \times m_{{RT}} = ({sympy.latex(m_pt)})({sympy.latex(m_rt)}) "
-            r"= -1 \Rightarrow PT \perp RT",
+            _ml(gradient_memo("RM", v.r, v.m), e=1),
+            _ml(
+                perpendicular_memo("RT", "RM", m_rm)
+                + r"\quad (\text{tangent} \perp \text{radius})",
+                e=1,
+            ),
+            _ml(
+                rf"m_{{PT}} \times m_{{RT}} = "
+                rf"({sympy.latex(m_pt)})({sympy.latex(m_rt)}) "
+                r"= -1 \Rightarrow PT \perp RT",
+                h=1,
+            ),
         ],
     )
 
@@ -1719,10 +1951,16 @@ def _circle_common_tangent_p(v: _CommonTangentValues) -> PartText:
     return PartText(
         rf"$D$ lies on the smaller circle. Show that $p = {p}$.",
         [
-            rf"p^2 + {_par(dy)}^2 = {v.small_r_sq} \Rightarrow "
-            rf"p^2 = {v.small_r_sq - dy * dy} \Rightarrow p = \pm {abs(p)}",
-            rf"D \text{{ in the {_ORDINALS[v.quadrant]} quadrant}} "
-            rf"\Rightarrow p = {p}",
+            _ml(
+                rf"p^2 + {_par(dy)}^2 = {v.small_r_sq} \Rightarrow "
+                rf"p^2 = {v.small_r_sq - dy * dy} \Rightarrow p = \pm {abs(p)}",
+                h=1,
+            ),
+            _ml(
+                rf"D \text{{ in the {_ORDINALS[v.quadrant]} quadrant}} "
+                rf"\Rightarrow p = {p}",
+                h=1,
+            ),
         ],
     )
 
@@ -1732,9 +1970,12 @@ def _circle_common_tangent_f(v: _CommonTangentValues) -> PartText:
     return PartText(
         r"Find the coordinates of $F$.",
         [
-            rf"\frac{{{dx} + x_F}}{{2}} = {ex} \Rightarrow x_F = {fx};\quad "
-            rf"\frac{{{dy} + y_F}}{{2}} = {ey} \Rightarrow y_F = {fy}",
-            rf"F({fx};{fy})",
+            _ml(
+                rf"\frac{{{dx} + x_F}}{{2}} = {ex} \Rightarrow x_F = {fx};\quad "
+                rf"\frac{{{dy} + y_F}}{{2}} = {ey} \Rightarrow y_F = {fy}",
+                h=1,
+            ),
+            _each_coordinate(rf"F({fx};{fy})"),
         ],
     )
 
@@ -1745,9 +1986,12 @@ def _circle_common_tangent_tangent(v: _CommonTangentValues) -> PartText:
     return PartText(
         r"Determine the equation of $DF$ in the form $y = mx + c$.",
         [
-            gradient_memo("DE", v.d, v.e) + r"\quad (E \text{ lies on } DF)",
-            intercept_memo(m, v.d),
-            line_memo("DF", m, c),
+            MemoLine.of(  # the substitution by hand, the gradient by the engine
+                *_sub_then_value_parts(gradient_memo("DE", v.d, v.e)),
+                r"\quad (E \text{ lies on } DF)",
+            ),
+            _ml(intercept_memo(m, v.d), h=1),
+            _ml(line_memo("DF", m, c), e=1),
         ],
     )
 
@@ -1759,10 +2003,20 @@ def _circle_common_tangent_t(v: _CommonTangentValues) -> PartText:
     return PartText(
         r"Calculate $t$.",
         [
-            perpendicular_memo("GF", "DF", v.model.ask("tangent").result("tangent_m"))
-            + r"\quad (\text{tangent} \perp \text{radius})",
-            rf"\frac{{0 - {_par(fy)}}}{{t - {_par(fx)}}} = {sympy.latex(m_gf)} "
-            rf"\Rightarrow t = {t}",
+            _ml(
+                perpendicular_memo(
+                    "GF", "DF", v.model.ask("tangent").result("tangent_m")
+                )
+                + r"\quad (\text{tangent} \perp \text{radius})",
+                e=1,
+            ),
+            MemoLine.of(
+                Ticked(
+                    rf"\frac{{0 - {_par(fy)}}}{{t - {_par(fx)}}} = {sympy.latex(m_gf)}",
+                    hand=1,
+                ),
+                Ticked(rf" \Rightarrow t = {t}", engine=1),
+            ),
         ],
     )
 
@@ -1773,9 +2027,11 @@ def _circle_common_tangent_large_circle(v: _CommonTangentValues) -> PartText:
     return PartText(
         r"Determine the equation of the larger circle in general form.",
         [
-            rf"R^2 = GF^2 = ({fx} - {_par(t)})^2 + ({fy} - 0)^2 = {v.large_r_sq}",
-            rf"{_shift_sq('x', t)} + y^2 = {v.large_r_sq}",
-            rf"{_general_form_tex(circle)} = 0",
+            _sub_then_value(
+                rf"R^2 = GF^2 = ({fx} - {_par(t)})^2 + ({fy} - 0)^2 = {v.large_r_sq}"
+            ),
+            _ml(rf"{_shift_sq('x', t)} + y^2 = {v.large_r_sq}", h=1),
+            _ml(rf"{_general_form_tex(circle)} = 0", e=1),
         ],
     )
 
@@ -1801,10 +2057,15 @@ def _circle_common_tangent_translate(v: _CommonTangentValues) -> PartText:
         r"touches the larger circle from the inside. Find the possible values of "
         r"$k$.",
         [
-            rf"r = {root(v.small_r_sq, r)};\quad R = {root(v.large_r_sq, big)}",
-            r"\text{the centre moves to } (k;0)\text{; touching inside: } "
-            rf"|k {_signed(-t)}| = R - r = {sympy.latex(gap)}",
-            ks,
+            _ml(
+                rf"r = {root(v.small_r_sq, r)};\quad R = {root(v.large_r_sq, big)}", h=1
+            ),
+            _ml(
+                r"\text{the centre moves to } (k;0)\text{; touching inside: } "
+                rf"|k {_signed(-t)}| = R - r = {sympy.latex(gap)}",
+                h=1,
+            ),
+            _ticks_at(ks, (_cut(ks, r" \text{ or }"), 1, 0), (len(ks), 1, 0)),
         ],
     )
 
@@ -1883,7 +2144,7 @@ def _rt_length(name: str, p, q) -> list[str]:
 def _rt_side(p: dict) -> PartText:
     return PartText(
         r"Calculate the length of $SL$. Leave your answer in surd form.",
-        _rt_length("SL", p["S"], p["L"]),
+        _ticked(_rt_length("SL", p["S"], p["L"]), (0, 1), (1, 0)),
     )
 
 
@@ -1892,7 +2153,8 @@ def _rt_gradient(p: dict) -> PartText:
         r"Calculate the gradient of $SN$.",
         [
             r"m_{SN} = \frac{y_S - y_N}{x_S - x_N}",
-            gradient_memo("SN", p["S"], p["N"]),
+            # the substitution by hand, the gradient by the engine
+            _sub_then_value(gradient_memo("SN", p["S"], p["N"])),
         ],
     )
 
@@ -1900,7 +2162,7 @@ def _rt_gradient(p: dict) -> PartText:
 def _rt_inclination(p: dict) -> PartText:
     return PartText(
         r"Calculate the size of $\theta$.",
-        inclination_memo(p["m_SN"], "m_{SN}", r"\theta"),
+        _ticked(inclination_memo(p["m_SN"], "m_{SN}", r"\theta"), (0, 1), (1, 0)),
     )
 
 
@@ -1908,8 +2170,8 @@ def _rt_angle_n(p: dict) -> PartText:
     return PartText(
         r"Calculate the size of $L\hat{N}S$.",
         [
-            gradient_memo("LN", p["L"], p["N"]),
-            *inclination_memo(p["m_LN"], "m_{LN}", r"\alpha"),
+            _ml(gradient_memo("LN", p["L"], p["N"]), e=1),
+            *_ticked(inclination_memo(p["m_LN"], "m_{LN}", r"\alpha"), (0, 0), (0, 1)),
             *_rt_between(p["incl_LN"], p["theta"], p["angle_N"]),
         ],
     )
@@ -1929,11 +2191,14 @@ def _rt_between(alpha: float, theta: float, angle: float) -> list[str]:
     diff = round(t1 - t2, 2)
     first = rf"{s1} - {s2} = {_deg(t1)}^\circ - {_deg(t2)}^\circ = {_deg(diff)}^\circ"
     if diff <= 90:
-        return [rf"L\hat{{N}}S = {first}"]
+        return [_ml(rf"L\hat{{N}}S = {first}", e=1)]
     return [
         first,
-        rf"L\hat{{N}}S = 180^\circ - {_deg(diff)}^\circ = {_deg(angle)}^\circ"
-        r"\quad(\angle\text{s on a straight line})",
+        _ml(
+            rf"L\hat{{N}}S = 180^\circ - {_deg(diff)}^\circ = {_deg(angle)}^\circ"
+            r"\quad(\angle\text{s on a straight line})",
+            e=1,
+        ),
     ]
 
 
@@ -1943,9 +2208,9 @@ def _rt_parallel(p: dict) -> PartText:
         r"Determine the equation of the line through $L$ parallel to $SN$, in the "
         r"form $y = mx + c$.",
         [
-            rf"m = m_{{SN}} = {sympy.latex(m)}\quad(\text{{parallel lines}})",
-            intercept_memo(m, p["L"]),
-            line_memo(None, m, p["c_par"]),
+            _ml(rf"m = m_{{SN}} = {sympy.latex(m)}\quad(\text{{parallel lines}})", h=1),
+            _ml(intercept_memo(m, p["L"]), h=1),
+            _ml(line_memo(None, m, p["c_par"]), e=1),
         ],
     )
 
@@ -1956,9 +2221,12 @@ def _rt_area(p: dict) -> PartText:
         r"Calculate the area of $\triangle LSN$.",
         [
             r"S\hat{L}N = 90^\circ \Rightarrow SL \perp LN",
-            *_rt_length("LN", p["L"], p["N"]),
-            rf"\text{{area}} = \tfrac12 \cdot SL \cdot LN = \tfrac12({sl})({ln}) = "
-            rf"{sympy.latex(p['area'])}",
+            *_ticked(_rt_length("LN", p["L"], p["N"]), (0, 0), (1, 0)),
+            # the substitution by hand, the area by the engine
+            _sub_then_value(
+                rf"\text{{area}} = \tfrac12 \cdot SL \cdot LN = \tfrac12({sl})({ln}) = "
+                rf"{sympy.latex(p['area'])}"
+            ),
         ],
     )
 
@@ -1968,9 +2236,12 @@ def _rt_centre(p: dict) -> PartText:
         r"$P$ is the point equidistant from $L$, $S$ and $N$. Calculate the "
         r"coordinates of $P$.",
         [
-            r"S\hat{L}N = 90^\circ \Rightarrow SN \text{ is a diameter}"
-            r"\quad(\text{converse } \angle \text{ in semicircle})",
-            midpoint_memo("P", p["S"], p["N"]),
+            _ml(
+                r"S\hat{L}N = 90^\circ \Rightarrow SN \text{ is a diameter}"
+                r"\quad(\text{converse } \angle \text{ in semicircle})",
+                h=1,
+            ),
+            _each_coordinate(midpoint_memo("P", p["S"], p["N"])),
         ],
     )
 
@@ -1979,11 +2250,18 @@ def _rt_angle_p(p: dict) -> PartText:
     return PartText(
         r"Calculate the size of $L\hat{P}S$.",
         [
-            r"PL = PS = PN\ (\text{radii}):\ L\hat{P}S \text{ is the angle at the "
-            r"centre on arc } LS",
-            rf"L\hat{{P}}S = 2L\hat{{N}}S = 2({_deg(p['angle_N'])}^\circ) = "
-            rf"{_deg(p['angle_P'])}^\circ"
-            r"\quad(\angle \text{ at centre} = 2\times\angle\text{ at circumference})",
+            _ml(
+                r"PL = PS = PN\ (\text{radii}):\ L\hat{P}S \text{ is the angle at the "
+                r"centre on arc } LS",
+                h=1,
+            ),
+            _ml(
+                rf"L\hat{{P}}S = 2L\hat{{N}}S = 2({_deg(p['angle_N'])}^\circ) = "
+                rf"{_deg(p['angle_P'])}^\circ"
+                r"\quad(\angle \text{ at centre} = "
+                r"2\times\angle\text{ at circumference})",
+                e=1,
+            ),
         ],
     )
 
@@ -2047,7 +2325,7 @@ def _labelled_triangle_scene(params: dict, keys: tuple[str, str, str]) -> str:
 def _pfa_side(p: dict) -> PartText:
     return PartText(
         r"Calculate the length of $QR$. Leave your answer in simplified surd form.",
-        _rt_length("QR", p["Q"], p["R"]),
+        _ticked(_rt_length("QR", p["Q"], p["R"]), (0, 1), (1, 0)),
     )
 
 
@@ -2056,7 +2334,8 @@ def _pfa_gradient(p: dict) -> PartText:
         r"Calculate the gradient of $QR$.",
         [
             r"m_{QR} = \frac{y_Q - y_R}{x_Q - x_R}",
-            gradient_memo("QR", p["Q"], p["R"]),
+            # the substitution by hand, the gradient by the engine
+            _sub_then_value(gradient_memo("QR", p["Q"], p["R"])),
         ],
     )
 
@@ -2064,7 +2343,7 @@ def _pfa_gradient(p: dict) -> PartText:
 def _pfa_inclination(p: dict) -> PartText:
     return PartText(
         r"Calculate the size of $\theta$.",
-        inclination_memo(p["m_QR"], "m_{QR}", r"\theta"),
+        _ticked(inclination_memo(p["m_QR"], "m_{QR}", r"\theta"), (0, 1), (1, 0)),
     )
 
 
@@ -2073,8 +2352,8 @@ def _pfa_line(p: dict) -> PartText:
         r"Determine the equation of $QR$ in the form $y = mx + c$.",
         [
             rf"y = {sympy.latex(p['m_QR'])}x + c\ \text{{through }} Q{_pt(p['Q'])}",
-            intercept_memo(p["m_QR"], p["Q"]),
-            line_memo("QR", p["m_QR"], p["c_QR"]),
+            _ml(intercept_memo(p["m_QR"], p["Q"]), h=1),
+            _ml(line_memo("QR", p["m_QR"], p["c_QR"]), e=1),
         ],
     )
 
@@ -2089,8 +2368,10 @@ def _pfa_fourth(p: dict) -> PartText:
             r"PS \parallel QR \text{ and } PS = QR\text{: } P \to S \text{ is the "
             r"same shift as } Q \to R",
             rf"Q \to R:\ (x;y) \to (x {_signed(dx)};\ y {_signed(dy)})",
-            rf"S = ({px} {_signed(dx)};\ {py} {_signed(dy)}) = "
-            rf"({p['S_x']};\ {p['S_y']})",
+            _each_coordinate(
+                rf"S = ({px} {_signed(dx)};\ {py} {_signed(dy)}) = "
+                rf"({p['S_x']};\ {p['S_y']})"
+            ),
         ],
     )
 
@@ -2101,13 +2382,16 @@ def _pfa_foot(p: dict) -> PartText:
         r"$T$ is the point on $QR$ such that $PT \perp QR$. Calculate the "
         r"coordinates of $T$.",
         [
-            perpendicular_memo("PT", "QR", m),
+            _ml(perpendicular_memo("PT", "QR", m), e=1),
             intercept_memo(mp, p["P"]),
-            line_memo("PT", mp, cp),
-            rf"{line_rhs(mp, cp)} = {line_rhs(m, c)}"
-            r"\quad(\text{equate } PT \text{ and } QR)",
-            rf"x = {sympy.latex(p['T_x'])}",
-            on_line_memo("y", m, c, p["T_x"]),
+            _ml(line_memo("PT", mp, cp), e=1),
+            _ml(
+                rf"{line_rhs(mp, cp)} = {line_rhs(m, c)}"
+                r"\quad(\text{equate } PT \text{ and } QR)",
+                h=1,
+            ),
+            _ml(rf"x = {sympy.latex(p['T_x'])}", e=1),
+            _ml(on_line_memo("y", m, c, p["T_x"]), e=1),
             rf"T({sympy.latex(p['T_x'])};\ {sympy.latex(p['T_y'])})",
         ],
     )
@@ -2119,9 +2403,12 @@ def _pfa_area(p: dict) -> PartText:
         r"Calculate the area of parallelogram $PQRS$.",
         [
             r"PT \perp QR\text{: } PT \text{ is the height on the base } QR",
-            *_rt_length("PT", p["P"], p["T"]),
-            rf"\text{{area}} = QR \cdot PT = ({qr})({pt}) = "
-            rf"{sympy.latex(p['area'])}\text{{ units}}^2",
+            *_ticked(_rt_length("PT", p["P"], p["T"]), (0, 0), (1, 0)),
+            # the substitution by hand, the area by the engine
+            _sub_then_value(
+                rf"\text{{area}} = QR \cdot PT = ({qr})({pt}) = "
+                rf"{sympy.latex(p['area'])}\text{{ units}}^2"
+            ),
         ],
     )
 
@@ -2206,7 +2493,7 @@ def _circle_tangents_apex_scene(params: dict) -> str:
 def _cta_p(p: dict) -> PartText:
     return PartText(
         r"Write down the value of $p$.",
-        [rf"MC \parallel y\text{{-axis through }} E:\ p = x_E = {p['p']}"],
+        [_ml(rf"MC \parallel y\text{{-axis through }} E:\ p = x_E = {p['p']}", e=1)],
     )
 
 
@@ -2226,13 +2513,21 @@ def _cta_q(p: dict) -> PartText:
         rf"Show that $q = {q}$.",
         [
             r"M\hat{D}A = 90^\circ\quad(MC \parallel y\text{-axis})",
-            rf"AM = ME = q {_signed(-e)}\quad(\text{{radii}});\quad MD = q;\quad "
-            rf"{_cta_ad(k)}",
-            rf"(q {_signed(-e)})^2 = (q {_signed(-k)})^2 + q^2"
-            r"\quad(\text{Pythagoras})"
-            if k
-            else rf"(q {_signed(-e)})^2 = q^2 + q^2\quad(\text{{Pythagoras}})",
-            rf"{sympy.latex(-poly)} = 0",
+            # AM and MD a mark each, the substitution, then the standard form
+            MemoLine.of(
+                Ticked(rf"AM = ME = q {_signed(-e)}\quad(\text{{radii}})", hand=1),
+                r";\quad ",
+                Ticked("MD = q", hand=1),
+                rf";\quad {_cta_ad(k)}",
+            ),
+            _ml(
+                rf"(q {_signed(-e)})^2 = (q {_signed(-k)})^2 + q^2"
+                r"\quad(\text{Pythagoras})"
+                if k
+                else rf"(q {_signed(-e)})^2 = q^2 + q^2\quad(\text{{Pythagoras}})",
+                h=1,
+            ),
+            _ml(rf"{sympy.latex(-poly)} = 0", h=1),
             rf"{sympy.latex(sympy.factor(-poly))} = 0",
             rf"q = {roots[0]} \text{{ or }} q = {roots[1]};\quad {why}",
             rf"\therefore q = {q}",
@@ -2246,8 +2541,8 @@ def _cta_circle(p: dict) -> PartText:
         r"Determine the equation of the circle in the form "
         r"$(x - a)^2 + (y - b)^2 = r^2$.",
         [
-            rf"r = ME = {q} - {_par(e)} = {sympy.latex(p['radius'])}",
-            rf"(x {_signed(-pp)})^2 + (y {_signed(-q)})^2 = {p['radius_sq']}",
+            _ml(rf"r = ME = {q} - {_par(e)} = {sympy.latex(p['radius'])}", h=1),
+            _ml(rf"(x {_signed(-pp)})^2 + (y {_signed(-q)})^2 = {p['radius_sq']}", e=1),
         ],
     )
 
@@ -2262,7 +2557,7 @@ def _cta_translate(p: dict) -> PartText:
         r"minimum distance between the translated circle and the $y$-axis.",
         [
             rf"\text{{centre}} \to ({moved};\ {p['q']}),\ r = {r}",
-            rf"\text{{distance}} = |{moved}| - {r} = {p['gap']}",
+            _ml(rf"\text{{distance}} = |{moved}| - {r} = {p['gap']}", e=1),
         ],
     )
 
@@ -2272,12 +2567,19 @@ def _cta_intercepts(p: dict) -> PartText:
     return PartText(
         r"Calculate the coordinates of $A$ and $B$.",
         [
-            rf"y = 0:\ (x {_signed(-pp)})^2 + (0 {_signed(-q)})^2 = "
-            rf"{p['radius_sq']}",
+            _ml(
+                rf"y = 0:\ (x {_signed(-pp)})^2 + (0 {_signed(-q)})^2 = "
+                rf"{p['radius_sq']}",
+                h=1,
+            ),
             rf"(x {_signed(-pp)})^2 = {a * a}\ \Rightarrow\ x {_signed(-pp)} = "
             rf"\pm {a}",
             rf"x = {p['A_x']} \text{{ or }} x = {p['B_x']}",
-            rf"A({p['A_x']};\ 0),\quad B({p['B_x']};\ 0)",
+            MemoLine.of(  # a tick per point
+                Ticked(rf"A({p['A_x']};\ 0)", engine=1),
+                r",\quad ",
+                Ticked(rf"B({p['B_x']};\ 0)", engine=1),
+            ),
         ],
     )
 
@@ -2286,11 +2588,14 @@ def _cta_tangent(p: dict) -> PartText:
     return PartText(
         r"Determine the equation of the tangent $BC$.",
         [
-            gradient_memo("MB", p["M"], p["B"]),
-            perpendicular_memo("BC", "MB", p["m_MB"])
-            + r"\quad(\text{tangent} \perp \text{radius})",
-            intercept_memo(p["m_BC"], p["B"]),
-            line_memo("BC", p["m_BC"], p["c_BC"]),
+            _ml(gradient_memo("MB", p["M"], p["B"]), e=1),
+            _ml(
+                perpendicular_memo("BC", "MB", p["m_MB"])
+                + r"\quad(\text{tangent} \perp \text{radius})",
+                e=1,
+            ),
+            _ml(intercept_memo(p["m_BC"], p["B"]), h=1),
+            _ml(line_memo("BC", p["m_BC"], p["c_BC"]), e=1),
         ],
     )
 
@@ -2299,8 +2604,8 @@ def _cta_apex(p: dict) -> PartText:
     return PartText(
         r"Determine the coordinates of $C$.",
         [
-            rf"C \text{{ is on }} MD:\ x_C = {p['C_x']}",
-            on_line_memo("y_C", p["m_BC"], p["c_BC"], p["C_x"]),
+            _ml(rf"C \text{{ is on }} MD:\ x_C = {p['C_x']}", e=1),
+            _ml(on_line_memo("y_C", p["m_BC"], p["c_BC"], p["C_x"]), e=1),
             rf"C({p['C_x']};\ {sympy.latex(p['C_y'])})",
         ],
     )
@@ -2311,12 +2616,15 @@ def _cta_angle(p: dict) -> PartText:
         r"Calculate the size of $A\hat{C}B$.",
         [
             r"\alpha, \beta: \text{the inclinations of } BC \text{ and } AC",
-            *inclination_memo(p["m_BC"], "m_{BC}", r"\alpha"),
+            *_ticked(inclination_memo(p["m_BC"], "m_{BC}", r"\alpha"), (0, 0), (0, 1)),
             gradient_memo("AC", p["A"], p["C"]),
-            *inclination_memo(p["m_AC"], "m_{AC}", r"\beta"),
-            rf"A\hat{{C}}B = \beta - \alpha = {_deg(p['beta'])}^\circ - "
-            rf"{_deg(p['alpha'])}^\circ = {_deg(p['angle_C'])}^\circ"
-            r"\quad(\text{ext. } \angle \text{ of } \triangle)",
+            *_ticked(inclination_memo(p["m_AC"], "m_{AC}", r"\beta"), (0, 1), (0, 1)),
+            _ml(
+                rf"A\hat{{C}}B = \beta - \alpha = {_deg(p['beta'])}^\circ - "
+                rf"{_deg(p['alpha'])}^\circ = {_deg(p['angle_C'])}^\circ"
+                r"\quad(\text{ext. } \angle \text{ of } \triangle)",
+                e=1,
+            ),
         ],
     )
 
