@@ -42,6 +42,7 @@ from pathlib import Path
 from problem_instantiation_tool.engine import Engine, select_part_steps
 from problem_instantiation_tool.registry import InMemoryRegistry
 from render.euclid_theorems import svg_for as _theorem_svg
+from worksheets.conventions import for_curriculum
 from worksheets.generate import (
     PROBLEMS,
     REGISTRY,
@@ -453,7 +454,10 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
     for slot in spec.slots:
         if slot.problem_id is not None:
             entry = PROBLEMS[slot.problem_id]
-            opts = {"display": slot.display} if slot.display is not None else None
+            # the paper's syllabus decides how the card prints its numbers
+            opts: dict = {"conv": for_curriculum(spec.curriculum)}
+            if slot.display is not None:
+                opts["display"] = slot.display
             card = _generate_cards(engine, entry, rng, 1, 1, template_kwargs=opts)[0]
             gen_marks = _problem_marks(entry.problem)
             if card.subparts:  # compound (shared stem) → expand into stem + sub-slots

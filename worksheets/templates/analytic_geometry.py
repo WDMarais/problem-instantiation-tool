@@ -50,10 +50,15 @@ from render.cartesian import (
 )
 from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._compound import PartSpec, PartText, compose_parts
+from worksheets.templates._compound import (
+    PartSpec,
+    PartText,
+    bind_conv,
+    compose_parts,
+)
 from worksheets.templates._format import (
-    _dp2tex,
     _par,
     _par_tex,
     _signed,
@@ -108,7 +113,9 @@ def _srt_scene(params: dict) -> str:
 
 
 @registers(analytic_geometry_srt)
-def template_analytic_geometry_srt(params: dict, detail: str = "full") -> ProblemCard:
+def template_analytic_geometry_srt(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for P2 Q3. One instance of ΔSRT — R on the
     x-axis, T on the y-axis, S(m; s) left of R, line RT: kx − y + t = 0 — drives
     six sub-parts (R, length RT, m from a ratio, the equation of the ⊥ foot line
@@ -302,7 +309,9 @@ def _acd_scene(params: dict) -> str:
 
 
 @registers(analytic_geometry_acd)
-def template_analytic_geometry_acd(params: dict, detail: str = "full") -> ProblemCard:
+def template_analytic_geometry_acd(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for P2 Q3 in another year's shape. One ΔACD —
     C(c; 0) on the x-axis, D given, B(b; k) on DC — drives seven sub-parts: DC's
     gradient, its equation, k, the length DC, DB/DC, an area ratio cut off by
@@ -511,7 +520,9 @@ def _circle_chain_scene(params: dict) -> str:
 
 
 @registers(circle_tangent_chain)
-def template_circle_tangent_chain(params: dict, detail: str = "full") -> ProblemCard:
+def template_circle_tangent_chain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for P2 Q4. One circle centred at M(a;0), a
     lattice point E on it, the tangent at E and a point C on that tangent drive
     seven sub-parts: the tangent-radius angle (90°), the tangent's equation, the
@@ -530,7 +541,9 @@ def template_circle_tangent_chain(params: dict, detail: str = "full") -> Problem
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(CIRCLE_CHAIN_PARTS, circle_tangent_chain, v, detail),
+        subparts=compose_parts(
+            bind_conv(CIRCLE_CHAIN_PARTS, conv), circle_tangent_chain, v, detail
+        ),
         graph_svg=_circle_chain_scene(params),
     )
 
@@ -596,7 +609,7 @@ def _circle_chain_values(params: dict) -> _CircleChainValues:
     )
 
 
-def _circle_chain_cem(v: _CircleChainValues) -> PartText:
+def _circle_chain_cem(v: _CircleChainValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"Write down the size of $\hat{CEM}$.",
         [
@@ -606,7 +619,7 @@ def _circle_chain_cem(v: _CircleChainValues) -> PartText:
     )
 
 
-def _circle_chain_tangent(v: _CircleChainValues) -> PartText:
+def _circle_chain_tangent(v: _CircleChainValues, *, conv: Conventions) -> PartText:
     a, ex, ey = v.a, v.ex, v.ey
     m_me = sympy.Rational(v.dy, v.dx)  # gradient of radius ME
     m_l, c_l = sympy.latex(v.m), sympy.latex(v.c)
@@ -621,7 +634,7 @@ def _circle_chain_tangent(v: _CircleChainValues) -> PartText:
     )
 
 
-def _circle_chain_dm(v: _CircleChainValues) -> PartText:
+def _circle_chain_dm(v: _CircleChainValues, *, conv: Conventions) -> PartText:
     a = v.a
     dxc_l, dm_l = sympy.latex(v.d_x), sympy.latex(v.dm)
     return PartText(
@@ -633,7 +646,7 @@ def _circle_chain_dm(v: _CircleChainValues) -> PartText:
     )
 
 
-def _circle_chain_p(v: _CircleChainValues) -> PartText:
+def _circle_chain_p(v: _CircleChainValues, *, conv: Conventions) -> PartText:
     cx, p = v.cx, v.p
     return PartText(
         rf"$C({cx};p)$ lies on the tangent. Show that $p = {p}$.",
@@ -641,7 +654,7 @@ def _circle_chain_p(v: _CircleChainValues) -> PartText:
     )
 
 
-def _circle_chain_s(v: _CircleChainValues) -> PartText:
+def _circle_chain_s(v: _CircleChainValues, *, conv: Conventions) -> PartText:
     a, ex, ey, cx, p, sx, sy = v.a, v.ex, v.ey, v.cx, v.p, v.sx, v.sy
     return PartText(
         r"Calculate the coordinates of $S$ if $SEMC$ is a parallelogram and "
@@ -654,7 +667,7 @@ def _circle_chain_s(v: _CircleChainValues) -> PartText:
     )
 
 
-def _circle_chain_s_inside(v: _CircleChainValues) -> PartText:
+def _circle_chain_s_inside(v: _CircleChainValues, *, conv: Conventions) -> PartText:
     a, r, delta, r_new, sx, sy = v.a, v.r, v.delta, v.r_new, v.sx, v.sy
     ms2, region = v.ms2, v.region
     ms_l = sympy.latex(v.ms)
@@ -673,7 +686,7 @@ def _circle_chain_s_inside(v: _CircleChainValues) -> PartText:
     )
 
 
-def _circle_chain_etm(v: _CircleChainValues) -> PartText:
+def _circle_chain_etm(v: _CircleChainValues, *, conv: Conventions) -> PartText:
     a, r, cx, p = v.a, v.r, v.cx, v.p
     dot = v.dx * (cx - a) + v.dy * p
     wlen2 = (cx - a) ** 2 + p**2
@@ -687,7 +700,7 @@ def _circle_chain_etm(v: _CircleChainValues) -> PartText:
             rf"{{|\vec{{ME}}||\vec{{MC}}|}} = "
             rf"\frac{{{dot}}}{{{r}\sqrt{{{wlen2}}}}}",
             rf"\hat{{ETM}} = \frac{{180^\circ - \hat{{EMT}}}}{{2}} "
-            rf"\approx {_dp2tex(ang)}^\circ",
+            rf"\approx {conv.dp2tex(ang)}^\circ",
         ],
     )
 
@@ -745,7 +758,9 @@ def _between(p, q, s) -> bool:
 
 
 @registers(circle_diameter_tangent)
-def template_circle_diameter_tangent(params: dict, detail: str = "full") -> ProblemCard:
+def template_circle_diameter_tangent(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May P2 Q4: one circle, a line cutting
     it at T and V, the diameter TMR and the tangent at R drive the centre, T, V,
     the gradient of TR and the tangent; a second circle on a diameter AC gives
@@ -1041,7 +1056,9 @@ def _parallel_scene(params: dict) -> str:
 
 
 @registers(parallel_lines_circle)
-def template_parallel_lines_circle(params: dict, detail: str = "full") -> ProblemCard:
+def template_parallel_lines_circle(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May P2 Q3: AS through C with B the
     midpoint of AC, LF parallel to it through F, AE meeting LF at E, the circle
     through C, S and F, and the angle AEG."""
@@ -1189,7 +1206,7 @@ PARALLEL_PARTS = (
 # ── analytic geometry (ladder 7) ──────────────────────────────────────────────
 @registers(analytic_geometry_triangle)
 def template_analytic_geometry_triangle(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     x1, y1 = params["x1"], params["y1"]
     x2, y2 = params["x2"], params["y2"]
@@ -1223,7 +1240,9 @@ def template_analytic_geometry_triangle(
 
 
 @registers(line_equation)
-def template_line_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_line_equation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     relation = params["relation"]
     mL = sympy.latex(params["given_gradient"])
     req = sympy.latex(params["required_gradient"])
@@ -1250,7 +1269,9 @@ def template_line_equation(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(circle_equation)
-def template_circle_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_circle_equation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = circle_equation_model(params)
     equation = m.givens["equation"]
     x, y = sympy.symbols("x y")
@@ -1281,7 +1302,9 @@ def template_circle_equation(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(circle_tangent)
-def template_circle_tangent(params: dict, detail: str = "full") -> ProblemCard:
+def template_circle_tangent(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = circle_tangent_model(params)
     (h, k), (px, py) = m.givens["centre"], m.givens["point"]
     ask = m.ask("tangent")
@@ -1308,7 +1331,9 @@ def template_circle_tangent(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(angle_between_lines)
-def template_angle_between_lines(params: dict, detail: str = "full") -> ProblemCard:
+def template_angle_between_lines(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m1, m2 = sympy.latex(params["m1"]), sympy.latex(params["m2"])
     t1, t2 = params["theta1"], params["theta2"]
     ab = params["angle_between"]
@@ -1331,7 +1356,9 @@ def template_angle_between_lines(params: dict, detail: str = "full") -> ProblemC
 
 
 @registers(inclination_angle)
-def template_inclination_angle(params: dict, detail: str = "full") -> ProblemCard:
+def template_inclination_angle(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     x1, y1 = params["x1"], params["y1"]
     x2, y2 = params["x2"], params["y2"]
     m_tex = params["gradient_latex"]
@@ -1341,7 +1368,8 @@ def template_inclination_angle(params: dict, detail: str = "full") -> ProblemCar
         instruction=(
             r"Find the gradient of line $AB$ and its angle of inclination $\theta$ "
             r"(the angle $AB$ makes with the positive $x$-axis, "
-            r"$0^\circ \le \theta < 180^\circ$). Round the angle to two decimals."
+            rf"$0^\circ {conv.le} \theta < 180^\circ$). Round the angle to two "
+            r"decimals."
         ),
         display_math=params["points_latex"],
         worked_steps=full if detail == "full" else full[1:],
@@ -1349,7 +1377,9 @@ def template_inclination_angle(params: dict, detail: str = "full") -> ProblemCar
 
 
 @registers(perpendicular_foot)
-def template_perpendicular_foot(params: dict, detail: str = "full") -> ProblemCard:
+def template_perpendicular_foot(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     A, B = params["A"], params["B"]
     px, py = params["px"], params["py"]
     fx, fy = params["foot_x"], params["foot_y"]
@@ -1375,7 +1405,9 @@ def template_perpendicular_foot(params: dict, detail: str = "full") -> ProblemCa
 
 
 @registers(circumcentre)
-def template_circumcentre(params: dict, detail: str = "full") -> ProblemCard:
+def template_circumcentre(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     ax, ay = params["ax"], params["ay"]
     bx, by = params["bx"], params["by"]
     cx, cy = params["cx"], params["cy"]
@@ -1491,7 +1523,7 @@ def _perp_tangents_scene(v: _PerpTangentsValues) -> str:
 
 @registers(circle_perpendicular_tangents)
 def template_circle_perpendicular_tangents(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2024 November P2 Q4: a circle with a general
     centre, P on it and the tangent ST there, the diameter PL, and R a quarter turn
@@ -1688,7 +1720,9 @@ def _common_tangent_scene(v: _CommonTangentValues) -> str:
 
 
 @registers(circle_common_tangent)
-def template_circle_common_tangent(params: dict, detail: str = "full") -> ProblemCard:
+def template_circle_common_tangent(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 November P2 Q4: a small circle about
     the origin, a larger one about G(t; 0) on the x-axis, and a tangent common to
     both, touching them at D and F. Six parts: p (shown), F from the midpoint E,
@@ -1846,7 +1880,7 @@ def _right_triangle_scene(params: dict) -> str:
 
 @registers(right_triangle_circumcentre)
 def template_right_triangle_circumcentre(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 3. The triangle LSN, right-angled
     at L, by its vertices; θ the inclination of SN. Eight parts: SL, m_SN, θ, LN̂S,
@@ -2001,7 +2035,9 @@ RIGHT_TRIANGLE_CIRCUMCENTRE_PARTS = (
 
 
 @registers(parallelogram_foot_area)
-def template_parallelogram_foot_area(params: dict, detail: str = "full") -> ProblemCard:
+def template_parallelogram_foot_area(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 3. The triangle PQR by its
     vertices; θ the inclination of QR. Seven parts: QR, m_QR, θ, QR's equation, S
     making PQRS a parallelogram, the foot T of the perpendicular from P, and
@@ -2138,7 +2174,9 @@ PARALLELOGRAM_FOOT_AREA_PARTS = (
 
 
 @registers(circle_tangents_apex)
-def template_circle_tangents_apex(params: dict, detail: str = "full") -> ProblemCard:
+def template_circle_tangents_apex(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 4. A circle about M(p; q) cuts
     the x-axis at A and B; the vertical through M cuts the axis at D, the circle at
     E (printed) and meets the tangents at A and B at C. AD = (q − k). Eight parts:
@@ -2155,7 +2193,10 @@ def template_circle_tangents_apex(params: dict, detail: str = "full") -> Problem
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            CIRCLE_TANGENTS_APEX_PARTS, circle_tangents_apex, params, detail
+            bind_conv(CIRCLE_TANGENTS_APEX_PARTS, conv),
+            circle_tangents_apex,
+            params,
+            detail,
         ),
         graph_svg=_circle_tangents_apex_scene(params),
     )
@@ -2203,14 +2244,14 @@ def _circle_tangents_apex_scene(params: dict) -> str:
     return render_scene(scene, width=440, height=380)
 
 
-def _cta_p(p: dict) -> PartText:
+def _cta_p(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Write down the value of $p$.",
         [rf"MC \parallel y\text{{-axis through }} E:\ p = x_E = {p['p']}"],
     )
 
 
-def _cta_q(p: dict) -> PartText:
+def _cta_q(p: dict, *, conv: Conventions) -> PartText:
     e, k, q = p["E"][1], p["k"], p["q"]
     qs = sympy.Symbol("q")
     poly = sympy.expand((qs - e) ** 2 - (qs - k) ** 2 - qs**2)
@@ -2219,9 +2260,9 @@ def _cta_q(p: dict) -> PartText:
     if other <= 0:
         why = r"q > 0\ (M \text{ is above the } x\text{-axis})"
     elif other - k <= 0:
-        why = rf"AD = {other} {_signed(-k)} \le 0\text{{ when }} q = {other}"
+        why = rf"AD = {other} {_signed(-k)} {conv.le} 0\text{{ when }} q = {other}"
     else:
-        why = rf"ME = {other} {_signed(-e)} \le 0\text{{ when }} q = {other}"
+        why = rf"ME = {other} {_signed(-e)} {conv.le} 0\text{{ when }} q = {other}"
     return PartText(
         rf"Show that $q = {q}$.",
         [
@@ -2240,7 +2281,7 @@ def _cta_q(p: dict) -> PartText:
     )
 
 
-def _cta_circle(p: dict) -> PartText:
+def _cta_circle(p: dict, *, conv: Conventions) -> PartText:
     e, q, pp = p["E"][1], p["q"], p["p"]
     return PartText(
         r"Determine the equation of the circle in the form "
@@ -2252,7 +2293,7 @@ def _cta_circle(p: dict) -> PartText:
     )
 
 
-def _cta_translate(p: dict) -> PartText:
+def _cta_translate(p: dict, *, conv: Conventions) -> PartText:
     shift, pp = p["shift"], p["p"]
     side = "left" if shift < 0 else "right"
     moved = pp + shift
@@ -2267,7 +2308,7 @@ def _cta_translate(p: dict) -> PartText:
     )
 
 
-def _cta_intercepts(p: dict) -> PartText:
+def _cta_intercepts(p: dict, *, conv: Conventions) -> PartText:
     pp, q, a = p["p"], p["q"], p["AD"]
     return PartText(
         r"Calculate the coordinates of $A$ and $B$.",
@@ -2282,7 +2323,7 @@ def _cta_intercepts(p: dict) -> PartText:
     )
 
 
-def _cta_tangent(p: dict) -> PartText:
+def _cta_tangent(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Determine the equation of the tangent $BC$.",
         [
@@ -2295,7 +2336,7 @@ def _cta_tangent(p: dict) -> PartText:
     )
 
 
-def _cta_apex(p: dict) -> PartText:
+def _cta_apex(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Determine the coordinates of $C$.",
         [
@@ -2306,7 +2347,7 @@ def _cta_apex(p: dict) -> PartText:
     )
 
 
-def _cta_angle(p: dict) -> PartText:
+def _cta_angle(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Calculate the size of $A\hat{C}B$.",
         [

@@ -56,10 +56,15 @@ from render.hyperbola import hyperbola_scene
 from render.line import line_scene
 from render.parabola import parabola_scene, parabola_vertex_scene
 from worksheets.cards import ProblemCard
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._compound import PartSpec, PartText, compose_parts
+from worksheets.templates._compound import (
+    PartSpec,
+    PartText,
+    bind_conv,
+    compose_parts,
+)
 from worksheets.templates._format import (
-    _ineq,
     _par,
     _signed,
 )
@@ -73,7 +78,9 @@ def _factor_tex(r: int) -> str:
 
 
 @registers(parabola_from_graph)
-def template_parabola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+def template_parabola_from_graph(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = roots_model(params)
     equation = m.ask("equation")
     a = equation.result("a")
@@ -112,7 +119,7 @@ def template_parabola_from_graph(params: dict, detail: str = "full") -> ProblemC
 
 @registers(parabola_from_turning_point)
 def template_parabola_from_turning_point(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     m = vertex_model(params)
     equation = m.ask("equation")
@@ -151,7 +158,9 @@ def template_parabola_from_turning_point(
 
 
 @registers(hyperbola_from_graph)
-def template_hyperbola_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+def template_hyperbola_from_graph(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = from_graph_model(params)
     equation = m.ask("equation")
     a, p, q = equation.result("a"), equation.result("p"), equation.result("q")
@@ -235,7 +244,9 @@ def hyperbola_properties_diagram(model: ProblemModel, layered: bool = False) -> 
 
 
 @registers(hyperbola_properties)
-def template_hyperbola_properties(params: dict, detail: str = "full") -> ProblemCard:
+def template_hyperbola_properties(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q4 hyperbola. The stem draws f once
     with M, C, D, A marked (positions given, coordinates asked); the six sub-parts
     read/compute the coupled properties off it. Marks split per sub-part into an
@@ -252,7 +263,9 @@ def template_hyperbola_properties(params: dict, detail: str = "full") -> Problem
         display_math=rf"f(x) = \dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)}",
         worked_steps=[],
         graph_svg=render_scene(_hyperbola_props_scene(v)),
-        subparts=compose_parts(HYPERBOLA_PARTS, hyperbola_properties, v, detail),
+        subparts=compose_parts(
+            bind_conv(HYPERBOLA_PARTS, conv), hyperbola_properties, v, detail
+        ),
     )
 
 
@@ -273,7 +286,7 @@ class _HyperbolaValues:
     sqrt_a: int
     aap: int  # the length AA′
     denom: str  # f's denominator as printed, "x - m" / "x + m"
-    ineq: str  # 4.4's sign: "\\le" (q > 0, f ≤ 0) or "\\ge" (q < 0, f ≥ 0)
+    le: bool  # 4.4 asks f(x) ≤ 0 (q > 0), else f(x) ≥ 0 (q < 0)
 
 
 def _hyperbola_values(model: ProblemModel) -> _HyperbolaValues:
@@ -294,11 +307,11 @@ def _hyperbola_values(model: ProblemModel) -> _HyperbolaValues:
         sqrt_a=model.ask("A").result("u"),
         aap=model.ask("AA'").result("aa_prime"),
         denom=f"x - {mx}" if mx >= 0 else f"x + {-mx}",
-        ineq={"le": r"\le", "ge": r"\ge"}[region.givens["rel"]],
+        le={"le": True, "ge": False}[region.givens["rel"]],
     )
 
 
-def _hyperbola_m(v: _HyperbolaValues) -> PartText:
+def _hyperbola_m(v: _HyperbolaValues, *, conv: Conventions) -> PartText:
     mx, my = v.mx, v.my
     return PartText(
         "Write down the coordinates of M.",
@@ -309,7 +322,7 @@ def _hyperbola_m(v: _HyperbolaValues) -> PartText:
     )
 
 
-def _hyperbola_d(v: _HyperbolaValues) -> PartText:
+def _hyperbola_d(v: _HyperbolaValues, *, conv: Conventions) -> PartText:
     a, p, q = v.a, v.p, v.q
     dy_tex = sympy.latex(v.dy)
     return PartText(
@@ -322,7 +335,7 @@ def _hyperbola_d(v: _HyperbolaValues) -> PartText:
     )
 
 
-def _hyperbola_t(v: _HyperbolaValues) -> PartText:
+def _hyperbola_t(v: _HyperbolaValues, *, conv: Conventions) -> PartText:
     mx, my = v.mx, v.my
     return PartText(
         "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
@@ -333,21 +346,26 @@ def _hyperbola_t(v: _HyperbolaValues) -> PartText:
     )
 
 
-def _hyperbola_f_le_0(v: _HyperbolaValues) -> PartText:
+def _hyperbola_f_le_0(v: _HyperbolaValues, *, conv: Conventions) -> PartText:
     # closed at the intercept, open at the asymptote, on the intercept's side of it
     cx_tex = sympy.latex(v.cx)
-    region = rf"{cx_tex} \le x < {v.mx}" if v.q > 0 else rf"{v.mx} < x \le {cx_tex}"
+    rel = conv.le if v.le else conv.ge
+    region = (
+        rf"{cx_tex} {conv.le} x < {v.mx}"
+        if v.q > 0
+        else rf"{v.mx} < x {conv.le} {cx_tex}"
+    )
     return PartText(
-        rf"Determine the values of $x$ for which $f(x) {v.ineq} 0$.",
+        rf"Determine the values of $x$ for which $f(x) {rel} 0$.",
         [
-            rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)} {v.ineq} 0 \;\Rightarrow\; "
+            rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)} {rel} 0 \;\Rightarrow\; "
             rf"x\text{{-intercept }} C = {cx_tex}",
             rf"\therefore\; {region}",
         ],
     )
 
 
-def _hyperbola_a(v: _HyperbolaValues) -> PartText:
+def _hyperbola_a(v: _HyperbolaValues, *, conv: Conventions) -> PartText:
     a = v.a
     return PartText(
         "Calculate the coordinates of A, the point on $f$ closest to M.",
@@ -360,7 +378,7 @@ def _hyperbola_a(v: _HyperbolaValues) -> PartText:
     )
 
 
-def _hyperbola_aa(v: _HyperbolaValues) -> PartText:
+def _hyperbola_aa(v: _HyperbolaValues, *, conv: Conventions) -> PartText:
     mx, ax = v.mx, v.ax
     # h(x) = f(-x) = -a/(x + m) + q: the asymptote's sign flips with x
     h_denom = f"x + {mx}" if mx >= 0 else f"x - {-mx}"
@@ -387,7 +405,9 @@ HYPERBOLA_PARTS = (
 
 
 @registers(hyperbola_from_features)
-def template_hyperbola_from_features(params: dict, detail: str = "full") -> ProblemCard:
+def template_hyperbola_from_features(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound card for a hyperbola whose equation is unknown: the stem gives the
     excluded x, an axis of symmetry and the y-intercept; the parts find p, q and a
     in turn, then the region where f has the sign opposite to q. No diagram — the
@@ -403,7 +423,9 @@ def template_hyperbola_from_features(params: dict, detail: str = "full") -> Prob
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(FEATURES_PARTS, hyperbola_from_features, v, detail),
+        subparts=compose_parts(
+            bind_conv(FEATURES_PARTS, conv), hyperbola_from_features, v, detail
+        ),
     )
 
 
@@ -445,14 +467,14 @@ def _features_values(model: ProblemModel) -> _FeaturesValues:
     )
 
 
-def _features_p(v: _FeaturesValues) -> PartText:
+def _features_p(v: _FeaturesValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Write down the value of $p$.",
         [rf"x + p = 0 \text{{ at }} x = {v.mx} \;\Rightarrow\; p = {v.p}"],
     )
 
 
-def _features_q(v: _FeaturesValues) -> PartText:
+def _features_q(v: _FeaturesValues, *, conv: Conventions) -> PartText:
     through = (
         rf"q = {v.mx} {_signed(v.c)}" if v.rising else rf"q = -({v.mx}) {_signed(v.c)}"
     )
@@ -466,7 +488,7 @@ def _features_q(v: _FeaturesValues) -> PartText:
     )
 
 
-def _features_a(v: _FeaturesValues) -> PartText:
+def _features_a(v: _FeaturesValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Calculate the value of $a$.",
         [
@@ -476,11 +498,13 @@ def _features_a(v: _FeaturesValues) -> PartText:
     )
 
 
-def _features_sign(v: _FeaturesValues) -> PartText:
-    rel = r"\le" if v.le else r"\ge"
+def _features_sign(v: _FeaturesValues, *, conv: Conventions) -> PartText:
+    rel = conv.le if v.le else conv.ge
     cx = sympy.latex(v.cx)
     f_tex = rf"\dfrac{{{v.a}}}{{{v.denom}}} {_signed(v.q)}"
-    region = rf"{cx} \le x < {v.mx}" if v.cx < v.mx else rf"{v.mx} < x \le {cx}"
+    region = (
+        rf"{cx} {conv.le} x < {v.mx}" if v.cx < v.mx else rf"{v.mx} < x {conv.le} {cx}"
+    )
     return PartText(
         rf"Determine the values of $x$ for which $f(x) {rel} 0$.",
         [
@@ -498,7 +522,7 @@ def _shift(d: int, pos: str, neg: str) -> str:
     return f"{abs(d)} {unit} {pos if d > 0 else neg}"
 
 
-def _features_transform(v: _FeaturesValues) -> PartText:
+def _features_transform(v: _FeaturesValues, *, conv: Conventions) -> PartText:
     """f′ = −a/(x + p)² has the sign of −a; h keeps both asymptotes (so the domain
     and range) and turns the other way. Each of the four accepted moves gives the
     same h(x) = −a/(x + p) + q; the memo lists them all, as the NSC memo does."""
@@ -541,7 +565,9 @@ FEATURES_PARTS = (
 
 
 @registers(parabola_properties)
-def template_parabola_properties(params: dict, detail: str = "full") -> ProblemCard:
+def template_parabola_properties(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q5 parabola. The stem draws the
     downward parabola once with the turning point C and a second point B marked;
     the three sub-parts read/compute off it (find the equation, the no-real-roots
@@ -681,7 +707,9 @@ PARABOLA_PARTS = (
 
 
 @registers(exponential_inverse)
-def template_exponential_inverse(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_inverse(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q6 exponential + inverse. The stem
     draws both f (exponential) and g (line) once, meeting at A, with B (f's
     y-intercept) and E (g's x-intercept) marked; the four sub-parts read/compute off
@@ -844,7 +872,9 @@ EXPONENTIAL_PARTS = (
 
 
 @registers(exponential_from_graph)
-def template_exponential_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_from_graph(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a, b, q = params["a"], params["b"], params["q"]
     y0, y1 = params["y_intercept"], params["point_y"]
     # coefficient of b in f(1) = a·b + q — render ±1·b as (−)b, never "1b"
@@ -876,7 +906,9 @@ def template_exponential_from_graph(params: dict, detail: str = "full") -> Probl
 
 
 @registers(line_from_graph)
-def template_line_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+def template_line_from_graph(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m, c = params["m"], params["c"]
     x1, y1 = params["point1_x"], params["point1_y"]
     x2, y2 = params["point2_x"], params["point2_y"]
@@ -905,7 +937,9 @@ def template_line_from_graph(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(circle_from_graph)
-def template_circle_from_graph(params: dict, detail: str = "full") -> ProblemCard:
+def template_circle_from_graph(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = circle_from_graph_model(params)
     (a, b), (x0, y0) = m.givens["centre"], m.givens["point"]
     r2 = m.ask("equation").result("radius_sq")
@@ -986,7 +1020,9 @@ def _parabola_line_scene(v: _ParabolaLineValues) -> CartesianScene:
 
 
 @registers(parabola_and_line)
-def template_parabola_and_line(params: dict, detail: str = "full") -> ProblemCard:
+def template_parabola_and_line(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 parabola-and-line question: one
     drawing of f and g with A, B, C, D named, and nine parts off it (see
     ``content/problems/parabola_and_line.py``). Papers pick the parts they ask.
@@ -1002,7 +1038,9 @@ def template_parabola_and_line(params: dict, detail: str = "full") -> ProblemCar
         display_math=rf"f(x) = {_desc(v.f)}",
         worked_steps=[],
         graph_svg=render_scene(_parabola_line_scene(v)),
-        subparts=compose_parts(PARABOLA_LINE_PARTS, parabola_and_line, v, detail),
+        subparts=compose_parts(
+            bind_conv(PARABOLA_LINE_PARTS, conv), parabola_and_line, v, detail
+        ),
     )
 
 
@@ -1052,7 +1090,7 @@ def _parabola_line_values(model: ProblemModel) -> _ParabolaLineValues:
     )
 
 
-def _pl_intercepts(v: _ParabolaLineValues) -> PartText:
+def _pl_intercepts(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     f_tex = _desc(v.f)
     factors = _factor_tex(v.r) + _factor_tex(v.s)
     monic = _desc(sympy.expand(v.f / v.a))
@@ -1066,7 +1104,7 @@ def _pl_intercepts(v: _ParabolaLineValues) -> PartText:
     return PartText("Calculate the $x$-coordinates of A and B.", steps)
 
 
-def _pl_turning_point(v: _ParabolaLineValues) -> PartText:
+def _pl_turning_point(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     f_at = rf"{_coef(v.a)}({v.dx})^2"
     if v.b:
         f_at += rf" {_signed(v.b)}({v.dx})"
@@ -1081,17 +1119,17 @@ def _pl_turning_point(v: _ParabolaLineValues) -> PartText:
     )
 
 
-def _pl_range(v: _ParabolaLineValues) -> PartText:
+def _pl_range(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     if v.a < 0:
-        why, rel = r"a < 0:\ \text{D is a maximum}", r"\le"
+        why, rel = r"a < 0:\ \text{D is a maximum}", conv.le
     else:
-        why, rel = r"a > 0:\ \text{D is a minimum}", r"\ge"
+        why, rel = r"a > 0:\ \text{D is a minimum}", conv.ge
     return PartText(
         "Write down the range of $f$.", [rf"{why} \;\Rightarrow\; y {rel} {v.dy}"]
     )
 
 
-def _pl_g(v: _ParabolaLineValues) -> PartText:
+def _pl_g(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Determine the equation of $g$.",
         [
@@ -1102,21 +1140,21 @@ def _pl_g(v: _ParabolaLineValues) -> PartText:
     )
 
 
-def _pl_f_vs_g(v: _ParabolaLineValues) -> PartText:
+def _pl_f_vs_g(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     lo, hi = sorted((0, v.r))
-    rel, side = (r"\ge", "above") if v.a < 0 else (r"\le", "below")
+    rel, side = (conv.ge, "above") if v.a < 0 else (conv.le, "below")
     return PartText(
         rf"Determine the values of $x$ for which $f(x) {rel} g(x)$.",
         [
             rf"f \text{{ and }} g \text{{ meet at C }} (x = 0) "
             rf"\text{{ and B }} (x = {v.r})",
             rf"f \text{{ lies {side} }} g \text{{ between them}}: \quad "
-            rf"{lo} \le x \le {hi}",
+            rf"{lo} {conv.le} x {conv.le} {hi}",
         ],
     )
 
 
-def _pl_max_distance(v: _ParabolaLineValues) -> PartText:
+def _pl_max_distance(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     x = sympy.Symbol("x")
     lo, hi = sorted((0, v.r))
     fx, gx = rf"\left({_desc(v.f)}\right)", rf"\left({_desc(v.g)}\right)"
@@ -1127,7 +1165,7 @@ def _pl_max_distance(v: _ParabolaLineValues) -> PartText:
     lead = gap.coeff(x, 2)
     return PartText(
         rf"Calculate the maximum vertical distance between $f$ and $g$ for "
-        rf"${lo} \le x \le {hi}$.",
+        rf"${lo} {conv.le} x {conv.le} {hi}$.",
         [
             rf"d(x) = {name}",
             rf"d(x) = {_desc(gap)}",
@@ -1139,7 +1177,7 @@ def _pl_max_distance(v: _ParabolaLineValues) -> PartText:
     )
 
 
-def _pl_tangent_point(v: _ParabolaLineValues) -> PartText:
+def _pl_tangent_point(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     x = sympy.Symbol("x")
     return PartText(
         "Determine the coordinates of the point on $f$ at which the tangent to $f$ "
@@ -1158,7 +1196,7 @@ def _pl_line(v: _ParabolaLineValues) -> str:
     return f"y = {mx} + k"
 
 
-def _pl_k_tangent(v: _ParabolaLineValues) -> PartText:
+def _pl_k_tangent(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     # self-contained: a paper may ask this without the tangent-point part before it
     x = sympy.Symbol("x")
     return PartText(
@@ -1175,7 +1213,7 @@ def _pl_k_tangent(v: _ParabolaLineValues) -> PartText:
     )
 
 
-def _pl_k_two_meets(v: _ParabolaLineValues) -> PartText:
+def _pl_k_two_meets(v: _ParabolaLineValues, *, conv: Conventions) -> PartText:
     x, k = sympy.Symbol("x"), sympy.Symbol("k")
     eq = sympy.expand(v.f - v.m * x)
     a, b, c0 = eq.coeff(x, 2), eq.coeff(x, 1), eq.coeff(x, 0)
@@ -1294,7 +1332,9 @@ def _hyperbola_line_scene(v: _HyperbolaLineValues) -> CartesianScene:
 
 
 @registers(hyperbola_and_line)
-def template_hyperbola_and_line(params: dict, detail: str = "full") -> ProblemCard:
+def template_hyperbola_and_line(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 hyperbola-and-line question: one
     drawing of f and g with A and B named, and seven parts off it (see
     ``content/problems/hyperbola_and_line.py``). Papers pick the parts they ask.
@@ -1310,18 +1350,20 @@ def template_hyperbola_and_line(params: dict, detail: str = "full") -> ProblemCa
         display_math=rf"f(x) = {f_tex} \qquad g(x) = {g_tex}",
         worked_steps=[],
         graph_svg=render_scene(_hyperbola_line_scene(v)),
-        subparts=compose_parts(HYPERBOLA_LINE_PARTS, hyperbola_and_line, v, detail),
+        subparts=compose_parts(
+            bind_conv(HYPERBOLA_LINE_PARTS, conv), hyperbola_and_line, v, detail
+        ),
     )
 
 
-def _hl_domain(v: _HyperbolaLineValues) -> PartText:
+def _hl_domain(v: _HyperbolaLineValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Write down the domain of $f$.",
         [rf"{v.denom} \ne 0", rf"x \in \mathbb{{R}},\ x \ne {-v.p}"],
     )
 
 
-def _hl_b(v: _HyperbolaLineValues) -> PartText:
+def _hl_b(v: _HyperbolaLineValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Calculate the coordinates of B.",
         [
@@ -1331,7 +1373,7 @@ def _hl_b(v: _HyperbolaLineValues) -> PartText:
     )
 
 
-def _hl_a(v: _HyperbolaLineValues) -> PartText:
+def _hl_a(v: _HyperbolaLineValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Calculate the coordinates of A.",
         [
@@ -1343,7 +1385,7 @@ def _hl_a(v: _HyperbolaLineValues) -> PartText:
     )
 
 
-def _hl_h(v: _HyperbolaLineValues) -> PartText:
+def _hl_h(v: _HyperbolaLineValues, *, conv: Conventions) -> PartText:
     h = rf"x {_signed(v.t)}" if v.t else "x"
     return PartText(
         r"$h$ is the axis of symmetry of $f$ with a positive gradient. Determine "
@@ -1356,7 +1398,7 @@ def _hl_h(v: _HyperbolaLineValues) -> PartText:
     )
 
 
-def _hl_g_h(v: _HyperbolaLineValues) -> PartText:
+def _hl_g_h(v: _HyperbolaLineValues, *, conv: Conventions) -> PartText:
     h = rf"x {_signed(v.t)}" if v.t else "x"
     return PartText(
         "Calculate the coordinates of the point where $g$ and $h$ intersect.",
@@ -1376,19 +1418,19 @@ def _hl_g_h(v: _HyperbolaLineValues) -> PartText:
     )
 
 
-def _hl_f_plus_g(v: _HyperbolaLineValues) -> PartText:
+def _hl_f_plus_g(v: _HyperbolaLineValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"Use the graphs to determine the values of $x$ for which "
-        r"$f(x) + g(x) \ge 0$.",
+        rf"$f(x) + g(x) {conv.ge} 0$.",
         [
-            r"f(x) + g(x) \ge 0 \iff f(x) \ge -g(x)",
+            rf"f(x) + g(x) {conv.ge} 0 \iff f(x) {conv.ge} -g(x)",
             rf"-g(x) = {_line_tex(-v.m, v.yb)}:\ \text{{the line through A and B}}",
-            rf"f \text{{ on or above }} {{-g}}:\quad {_ineq(v.f_plus_g_set)}",
+            rf"f \text{{ on or above }} {{-g}}:\quad {conv.ineq(v.f_plus_g_set)}",
         ],
     )
 
 
-def _hl_k_area(v: _HyperbolaLineValues) -> PartText:
+def _hl_k_area(v: _HyperbolaLineValues, *, conv: Conventions) -> PartText:
     lo, hi = sorted(v.k_set)
     base = rf"(k {_signed(-v.xa)})"
     m_abs = "" if abs(v.m) == 1 else sympy.latex(abs(v.m))
@@ -1456,7 +1498,7 @@ def _meetings_scene(p: dict) -> CartesianScene:
 
 @registers(hyperbola_from_line_meetings)
 def template_hyperbola_from_line_meetings(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P1 Q6: f and g drawn with no
     numbers, g through the foot of f's vertical asymptote; g's x-intercept, f from
@@ -1644,7 +1686,7 @@ def _parabola_exp_scene(v: _ParabolaExpValues) -> CartesianScene:
 
 @registers(parabola_and_exponential)
 def template_parabola_and_exponential(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for the P1 parabola-and-exponential question: one
     drawing of g and f, D on f's asymptote, and nine parts off it (see
@@ -1666,11 +1708,13 @@ def template_parabola_and_exponential(
         ),
         worked_steps=[],
         graph_svg=render_scene(_parabola_exp_scene(v)),
-        subparts=compose_parts(PARABOLA_EXP_PARTS, parabola_and_exponential, v, detail),
+        subparts=compose_parts(
+            bind_conv(PARABOLA_EXP_PARTS, conv), parabola_and_exponential, v, detail
+        ),
     )
 
 
-def _pe_turning_point(v: _ParabolaExpValues) -> PartText:
+def _pe_turning_point(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     g_at = rf"{_coef(v.a)}({v.xd})^2 {_signed(v.b)}({v.xd}) {_signed(v.cy)}"
     return PartText(
         "Calculate the coordinates of D.",
@@ -1682,18 +1726,18 @@ def _pe_turning_point(v: _ParabolaExpValues) -> PartText:
     )
 
 
-def _pe_monotone(v: _ParabolaExpValues) -> PartText:
+def _pe_monotone(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     opens = "downward" if v.a < 0 else "upward"
     return PartText(
         rf"Write down the values of $x$ for which $g$ is {v.monotone}.",
         [
             rf"g \text{{ opens {opens}, its axis at }} x = {v.xd}",
-            _ineq(v.monotone_set),
+            conv.ineq(v.monotone_set),
         ],
     )
 
 
-def _pe_roots(v: _ParabolaExpValues) -> PartText:
+def _pe_roots(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     g_tex = _desc(v.g)
     steps = [rf"{g_tex} = 0"]
     if v.a != 1:
@@ -1705,7 +1749,7 @@ def _pe_roots(v: _ParabolaExpValues) -> PartText:
     return PartText("Calculate the $x$-intercepts of $g$.", steps)
 
 
-def _pe_k_roots(v: _ParabolaExpValues) -> PartText:
+def _pe_k_roots(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     extreme = "maximum" if v.a < 0 else "minimum"
     side = "right" if v.xd > 0 else "left"
     return PartText(
@@ -1714,24 +1758,24 @@ def _pe_k_roots(v: _ParabolaExpValues) -> PartText:
         [
             rf"g(0) = {v.cy},\quad \text{{{extreme} }} g({v.xd}) = {v.yd}",
             rf"y = k \text{{ cuts }} g \text{{ twice, {side} of the }} y\text{{-axis}}",
-            _ineq(v.k_set, "k"),
+            conv.ineq(v.k_set, "k"),
         ],
     )
 
 
-def _pe_range(v: _ParabolaExpValues) -> PartText:
+def _pe_range(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     side = "below" if v.sign < 0 else "above"
     return PartText(
         "Write down the range of $f$.",
         [
             rf"\text{{asymptote }} y = {v.yd} \text{{ (through D)}},\ f "
             rf"\text{{ {side} it}}",
-            _ineq(v.range_set, "y"),
+            conv.ineq(v.range_set, "y"),
         ],
     )
 
 
-def _pe_base_q(v: _ParabolaExpValues) -> PartText:
+def _pe_base_q(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     dt, ty = sympy.latex(v.dt), sympy.latex(v.ty)
     minus = "-" if v.sign < 0 else ""
     root = r"\quad (a > 0)" if v.xd % 2 == 0 else ""
@@ -1746,7 +1790,7 @@ def _pe_base_q(v: _ParabolaExpValues) -> PartText:
     )
 
 
-def _pe_is_function(v: _ParabolaExpValues) -> PartText:
+def _pe_is_function(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Why is $f$ a function?",
         [r"\text{Every } x\text{-value has exactly one } y\text{-value.}"],
@@ -1757,7 +1801,7 @@ def _pe_h_def(v: _ParabolaExpValues) -> str:
     return rf"-f(x) {_signed(v.q)}" if v.sign < 0 else rf"f(x) {_signed(-v.q)}"
 
 
-def _pe_h_inverse(v: _ParabolaExpValues) -> PartText:
+def _pe_h_inverse(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     base = _base_tex(v.base)
     return PartText(
         rf"It is further given that $f(x) = {_pe_f_tex(v)}$ and "
@@ -1771,7 +1815,7 @@ def _pe_h_inverse(v: _ParabolaExpValues) -> PartText:
     )
 
 
-def _pe_sketch(v: _ParabolaExpValues) -> PartText:
+def _pe_sketch(v: _ParabolaExpValues, *, conv: Conventions) -> PartText:
     dt = sympy.latex(v.dt)
     shape = "increasing" if v.base > 1 else "decreasing"
     return PartText(
@@ -1865,7 +1909,9 @@ def _ph_scene(p: dict) -> CartesianScene:
 
 
 @registers(parabola_hyperbola)
-def template_parabola_hyperbola(params: dict, detail: str = "full") -> ProblemCard:
+def template_parabola_hyperbola(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P1 Q5: f in vertex form and
     g = d/x through B, f's turning point; C is f's y-intercept. Seven parts (see
     ``content/problems/parabola_hyperbola.py``)."""
@@ -1881,11 +1927,13 @@ def template_parabola_hyperbola(params: dict, detail: str = "full") -> ProblemCa
         display_math="",
         worked_steps=[],
         graph_svg=render_scene(_ph_scene(p)),
-        subparts=compose_parts(PH_PARTS, parabola_hyperbola, params, detail),
+        subparts=compose_parts(
+            bind_conv(PH_PARTS, conv), parabola_hyperbola, params, detail
+        ),
     )
 
 
-def _ph_turning_point(p: dict) -> PartText:
+def _ph_turning_point(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "Write down the coordinates of B.",
         [
@@ -1895,7 +1943,7 @@ def _ph_turning_point(p: dict) -> PartText:
     )
 
 
-def _ph_c_point(p: dict) -> PartText:
+def _ph_c_point(p: dict, *, conv: Conventions) -> PartText:
     c = _ph_tex(p["c_y"])
     steps = [
         rf"f(0) = {_ph_coef(p['a'])}(0 {_signed(-p['p'])})^2 {_signed(p['q'])}"
@@ -1907,7 +1955,7 @@ def _ph_c_point(p: dict) -> PartText:
     return PartText("Calculate the coordinates of C.", steps)
 
 
-def _ph_d_value(p: dict) -> PartText:
+def _ph_d_value(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "Calculate the value of $d$.",
         [
@@ -1917,34 +1965,36 @@ def _ph_d_value(p: dict) -> PartText:
     )
 
 
-def _ph_g_range(p: dict) -> PartText:
+def _ph_g_range(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "Write down the range of $g$.",
         [r"y \in \mathbb{R},\ y \ne 0\quad(\text{the asymptote } y = 0)"],
     )
 
 
-def _ph_product_sign(p: dict) -> PartText:
+def _ph_product_sign(p: dict, *, conv: Conventions) -> PartText:
     r1, r2 = p["x_roots"]
     if p["a"] < 0:
         f_sign = (
-            rf"f(x) \ge 0 \text{{ for }} {r1} \le x \le {r2},\ f(x) < 0 "
+            rf"f(x) {conv.ge} 0 \text{{ for }} {r1} {conv.le} x {conv.le} {r2},\ "
+            rf"f(x) < 0 "
             r"\text{ elsewhere}"
         )
     else:
         f_sign = (
-            rf"f(x) \le 0 \text{{ for }} {r1} \le x \le {r2},\ f(x) > 0 "
+            rf"f(x) {conv.le} 0 \text{{ for }} {r1} {conv.le} x {conv.le} {r2},\ "
+            rf"f(x) > 0 "
             r"\text{ elsewhere}"
         )
     pos, neg = ("x > 0", "x < 0") if p["d"] > 0 else ("x < 0", "x > 0")
     return PartText(
-        r"For which values of $x$ is $f(x) \cdot g(x) \le 0$?",
+        rf"For which values of $x$ is $f(x) \cdot g(x) {conv.le} 0$?",
         [
             r"f(x) = 0, \text{ or } f \text{ and } g \text{ of opposite signs}"
             r"\ (g(x) \ne 0,\ x \ne 0)",
             f_sign,
             rf"g(x) > 0 \text{{ for }} {pos},\ g(x) < 0 \text{{ for }} {neg}",
-            _ineq(p["product_set"]),
+            conv.ineq(p["product_set"]),
         ],
     )
 
@@ -1958,7 +2008,7 @@ def _ph_h_tex(m, k) -> str:
     return _line_tex(m, k) if k != "k" else rf"{_line_tex(m, 0)} + k"
 
 
-def _ph_k_no_meet(p: dict) -> PartText:
+def _ph_k_no_meet(p: dict, *, conv: Conventions) -> PartText:
     m, d = p["m"], p["d"]
     bound = p["k_set"].sup
     return PartText(
@@ -1970,12 +2020,12 @@ def _ph_k_no_meet(p: dict) -> PartText:
             rf"\Delta = k^2 - 4({m})({-d}) < 0\quad(\text{{no real roots}})",
             rf"k^2 {_signed(4 * m * d)} < 0:\quad \text{{critical values }} "
             rf"k = \pm {bound}",
-            _ineq(p["k_set"], "k"),
+            conv.ineq(p["k_set"], "k"),
         ],
     )
 
 
-def _ph_shift_to_tangent(p: dict) -> PartText:
+def _ph_shift_to_tangent(p: dict, *, conv: Conventions) -> PartText:
     m, d, k, s = p["m"], p["d"], p["k_tan"], p["r_x"]
     r_y, f_r, t = _ph_tex(p["r_y"]), _ph_tex(p["f_at_r"]), _ph_tex(p["t"])
     side = "k > 0" if k > 0 else "k < 0"
@@ -2068,7 +2118,9 @@ def _el_scene(p: dict) -> CartesianScene:
 
 
 @registers(exponential_and_line)
-def template_exponential_and_line(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_and_line(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P1 Q4: f = b^x − c on a restricted
     domain, A and B its intercepts, the line h through them and g = f + c. Seven
     parts (see ``content/problems/exponential_and_line.py``)."""
@@ -2189,7 +2241,9 @@ EL_PARTS = (
 
 
 @registers(exponential_point_image)
-def template_exponential_point_image(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_point_image(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for f(x) = a^x + q through B (2024 Nov P1 Q4):
     a, the range, the sketch, and a point's image in y = x (see
     ``content/problems/exponential_point_image.py``)."""
@@ -2297,7 +2351,7 @@ EXPONENTIAL_POINT_IMAGE_PARTS = (
 
 @registers(log_inverse_shifted_range)
 def template_log_inverse_shifted_range(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P1 Q4: f = log_{1/n} x drawn
     with A and (P ; t) on it, then t, A, f⁻¹, its asymptote, its sketch and the
@@ -2518,7 +2572,7 @@ def _pc_scene(p: dict) -> CartesianScene:
 
 @registers(parabola_at_hyperbola_centre)
 def template_parabola_at_hyperbola_centre(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P1 Q5: f turns at P, where
     g's asymptotes meet, and the two meet at D (see
@@ -2536,7 +2590,7 @@ def template_parabola_at_hyperbola_centre(
         worked_steps=[],
         graph_svg=render_scene(_pc_scene(p)),
         subparts=compose_parts(
-            PARABOLA_AT_HYPERBOLA_CENTRE_PARTS,
+            bind_conv(PARABOLA_AT_HYPERBOLA_CENTRE_PARTS, conv),
             parabola_at_hyperbola_centre,
             p,
             detail,
@@ -2544,7 +2598,7 @@ def template_parabola_at_hyperbola_centre(
     )
 
 
-def _pc_domain(p: dict) -> PartText:
+def _pc_domain(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Write down the domain of $g$.",
         [
@@ -2554,32 +2608,32 @@ def _pc_domain(p: dict) -> PartText:
     )
 
 
-def _pc_range(p: dict) -> PartText:
+def _pc_range(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Write down the range of $f$.",
         [
             rf"P({p['p']};\ {p['q']}) \text{{, where the asymptotes }} "
             rf"x = {p['p']} \text{{ and }} y = {p['q']} \text{{ meet}}",
             r"f \text{ turns at } P \text{ and opens downwards}",
-            rf"y \le {p['q']}",
+            rf"y {conv.le} {p['q']}",
         ],
     )
 
 
-def _pc_g_below(p: dict) -> PartText:
+def _pc_g_below(p: dict, *, conv: Conventions) -> PartText:
     h, q = p["p"], p["q"]
     return PartText(
-        r"Determine the values of $x$ for which $g(x) \le f(x)$.",
+        rf"Determine the values of $x$ for which $g(x) {conv.le} f(x)$.",
         [
-            rf"x < {h}:\ g(x) > {q} \ge f(x)",
+            rf"x < {h}:\ g(x) > {q} {conv.ge} f(x)",
             rf"x > {h}:\ g \text{{ rises from below and meets }} f \text{{ only at }} "
             rf"D({p['d_x']};\ {p['d_y']})",
-            rf"{h} < x \le {p['d_x']}",
+            rf"{h} < x {conv.le} {p['d_x']}",
         ],
     )
 
 
-def _pc_below_d(p: dict) -> PartText:
+def _pc_below_d(p: dict, *, conv: Conventions) -> PartText:
     h, s = p["p"], p["s"]
     return PartText(
         rf"Determine the values of $x$ for which $f(x) < {p['d_y']}$.",
@@ -2592,7 +2646,7 @@ def _pc_below_d(p: dict) -> PartText:
     )
 
 
-def _pc_show(p: dict) -> PartText:
+def _pc_show(p: dict, *, conv: Conventions) -> PartText:
     h, q, s = p["p"], p["q"], p["s"]
     a = p["a"]
     return PartText(
@@ -2609,7 +2663,7 @@ def _pc_show(p: dict) -> PartText:
     )
 
 
-def _pc_mt(p: dict) -> PartText:
+def _pc_mt(p: dict, *, conv: Conventions) -> PartText:
     h, q, k, n = p["p"], p["q"], p["k"], p["n"]
     m_x, t_x = p["m_point"][0], p["t_x"]
     return PartText(
@@ -2629,7 +2683,7 @@ def _pc_mt(p: dict) -> PartText:
     )
 
 
-def _pc_tangent(p: dict) -> PartText:
+def _pc_tangent(p: dict, *, conv: Conventions) -> PartText:
     grad, d_x, d_y = p["gradient"], p["d_x"], p["d_y"]
     c = d_y - grad * d_x
     return PartText(
