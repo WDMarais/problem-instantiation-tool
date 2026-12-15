@@ -22,6 +22,7 @@ from problem_instantiation_tool.schemas import (
     SolutionAttempt,
     SubmittedStep,
 )
+from worksheets.conventions import CAMBRIDGE, NSC
 from worksheets.templates.algebra import template_integers_in_double_inequality
 
 _SEEDS = range(200)
@@ -49,7 +50,7 @@ def test_every_answer_matches_an_independent_solve():
     eng = _eng()
     for seed in _SEEDS:
         p = eng.instantiate(integers_in_double_inequality.id, seed=seed).params
-        card = template_integers_in_double_inequality(p)
+        card = template_integers_in_double_inequality(p, conv=CAMBRIDGE)
         assert _solve(card.display_math) == {int(n) for n in p["answer"]}, seed
 
 
@@ -57,9 +58,19 @@ def test_the_memo_lists_the_answer():
     eng = _eng()
     for seed in _SEEDS:
         p = eng.instantiate(integers_in_double_inequality.id, seed=seed).params
-        last = template_integers_in_double_inequality(p).worked_steps[-1]
+        last = template_integers_in_double_inequality(p, conv=CAMBRIDGE).worked_steps[
+            -1
+        ]
         listed = [int(s) for s in re.findall(r"-?\d+", last)]
         assert listed == sorted(int(n) for n in p["answer"]), seed
+
+
+@pytest.mark.parametrize(("conv", "sign"), [(CAMBRIDGE, r"\leqslant"), (NSC, r"\le")])
+def test_each_syllabus_prints_its_own_inclusive_sign(conv, sign):
+    p = {"lo": -3, "hi": 2, "lo_strict": True, "hi_strict": False, "answer": []}
+    card = template_integers_in_double_inequality(p, conv=conv)
+    assert card.display_math == rf"-3 < n {sign} 2"
+    assert card.worked_steps[0].endswith(rf"2 \text{{ is included }} ({sign})")
 
 
 def test_the_source_numbers_reproduce_its_answers():
