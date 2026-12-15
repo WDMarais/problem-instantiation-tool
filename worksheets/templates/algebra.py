@@ -15,6 +15,7 @@ from content.problems.factorise_skills import (
     factorise_sign_case,
 )
 from content.problems.factorised_roots import factorised_roots
+from content.problems.integers_in_double_inequality import integers_in_double_inequality
 from content.problems.linear_equation import problem as linear_add_pos_problem
 from content.problems.linear_equations import (
     linear_double_inequality,
@@ -1032,4 +1033,31 @@ def template_nested_radical_equation(
         instruction="Solve for $x$:",
         display_math=rf"\sqrt{{{inner} + {q}}} = \dfrac{{1}}{{\sqrt{{x}}}}",
         worked_steps=full if detail == "full" else full[-3:],
+    )
+
+
+@registers(integers_in_double_inequality)
+def template_integers_in_double_inequality(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """List the integers n with lo < n <= hi (or lo <= n < hi): which end includes
+    its bound, then the list (Cambridge 0580 2025 Specimen P4 1)."""
+    lo, hi = params["lo"], params["hi"]
+    lo_sign = "<" if params["lo_strict"] else r"\leqslant"
+    hi_sign = "<" if params["hi_strict"] else r"\leqslant"
+
+    def _end(bound: int, strict: bool) -> str:
+        if strict:
+            return rf"{bound} \text{{ is excluded }} (<)"
+        return rf"{bound} \text{{ is included }} (\leqslant)"
+
+    listed = sorted(int(n) for n in params["answer"])
+    full = [
+        rf"{_end(lo, params['lo_strict'])},\ {_end(hi, params['hi_strict'])}",
+        "n = " + r",\ ".join(str(n) for n in listed),
+    ]
+    return ProblemCard(
+        instruction="List the integers $n$ that satisfy the inequality.",
+        display_math=rf"{lo} {lo_sign} n {hi_sign} {hi}",
+        worked_steps=full if detail == "full" else full[-1:],
     )

@@ -120,6 +120,7 @@ from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_meetings
 from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.integers_in_double_inequality import integers_in_double_inequality
 from content.problems.isosceles_cyclic_two_tangents import (
     NUMBERED as ISOSCELES_TANGENTS_NUMBERED,
 )
@@ -6325,4 +6326,27 @@ def cyclic_quad_perpendicular_chord_in_scope(instance: ProblemInstance) -> list[
         length = math.dist(pt[seg[0]], pt[seg[1]])
         if length < least - 1e-9:
             reasons.append(f"{seg} is {length:.3f} radii, under {least} for the labels")
+    return reasons
+
+
+@in_scope_of(integers_in_double_inequality)
+def integers_in_double_inequality_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: lo < n <= hi or lo <= n < hi, integer bounds. The tutee lists the
+    integers between them. In scope when one end is strict and the other inclusive
+    (the source's configuration), the least integer is in [-6, 2] and there are 3 to
+    7 of them — checked independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    lo, hi = p["lo"], p["hi"]
+    if not (isinstance(lo, int) and isinstance(hi, int)):
+        reasons.append(f"bounds {lo!r}, {hi!r} are not integers")
+        return reasons
+    if p["lo_strict"] == p["hi_strict"]:
+        reasons.append("both ends have the same sign; the source mixes < and ≤")
+    first = lo + 1 if p["lo_strict"] else lo
+    last = hi - 1 if p["hi_strict"] else hi
+    if not -6 <= first <= 2:
+        reasons.append(f"least integer {first} outside [-6, 2]")
+    if not 3 <= last - first + 1 <= 7:
+        reasons.append(f"{last - first + 1} integers listed, not 3 to 7")
     return reasons
