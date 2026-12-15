@@ -15,9 +15,11 @@ What these pin:
 
 from __future__ import annotations
 
+import hashlib
 import html
 import importlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -38,6 +40,7 @@ from demo.app import (
     UnknownTier,
     _menu_html,
     _section,
+    _static,
     app,
 )
 from demo.app import _THEME_PICKED as THEME_PICKED
@@ -141,7 +144,7 @@ def _document(served: str) -> str:
     if found:
         served = marking + rest.partition("</script>")[2]
     before, form, after = served.partition(
-        '<link rel="stylesheet" href="/static/report.css">'
+        f'<link rel="stylesheet" href="{_static("report.css")}">'
     )
     assert form, "the served page carries no report form"
     assert served.count(KATEX_LINK) == 1, "the served page doesn't link the fonts"
@@ -181,11 +184,11 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
     assert question.findall(held) == question.findall(whole)
 
 
-SELF_MARKING = '<link rel="stylesheet" href="/static/selfmark.css">'
-TIMER = '<link rel="stylesheet" href="/static/timer.css">'
+SELF_MARKING = f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
+TIMER = f'<link rel="stylesheet" href="{_static("timer.css")}">'
 THEME_SWITCH = (
-    '<link rel="stylesheet" href="/static/theme.css">'
-    '<script src="/static/theme.js" defer></script>'
+    f'<link rel="stylesheet" href="{_static("theme.css")}">'
+    f'<script src="{_static("theme.js")}" defer></script>'
 )
 
 
@@ -246,7 +249,7 @@ def test_a_paper_with_its_memo_can_be_self_marked(memo):
     page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": memo}).text
     assert page.count(SELF_MARKING) == 1
     assert 'class="pit-selfmark" data-doc="paper/2025_mj_p1" data-seed="7"' in page
-    assert '<script type="module" src="/static/selfmark.js"></script>' in page
+    assert f'<script type="module" src="{_static("selfmark.js")}"></script>' in page
     for asset in ("selfmark.js", "selfmark.css"):
         assert client.get(f"/static/{asset}").status_code == 200
 
@@ -1032,3 +1035,49 @@ def test_whats_new_lists_every_entry_on_the_landing_page_and_the_newest_in_the_t
     assert everything == sorted(everything, reverse=True)  # newest first
     assert in_tool == everything[:NEWS_IN_TOOL]
     assert 'href="/home#news-h"' in client.get("/").text
+
+
+# ── our own scripts and styles, addressed by their contents ───────────────────
+
+STATIC_LINK = re.compile(r'(?:src|href)="(/static/[^"]+)"')
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/",
+        "/help",
+        "/home",
+        "/paper/2025_mj_p1?seed=7",
+        "/sheet/linear_balance?seed=7",
+        "/classset/sheet/linear_balance?seed=7",
+    ],
+)
+def test_every_link_to_our_own_files_names_their_contents(path):
+    # a browser holding last week's selfmark.js must not run it against this
+    # week's page: the address changes with the file
+    from pathlib import Path
+
+    static = Path(app_module.__file__).parent / "static"
+    links = [
+        u for u in STATIC_LINK.findall(client.get(path).text) if "/katex/" not in u
+    ]
+    assert links, f"{path} links none of our files"
+    for url in links:
+        name, _, version = url.removeprefix("/static/").partition("?v=")
+        digest = hashlib.sha256((static / name).read_bytes()).hexdigest()
+        assert version and digest.startswith(version), url
+        assert client.get(url).status_code == 200
+
+
+def test_a_changed_file_gets_a_new_address(tmp_path, monkeypatch):
+    monkeypatch.setattr(app_module, "_STATIC", tmp_path)
+    f = tmp_path / "x.js"
+    f.write_text("one")
+    first = app_module._static("x.js")
+    f.write_text("two")
+    os.utime(f, ns=(f.stat().st_atime_ns, f.stat().st_mtime_ns + 1_000_000))
+    assert app_module._static("x.js") != first
+    with pytest.raises(app_module.StaticAssetNotFound):
+        app_module._static("missing.js")
