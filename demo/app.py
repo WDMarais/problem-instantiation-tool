@@ -16,6 +16,7 @@ is killed past that limit (``demo.guard``); the box's unit file sets it.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import importlib
 import json
@@ -173,7 +174,40 @@ def katex_font(version: str, name: str) -> Response:
     return Response(data, media_type="font/woff2", headers=_KEEP)
 
 
-app.mount("/static", StaticFiles(directory=_HERE / "static"), name="static")
+# ── our own scripts and styles, addressed by their contents ───────────────────
+
+# A page links /static/selfmark.js?v=<hash of the file>: once the file changes, so
+# does the address, and a browser holding the old copy fetches the new one rather
+# than running an old script against a new page.
+_STATIC = _HERE / "static"
+_STATIC_REF = re.compile(r'(src|href)="/static/(?!katex/)([^"?#]+)"')
+
+
+class StaticAssetNotFound(FileNotFoundError):
+    """A page links a file that is not in demo/static."""
+
+
+@lru_cache(maxsize=None)
+def _digest(path: Path, mtime_ns: int) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def _static(name: str) -> str:
+    """The address of demo/static/*name*, versioned by its contents."""
+    path = _STATIC / name
+    try:
+        mtime = path.stat().st_mtime_ns  # an edit during development counts too
+    except FileNotFoundError:
+        raise StaticAssetNotFound(f"{path}: linked from a page, but missing") from None
+    return f"/static/{name}?v={_digest(path, mtime)}"
+
+
+def _with_asset_versions(page: str) -> str:
+    """Every /static/ link in a page template, versioned by its file's contents."""
+    return _STATIC_REF.sub(lambda m: f'{m[1]}="{_static(m[2])}"', page)
+
+
+app.mount("/static", StaticFiles(directory=_STATIC), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
 
@@ -456,11 +490,11 @@ def _with_timer(page: str, doc: str, seed: int, marks: int, parts: str | None) -
         raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
     # parts tell a redo set's clock from the whole paper's: the two run separately
     clock = (
-        '<link rel="stylesheet" href="/static/timer.css">'
+        f'<link rel="stylesheet" href="{_static("timer.css")}">'
         f'<div class="pit-timer" data-doc="{doc}" data-seed="{seed}" '
         f'data-parts="{parts or ""}" data-seconds="{marks * SECONDS_PER_MARK}" '
         "hidden></div>"
-        '<script src="/static/timer.js" defer></script>'
+        f'<script src="{_static("timer.js")}" defer></script>'
     )
     return page.replace("</body>", f"{clock}</body>", 1)
 
@@ -480,8 +514,8 @@ def _with_theme_switch(page: str, doc: str) -> str:
     if "</head>" not in page or "</body>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </head> or </body>")
     switch = (
-        '<link rel="stylesheet" href="/static/theme.css">'
-        '<script src="/static/theme.js" defer></script>'
+        f'<link rel="stylesheet" href="{_static("theme.css")}">'
+        f'<script src="{_static("theme.js")}" defer></script>'
     )
     page = page.replace("</head>", f"{_THEME_PICKED}</head>", 1)
     return page.replace("</body>", f"{switch}</body>", 1)
@@ -508,9 +542,9 @@ def _with_self_marking(page: str, doc: str, seed: int) -> str:
     if "</body>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
     marking = (
-        '<link rel="stylesheet" href="/static/selfmark.css">'
+        f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
         f'<div class="pit-selfmark" data-doc="{doc}" data-seed="{seed}" hidden></div>'
-        '<script type="module" src="/static/selfmark.js"></script>'
+        f'<script type="module" src="{_static("selfmark.js")}"></script>'
     )
     return page.replace("</body>", f"{marking}</body>", 1)
 
@@ -533,9 +567,9 @@ def _with_report_form(page: str, doc: str, seed: int) -> str:
     if "</body>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
     form = (
-        '<link rel="stylesheet" href="/static/report.css">'
+        f'<link rel="stylesheet" href="{_static("report.css")}">'
         f'<div class="pit-report" data-doc="{doc}" data-seed="{seed}"></div>'
-        '<script src="/static/report.js" defer></script>'
+        f'<script src="{_static("report.js")}" defer></script>'
     )
     return page.replace("</body>", f"{form}</body>", 1)
 
@@ -681,7 +715,7 @@ def paper_class_print(
     page = render_class_print_html(pid, spec, built, copy)
     what = "papers" if copy == "paper" else "memos"
     bar = (
-        '<link rel="stylesheet" href="/static/classprint.css">'
+        f'<link rel="stylesheet" href="{_static("classprint.css")}">'
         '<div class="print-bar">'
         f"<p><b>{len(seeds)} {what}</b>, students #{seeds[0]:04d} to "
         f"#{seeds[-1]:04d}. Print double-sided: every student starts on a fresh "
@@ -788,7 +822,7 @@ def _class_set_page(
             f"/classset/{doc}?seed={seeds[0]}",
         )
         + KATEX_LINK
-        + '<link rel="stylesheet" href="/static/classset.css">'
+        + f'<link rel="stylesheet" href="{_static("classset.css")}">'
         f"</head><body>{prerender_body(content)}</body></html>"
     )
     # reported against as a set, from the student it starts at
@@ -933,7 +967,9 @@ def _news_items() -> list[str]:
 def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     """The front page, its links into the tool prefixed with *tool*: nothing on the
     tool's own host, the tool's address on the landing host."""
-    page = (_HERE / "home.html").read_text(encoding="utf-8").replace("__TOOL__", tool)
+    page = _with_asset_versions(
+        (_HERE / "home.html").read_text(encoding="utf-8")
+    ).replace("__TOOL__", tool)
     # one <select> rather than a tab per paper: a row of tabs ran off a phone's
     # screen (and off the card on a desktop) once there were ten papers
     papers = "".join(
@@ -956,7 +992,7 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
 
 @app.get("/help")
 def help_page() -> HTMLResponse:
-    page = (_HERE / "help.html").read_text(encoding="utf-8")
+    page = _with_asset_versions((_HERE / "help.html").read_text(encoding="utf-8"))
     return HTMLResponse(
         page.replace(
             "<!--preview-->", _preview_tags("How to use the exam papers", "/help")
@@ -971,7 +1007,7 @@ def help_page() -> HTMLResponse:
 def index() -> HTMLResponse:
     # Read per request so `--reload` shows template edits; the menu only changes
     # with the code, which a reload restarts anyway.
-    page = (_HERE / "index.html").read_text(encoding="utf-8")
+    page = _with_asset_versions((_HERE / "index.html").read_text(encoding="utf-8"))
     return HTMLResponse(
         page.replace("<!--katex-style-->", KATEX_LINK)
         .replace("<!--menu-->", _menu_html())
