@@ -42,6 +42,7 @@ from pathlib import Path
 from problem_instantiation_tool.engine import Engine, select_part_steps
 from problem_instantiation_tool.registry import InMemoryRegistry
 from render.euclid_theorems import svg_for as _theorem_svg
+from worksheets.cards import MemoLine, line_ticks
 from worksheets.generate import (
     PROBLEMS,
     REGISTRY,
@@ -54,6 +55,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
+from worksheets.ticks import is_ticked, retick
 
 _DISCLAIMER = (
     "Practice worksheet, not an official DBE/NSC paper. Question numbers and mark "
@@ -74,6 +76,39 @@ class StaticContent:
     memo_steps: tuple[str, ...]  # LaTeX bodies (no $ delimiters) — the fixed memo
     display_math: str = ""  # optional givens, LaTeX body (no $$ delimiters)
     figure_svg: str = ""  # optional inline SVG (e.g. a theorem-proof diagram)
+    # (price, ticks per memo line): where the marks are earned when a slot serves
+    # this item at that price. A pool's proofs are served at several prices, so
+    # each price the item is served at names its own split (see _tick_pool).
+    ticks: tuple[tuple[int, tuple[int, ...]], ...] = ()
+
+    def __post_init__(self) -> None:
+        for price, per_line in self.ticks:
+            if len(per_line) != len(self.memo_steps) or sum(per_line) != price:
+                raise ValueError(
+                    f"static item {self.instruction[:40]!r}: ticks {per_line} at "
+                    f"{price} marks must give each of its {len(self.memo_steps)} "
+                    f"memo lines a count and add up to {price}"
+                )
+
+    def memo_at(self, price: int) -> list[str]:
+        """The memo lines with the hand ticks this item earns at ``price``; plain
+        lines where no split is declared at all. Raises ``UnknownStaticPrice``
+        for an item ticked at other prices but not this one."""
+        if not self.ticks:
+            return list(self.memo_steps)
+        split = dict(self.ticks)
+        if price not in split:
+            raise UnknownStaticPrice(
+                f"static item {self.instruction[:40]!r} is served at {price} marks "
+                f"but its ticks name only {sorted(split)}"
+            )
+        return [
+            MemoLine(line, hand=n) for line, n in zip(self.memo_steps, split[price])
+        ]
+
+
+class UnknownStaticPrice(LookupError):
+    """A static item is served at a price its ``ticks`` don't split."""
 
 
 @dataclass(frozen=True)
@@ -106,6 +141,8 @@ class PartPick:
     marks: int | None = None
     suffix: str | None = None
     stand_in: str | None = None  # a STAND_IN_KINDS entry; None → the slot's own
+    # this paper's hand ticks on the part's keyed memo lines (see PaperSlot)
+    hand_ticks: tuple[tuple[str, int], ...] = ()
 
 
 # What a STAND-IN slot differs from its source item in, as ``PaperSlot.stand_in``
@@ -177,6 +214,9 @@ class PaperSlot:
     # a STAND_IN_KINDS entry when the slot stands in for its source item rather
     # than setting it; a compound's PartPick can name its own
     stand_in: str | None = None
+    # (key, n): this paper's hand ticks on the memo lines keyed ``key``, where it
+    # pays for a method line differently from the template's own (worksheets.ticks)
+    hand_ticks: tuple[tuple[str, int], ...] = ()
 
     def __post_init__(self) -> None:
         if (self.problem_id is None) == (self.static is None):
@@ -417,7 +457,11 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
                 ),
                 instruction=sp.instruction,
                 display_math=sp.display_math,
-                memo_steps=list(sp.memo_steps),
+                memo_steps=retick(
+                    sp.memo_steps,
+                    getattr(picks.get(sp.part), "hand_ticks", ()),
+                    where=f"slot {part_number(slot.number, sp.suffix)}: ",
+                ),
                 generated=True,
                 auto_marks=sp.auto_marks,
                 memo_svg=sp.memo_svg,
@@ -459,6 +503,11 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                         f"slot ({slot.problem_id}) — each of its parts declares the "
                         f"marks the engine grades"
                     )
+                if slot.hand_ticks:
+                    raise ValueError(
+                        f"slot {slot.number}: hand_ticks on a compound slot "
+                        f"({slot.problem_id}) — a part's PartPick sets its own"
+                    )
                 if slot.parts is not None:
                     gen_marks = _picked_marks(entry.problem, slot)
                 out.extend(_expand_compound(slot, card, gen_marks))
@@ -496,7 +545,11 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                     slot=slot,
                     instruction=card.instruction,
                     display_math=card.display_math,
-                    memo_steps=list(card.worked_steps),
+                    memo_steps=retick(
+                        card.worked_steps,
+                        slot.hand_ticks,
+                        where=f"slot {slot.number}: ",
+                    ),
                     graph_svg=card.graph_svg,
                     generated=True,
                     auto_marks=resolved_auto,
@@ -514,7 +567,7 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                     slot=slot,
                     instruction=s.instruction,
                     display_math=s.display_math,
-                    memo_steps=list(s.memo_steps),
+                    memo_steps=s.memo_at(slot.marks),
                     graph_svg=s.figure_svg or None,
                     generated=False,
                 )
@@ -531,7 +584,8 @@ _PAPER_CSS = """
         --muted: #555; --faint: #666; --tab-ink: #333; --rule-strong: #999;
         --rule: #ccc; --rule-soft: #ddd; --rule-faint: #e3e3e3; --rule-memo: #eee;
         --tint: #fafafa; --shadow: rgba(0,0,0,.15);
-        --badge-bg: #fef3c7; --badge-ink: #92400e; }
+        --badge-bg: #fef3c7; --badge-ink: #92400e; --tick: #15803d;
+        --quiet: #767676; }
 body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
        background: var(--desk); }
 
@@ -623,6 +677,20 @@ body.tabbed .qsection.active { display: block; }
 .memo-steps > div { margin: .5mm 0; overflow-x: auto; overflow-y: hidden; }
 /* a filled diagram under the memo lines: whole, never scrolled */
 .memo-steps > .memo-figure { margin: 1.5mm 0; overflow: visible; }
+/* where the marks are earned: a tick per mark right after the line that earns it,
+   kept in view when a long line scrolls (the line's body scrolls, not the tick);
+   a line that earns nothing is fine to write, so it is shown quieter */
+.memo-steps > .ml { display: flex; align-items: baseline; overflow: visible; }
+.ml-body { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.mt { color: var(--tick); }
+.ml-ticks { flex: none; margin-left: 2mm; color: var(--tick); font-size: 11pt;
+            font-family: 'Segoe UI Symbol', 'DejaVu Sans', system-ui, sans-serif;
+            letter-spacing: 1px; }
+.memo-steps > .ml.quiet { color: var(--quiet); }
+.memo-qtotal { text-align: right; font-weight: bold; font-size: 10pt;
+               padding: 1mm 0 3mm; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+           clip: rect(0 0 0 0); white-space: nowrap; }
 .memo-meta { position: absolute; right: 0; top: 1.5mm; white-space: nowrap; }
 .memo-marks { font-weight: bold; font-size: 9.5pt; }
 .memo-badge { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .5px;
@@ -670,6 +738,7 @@ body.tabbed .qsection.active { display: block; }
     .qsection { margin-bottom: 0; break-before: page; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
+    .memo-qtotal { break-before: avoid; }
     .memo-num.jump { text-decoration: none; }
     .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break { break-before: page; }
@@ -687,7 +756,7 @@ _DARK_TOKENS = """
     --muted: #a8a8a8; --faint: #9c9c9c; --tab-ink: #d4d4d4; --rule-strong: #6b7280;
     --rule: #4b5160; --rule-soft: #3d424b; --rule-faint: #2d3139; --rule-memo: #2a2e35;
     --tint: #21252b; --shadow: rgba(0,0,0,.5);
-    --badge-bg: #4a3712; --badge-ink: #fcd34d;
+    --badge-bg: #4a3712; --badge-ink: #fcd34d; --tick: #4ade80; --quiet: #8f949c;
     --ui-line: #475569; --ui-tint: #20262f; --ui-muted: #cbd5e1;
     --ui-line-strong: #64748b; --ui-faint: #94a3b8; --ui-hover: #cbd5e1;
     --alert-bg: #3a1618; --alert-line: #7f1d1d; --alert-ink: #fca5a5;
@@ -795,6 +864,9 @@ _TABS_JS = """
       }
     );
     if (!rows.length) return;
+    // the question's total goes with its lines
+    var total = memoBox.querySelector('.memo-qtotal[data-q="' + head + '"]');
+    if (total) rows.push(total);
     var q = {rows: rows, open: false, home: document.createComment('Q' + head)};
     memoBox.insertBefore(q.home, rows[0]);
     q.button = document.createElement('button');
@@ -913,7 +985,8 @@ _TABS_JS = """
   // only those, so the rest add no stops. Measured on the tab showing (a hidden one
   // has no width), so again on each tab change and resize.
   function reachable() {
-    var lines = document.querySelectorAll('.memo-steps > div, .slot-eq');
+    var lines = document.querySelectorAll(
+      '.memo-steps > div:not(.ml), .ml-body, .slot-eq');
     for (var i = 0; i < lines.length; i++) {
       var e = lines[i];
       if (e.scrollWidth > e.clientWidth) e.tabIndex = 0;
@@ -967,7 +1040,10 @@ def _slot_html(rs: RenderedSlot) -> str:
 def _memo_row_html(
     rs: RenderedSlot, *, page_break: bool = False, anchor: bool = False
 ) -> str:
-    steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
+    if is_ticked(rs.memo_steps):
+        steps = "".join(_ticked_line_html(s) for s in rs.memo_steps)
+    else:
+        steps = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
     if rs.memo_svg:
         steps += f'<div class="memo-figure">{rs.memo_svg}</div>'
     # The engine's auto/manual split is deliberately *not* published. It describes
@@ -993,6 +1069,56 @@ def _memo_row_html(
         f"{badges}"
         f"</span>"
         f"</div>"
+    )
+
+
+def _ticked_line_html(line: str) -> str:
+    """One memo line of a ticked slot: a ✓ per mark it earns, after it; a line
+    that earns nothing is marked quiet."""
+    n = sum(line_ticks(line))
+    at = getattr(line, "at", ())
+    body = f'<span class="ml-body">{_memo_step_html(_with_term_ticks(line))}</span>'
+    if not n:
+        return f'<div class="ml quiet">{body}</div>'
+    label = f"{n} mark" + ("" if n == 1 else "s")
+    rest = n - sum(e + h for _, e, h in at)  # ticks no term carries: at the end
+    return (
+        f'<div class="ml earns">{body}<span class="ml-ticks">'
+        f'<span class="sr-only">{label}</span>'
+        f'<span aria-hidden="true">{"✓" * rest}</span></span></div>'
+    )
+
+
+_TERM_TICK_TEX = r"\htmlClass{mt}{\,%s}"  # KaTeX trusts exactly this (prerender.ts)
+
+
+def _with_term_ticks(line: str) -> str:
+    """``line``'s text with a ✓ per tick straight after each term that earns it
+    (``MemoLine.at``): inside the maths where the term is maths, as text in a
+    line's prose. A line with no term ticks comes back as it is."""
+    at = getattr(line, "at", ())
+    if not at:
+        return line
+    text, out, prev = str(line), [], 0
+    bare = "$" not in text  # a bare-LaTeX line is maths throughout
+    for offset, e, h in at:
+        out.append(text[prev:offset])
+        if bare or text[:offset].count("$") % 2:
+            out.append(_TERM_TICK_TEX % (r"\checkmark" * (e + h)))
+        else:
+            out.append(
+                '<span class="mt" aria-hidden="true">' + "✓" * (e + h) + "</span>"
+            )
+        prev = offset
+    out.append(text[prev:])
+    return "".join(out)
+
+
+def _memo_qtotal_html(head: str, q_marks: int) -> str:
+    """The question's total under its last memo line, as a memo prints it."""
+    return (
+        f'<div class="memo-qtotal" data-q="{head}">'
+        f'<span class="sr-only">Question {head} total: </span>[{q_marks}]</div>'
     )
 
 
@@ -1102,13 +1228,21 @@ def _memo_section_html(
     # *anchors* ids each row by its number: only where one memo is on the page, as
     # the class print stacks several, whose ids would repeat.
     rows, broken = [], set()
+    q_marks: dict[str, int] = {}
     for rs in rendered:
         if rs.is_stem:
             continue
         head = question_of(rs.slot.number)
+        if q_marks and head not in q_marks:  # the last question ended
+            last = next(reversed(q_marks))
+            rows.append(_memo_qtotal_html(last, q_marks[last]))
+        q_marks[head] = q_marks.get(head, 0) + rs.slot.marks
         first = head in page_breaks and head not in broken
         broken.add(head)
         rows.append(_memo_row_html(rs, page_break=first, anchor=anchors))
+    if q_marks:
+        last = next(reversed(q_marks))
+        rows.append(_memo_qtotal_html(last, q_marks[last]))
     memo_rows = "".join(rows)
     heading = "Marking Memorandum"
     if seed is not None:
@@ -1436,8 +1570,13 @@ _MJ2025_P1 = PaperSpec(
             problem_id="exponential_common_base",
             auto_marks=2,
         ),
+        # all three marks are graded: the factors earn no tick of their own here
         PaperSlot(
-            "1.1.4", 3, "quadratic inequality", problem_id="quadratic_inequality"
+            "1.1.4",
+            3,
+            "quadratic inequality",
+            problem_id="quadratic_inequality",
+            hand_ticks=(("factorise", 0),),
         ),
         # auto_marks = candidates (2) + valid (1); the 4th is the squaring-setup
         # method line, marked by hand (documented in surd_equation.py).
@@ -2056,6 +2195,48 @@ _Q10_PROPORTION_PROOFS = StaticPool(
         _equiangular_at("B", "A", "C"),
         _equiangular_at("C", "A", "B"),
     )
+)
+
+
+def _tick_pool(pool: StaticPool, price: int, per_variant) -> StaticPool:
+    """``pool`` with each variant's hand ticks at ``price``, one tuple per variant
+    in order (a tuple per memo line)."""
+    if len(per_variant) != len(pool.variants):
+        raise ValueError(f"{len(per_variant)} tick splits for {len(pool.variants)}")
+    return StaticPool(
+        tuple(
+            replace(v, ticks=v.ticks + ((price, tuple(t)),))
+            for v, t in zip(pool.variants, per_variant)
+        )
+    )
+
+
+# Where a static item's marks are earned, per price it is served at. The DBE
+# memos tick an identity proof's substitutions as they happen and a bookwork
+# proof's construction and each statement-with-reason; the given earns nothing.
+# STAND-IN prices: 2025 MJ P2 serves bookwork proofs at 8 and 10 marks, standing
+# in for riders worth that much, so those splits weight the same lines more.
+_Q6_IDENTITY_PROOFS = _tick_pool(_Q6_IDENTITY_PROOFS, 4, [(2, 2)] * 5)
+_Q6_IDENTITY_PROOFS = _tick_pool(_Q6_IDENTITY_PROOFS, 5, [(3, 2)] * 5)
+_COMPOUND_ANGLE_DERIVATIONS = _tick_pool(_COMPOUND_ANGLE_DERIVATIONS, 2, [(1, 1)] * 3)
+# the reductions on the first line, the compound angle on the second
+_COMPOUND_ANGLE_IDENTITY_PROOFS = _tick_pool(
+    _COMPOUND_ANGLE_IDENTITY_PROOFS, 6, [(5, 1), (5, 1), (2, 1, 2, 1)]
+)
+_Q9_CIRCLE_PROOFS = _tick_pool(
+    _Q9_CIRCLE_PROOFS, 5, [(0, 1, 2, 2), (0, 2, 2, 1), (0, 1, 2, 2), (0, 1, 2, 2)]
+)
+_Q9_CIRCLE_PROOFS = _tick_pool(
+    _Q9_CIRCLE_PROOFS, 10, [(0, 2, 4, 4), (0, 4, 4, 2), (0, 2, 4, 4), (0, 2, 4, 4)]
+)
+_Q10_CIRCLE_PROOFS = _tick_pool(
+    _Q10_CIRCLE_PROOFS, 8, [(0, 2, 3, 3), (0, 3, 3, 2), (0, 3, 3, 2), (0, 2, 3, 3)]
+)
+_Q11_SIMILARITY_PROOFS = _tick_pool(_Q11_SIMILARITY_PROOFS, 10, [(0, 2, 4, 4)] * 2)
+_Q10_PROPORTION_PROOFS = _tick_pool(
+    _Q10_PROPORTION_PROOFS,
+    6,
+    [(0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 2, 2, 1), (0, 1, 2, 2, 1)],
 )
 
 
@@ -3329,6 +3510,9 @@ _NOV2023_P1 = PaperSpec(
             3,
             "differentiate a root of a power and a negative power",
             problem_id="derivative_rules_rational_power",
+            # 3 marks, all engine-graded: the rewrite-as-powers line earns no hand
+            # mark here (2024 Nov 8.1.2 and 2026 MJ 7.2.2 pay one for it).
+            hand_ticks=(("rewrite", 0),),
         ),
         # 7.3 — cubic_positive_gradient, built for it (2026-11-11): f′ against 0,
         # surd critical values (the user's OK, 2026-11-11), the sign from f′'s shape.

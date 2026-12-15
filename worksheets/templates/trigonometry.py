@@ -7,6 +7,7 @@ graph-analysis and 3D-tower compounds (with the tower's wireframe scene).
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 
 import sympy
@@ -90,10 +91,81 @@ from render.geometry import (
 from render.graph import render_trig_graph
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
-from worksheets.cards import ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import _dp2tex, _numtex
+
+_CUP = r"\ \cup\ "  # between the intervals of a union
+
+
+class TermCutError(ValueError):
+    """A memo line a problem module builds has no place to cut a term where its
+    ticks are to sit: the separator is missing, or the term would be empty."""
+
+
+_Cut = tuple[str | re.Pattern | None, int, int]
+
+
+def _cut_ticked(text: str, *cuts: _Cut) -> MemoLine:
+    """``text`` (a line a problem module builds) with ticks on its terms: each
+    ``(sep, engine, hand)`` ends a term just before the last ``sep`` (a literal,
+    or a pattern) in what is left of the line, ``None`` at its end, and puts the
+    ticks there. What follows the last term carries no ticks."""
+    parts: list = []
+    rest = text
+    for sep, engine, hand in cuts:
+        if sep is None:
+            cut = len(rest)
+        elif isinstance(sep, re.Pattern):
+            found = list(sep.finditer(rest))
+            cut = found[-1].start() if found else -1
+        else:
+            cut = rest.rfind(sep)
+        if cut <= 0:
+            raise TermCutError(f"no term before {sep!r} in {rest!r} (of {text!r})")
+        parts.append(Ticked(rest[:cut], engine=engine, hand=hand))
+        rest = rest[cut:]
+    return MemoLine.of(*parts, rest)
+
+
+def _ticked(lines, ticks: dict[int, tuple]) -> list:
+    """``lines`` as a list, the ones ``ticks`` indexes (negative counts from the
+    end) wrapped as ``MemoLine``s: for memo lines a problem module builds, whose
+    count is fixed at those indices. A value is ``(engine, hand)`` for ticks at
+    the end of the line, or a tuple of ``_cut_ticked`` cuts for ticks on its
+    terms."""
+    out = list(lines)
+    for i, spec in ticks.items():
+        if isinstance(spec[0], tuple):
+            out[i] = _cut_ticked(out[i], *spec)
+        else:
+            engine, hand = spec
+            out[i] = MemoLine(out[i], engine=engine, hand=hand)
+    return out
+
+
+def _each(
+    parts,
+    sep: str,
+    *,
+    engine: int = 0,
+    hand: int = 0,
+    before: str = "",
+    after: str = "",
+) -> MemoLine:
+    """``before``, ``parts`` joined by ``sep``, then ``after``: a tick on each
+    part (an answer each) when there is one part per tick, all of one kind;
+    otherwise the ticks at the end of the line, as no part earns them alone."""
+    parts = list(parts)
+    if len(parts) != engine + hand or (engine and hand):
+        return MemoLine(before + sep.join(parts) + after, engine=engine, hand=hand)
+    each = {"engine": 1} if engine else {"hand": 1}
+    pieces: list = [before]
+    for i, part in enumerate(parts):
+        pieces += [sep] if i else []
+        pieces.append(Ticked(part, **each))
+    return MemoLine.of(*pieces, after)
 
 
 @registers(trig_graph_amplitude)
@@ -376,9 +448,13 @@ def _given_ratio_sin2(v: _GivenRatioValues) -> PartText:
     return PartText(
         r"Determine, without using a calculator, the value of $\sin^2\theta$.",
         [
-            rf"y^2 = {v.hyp}^2 - {v.adj}^2 = {v.opp**2}\ \Rightarrow\ "
-            rf"\sin\theta = {sympy.latex(v.sin_t)}\ (\text{{quadrant }} {v.quadrant})",
-            rf"\sin^2\theta = {sympy.latex(v.sin2)}",
+            # Pythagoras and the ratio in its quadrant, by hand
+            MemoLine.of(
+                Ticked(rf"y^2 = {v.hyp}^2 - {v.adj}^2 = {v.opp**2}", hand=1),
+                Ticked(rf"\ \Rightarrow\ \sin\theta = {sympy.latex(v.sin_t)}", hand=1),
+                rf"\ (\text{{quadrant }} {v.quadrant})",
+            ),
+            MemoLine(rf"\sin^2\theta = {sympy.latex(v.sin2)}", engine=1),
         ],
     )
 
@@ -387,7 +463,13 @@ def _given_ratio_reduction(v: _GivenRatioValues) -> PartText:
     red_l = v.reduction_latex
     return PartText(
         rf"Determine the value of ${red_l}$.",
-        [rf"{red_l} = {v.reduction_mid_latex} = {sympy.latex(v.reduction)}"],
+        # one line: the reduction by hand, the value by the engine
+        [
+            MemoLine.of(
+                Ticked(rf"{red_l} = {v.reduction_mid_latex}", hand=1),
+                Ticked(rf" = {sympy.latex(v.reduction)}", engine=1),
+            )
+        ],
     )
 
 
@@ -396,8 +478,9 @@ def _given_ratio_compound(v: _GivenRatioValues) -> PartText:
     return PartText(
         rf"Determine the value of ${comp_l}$.",
         [
-            rf"{comp_l} = {v.compound_expand_latex}",
-            rf"= {sympy.latex(v.compound)}",
+            # the expansion, the reduced ratios and the special values, by hand
+            MemoLine(rf"{comp_l} = {v.compound_expand_latex}", hand=3),
+            MemoLine(rf"= {sympy.latex(v.compound)}", engine=1),
         ],
     )
 
@@ -499,7 +582,7 @@ def _trig_graph_values(params: dict) -> _TrigGraphValues:
 def _trig_graph_range(v: _TrigGraphValues) -> PartText:
     return PartText(
         r"Write down the range of $f$.",
-        [rf"y \in {v.range_latex}"],
+        [MemoLine(rf"y \in {v.range_latex}", engine=1)],
     )
 
 
@@ -507,7 +590,12 @@ def _trig_graph_period(v: _TrigGraphValues) -> PartText:
     b = v.b
     return PartText(
         r"Write down the period of $g$.",
-        [rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {v.period}^\circ"],
+        [
+            MemoLine(
+                rf"\text{{period}} = \frac{{360^\circ}}{{{b}}} = {v.period}^\circ",
+                engine=1,
+            )
+        ],
     )
 
 
@@ -518,8 +606,11 @@ def _trig_graph_increasing(v: _TrigGraphValues) -> PartText:
     return PartText(
         r"For which values of $x$ is $f$ increasing?",
         [
-            rf"f'(x) = {-a}\sin x > 0 \Rightarrow \sin x {incr_rel} 0 "
-            rf"\Rightarrow x \in {v.incr_latex}"
+            MemoLine(
+                rf"f'(x) = {-a}\sin x > 0 \Rightarrow \sin x {incr_rel} 0 "
+                rf"\Rightarrow x \in {v.incr_latex}",
+                engine=1,
+            )
         ],
     )
 
@@ -534,7 +625,8 @@ def _trig_graph_prod_negative(v: _TrigGraphValues) -> PartText:
         [
             rf"g\cdot f' = {-a}\,{prod_lhs} < 0 \Rightarrow {prod_lhs} "
             rf"{prod_rel} 0",
-            rf"x \in {v.prod_latex}",
+            # an interval each
+            _each(v.prod_latex.split(_CUP), _CUP, before=r"x \in ", engine=2),
         ],
     )
 
@@ -548,7 +640,7 @@ def _trig_graph_f_le_0(v: _TrigGraphValues) -> PartText:
         r"Determine the values of $x$ for which $f(x) \le 0$.",
         [
             rf"{v.f_latex} \le 0 \Rightarrow \cos x {cos_rel} {c_l}",
-            rf"x \in {v.fneg_latex}",
+            MemoLine(rf"x \in {v.fneg_latex}", engine=3),
         ],
     )
 
@@ -560,7 +652,12 @@ def _trig_graph_shift(v: _TrigGraphValues) -> PartText:
     return PartText(
         rf"The graph of $g$ is shifted ${s}^\circ$ to the right to obtain $h$. "
         r"Determine the equation of $h$ in its simplest form.",
-        [rf"h(x) = {shift_in}{shift_mid} = {v.shift_latex}"],
+        [  # the translation, then the co-ratio
+            MemoLine.of(
+                Ticked(rf"h(x) = {shift_in}{shift_mid}", engine=1),
+                Ticked(rf" = {v.shift_latex}", engine=1),
+            )
+        ],
     )
 
 
@@ -702,7 +799,7 @@ def _st_amplitude(v: _SinTanValues) -> PartText:
     steps = [rf"\text{{amplitude}} = |{v.a}| = {abs(v.a)}"] if v.a < 0 else []
     return PartText(
         "Write down the amplitude of $f$.",
-        steps + [rf"\text{{amplitude}} = {abs(v.a)}"],
+        steps + [MemoLine(rf"\text{{amplitude}} = {abs(v.a)}", engine=1)],
     )
 
 
@@ -713,16 +810,14 @@ def _st_deriv(v: _SinTanValues) -> PartText:
         rf"\text{{{'max' if y > 0 else 'min'} at }} x = {x}^\circ"
         for x, y in v.turning_points
     )
-    answer = r"\ \cup\ ".join(
-        rf"[{lo}^\circ;\ {hi}^\circ]" for lo, hi in v.deriv_intervals
-    )
+    answer = [rf"[{lo}^\circ;\ {hi}^\circ]" for lo, hi in v.deriv_intervals]
     return PartText(
         rf"Determine the values of $x$, in the interval ${_DOMAIN}$, for which "
         rf"$f'(x) {rel} 0$.",
         [
             rf"f'(x) {rel} 0 \iff f \text{{ is {trend} (or stationary)}}",
             turns,
-            rf"x \in {answer}",
+            _each(answer, _CUP, before=r"x \in ", engine=2),  # an interval each
         ],
     )
 
@@ -731,11 +826,19 @@ def _st_sketch(v: _SinTanValues) -> PartText:
     return PartText(
         rf"On the same set of axes, draw the graph of $g(x) = {v.g_latex}$ for "
         rf"${_DOMAIN}$.",
+        # the sketch, by hand: asymptotes, intercepts, shape
         [
-            r"\text{asymptotes } x = -90^\circ \text{ and } x = 90^\circ",
-            r"x\text{-intercepts } {-180^\circ},\ 0^\circ,\ 180^\circ",
-            rf"\text{{through }} (45^\circ;\ {v.k}) "
-            rf"\text{{ and }} (-45^\circ;\ {-v.k})",
+            MemoLine(
+                r"\text{asymptotes } x = -90^\circ \text{ and } x = 90^\circ", hand=1
+            ),
+            MemoLine(
+                r"x\text{-intercepts } {-180^\circ},\ 0^\circ,\ 180^\circ", hand=1
+            ),
+            MemoLine(
+                rf"\text{{through }} (45^\circ;\ {v.k}) "
+                rf"\text{{ and }} (-45^\circ;\ {-v.k})",
+                hand=1,
+            ),
         ],
         memo_svg=_sinusoid_tan_graph(v, with_g=True),
     )
@@ -753,7 +856,9 @@ def _st_diff(v: _SinTanValues) -> PartText:
             rf"= {sympy.latex(v.g_x0)}",
             rf"f({x0}^\circ) = {a_fn}({x0}^\circ {sign} {abs(v.p)}^\circ) "
             rf"= {a_fn}({angle}^\circ) = {sympy.latex(v.f_x0)}",
-            rf"g({x0}^\circ) - f({x0}^\circ) = {sympy.latex(v.diff)}",
+            MemoLine(
+                rf"g({x0}^\circ) - f({x0}^\circ) = {sympy.latex(v.diff)}", engine=1
+            ),
         ],
     )
 
@@ -766,7 +871,7 @@ def _st_count(v: _SinTanValues) -> PartText:
         [
             r"g(x) = f(x) \text{ where the two graphs cross}",
             rf"\text{{they cross near }} x \approx {near}",
-            rf"{v.count} \text{{ solutions}}",
+            MemoLine(rf"{v.count} \text{{ solutions}}", engine=1),
         ],
     )
 
@@ -782,7 +887,13 @@ def _st_asymptotes(v: _SinTanValues) -> PartText:
         steps.append(
             r"\text{one lies outside the interval: add or subtract } 180^\circ"
         )
-    steps.append(rf"x = {lo}^\circ \quad \text{{and}} \quad x = {hi}^\circ")
+    steps.append(
+        MemoLine.of(  # an asymptote each
+            Ticked(rf"x = {lo}^\circ", engine=1),
+            r" \quad \text{and} \quad ",
+            Ticked(rf"x = {hi}^\circ", engine=1),
+        )
+    )
     return PartText(
         rf"Graph $h$ is obtained when $g$ is translated ${abs(s)}^\circ$ to the "
         rf"{way}. Write down the equations of the asymptotes of $h$ in the interval "
@@ -832,9 +943,9 @@ def _ssc_g(p: dict) -> str:
     return rf"{_coef_tex(p['c'])}\cos({_plus_angle('x', p['theta'])})"
 
 
-def _ivs_tex(ivs, open_: bool) -> str:
+def _ivs_parts(ivs, open_: bool) -> list[str]:
     lb, rb = ("(", ")") if open_ else ("[", "]")
-    return r"\ \cup\ ".join(rf"{lb}{_deg(lo)};\ {_deg(hi)}{rb}" for lo, hi in ivs)
+    return [rf"{lb}{_deg(lo)};\ {_deg(hi)}{rb}" for lo, hi in ivs]
 
 
 def _ssc_graph(p: dict) -> str:
@@ -885,8 +996,11 @@ def _ssc_period(p: dict) -> PartText:
     return PartText(
         "Write down the period of $f$.",
         [
-            rf"\text{{period}} = \frac{{360^\circ}}{{{p['b']}}} "
-            rf"= {res['answer_period']}^\circ"
+            MemoLine(
+                rf"\text{{period}} = \frac{{360^\circ}}{{{p['b']}}} "
+                rf"= {res['answer_period']}^\circ",
+                engine=1,
+            )
         ],
     )
 
@@ -904,7 +1018,8 @@ def _ssc_range(p: dict) -> PartText:
     lines.append(rf"y \in [{sympy.latex(res['g_lo'])};\ {sympy.latex(res['g_hi'])}]")
     return PartText(
         rf"Determine the range of $g$ for ${_WINDOW}$.",
-        lines,
+        # by hand: the evaluation at an end; the engine grades the range
+        _ticked(lines, {1: (0, 1), -1: (1, 0)}),
     )
 
 
@@ -919,7 +1034,12 @@ def _ssc_prod(p: dict) -> PartText:
             rf"g(x) = 0 \text{{ at }} x = {_degs(res['g_zeros'])}",
             rf"f(x)\cdot g(x) {rel} 0 \text{{ where }} f \text{{ and }} g "
             rf"\text{{ have {same_or_not}}}",
-            rf"x \in {_ivs_tex(res['prod_intervals'], open_=True)}",
+            _each(  # an interval each
+                _ivs_parts(res["prod_intervals"], open_=True),
+                _CUP,
+                before=r"x \in ",
+                engine=2,
+            ),
         ],
     )
 
@@ -942,7 +1062,12 @@ def _ssc_level(p: dict) -> PartText:
             rf"{sympy.latex(sympy.Rational(res['level'], a))}",
             rf"f(x) = {res['level']} \text{{ at }} x = {_degs(res['level_xs'])}"
             r"\quad\text{(A is the first)}",
-            rf"x \in {_ivs_tex(res['level_intervals'], open_=False)}",
+            _each(  # an interval each
+                _ivs_parts(res["level_intervals"], open_=False),
+                _CUP,
+                before=r"x \in ",
+                engine=2,
+            ),
         ],
     )
 
@@ -956,10 +1081,13 @@ def _ssc_k(p: dict) -> PartText:
         rf"value of $k$ with ${_WINDOW.replace('x', 'k')}$.",
         [
             rf"p(x) = {_ssc_f(p, a=-a)}",
-            rf"{_ssc_f(p, 'k', a=-a)} = {d} \Rightarrow \sin {b}k "
-            rf"= {sympy.latex(sympy.Rational(d, -a))}",
+            MemoLine(
+                rf"{_ssc_f(p, 'k', a=-a)} = {d} \Rightarrow \sin {b}k "
+                rf"= {sympy.latex(sympy.Rational(d, -a))}",
+                hand=1,
+            ),
             rf"{b}k = {_degs(b * k for k in ks)}",
-            rf"k = {_degs(ks)}",
+            _each((_deg(k) for k in ks), r",\ ", before="k = ", engine=2),
         ],
     )
 
@@ -980,8 +1108,13 @@ def _ssc_shift(p: dict) -> PartText:
         r"Write $h(x)$ in its simplest form.",
         [
             rf"h(x) = g({_plus_angle('x', s)}) = {_coef_tex(c)}\cos({inner})",
-            rf"h(x) = {moved}"
-            + ("" if total == 0 else rf" = {sympy.latex(res['answer_shift'])}"),
+            # the translation, then the co-ratio (one term when they coincide)
+            MemoLine(rf"h(x) = {moved}", engine=2)
+            if total == 0
+            else MemoLine.of(
+                Ticked(rf"h(x) = {moved}", engine=1),
+                Ticked(rf" = {sympy.latex(res['answer_shift'])}", engine=1),
+            ),
         ],
     )
 
@@ -1011,9 +1144,12 @@ def _tad_g(p: dict) -> str:
     return rf"1 {'+' if p['g_sign'] > 0 else '-'} \cos 2x"
 
 
-def _set_tex(s) -> str:
-    """A union of points and intervals as the memo writes it: x = −180° or
-    x ∈ (−90°; 0°]."""
+_OR = r" \text{ or } "
+
+
+def _set_parts(s) -> list[str]:
+    """A union of points and intervals as the memo writes it, joined by ``_OR``:
+    x = −180° or x ∈ (−90°; 0°]. A point or an interval each."""
     parts = s.args if isinstance(s, sympy.Union) else (s,)
     out = []
     for piece in sorted(parts, key=lambda q: float(q.inf)):
@@ -1023,7 +1159,7 @@ def _set_tex(s) -> str:
             lb = "(" if piece.left_open else "["
             rb = ")" if piece.right_open else "]"
             out.append(rf"x \in {lb}{_deg(piece.start)};\ {_deg(piece.end)}{rb}")
-    return r" \text{ or } ".join(out)
+    return out
 
 
 def _tad_graph(p: dict, with_g: bool = False) -> str:
@@ -1075,7 +1211,7 @@ def _tad_asymptote(p: dict) -> PartText:
         [
             r"\tan x \text{ is undefined where } \cos x = 0:\ "
             r"x = 90^\circ + k \cdot 180^\circ",
-            rf"x = {_deg(res['answer_asymptote'])}",
+            MemoLine(rf"x = {_deg(res['answer_asymptote'])}", engine=1),
         ],
     )
 
@@ -1094,7 +1230,7 @@ def _tad_sign(p: dict) -> PartText:
             rf"\text{{ asymptote at }} x = {_deg(asym)}",
             rf"f(x) {rel} 0 \text{{ where the graph is on or "
             rf"{'below' if p['sign_rel'] == 'le' else 'above'} the }} x\text{{-axis}}",
-            _set_tex(res["answer_sign"]),
+            _each(_set_parts(res["answer_sign"]), _OR, engine=2),  # a piece each
         ],
     )
 
@@ -1103,7 +1239,13 @@ def _tad_period(p: dict) -> PartText:
     res = tad_model(p).results()
     return PartText(
         rf"Given $g(x) = {_tad_g(p)}$. Write down the period of $g$.",
-        [rf"\text{{period}} = \frac{{360^\circ}}{{2}} = {res['answer_period']}^\circ"],
+        [
+            MemoLine(
+                rf"\text{{period}} = \frac{{360^\circ}}{{2}} = "
+                rf"{res['answer_period']}^\circ",
+                engine=1,
+            )
+        ],
     )
 
 
@@ -1118,9 +1260,13 @@ def _tad_sketch(p: dict) -> PartText:
         rf"On the same set of axes, draw the graph of $g(x) = {_tad_g(p)}$ for "
         rf"${_DOMAIN}$. Show the intercepts and the turning points.",
         [
-            rf"\text{{maxima }} {_points_tex(tops, 2)}",
-            rf"\text{{minima on the }} x\text{{-axis }} {_points_tex(bottoms, 0)}",
-            rf"y\text{{-intercept }} (0;\ {2 if up else 0})",
+            # the sketch, by hand: a mark a line (the shape is the drawn graph)
+            MemoLine(rf"\text{{maxima }} {_points_tex(tops, 2)}", hand=1),
+            MemoLine(
+                rf"\text{{minima on the }} x\text{{-axis }} {_points_tex(bottoms, 0)}",
+                hand=1,
+            ),
+            MemoLine(rf"y\text{{-intercept }} (0;\ {2 if up else 0})", hand=1),
         ],
         memo_svg=_tad_graph(p, with_g=True),
     )
@@ -1158,7 +1304,9 @@ def _tad_general(p: dict) -> PartText:
     )
     return PartText(
         f"Use the graphs to determine the general solution of ${equation}$.",
-        steps,
+        # by hand, a mark a line: the quotient, the double angle, the
+        # intersection, the general solution
+        _ticked(steps, {0: (0, 1), 1: (0, 1), 2: (0, 1), 3: (0, 1)}),
     )
 
 
@@ -1305,8 +1453,11 @@ def _tower_af(v: _TowerValues) -> PartText:
             rf"= {third}^\circ",
             r"\frac{AF}{\sin\hat{B}} = \frac{AB}{\sin\hat{F}}"
             r"\quad(\text{sine rule in } \triangle AFB)",
-            rf"AF = \frac{{{d}\sin {beta}^\circ}}{{\sin {third}^\circ}} "
-            rf"= {_dp2tex(af)}\text{{ m}}",
+            MemoLine(
+                rf"AF = \frac{{{d}\sin {beta}^\circ}}{{\sin {third}^\circ}} "
+                rf"= {_dp2tex(af)}\text{{ m}}",
+                engine=3,
+            ),
         ],
     )
 
@@ -1316,8 +1467,13 @@ def _tower_show_tf(v: _TowerValues) -> PartText:
         r"$FT$ is vertical. Show that $TF = AF\tan\theta$, where "
         r"$\theta$ is the angle of elevation of $T$ from $A$.",
         [
-            r"FT \perp \text{ horizontal plane} \Rightarrow \hat{TFA} = 90^\circ",
-            r"\tan\theta = \frac{TF}{AF} \Rightarrow TF = AF\tan\theta",
+            MemoLine(
+                r"FT \perp \text{ horizontal plane} \Rightarrow \hat{TFA} = 90^\circ",
+                hand=1,
+            ),
+            MemoLine(
+                r"\tan\theta = \frac{TF}{AF} \Rightarrow TF = AF\tan\theta", hand=1
+            ),
         ],
     )
 
@@ -1327,8 +1483,11 @@ def _tower_tf(v: _TowerValues) -> PartText:
     return PartText(
         r"Hence calculate the height $TF$ of the tower.",
         [
-            rf"TF = AF\tan {theta}^\circ = {_dp2tex(af)}\tan {theta}^\circ "
-            rf"= {_dp2tex(tf)}\text{{ m}}",
+            MemoLine.of(  # the ratio, the substitution, the answer
+                Ticked(rf"TF = AF\tan {theta}^\circ", engine=1),
+                Ticked(rf" = {_dp2tex(af)}\tan {theta}^\circ", engine=1),
+                Ticked(rf" = {_dp2tex(tf)}\text{{ m}}", engine=1),
+            ),
         ],
     )
 
@@ -1452,8 +1611,8 @@ def template_trig_simplify_reduce(params: dict, detail: str = "full") -> Problem
     rnum = r" \cdot ".join(reduced_latex(f, t) for f, t in num)
     rden = r" \cdot ".join(reduced_latex(f, t) for f, t in den)
     steps = [
-        rf"{expr} = \dfrac{{{rnum}}}{{{rden}}}",
-        rf"= {ratio_latex(params['answer'])}",
+        MemoLine(rf"{expr} = \dfrac{{{rnum}}}{{{rden}}}", hand=3),  # the reductions
+        MemoLine(rf"= {ratio_latex(params['answer'])}", engine=3),
     ]
     return ProblemCard(
         instruction=(
@@ -1477,8 +1636,8 @@ def template_trig_simplify_product(params: dict, detail: str = "full") -> Proble
     )
     steps = [
         # rewrite each ratio at its reference angle (the reduction method line)
-        rf"{expr} = {values}",
-        rf"= {sympy.latex(params['answer'])}",
+        MemoLine(rf"{expr} = {values}", hand=2),
+        MemoLine(rf"= {sympy.latex(params['answer'])}", engine=2),
     ]
     return ProblemCard(
         instruction="Evaluate the following without using a calculator:",
@@ -1533,7 +1692,12 @@ def _s2p_prove(v: _SumToProductValues) -> PartText:
     return PartText(
         "Prove the following identity:",
         [
-            rf"\text{{LHS}}={v.expand_latex}",
+            # the two expansions, by hand
+            _cut_ticked(  # an expansion each
+                rf"\text{{LHS}}={v.expand_latex}",
+                (re.compile(r"(?<=\))[-+]\("), 0, 1),
+                (None, 0, 1),
+            ),
             rf"={rhs}=\text{{RHS}}",
         ],
         # Broken before the relation rather than set on one line: all four forms
@@ -1553,23 +1717,27 @@ def _s2p_simplify(v: _SumToProductValues) -> PartText:
         rf"Hence simplify ${v.lhs_latex}$ to a product.",
         [
             rf"A={v.a if v.a != 1 else ''}x,\quad B={v.b if v.b != 1 else ''}x",
-            rf"{v.lhs_latex}={v.simplified_latex}",
+            MemoLine(rf"{v.lhs_latex}={v.simplified_latex}", engine=2),
         ],
     )
 
 
 def _s2p_solve(v: _SumToProductValues) -> PartText:
-    sols = r",\quad ".join(rf"x={s}^\circ" for s in v.solutions)
+    sols = [rf"x={s}^\circ" for s in v.solutions]
     return PartText(
         (
             rf"Hence solve for $x \in [0^\circ;\ {v.upper_deg}^\circ]$: "
             rf"${v.lhs_latex} = {v.rhs_latex}$"
         ),
         [
-            rf"{v.simplified_latex}={v.rhs_latex}",
-            v.factor_latex,
-            rf"{v.rhs_latex}=0\quad\text{{or}}\quad\text{{the bracket}}=0",
-            rf"\Rightarrow\ {sols}",
+            # by hand: the product substituted, the common factor, both factors
+            # set to zero; the engine grades the solutions
+            MemoLine(rf"{v.simplified_latex}={v.rhs_latex}", hand=1),
+            MemoLine(v.factor_latex, hand=1),
+            MemoLine(
+                rf"{v.rhs_latex}=0\quad\text{{or}}\quad\text{{the bracket}}=0", hand=1
+            ),
+            _each(sols, r",\quad ", before=r"\Rightarrow\ ", engine=2),
         ],
     )
 
@@ -1622,7 +1790,8 @@ def _compound_angle_collapse_derive(p: dict) -> PartText:
     target = p["derived_latex"].split("=", 1)[0]
     return PartText(
         rf"Use the formula given above to derive a formula for ${target}$.",
-        list(p["derive_steps"]),
+        # the substitution of -B, then the expansion: a hand mark each
+        [MemoLine(line, hand=1) for line in p["derive_steps"]],
     )
 
 
@@ -1632,7 +1801,7 @@ def _compound_angle_collapse_solve(p: dict) -> PartText:
     # _s2p_prove): "lhs = first term" on one line overran it.
     rhs = p["rhs_latex"]
     cut = max(rhs.rfind("+\\"), rhs.rfind("-\\"))
-    sols = r",\quad ".join(rf"x={s}^\circ" for s in p["solutions_sorted"])
+    sols = [rf"x={s}^\circ" for s in p["solutions_sorted"]]
     if p["k"] == 1:
         isolate = []
     else:
@@ -1640,10 +1809,20 @@ def _compound_angle_collapse_solve(p: dict) -> PartText:
     return PartText(
         r"Hence, without using a calculator, solve for $x \in [0^\circ;\ 360^\circ]$:",
         [
-            rf"\text{{RHS}}={p['collapse_latex']}={p['value_latex']}",
+            # the compound angle and its special-angle value, by hand
+            MemoLine.of(
+                Ticked(rf"\text{{RHS}}={p['collapse_latex']}", hand=1),
+                Ticked(rf"={p['value_latex']}", hand=1),
+            ),
             rf"{p['lhs_latex']}={p['value_latex']}",
             *isolate,
-            rf"\text{{reference angle }}{p['reference']}^\circ\ \Rightarrow\ {sols}",
+            _each(  # a solution each
+                sols,
+                r",\quad ",
+                before=rf"\text{{reference angle }}{p['reference']}^\circ"
+                r"\ \Rightarrow\ ",
+                engine=2,
+            ),
         ],
         display_math=(
             rf"\begin{{aligned}}&{p['lhs_latex']}\\&\quad={rhs[:cut]}\\"
@@ -1666,7 +1845,11 @@ def template_trig_half_angle_show(params: dict, detail: str = "full") -> Problem
     return ProblemCard(
         instruction="Without using a calculator, show that:",
         display_math=rf"{params['lhs_latex']}={params['rhs_latex']}",
-        worked_steps=list(params["steps"]),
+        # the reduction and the co-ratio; the double angle; the rearranging
+        worked_steps=_ticked(
+            params["steps"],
+            {0: (("=", 0, 1), (None, 0, 1)), 1: (0, 1), 2: (0, 1)},
+        ),
     )
 
 
@@ -1688,11 +1871,19 @@ def template_reduce_to_compound_ratio(
     )
 
 
+# two reductions to a line, a tick each
+_TWO_REDUCTIONS = ((r",\quad ", 0, 1), (None, 0, 1))
+
+
 def _reduce_to_compound_ratio_reduce(p: dict) -> PartText:
     return PartText(
         "Without using a calculator, simplify the expression above to a single "
         "trigonometric ratio.",
-        list(p["reduce_steps"]),
+        # the four reductions, two to a line; the compound angle is the answer
+        _ticked(
+            p["reduce_steps"],
+            {0: _TWO_REDUCTIONS, 1: _TWO_REDUCTIONS, -1: (1, 0)},
+        ),
     )
 
 
@@ -1702,7 +1893,9 @@ def _reduce_to_compound_ratio_hence(p: dict) -> PartText:
         # than the stem, the expression alone overran an A5 print column
         rf"Hence, if the expression above equals $p$, determine "
         rf"${p['target_latex']}$ in terms of $p$.",
-        list(p["hence_steps"]),
+        # by hand: the co-ratio from the triangle, or the double-angle formula
+        # where there is none
+        _ticked(p["hence_steps"], {0: (0, 1), -1: (2, 0)}),
     )
 
 
@@ -1710,6 +1903,9 @@ REDUCE_TO_COMPOUND_RATIO_PARTS = (
     PartSpec("reduce", _reduce_to_compound_ratio_reduce, default_marks=5),
     PartSpec("hence", _reduce_to_compound_ratio_hence, default_marks=3),
 )
+
+
+_OR_GENERAL = r"\ \text{or}\ "  # between the two families of a general solution
 
 
 @registers(exp_trig_quadratic)
@@ -1724,7 +1920,22 @@ def template_exp_trig_quadratic(params: dict, detail: str = "full") -> ProblemCa
             rf"solution for $x$ if ${params['condition_latex']}$."
         ),
         display_math=params["equation_latex"],
-        worked_steps=list(params["steps"]),
+        # by hand: the two exponent steps, equating exponents, the general
+        # solution; the engine grades the value of sin x kept
+        worked_steps=_ticked(
+            params["steps"],
+            {
+                0: (0, 1),
+                1: (0, 1),
+                2: (0, 1),
+                5: (1, 0),
+                # a solution each, before the k ∈ ℤ they share; one solution
+                # (sin x = ±1, on an axis) earns both
+                -1: ((_OR_GENERAL, 0, 1), (r",\ k\in", 0, 1))
+                if _OR_GENERAL in params["steps"][-1]
+                else (0, 2),
+            },
+        ),
     )
 
 
@@ -1785,7 +1996,10 @@ def template_sine_rule_proof(params: dict, detail: str = "full") -> ProblemCard:
             "prove that:"
         ),
         display_math=params["statement_latex"],
-        worked_steps=list(params["steps"]),
+        # the construction, the two heights, equating them: a hand mark each
+        worked_steps=_ticked(
+            params["steps"], {0: (0, 1), 1: (0, 1), 2: (0, 1), 3: (0, 1)}
+        ),
         graph_svg=_sine_rule_figure(params),
     )
 
@@ -1864,12 +2078,21 @@ def template_flagpole_sine_rule_show(params: dict, detail: str = "full") -> Prob
 
 
 def _flagpole_sine_rule_show_bc(p: dict) -> PartText:
-    return PartText(rf"Show that $BC = {p['bc_latex']}$.", list(p["bc_steps"]))
+    return PartText(
+        rf"Show that $BC = {p['bc_latex']}$.", _ticked(p["bc_steps"], {0: (0, 1)})
+    )
 
 
 def _flagpole_sine_rule_show_dc(p: dict) -> PartText:
     return PartText(
-        "Show that:", list(p["dc_steps"]), display_math=rf"DC={p['dc_latex']}"
+        "Show that:",
+        # by hand: the sine rule; the reduction and the expansion; the split;
+        # the quotient identity
+        _ticked(
+            p["dc_steps"],
+            {1: (0, 1), 2: (("=", 0, 1), (None, 0, 1)), 4: (0, 1), 5: (0, 1)},
+        ),
+        display_math=rf"DC={p['dc_latex']}",
     )
 
 
@@ -1978,8 +2201,8 @@ def _maa_side(p: dict) -> PartText:
         r"Write $NB$ in terms of $p$, $q$ and $\alpha$.",
         [
             r"\text{Area }\triangle NAB = \tfrac{1}{2}\,NA\cdot NB\sin A\hat{N}B",
-            r"q = \tfrac{1}{2}\,p\cdot NB\sin\alpha",
-            r"NB = \dfrac{2q}{p\sin\alpha}",
+            MemoLine(r"q = \tfrac{1}{2}\,p\cdot NB\sin\alpha", hand=1),
+            MemoLine(r"NB = \dfrac{2q}{p\sin\alpha}", engine=1),
         ],
     )
 
@@ -2003,8 +2226,8 @@ def _maa_show(p: dict) -> PartText:
         rf"Show that $MN = {_maa_height_tex(at)}$.",
         [
             reason,
-            rf"{ratio}\quad(\triangle MNB,\ M\hat{{N}}B = 90^\circ)",
-            rf"{solved} = {_maa_height_tex(at)}",
+            MemoLine(rf"{ratio}\quad(\triangle MNB,\ M\hat{{N}}B = 90^\circ)", hand=1),
+            MemoLine(rf"{solved} = {_maa_height_tex(at)}", hand=1),
         ],
     )
 
@@ -2034,7 +2257,11 @@ def _maa_angle(p: dict) -> PartText:
             rf"\alpha = 180^\circ - {ref}^\circ = {alpha}^\circ"
             r"\quad(\alpha > 90^\circ)",
         ]
-    return PartText(_maa_ask(p, which), [sub, sin, *last])
+    # by hand: the substitution, sin α alone; the engine grades α
+    last[-1] = MemoLine(last[-1], engine=1)
+    return PartText(
+        _maa_ask(p, which), [MemoLine(sub, hand=1), MemoLine(sin, hand=1), *last]
+    )
 
 
 def _maa_ask(p: dict, which: str) -> str:
@@ -2160,9 +2387,15 @@ def _bw_base(p: dict) -> PartText:
     return PartText(
         "How far is $P$ from $K$?",
         [
-            rf"\tan {t} = \dfrac{{KL}}{{PK}} = \dfrac{{{p['h']}}}{{PK}}{reason}",
-            rf"PK = \dfrac{{{p['h']}}}{{\tan {t}}} = {_bw_num(p['answer_base'])}"
-            r"\text{ m}",
+            MemoLine(
+                rf"\tan {t} = \dfrac{{KL}}{{PK}} = \dfrac{{{p['h']}}}{{PK}}{reason}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"PK = \dfrac{{{p['h']}}}{{\tan {t}}} = {_bw_num(p['answer_base'])}"
+                r"\text{ m}",
+                engine=1,
+            ),
         ],
     )
 
@@ -2192,14 +2425,19 @@ def _bw_below(p: dict) -> PartText:
         ]
     return PartText(
         "Find $LW$, how far the worker is below the top.",
-        [
-            r"PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\cos P\hat{K}Q\quad(\text{cosine rule})",
-            rf"{d}^2 = x^2 + {pk}^2 - 2x({pk})\cos {k}",
-            rf"x^2 {_bw_signed(p['b'])}x {_bw_signed(p['c'])} = 0",
-            rf"KQ = x = {side}\text{{ m}}\quad(x > 0)",
-            *at_w,
-            rf"LW = {p['h']} - {rise} = {_bw_num(p['answer_below'])}\text{{ m}}",
-        ],
+        # by hand, a mark a line; the engine grades LW
+        _ticked(
+            [
+                r"PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\cos P\hat{K}Q"
+                r"\quad(\text{cosine rule})",
+                rf"{d}^2 = x^2 + {pk}^2 - 2x({pk})\cos {k}",
+                rf"x^2 {_bw_signed(p['b'])}x {_bw_signed(p['c'])} = 0",
+                rf"KQ = x = {side}\text{{ m}}\quad(x > 0)",
+                *at_w,
+                rf"LW = {p['h']} - {rise} = {_bw_num(p['answer_below'])}\text{{ m}}",
+            ],
+            {i: (0, 1) for i in range(6)} | {6: (1, 0)},
+        ),
     )
 
 
@@ -2266,8 +2504,11 @@ def _rdr_other(p: dict) -> PartText:
             rf"\text{{ is in quadrant {q}, where }} \{other}\theta {rel} 0",
             rf"\{other}^2\theta = 1 - \{fn}^2\theta = 1 - {sympy.latex(value**2)}"
             rf" = {sympy.latex(sq)}",
-            rf"\{other}\theta = {_root_tex(sq, res['answer_other'] < 0)}"
-            rf"{sympy.latex(res['answer_other'])}",
+            MemoLine(
+                rf"\{other}\theta = {_root_tex(sq, res['answer_other'] < 0)}"
+                rf"{sympy.latex(res['answer_other'])}",
+                engine=3,
+            ),
         ],
     )
 
@@ -2293,8 +2534,11 @@ def _rdr_double(p: dict) -> PartText:
         r"$\sin 2\theta$",
         [
             r"\sin 2\theta = 2\sin\theta\cos\theta",
-            rf"= 2\left({sympy.latex(s)}\right)\left({sympy.latex(c)}\right) "
-            rf"= {sympy.latex(res['answer_double'])}",
+            MemoLine(
+                rf"= 2\left({sympy.latex(s)}\right)\left({sympy.latex(c)}\right) "
+                rf"= {sympy.latex(res['answer_double'])}",
+                engine=3,
+            ),
         ],
     )
 
@@ -2319,7 +2563,10 @@ def _rdr_reduce(p: dict) -> PartText:
                 if base0 == 0 and sign > 0
                 else rf" = \{fn}({_angle_tex(base0, sign)})"
             ),
-            rf"= {_ratio_expr_tex(ratio)} = {sympy.latex(res['answer_reduce'])}",
+            MemoLine(
+                rf"= {_ratio_expr_tex(ratio)} = {sympy.latex(res['answer_reduce'])}",
+                engine=3,
+            ),
         ],
     )
 
@@ -2377,10 +2624,15 @@ def _qi_prove(p: dict) -> PartText:
         f"Prove that the expression is equal to ${b['simp']}$.",
         [
             rf"\text{{LHS}} = {_qi_quotient(p)}",
-            rf"= \dfrac{{{b['o2']}({b['o2']} + {b['r2']})}}{{{den}}}",
-            rf"= \dfrac{{{b['o2']}}}{{{den}}} \quad ({b['o2']} + {b['r2']} = 1)",
-            rf"= \dfrac{{1 - {b['r2']}}}{{{den}}}",
-            rf"= \dfrac{{({b['simp']})({den})}}{{{den}}}",
+            # by hand, a mark a line: the common factor, the square identity
+            # twice, the difference of squares
+            MemoLine(rf"= \dfrac{{{b['o2']}({b['o2']} + {b['r2']})}}{{{den}}}", hand=1),
+            MemoLine(
+                rf"= \dfrac{{{b['o2']}}}{{{den}}} \quad ({b['o2']} + {b['r2']} = 1)",
+                hand=1,
+            ),
+            MemoLine(rf"= \dfrac{{1 - {b['r2']}}}{{{den}}}", hand=1),
+            MemoLine(rf"= \dfrac{{({b['simp']})({den})}}{{{den}}}", hand=1),
             rf"= {b['simp']} = \text{{RHS}}",
         ],
     )
@@ -2395,7 +2647,7 @@ def _qi_undefined(p: dict) -> PartText:
         [
             f"{b['den']} = 0",
             f"{b['r']} = {zero}",
-            rf"x = {_degs(p['answer_undefined'])}",
+            MemoLine(rf"x = {_degs(p['answer_undefined'])}", engine=2),
         ],
     )
 
@@ -2410,9 +2662,12 @@ def _qi_minimum(p: dict) -> PartText:
         [
             rf"y = {b['simp']}{tail}, \text{{ and }} -1 \le {b['r']} \le 1",
             rf"\text{{least at }} {b['r']} = {end} \text{{, where }} {b['den']} \ne 0",
-            rf"\text{{minimum}} = 0{tail} = {sympy.latex(p['answer_min'])}"
-            if q
-            else r"\text{minimum} = 0",
+            MemoLine(
+                rf"\text{{minimum}} = 0{tail} = {sympy.latex(p['answer_min'])}"
+                if q
+                else r"\text{minimum} = 0",
+                engine=2,
+            ),
         ],
     )
 
@@ -2485,7 +2740,8 @@ def _sce_derive(p: dict) -> PartText:
         ]
     return PartText(
         f"Use this identity to deduce that ${lhs} = {rhs}$.",
-        steps,
+        # by hand: the co-ratio, the expansion, the reduction
+        _ticked(steps, {0: (0, 1), 2: (0, 1), 3: (0, 1)}),
     )
 
 
@@ -2496,17 +2752,26 @@ def _sce_general(p: dict) -> PartText:
     vt = _lin_tex(p["v"], const_first=True)
     ut = _lin_tex(p["u"], const_first=p["a_first"])
     k360 = r"k \cdot 360^\circ"
-    steps = [rf"{left} = {u}"]
-    if p["rhs"] == "cos":
-        steps.append(rf"\cos 2x = {v}")
+    # by hand: the compound angle; the co-ratio (or, with sin 2x already on
+    # the right, the equation it gives); the two cases; a solution each
+    cos = p["rhs"] == "cos"
+    steps = [MemoLine(rf"{left} = {u}", hand=1)]
+    if cos:
+        steps.append(MemoLine(rf"\cos 2x = {v}", hand=1))
     steps += [
-        rf"{u} = {v}",
-        rf"{ut} = {vt} + {k360} \quad \text{{or}} \quad "
-        rf"{ut} = 180^\circ - ({vt}) + {k360}",
+        MemoLine(rf"{u} = {v}", hand=int(not cos)),
+        MemoLine(
+            rf"{ut} = {vt} + {k360} \quad \text{{or}} \quad "
+            rf"{ut} = 180^\circ - ({vt}) + {k360}",
+            hand=1,
+        ),
         # a line per case, as the memo gives each its marks; then both together
         *(
-            rf"{_lin_tex(p[c])} = {k360}, \text{{ so }} x = {_deg(p[b])} + k \cdot "
-            rf"{_deg(p[t])}"
+            MemoLine(
+                rf"{_lin_tex(p[c])} = {k360}, \text{{ so }} x = {_deg(p[b])} + k \cdot "
+                rf"{_deg(p[t])}",
+                hand=1,
+            )
             for c, b, t in (
                 ("case1", "base1", "period1"),
                 ("case2", "base2", "period2"),
@@ -2653,13 +2918,15 @@ def template_triple_angle_quotient(params: dict, detail: str = "full") -> Proble
         then = rf"\dfrac{{{_taq_mono(p['num_c'], True)}}}{{{den_c}}}"
     else:
         then = _taq_frac(p["q"])
+    # by hand, a mark a line: the split, the expansion, the denominator, the
+    # quotient, the double angle; the engine grades the ratio
     steps = [
-        rf"{num['print']} = {num['split']}",
-        rf"= {num['four']} = {num_c}",
-        den_line,
-        rf"\text{{expression}} = {raw}",
-        f"= {then}",
-        f"= {_taq_answer(p['answer'])}",
+        MemoLine(rf"{num['print']} = {num['split']}", hand=1),
+        MemoLine(rf"= {num['four']} = {num_c}", hand=1),
+        MemoLine(den_line, hand=1),
+        MemoLine(rf"\text{{expression}} = {raw}", hand=1),
+        MemoLine(f"= {then}", hand=1),
+        MemoLine(f"= {_taq_answer(p['answer'])}", engine=1),
     ]
     return ProblemCard(
         instruction="Simplify to a single trigonometric ratio:",
@@ -2752,7 +3019,10 @@ def _tac_ratio(p: dict) -> PartText:
         rf"$\{fn} A$",
         [
             rf"r = \sqrt{{({x})^2 + ({y})^2}} = {res['r']}",
-            rf"\{fn} A = \frac{{{side}}}{{r}} = {sympy.latex(res['answer_ratio'])}",
+            MemoLine(
+                rf"\{fn} A = \frac{{{side}}}{{r}} = {sympy.latex(res['answer_ratio'])}",
+                engine=2,
+            ),
         ],
     )
 
@@ -2766,15 +3036,26 @@ def _tac_double(p: dict) -> PartText:
         steps = [
             first,
             r"\cos 2A = \cos^2 A - \sin^2 A",
-            rf"= \left({sympy.latex(ca)}\right)^2 - \left({sympy.latex(sa)}\right)^2"
-            rf" = {sympy.latex(res['answer_double'])}",
+            MemoLine.of(  # the substitution, then the answer
+                Ticked(
+                    rf"= \left({sympy.latex(ca)}\right)^2 "
+                    rf"- \left({sympy.latex(sa)}\right)^2",
+                    engine=1,
+                ),
+                Ticked(rf" = {sympy.latex(res['answer_double'])}", engine=1),
+            ),
         ]
     else:
         steps = [
             first,
             r"\sin 2A = 2\sin A\cos A",
-            rf"= 2\left({sympy.latex(sa)}\right)\left({sympy.latex(ca)}\right)"
-            rf" = {sympy.latex(res['answer_double'])}",
+            MemoLine.of(  # the substitution, then the answer
+                Ticked(
+                    rf"= 2\left({sympy.latex(sa)}\right)\left({sympy.latex(ca)}\right)",
+                    engine=1,
+                ),
+                Ticked(rf" = {sympy.latex(res['answer_double'])}", engine=1),
+            ),
         ]
     return PartText(rf"$\{p['dbl']} 2A$", steps)
 
@@ -2803,7 +3084,7 @@ def _tac_compound(p: dict) -> PartText:
             rf"({lo}^\circ;\ {hi}^\circ) \text{{ only in quadrant {q}}}",
             rf"\{other_b} B = {L(res['other_b'])}",
             rule,
-            rf"{sub} = {L(res['answer_compound'])}",
+            MemoLine(rf"{sub} = {L(res['answer_compound'])}", engine=4),
         ],
     )
 
@@ -2871,8 +3152,11 @@ def _dae_value(p: dict) -> PartText:
         [
             rf"g(x) = \frac{{{c}({inner})}}{{{k}}} = {coeff}\{fn2} 2x",
             rf"-1 \le \{fn2} 2x \le 1",
-            rf"\text{{{which} }} g = {L(res['amp'])}({edge}) "
-            rf"= {L(res['answer_value'])}",
+            MemoLine(
+                rf"\text{{{which} }} g = {L(res['amp'])}({edge}) "
+                rf"= {L(res['answer_value'])}",
+                engine=3,
+            ),
         ],
     )
 
@@ -2889,7 +3173,7 @@ def _dae_x(p: dict) -> PartText:
             rf"\{fn2} 2x = {edge}",
             rf"2x = {_deg(2 * first)} + k \cdot 360^\circ,\ k \in \mathbb{{Z}}",
             rf"x = {_deg(first)} + k \cdot 180^\circ",
-            rf"x \in {_dae_interval(p)}:\ x = {_deg(x)}",
+            MemoLine(rf"x \in {_dae_interval(p)}:\ x = {_deg(x)}", engine=1),
         ],
     )
 
@@ -2957,7 +3241,9 @@ def template_double_angle_in_p(params: dict, detail: str = "full") -> ProblemCar
             "without using a calculator:"
         ),
         display_math=_dip_over(expr, k),
-        worked_steps=[_dip_over(expr, k)] + ["= " + s for s in steps],
+        worked_steps=[_dip_over(expr, k)]
+        + ["= " + s for s in steps[:-1]]
+        + [MemoLine("= " + steps[-1], engine=4)],
     )
 
 
@@ -3047,19 +3333,25 @@ def template_root_trig_quadratic(params: dict, detail: str = "full") -> ProblemC
         else:
             ref = _rtq_angle(rtq_ref_angle(p["ratio"], v))
             refs.append(rf"{r} = {_rtq_value(v)}:\ \text{{reference angle }} {ref}")
-    xs = r" \text{ or } ".join(rf"x = {_rtq_angle(x)}" for x in p["answer_x"])
+    xs = [rf"x = {_rtq_angle(x)}" for x in p["answer_x"]]
+    note = ""
     if p["ratio"] == "cos" and 1 in kept and not closed:
-        xs += (
+        note = (
             rf"\ \ (\text{{at }} \cos x = 1\text{{, }} x = {_deg(lo)} \text{{ or }} "
             rf"{_deg(hi)}\text{{, outside the interval}})"
         )
+    # by hand: squaring, the reduction, the factors, the two values; the
+    # engine grades the solutions
     steps = [
-        rf"{_rtq_radicand(p)} = {p['d'] ** 2}",
-        rf"{_rtq_red_tex(p['red'])} = {'' if eps > 0 else '-'}{r}:\ \ {quad} = 0",
-        rf"{_rtq_factor(roots[0], r)}{_rtq_factor(roots[1], r)} = 0",
-        r" \text{ or } ".join(vals),
+        MemoLine(rf"{_rtq_radicand(p)} = {p['d'] ** 2}", hand=1),
+        MemoLine(
+            rf"{_rtq_red_tex(p['red'])} = {'' if eps > 0 else '-'}{r}:\ \ {quad} = 0",
+            hand=1,
+        ),
+        MemoLine(rf"{_rtq_factor(roots[0], r)}{_rtq_factor(roots[1], r)} = 0", hand=1),
+        MemoLine(r" \text{ or } ".join(vals), hand=1),
         r";\ \ ".join(refs),
-        xs,
+        _each(xs, r" \text{ or } ", after=note, engine=2),  # a solution each
     ]
     return ProblemCard(
         instruction=(
@@ -3097,11 +3389,14 @@ def template_tan_given_in_k(params: dict, detail: str = "full") -> ProblemCard:
     )
 
 
-def _tgk_triangle(p: dict) -> list[str]:
+def _tgk_triangle(p: dict, hand: int = 0) -> list[str]:
+    """The reference triangle; ``hand`` ticks on its hypotenuse (Pythagoras)."""
     t, L = _deg(p["theta"]), sympy.latex
     return [
         rf"\tan {t} = \frac{{k}}{{1}}:\ \text{{opposite }} k,\ \text{{adjacent }} 1",
-        rf"\text{{hypotenuse}} = \sqrt{{k^2 + 1^2}} = {L(p['hyp'])}",
+        MemoLine(
+            rf"\text{{hypotenuse}} = \sqrt{{k^2 + 1^2}} = {L(p['hyp'])}", hand=hand
+        ),
     ]
 
 
@@ -3112,9 +3407,9 @@ def _tan_given_in_k_cofunction(p: dict) -> PartText:
     return PartText(
         rf"$\{fn} {c}$",
         [
-            *_tgk_triangle(p),
+            *_tgk_triangle(p, hand=1),
             rf"\{fn} {c} = \{fn}(90^\circ - {t}) = \{co} {t}",
-            rf"= {L(p['ans_cof'])}",
+            MemoLine(rf"= {L(p['ans_cof'])}", engine=1),
         ],
     )
 
@@ -3129,12 +3424,20 @@ def _tan_given_in_k_quotient(p: dict) -> PartText:
     return PartText(
         rf"${_tgk_fraction(p)}$",
         [
-            rf"2\sin {a}\cos {a} = \sin(2 \times {a}) = \sin {t}",
-            rf"{TGK_DENOMINATORS[form][0].format(a=a)} = "
-            rf"{pulled}({inner} {a}{tail}) = {m}\cos {t}",
-            rf"{_tgk_fraction(p)} = \frac{{\sin {t}}}{{{m}\cos {t}}} = "
-            rf"\frac{{\tan {t}}}{{{m}}}",
-            rf"= {L(p['ans_quot'])}",
+            MemoLine(rf"2\sin {a}\cos {a} = \sin(2 \times {a}) = \sin {t}", hand=1),
+            MemoLine(
+                rf"{TGK_DENOMINATORS[form][0].format(a=a)} = "
+                rf"{pulled}({inner} {a}{tail}) = {m}\cos {t}",
+                hand=1,
+            ),
+            # the double angle in the fraction, and the quotient identity
+            MemoLine.of(
+                Ticked(
+                    rf"{_tgk_fraction(p)} = \frac{{\sin {t}}}{{{m}\cos {t}}}", hand=1
+                ),
+                Ticked(rf" = \frac{{\tan {t}}}{{{m}}}", hand=1),
+            ),
+            MemoLine(rf"= {L(p['ans_quot'])}", engine=1),
         ],
     )
 
@@ -3153,10 +3456,11 @@ def _tan_given_in_k_compound(p: dict) -> PartText:
         rf"$\sin {angle}$",
         [
             *_tgk_triangle(p),
-            rf"\sin {angle} = \sin({big} - {small})",
-            rf"= \sin {big}\cos {small} - \cos {big}\sin {small}",
+            MemoLine(rf"\sin {angle} = \sin({big} - {small})", hand=1),
+            MemoLine(rf"= \sin {big}\cos {small} - \cos {big}\sin {small}", hand=1),
             rf"= {sq} {t} - {other} {t}",
-            rf"= {first} - {second}",
+            # the two terms substituted: a hand mark each
+            MemoLine.of(Ticked(rf"= {first}", hand=1), Ticked(rf" - {second}", hand=1)),
             rf"= {L(p['ans_comp'])}",
         ],
     )
@@ -3201,8 +3505,16 @@ def _rsr_reduction(p: dict, f: str) -> str:
     return line + rf" = {_rsr_ratio(p['r_' + f])}"
 
 
+_RSR_CUP = r" \cup "
+
+
 def _rsr_set(s) -> str:
     """A union of intervals and points in degrees, as {0°} ∪ (a°; b°] ∪ ..."""
+    return _RSR_CUP.join(_rsr_parts(s))
+
+
+def _rsr_parts(s) -> list[str]:
+    """``_rsr_set``'s pieces: an interval or a point each."""
     parts = []
     for piece in s.args if isinstance(s, sympy.Union) else (s,):
         if isinstance(piece, sympy.FiniteSet):
@@ -3212,7 +3524,7 @@ def _rsr_set(s) -> str:
             right = ")" if piece.right_open else "]"
             text = rf"{left}{_deg(piece.start)};\ {_deg(piece.end)}{right}"
             parts.append((float(piece.start), text))
-    return r" \cup ".join(text for _, text in sorted(parts))
+    return [text for _, text in sorted(parts)]
 
 
 @registers(reduce_sqrt_real)
@@ -3237,8 +3549,11 @@ def _reduce_sqrt_real_simplify(p: dict) -> PartText:
         "Without using a calculator, simplify $E$ to a single trigonometric ratio "
         "of $x$.",
         [
-            *(_rsr_reduction(p, f) for f in ("f1", "f2", "f3")),
-            rf"E = \dfrac{{{rs[0]}{rs[1]}}}{{{rs[2]}}} = {_rsr_ratio(p['ratio'])}",
+            *(MemoLine(_rsr_reduction(p, f), hand=1) for f in ("f1", "f2", "f3")),
+            MemoLine(
+                rf"E = \dfrac{{{rs[0]}{rs[1]}}}{{{rs[2]}}} = {_rsr_ratio(p['ratio'])}",
+                engine=1,
+            ),
         ],
     )
 
@@ -3252,7 +3567,9 @@ def _reduce_sqrt_real_real(p: dict) -> PartText:
             rf"\sqrt{{E}} \text{{ is real where }} E = {ratio} \ge 0",
             rf"{ratio} \ge 0:\ x \in {_rsr_set(p['region'])}",
             rf"E \text{{ is undefined where }} {den} = 0:\ x = {zeros}",
-            rf"x \in {_rsr_set(p['answer_real'])}",
+            _each(  # an interval each
+                _rsr_parts(p["answer_real"]), _RSR_CUP, before=r"x \in ", engine=2
+            ),
         ],
     )
 
@@ -3269,7 +3586,7 @@ REDUCE_SQRT_REAL_PARTS = (
 _CIP_LETTERS = {"x": "x", "theta": r"\theta", "alpha": r"\alpha", "beta": r"\beta"}
 
 
-def _cip_sides(p: dict) -> tuple[str, str, list[str]]:
+def _cip_sides(p: dict) -> tuple[str, str, list]:
     """(LHS, RHS, the memo's lines) for the drawn reduction, in the drawn letter."""
     x = _CIP_LETTERS[p["letter"]]
     eps, tan = p["eps"], p["left"] == "tan"
@@ -3292,7 +3609,12 @@ def _cip_sides(p: dict) -> tuple[str, str, list[str]]:
     rhs = rf"\dfrac{{{pair}({rest})}}{{{den}}}"
     steps = [
         rf"\text{{LHS}} = {lhs}",
-        rf"= {minus}{ratio}\,({sq}) + {other}",
+        # by hand: the reduction, then the square identity
+        MemoLine.of(
+            Ticked(rf"= {minus}{ratio}", hand=1),
+            Ticked(rf"\,({sq})", hand=1),
+            rf" + {other}",
+        ),
         rf"= {minus}{quotient}\cdot {sq} + {other}",
         rf"= \dfrac{{{cubes}}}{{{den}}}",
         rf"= \dfrac{{{pair}({square})}}{{{den}}}",
@@ -3307,6 +3629,9 @@ def template_cubes_identity_proof(params: dict, detail: str = "full") -> Problem
     is a factored sum or difference of cubes. Hand-marked; the memo goes left
     to right, a line per mark."""
     lhs, rhs, steps = _cip_sides(params)
+    # by hand: the reduction and the square identity; the quotient; one
+    # fraction; the cubes' factors; the square identity again
+    steps = _ticked(steps, {2: (0, 1), 3: (0, 1), 4: (0, 1), 5: (0, 1)})
     return ProblemCard(
         instruction="Prove that:",
         display_math=rf"{lhs} = {rhs}",
@@ -3387,16 +3712,19 @@ def template_ap_trig_general_solution(
     ref = round(math.degrees(math.atan(abs(float(kept)))), 2)
     x0 = _atgs_angle(p["answer_x"])
     steps = [
-        _atgs_difference(p, expanded=False),
-        _atgs_difference(p, expanded=True),
-        rf"{standard} = 0",
-        rf"{_atgs_factor(kept)}{_atgs_factor(rejected)} = 0",
-        rf"\tan x = {L(kept)} \quad\text{{or}}\quad \tan x = {L(rejected)}",
+        MemoLine(_atgs_difference(p, expanded=False), hand=1),
+        MemoLine(_atgs_difference(p, expanded=True), hand=1),  # the double angle
+        MemoLine(rf"{standard} = 0", hand=1),
+        MemoLine(rf"{_atgs_factor(kept)}{_atgs_factor(rejected)} = 0", hand=1),
+        MemoLine(
+            rf"\tan x = {L(kept)} \quad\text{{or}}\quad \tan x = {L(rejected)}",
+            engine=1,
+        ),
         rf"\tan x = {L(rejected)}:\ \text{{each term is }} "
         rf"{_atgs_coef(p['b'], _COS2, True)}"
         r",\ \text{so } d = 0\text{: rejected}",
-        rf"\text{{ref }}\angle = {_atgs_angle(ref)};\quad x = {x0}",
-        rf"x = {x0} + k \cdot 180^\circ,\ k \in \mathbb{{Z}}",
+        MemoLine(rf"\text{{ref }}\angle = {_atgs_angle(ref)};\quad x = {x0}", engine=1),
+        MemoLine(rf"x = {x0} + k \cdot 180^\circ,\ k \in \mathbb{{Z}}", hand=1),
     ]
     seq = r";\ ".join(
         _atgs_term(p, p[k + "_name"]) for k in ("first", "middle", "last")
@@ -3441,8 +3769,12 @@ def _dat_window(p: dict) -> str:
     return rf"[{_dat_deg(lo)};\ {_dat_deg(hi)}]"
 
 
-def _dat_set_tex(s) -> str:
-    """x ∈ [0°; 22,5°] ∪ [112,5°; 135°), a lone point as {x}."""
+_DAT_CUP = r" \cup "
+
+
+def _dat_set_parts(s) -> list[str]:
+    """x ∈ [0°; 22,5°] ∪ [112,5°; 135°) after "x ∈", joined by ``_DAT_CUP``,
+    a lone point as {x}: an interval or a point each."""
     parts = s.args if isinstance(s, sympy.Union) else (s,)
     out = []
     for piece in sorted(parts, key=lambda q: float(q.inf)):
@@ -3452,7 +3784,7 @@ def _dat_set_tex(s) -> str:
             lb = "(" if piece.left_open else "["
             rb = ")" if piece.right_open else "]"
             out.append(rf"{lb}{_dat_deg(piece.start)};\ {_dat_deg(piece.end)}{rb}")
-    return r"x \in " + r" \cup ".join(out)
+    return out
 
 
 def _dat_graph(p: dict, with_g: bool) -> str:
@@ -3502,7 +3834,13 @@ def template_double_angle_tan_graph(params: dict, detail: str = "full") -> Probl
 def _double_angle_tan_graph_period(p: dict) -> PartText:
     return PartText(
         "Write down the period of $f$.",
-        [rf"\text{{period}} = \frac{{360^\circ}}{{2}} = {p['answer_period']}^\circ"],
+        [
+            MemoLine(
+                rf"\text{{period}} = \frac{{360^\circ}}{{2}} = "
+                rf"{p['answer_period']}^\circ",
+                engine=1,
+            )
+        ],
     )
 
 
@@ -3511,11 +3849,18 @@ def _double_angle_tan_graph_sketch(p: dict) -> PartText:
     return PartText(
         rf"On the same set of axes, draw the graph of $g(x) = {_dat_g(p)}$ for "
         r"$x \in [-135^\circ;\ 135^\circ]$.",
+        # the sketch, by hand: a mark a line (the shape is the drawn graph)
         [
-            r"\text{asymptotes } x = -135^\circ,\ -45^\circ,\ 45^\circ,\ 135^\circ",
-            rf"\tan 2x = {-p['q']}:\ x\text{{-intercepts }} "
-            + r",\ ".join("{" + _dat_deg(z) + "}" for z in zeros),
-            rf"y\text{{-intercept }} (0;\ {p['q']})",
+            MemoLine(
+                r"\text{asymptotes } x = -135^\circ,\ -45^\circ,\ 45^\circ,\ 135^\circ",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\tan 2x = {-p['q']}:\ x\text{{-intercepts }} "
+                + r",\ ".join("{" + _dat_deg(z) + "}" for z in zeros),
+                hand=1,
+            ),
+            MemoLine(rf"y\text{{-intercept }} (0;\ {p['q']})", hand=1),
         ],
         memo_svg=_dat_graph(p, with_g=True),
     )
@@ -3533,7 +3878,7 @@ def _double_angle_tan_graph_shift(p: dict) -> PartText:
         [
             rf"h(x) = {a_fn} 2(x {sign} {abs(s)}^\circ) "
             rf"= {a_fn}(2x {sign} {2 * abs(s)}^\circ)",
-            rf"h(x) = {shifted}",
+            MemoLine(rf"h(x) = {shifted}", engine=1),
         ],
     )
 
@@ -3544,7 +3889,7 @@ def _double_angle_tan_graph_range(p: dict) -> PartText:
         "Write down the range of $h$.",
         [
             r"\text{a sideways shift keeps the range of } f",
-            rf"y \in [-{m};\ {m}]",
+            MemoLine(rf"y \in [-{m};\ {m}]", engine=1),
         ],
     )
 
@@ -3553,23 +3898,38 @@ def _double_angle_tan_graph_sign(p: dict) -> PartText:
     rel = r"\geq" if p["rel"] == "ge" else r"\leq"
     product = rf"{_dat_factor(p)}({_dat_f(p)})"
     steps = [
-        rf"\tan 2x = {-p['q']}:\ x = "
-        + r",\ ".join(_dat_deg(z) for z in p["answer_zeros"])
+        MemoLine(
+            rf"\tan 2x = {-p['q']}:\ x = "
+            + r",\ ".join(_dat_deg(z) for z in p["answer_zeros"]),
+            engine=1,
+        )
     ]
+    # one hand mark: the flip of the inequality where the factor is turned
+    # round, otherwise the sign reading it stands for
     g_rel = p["rel"]
     if p["sigma"] < 0:
         g_rel = "le" if g_rel == "ge" else "ge"
         flip = r"\leq" if g_rel == "le" else r"\geq"
-        steps.append(rf"{product} {rel} 0 \iff ({_dat_g(p)})({_dat_f(p)}) {flip} 0")
+        steps.append(
+            MemoLine(
+                rf"{product} {rel} 0 \iff ({_dat_g(p)})({_dat_f(p)}) {flip} 0",
+                hand=1,
+            )
+        )
     same = "the same sign" if g_rel == "ge" else "opposite signs"
     lo, hi = DAT_HALVES[p["half"]]
     asym = [x for x in (-135, -45, 45, 135) if lo <= x <= hi]
     out = r",\ ".join(_dat_deg(x) for x in asym)
     steps.append(
-        rf"g \text{{ and }} f \text{{ have {same} (or one is 0); }} "
-        rf"x = {out} \text{{ are out}}"
+        MemoLine(
+            rf"g \text{{ and }} f \text{{ have {same} (or one is 0); }} "
+            rf"x = {out} \text{{ are out}}",
+            hand=int(p["sigma"] > 0),
+        )
     )
-    steps.append(_dat_set_tex(p["answer_sign"]))
+    steps.append(  # a piece each
+        _each(_dat_set_parts(p["answer_sign"]), _DAT_CUP, before=r"x \in ", engine=2)
+    )
     return PartText(
         rf"Determine the values of $x$ for which ${product} {rel} 0$ in the "
         rf"interval $x \in {_dat_window(p)}$.",
@@ -3694,8 +4054,10 @@ def _puppet_stage_show(p: dict) -> PartText:
     return PartText(
         rf"Show that $AB = {ab}\ \text{{cm}}$.",
         [
-            rf"BC = {r}AB",
-            rf"\text{{Area}} = AB \cdot BC:\quad {p['area']} = {r}AB^2",
+            MemoLine(rf"BC = {r}AB", hand=1),
+            MemoLine(
+                rf"\text{{Area}} = AB \cdot BC:\quad {p['area']} = {r}AB^2", hand=1
+            ),
             rf"AB^2 = {p['area'] // r};\quad AB = {ab}\ \text{{cm}}",
         ],
     )
@@ -3710,8 +4072,10 @@ def _puppet_stage_diagonal(p: dict) -> PartText:
     return PartText(
         "Calculate the length of $AC$.",
         [
-            rf"AC^2 = AB^2 + BC^2 = {ab}^2 + {bc}^2 = {ab**2 + bc**2}",
-            rf"AC = {_ps_surd(p['answer_ac'])}\ \text{{cm}}",
+            MemoLine(
+                rf"AC^2 = AB^2 + BC^2 = {ab}^2 + {bc}^2 = {ab**2 + bc**2}", hand=1
+            ),
+            MemoLine(rf"AC = {_ps_surd(p['answer_ac'])}\ \text{{cm}}", engine=1),
         ],
     )
 
@@ -3721,11 +4085,17 @@ def _puppet_stage_base(p: dict) -> PartText:
     return PartText(
         "Calculate the length of $KC$.",
         [
-            rf"\frac{{KC}}{{\sin K\hat{{B}}C}} = \frac{{BC}}{{\sin B\hat{{K}}C}}:"
-            rf"\quad \frac{{KC}}{{\sin {p['beta']}^\circ}} = "
-            rf"\frac{{{p['bc']}}}{{\sin {k}^\circ}}",
-            rf"KC = \frac{{{p['bc']} \sin {p['beta']}^\circ}}{{\sin {k}^\circ}} "
-            rf"= {_dp2tex(float(p['answer_kc']))}\ \text{{cm}}",
+            MemoLine(
+                rf"\frac{{KC}}{{\sin K\hat{{B}}C}} = \frac{{BC}}{{\sin B\hat{{K}}C}}:"
+                rf"\quad \frac{{KC}}{{\sin {p['beta']}^\circ}} = "
+                rf"\frac{{{p['bc']}}}{{\sin {k}^\circ}}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"KC = \frac{{{p['bc']} \sin {p['beta']}^\circ}}{{\sin {k}^\circ}} "
+                rf"= {_dp2tex(float(p['answer_kc']))}\ \text{{cm}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -3738,13 +4108,21 @@ def _puppet_stage_apex(p: dict) -> PartText:
     return PartText(
         r"If $AB = BK$, calculate the size of $K\hat{A}C$.",
         [
-            rf"AK^2 = AB^2 + BK^2 = {ab}^2 + {ab}^2;\quad AK = {_ps_surd(ak)}"
-            r"\ \text{cm}",
+            MemoLine(
+                rf"AK^2 = AB^2 + BK^2 = {ab}^2 + {ab}^2;\quad AK = {_ps_surd(ak)}"
+                r"\ \text{cm}",
+                engine=1,
+            ),
             r"KC^2 = AK^2 + AC^2 - 2 \cdot AK \cdot AC \cos K\hat{A}C",
-            rf"({kc_t})^2 = ({L(ak)})^2 + ({L(ac)})^2 - 2({L(ak)})({L(ac)})"
-            r"\cos K\hat{A}C",
-            rf"\cos K\hat{{A}}C = {_numtex(f'{float(cos_a):.4f}')}",
-            rf"K\hat{{A}}C = {_dp2tex(float(p['answer_kac']))}^\circ",
+            MemoLine(
+                rf"({kc_t})^2 = ({L(ak)})^2 + ({L(ac)})^2 - 2({L(ak)})({L(ac)})"
+                r"\cos K\hat{A}C",
+                hand=1,
+            ),
+            MemoLine(rf"\cos K\hat{{A}}C = {_numtex(f'{float(cos_a):.4f}')}", hand=1),
+            MemoLine(
+                rf"K\hat{{A}}C = {_dp2tex(float(p['answer_kac']))}^\circ", engine=1
+            ),
         ],
     )
 

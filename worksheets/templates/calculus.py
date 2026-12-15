@@ -60,7 +60,7 @@ from content.steps import cubic
 from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
 from render.geometry import GeometryFigure, Point, Segment, render_figure
-from worksheets.cards import ProblemCard
+from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 from worksheets.templates._format import (
@@ -73,6 +73,39 @@ from worksheets.templates._line_steps import inclination_memo
 
 
 # ── calculus (ladder 8) ───────────────────────────────────────────────────────
+def _terms(tex: str) -> list[str]:
+    """A sum's LaTeX cut before each top-level `` + `` / `` - ``: the terms, each
+    with its sign, joining back to ``tex``."""
+    cuts, depth = [0], 0
+    for i, ch in enumerate(tex):
+        depth += {"{": 1, "}": -1}.get(ch, 0)
+        if depth == 0 and i and tex[i : i + 3] in (" + ", " - "):
+            cuts.append(i)
+    return [tex[a:b] for a, b in zip(cuts, cuts[1:] + [len(tex)])]
+
+
+def _tick_terms(head: str, tex: str, n: int, **ticks: int) -> MemoLine:
+    """``head`` + the sum ``tex``: a tick on each term when it has ``n`` terms,
+    else all on the line; ``ticks`` (engine/hand) the line's total."""
+    terms = _terms(tex)
+    if len(terms) != n:
+        return MemoLine(head + tex, **ticks)
+    each = {k: 1 for k, v in ticks.items() if v}
+    rest = {k: v - n for k, v in ticks.items() if v}
+    return MemoLine.of(head, *(Ticked(t, **each) for t in terms), **rest)
+
+
+def _tick_or(
+    parts: list[str], sep: str = r" \text{ or } ", *, engine: int = 0, hand: int = 0
+) -> MemoLine:
+    """Alternatives (roots, points, intervals) joined by ``sep``, ``engine``/``hand``
+    ticks each when there are two; any other count carries twice that on the line."""
+    if len(parts) != 2:
+        return MemoLine(sep.join(parts), engine=2 * engine, hand=2 * hand)
+    tick = {"engine": engine, "hand": hand}
+    return MemoLine.of(Ticked(parts[0], **tick), sep, Ticked(parts[1], **tick))
+
+
 @registers(derivative_first_principles)
 def template_derivative_first_principles(
     params: dict, detail: str = "full"
@@ -85,8 +118,11 @@ def template_derivative_first_principles(
     full = [
         r"f'(x) = \lim_{h \to 0} \dfrac{f(x+h) - f(x)}{h}",
         rf"f(x+h) = {sympy.latex(fxh)}",
-        rf"\dfrac{{f(x+h) - f(x)}}{{h}} = {quo}",
-        rf"f'(x) = \lim_{{h \to 0}}\left({quo}\right) = {der}",
+        MemoLine(rf"\dfrac{{f(x+h) - f(x)}}{{h}} = {quo}", engine=3),
+        MemoLine.of(  # the limit written, then its value
+            Ticked(rf"f'(x) = \lim_{{h \to 0}}\left({quo}\right)", engine=1),
+            Ticked(rf" = {der}", engine=1),
+        ),
     ]
     return ProblemCard(
         instruction=r"Determine $f'(x)$ from first principles.",
@@ -124,24 +160,31 @@ def template_derivative_rules(params: dict, detail: str = "full") -> ProblemCard
 def template_derivative_rules_rational_power(
     params: dict, detail: str = "full"
 ) -> ProblemCard:
-    full = [
-        params["rewrite_latex"],
-        rf"f'(x) = {params['derivative_latex']}",
-    ]
+    der = params["derivative_latex"]
+    if detail == "full":
+        # The power-form mark sits on the rewrite, as the NSC memo ticks it
+        # (2026 MJ 7.2.2: (1)(1) on the rewrite, (1)(1) on the derivative); the
+        # engine earns it from the derivative's powers. Then a tick per derived term.
+        steps = [
+            MemoLine(params["rewrite_latex"], engine=1, hand=1, key="rewrite"),
+            _tick_terms("f'(x) = ", der, 2, engine=2),
+        ]
+    else:  # no rewrite line: its engine mark stays on the derivative's line
+        steps = [_tick_terms("f'(x) = ", der, 2, engine=3)]
     return ProblemCard(
         instruction=(
             r"Differentiate $f$. Rewrite each quotient and root as a power of $x$ "
             r"first."
         ),
         display_math=params["function_latex"],
-        worked_steps=full if detail == "full" else full[1:],
+        worked_steps=steps,
     )
 
 
 @registers(derivative_polynomial)
 def template_derivative_polynomial(params: dict, detail: str = "full") -> ProblemCard:
     der = params["derivative_latex"]
-    full = [rf"f'(x) = {der}"]
+    full = [_tick_terms("f'(x) = ", der, 2, engine=2)]  # a tick a term, if two
     return ProblemCard(
         instruction=r"Determine $\dfrac{d}{dx}\left[\,f(x)\,\right]$.",
         display_math=rf"f(x) = {params['function_latex']}",
@@ -153,7 +196,7 @@ def template_derivative_polynomial(params: dict, detail: str = "full") -> Proble
 def template_derivative_surd_product(params: dict, detail: str = "full") -> ProblemCard:
     full = [
         rf"g(x) = {params['expanded_latex']}",
-        rf"g'(x) = {params['derivative_latex']}",
+        MemoLine(rf"g'(x) = {params['derivative_latex']}", engine=4),
     ]
     return ProblemCard(
         instruction=(
@@ -176,11 +219,14 @@ def template_common_tangent_parabolas(
     g_unknown = rf"g(x) = ax^{{2}} + bx {_signed(c0) if c0 else ''}".rstrip()
     full = [
         rf"f'(x) = {params['f_prime_latex']}",
-        rf"f'(x) = {m} \Rightarrow x = {x_t}",
-        rf"\text{{touch point: }}\ y = f({x_t}) = {y_t}",
-        rf"g'({x_t}) = 2a({x_t}) + b = {m}",
-        rf"g({x_t}) = a({x_t})^2 + b({x_t}) {_signed(c0) if c0 else ''} = {y_t}",
-        rf"a = {a},\quad b = {b}",
+        MemoLine(rf"f'(x) = {m} \Rightarrow x = {x_t}", hand=1),
+        MemoLine(rf"\text{{touch point: }}\ y = f({x_t}) = {y_t}", hand=1),
+        MemoLine(rf"g'({x_t}) = 2a({x_t}) + b = {m}", hand=1),
+        MemoLine(
+            rf"g({x_t}) = a({x_t})^2 + b({x_t}) {_signed(c0) if c0 else ''} = {y_t}",
+            hand=1,
+        ),
+        _tick_or([rf"a = {a}", rf"b = {b}"], r",\quad ", engine=1),
     ]
     return ProblemCard(
         instruction=(
@@ -200,10 +246,10 @@ def template_tangent_line(params: dict, detail: str = "full") -> ProblemCard:
     k = y0 - grad * x0
     full = [
         rf"f'(x) = {fprime}",
-        rf"m = f'({x0}) = {grad}",
+        MemoLine(rf"m = f'({x0}) = {grad}", engine=1),
         rf"y_0 = f({x0}) = {y0}",
         rf"c = {y0} - ({grad})({x0}) = {k}",
-        params["tangent_latex"],
+        MemoLine(params["tangent_latex"], engine=2),
     ]
     return ProblemCard(
         instruction=(
@@ -384,8 +430,8 @@ def _cubic_k(v: _CubicValues) -> PartText:
     return PartText(
         rf"Show that $k = {v.k}$.",
         [
-            rf"x^2\text{{-coefficient}}:\ {v.p} + 2k = {-b2}",
-            rf"\Rightarrow\ 2k = {-b2 - v.p}\ \Rightarrow\ k = {v.k}",
+            MemoLine(rf"x^2\text{{-coefficient}}:\ {v.p} + 2k = {-b2}", hand=1),
+            MemoLine(rf"\Rightarrow\ 2k = {-b2 - v.p}\ \Rightarrow\ k = {v.k}", hand=1),
         ],
     )
 
@@ -399,9 +445,14 @@ def _cubic_turning_points(v: _CubicValues) -> PartText:
     return PartText(
         "Calculate the coordinates of the turning points of $f$.",
         [
-            rf"f'(x) = {sympy.latex(v.f_prime)} = 3{factors}",
-            rf"f'(x) = 0\ \Rightarrow\ x = {k}\ \text{{or}}\ x = {x2}",
-            rf"f({k}) = 0,\quad f({x2}) = {y2}",
+            MemoLine(rf"f'(x) = {sympy.latex(v.f_prime)} = 3{factors}", hand=1),
+            # the x-values solved by hand; the other turning point's x graded
+            MemoLine.of(
+                Ticked(rf"f'(x) = 0\ \Rightarrow\ x = {k}", hand=1),
+                r"\ \text{or}\ ",
+                Ticked(rf"x = {x2}", engine=1),
+            ),
+            MemoLine(rf"f({k}) = 0,\quad f({x2}) = {y2}", engine=1),
             rf"\text{{turning points: }} ({k};\ 0)\ \text{{and}}\ ({x2};\ {y2})",
         ],
     )
@@ -413,9 +464,12 @@ def _cubic_concavity(v: _CubicValues) -> PartText:
     return PartText(
         rf"Describe the concavity of $f$ at $x = {v.q}$.",
         [
-            rf"f''(x) = {sympy.latex(v.f_double)}",
-            rf"f''({v.q}) = {v.f_double_q} {conc_sign} 0"
-            rf"\ \Rightarrow\ \text{{{conc_words}}}",
+            MemoLine(rf"f''(x) = {sympy.latex(v.f_double)}", hand=1),
+            MemoLine(
+                rf"f''({v.q}) = {v.f_double_q} {conc_sign} 0"
+                rf"\ \Rightarrow\ \text{{{conc_words}}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -424,10 +478,18 @@ def _cubic_sketch(v: _CubicValues) -> PartText:
     return PartText(
         "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
         [
-            rf"x\text{{-intercepts: }} x = {v.p}\ (\text{{single}}),\ "
-            rf"x = {v.k}\ (\text{{double — touches the axis}})",
-            rf"y\text{{-intercept: }} f(0) = {v.y_intercept}",
-            rf"\text{{turning points: }} ({v.k};\ 0),\ ({v.x2};\ {v.y2})",
+            # the intercepts and the shape (it touches at the double root)
+            MemoLine.of(
+                Ticked(
+                    rf"x\text{{-intercepts: }} x = {v.p}\ (\text{{single}})", hand=1
+                ),
+                r",\ ",
+                Ticked(rf"x = {v.k}\ (\text{{double — touches the axis}})", hand=1),
+            ),
+            MemoLine(rf"y\text{{-intercept: }} f(0) = {v.y_intercept}", hand=1),
+            MemoLine(
+                rf"\text{{turning points: }} ({v.k};\ 0),\ ({v.x2};\ {v.y2})", hand=1
+            ),
         ],
     )
 
@@ -439,12 +501,18 @@ def _cubic_max_distance(v: _CubicValues) -> PartText:
         rf"Calculate the maximum vertical distance between $f$ and $h$ for "
         rf"${lo} < x < {hi}$, if $h(x) = -2f'(x)$.",
         [
-            rf"h(x) = -2f'(x) = {sympy.latex(v.h)}",
-            rf"d(x) = h(x) - f(x) = {sympy.latex(v.d)}",
-            rf"d'(x) = {sympy.latex(sympy.diff(v.d, _X))} = 0\ \Rightarrow\ "
-            rf"x = {xstar_tex}\in ({lo};\ {hi})",
-            rf"d({xstar_tex}) = {sympy.latex(v.d_max)} \approx "
-            rf"{_numtex(round(float(v.d_max), 2))}",
+            MemoLine(rf"h(x) = -2f'(x) = {sympy.latex(v.h)}", hand=1),
+            MemoLine(rf"d(x) = h(x) - f(x) = {sympy.latex(v.d)}", hand=1),
+            # d' = 0, and the x it gives chosen in the interval
+            MemoLine.of(
+                Ticked(rf"d'(x) = {sympy.latex(sympy.diff(v.d, _X))} = 0", hand=1),
+                Ticked(rf"\ \Rightarrow\ x = {xstar_tex}\in ({lo};\ {hi})", hand=1),
+            ),
+            MemoLine(
+                rf"d({xstar_tex}) = {sympy.latex(v.d_max)} \approx "
+                rf"{_numtex(round(float(v.d_max), 2))}",
+                engine=2,
+            ),
         ],
     )
 
@@ -570,14 +638,22 @@ def _shape(v: _CubicGraphValues) -> str:
     )
 
 
-def _cg_derivative_roots(v: _CubicGraphValues) -> PartText:
+def _cg_derivative_roots(v: _CubicGraphValues, engine: int = 2) -> PartText:
     return PartText(
         r"Write down the $x$-coordinates of the points where $f'(x) = 0$.",
         [
             r"f'(x) = 0 \text{ at the turning points}",
-            rf"x = {v.t1} \text{{ or }} x = {v.t2}",
+            # a tick per root when both are graded
+            _tick_or([rf"x = {v.t1}", rf"x = {v.t2}"], engine=1)
+            if engine == 2
+            else MemoLine(rf"x = {v.t1} \text{{ or }} x = {v.t2}", engine=engine),
         ],
     )
+
+
+def _cg_stationary_x(v: _CubicGraphValues) -> PartText:
+    """``_cg_derivative_roots`` where a paper grades both x-values as one mark."""
+    return _cg_derivative_roots(v, engine=1)
 
 
 def _cg_f_prime_sign(v: _CubicGraphValues) -> PartText:
@@ -587,7 +663,7 @@ def _cg_f_prime_sign(v: _CubicGraphValues) -> PartText:
         [
             rf"{_shape(v)}:\ f'(x) {v.sign_ask} 0 \text{{ where }} f "
             rf"\text{{ is {trend}}}",
-            _ineq(v.f_prime_set),
+            MemoLine(_ineq(v.f_prime_set), engine=1),
         ],
     )
 
@@ -597,7 +673,7 @@ def _cg_inflection(v: _CubicGraphValues) -> PartText:
         r"Write down the $x$-coordinate of the point of inflection of $f$.",
         [
             r"x = \dfrac{x_1 + x_2}{2} \text{ (halfway between the turning points)}",
-            rf"x = \dfrac{{{v.t1} + {_par(v.t2)}}}{{2}} = {v.p}",
+            MemoLine(rf"x = \dfrac{{{v.t1} + {_par(v.t2)}}}{{2}} = {v.p}", engine=1),
         ],
     )
 
@@ -607,10 +683,16 @@ def _cg_concavity(v: _CubicGraphValues) -> PartText:
     return PartText(
         rf"For which values of $x$ is $f$ concave {v.concave_ask}?",
         [
-            r"\text{point of inflection at }"
-            rf" x = \dfrac{{{v.t1} + {_par(v.t2)}}}{{2}} = {v.p}",
-            rf"\text{{concave {v.concave_ask} on the side of the {side}: }} "
-            rf"{_ineq(v.concave_set)}",
+            MemoLine(
+                r"\text{point of inflection at }"
+                rf" x = \dfrac{{{v.t1} + {_par(v.t2)}}}{{2}} = {v.p}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"\text{{concave {v.concave_ask} on the side of the {side}: }} "
+                rf"{_ineq(v.concave_set)}",
+                engine=1,
+            ),
         ],
     )
 
@@ -618,10 +700,13 @@ def _cg_concavity(v: _CubicGraphValues) -> PartText:
 def _cg_k_three_roots(v: _CubicGraphValues) -> PartText:
     lo, hi = sorted((v.y1, v.y2))
     if v.k_form == "equals":
-        eq, lines = "f(x) = k", [rf"{lo} < k < {hi}"]
+        eq, lines = "f(x) = k", [MemoLine(rf"{lo} < k < {hi}", engine=1)]
     else:
         eq = "f(x) + k = 0"
-        lines = [rf"f(x) = -k:\quad {lo} < -k < {hi}", _ineq(v.k_set).replace("x", "k")]
+        lines = [
+            rf"f(x) = -k:\quad {lo} < -k < {hi}",
+            MemoLine(_ineq(v.k_set).replace("x", "k"), engine=1),
+        ]
     return PartText(
         rf"For which values of $k$ will ${eq}$ have three distinct real roots?",
         [
@@ -639,9 +724,12 @@ def _cg_shifted(v: _CubicGraphValues) -> PartText:
     return PartText(
         rf"If $g(x) = f({shift})$, for which values of $x$ is $g$ increasing?",
         [
-            rf"f \text{{ increasing: }} {_ineq(v.increasing_set)}",
-            rf"g \text{{ is }} f \text{{ moved }} {abs(v.h)} \text{{ {way}: }} "
-            rf"{_ineq(v.shifted_set)}",
+            MemoLine(rf"f \text{{ increasing: }} {_ineq(v.increasing_set)}", hand=1),
+            MemoLine(
+                rf"g \text{{ is }} f \text{{ moved }} {abs(v.h)} \text{{ {way}: }} "
+                rf"{_ineq(v.shifted_set)}",
+                engine=1,
+            ),
         ],
     )
 
@@ -654,7 +742,7 @@ def _cg_product_sign(v: _CubicGraphValues) -> PartText:
             rf"f'(x) > 0:\ {_ineq(v.increasing_set)}",
             rf"f''(x) < 0 \text{{ (concave down)}}:\ {_ineq(v.concave_down_set)};\quad "
             rf"f''(x) > 0:\ {_ineq(v.concave_up_set)}",
-            rf"\text{{opposite signs: }} {_ineq(v.product_set)}",
+            MemoLine(rf"\text{{opposite signs: }} {_ineq(v.product_set)}", engine=1),
         ],
     )
 
@@ -667,7 +755,7 @@ CUBIC_GRAPH_PARTS = (
     PartSpec("k_three_roots", _cg_k_three_roots, default_marks=2),
     PartSpec("shifted", _cg_shifted, default_marks=2),
     PartSpec("product_sign", _cg_product_sign, default_marks=3),
-    PartSpec("stationary_x", _cg_derivative_roots, default_marks=1, paper_only=True),
+    PartSpec("stationary_x", _cg_stationary_x, default_marks=1, paper_only=True),
 )
 
 
@@ -746,7 +834,13 @@ def _dr_coefficients(p: dict) -> PartText:
             rf"h(x) = {lead}(x {_signed(-r)})^2(x {_signed(-s)})",
             rf"= {lead}({sympy.latex(sq)})(x {_signed(-s)})",
             rf"= {sympy.latex(p['h_expanded'])}",
-            rf"p = {p['p']},\quad q = {p['q']},\quad r = {p['r']}",
+            MemoLine.of(  # a tick per coefficient
+                Ticked(rf"p = {p['p']}", engine=1),
+                r",\quad ",
+                Ticked(rf"q = {p['q']}", engine=1),
+                r",\quad ",
+                Ticked(rf"r = {p['r']}", engine=1),
+            ),
         ],
     )
 
@@ -754,7 +848,7 @@ def _dr_coefficients(p: dict) -> PartText:
 def _dr_ob(p: dict) -> PartText:
     return PartText(
         r"Write down the length of $OB$.",
-        [rf"B(0;\ {p['r']})", rf"OB = {p['ob']}"],
+        [rf"B(0;\ {p['r']})", MemoLine(rf"OB = {p['ob']}", engine=1)],
     )
 
 
@@ -764,10 +858,10 @@ def _dr_inflection(p: dict) -> PartText:
     return PartText(
         r"Determine the coordinates of the point of inflection of $h$.",
         [
-            rf"h'(x) = {sympy.latex(hp)}",
-            rf"h''(x) = {sympy.latex(hpp)}",
-            rf"{sympy.latex(hpp)} = 0 \;\Rightarrow\; x = {xi}",
-            rf"h({xi}) = {yi}",
+            MemoLine(rf"h'(x) = {sympy.latex(hp)}", hand=1),
+            MemoLine(rf"h''(x) = {sympy.latex(hpp)}", hand=1),
+            MemoLine(rf"{sympy.latex(hpp)} = 0 \;\Rightarrow\; x = {xi}", engine=1),
+            MemoLine(rf"h({xi}) = {yi}", engine=1),
             rf"({xi};\ {yi})",
         ],
     )
@@ -784,14 +878,14 @@ def _dr_tangent(p: dict) -> PartText:
         rf"$\theta$ with the positive $x$-axis, where $\tan\theta = {m}$. "
         "Determine the equation of this tangent.",
         [
-            rf"m = \tan\theta = {m}",
-            rf"{sympy.latex(hp)} = {m}",
+            MemoLine(rf"m = \tan\theta = {m}", hand=1),
+            MemoLine(rf"{sympy.latex(hp)} = {m}", hand=1),
             rf"{sympy.latex(monic)} = 0",
             rf"(x {_signed(-lo)})(x {_signed(-hi)}) = 0",
-            rf"x = {lo} \text{{ or }} x = {hi}",
-            rf"x = {xt}\ \ (x = {xo} \text{{ is not {p['side']}}})",
+            MemoLine(rf"x = {lo} \text{{ or }} x = {hi}", hand=1),
+            MemoLine(rf"x = {xt}\ \ (x = {xo} \text{{ is not {p['side']}}})", engine=1),
             rf"h({xt}) = {yt}",
-            rf"y = {_line_tex(m, yt - m * xt)}",
+            MemoLine(rf"y = {_line_tex(m, yt - m * xt)}", engine=1),
         ],
     )
 
@@ -854,8 +948,8 @@ def _lv_start(p: dict) -> PartText:
     return PartText(
         "How much water is in the dam when measuring starts?",
         [
-            rf"V(0) = {_lead_tex(a)}(0)^2(0 - {q}) + {c}",
-            rf"V(0) = {p['start']} \ \text{{kilolitres}}",
+            MemoLine(rf"V(0) = {_lead_tex(a)}(0)^2(0 - {q}) + {c}", hand=1),
+            MemoLine(rf"V(0) = {p['start']} \ \text{{kilolitres}}", engine=1),
         ],
     )
 
@@ -870,11 +964,15 @@ def _lv_extreme(p: dict) -> PartText:
         f"{p['extreme_word']}?",
         [
             rf"V(t) = {sympy.latex(v)}",
-            rf"V'(t) = {sympy.latex(p['derivative'])} = 0",
+            # V' graded, set to 0 by hand
+            MemoLine.of(
+                Ticked(rf"V'(t) = {sympy.latex(p['derivative'])}", engine=1),
+                Ticked(" = 0", hand=1),
+            ),
             rf"{sympy.latex(sympy.factor(p['derivative']))} = 0",
             rf"t = 0 \ \text{{(the start) or }} t = {te}",
             rf"V({te}) = {ve} {rel} V(0) = V({q}) = {c}",
-            rf"t = {te} \ \text{{days}}",
+            MemoLine(rf"t = {te} \ \text{{days}}", engine=1),
         ],
     )
 
@@ -887,8 +985,11 @@ def _lv_fastest(p: dict) -> PartText:
         "greatest rate?",
         [
             rf"V'(t) = {sympy.latex(p['derivative'])}",
-            rf"V''(t) = {sympy.latex(p['second_derivative'])} = 0",
-            rf"t = {tf} \ \text{{days}} \quad (V' \text{{ has its {shape} there}})",
+            MemoLine(rf"V''(t) = {sympy.latex(p['second_derivative'])} = 0", engine=1),
+            MemoLine(
+                rf"t = {tf} \ \text{{days}} \quad (V' \text{{ has its {shape} there}})",
+                engine=1,
+            ),
         ],
     )
 
@@ -933,12 +1034,14 @@ def _it_turning_points(p: dict) -> PartText:
     return PartText(
         r"Determine the coordinates of the turning points of $f$.",
         [
-            rf"f'(x) = {sympy.latex(p['f1'])} = 0",
+            MemoLine(rf"f'(x) = {sympy.latex(p['f1'])} = 0", hand=1),
             rf"{sympy.latex(monic)} = 0",
             rf"{_it_factors(t1, t2)} = 0",
-            rf"x = {t1} \text{{ or }} x = {t2}",
+            MemoLine(rf"x = {t1} \text{{ or }} x = {t2}", engine=1),
             rf"f({t1}) = {y1},\quad f({t2}) = {y2}",
-            rf"({t1};\ {y1}) \text{{ and }} ({t2};\ {y2})",
+            _tick_or(
+                [rf"({t1};\ {y1})", rf"({t2};\ {y2})"], r" \text{ and } ", engine=1
+            ),
         ],
     )
 
@@ -1024,10 +1127,15 @@ def _it_sketch(p: dict) -> PartText:
         "and of its intercepts with the axes.",
         [
             rf"f(x) = 0:\ {lead}(x {_signed(-r)})^2(x {_signed(-s)}) = 0",
-            rf"x = {r}\ (\text{{double — touches}})\ \text{{or}}\ x = {s}",
-            rf"f(0) = {y0}",
-            tp,
-            rf"a {'>' if p['a'] > 0 else '<'} 0:\ f \text{{ {ends} to the right}}",
+            MemoLine(
+                rf"x = {r}\ (\text{{double — touches}})\ \text{{or}}\ x = {s}", hand=1
+            ),
+            MemoLine(rf"f(0) = {y0}", hand=1),
+            MemoLine(tp, hand=1),
+            MemoLine(
+                rf"a {'>' if p['a'] > 0 else '<'} 0:\ f \text{{ {ends} to the right}}",
+                hand=1,
+            ),
         ],
         memo_svg=render_scene(_it_sketch_scene(p)),
     )
@@ -1041,7 +1149,7 @@ def _it_k_three_roots(p: dict) -> PartText:
         [
             r"\text{three meets when the line } y = k \text{ lies strictly between "
             r"the turning points' } y\text{-values}",
-            rf"{lo} < k < {hi}",
+            MemoLine(rf"{lo} < k < {hi}", engine=2),
         ],
     )
 
@@ -1052,11 +1160,17 @@ def _it_tangent(p: dict) -> PartText:
     return PartText(
         r"Determine the equation of the tangent to $f$ at its point of inflection.",
         [
-            rf"f''(x) = {sympy.latex(f2)} = 0 \;\Rightarrow\; x = {xi}",
-            rf"f({xi}) = {yi}:\quad ({xi};\ {yi})",
-            rf"m = f'({xi}) = {m}",
-            rf"{yi} = {m}({xi}) + c \;\Rightarrow\; c = {yi - m * xi}",
-            rf"y = {_line_tex(m, yi - m * xi)}",
+            # f'' by hand, the x it gives graded
+            MemoLine.of(
+                Ticked(rf"f''(x) = {sympy.latex(f2)} = 0", hand=1),
+                Ticked(rf" \;\Rightarrow\; x = {xi}", engine=1),
+            ),
+            MemoLine(rf"f({xi}) = {yi}:\quad ({xi};\ {yi})", engine=1),
+            MemoLine(rf"m = f'({xi}) = {m}", engine=1),
+            MemoLine(
+                rf"{yi} = {m}({xi}) + c \;\Rightarrow\; c = {yi - m * xi}", hand=1
+            ),
+            MemoLine(rf"y = {_line_tex(m, yi - m * xi)}", engine=1),
         ],
     )
 
@@ -1065,7 +1179,11 @@ def _it_inclination(p: dict) -> PartText:
     return PartText(
         r"Calculate the size of the angle $\theta$ that this tangent makes with the "
         r"positive $x$-axis.",
-        inclination_memo(p["m"]),
+        # tan θ = m by hand, θ graded
+        [
+            MemoLine(line, engine=i, hand=1 - i)
+            for i, line in enumerate(inclination_memo(p["m"]))
+        ],
     )
 
 
@@ -1154,18 +1272,33 @@ def _pr_decreasing(v: _PositiveRootsValues) -> PartText:
         r"For which values of $x$ is $f$ decreasing?",
         [
             rf"{_shape(v)}:\ f \text{{ decreases {where} the turning points}}",
-            _ineq(v.decreasing_set),
+            _decreasing_line(v.decreasing_set),
         ],
     )
+
+
+def _decreasing_line(s: sympy.Set) -> MemoLine:
+    """Where f decreases, two marks: a tick per interval when it is two (outside the
+    turning points), else both on the one interval."""
+    if isinstance(s, sympy.Union):
+        return _tick_or([_ineq(part) for part in s.args], engine=1)
+    return MemoLine(_ineq(s), engine=2)
 
 
 def _pr_concave_up(v: _PositiveRootsValues) -> PartText:
     return PartText(
         r"For which values of $x$ is $f$ concave up?",
         [
-            r"\text{point of inflection halfway between the turning points: }"
-            rf" x = \dfrac{{{v.t1} + {v.t2}}}{{2}} = {v.p}",
-            r"\text{concave up on the side of the minimum: }" + _ineq(v.concave_up_set),
+            MemoLine(
+                r"\text{point of inflection halfway between the turning points: }"
+                rf" x = \dfrac{{{v.t1} + {v.t2}}}{{2}} = {v.p}",
+                engine=1,
+            ),
+            MemoLine(
+                r"\text{concave up on the side of the minimum: }"
+                + _ineq(v.concave_up_set),
+                engine=1,
+            ),
         ],
     )
 
@@ -1189,7 +1322,7 @@ def _pr_k_positive_roots(v: _PositiveRootsValues) -> PartText:
         lines.append(r"\text{the } y\text{-intercept cuts the range short}")
     elif level:
         lines.append(rf"(0;\ {v.d}) \text{{ is level with the {turn}}}")
-    lines.append(_ineq(v.k_set).replace("x", "k"))
+    lines.append(MemoLine(_ineq(v.k_set).replace("x", "k"), engine=2))
     return PartText(
         r"For which values of $k$ will $y = f(x) + k$ have three positive "
         r"$x$-intercepts?",
@@ -1234,9 +1367,13 @@ def _sd_max_speed(p: dict) -> PartText:
     return PartText(
         "What is the greatest speed of the particle?",
         [
-            rf"s''(t) = {sympy.latex(p['rate'])} = 0",
-            rf"t = {tm} \ \text{{s}} \quad (s' \text{{ is a parabola opening down}})",
-            rf"s'({tm}) = {p['max_speed']} \ \text{{m/s}}",
+            MemoLine(rf"s''(t) = {sympy.latex(p['rate'])} = 0", hand=1),
+            MemoLine(
+                rf"t = {tm} \ \text{{s}} \quad "
+                rf"(s' \text{{ is a parabola opening down}})",
+                engine=1,
+            ),
+            MemoLine(rf"s'({tm}) = {p['max_speed']} \ \text{{m/s}}", engine=1),
         ],
     )
 
@@ -1250,14 +1387,14 @@ def _sd_distance(p: dict) -> PartText:
         "How far from $O$ is the particle when it stops?",
         [
             rf"s'(t) = {sympy.latex(speed)} = 0",
-            rf"{sympy.latex(sympy.factor(speed))} = 0",
-            rf"{reject}t = {ts} \ \text{{s}}",
+            MemoLine(rf"{sympy.latex(sympy.factor(speed))} = 0", hand=1),
+            MemoLine(rf"{reject}t = {ts} \ \text{{s}}", engine=1),
             r"s(t) = at^3 + bt^2 + ct \;\Rightarrow\; s'(t) = 3at^2 + 2bt + c",
             rf"3a = {sympy.latex(3 * a)},\quad 2b = {sympy.latex(2 * b)},\quad "
             rf"c = {sympy.latex(c)}",
-            rf"a = {sympy.latex(a)},\quad b = {sympy.latex(b)}",
-            rf"s(t) = {sympy.latex(s)}",
-            rf"s({ts}) = {p['distance']} \ \text{{m}}",
+            MemoLine(rf"a = {sympy.latex(a)},\quad b = {sympy.latex(b)}", hand=1),
+            MemoLine(rf"s(t) = {sympy.latex(s)}", engine=1),
+            MemoLine(rf"s({ts}) = {p['distance']} \ \text{{m}}", engine=1),
         ],
     )
 
@@ -1298,11 +1435,11 @@ def template_cubic_positive_gradient(params: dict, detail: str = "full") -> Prob
     opens = "downwards" if big_a < 0 else "upwards"
     region = "between" if (big_a < 0) == (rel == ">") else "outside"
     steps = [
-        rf"f'(x) = {fp_tex} {rel} 0",
+        MemoLine(rf"f'(x) = {fp_tex} {rel} 0", engine=1),
         *finding,
-        rf"x = {_root_tex(lo)} \text{{ or }} x = {_root_tex(hi)}",
+        MemoLine(rf"x = {_root_tex(lo)} \text{{ or }} x = {_root_tex(hi)}", engine=1),
         rf"f' \text{{ opens {opens}, so }} f'(x) {rel} 0 \text{{ {region} them}}",
-        rf"\therefore\; {_ineq_tex(p['solution_set'])}",
+        MemoLine(rf"\therefore\; {_ineq_tex(p['solution_set'])}", engine=1),
     ]
     return ProblemCard(
         instruction=(
@@ -1389,9 +1526,19 @@ def _poster_margins_show(p: dict) -> PartText:
     return PartText(
         rf"Show that the total area of the page is $A(x) = {_pm_area_tex(p)}$.",
         [
-            rf"x \cdot {side} = {area} \;\Rightarrow\; {side} = \dfrac{{{area}}}{{x}}",
-            rf"A(x) = (x + {2 * h})\left(\dfrac{{{area}}}{{x}} + {2 * v}\right)",
-            rf"= {area} + {2 * v}x + \dfrac{{{2 * h * area}}}{{x}} + {4 * h * v}",
+            MemoLine(
+                rf"x \cdot {side} = {area} \;\Rightarrow\; "
+                rf"{side} = \dfrac{{{area}}}{{x}}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"A(x) = (x + {2 * h})\left(\dfrac{{{area}}}{{x}} + {2 * v}\right)",
+                hand=1,
+            ),
+            MemoLine(
+                rf"= {area} + {2 * v}x + \dfrac{{{2 * h * area}}}{{x}} + {4 * h * v}",
+                hand=1,
+            ),
             rf"= {_pm_area_tex(p)}",
         ],
     )
@@ -1422,10 +1569,12 @@ def _poster_margins_minimise(p: dict) -> PartText:
         "Determine the value of $x$ for which the total area of the page is a "
         "minimum, correct to one decimal place.",
         [
-            rf"A(x) = {k}x^{{-1}} + {2 * v}x + {p['area'] + 4 * h * v}",
-            rf"A'(x) = -{k}x^{{-2}} + {2 * v} = 0",
+            MemoLine(
+                rf"A(x) = {k}x^{{-1}} + {2 * v}x + {p['area'] + 4 * h * v}", hand=1
+            ),
+            MemoLine(rf"A'(x) = -{k}x^{{-2}} + {2 * v} = 0", engine=1),
             rf"{2 * v}x^2 = {k} \;\Rightarrow\; x^2 = {sympy.latex(best**2)}",
-            _pm_best(best),
+            MemoLine(_pm_best(best), engine=1),
         ],
     )
 
@@ -1528,8 +1677,14 @@ def _parabola_inverse_first_principles(p: dict) -> PartText:
             rf"f'(x) = {lim} \dfrac{{f(x+h) - f(x)}}{{h}}",
             rf"f(x+h) = {lead}(x + h)^2 = {fxh}",
             rf"f'(x) = {lim} \dfrac{{{fxh} {minus_f}}}{{h}}",
-            rf"= {lim} \dfrac{{{num}}}{{h}} = {lim} \dfrac{{h({quo})}}{{h}}",
-            rf"= {lim} \left({quo}\right) = {_pi_poly([(2 * a, 'x')])}",
+            MemoLine.of(  # expanded and simplified, then the common factor
+                Ticked(rf"= {lim} \dfrac{{{num}}}{{h}}", engine=2),
+                Ticked(rf" = {lim} \dfrac{{h({quo})}}{{h}}", engine=1),
+            ),
+            MemoLine.of(  # the limit written, then its value
+                Ticked(rf"= {lim} \left({quo}\right)", engine=1),
+                Ticked(rf" = {_pi_poly([(2 * a, 'x')])}", engine=1),
+            ),
         ],
     )
 
@@ -1538,8 +1693,11 @@ def _parabola_inverse_restrict(p: dict) -> PartText:
     return PartText(
         r"How can the domain of $f$ be restricted so that $f^{-1}$ is a function?",
         [
-            r"x \geq 0 \quad \text{or} \quad x \leq 0 "
-            r"\quad \text{(one side of the turning point at } x = 0\text{)}",
+            MemoLine(
+                r"x \geq 0 \quad \text{or} \quad x \leq 0 "
+                r"\quad \text{(one side of the turning point at } x = 0\text{)}",
+                hand=1,
+            ),
         ],
     )
 
@@ -1554,11 +1712,18 @@ def _parabola_inverse_inverse(p: dict) -> PartText:
         rf"Find $f^{{-1}}$ on the branch where $f^{{-1}}(x) {rel} 0$, as "
         r"$y = \ldots$",
         [
-            rf"x = {_pi_poly([(a, 'y^2')])} \quad \text{{(swap }} x \text{{ and }} y)",
+            MemoLine(
+                rf"x = {_pi_poly([(a, 'y^2')])} \quad "
+                r"\text{(swap } x \text{ and } y)",
+                hand=1,
+            ),
             rf"y^2 = {_pi_over(a)}",
-            rf"y = \pm{root}",
-            rf"y = {'-' if le else ''}{root}, \quad {domain} "
-            rf"\quad \text{{(the {which} root)}}",
+            MemoLine(rf"y = \pm{root}", hand=1),
+            MemoLine(
+                rf"y = {'-' if le else ''}{root}, \quad {domain} "
+                rf"\quad \text{{(the {which} root)}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -1585,10 +1750,10 @@ def template_derivative_first_principles_linear(
     lim = r"\lim_{h \to 0}"
     full = [
         rf"f'(x) = {lim} \dfrac{{f(x+h) - f(x)}}{{h}}",
-        rf"f(x+h) = {fxh}",
-        rf"f'(x) = {lim} \dfrac{{{fxh} - ({fx})}}{{h}}",
-        rf"= {lim} \dfrac{{{bh}}}{{h}}",
-        rf"= {lim} ({b}) = {b}",
+        MemoLine(rf"f(x+h) = {fxh}", hand=1),
+        MemoLine(rf"f'(x) = {lim} \dfrac{{{fxh} - ({fx})}}{{h}}", hand=1),
+        MemoLine(rf"= {lim} \dfrac{{{bh}}}{{h}}", engine=1),
+        MemoLine(rf"= {lim} ({b}) = {b}", engine=1),
     ]
     return ProblemCard(
         instruction=r"Determine $f'(x)$ from first principles.",
@@ -1609,9 +1774,9 @@ def template_derivative_split_quotient(
         "0" if e == 0 else rf"{_par(c)}({e})x^{{{e - 1}}}" for c, e in split
     )
     full = [
-        params["split_latex"],
+        _tick_terms("y = ", params["split_latex"].removeprefix("y = "), 2, hand=2),
         rf"\dfrac{{dy}}{{dx}} = {rule}",  # the power rule, a term at a time
-        rf"= {params['derivative_latex']}",
+        _tick_terms("= ", params["derivative_latex"], 2, engine=2),  # a mark a term
     ]
     return ProblemCard(
         instruction=r"Determine $\dfrac{dy}{dx}$.",
@@ -1650,11 +1815,15 @@ def _cy_volume_part(p: dict) -> PartText:
     return PartText(
         f"Show that the volume of the cylinder is $V = {_cy_volume(s)}$.",
         [
-            rf"2x + 2h = {p['perimeter']}, \text{{ so }} h = {s} - x",
-            r"2\pi r = x, \text{ so } r = \dfrac{x}{2\pi}",
+            MemoLine(rf"2x + 2h = {p['perimeter']}, \text{{ so }} h = {s} - x", hand=1),
+            MemoLine(r"2\pi r = x, \text{ so } r = \dfrac{x}{2\pi}", hand=1),
             rf"V = \pi r^{{2}} h = \pi\left(\dfrac{{x}}{{2\pi}}\right)^{{2}}"
             rf"({s} - x)",
-            rf"V = \dfrac{{\pi x^{{2}}}}{{4\pi^{{2}}}}({s} - x) = {_cy_volume(s)}",
+            # the substitution's mark, where the memo ticks it
+            MemoLine(
+                rf"V = \dfrac{{\pi x^{{2}}}}{{4\pi^{{2}}}}({s} - x) = {_cy_volume(s)}",
+                hand=1,
+            ),
         ],
     )
 
@@ -1668,10 +1837,13 @@ def _cy_max_part(p: dict) -> PartText:
     return PartText(
         "Calculate the value of $x$ that gives the cylinder its greatest volume.",
         [
-            rf"V'(x) = \dfrac{{{2 * s}x}}{over} - \dfrac{{3x^{{2}}}}{over}",
-            rf"V'(x) = 0: \quad {2 * s}x - 3x^{{2}} = 0",
+            MemoLine(
+                rf"V'(x) = \dfrac{{{2 * s}x}}{over} - \dfrac{{3x^{{2}}}}{over}",
+                engine=1,
+            ),
+            MemoLine(rf"V'(x) = 0: \quad {2 * s}x - 3x^{{2}} = 0", hand=1),
             rf"x({2 * s} - 3x) = 0",
-            rf"x \neq 0, \text{{ so }} x = {answer}",
+            MemoLine(rf"x \neq 0, \text{{ so }} x = {answer}", engine=1),
         ],
     )
 
@@ -1763,11 +1935,16 @@ def _cp_turning_point(p: dict) -> PartText:
     return PartText(
         r"Determine the coordinates of $E$.",
         [
-            rf"f'(x) = {sympy.latex(fp)} = 0",
+            # f' and f' = 0, a mark each, by hand
+            MemoLine.of(
+                Ticked(rf"f'(x) = {sympy.latex(fp)}", hand=1), Ticked(" = 0", hand=1)
+            ),
             rf"{sympy.latex(sympy.factor(fp))} = 0",
             rf"x = {sympy.latex(p['d_x'])} \text{{ or }} x = {p['e_x']}",
-            rf"E \text{{ is the minimum, to the right: }} x = {p['e_x']}",
-            rf"f({p['e_x']}) = {p['e_y']}",
+            MemoLine(
+                rf"E \text{{ is the minimum, to the right: }} x = {p['e_x']}", engine=1
+            ),
+            MemoLine(rf"f({p['e_x']}) = {p['e_y']}", engine=1),
             rf"E({p['e_x']};\ {p['e_y']})",
         ],
     )
@@ -1778,9 +1955,12 @@ def _cp_concave(p: dict) -> PartText:
     return PartText(
         r"Determine the values of $x$ for which $f$ is concave down.",
         [
-            rf"f''(x) = {sympy.latex(fpp)} < 0",
+            # f'' and f'' < 0, a mark each, by hand
+            MemoLine.of(
+                Ticked(rf"f''(x) = {sympy.latex(fpp)}", hand=1), Ticked(" < 0", hand=1)
+            ),
             rf"6x < {-2 * p['b']}",
-            rf"x < {sympy.latex(p['inflection'])}",
+            MemoLine(rf"x < {sympy.latex(p['inflection'])}", engine=1),
         ],
     )
 
@@ -1795,14 +1975,25 @@ def _cp_product(p: dict) -> PartText:
         [
             rf"f(x) = (x {_signed(-r2)})({sympy.latex(rest)})",
             rf"= (x {_signed(-r1)})(x {_signed(-r2)})(x {_signed(-r3)})",
-            rf"A({r1};\ 0),\quad C({r3};\ 0)",
+            _tick_or([rf"A({r1};\ 0)", rf"C({r3};\ 0)"], r",\quad ", engine=1),
             rf"f(x) > 0:\ {r1} < x < {r2} \text{{ or }} x > {r3};\quad "
             rf"f(x) < 0:\ x < {r1} \text{{ or }} {r2} < x < {r3}",
             rf"f''(x) < 0:\ x < {sympy.latex(inflection)};\quad "
             rf"f''(x) > 0:\ x > {sympy.latex(inflection)}",
-            rf"\text{{opposite signs: }} {{{_cp_ineq(p['product'])}}}",
+            _cp_product_line(p["product"]),
         ],
     )
+
+
+def _cp_product_line(s: sympy.Set) -> MemoLine:
+    """The f·f'' < 0 set, a tick per interval when it is two (else both on the line)."""
+    head = r"\text{opposite signs: } {"
+    if isinstance(s, sympy.Union) and len(s.args) == 2:
+        a, b = (_cp_ineq(part) for part in s.args)
+        return MemoLine.of(
+            head, Ticked(a, engine=1), r" \text{ or } ", Ticked(b, engine=1), "}"
+        )
+    return MemoLine(head + _cp_ineq(s) + "}", engine=2)
 
 
 def _cp_line(p: dict) -> PartText:
@@ -1814,20 +2005,30 @@ def _cp_line(p: dict) -> PartText:
     for x0, t in ((lo, p["t_high"]), (hi, p["t_low"])):
         x_tex, y = sympy.latex(x0), sympy.expand(f.subs(_X, x0))
         rows.append(
-            rf"x = {x_tex}:\ y = {sympy.latex(y)},\quad "
-            rf"t = {sympy.latex(y)} - ({m})\left({x_tex}\right) = {sympy.latex(t)}"
+            MemoLine(
+                rf"x = {x_tex}:\ y = {sympy.latex(y)},\quad "
+                rf"t = {sympy.latex(y)} - ({m})\left({x_tex}\right) = {sympy.latex(t)}",
+                engine=1,
+            )
         )
     return PartText(
         rf"For which values of $t$ will the line $y = {m}x + t$ intersect $f$ at "
         "three distinct points?",
         [
-            rf"\text{{the tangents to }} f \text{{ with gradient }} {{{m}}}:\quad "
-            rf"f'(x) = {m}",
+            MemoLine(
+                rf"\text{{the tangents to }} f \text{{ with gradient }} {{{m}}}:\quad "
+                rf"f'(x) = {m}",
+                hand=1,
+            ),
             rf"{sympy.latex(fp - m)} = 0",
             rf"{sympy.latex(sympy.factor(fp - m))} = 0",
-            rf"x = {sympy.latex(lo)} \text{{ or }} x = {sympy.latex(hi)}",
+            MemoLine(
+                rf"x = {sympy.latex(lo)} \text{{ or }} x = {sympy.latex(hi)}", hand=1
+            ),
             *rows,
-            rf"{sympy.latex(p['t_low'])} < t < {sympy.latex(p['t_high'])}",
+            MemoLine(
+                rf"{sympy.latex(p['t_low'])} < t < {sympy.latex(p['t_high'])}", engine=2
+            ),
         ],
     )
 
