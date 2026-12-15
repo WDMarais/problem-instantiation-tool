@@ -184,3 +184,14 @@ def test_a_cambridge_memo_number_goes_back_to_its_part(browser, cambridge_file):
     where = page.evaluate(WHERE, "[data-probe]")
     assert where["tab"] == "q14" and _under_the_tabs(where)
     page.close()
+
+
+def test_a_cambridge_memo_tab_opens_at_the_lettered_question(browser, cambridge_file):
+    page = browser.new_page(viewport={"width": 1100, "height": 800})
+    page.goto(cambridge_file)
+    page.click('.qnav a[data-target="q14"]')
+    page.click('.qnav a[data-target="memo"]')
+    # 14(a)(i) is question 14's first line
+    where = page.evaluate(WHERE, '[id="m14(a)(i)"]')
+    assert where["tab"] == "memo" and _under_the_tabs(where)
+    page.close()

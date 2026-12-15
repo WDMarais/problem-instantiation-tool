@@ -841,7 +841,7 @@ _TABS_JS = """
   function memoRowOf(head) {
     var rows = document.querySelectorAll('#memo .memo-row[id]');
     for (var i = 0; i < rows.length; i++) {
-      if (rows[i].id.slice(1).split('.')[0] === head) return rows[i];
+      if (rows[i].dataset.q === head) return rows[i];
     }
     return null;
   }
