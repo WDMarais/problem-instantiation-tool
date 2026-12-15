@@ -683,7 +683,10 @@ body.tabbed .qsection.active { display: block; }
 .memo-steps > .ml { display: flex; align-items: baseline; overflow: visible; }
 .ml-body { min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .mt { color: var(--tick); }
-.ml-ticks { flex: none; margin-left: 2mm; color: var(--tick); font-size: 11pt;
+/* the memo's own size and a tight line: the symbol font's taller line box at
+   11pt made every ticked line taller, a page per memo in print */
+.ml-ticks { flex: none; margin-left: 2mm; color: var(--tick); font-size: 10pt;
+            line-height: 1;
             font-family: 'Segoe UI Symbol', 'DejaVu Sans', system-ui, sans-serif;
             letter-spacing: 1px; }
 .memo-steps > .ml.quiet { color: var(--quiet); }
@@ -738,7 +741,13 @@ body.tabbed .qsection.active { display: block; }
     .qsection { margin-bottom: 0; break-before: page; }
     .qsection:first-of-type { break-before: avoid; }
     .slot, .memo-row { break-inside: avoid; }
-    .memo-qtotal { break-before: avoid; }
+    /* print doesn't scroll, and a scrolling flex item's synthesized baseline made
+       each ticked line taller; the total rides up into its last row's bottom
+       space rather than taking a line of its own. Without both, most memos ran
+       a page longer than PRINTED_PAGES (2026-12-15). */
+    .ml-body { overflow: visible; }
+    .memo-qtotal { break-before: avoid; margin-top: -1.6em; padding: 0;
+                   line-height: 1.6; }
     .memo-num.jump { text-decoration: none; }
     .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break { break-before: page; }
