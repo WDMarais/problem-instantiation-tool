@@ -575,6 +575,21 @@ body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
 .qnav select { display: none; font: 11pt 'Segoe UI', system-ui, sans-serif;
                padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px;
                background: var(--sheet); color: var(--ink); }
+/* a long paper (more questions than fit one row of tabs): previous, the dropdown
+   and next, then Memo, at every width */
+.qnav.long.has-select a[data-target^="q"] { display: none; }
+.qnav.long { align-items: center; }
+.qnav.long.has-select select { display: block; order: -2; }
+/* beside the tab-sized buttons, the dropdown is tab-sized too (a phone keeps its
+   larger one) */
+@media screen and (min-width: 561px) {
+    .qnav.long select { font-size: 9.5pt; padding: 3px 6px; }
+}
+.qnav-step { order: -3; font: 9.5pt 'Segoe UI', system-ui, sans-serif;
+             padding: 3px 10px; border: 1px solid var(--rule); border-radius: 4px;
+             background: var(--sheet); color: var(--tab-ink); cursor: pointer; }
+.qnav-step.next { order: -1; }
+.qnav-step:disabled { opacity: .4; cursor: default; }
 body.tabbed .qsection { display: none; }
 body.tabbed .qsection.active { display: block; }
 /* a memo line's number, back to its question (the tabs script makes it a link) */
@@ -654,6 +669,8 @@ body.tabbed .qsection.active { display: block; }
     .memo-row:has(.memo-badge) { padding-right: 20mm; }
     .qnav.has-select a { display: none; }
     .qnav.has-select select { display: block; }
+    /* the bar stays one row: on a phone the dropdown alone switches questions */
+    .qnav-step { display: none; }
     /* left, clear of the site's corner button */
     .q-memo-toggle { margin-left: 0; }
 }
@@ -662,6 +679,7 @@ body.tabbed .qsection.active { display: block; }
    invisible margin. */
 @media screen and (pointer: coarse) {
     .qnav select { min-height: 44px; }
+    .qnav-step { min-height: 44px; min-width: 44px; }
     .qnav a { position: relative; display: inline-flex; align-items: center;
               min-height: 36px; }
     .qnav a::after { content: ""; position: absolute; inset: -5px -2px; }
@@ -776,6 +794,24 @@ _TABS_JS = """
   pick.addEventListener('change', function () { show(pick.value); });
   nav.appendChild(pick);
   nav.classList.add('has-select');
+  // a long paper steps through its questions either side of the dropdown
+  var steps = null;
+  if (nav.classList.contains('long')) {
+    steps = [['prev', '\u2039', 'Previous question', -1],
+             ['next', '\u203a', 'Next question', 1]].map(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qnav-step ' + d[0];
+      b.textContent = d[1];
+      b.setAttribute('aria-label', d[2]);
+      b.addEventListener('click', function () {
+        var i = secs.map(function (s) { return s.id; }).indexOf(current) + d[3];
+        if (i >= 0 && i < secs.length) show(secs[i].id);
+      });
+      nav.appendChild(b);
+      return b;
+    });
+  }
   var current = null;
   // Each question's own memo lines, shown under it on its tab when asked for. The
   // lines are moved there, not copied, so the question and the Memo tab share one
@@ -858,6 +894,11 @@ _TABS_JS = """
     }
     current = id;
     pick.value = id;
+    if (steps) {
+      var pos = secs.map(function (s) { return s.id; }).indexOf(id);
+      steps[0].disabled = pos <= 0;
+      steps[1].disabled = pos >= secs.length - 1;
+    }
     secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
     links.forEach(function (a) {
       var on = a.getAttribute('data-target') === id;
@@ -1147,6 +1188,11 @@ def _html_document(
     )
 
 
+# the most questions a paper shows as a row of tabs; NSC papers have 8 to 12, the
+# 0580 Paper 4 has 24
+QNAV_TABS_MAX = 12
+
+
 def render_paper_html(
     spec: PaperSpec,
     rendered: list[RenderedSlot],
@@ -1168,7 +1214,9 @@ def render_paper_html(
     ]
     if memo:
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
-    nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
+    # past a row's worth of questions the tabs give way to a compact switcher
+    compact = " long" if len(sections) > QNAV_TABS_MAX else ""
+    nav = f'<nav class="qnav{compact}">{"".join(nav_links)}</nav>'
     memo_html = (
         _memo_section_html(
             rendered, seed=seed, page_breaks=spec.memo_page_breaks, anchors=True
