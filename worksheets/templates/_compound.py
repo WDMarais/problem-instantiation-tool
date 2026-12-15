@@ -13,11 +13,14 @@ that grade it.
 
 from __future__ import annotations
 
+import dataclasses
+import functools
 from dataclasses import dataclass
 from typing import Any, Callable
 
 from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import SubPart
+from worksheets.conventions import Conventions
 
 
 class PartTagError(ValueError):
@@ -49,6 +52,17 @@ class PartSpec:
     default_marks: int  # headline marks
     suffix: str | None = None  # printed number; None → its 1-based position
     paper_only: bool = False  # another paper's marking of a part (see SubPart)
+
+
+def bind_conv(parts: tuple[PartSpec, ...], conv: Conventions) -> tuple[PartSpec, ...]:
+    """``parts`` with ``conv`` bound into each renderer, for a compound whose parts
+    print through a syllabus's conventions: every renderer of ``parts`` takes a
+    keyword-only ``conv``. ``compose_parts`` then renders them from the shared
+    values as before."""
+    return tuple(
+        dataclasses.replace(s, render=functools.partial(s.render, conv=conv))
+        for s in parts
+    )
 
 
 def part_auto_marks(parts: tuple[PartSpec, ...], problem: Problem) -> dict[str, int]:

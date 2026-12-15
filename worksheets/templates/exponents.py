@@ -24,6 +24,7 @@ from content.problems.exponential_equation_two_unknowns import (
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._format import (
     _signed,
@@ -44,7 +45,7 @@ def _pn_exp(p: int, off: int) -> str:
 
 @registers(exponent_variable_simplify)
 def template_exponent_variable_simplify(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     b, p, k, m = params["base"], params["p"], params["k"], params["m"]
     a, c, d = params["a"], params["c"], params["d"]
@@ -69,7 +70,7 @@ def template_exponent_variable_simplify(
 
 @registers(exponent_algebraic_simplify)
 def template_exponent_algebraic_simplify(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     ck, k, a, b_c, c_c, t = (
         params["Ck"],
@@ -99,7 +100,9 @@ def template_exponent_algebraic_simplify(
 
 @registers(exponential_equation)
 @registers(exponential_equation_split)
-def template_exponential_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_equation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     k = params["base"]
     b, c = params["b_coef"], params["c_coef"]
     cands = sorted(params["candidate_u"])
@@ -125,7 +128,7 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
         )
     if rejected:
         rej = r",\ ".join(str(u) for u in rejected)
-        steps.append(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)")
+        steps.append(rf"{rej} {conv.le} 0 \Rightarrow \text{{reject }}({k}^x > 0)")
     for u in valid:
         m, v = 0, 1
         while v < u:
@@ -140,7 +143,9 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
 
 
 @registers(exponential_common_base)
-def template_exponential_common_base(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_common_base(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a = params["base"]
     k, n = params["k"], params["n"]
     coeff, power, total = params["coeff"], params["power"], params["total"]
@@ -162,7 +167,7 @@ def template_exponential_common_base(params: dict, detail: str = "full") -> Prob
 
 @registers(exponent_simplify_constant)
 def template_exponent_simplify_constant(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     a, m, k = params["a"], params["m"], params["k"]
     ans = params["answer"]
@@ -186,7 +191,7 @@ def template_exponent_simplify_constant(
 
 @registers(exponential_equation_two_unknowns)
 def template_exponential_equation_two_unknowns(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """2023 Nov P1 1.3: p^(m+a) ± p^(m+b) = q^(n+c) ± q^(n+d) for integers m and n;
     find m + n. The memo factors each side, writes each bracket as a power of the
@@ -247,7 +252,7 @@ def _tu_side(p: dict, v: str) -> dict:
 
 @registers(exponential_equation_lead)
 def template_exponential_equation_lead(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """TODO: the card for 2025 November P1 1.1.4."""
     """Substitute, factorise the non-monic trinomial, reject u ≤ 0, then each kept
@@ -269,7 +274,7 @@ def template_exponential_equation_lead(
     rejected = sorted(params["rejected_u"])
     if rejected:
         rej = r",\ ".join(_tex_rational(u) for u in rejected)
-        steps.append(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)")
+        steps.append(rf"{rej} {conv.le} 0 \Rightarrow \text{{reject }}({k}^x > 0)")
     for u in sorted(params["valid_u"]):
         x = sympy.log(u, k)
         x = int(sympy.nsimplify(x))

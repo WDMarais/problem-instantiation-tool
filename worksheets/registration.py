@@ -12,9 +12,15 @@ edit there. One template can serve several problems (stack the decorator, or cal
 
 from __future__ import annotations
 
+import inspect
 from typing import Callable
 
 from worksheets.cards import WorksheetEntry
+
+
+class TemplateSignatureError(TypeError):
+    """A template cannot take ``conv``, the display conventions a paper of another
+    syllabus passes it (worksheets/conventions.py)."""
 
 
 class DuplicateRegistrationError(ValueError):
@@ -25,6 +31,15 @@ _ENTRIES: dict[str, WorksheetEntry] = {}
 
 
 def register(problem, template: Callable, *, sequence_fn: Callable | None = None):
+    params = inspect.signature(template).parameters
+    if (
+        "conv" not in params
+        or params["conv"].kind is not inspect.Parameter.KEYWORD_ONLY
+    ):
+        raise TemplateSignatureError(
+            f"{problem.id}: its template must take a keyword-only `conv` "
+            "(conv: Conventions = NSC) and print numbers through it"
+        )
     if problem.id in _ENTRIES:
         raise DuplicateRegistrationError(f"{problem.id} is registered twice")
     _ENTRIES[problem.id] = WorksheetEntry(

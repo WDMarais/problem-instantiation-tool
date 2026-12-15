@@ -51,8 +51,8 @@ from content.steps.zero_product import factor
 from worksheets.cards import (
     ProblemCard,
 )
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._format import _numtex
 
 
 def _poly_latex(b: int, c: int, a: int = 1) -> str:
@@ -81,7 +81,9 @@ def _factor_eq(r: int) -> str:
 
 
 @registers(monic_factorise_problem)
-def template_monic_factorise(params: dict, detail: str = "full") -> ProblemCard:
+def template_monic_factorise(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     b, c = params["b"], params["c"]
     r1, r2 = sorted([params["root1"], params["root2"]])
     factor_sum = r1 + r2  # = -b
@@ -133,7 +135,9 @@ def template_monic_factorise(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(zero_product_atomic, sequence_fn=atomic_shuffled_n)
-def template_zero_product_atomic(params: dict, **_) -> ProblemCard:
+def template_zero_product_atomic(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     eq = params["equation_latex"]
     root = params["root_latex"]
     return ProblemCard(
@@ -144,7 +148,9 @@ def template_zero_product_atomic(params: dict, **_) -> ProblemCard:
 
 
 @registers(zero_product_standard)
-def template_zero_product_standard(params: dict, **_) -> ProblemCard:
+def template_zero_product_standard(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     m, n = params["m_latex"], params["n_latex"]
     zero_step = (
         rf"x - {m} = 0 \;\Rightarrow\; x = {m}"
@@ -162,7 +168,9 @@ def template_zero_product_standard(params: dict, **_) -> ProblemCard:
 
 
 @registers(zero_product_extension)
-def template_zero_product_extension(params: dict, **_) -> ProblemCard:
+def template_zero_product_extension(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     p, q = params["p"], params["q"]
     p_sign = "+" if p > 0 else "-"
     p_abs = abs(p)
@@ -181,7 +189,9 @@ def template_zero_product_extension(params: dict, **_) -> ProblemCard:
 
 
 @registers(factorise_constraints)
-def template_factorise_constraints(params: dict, **_) -> ProblemCard:
+def template_factorise_constraints(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     b, c = params["b"], params["c"]
     mn = int(params["answer_mn"])
     m_plus_n = int(params["answer_m_plus_n"])
@@ -196,7 +206,9 @@ def template_factorise_constraints(params: dict, **_) -> ProblemCard:
 
 
 @registers(factorise_sign_case)
-def template_factorise_sign_case(params: dict, **_) -> ProblemCard:
+def template_factorise_sign_case(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     mn, s = params["mn"], params["m_plus_n"]
     case = params["sign_case"]
     if case == "both_positive":
@@ -222,7 +234,9 @@ def template_factorise_sign_case(params: dict, **_) -> ProblemCard:
 
 
 @registers(factorise_enumerate)
-def template_factorise_enumerate(params: dict, **_) -> ProblemCard:
+def template_factorise_enumerate(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     mn, s = params["mn"], params["m_plus_n"]
     sign_label = params["sign_label"]
     r1, r2 = sorted([int(params["root1"]), int(params["root2"])])
@@ -288,7 +302,9 @@ def _lead(a: int) -> str:
 
 
 @registers(linear_add_pos_problem)
-def template_linear_add_pos(params: dict, detail: str = "full") -> ProblemCard:
+def template_linear_add_pos(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a, b, ans = params["a"], params["b"], params["answer"]
     steps = [rf"x = {b} - {a}", rf"x = {ans}"]
     return ProblemCard(
@@ -299,7 +315,9 @@ def template_linear_add_pos(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(linear_expand)
-def template_linear_expand(params: dict, detail: str = "full") -> ProblemCard:
+def template_linear_expand(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a, b, c, d, e = (params[k] for k in ("a", "b", "c", "d", "e"))
     ans = params["answer"]
     lhs_const = a + b * d  # a + bd  (constant after distributing -b·(cx - d))
@@ -322,7 +340,9 @@ def template_linear_expand(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(linear_literal)
-def template_linear_literal(params: dict, detail: str = "full") -> ProblemCard:
+def template_linear_literal(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a, b, c, ans = params["a"], params["b"], params["c"], params["answer"]
     full = [
         rf"{_term(a, 'x')} - {_term(c, 'x')} = {b}q",
@@ -338,7 +358,9 @@ def template_linear_literal(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(linear_rational)
-def template_linear_rational(params: dict, detail: str = "full") -> ProblemCard:
+def template_linear_rational(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     A, B, p, q = params["A"], params["B"], params["p"], params["q"]
     num_coeff, num_const = params["rhs_quad_coeff"], params["rhs_const"]
     ans = params["answer"]
@@ -367,7 +389,7 @@ def template_linear_rational(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(linear_double_inequality)
 def template_linear_double_inequality(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     a, b, p, q = params["a"], params["b"], params["p"], params["q"]
     lo, hi = params["answer_lower"], params["answer_upper"]
@@ -392,7 +414,9 @@ def template_linear_double_inequality(
 
 
 @registers(simultaneous_2x2)
-def template_simultaneous_2x2(params: dict, detail: str = "full") -> ProblemCard:
+def template_simultaneous_2x2(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a, b, c = params["a"], params["b"], params["c"]
     d, e, f = params["d"], params["e"], params["f"]
     x_ans, y_ans = params["answer_x"], params["answer_y"]
@@ -430,7 +454,9 @@ def template_simultaneous_2x2(params: dict, detail: str = "full") -> ProblemCard
 
 
 @registers(quadratic_factor_problem)
-def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard:
+def template_quadratic_factor(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Expanded quadratic → factorise → read the roots off the zero-product rule.
 
     The question prints ``ax² + bx + c = 0``, not the factored form. Printing it
@@ -475,7 +501,11 @@ def template_quadratic_factor(params: dict, detail: str = "full") -> ProblemCard
 @registers(quadratic_inequality)
 @registers(quadratic_inequality_rational)
 def template_quadratic_inequality(
-    params: dict, detail: str = "full", display: str = "standard"
+    params: dict,
+    detail: str = "full",
+    display: str = "standard",
+    *,
+    conv: Conventions = NSC,
 ) -> ProblemCard:
     """``display="rearrange"`` prints the inequality with terms on the right.
 
@@ -523,7 +553,9 @@ _NATURE_PHRASE = {
 
 
 @registers(discriminant_nature)
-def template_discriminant_nature(params: dict, detail: str = "full") -> ProblemCard:
+def template_discriminant_nature(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a, b, c = params["a"], params["b"], params["c"]
     disc = params["discriminant"]
     full = [
@@ -539,7 +571,11 @@ def template_discriminant_nature(params: dict, detail: str = "full") -> ProblemC
 
 @registers(surd_equation)
 def template_surd_equation(
-    params: dict, detail: str = "full", display: str = "standard"
+    params: dict,
+    detail: str = "full",
+    display: str = "standard",
+    *,
+    conv: Conventions = NSC,
 ) -> ProblemCard:
     """``display="rearrange"`` prints the radical not isolated.
 
@@ -560,7 +596,7 @@ def template_surd_equation(
         rf"\text{{square both sides: }} {_term(a, 'x')} {_add_const(b)} = {rhs_sq}",
         rf"x^2 {_add_term(sq_x, 'x')} {_add_const(sq_c)} = 0",
         rf"\text{{candidate roots: }} {cand_str}",
-        rf"\text{{keep only where }} {rhs} \ge 0",
+        rf"\text{{keep only where }} {rhs} {conv.ge} 0",
         rf"\therefore {valid_str}",
     ]
     if display == "rearrange":
@@ -577,7 +613,9 @@ def template_surd_equation(
 
 
 @registers(nonlinear_simultaneous)
-def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> ProblemCard:
+def template_nonlinear_simultaneous(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m, k, p, q = params["m"], params["k"], params["p"], params["q"]
     (x1, y1), (x2, y2) = sorted(params["solution_pairs"])
     display = (
@@ -600,7 +638,7 @@ def template_nonlinear_simultaneous(params: dict, detail: str = "full") -> Probl
 
 @registers(nonlinear_simultaneous_conic)
 def template_nonlinear_simultaneous_conic(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Neither equation is ``y = …``, so the memo isolates a variable from the
     line and substitutes — the hand-marked 5th mark is that line."""
@@ -627,7 +665,11 @@ def template_nonlinear_simultaneous_conic(
 
 @registers(quadratic_formula)
 def template_quadratic_formula(
-    params: dict, detail: str = "full", display: str = "standard"
+    params: dict,
+    detail: str = "full",
+    display: str = "standard",
+    *,
+    conv: Conventions = NSC,
 ) -> ProblemCard:
     """``display="rearrange"`` prints the equation with terms on the right.
 
@@ -645,7 +687,8 @@ def template_quadratic_formula(
         r"x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}"
         rf" = \dfrac{{{-b} \pm \sqrt{{{disc}}}}}{{{two_a}}}",
         # 2. the two roots, correct to two decimal places
-        rf"x = {_numtex(f'{rs:.2f}')} \text{{ or }} x = {_numtex(f'{rl:.2f}')}",
+        rf"x = {conv.num_tex(f'{rs:.2f}')} \text{{ or }} "
+        rf"x = {conv.num_tex(f'{rl:.2f}')}",
     ]
     if display == "rearrange":
         steps.insert(
@@ -696,7 +739,7 @@ def _chain(
 
 @registers(surd_identity_coefficients)
 def template_surd_identity_coefficients(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     p = params
     b, k, u, s = p["b"], p["k"], p["u"], p["s"]
@@ -764,7 +807,9 @@ def _reciprocals(p: int, q: int, x: str = "x", y: str = "y") -> str:
 
 
 @registers(reciprocal_simultaneous)
-def template_reciprocal_simultaneous(params: dict, detail: str = "full") -> ProblemCard:
+def template_reciprocal_simultaneous(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """A line and p/x + q/y = k (2023 Nov P1 1.2): isolate the letter with
     coefficient 1, substitute, multiply by xy, factorise, then each root's partner
     (see ``content/problems/reciprocal_simultaneous.py``)."""
@@ -818,7 +863,9 @@ def template_reciprocal_simultaneous(params: dict, detail: str = "full") -> Prob
 
 
 @registers(factorised_roots)
-def template_factorised_roots(params: dict, detail: str = "full") -> ProblemCard:
+def template_factorised_roots(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """k·(x − m)(x − n) = 0, already factorised (2024 Nov P1 1.1.1): each factor
     set to 0 (k cannot be), then the roots (see
     ``content/problems/factorised_roots.py``)."""
@@ -860,7 +907,9 @@ def template_factorised_roots(params: dict, detail: str = "full") -> ProblemCard
 
 
 @registers(telescoping_product)
-def template_telescoping_product(params: dict, detail: str = "full") -> ProblemCard:
+def template_telescoping_product(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """(1 + d/s)(1 + d/(s + d))···(1 + d/N) and the N that make it an integer
     (2024 Nov P1 1.3): each factor as (j + d)/j, the cancelling to (N + d)/s, then
     s dividing N + d with N on the list s, s + d, … (see
@@ -890,13 +939,13 @@ def template_telescoping_product(params: dict, detail: str = "full") -> ProblemC
         )
     else:
         odd = (
-            rf"\text{{ (}}{big}\text{{ odd, }} {big} \ge 3\text{{)}}"
+            rf"\text{{ (}}{big}\text{{ odd, }} {big} {conv.ge} 3\text{{)}}"
             if (s, d) == (2, 1)
             else ""
         )
         last = (
             rf"{big} \in \{{{listed(params['members'])}\}}{odd}\text{{: }} "
-            rf"{big} = {params['first']} + {params['period']}j,\ j \ge 0"
+            rf"{big} = {params['first']} + {params['period']}j,\ j {conv.ge} 0"
         )
     steps = [
         rf"= {frac(s + d, s)} \times {frac(s + 2 * d, s + d)} \times "
@@ -909,8 +958,8 @@ def template_telescoping_product(params: dict, detail: str = "full") -> ProblemC
         instruction=(
             rf"Consider the product below. Its factors run from ${plus(s)}$ to "
             rf"${plus(big)}$, the denominators going up by {d} each time, with "
-            rf"${big} \ge {s}$. Determine all the values of ${big}$ for which the "
-            "product is an integer."
+            rf"${big} {conv.ge} {s}$. Determine all the values of ${big}$ for "
+            "which the product is an integer."
         ),
         display_math=(rf"{plus(s)}{plus(s + d)}{plus(s + 2 * d)} \cdots {plus(big)}"),
         worked_steps=steps if detail == "full" else steps[-1:],
@@ -919,7 +968,7 @@ def template_telescoping_product(params: dict, detail: str = "full") -> ProblemC
 
 @registers(nonlinear_simultaneous_words)
 def template_nonlinear_simultaneous_words(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Each sentence to an equation, substitute, collect, solve for y, then x
     from the line (2025 November P1 1.2)."""
@@ -954,7 +1003,9 @@ def _nr_frac(q: sympy.Rational) -> str:
 
 
 @registers(nested_radical_equation)
-def template_nested_radical_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_nested_radical_equation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """√(a√(1/x) + q) = 1/√x: square, isolate, square again, reject (see
     ``content/problems/nested_radical_equation.py``)."""
     p = params
