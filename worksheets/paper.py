@@ -4497,18 +4497,13 @@ _C0580_P4 = PaperSpec(
     disclaimer=_C0580_DISCLAIMER,
     curriculum="cambridge",
     slots=(
+        # 1 — integers_in_double_inequality, built for it (2026-12-14): one strict
+        # end and one inclusive, the list graded whole for both marks.
         PaperSlot(
             "1",
             2,
             "integers satisfying a double inequality",
-            static=StaticContent(
-                instruction="List the integers $n$ that satisfy the inequality.",
-                display_math=r"-3 < n \leqslant 2",
-                memo_steps=(
-                    r"-3 \text{ is excluded } (<),\ 2 \text{ is included } (\leqslant)",
-                    r"n = -2,\ -1,\ 0,\ 1,\ 2",
-                ),
-            ),
+            problem_id="integers_in_double_inequality",
         ),
         # STAND-IN: the source prints one side for the student to build on; ours has
         # the student draw it first.
