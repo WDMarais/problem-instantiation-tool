@@ -1043,13 +1043,13 @@ def template_integers_in_double_inequality(
     """List the integers n with lo < n <= hi (or lo <= n < hi): which end includes
     its bound, then the list (Cambridge 0580 2025 Specimen P4 1)."""
     lo, hi = params["lo"], params["hi"]
-    lo_sign = "<" if params["lo_strict"] else r"\leqslant"
-    hi_sign = "<" if params["hi_strict"] else r"\leqslant"
+    lo_sign = "<" if params["lo_strict"] else conv.le
+    hi_sign = "<" if params["hi_strict"] else conv.le
 
     def _end(bound: int, strict: bool) -> str:
         if strict:
             return rf"{bound} \text{{ is excluded }} (<)"
-        return rf"{bound} \text{{ is included }} (\leqslant)"
+        return rf"{bound} \text{{ is included }} ({conv.le})"
 
     listed = sorted(int(n) for n in params["answer"])
     full = [
