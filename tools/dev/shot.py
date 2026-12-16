@@ -55,7 +55,11 @@ def _url(u: str) -> str:
 
 
 def _open_tab(page, tab: str) -> None:
-    page.click(f'.qnav a[data-target="{tab}"]')
+    # a long paper's questions are switched by the dropdown, its tabs hidden
+    if tab != "memo" and page.locator(".qnav.long").count():
+        page.select_option(".qnav select", tab)
+    else:
+        page.click(f'.qnav a[data-target="{tab}"]')
     page.wait_for_timeout(300)
 
 
