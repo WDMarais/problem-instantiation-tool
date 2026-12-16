@@ -61,11 +61,15 @@ from render.cartesian import CartesianScene, Label, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
 from render.geometry import GeometryFigure, Point, Segment, render_figure
 from worksheets.cards import MemoLine, ProblemCard, Ticked
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._compound import PartSpec, PartText, compose_parts
+from worksheets.templates._compound import (
+    PartSpec,
+    PartText,
+    bind_conv,
+    compose_parts,
+)
 from worksheets.templates._format import (
-    _ineq,
-    _numtex,
     _par,
     _signed,
 )
@@ -108,7 +112,7 @@ def _tick_or(
 
 @registers(derivative_first_principles)
 def template_derivative_first_principles(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     a, b, c = params["a"], params["b"], params["c"]
     quo = sympy.latex(params["quotient"])
@@ -132,7 +136,9 @@ def template_derivative_first_principles(
 
 
 @registers(derivative_rules)
-def template_derivative_rules(params: dict, detail: str = "full") -> ProblemCard:
+def template_derivative_rules(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a_plain, n_plain = params["a_plain"], params["n_plain"]
     a_surd = params["a_surd"]
     a_recip, n_recip = params["a_recip"], params["n_recip"]
@@ -158,7 +164,7 @@ def template_derivative_rules(params: dict, detail: str = "full") -> ProblemCard
 
 @registers(derivative_rules_rational_power)
 def template_derivative_rules_rational_power(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     der = params["derivative_latex"]
     if detail == "full":
@@ -182,7 +188,9 @@ def template_derivative_rules_rational_power(
 
 
 @registers(derivative_polynomial)
-def template_derivative_polynomial(params: dict, detail: str = "full") -> ProblemCard:
+def template_derivative_polynomial(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     der = params["derivative_latex"]
     full = [_tick_terms("f'(x) = ", der, 2, engine=2)]  # a tick a term, if two
     return ProblemCard(
@@ -193,7 +201,9 @@ def template_derivative_polynomial(params: dict, detail: str = "full") -> Proble
 
 
 @registers(derivative_surd_product)
-def template_derivative_surd_product(params: dict, detail: str = "full") -> ProblemCard:
+def template_derivative_surd_product(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     full = [
         rf"g(x) = {params['expanded_latex']}",
         MemoLine(rf"g'(x) = {params['derivative_latex']}", engine=4),
@@ -210,7 +220,7 @@ def template_derivative_surd_product(params: dict, detail: str = "full") -> Prob
 
 @registers(common_tangent_parabolas)
 def template_common_tangent_parabolas(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     x_t, m, y_t = params["x_t"], params["m"], params["y_t"]
     c0, a, b = params["c0"], params["a"], params["b"]
@@ -239,7 +249,9 @@ def template_common_tangent_parabolas(
 
 
 @registers(tangent_line)
-def template_tangent_line(params: dict, detail: str = "full") -> ProblemCard:
+def template_tangent_line(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     res = tangent_model(params).results()
     x0, y0, grad = params["x0"], res["y0"], res["gradient"]
     fprime = sympy.latex(res["f1"])
@@ -261,7 +273,9 @@ def template_tangent_line(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(cubic_stationary_points)
-def template_cubic_stationary_points(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubic_stationary_points(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     res = stationary_model(params).results()
     der = sympy.latex(res["f1"])
     fpp = sympy.latex(res["f2"])
@@ -293,7 +307,9 @@ def template_cubic_stationary_points(params: dict, detail: str = "full") -> Prob
 
 
 @registers(optimisation_solve)
-def template_optimisation_solve(params: dict, detail: str = "full") -> ProblemCard:
+def template_optimisation_solve(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     xo, vo = params["optimal_x"], params["optimal_value"]
     full = [
         rf"Q'(x) = {params['derivative_latex']}",
@@ -311,7 +327,9 @@ def template_optimisation_solve(params: dict, detail: str = "full") -> ProblemCa
 
 
 @registers(motion_calculus)
-def template_motion_calculus(params: dict, detail: str = "full") -> ProblemCard:
+def template_motion_calculus(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     res = motion_model(params).results()
     t_max, vmax = res["t_max"], res["max_velocity"]
     full = [
@@ -331,7 +349,9 @@ def template_motion_calculus(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(concavity_inflection)
-def template_concavity_inflection(params: dict, detail: str = "full") -> ProblemCard:
+def template_concavity_inflection(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     res = concavity_model(params).results()
     xi, yi = res["inflection_x"], res["inflection_y"]
     fpp = sympy.latex(res["f2"])
@@ -354,7 +374,9 @@ def template_concavity_inflection(params: dict, detail: str = "full") -> Problem
 
 
 @registers(cubic_shared_analysis)
-def template_cubic_shared_analysis(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubic_shared_analysis(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q9 cubic. The stem states the cubic
     in expanded and factored ``(x − p)(x − k)²`` form with ``k`` unknown; no diagram
     (9.4 asks the student to draw it). Five sub-parts: find k (9.1), the turning
@@ -372,7 +394,9 @@ def template_cubic_shared_analysis(params: dict, detail: str = "full") -> Proble
             r"\end{aligned}"
         ),
         worked_steps=[],
-        subparts=compose_parts(CUBIC_PARTS, cubic_shared_analysis, v, detail),
+        subparts=compose_parts(
+            bind_conv(CUBIC_PARTS, conv), cubic_shared_analysis, v, detail
+        ),
     )
 
 
@@ -425,7 +449,7 @@ def _cubic_values(params: dict) -> _CubicValues:
     )
 
 
-def _cubic_k(v: _CubicValues) -> PartText:
+def _cubic_k(v: _CubicValues, *, conv: Conventions) -> PartText:
     b2 = int(v.f_expanded.coeff(_X, 2))  # x²-coefficient = −(p + 2k)
     return PartText(
         rf"Show that $k = {v.k}$.",
@@ -436,7 +460,7 @@ def _cubic_k(v: _CubicValues) -> PartText:
     )
 
 
-def _cubic_turning_points(v: _CubicValues) -> PartText:
+def _cubic_turning_points(v: _CubicValues, *, conv: Conventions) -> PartText:
     k, x2, y2 = v.k, v.x2, v.y2
     # a root at 0 factors out as a bare x, written first: 3x(x - 2), not 3(x + 0)(x - 2)
     factors = "".join(
@@ -458,7 +482,7 @@ def _cubic_turning_points(v: _CubicValues) -> PartText:
     )
 
 
-def _cubic_concavity(v: _CubicValues) -> PartText:
+def _cubic_concavity(v: _CubicValues, *, conv: Conventions) -> PartText:
     conc_words = v.concavity_q.replace("_", " ")
     conc_sign = "<" if v.f_double_q < 0 else ">"
     return PartText(
@@ -474,7 +498,7 @@ def _cubic_concavity(v: _CubicValues) -> PartText:
     )
 
 
-def _cubic_sketch(v: _CubicValues) -> PartText:
+def _cubic_sketch(v: _CubicValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
         [
@@ -494,7 +518,7 @@ def _cubic_sketch(v: _CubicValues) -> PartText:
     )
 
 
-def _cubic_max_distance(v: _CubicValues) -> PartText:
+def _cubic_max_distance(v: _CubicValues, *, conv: Conventions) -> PartText:
     lo, hi = v.lo, v.hi
     xstar_tex = sympy.latex(v.x_star)
     return PartText(
@@ -510,7 +534,7 @@ def _cubic_max_distance(v: _CubicValues) -> PartText:
             ),
             MemoLine(
                 rf"d({xstar_tex}) = {sympy.latex(v.d_max)} \approx "
-                rf"{_numtex(round(float(v.d_max), 2))}",
+                rf"{conv.num_tex(round(float(v.d_max), 2))}",
                 engine=2,
             ),
         ],
@@ -611,7 +635,9 @@ def _cubic_graph_scene(v: _CubicGraphValues) -> CartesianScene:
 
 
 @registers(cubic_graph_analysis)
-def template_cubic_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubic_graph_analysis(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for a cubic read off its graph: the drawn f
     with its turning points, and parts on f′ and f″ (see
     ``content/problems/cubic_graph_analysis.py``). Papers pick the parts they ask."""
@@ -624,7 +650,9 @@ def template_cubic_graph_analysis(params: dict, detail: str = "full") -> Problem
         display_math="",
         worked_steps=[],
         graph_svg=render_scene(_cubic_graph_scene(v)),
-        subparts=compose_parts(CUBIC_GRAPH_PARTS, cubic_graph_analysis, v, detail),
+        subparts=compose_parts(
+            bind_conv(CUBIC_GRAPH_PARTS, conv), cubic_graph_analysis, v, detail
+        ),
     )
 
 
@@ -638,7 +666,9 @@ def _shape(v: _CubicGraphValues) -> str:
     )
 
 
-def _cg_derivative_roots(v: _CubicGraphValues, engine: int = 2) -> PartText:
+def _cg_derivative_roots(
+    v: _CubicGraphValues, engine: int = 2, *, conv: Conventions
+) -> PartText:
     return PartText(
         r"Write down the $x$-coordinates of the points where $f'(x) = 0$.",
         [
@@ -651,24 +681,24 @@ def _cg_derivative_roots(v: _CubicGraphValues, engine: int = 2) -> PartText:
     )
 
 
-def _cg_stationary_x(v: _CubicGraphValues) -> PartText:
+def _cg_stationary_x(v: _CubicGraphValues, *, conv: Conventions) -> PartText:
     """``_cg_derivative_roots`` where a paper grades both x-values as one mark."""
-    return _cg_derivative_roots(v, engine=1)
+    return _cg_derivative_roots(v, engine=1, conv=conv)
 
 
-def _cg_f_prime_sign(v: _CubicGraphValues) -> PartText:
+def _cg_f_prime_sign(v: _CubicGraphValues, *, conv: Conventions) -> PartText:
     trend = "decreasing" if v.sign_ask == "<" else "increasing"
     return PartText(
         rf"Determine the values of $x$ for which $f'(x) {v.sign_ask} 0$.",
         [
             rf"{_shape(v)}:\ f'(x) {v.sign_ask} 0 \text{{ where }} f "
             rf"\text{{ is {trend}}}",
-            MemoLine(_ineq(v.f_prime_set), engine=1),
+            MemoLine(conv.ineq(v.f_prime_set), engine=1),
         ],
     )
 
 
-def _cg_inflection(v: _CubicGraphValues) -> PartText:
+def _cg_inflection(v: _CubicGraphValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"Write down the $x$-coordinate of the point of inflection of $f$.",
         [
@@ -678,7 +708,7 @@ def _cg_inflection(v: _CubicGraphValues) -> PartText:
     )
 
 
-def _cg_concavity(v: _CubicGraphValues) -> PartText:
+def _cg_concavity(v: _CubicGraphValues, *, conv: Conventions) -> PartText:
     side = "minimum" if (v.concave_ask == "up") else "maximum"
     return PartText(
         rf"For which values of $x$ is $f$ concave {v.concave_ask}?",
@@ -690,14 +720,14 @@ def _cg_concavity(v: _CubicGraphValues) -> PartText:
             ),
             MemoLine(
                 rf"\text{{concave {v.concave_ask} on the side of the {side}: }} "
-                rf"{_ineq(v.concave_set)}",
+                rf"{conv.ineq(v.concave_set)}",
                 engine=1,
             ),
         ],
     )
 
 
-def _cg_k_three_roots(v: _CubicGraphValues) -> PartText:
+def _cg_k_three_roots(v: _CubicGraphValues, *, conv: Conventions) -> PartText:
     lo, hi = sorted((v.y1, v.y2))
     if v.k_form == "equals":
         eq, lines = "f(x) = k", [MemoLine(rf"{lo} < k < {hi}", engine=1)]
@@ -705,7 +735,7 @@ def _cg_k_three_roots(v: _CubicGraphValues) -> PartText:
         eq = "f(x) + k = 0"
         lines = [
             rf"f(x) = -k:\quad {lo} < -k < {hi}",
-            MemoLine(_ineq(v.k_set).replace("x", "k"), engine=1),
+            MemoLine(conv.ineq(v.k_set).replace("x", "k"), engine=1),
         ]
     return PartText(
         rf"For which values of $k$ will ${eq}$ have three distinct real roots?",
@@ -718,31 +748,36 @@ def _cg_k_three_roots(v: _CubicGraphValues) -> PartText:
     )
 
 
-def _cg_shifted(v: _CubicGraphValues) -> PartText:
+def _cg_shifted(v: _CubicGraphValues, *, conv: Conventions) -> PartText:
     shift = f"x - {v.h}" if v.h > 0 else f"x + {-v.h}"
     way = "right" if v.h > 0 else "left"
     return PartText(
         rf"If $g(x) = f({shift})$, for which values of $x$ is $g$ increasing?",
         [
-            MemoLine(rf"f \text{{ increasing: }} {_ineq(v.increasing_set)}", hand=1),
+            MemoLine(
+                rf"f \text{{ increasing: }} {conv.ineq(v.increasing_set)}", hand=1
+            ),
             MemoLine(
                 rf"g \text{{ is }} f \text{{ moved }} {abs(v.h)} \text{{ {way}: }} "
-                rf"{_ineq(v.shifted_set)}",
+                rf"{conv.ineq(v.shifted_set)}",
                 engine=1,
             ),
         ],
     )
 
 
-def _cg_product_sign(v: _CubicGraphValues) -> PartText:
+def _cg_product_sign(v: _CubicGraphValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"Determine the values of $x$ for which $f'(x) \cdot f''(x) < 0$.",
         [
-            rf"f'(x) < 0:\ {_ineq(v.decreasing_set)};\quad "
-            rf"f'(x) > 0:\ {_ineq(v.increasing_set)}",
-            rf"f''(x) < 0 \text{{ (concave down)}}:\ {_ineq(v.concave_down_set)};\quad "
-            rf"f''(x) > 0:\ {_ineq(v.concave_up_set)}",
-            MemoLine(rf"\text{{opposite signs: }} {_ineq(v.product_set)}", engine=1),
+            rf"f'(x) < 0:\ {conv.ineq(v.decreasing_set)};\quad "
+            rf"f'(x) > 0:\ {conv.ineq(v.increasing_set)}",
+            rf"f''(x) < 0 \text{{ (concave down)}}:\ "
+            rf"{conv.ineq(v.concave_down_set)};\quad "
+            rf"f''(x) > 0:\ {conv.ineq(v.concave_up_set)}",
+            MemoLine(
+                rf"\text{{opposite signs: }} {conv.ineq(v.product_set)}", engine=1
+            ),
         ],
     )
 
@@ -801,7 +836,9 @@ def _cubic_tex(a: int) -> str:
 
 
 @registers(cubic_double_root)
-def template_cubic_double_root(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubic_double_root(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 cubic drawn with a turning point on
     the x-axis (see ``content/problems/cubic_double_root.py``)."""
     p = params
@@ -919,7 +956,9 @@ def _lead_tex(a: int) -> str:
 
 
 @registers(cubic_level_model)
-def template_cubic_level_model(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubic_level_model(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 calculus-in-context cubic: the value
     at the start, the turning point inside the interval, and where it changes
     fastest (see ``content/problems/cubic_level_model.py``)."""
@@ -933,7 +972,7 @@ def template_cubic_level_model(params: dict, detail: str = "full") -> ProblemCar
         # the domain on its own line: one line overran an A5 print column
         display_math=(
             rf"\begin{{gathered}}V(t) = {_lead_tex(a)}t^2(t - {q}) + {c},\\ "
-            rf"0 \le t \le {q}\end{{gathered}}"
+            rf"0 {conv.le} t {conv.le} {q}\end{{gathered}}"
         ),
         worked_steps=[],
         # the parts read the model's results, laid over the params
@@ -1003,7 +1042,7 @@ LEVEL_PARTS = (
 
 @registers(cubic_inflection_tangent)
 def template_cubic_inflection_tangent(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P1 Q8: a cubic with a turning point
     on the x-axis, printed expanded and factorised (see
@@ -1245,7 +1284,7 @@ def _positive_roots_scene(v: _PositiveRootsValues) -> CartesianScene:
 
 @registers(cubic_graph_positive_roots)
 def template_cubic_graph_positive_roots(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for a cubic read off its graph with both
     turning points right of the y-axis (see
@@ -1261,31 +1300,34 @@ def template_cubic_graph_positive_roots(
         worked_steps=[],
         graph_svg=render_scene(_positive_roots_scene(v)),
         subparts=compose_parts(
-            CUBIC_GRAPH_POSITIVE_ROOTS_PARTS, cubic_graph_positive_roots, v, detail
+            bind_conv(CUBIC_GRAPH_POSITIVE_ROOTS_PARTS, conv),
+            cubic_graph_positive_roots,
+            v,
+            detail,
         ),
     )
 
 
-def _pr_decreasing(v: _PositiveRootsValues) -> PartText:
+def _pr_decreasing(v: _PositiveRootsValues, *, conv: Conventions) -> PartText:
     where = "between" if v.a > 0 else "outside"
     return PartText(
         r"For which values of $x$ is $f$ decreasing?",
         [
             rf"{_shape(v)}:\ f \text{{ decreases {where} the turning points}}",
-            _decreasing_line(v.decreasing_set),
+            _decreasing_line(v.decreasing_set, conv),
         ],
     )
 
 
-def _decreasing_line(s: sympy.Set) -> MemoLine:
+def _decreasing_line(s: sympy.Set, conv: Conventions) -> MemoLine:
     """Where f decreases, two marks: a tick per interval when it is two (outside the
     turning points), else both on the one interval."""
     if isinstance(s, sympy.Union):
-        return _tick_or([_ineq(part) for part in s.args], engine=1)
-    return MemoLine(_ineq(s), engine=2)
+        return _tick_or([conv.ineq(part) for part in s.args], engine=1)
+    return MemoLine(conv.ineq(s), engine=2)
 
 
-def _pr_concave_up(v: _PositiveRootsValues) -> PartText:
+def _pr_concave_up(v: _PositiveRootsValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"For which values of $x$ is $f$ concave up?",
         [
@@ -1296,14 +1338,14 @@ def _pr_concave_up(v: _PositiveRootsValues) -> PartText:
             ),
             MemoLine(
                 r"\text{concave up on the side of the minimum: }"
-                + _ineq(v.concave_up_set),
+                + conv.ineq(v.concave_up_set),
                 engine=1,
             ),
         ],
     )
 
 
-def _pr_k_positive_roots(v: _PositiveRootsValues) -> PartText:
+def _pr_k_positive_roots(v: _PositiveRootsValues, *, conv: Conventions) -> PartText:
     lo, hi = sorted((v.y1, v.y2))
     lines = [
         r"f(x) + k = 0 \iff f(x) = -k",
@@ -1322,7 +1364,7 @@ def _pr_k_positive_roots(v: _PositiveRootsValues) -> PartText:
         lines.append(r"\text{the } y\text{-intercept cuts the range short}")
     elif level:
         lines.append(rf"(0;\ {v.d}) \text{{ is level with the {turn}}}")
-    lines.append(MemoLine(_ineq(v.k_set).replace("x", "k"), engine=2))
+    lines.append(MemoLine(conv.ineq(v.k_set).replace("x", "k"), engine=2))
     return PartText(
         r"For which values of $k$ will $y = f(x) + k$ have three positive "
         r"$x$-intercepts?",
@@ -1339,7 +1381,9 @@ CUBIC_GRAPH_POSITIVE_ROOTS_PARTS = (
 
 
 @registers(speed_distance)
-def template_speed_distance(params: dict, detail: str = "full") -> ProblemCard:
+def template_speed_distance(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for motion given by its speed: the greatest
     speed, and the distance to where it stops (see
     ``content/problems/speed_distance.py``)."""
@@ -1406,7 +1450,9 @@ SPEED_DISTANCE_PARTS = (
 
 
 @registers(cubic_positive_gradient)
-def template_cubic_positive_gradient(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubic_positive_gradient(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """2023 Nov P1 7.3: where the tangent to a cubic has a positive (or negative)
     gradient. The memo sets f′ against 0, finds the critical values (x² = −C/A when
     f′ has no x term, else the formula) and reads the region off f′'s shape (see
@@ -1439,7 +1485,7 @@ def template_cubic_positive_gradient(params: dict, detail: str = "full") -> Prob
         *finding,
         MemoLine(rf"x = {_root_tex(lo)} \text{{ or }} x = {_root_tex(hi)}", engine=1),
         rf"f' \text{{ opens {opens}, so }} f'(x) {rel} 0 \text{{ {region} them}}",
-        MemoLine(rf"\therefore\; {_ineq_tex(p['solution_set'])}", engine=1),
+        MemoLine(rf"\therefore\; {_ineq_tex(p['solution_set'], conv)}", engine=1),
     ]
     return ProblemCard(
         instruction=(
@@ -1470,23 +1516,26 @@ def _root_tex(r) -> str:
     return top if den == 1 else rf"\dfrac{{{top}}}{{{den}}}"
 
 
-def _ineq_tex(s: sympy.Set, var: str = "x") -> str:
-    """``_ineq`` with each end written by ``_root_tex``, for surd or fraction ends."""
+def _ineq_tex(s: sympy.Set, conv: Conventions, var: str = "x") -> str:
+    """``conv.ineq`` with each end written by ``_root_tex``, for surd or fraction
+    ends."""
     if isinstance(s, sympy.Union):
-        return r" \text{ or } ".join(_ineq_tex(part, var) for part in s.args)
+        return r" \text{ or } ".join(_ineq_tex(part, conv, var) for part in s.args)
     lo, hi = s.inf, s.sup
-    lop = "<" if s.left_open else r"\le"
-    hip = "<" if s.right_open else r"\le"
+    lop = "<" if s.left_open else conv.le
+    hip = "<" if s.right_open else conv.le
     if lo == -sympy.oo:
         return rf"{var} {hip} {_root_tex(hi)}"
     if hi == sympy.oo:
-        gt = ">" if s.left_open else r"\ge"
+        gt = ">" if s.left_open else conv.ge
         return rf"{var} {gt} {_root_tex(lo)}"
     return rf"{_root_tex(lo)} {lop} {var} {hip} {_root_tex(hi)}"
 
 
 @registers(poster_margins)
-def template_poster_margins(params: dict, detail: str = "full") -> ProblemCard:
+def template_poster_margins(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P1 9: a printed rectangle ABCD of
     area P inside the page's margins, AD = x. The show-that for the page's area
     (hand-marked), then the x that minimises it (A′ and x engine-graded; see
@@ -1501,7 +1550,9 @@ def template_poster_margins(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(POSTER_MARGINS_PARTS, poster_margins, params, detail),
+        subparts=compose_parts(
+            bind_conv(POSTER_MARGINS_PARTS, conv), poster_margins, params, detail
+        ),
         graph_svg=_poster_figure(p),
     )
 
@@ -1520,7 +1571,7 @@ def _pm_area_tex(p: dict) -> str:
     return rf"\dfrac{{{2 * h * area}}}{{x}} + {2 * v}x + {area + 4 * h * v}"
 
 
-def _poster_margins_show(p: dict) -> PartText:
+def _poster_margins_show(p: dict, *, conv: Conventions) -> PartText:
     h, v = _pm_sides(p)
     area, side = p["area"], "AB"
     return PartText(
@@ -1544,7 +1595,7 @@ def _poster_margins_show(p: dict) -> PartText:
     )
 
 
-def _pm_best(best: sympy.Expr) -> str:
+def _pm_best(best: sympy.Expr, conv: Conventions) -> str:
     """The least-area x as the memo's last line: whole as it is; otherwise its
     root, cut at two places, then to one decimal place, as a length is measured."""
     if best.is_Integer:
@@ -1554,12 +1605,12 @@ def _pm_best(best: sympy.Expr) -> str:
     one = exact.quantize(Decimal("0.1"), ROUND_HALF_UP)
     root = sympy.latex(best**2)
     return (
-        rf"x = \sqrt{{{root}}} = {_numtex(cut)}\ldots \approx {_numtex(one)}"
+        rf"x = \sqrt{{{root}}} = {conv.num_tex(cut)}\ldots \approx {conv.num_tex(one)}"
         r" \quad (x > 0)"
     )
 
 
-def _poster_margins_minimise(p: dict) -> PartText:
+def _poster_margins_minimise(p: dict, *, conv: Conventions) -> PartText:
     h, v = _pm_sides(p)
     k = 2 * h * p["area"]
     best = p["best_x"]
@@ -1574,7 +1625,7 @@ def _poster_margins_minimise(p: dict) -> PartText:
             ),
             MemoLine(rf"A'(x) = -{k}x^{{-2}} + {2 * v} = 0", engine=1),
             rf"{2 * v}x^2 = {k} \;\Rightarrow\; x^2 = {sympy.latex(best**2)}",
-            MemoLine(_pm_best(best), engine=1),
+            MemoLine(_pm_best(best, conv), engine=1),
         ],
     )
 
@@ -1628,7 +1679,9 @@ POSTER_MARGINS_PARTS = (
 
 
 @registers(parabola_inverse)
-def template_parabola_inverse(params: dict, detail: str = "full") -> ProblemCard:
+def template_parabola_inverse(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for f(x) = ax² (2024 Nov P1 8.3): f′ from first
     principles, the domain restricted, and f⁻¹ on one branch (see
     ``content/problems/parabola_inverse.py``)."""
@@ -1737,7 +1790,7 @@ PARABOLA_INVERSE_PARTS = (
 
 @registers(derivative_first_principles_linear)
 def template_derivative_first_principles_linear(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The definition written out, the line substituted into it, the numerator
     simplified to bh, then the limit of a constant (2025 November P1 8.1)."""
@@ -1764,7 +1817,7 @@ def template_derivative_first_principles_linear(
 
 @registers(derivative_split_quotient)
 def template_derivative_split_quotient(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Split over the denominator into powers of x, then the power rule term by
     term (2025 November P1 8.2.2)."""
@@ -1790,7 +1843,9 @@ def _cy_volume(s: int) -> str:
 
 
 @registers(cylinder_rolled_sheet)
-def template_cylinder_rolled_sheet(params: dict, detail: str = "full") -> ProblemCard:
+def template_cylinder_rolled_sheet(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for a sheet rolled into a cylinder: its volume
     shown, then the x that maximises it (see
     ``content/problems/cylinder_rolled_sheet.py``)."""
@@ -1805,12 +1860,15 @@ def template_cylinder_rolled_sheet(params: dict, detail: str = "full") -> Proble
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            CYLINDER_ROLLED_SHEET_PARTS, cylinder_rolled_sheet, p, detail
+            bind_conv(CYLINDER_ROLLED_SHEET_PARTS, conv),
+            cylinder_rolled_sheet,
+            p,
+            detail,
         ),
     )
 
 
-def _cy_volume_part(p: dict) -> PartText:
+def _cy_volume_part(p: dict, *, conv: Conventions) -> PartText:
     s = p["s"]
     return PartText(
         f"Show that the volume of the cylinder is $V = {_cy_volume(s)}$.",
@@ -1828,12 +1886,12 @@ def _cy_volume_part(p: dict) -> PartText:
     )
 
 
-def _cy_max_part(p: dict) -> PartText:
+def _cy_max_part(p: dict, *, conv: Conventions) -> PartText:
     s, xm = p["s"], p["x_max"]
     over = r"{4\pi}"
     answer = sympy.latex(xm).replace(r"\frac", r"\dfrac")
     if xm.q != 1:
-        answer += rf" = {_numtex(f'{float(xm):.2f}')}"
+        answer += rf" = {conv.num_tex(f'{float(xm):.2f}')}"
     return PartText(
         "Calculate the value of $x$ that gives the cylinder its greatest volume.",
         [
@@ -1911,7 +1969,9 @@ def _cp_scene(p: dict) -> CartesianScene:
 
 
 @registers(cubic_product_sign_line)
-def template_cubic_product_sign_line(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubic_product_sign_line(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 cubic drawn with its three
     x-intercepts and two turning points (see
     ``content/problems/cubic_product_sign_line.py``)."""

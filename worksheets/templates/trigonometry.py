@@ -92,9 +92,14 @@ from render.graph import render_trig_graph
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
 from worksheets.cards import MemoLine, ProblemCard, Ticked
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._compound import PartSpec, PartText, compose_parts
-from worksheets.templates._format import _dp2tex, _numtex
+from worksheets.templates._compound import (
+    PartSpec,
+    PartText,
+    bind_conv,
+    compose_parts,
+)
 
 _CUP = r"\ \cup\ "  # between the intervals of a union
 
@@ -169,7 +174,9 @@ def _each(
 
 
 @registers(trig_graph_amplitude)
-def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
+def template_trig_graph_amplitude(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     res = amplitude_model(params).results()
     a, b = res["answer_a"], res["answer_b"]
     svg = render_trig_graph(params["graph"])
@@ -182,7 +189,9 @@ def template_trig_graph_amplitude(params: dict, **_) -> ProblemCard:
 
 
 @registers(trig_graph_range)
-def template_trig_graph_range(params: dict, **_) -> ProblemCard:
+def template_trig_graph_range(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
     expr, inner = params["expr_latex"], params["inner_latex"]
     theta = params["theta"]
@@ -218,7 +227,9 @@ def template_trig_graph_range(params: dict, **_) -> ProblemCard:
 
 
 @registers(trig_graph_decreasing)
-def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
+def template_trig_graph_decreasing(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     fn, a, n, q = params["fn"], params["a"], params["n"], params["q"]
     expr = params["expr_latex"]
     dl, du = params["domain_lower"], params["domain_upper"]
@@ -261,7 +272,9 @@ def template_trig_graph_decreasing(params: dict, **_) -> ProblemCard:
 
 
 @registers(trig_graph_solve)
-def template_trig_graph_solve(params: dict, **_) -> ProblemCard:
+def template_trig_graph_solve(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     a, b, n, k = params["a"], params["b"], params["n"], params["k"]
     res = solve_model(params).results()
     x1, x2 = res["answer_x1"], res["answer_x2"]
@@ -316,7 +329,9 @@ def _ab_display(a: int, b: int) -> str:
 
 
 @registers(rform_match_coefficients)
-def template_rform_match_coefficients(params: dict, **_) -> ProblemCard:
+def template_rform_match_coefficients(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     a, b = params["a"], params["b"]
     return ProblemCard(
         instruction=(
@@ -334,7 +349,7 @@ def template_rform_match_coefficients(params: dict, **_) -> ProblemCard:
 
 
 @registers(rform_find_R)
-def template_rform_find_R(params: dict, **_) -> ProblemCard:
+def template_rform_find_R(params: dict, *, conv: Conventions = NSC, **_) -> ProblemCard:
     a, b = params["a"], params["b"]
     R_latex = sympy.latex(sympy.sqrt(a**2 + b**2))
     return ProblemCard(
@@ -349,7 +364,9 @@ def template_rform_find_R(params: dict, **_) -> ProblemCard:
 
 
 @registers(rform_find_phi)
-def template_rform_find_phi(params: dict, **_) -> ProblemCard:
+def template_rform_find_phi(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     a, b = params["a"], params["b"]
     phi = math.degrees(math.atan2(b, a))
     return ProblemCard(
@@ -366,7 +383,7 @@ def template_rform_find_phi(params: dict, **_) -> ProblemCard:
 
 
 @registers(rform_solve)
-def template_rform_solve(params: dict, **_) -> ProblemCard:
+def template_rform_solve(params: dict, *, conv: Conventions = NSC, **_) -> ProblemCard:
     phi = params["phi_deg"]
     k = params["k"]
     x1, x2 = params["answer_x1"], params["answer_x2"]
@@ -388,7 +405,9 @@ def template_rform_solve(params: dict, **_) -> ProblemCard:
 
 
 @registers(trig_given_ratio)
-def template_trig_given_ratio(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_given_ratio(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for P2 Q5.1. One given ratio (cos θ) plus the
     quadrant drives three sub-parts: sin²θ (5.1.1), a reduction-formula ratio (5.1.2)
     and a compound-angle value (5.1.3). Engine-graded auto 1+1+1 = the canonical 3
@@ -493,7 +512,9 @@ GIVEN_RATIO_PARTS = (
 
 
 @registers(trig_graph_analysis)
-def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_graph_analysis(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for P2 Q7. Two curves f = a·cos x + q and
     g = sin(bx) on [−180°;180°] drive six read-off-the-equation sub-parts (range,
     period, increasing interval, two sign-inequality sets, a right shift). Every part
@@ -533,7 +554,9 @@ def template_trig_graph_analysis(params: dict, detail: str = "full") -> ProblemC
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(TRIG_GRAPH_PARTS, trig_graph_analysis, v, detail),
+        subparts=compose_parts(
+            bind_conv(TRIG_GRAPH_PARTS, conv), trig_graph_analysis, v, detail
+        ),
         graph_svg=svg,
     )
 
@@ -579,14 +602,14 @@ def _trig_graph_values(params: dict) -> _TrigGraphValues:
     )
 
 
-def _trig_graph_range(v: _TrigGraphValues) -> PartText:
+def _trig_graph_range(v: _TrigGraphValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"Write down the range of $f$.",
         [MemoLine(rf"y \in {v.range_latex}", engine=1)],
     )
 
 
-def _trig_graph_period(v: _TrigGraphValues) -> PartText:
+def _trig_graph_period(v: _TrigGraphValues, *, conv: Conventions) -> PartText:
     b = v.b
     return PartText(
         r"Write down the period of $g$.",
@@ -599,7 +622,7 @@ def _trig_graph_period(v: _TrigGraphValues) -> PartText:
     )
 
 
-def _trig_graph_increasing(v: _TrigGraphValues) -> PartText:
+def _trig_graph_increasing(v: _TrigGraphValues, *, conv: Conventions) -> PartText:
     a = v.a
     # f′ = −a sin x; dividing by −a flips the inequality when −a < 0 (a > 0)
     incr_rel = "<" if a > 0 else ">"
@@ -615,7 +638,7 @@ def _trig_graph_increasing(v: _TrigGraphValues) -> PartText:
     )
 
 
-def _trig_graph_prod_negative(v: _TrigGraphValues) -> PartText:
+def _trig_graph_prod_negative(v: _TrigGraphValues, *, conv: Conventions) -> PartText:
     a, b, bx = v.a, v.b, v.bx
     # g·f′ = −a·sin(bx)·sin x < 0; dividing by −a flips it when a > 0
     prod_rel = ">" if a > 0 else "<"
@@ -631,21 +654,21 @@ def _trig_graph_prod_negative(v: _TrigGraphValues) -> PartText:
     )
 
 
-def _trig_graph_f_le_0(v: _TrigGraphValues) -> PartText:
+def _trig_graph_f_le_0(v: _TrigGraphValues, *, conv: Conventions) -> PartText:
     a = v.a
     c_l = sympy.latex(v.level)
     # a·cos x ≤ −q; dividing by a flips it when a < 0
-    cos_rel = r"\le" if a > 0 else r"\ge"
+    cos_rel = conv.le if a > 0 else conv.ge
     return PartText(
-        r"Determine the values of $x$ for which $f(x) \le 0$.",
+        rf"Determine the values of $x$ for which $f(x) {conv.le} 0$.",
         [
-            rf"{v.f_latex} \le 0 \Rightarrow \cos x {cos_rel} {c_l}",
+            rf"{v.f_latex} {conv.le} 0 \Rightarrow \cos x {cos_rel} {c_l}",
             MemoLine(rf"x \in {v.fneg_latex}", engine=3),
         ],
     )
 
 
-def _trig_graph_shift(v: _TrigGraphValues) -> PartText:
+def _trig_graph_shift(v: _TrigGraphValues, *, conv: Conventions) -> PartText:
     s, b, bx = v.shift, v.b, v.bx
     shift_in = rf"\sin(x - {s}^\circ)" if b == 1 else rf"\sin({b}(x - {s}^\circ))"
     shift_mid = "" if b == 1 else rf" = \sin({bx} - {b * s}^\circ)"
@@ -728,7 +751,9 @@ def _sinusoid_tan_graph(v: _SinTanValues, *, with_g: bool) -> str:
 
 
 @registers(sinusoid_and_tan)
-def template_sinusoid_and_tan(params: dict, detail: str = "full") -> ProblemCard:
+def template_sinusoid_and_tan(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the 2026 May/June P2 Q7: f = a·sin(x − p)
     (or cos) is drawn; the student sketches g = k·tan x on the same axes, then
     reads values, a solution count and a shifted tan's asymptotes off the pair.
@@ -973,7 +998,9 @@ def _ssc_graph(p: dict) -> str:
 
 
 @registers(sine_and_shifted_cosine)
-def template_sine_and_shifted_cosine(params: dict, detail: str = "full") -> ProblemCard:
+def template_sine_and_shifted_cosine(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 Q6: f = a·sin(bx) and
     g = c·cos(x + θ) drawn on [0°; 180°], A marked on f where f = −e. 10 of the 12
     marks are engine-graded; 2's evaluation and 4's equation are hand-marked."""
@@ -986,12 +1013,14 @@ def template_sine_and_shifted_cosine(params: dict, detail: str = "full") -> Prob
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(SSC_PARTS, sine_and_shifted_cosine, params, detail),
+        subparts=compose_parts(
+            bind_conv(SSC_PARTS, conv), sine_and_shifted_cosine, params, detail
+        ),
         graph_svg=_ssc_graph(params),
     )
 
 
-def _ssc_period(p: dict) -> PartText:
+def _ssc_period(p: dict, *, conv: Conventions) -> PartText:
     res = ssc_model(p).results()
     return PartText(
         "Write down the period of $f$.",
@@ -1005,7 +1034,7 @@ def _ssc_period(p: dict) -> PartText:
     )
 
 
-def _ssc_range(p: dict) -> PartText:
+def _ssc_range(p: dict, *, conv: Conventions) -> PartText:
     res = ssc_model(p).results()
     c, theta = p["c"], p["theta"]
     lines = [r"\text{the least and greatest values lie at the ends or a turning point}"]
@@ -1023,7 +1052,7 @@ def _ssc_range(p: dict) -> PartText:
     )
 
 
-def _ssc_prod(p: dict) -> PartText:
+def _ssc_prod(p: dict, *, conv: Conventions) -> PartText:
     res = ssc_model(p).results()
     rel = ">" if p["prod_rel"] == "gt" else "<"
     same_or_not = "the same sign" if rel == ">" else "opposite signs"
@@ -1048,13 +1077,13 @@ def _plus_const(e: int) -> str:
     return rf"{'+' if e > 0 else '-'} {abs(e)}"
 
 
-def _ssc_level(p: dict) -> PartText:
+def _ssc_level(p: dict, *, conv: Conventions) -> PartText:
     res = ssc_model(p).results()
     a, b, e = p["a"], p["b"], p["e"]
     le = p["level_rel"] == "le"
-    rel = r"\le" if le else r"\ge"
+    rel = conv.le if le else conv.ge
     # dividing by a flips the inequality when a < 0
-    sin_rel = rel if a > 0 else (r"\ge" if le else r"\le")
+    sin_rel = rel if a > 0 else (conv.ge if le else conv.le)
     return PartText(
         rf"For which values of $x$, ${_WINDOW}$, is $f(x) {_plus_const(e)} {rel} 0$?",
         [
@@ -1072,7 +1101,7 @@ def _ssc_level(p: dict) -> PartText:
     )
 
 
-def _ssc_k(p: dict) -> PartText:
+def _ssc_k(p: dict, *, conv: Conventions) -> PartText:
     res = ssc_model(p).results()
     a, b, d = p["a"], p["b"], p["d"]
     ks = res["answer_k"]
@@ -1092,7 +1121,7 @@ def _ssc_k(p: dict) -> PartText:
     )
 
 
-def _ssc_shift(p: dict) -> PartText:
+def _ssc_shift(p: dict, *, conv: Conventions) -> PartText:
     res = ssc_model(p).results()
     s, c, theta = p["shift"], p["c"], p["theta"]
     way = "left" if s > 0 else "right"
@@ -1188,7 +1217,9 @@ def _tad_graph(p: dict, with_g: bool = False) -> str:
 
 
 @registers(tan_and_double_angle)
-def template_tan_and_double_angle(params: dict, detail: str = "full") -> ProblemCard:
+def template_tan_and_double_angle(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2024 Nov P2 Q7: f = t·tan x drawn on
     [−180°; 180°], then g = 1 ± cos 2x. 4 of the 11 marks are engine-graded; the
     sketch of g and the general solution are hand-marked."""
@@ -1198,12 +1229,14 @@ def template_tan_and_double_angle(params: dict, detail: str = "full") -> Problem
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(TAD_PARTS, tan_and_double_angle, params, detail),
+        subparts=compose_parts(
+            bind_conv(TAD_PARTS, conv), tan_and_double_angle, params, detail
+        ),
         graph_svg=_tad_graph(params),
     )
 
 
-def _tad_asymptote(p: dict) -> PartText:
+def _tad_asymptote(p: dict, *, conv: Conventions) -> PartText:
     res = tad_model(p).results()
     return PartText(
         "Write down the equation of the asymptote of $f$ for "
@@ -1216,10 +1249,10 @@ def _tad_asymptote(p: dict) -> PartText:
     )
 
 
-def _tad_sign(p: dict) -> PartText:
+def _tad_sign(p: dict, *, conv: Conventions) -> PartText:
     res = tad_model(p).results()
     lo, hi = TAD_HALVES[p["sign_half"]]
-    rel = r"\le" if p["sign_rel"] == "le" else r"\ge"
+    rel = conv.le if p["sign_rel"] == "le" else conv.ge
     asym = 90 if lo == 0 else -90
     zeros = [x for x in (-180, 0, 180) if lo <= x <= hi]
     return PartText(
@@ -1235,7 +1268,7 @@ def _tad_sign(p: dict) -> PartText:
     )
 
 
-def _tad_period(p: dict) -> PartText:
+def _tad_period(p: dict, *, conv: Conventions) -> PartText:
     res = tad_model(p).results()
     return PartText(
         rf"Given $g(x) = {_tad_g(p)}$. Write down the period of $g$.",
@@ -1253,7 +1286,7 @@ def _points_tex(xs, y: int) -> str:
     return ",\\ ".join(rf"({x}^\circ;\ {y})" for x in xs)
 
 
-def _tad_sketch(p: dict) -> PartText:
+def _tad_sketch(p: dict, *, conv: Conventions) -> PartText:
     up = p["g_sign"] > 0
     tops, bottoms = ((-180, 0, 180), (-90, 90)) if up else ((-90, 90), (-180, 0, 180))
     return PartText(
@@ -1272,7 +1305,7 @@ def _tad_sketch(p: dict) -> PartText:
     )
 
 
-def _tad_general(p: dict) -> PartText:
+def _tad_general(p: dict, *, conv: Conventions) -> PartText:
     t, up = p["t"], p["g_sign"] > 0
     sin_term = rf"{'-' if t > 0 else '+'} \sin x"
     t_tan = rf"{_coef_tex(t)}\tan x"
@@ -1398,7 +1431,9 @@ def _trig_3d_scene(params: dict) -> str:
 
 
 @registers(trig_3d_tower)
-def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_3d_tower(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for P2 Q8. One vertical tower FT over a
     horizontal triangle AFB drives three sub-parts: AF by the sine rule, the
     "show that TF = AF·tan θ" relation, and the height TF. Auto 3+0+3 = the
@@ -1414,7 +1449,7 @@ def template_trig_3d_tower(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(TOWER_PARTS, trig_3d_tower, v, detail),
+        subparts=compose_parts(bind_conv(TOWER_PARTS, conv), trig_3d_tower, v, detail),
         graph_svg=_trig_3d_scene(params),
     )
 
@@ -1444,7 +1479,7 @@ def _tower_values(params: dict) -> _TowerValues:
     )
 
 
-def _tower_af(v: _TowerValues) -> PartText:
+def _tower_af(v: _TowerValues, *, conv: Conventions) -> PartText:
     alpha, beta, d, third, af = v.alpha, v.beta, v.d, v.angle_f, v.af
     return PartText(
         r"Calculate the length of $AF$.",
@@ -1455,14 +1490,14 @@ def _tower_af(v: _TowerValues) -> PartText:
             r"\quad(\text{sine rule in } \triangle AFB)",
             MemoLine(
                 rf"AF = \frac{{{d}\sin {beta}^\circ}}{{\sin {third}^\circ}} "
-                rf"= {_dp2tex(af)}\text{{ m}}",
+                rf"= {conv.dp2tex(af)}\text{{ m}}",
                 engine=3,
             ),
         ],
     )
 
 
-def _tower_show_tf(v: _TowerValues) -> PartText:
+def _tower_show_tf(v: _TowerValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"$FT$ is vertical. Show that $TF = AF\tan\theta$, where "
         r"$\theta$ is the angle of elevation of $T$ from $A$.",
@@ -1478,15 +1513,15 @@ def _tower_show_tf(v: _TowerValues) -> PartText:
     )
 
 
-def _tower_tf(v: _TowerValues) -> PartText:
+def _tower_tf(v: _TowerValues, *, conv: Conventions) -> PartText:
     theta, af, tf = v.theta, v.af, v.tf
     return PartText(
         r"Hence calculate the height $TF$ of the tower.",
         [
             MemoLine.of(  # the ratio, the substitution, the answer
                 Ticked(rf"TF = AF\tan {theta}^\circ", engine=1),
-                Ticked(rf" = {_dp2tex(af)}\tan {theta}^\circ", engine=1),
-                Ticked(rf" = {_dp2tex(tf)}\text{{ m}}", engine=1),
+                Ticked(rf" = {conv.dp2tex(af)}\tan {theta}^\circ", engine=1),
+                Ticked(rf" = {conv.dp2tex(tf)}\text{{ m}}", engine=1),
             ),
         ],
     )
@@ -1524,7 +1559,9 @@ def _special_val_latex(fn: str, deg: int) -> str:
 
 
 @registers(trig_cast_ratios)
-def template_trig_cast_ratios(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_cast_ratios(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     x, y, r = params["x"], params["y"], params["hyp"]
     sin_l = sympy.latex(params["answer_sin"])
     cos_l = sympy.latex(params["answer_cos"])
@@ -1546,7 +1583,9 @@ def template_trig_cast_ratios(params: dict, detail: str = "full") -> ProblemCard
 
 
 @registers(trig_equation)
-def template_trig_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_equation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     fn, n, theta = params["trig"], params["n"], params["theta"]
     beta = int(params["answer"])
     rhs_l = sympy.latex(params["rhs"])
@@ -1564,7 +1603,9 @@ def template_trig_equation(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(trig_special_angles)
-def template_trig_special_angles(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_special_angles(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     f1, a1 = params["func1"], params["angle1"]
     f2, a2 = params["func2"], params["angle2"]
     op_tex = _OP_TEX[params["op"]]
@@ -1586,7 +1627,9 @@ def template_trig_special_angles(params: dict, detail: str = "full") -> ProblemC
 
 
 @registers(trig_simplify_reduce)
-def template_trig_simplify_reduce(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_simplify_reduce(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     from content.problems.trig_simplify import arg_latex, ratio_latex, reduced_latex
 
     num, den = params["num"], params["den"]
@@ -1624,7 +1667,9 @@ def template_trig_simplify_reduce(params: dict, detail: str = "full") -> Problem
 
 
 @registers(trig_simplify_product)
-def template_trig_simplify_product(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_simplify_product(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     import sympy
 
     from content.problems.trig_simplify import special_value_latex
@@ -1750,7 +1795,9 @@ SUM_TO_PRODUCT_PARTS = (
 
 
 @registers(trig_sum_to_product)
-def template_trig_sum_to_product(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_sum_to_product(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for P2 Q6.2. One sum-to-product identity drives
     three chained sub-parts: prove it (6.2.1, hand-marked), hence simplify a
     difference of sines to a product (6.2.2), hence solve the equation that product
@@ -1771,7 +1818,9 @@ def template_trig_sum_to_product(params: dict, detail: str = "full") -> ProblemC
 
 
 @registers(compound_angle_collapse)
-def template_compound_angle_collapse(params: dict, detail: str = "full") -> ProblemCard:
+def template_compound_angle_collapse(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May/June P2 5.1. The stem gives one
     compound-angle expansion; 5.1.1 derives its partner (hand-marked), and 5.1.2
     solves an equation whose right-hand side is that partner over angles in which
@@ -1838,7 +1887,9 @@ COMPOUND_ANGLE_COLLAPSE_PARTS = (
 
 
 @registers(trig_half_angle_show)
-def template_trig_half_angle_show(params: dict, detail: str = "full") -> ProblemCard:
+def template_trig_half_angle_show(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """The card for 2026 May/June P2 5.3: show, without a calculator, that a ratio
     past 90° is a root of a double-angle cosine. Hand-marked throughout; the memo
     is the reduction, the co-ratio, the double angle and the root."""
@@ -1855,7 +1906,7 @@ def template_trig_half_angle_show(params: dict, detail: str = "full") -> Problem
 
 @registers(reduce_to_compound_ratio)
 def template_reduce_to_compound_ratio(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May/June P2 6.1. The stem gives a sum of
     two products of ratios past 90°; 6.1.1 reduces it to f(θ), and 6.1.2 writes a
@@ -1909,7 +1960,9 @@ _OR_GENERAL = r"\ \text{or}\ "  # between the two families of a general solution
 
 
 @registers(exp_trig_quadratic)
-def template_exp_trig_quadratic(params: dict, detail: str = "full") -> ProblemCard:
+def template_exp_trig_quadratic(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """The card for 2026 May/June P2 6.2: an exponential equation whose exponents
     are a quadratic in sin x, and a sign condition on sin x; the general solution.
     Engine-graded: the value of sin x kept (1 of 6); the memo is the exponential
@@ -1981,7 +2034,9 @@ def _sine_rule_figure(p: dict) -> str:
 
 
 @registers(sine_rule_proof)
-def template_sine_rule_proof(params: dict, detail: str = "full") -> ProblemCard:
+def template_sine_rule_proof(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """The card for 2026 May/June P2 8.1: a triangle on the axes with two sides
     labelled; prove the sine rule for its two base angles. Hand-marked; the memo
     is the height route."""
@@ -2055,7 +2110,9 @@ def _flagpole_scene(p: dict) -> str:
 
 
 @registers(flagpole_sine_rule_show)
-def template_flagpole_sine_rule_show(params: dict, detail: str = "full") -> ProblemCard:
+def template_flagpole_sine_rule_show(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May/June P2 8.2. The stem is the
     flagpole AB over the horizontal triangle BCD, the angles in letters; 8.2.1
     shows BC from the right triangle and 8.2.2 shows DC by the sine rule. Wholly
@@ -2172,7 +2229,9 @@ def _mast_scene(p: dict) -> str:
 
 
 @registers(mast_area_angle)
-def template_mast_area_angle(params: dict, detail: str = "full") -> ProblemCard:
+def template_mast_area_angle(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 Q7: the mast MN over the
     horizontal triangle NAB of area q. NB in letters (1 of 2 engine-graded), the
     show-that for MN (hand-marked), and α from numbers (1 of 3 engine-graded)."""
@@ -2185,7 +2244,9 @@ def template_mast_area_angle(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(MAA_PARTS, mast_area_angle, params, detail),
+        subparts=compose_parts(
+            bind_conv(MAA_PARTS, conv), mast_area_angle, params, detail
+        ),
         graph_svg=_mast_scene(params),
     )
 
@@ -2196,7 +2257,7 @@ def _maa_height_tex(at: str) -> str:
     return r"\dfrac{2q\tan\beta}{p\sin\alpha}"
 
 
-def _maa_side(p: dict) -> PartText:
+def _maa_side(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         r"Write $NB$ in terms of $p$, $q$ and $\alpha$.",
         [
@@ -2207,7 +2268,7 @@ def _maa_side(p: dict) -> PartText:
     )
 
 
-def _maa_show(p: dict) -> PartText:
+def _maa_show(p: dict, *, conv: Conventions) -> PartText:
     at = p["at"]
     if at == "depression":
         reason = (
@@ -2232,7 +2293,7 @@ def _maa_show(p: dict) -> PartText:
     )
 
 
-def _maa_angle(p: dict) -> PartText:
+def _maa_angle(p: dict, *, conv: Conventions) -> PartText:
     h, pp, q, beta = p["h"], p["p"], p["q"], p["beta"]
     which = "<" if p["acute"] else ">"
     tan = rf"\tan {beta}^\circ"
@@ -2243,15 +2304,15 @@ def _maa_angle(p: dict) -> PartText:
         sub = rf"{h} = \dfrac{{2({q}){tan}}}{{{pp}\sin\alpha}}"
         sin = rf"\sin\alpha = \dfrac{{2({q}){tan}}}{{{pp}({h})}}"
     v = float(p["sin_value"])
-    shown = f"{int(v * 10**4) / 10**4:.4f}".replace(".", "{,}") + r"\ldots"
-    alpha = _dp2tex(float(p["answer_alpha"]))
+    shown = f"{int(v * 10**4) / 10**4:.4f}".replace(".", conv.decimal_tex) + r"\ldots"
+    alpha = conv.dp2tex(float(p["answer_alpha"]))
     if p["acute"]:
         last = [
             rf"\sin\alpha = {shown}",
             rf"\alpha = {alpha}^\circ\quad(\alpha < 90^\circ)",
         ]
     else:
-        ref = _dp2tex(float(180 - p["answer_alpha"]))
+        ref = conv.dp2tex(float(180 - p["answer_alpha"]))
         last = [
             rf"\sin\alpha = {shown}:\ \text{{reference angle }} {ref}^\circ",
             rf"\alpha = 180^\circ - {ref}^\circ = {alpha}^\circ"
@@ -2274,19 +2335,21 @@ def _maa_ask(p: dict, which: str) -> str:
 # ── a worker on a building (2024 Nov P2 Q8) ──────────────────────────────────────
 
 
-def _bw_deg_text(x) -> str:
-    """An angle for the figure, as plain text: 122°, or 46,85° with a comma."""
+def _bw_deg_text(x, conv: Conventions) -> str:
+    """An angle for the figure, as plain text: 122°, or 46,85° (NSC's comma)."""
     x = sympy.Rational(x)
-    return f"{int(x)}°" if x == int(x) else f"{float(x):.2f}°".replace(".", ",")
+    if x == int(x):
+        return f"{int(x)}°"
+    return f"{float(x):.2f}°".replace(".", conv.decimal_text)
 
 
-def _bw_num(x) -> str:
+def _bw_num(x, conv: Conventions) -> str:
     """A length or angle for the memo: whole, or to two decimals."""
     x = sympy.Rational(x)
-    return str(int(x)) if x == int(x) else _dp2tex(float(x))
+    return str(int(x)) if x == int(x) else conv.dp2tex(float(x))
 
 
-def _building_scene(p: dict) -> str:
+def _building_scene(p: dict, conv: Conventions) -> str:
     """The building KL over the ground triangle PKQ, the worker W on KL. Not to
     scale (W's place on KL is fixed); the given angles are labelled."""
     K, L, W = (0.6, 3.0, 0.0), (0.6, 3.0, 5.2), (0.6, 3.0, 2.2)
@@ -2306,7 +2369,7 @@ def _building_scene(p: dict) -> str:
         Segment("P", "L"),
         Segment("W", "Q"),
     ]
-    theta = _bw_deg_text(p["theta"])
+    theta = _bw_deg_text(p["theta"], conv)
     if p["at_p"] == "elevation":
         # the wedge KPL is thin on screen: a long arc, where it is wide enough
         at_p = Angle(
@@ -2318,7 +2381,7 @@ def _building_scene(p: dict) -> str:
         at_p = Angle(
             vertex="L", a="H", b="P", label=theta, radius=34, label_offset=(-16, 2)
         )
-    given = _bw_deg_text(p["given_w"])
+    given = _bw_deg_text(p["given_w"], conv)
     if p["at_w"] == "obtuse_at_w":
         at_w = Angle(vertex="W", a="L", b="Q", label=given, radius=22)
     else:
@@ -2332,7 +2395,7 @@ def _building_scene(p: dict) -> str:
         segments=segments,
         angles=[
             Angle(vertex="K", a="L", b="Q", right=True),
-            Angle(vertex="K", a="P", b="Q", label=_bw_deg_text(p["angle_k"])),
+            Angle(vertex="K", a="P", b="Q", label=_bw_deg_text(p["angle_k"], conv)),
             at_p,
             at_w,
         ],
@@ -2354,12 +2417,14 @@ _BW_AT_W = {
 }
 
 
-def _bw_deg(x) -> str:
-    return rf"{_bw_num(x)}^\circ"
+def _bw_deg(x, conv: Conventions) -> str:
+    return rf"{_bw_num(x, conv)}^\circ"
 
 
 @registers(building_worker)
-def template_building_worker(params: dict, detail: str = "full") -> ProblemCard:
+def template_building_worker(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2024 Nov P2 Q8: a building KL, observers P
     and Q on the ground, a worker at W on KL. PK by tan (1 of 2 engine-graded);
     LW by the cosine rule's quadratic, tan and a difference (1 of 7)."""
@@ -2370,19 +2435,21 @@ def template_building_worker(params: dict, detail: str = "full") -> ProblemCard:
             rf"$KL = {p['h']}$ m. Two observers stand at $P$ and $Q$, "
             rf"${p['d']}$ m apart, in the same horizontal plane as $K$. A worker "
             r"is at $W$ on $KL$. "
-            + _BW_AT_P[p["at_p"]].format(t=_bw_deg(p["theta"]))
-            + rf" $P\hat{{K}}Q = {_bw_deg(p['angle_k'])}$. "
-            + _BW_AT_W[p["at_w"]].format(g=_bw_deg(p["given_w"]))
+            + _BW_AT_P[p["at_p"]].format(t=_bw_deg(p["theta"], conv))
+            + rf" $P\hat{{K}}Q = {_bw_deg(p['angle_k'], conv)}$. "
+            + _BW_AT_W[p["at_w"]].format(g=_bw_deg(p["given_w"], conv))
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(BW_PARTS, building_worker, params, detail),
-        graph_svg=_building_scene(params),
+        subparts=compose_parts(
+            bind_conv(BW_PARTS, conv), building_worker, params, detail
+        ),
+        graph_svg=_building_scene(params, conv),
     )
 
 
-def _bw_base(p: dict) -> PartText:
-    t = _bw_deg(p["theta"])
+def _bw_base(p: dict, *, conv: Conventions) -> PartText:
+    t = _bw_deg(p["theta"], conv)
     reason = r"\quad(\text{alt. }\angle\text{s})" if p["at_p"] == "depression" else ""
     return PartText(
         "How far is $P$ from $K$?",
@@ -2392,7 +2459,8 @@ def _bw_base(p: dict) -> PartText:
                 hand=1,
             ),
             MemoLine(
-                rf"PK = \dfrac{{{p['h']}}}{{\tan {t}}} = {_bw_num(p['answer_base'])}"
+                rf"PK = \dfrac{{{p['h']}}}{{\tan {t}}} ="
+                rf" {_bw_num(p['answer_base'], conv)}"
                 r"\text{ m}",
                 engine=1,
             ),
@@ -2400,24 +2468,24 @@ def _bw_base(p: dict) -> PartText:
     )
 
 
-def _bw_signed(x) -> str:
+def _bw_signed(x, conv: Conventions) -> str:
     x = sympy.Rational(x)
-    return f"{'+' if x >= 0 else '-'} {_bw_num(abs(x))}"
+    return f"{'+' if x >= 0 else '-'} {_bw_num(abs(x), conv)}"
 
 
-def _bw_below(p: dict) -> PartText:
-    pk, d, k = _bw_num(p["answer_base"]), p["d"], _bw_deg(p["angle_k"])
-    side, rise = _bw_num(p["side"]), _bw_num(p["rise"])
+def _bw_below(p: dict, *, conv: Conventions) -> PartText:
+    pk, d, k = _bw_num(p["answer_base"], conv), p["d"], _bw_deg(p["angle_k"], conv)
+    side, rise = _bw_num(p["side"], conv), _bw_num(p["rise"], conv)
     if p["at_w"] == "obtuse_at_w":
-        angle = _bw_deg(p["angle_w"])
+        angle = _bw_deg(p["angle_w"], conv)
         at_w = [
-            rf"Q\hat{{W}}K = 180^\circ - {_bw_deg(p['given_w'])} = {angle}"
+            rf"Q\hat{{W}}K = 180^\circ - {_bw_deg(p['given_w'], conv)} = {angle}"
             r"\quad(\angle\text{s on a straight line})",
             rf"\tan {angle} = \dfrac{{KQ}}{{KW}}:\ KW = \dfrac{{{side}}}"
             rf"{{\tan {angle}}} = {rise}\text{{ m}}",
         ]
     else:
-        phi = _bw_deg(p["given_w"])
+        phi = _bw_deg(p["given_w"], conv)
         at_w = [
             rf"W\hat{{Q}}K = {phi},\ W\hat{{K}}Q = 90^\circ",
             rf"\tan {phi} = \dfrac{{KW}}{{KQ}}:\ KW = {side}\tan {phi} = {rise}"
@@ -2431,10 +2499,11 @@ def _bw_below(p: dict) -> PartText:
                 r"PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\cos P\hat{K}Q"
                 r"\quad(\text{cosine rule})",
                 rf"{d}^2 = x^2 + {pk}^2 - 2x({pk})\cos {k}",
-                rf"x^2 {_bw_signed(p['b'])}x {_bw_signed(p['c'])} = 0",
+                rf"x^2 {_bw_signed(p['b'], conv)}x {_bw_signed(p['c'], conv)} = 0",
                 rf"KQ = x = {side}\text{{ m}}\quad(x > 0)",
                 *at_w,
-                rf"LW = {p['h']} - {rise} = {_bw_num(p['answer_below'])}\text{{ m}}",
+                rf"LW = {p['h']} - {rise} = {_bw_num(p['answer_below'], conv)}\text{{"
+                rf" m}}",
             ],
             {i: (0, 1) for i in range(6)} | {6: (1, 0)},
         ),
@@ -2472,7 +2541,9 @@ def _angle_tex(base: int, sign: int) -> str:
 
 
 @registers(ratio_double_reduction)
-def template_ratio_double_reduction(params: dict, detail: str = "full") -> ProblemCard:
+def template_ratio_double_reduction(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 Q5.1: sin θ or cos θ given on an
     interval; the other ratio, sin 2θ and a ratio of an angle past 360°. All 9
     marks are engine-graded on the exact value."""
@@ -2605,7 +2676,9 @@ def _qi_quotient(p: dict) -> str:
 
 
 @registers(quotient_identity)
-def template_quotient_identity(params: dict, detail: str = "full") -> ProblemCard:
+def template_quotient_identity(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 Q5.2: a quotient that simplifies
     to 1 ∓ sin x or 1 ∓ cos x. The proof (4) is hand-marked; where it is undefined
     (2) and its minimum (2) are engine-graded."""
@@ -2613,11 +2686,13 @@ def template_quotient_identity(params: dict, detail: str = "full") -> ProblemCar
         instruction="Consider the expression",
         display_math=_qi_quotient(params),
         worked_steps=[],
-        subparts=compose_parts(QI_PARTS, quotient_identity, params, detail),
+        subparts=compose_parts(
+            bind_conv(QI_PARTS, conv), quotient_identity, params, detail
+        ),
     )
 
 
-def _qi_prove(p: dict) -> PartText:
+def _qi_prove(p: dict, *, conv: Conventions) -> PartText:
     b = _qi_bits(p)
     den = b["den"]
     return PartText(
@@ -2638,7 +2713,7 @@ def _qi_prove(p: dict) -> PartText:
     )
 
 
-def _qi_undefined(p: dict) -> PartText:
+def _qi_undefined(p: dict, *, conv: Conventions) -> PartText:
     b = _qi_bits(p)
     zero = int(p["zero"])
     return PartText(
@@ -2652,7 +2727,7 @@ def _qi_undefined(p: dict) -> PartText:
     )
 
 
-def _qi_minimum(p: dict) -> PartText:
+def _qi_minimum(p: dict, *, conv: Conventions) -> PartText:
     b = _qi_bits(p)
     q = p["q"]
     tail = "" if q == 0 else rf" {'+' if q > 0 else '-'} {abs(q)}"
@@ -2660,7 +2735,7 @@ def _qi_minimum(p: dict) -> PartText:
     return PartText(
         rf"Write down the minimum value of $y = {_qi_quotient(p)}{tail}$.",
         [
-            rf"y = {b['simp']}{tail}, \text{{ and }} -1 \le {b['r']} \le 1",
+            rf"y = {b['simp']}{tail}, \text{{ and }} -1 {conv.le} {b['r']} {conv.le} 1",
             rf"\text{{least at }} {b['r']} = {end} \text{{, where }} {b['den']} \ne 0",
             MemoLine(
                 rf"\text{{minimum}} = 0{tail} = {sympy.latex(p['answer_min'])}"
@@ -2710,7 +2785,9 @@ def _sce_formula(op: int) -> tuple[str, str]:
 
 
 @registers(sine_compound_equation)
-def template_sine_compound_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_sine_compound_equation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 Q5.3: derive sin(A ∓ B) from
     cos(A − B), then a general solution with it. Both parts are hand-marked."""
     return ProblemCard(
@@ -2901,7 +2978,9 @@ def _taq_expr(p: dict) -> str:
 
 
 @registers(triple_angle_quotient)
-def template_triple_angle_quotient(params: dict, detail: str = "full") -> ProblemCard:
+def template_triple_angle_quotient(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """2023 Nov P2 Q5.4: f 3x ± f x over 1 ± cos 2x (or a second such sum), to a
     single ratio. The memo writes 3x and x about 2x, makes cos 2x cancel the
     constant, then sin 2x = 2 sin x cos x; the answer (1) is engine-graded under
@@ -2992,7 +3071,9 @@ def _tac_ratios(p: dict, res: dict) -> tuple:
 
 
 @registers(terminal_arm_compound)
-def template_terminal_arm_compound(params: dict, detail: str = "full") -> ProblemCard:
+def template_terminal_arm_compound(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2024 Nov P2 Q5.1: P(x; y) drawn on the
     terminal arm of A; a ratio of A, a double angle of A, then a compound angle
     with B given by one ratio and an interval. All 8 marks are engine-graded on the
@@ -3122,7 +3203,9 @@ def _dae_interval(p: dict) -> str:
 
 
 @registers(double_angle_extreme)
-def template_double_angle_extreme(params: dict, detail: str = "full") -> ProblemCard:
+def template_double_angle_extreme(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2024 Nov P2 Q6.3: g(x) with a double angle
     in disguise; its maximum or minimum value, then the smallest x in an interval
     where g takes it. All 4 marks are engine-graded."""
@@ -3130,11 +3213,13 @@ def template_double_angle_extreme(params: dict, detail: str = "full") -> Problem
         instruction=rf"Given: $g(x) = {_dae_g_tex(params)}$.",
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(DAE_PARTS, double_angle_extreme, params, detail),
+        subparts=compose_parts(
+            bind_conv(DAE_PARTS, conv), double_angle_extreme, params, detail
+        ),
     )
 
 
-def _dae_value(p: dict) -> PartText:
+def _dae_value(p: dict, *, conv: Conventions) -> PartText:
     res = dae_model(p).results()
     c, k, form, fn2 = p["c"], p["k"], p["form"], res["fn2"]
     inner = {
@@ -3151,7 +3236,7 @@ def _dae_value(p: dict) -> PartText:
         rf"Determine the {_dae_word(p)} value of $g$.",
         [
             rf"g(x) = \frac{{{c}({inner})}}{{{k}}} = {coeff}\{fn2} 2x",
-            rf"-1 \le \{fn2} 2x \le 1",
+            rf"-1 {conv.le} \{fn2} 2x {conv.le} 1",
             MemoLine(
                 rf"\text{{{which} }} g = {L(res['amp'])}({edge}) "
                 rf"= {L(res['answer_value'])}",
@@ -3161,7 +3246,7 @@ def _dae_value(p: dict) -> PartText:
     )
 
 
-def _dae_x(p: dict) -> PartText:
+def _dae_x(p: dict, *, conv: Conventions) -> PartText:
     res = dae_model(p).results()
     fn2, amp, x = res["fn2"], res["amp"], res["answer_x"]
     edge = 1 if (p["which"] == "max") == (amp > 0) else -1
@@ -3208,7 +3293,9 @@ def _dip_over(top: str, k: int) -> str:
 
 
 @registers(double_angle_in_p)
-def template_double_angle_in_p(params: dict, detail: str = "full") -> ProblemCard:
+def template_double_angle_in_p(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """The card for 2024 Nov P2 Q5.2: given sin α or cos α as p, an expression in
     a shifted half of α, in terms of p. All 4 marks engine-graded; the memo is the
     double angle, the reduction and the substitution."""
@@ -3253,9 +3340,9 @@ def template_double_angle_in_p(params: dict, detail: str = "full") -> ProblemCar
 _RTQ_AXIS = {("sin", 1): 90, ("sin", -1): 270, ("cos", 1): 0, ("cos", -1): 180}
 
 
-def _rtq_angle(x) -> str:
+def _rtq_angle(x, conv: Conventions) -> str:
     """A solution as the memo prints it: whole degrees exactly, else 2 places."""
-    return _deg(x) if x == int(x) else rf"{_dp2tex(float(x))}^\circ"
+    return _deg(x) if x == int(x) else rf"{conv.dp2tex(float(x))}^\circ"
 
 
 def _rtq_term(c: int, body: str, first: bool) -> str:
@@ -3299,7 +3386,9 @@ def _rtq_radicand(p: dict) -> str:
 
 
 @registers(root_trig_quadratic)
-def template_root_trig_quadratic(params: dict, detail: str = "full") -> ProblemCard:
+def template_root_trig_quadratic(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """2024 Nov P2 Q6.2: f(x) = √(a·r² + b·(a reduction of r) + c) = d, solved on
     an interval. The memo squares, reduces, factorises, rejects a root outside
     [−1; 1] and finds the angles; the solution set (2) is engine-graded, the
@@ -3331,9 +3420,9 @@ def template_root_trig_quadratic(params: dict, detail: str = "full") -> ProblemC
             at = _deg(_RTQ_AXIS[p["ratio"], v])
             refs.append(rf"{r} = {_rtq_value(v)}:\ x = {at} + k \cdot 360^\circ")
         else:
-            ref = _rtq_angle(rtq_ref_angle(p["ratio"], v))
+            ref = _rtq_angle(rtq_ref_angle(p["ratio"], v), conv)
             refs.append(rf"{r} = {_rtq_value(v)}:\ \text{{reference angle }} {ref}")
-    xs = [rf"x = {_rtq_angle(x)}" for x in p["answer_x"]]
+    xs = [rf"x = {_rtq_angle(x, conv)}" for x in p["answer_x"]]
     note = ""
     if p["ratio"] == "cos" and 1 in kept and not closed:
         note = (
@@ -3374,7 +3463,9 @@ def _tgk_fraction(p: dict) -> str:
 
 
 @registers(tan_given_in_k)
-def template_tan_given_in_k(params: dict, detail: str = "full") -> ProblemCard:
+def template_tan_given_in_k(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 5.1: tan θ = k for a whole θ;
     three ratios in terms of k, without a calculator. The co-function and the
     quotient are engine-graded; the compound angle is hand-marked."""
@@ -3528,7 +3619,9 @@ def _rsr_parts(s) -> list[str]:
 
 
 @registers(reduce_sqrt_real)
-def template_reduce_sqrt_real(params: dict, detail: str = "full") -> ProblemCard:
+def template_reduce_sqrt_real(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 5.2: a quotient of three
     reduction factors; simplify it to one ratio, then where its square root is
     real on [0°; 360°]. The ratio (1 of 4) and the set (2) are engine-graded."""
@@ -3537,12 +3630,12 @@ def template_reduce_sqrt_real(params: dict, detail: str = "full") -> ProblemCard
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            REDUCE_SQRT_REAL_PARTS, reduce_sqrt_real, params, detail
+            bind_conv(REDUCE_SQRT_REAL_PARTS, conv), reduce_sqrt_real, params, detail
         ),
     )
 
 
-def _reduce_sqrt_real_simplify(p: dict) -> PartText:
+def _reduce_sqrt_real_simplify(p: dict, *, conv: Conventions) -> PartText:
     rs = [_rsr_ratio(p["r_" + f]) for f in ("f1", "f2", "f3")]
     rs = [rf"({r})" if r.startswith("-") else r for r in rs]
     return PartText(
@@ -3558,14 +3651,14 @@ def _reduce_sqrt_real_simplify(p: dict) -> PartText:
     )
 
 
-def _reduce_sqrt_real_real(p: dict) -> PartText:
+def _reduce_sqrt_real_real(p: dict, *, conv: Conventions) -> PartText:
     ratio, den = _rsr_ratio(p["ratio"]), _rsr_ratio(p["r_f3"])
     zeros = r",\ ".join(_deg(z) for z in sorted(p["undefined"]))
     return PartText(
         r"For which values of $x \in [0^\circ;\ 360^\circ]$ is $\sqrt{E}$ real?",
         [
-            rf"\sqrt{{E}} \text{{ is real where }} E = {ratio} \ge 0",
-            rf"{ratio} \ge 0:\ x \in {_rsr_set(p['region'])}",
+            rf"\sqrt{{E}} \text{{ is real where }} E = {ratio} {conv.ge} 0",
+            rf"{ratio} {conv.ge} 0:\ x \in {_rsr_set(p['region'])}",
             rf"E \text{{ is undefined where }} {den} = 0:\ x = {zeros}",
             _each(  # an interval each
                 _rsr_parts(p["answer_real"]), _RSR_CUP, before=r"x \in ", engine=2
@@ -3624,7 +3717,9 @@ def _cip_sides(p: dict) -> tuple[str, str, list]:
 
 
 @registers(cubes_identity_proof)
-def template_cubes_identity_proof(params: dict, detail: str = "full") -> ProblemCard:
+def template_cubes_identity_proof(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """The card for 2025 Nov P2 6.1: prove a reduction identity whose right side
     is a factored sum or difference of cubes. Hand-marked; the memo goes left
     to right, a line per mark."""
@@ -3687,14 +3782,14 @@ def _atgs_factor(t) -> str:
     return rf"({_atgs_coef(t.q, _SIN, True)}{_atgs_coef(-t.p, _COS, False)})"
 
 
-def _atgs_angle(deg: float) -> str:
+def _atgs_angle(deg: float, conv: Conventions) -> str:
     """An angle to two places, a whole one without its ".0"."""
-    return _rtq_angle(int(deg) if deg == int(deg) else deg)
+    return _rtq_angle(int(deg) if deg == int(deg) else deg, conv)
 
 
 @registers(ap_trig_general_solution)
 def template_ap_trig_general_solution(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for 2025 Nov P2 6.2: three trig terms in an arithmetic sequence
     with d ≠ 0; the general solution. The tan values and x₀ are engine-graded;
@@ -3710,7 +3805,7 @@ def template_ap_trig_general_solution(
     kept, rejected = p["tan_kept"], p["tan_rejected"]
     L = sympy.latex
     ref = round(math.degrees(math.atan(abs(float(kept)))), 2)
-    x0 = _atgs_angle(p["answer_x"])
+    x0 = _atgs_angle(p["answer_x"], conv)
     steps = [
         MemoLine(_atgs_difference(p, expanded=False), hand=1),
         MemoLine(_atgs_difference(p, expanded=True), hand=1),  # the double angle
@@ -3723,7 +3818,9 @@ def template_ap_trig_general_solution(
         rf"\tan x = {L(rejected)}:\ \text{{each term is }} "
         rf"{_atgs_coef(p['b'], _COS2, True)}"
         r",\ \text{so } d = 0\text{: rejected}",
-        MemoLine(rf"\text{{ref }}\angle = {_atgs_angle(ref)};\quad x = {x0}", engine=1),
+        MemoLine(
+            rf"\text{{ref }}\angle = {_atgs_angle(ref, conv)};\quad x = {x0}", engine=1
+        ),
         MemoLine(rf"x = {x0} + k \cdot 180^\circ,\ k \in \mathbb{{Z}}", hand=1),
     ]
     seq = r";\ ".join(
@@ -3740,13 +3837,13 @@ def template_ap_trig_general_solution(
     )
 
 
-def _dat_deg(x) -> str:
-    """An angle as the memo prints it: 22,5° for a half degree, 45° whole."""
+def _dat_deg(x, conv: Conventions) -> str:
+    """An angle as the memo prints it: 22,5° (NSC) for a half degree, 45° whole."""
     v = sympy.Rational(x)
     if v.q == 1:
         return rf"{v}^\circ"
     whole, frac = f"{float(v):.2f}".rstrip("0").split(".")
-    return rf"{whole}{{,}}{frac}^\circ"
+    return rf"{whole}{conv.decimal_tex}{frac}^\circ"
 
 
 def _dat_f(p: dict) -> str:
@@ -3764,26 +3861,28 @@ def _dat_factor(p: dict) -> str:
     return rf"({-p['q']} - \tan 2x)"
 
 
-def _dat_window(p: dict) -> str:
+def _dat_window(p: dict, conv: Conventions) -> str:
     lo, hi = DAT_HALVES[p["half"]]
-    return rf"[{_dat_deg(lo)};\ {_dat_deg(hi)}]"
+    return rf"[{_dat_deg(lo, conv)};\ {_dat_deg(hi, conv)}]"
 
 
 _DAT_CUP = r" \cup "
 
 
-def _dat_set_parts(s) -> list[str]:
+def _dat_set_parts(s, conv: Conventions) -> list[str]:
     """x ∈ [0°; 22,5°] ∪ [112,5°; 135°) after "x ∈", joined by ``_DAT_CUP``,
     a lone point as {x}: an interval or a point each."""
     parts = s.args if isinstance(s, sympy.Union) else (s,)
     out = []
     for piece in sorted(parts, key=lambda q: float(q.inf)):
         if isinstance(piece, sympy.FiniteSet):
-            out += [rf"\{{{_dat_deg(x)}\}}" for x in sorted(piece)]
+            out += [rf"\{{{_dat_deg(x, conv)}\}}" for x in sorted(piece)]
         else:
             lb = "(" if piece.left_open else "["
             rb = ")" if piece.right_open else "]"
-            out.append(rf"{lb}{_dat_deg(piece.start)};\ {_dat_deg(piece.end)}{rb}")
+            out.append(
+                rf"{lb}{_dat_deg(piece.start, conv)};\ {_dat_deg(piece.end, conv)}{rb}"
+            )
     return out
 
 
@@ -3812,7 +3911,9 @@ def _dat_graph(p: dict, with_g: bool) -> str:
 
 
 @registers(double_angle_tan_graph)
-def template_double_angle_tan_graph(params: dict, detail: str = "full") -> ProblemCard:
+def template_double_angle_tan_graph(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 7: f = a·fn(2x) is drawn; the
     student sketches g = tan 2x ± 1 on the same axes, then f's period, f shifted,
     the range of the shift and where a product of the two has a sign. The stem
@@ -3825,13 +3926,16 @@ def template_double_angle_tan_graph(params: dict, detail: str = "full") -> Probl
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            DOUBLE_ANGLE_TAN_GRAPH_PARTS, double_angle_tan_graph, params, detail
+            bind_conv(DOUBLE_ANGLE_TAN_GRAPH_PARTS, conv),
+            double_angle_tan_graph,
+            params,
+            detail,
         ),
         graph_svg=_dat_graph(params, with_g=False),
     )
 
 
-def _double_angle_tan_graph_period(p: dict) -> PartText:
+def _double_angle_tan_graph_period(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "Write down the period of $f$.",
         [
@@ -3844,7 +3948,7 @@ def _double_angle_tan_graph_period(p: dict) -> PartText:
     )
 
 
-def _double_angle_tan_graph_sketch(p: dict) -> PartText:
+def _double_angle_tan_graph_sketch(p: dict, *, conv: Conventions) -> PartText:
     zeros = tan_zeros(p["q"], *DAT_DOMAIN)
     return PartText(
         rf"On the same set of axes, draw the graph of $g(x) = {_dat_g(p)}$ for "
@@ -3857,7 +3961,7 @@ def _double_angle_tan_graph_sketch(p: dict) -> PartText:
             ),
             MemoLine(
                 rf"\tan 2x = {-p['q']}:\ x\text{{-intercepts }} "
-                + r",\ ".join("{" + _dat_deg(z) + "}" for z in zeros),
+                + r",\ ".join("{" + _dat_deg(z, conv) + "}" for z in zeros),
                 hand=1,
             ),
             MemoLine(rf"y\text{{-intercept }} (0;\ {p['q']})", hand=1),
@@ -3866,7 +3970,7 @@ def _double_angle_tan_graph_sketch(p: dict) -> PartText:
     )
 
 
-def _double_angle_tan_graph_shift(p: dict) -> PartText:
+def _double_angle_tan_graph_shift(p: dict, *, conv: Conventions) -> PartText:
     s = p["shift"]
     way = "left" if s > 0 else "right"
     sign = "+" if s > 0 else "-"
@@ -3883,7 +3987,7 @@ def _double_angle_tan_graph_shift(p: dict) -> PartText:
     )
 
 
-def _double_angle_tan_graph_range(p: dict) -> PartText:
+def _double_angle_tan_graph_range(p: dict, *, conv: Conventions) -> PartText:
     m = abs(p["a"])
     return PartText(
         "Write down the range of $h$.",
@@ -3894,13 +3998,13 @@ def _double_angle_tan_graph_range(p: dict) -> PartText:
     )
 
 
-def _double_angle_tan_graph_sign(p: dict) -> PartText:
+def _double_angle_tan_graph_sign(p: dict, *, conv: Conventions) -> PartText:
     rel = r"\geq" if p["rel"] == "ge" else r"\leq"
     product = rf"{_dat_factor(p)}({_dat_f(p)})"
     steps = [
         MemoLine(
             rf"\tan 2x = {-p['q']}:\ x = "
-            + r",\ ".join(_dat_deg(z) for z in p["answer_zeros"]),
+            + r",\ ".join(_dat_deg(z, conv) for z in p["answer_zeros"]),
             engine=1,
         )
     ]
@@ -3919,7 +4023,7 @@ def _double_angle_tan_graph_sign(p: dict) -> PartText:
     same = "the same sign" if g_rel == "ge" else "opposite signs"
     lo, hi = DAT_HALVES[p["half"]]
     asym = [x for x in (-135, -45, 45, 135) if lo <= x <= hi]
-    out = r",\ ".join(_dat_deg(x) for x in asym)
+    out = r",\ ".join(_dat_deg(x, conv) for x in asym)
     steps.append(
         MemoLine(
             rf"g \text{{ and }} f \text{{ have {same} (or one is 0); }} "
@@ -3928,11 +4032,13 @@ def _double_angle_tan_graph_sign(p: dict) -> PartText:
         )
     )
     steps.append(  # a piece each
-        _each(_dat_set_parts(p["answer_sign"]), _DAT_CUP, before=r"x \in ", engine=2)
+        _each(
+            _dat_set_parts(p["answer_sign"], conv), _DAT_CUP, before=r"x \in ", engine=2
+        )
     )
     return PartText(
         rf"Determine the values of $x$ for which ${product} {rel} 0$ in the "
-        rf"interval $x \in {_dat_window(p)}$.",
+        rf"interval $x \in {_dat_window(p, conv)}$.",
         steps,
     )
 
@@ -3946,12 +4052,12 @@ DOUBLE_ANGLE_TAN_GRAPH_PARTS = (
 )
 
 
-def _ps_kappa(p: dict) -> str:
-    """κ as printed: one decimal, with a comma."""
-    return f"{float(p['kappa']):.1f}".replace(".", "{,}")
+def _ps_kappa(p: dict, conv: Conventions) -> str:
+    """κ as printed: one decimal, with the syllabus's decimal mark."""
+    return f"{float(p['kappa']):.1f}".replace(".", conv.decimal_tex)
 
 
-def _ps_scene(p: dict) -> str:
+def _ps_scene(p: dict, conv: Conventions) -> str:
     """The stage as a presentation figure, seen straight on as the source draws
     it: BC level, the base going down the page and flaring out to K and L. Not to
     scale, but it moves with the draw inside ranges tuned to read well: the
@@ -4012,7 +4118,7 @@ def _ps_scene(p: dict) -> str:
                 vertex="K",
                 a="B",
                 b="C",
-                label=f"{kappa:.1f}°".replace(".", ","),
+                label=f"{kappa:.1f}°".replace(".", conv.decimal_text),
                 radius=34,
             ),
             Angle(vertex="B", a="A", b="K", right=True),
@@ -4028,7 +4134,9 @@ def _ps_scene(p: dict) -> str:
 
 
 @registers(puppet_stage)
-def template_puppet_stage(params: dict, detail: str = "full") -> ProblemCard:
+def template_puppet_stage(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 8: the vertical rectangle
     ABCD on the horizontal base BKLC, with triangular sides ABK and DCL. The
     stem gives the area, the ratio and the two base angles; the parts go area →
@@ -4039,17 +4147,19 @@ def template_puppet_stage(params: dict, detail: str = "full") -> ProblemCard:
             rf"A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a "
             rf"horizontal base $BKLC$, closed at the sides by the triangles $ABK$ "
             rf"and $DCL$. In the base, $K\hat{{B}}C = {p['beta']}^\circ$ and "
-            rf"$B\hat{{K}}C = {_ps_kappa(p)}^\circ$. The area of $ABCD$ is "
+            rf"$B\hat{{K}}C = {_ps_kappa(p, conv)}^\circ$. The area of $ABCD$ is "
             rf"${p['area']}\ \text{{cm}}^2$ and $AB : BC = 1 : {p['r']}$."
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(PUPPET_STAGE_PARTS, puppet_stage, params, detail),
-        graph_svg=_ps_scene(params),
+        subparts=compose_parts(
+            bind_conv(PUPPET_STAGE_PARTS, conv), puppet_stage, params, detail
+        ),
+        graph_svg=_ps_scene(params, conv),
     )
 
 
-def _puppet_stage_show(p: dict) -> PartText:
+def _puppet_stage_show(p: dict, *, conv: Conventions) -> PartText:
     r, ab = p["r"], p["ab"]
     return PartText(
         rf"Show that $AB = {ab}\ \text{{cm}}$.",
@@ -4063,11 +4173,11 @@ def _puppet_stage_show(p: dict) -> PartText:
     )
 
 
-def _ps_surd(x) -> str:
-    return rf"{sympy.latex(x)} = {_dp2tex(float(x))}"
+def _ps_surd(x, conv: Conventions) -> str:
+    return rf"{sympy.latex(x)} = {conv.dp2tex(float(x))}"
 
 
-def _puppet_stage_diagonal(p: dict) -> PartText:
+def _puppet_stage_diagonal(p: dict, *, conv: Conventions) -> PartText:
     ab, bc = p["ab"], p["bc"]
     return PartText(
         "Calculate the length of $AC$.",
@@ -4075,13 +4185,13 @@ def _puppet_stage_diagonal(p: dict) -> PartText:
             MemoLine(
                 rf"AC^2 = AB^2 + BC^2 = {ab}^2 + {bc}^2 = {ab**2 + bc**2}", hand=1
             ),
-            MemoLine(rf"AC = {_ps_surd(p['answer_ac'])}\ \text{{cm}}", engine=1),
+            MemoLine(rf"AC = {_ps_surd(p['answer_ac'], conv)}\ \text{{cm}}", engine=1),
         ],
     )
 
 
-def _puppet_stage_base(p: dict) -> PartText:
-    k = _ps_kappa(p)
+def _puppet_stage_base(p: dict, *, conv: Conventions) -> PartText:
+    k = _ps_kappa(p, conv)
     return PartText(
         "Calculate the length of $KC$.",
         [
@@ -4093,23 +4203,23 @@ def _puppet_stage_base(p: dict) -> PartText:
             ),
             MemoLine(
                 rf"KC = \frac{{{p['bc']} \sin {p['beta']}^\circ}}{{\sin {k}^\circ}} "
-                rf"= {_dp2tex(float(p['answer_kc']))}\ \text{{cm}}",
+                rf"= {conv.dp2tex(float(p['answer_kc']))}\ \text{{cm}}",
                 engine=1,
             ),
         ],
     )
 
 
-def _puppet_stage_apex(p: dict) -> PartText:
+def _puppet_stage_apex(p: dict, *, conv: Conventions) -> PartText:
     ab, ak, ac, kc = p["ab"], p["answer_ak"], p["answer_ac"], p["answer_kc"]
     cos_a = (ak**2 + ac**2 - kc**2) / (2 * ak * ac)
     L = sympy.latex
-    kc_t = _dp2tex(float(kc))
+    kc_t = conv.dp2tex(float(kc))
     return PartText(
         r"If $AB = BK$, calculate the size of $K\hat{A}C$.",
         [
             MemoLine(
-                rf"AK^2 = AB^2 + BK^2 = {ab}^2 + {ab}^2;\quad AK = {_ps_surd(ak)}"
+                rf"AK^2 = AB^2 + BK^2 = {ab}^2 + {ab}^2;\quad AK = {_ps_surd(ak, conv)}"
                 r"\ \text{cm}",
                 engine=1,
             ),
@@ -4119,9 +4229,11 @@ def _puppet_stage_apex(p: dict) -> PartText:
                 r"\cos K\hat{A}C",
                 hand=1,
             ),
-            MemoLine(rf"\cos K\hat{{A}}C = {_numtex(f'{float(cos_a):.4f}')}", hand=1),
             MemoLine(
-                rf"K\hat{{A}}C = {_dp2tex(float(p['answer_kac']))}^\circ", engine=1
+                rf"\cos K\hat{{A}}C = {conv.num_tex(f'{float(cos_a):.4f}')}", hand=1
+            ),
+            MemoLine(
+                rf"K\hat{{A}}C = {conv.dp2tex(float(p['answer_kac']))}^\circ", engine=1
             ),
         ],
     )

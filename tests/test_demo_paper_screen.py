@@ -269,6 +269,36 @@ def test_a_question_s_time_has_its_self_marked_score_beside_it(page):
     assert _times(page)[1] == ["Q1", "4:00", q1, f"{out - 1}/{out}"]
 
 
+def test_a_lettered_paper_s_marks_are_tallied_by_question(browser, monkeypatch):
+    # 5(a) and 5(b) are one question's lines: one score each question, not each line
+    from worksheets.paper import DRAFT_PAPERS, question_of
+
+    monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
+    spec = DRAFT_PAPERS["0580_2025_specimen_p4"]
+    context = browser.new_context(viewport={"width": 1280, "height": 800})
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(f"{ORIGIN}/paper/0580_2025_specimen_p4?seed=7")
+    page.click('.qnav a[data-target="memo"]')
+    # 24 questions: the chips start folded under one line, which says what's left
+    fold = page.locator(".sm-fold")
+    assert not page.locator(".sm-q").first.is_visible()
+    assert "lines still to mark" in fold.locator("summary").inner_text()
+    fold.locator("summary").click()
+    chips = page.locator(".sm-q").all_inner_texts()
+    questions = list(dict.fromkeys(question_of(s.number) for s in spec.slots))
+    assert [c.split()[0] for c in chips] == [f"Q{q}" for q in questions]
+    assert page.locator(".sm-q").first.is_visible()
+    context.close()
+
+
+def test_a_paper_that_fits_a_row_shows_its_question_marks_open(page):
+    page.click('.qnav a[data-target="memo"]')
+    assert page.locator(".sm-fold").count() == 0
+    assert page.locator(".sm-q").first.is_visible()
+    assert page.locator(".sm-questions .sm-left").is_visible()
+
+
 def test_a_tick_is_named_for_its_part(page):
     tick = page.get_by_role("button", name="1.1.1 done")
     assert tick.get_attribute("aria-pressed") == "false"

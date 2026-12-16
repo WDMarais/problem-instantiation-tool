@@ -90,9 +90,15 @@ from worksheets.cards import (
     ProblemCard,
     Ticked,
 )
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import register, registers
-from worksheets.templates._compound import PartSpec, PartText, compose_parts
-from worksheets.templates._format import _dec, _dp2tex, _half_up, _numtex
+from worksheets.templates._compound import (
+    PartSpec,
+    PartText,
+    bind_conv,
+    compose_parts,
+)
+from worksheets.templates._format import _half_up
 
 # ── sequences & series: display helpers ────────────────────────────────────────
 
@@ -126,7 +132,7 @@ def _series_display(terms: list) -> str:
 
 @registers(arith_nth_term_formula)
 def template_arith_nth_term_formula(
-    params: dict, detail: str = "full", labeled: bool = True
+    params: dict, detail: str = "full", labeled: bool = True, *, conv: Conventions = NSC
 ) -> ProblemCard:
     m = arith_seq.nth_term_model(params)
     a = m.givens["a"]
@@ -152,7 +158,7 @@ def template_arith_nth_term_formula(
 
 @registers(arith_find_term)
 def template_arith_find_term(
-    params: dict, detail: str = "full", labeled: bool = True
+    params: dict, detail: str = "full", labeled: bool = True, *, conv: Conventions = NSC
 ) -> ProblemCard:
     m = arith_seq.find_term_model(params)
     a, nt, (t1, t2, t3) = m.givens["a"], m.givens["k"], m.givens["terms"]
@@ -177,7 +183,9 @@ def template_arith_find_term(
 
 
 @registers(arith_find_n)
-def template_arith_find_n(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_find_n(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = arith_seq.find_n_model(params)
     a, target, (t1, t2, t3) = m.givens["a"], m.givens["value"], m.givens["terms"]
     d, ans = m.ask("which_term").result("d"), m.ask("which_term").result("n_value")
@@ -201,7 +209,9 @@ def template_arith_find_n(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(arith_find_missing)
-def template_arith_find_missing(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_find_missing(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = arith_seq.find_missing_model(params)
     tb, ta, ans = m.givens["before"], m.givens["after"], m.ask("missing").result("x")
     if detail == "full":
@@ -220,7 +230,9 @@ def template_arith_find_missing(params: dict, detail: str = "full") -> ProblemCa
 
 
 @registers(arith_next_terms)
-def template_arith_next_terms(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_next_terms(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = arith_seq.next_terms_model(params)
     shown, last, ask = list(m.givens["terms"]), m.givens["last"], m.ask("next_two")
     d, n1, n2 = ask.result("d"), ask.result("next_1"), ask.result("next_2")
@@ -244,7 +256,7 @@ def template_arith_next_terms(params: dict, detail: str = "full") -> ProblemCard
 
 @registers(geo_nth_term_formula)
 def template_geo_nth_term_formula(
-    params: dict, detail: str = "full", labeled: bool = True
+    params: dict, detail: str = "full", labeled: bool = True, *, conv: Conventions = NSC
 ) -> ProblemCard:
     m = geo_seq.nth_term_model(params)
     a, r = m.givens["a"], m.ask("general_term").result("r")
@@ -269,7 +281,7 @@ def template_geo_nth_term_formula(
 
 @registers(geo_find_term)
 def template_geo_find_term(
-    params: dict, detail: str = "full", labeled: bool = True
+    params: dict, detail: str = "full", labeled: bool = True, *, conv: Conventions = NSC
 ) -> ProblemCard:
     m = geo_seq.find_term_model(params)
     a, nt, (t1, t2, t3) = m.givens["a"], m.givens["k"], m.givens["terms"]
@@ -309,7 +321,7 @@ def _quad_formula_latex(a: int, b: int, c: int) -> str:
 
 @registers(quad_nth_term_formula)
 def template_quad_nth_term_formula(
-    params: dict, detail: str = "full", labeled: bool = True
+    params: dict, detail: str = "full", labeled: bool = True, *, conv: Conventions = NSC
 ) -> ProblemCard:
     m = quad_seq.nth_term_model(params)
     ask = m.ask("general_term")
@@ -338,7 +350,7 @@ def template_quad_nth_term_formula(
 
 @registers(quad_find_term)
 def template_quad_find_term(
-    params: dict, detail: str = "full", labeled: bool = True
+    params: dict, detail: str = "full", labeled: bool = True, *, conv: Conventions = NSC
 ) -> ProblemCard:
     m = quad_seq.find_term_model(params)
     ask = m.ask("term")
@@ -367,7 +379,9 @@ def template_quad_find_term(
 
 
 @registers(quad_consecutive_diff)
-def template_quad_consecutive_diff(params: dict, detail: str = "full") -> ProblemCard:
+def template_quad_consecutive_diff(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = quad_seq.consecutive_diff_model(params)
     ask = m.ask("larger_term")
     a, b = ask.result("a"), ask.result("b")
@@ -399,7 +413,9 @@ def template_quad_consecutive_diff(params: dict, detail: str = "full") -> Proble
 
 
 @registers(quad_shift_negative)
-def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemCard:
+def template_quad_shift_negative(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = quad_seq.shift_negative_model(params)
     shown, last = list(m.givens["terms"]), m.givens["last"]
     gt = sympy.latex(m.givens["T_n"])
@@ -414,14 +430,14 @@ def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemC
                 engine=1,
             ),
             MemoLine(
-                rf"T_1 = T_{{{last}}} = {tb}\ \text{{must stay}} \ge 0;\ "
-                rf"{tb} + m \ge 0 \;\Rightarrow\; m \ge {m_lo}",
+                rf"T_1 = T_{{{last}}} = {tb}\ \text{{must stay}} {conv.ge} 0;\ "
+                rf"{tb} + m {conv.ge} 0 \;\Rightarrow\; m {conv.ge} {m_lo}",
                 engine=1,
             ),
-            MemoLine(rf"\therefore\ {m_lo} \le m < {m_hi}", engine=1),
+            MemoLine(rf"\therefore\ {m_lo} {conv.le} m < {m_hi}", engine=1),
         ]
     else:
-        steps = [MemoLine(rf"{m_lo} \le m < {m_hi}", engine=3)]
+        steps = [MemoLine(rf"{m_lo} {conv.le} m < {m_hi}", engine=3)]
     return ProblemCard(
         instruction=(
             rf"The value of $m$ is added to each term of the quadratic sequence "
@@ -434,7 +450,9 @@ def template_quad_shift_negative(params: dict, detail: str = "full") -> ProblemC
 
 
 @registers(quad_next_terms)
-def template_quad_next_terms(params: dict, detail: str = "full") -> ProblemCard:
+def template_quad_next_terms(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = quad_seq.next_terms_model(params)
     shown, ask = list(m.givens["terms"]), m.ask("next_two")
     n1, n2 = ask.result("next_1"), ask.result("next_2")
@@ -456,7 +474,9 @@ def template_quad_next_terms(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(quad_find_n)
-def template_quad_find_n(params: dict, detail: str = "full") -> ProblemCard:
+def template_quad_find_n(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = quad_seq.find_n_model(params)
     ask = m.ask("which_term")
     a, b, c = ask.result("a"), ask.result("b"), ask.result("c")
@@ -537,7 +557,9 @@ def _classify_reason(terms: list[int], answer: str) -> list[str]:
 
 
 @registers(identify_sequence_type)
-def template_identify_sequence_type(params: dict, detail: str = "full") -> ProblemCard:
+def template_identify_sequence_type(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     terms = [params["t1"], params["t2"], params["t3"], params["t4"]]
     reason = _classify_reason(terms, params["answer"])
     steps = reason if detail == "full" else [reason[-1]]
@@ -592,7 +614,9 @@ def _possible_reason(terms: list[int]) -> list[str]:
 
 
 @registers(possible_sequence_types)
-def template_possible_sequence_types(params: dict, detail: str = "full") -> ProblemCard:
+def template_possible_sequence_types(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     terms = [params["t1"], params["t2"], params["t3"]]
     reason = _possible_reason(terms)
     steps = reason if detail == "full" else [reason[-1]]
@@ -612,7 +636,11 @@ def template_possible_sequence_types(params: dict, detail: str = "full") -> Prob
 
 @registers(arithmetic_series_sum)
 def template_arith_series_sum(
-    params: dict, detail: str = "full", display: str = "terms"
+    params: dict,
+    detail: str = "full",
+    display: str = "terms",
+    *,
+    conv: Conventions = NSC,
 ) -> ProblemCard:
     """``display="stated"`` names the first term and the common difference in
     words instead of printing the first three terms, as some papers do; reading
@@ -653,7 +681,9 @@ def template_arith_series_sum(
 
 
 @registers(geometric_series_finite)
-def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_series_finite(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = series_fam.geo_finite_model(params)
     a, n, (t1, t2, t3) = m.givens["a"], m.givens["k"], m.givens["terms"]
     r, ans = m.ask("sum").result("r"), m.ask("sum").result("S_k")
@@ -682,7 +712,9 @@ def template_geo_series_finite(params: dict, detail: str = "full") -> ProblemCar
 
 
 @registers(geometric_series_infinite)
-def template_geo_series_infinite(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_series_infinite(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = series_fam.geo_infinite_model(params)
     a, (t1, t2, t3), ask = m.givens["a"], m.givens["terms"], m.ask("sum_to_infinity")
     r, ans = ask.result("r"), ask.result("S_inf")
@@ -714,7 +746,9 @@ def template_geo_series_infinite(params: dict, detail: str = "full") -> ProblemC
 
 
 @registers(arith_from_two_terms)
-def template_arith_from_two_terms(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_from_two_terms(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = arith_seq.from_two_terms_model(params)
     p, q, tp, tq = (m.givens[k] for k in ("p", "q", "t_p", "t_q"))
     d, a = m.ask("a_and_d").result("d"), m.ask("a_and_d").result("a")
@@ -738,7 +772,9 @@ def template_arith_from_two_terms(params: dict, detail: str = "full") -> Problem
 
 
 @registers(geo_from_two_terms)
-def template_geo_from_two_terms(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_from_two_terms(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = geo_seq.from_two_terms_model(params)
     p, q, tp, tq = (m.givens[k] for k in ("p", "q", "t_p", "t_q"))
     ask = m.ask("a_and_r")
@@ -764,7 +800,9 @@ def template_geo_from_two_terms(params: dict, detail: str = "full") -> ProblemCa
 
 
 @registers(geo_find_missing)
-def template_geo_find_missing(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_find_missing(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = geo_seq.find_missing_model(params)
     tb, ta, ans = m.givens["before"], m.givens["after"], m.ask("missing").result("x")
     if detail == "full":
@@ -786,7 +824,9 @@ def template_geo_find_missing(params: dict, detail: str = "full") -> ProblemCard
 
 
 @registers(geo_find_n)
-def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_find_n(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = geo_seq.find_n_model(params)
     a, target, (t1, t2, t3) = m.givens["a"], m.givens["value"], m.givens["terms"]
     ask = m.ask("which_term")
@@ -823,7 +863,9 @@ def template_geo_find_n(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(geo_next_terms)
-def template_geo_next_terms(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_next_terms(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = geo_seq.next_terms_model(params)
     shown, last, ask = list(m.givens["terms"]), m.givens["last"], m.ask("next_two")
     r, n1, n2 = ask.result("r"), ask.result("next_1"), ask.result("next_2")
@@ -843,7 +885,9 @@ def template_geo_next_terms(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(arith_series_find_n)
-def template_arith_series_find_n(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_series_find_n(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = series_fam.find_n_model(params)
     a, sn = m.givens["a"], m.givens["total"]
     d, ans = m.ask("terms").result("d"), m.ask("terms").result("n_value")
@@ -867,7 +911,9 @@ def template_arith_series_find_n(params: dict, detail: str = "full") -> ProblemC
 
 
 @registers(arith_series_sigma)
-def template_arith_series_sigma(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_series_sigma(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     m = series_fam.sigma_model(params)
     p, q, n = m.givens["p"], m.givens["q"], m.givens["k"]
     ans = m.ask("sigma").result("value")
@@ -901,7 +947,7 @@ def _lin(p: int, q: int) -> str:
     return f"{head} {'+' if q > 0 else '-'} {abs(q)}"
 
 
-def _root_tex(r: sympy.Expr, below: int) -> str:
+def _root_tex(r: sympy.Expr, below: int, conv: Conventions) -> str:
     """A critical value to two places, or more if two would round it up to the
     whole number ``below`` it must stay under; exact when it is whole."""
     if r.is_integer:
@@ -909,12 +955,14 @@ def _root_tex(r: sympy.Expr, below: int) -> str:
     for dp in range(2, 7):
         v = _half_up(float(r), dp)
         if v < below:
-            return _numtex(f"{v:.{dp}f}")
+            return conv.num_tex(f"{v:.{dp}f}")
     raise ValueError(f"{r} rounds up to {below} at every precision tried")
 
 
 @registers(quad_pattern_in_x)
-def template_quad_pattern_in_x(params: dict, detail: str = "full") -> ProblemCard:
+def template_quad_pattern_in_x(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 quadratic pattern with x in its
     terms: x, the general term, then a sum of first differences against a target
     (see ``content/problems/quad_pattern_in_x.py``)."""
@@ -925,11 +973,13 @@ def template_quad_pattern_in_x(params: dict, detail: str = "full") -> ProblemCar
         # thin spaces after the semicolons: word spaces overran an A5 print column
         display_math=r";\, ".join(shown) + r";\, \dots",
         worked_steps=[],
-        subparts=compose_parts(QUAD_X_PARTS, quad_pattern_in_x, p, detail),
+        subparts=compose_parts(
+            bind_conv(QUAD_X_PARTS, conv), quad_pattern_in_x, p, detail
+        ),
     )
 
 
-def _quad_x_value(p: dict) -> PartText:
+def _quad_x_value(p: dict, conv: Conventions) -> PartText:
     ps, qs = p["ps"], p["qs"]
     d = [(ps[i + 1] - ps[i], qs[i + 1] - qs[i]) for i in range(3)]
     s = [(d[i + 1][0] - d[i][0], d[i + 1][1] - d[i][1]) for i in range(2)]
@@ -955,7 +1005,7 @@ def _quad_x_value(p: dict) -> PartText:
     )
 
 
-def _quad_x_general(p: dict) -> PartText:
+def _quad_x_general(p: dict, conv: Conventions) -> PartText:
     ask = quad_pattern_in_x_model(p).ask("general")
     a, b, c = ask.result("a"), ask.result("b"), ask.result("c")
     t = list(ask.result("values"))
@@ -973,7 +1023,7 @@ def _quad_x_general(p: dict) -> PartText:
     )
 
 
-def _quad_x_sum(p: dict) -> PartText:
+def _quad_x_sum(p: dict, conv: Conventions) -> PartText:
     m = quad_pattern_in_x_model(p)
     ask = m.ask("n_sum")
     a, d1, k, n_ans = (
@@ -988,6 +1038,7 @@ def _quad_x_sum(p: dict) -> PartText:
     standard = sympy.expand(sign * (s_n - k))
     lo, hi = sorted(sympy.solve(standard, n), key=float)
     word, rel = ("greater", ">") if a > 0 else ("less", "<")
+    lo_l, hi_l = _root_tex(lo, n_ans, conv), _root_tex(hi, n_ans, conv)
     return PartText(
         f"Determine the smallest value of $n$ for which the sum of the first $n$ "
         f"first differences of the pattern is {word} than ${k}$.",
@@ -1001,10 +1052,10 @@ def _quad_x_sum(p: dict) -> PartText:
             ),
             rf"{sympy.latex(s_n)} {rel} {k}",
             MemoLine(rf"{sympy.latex(standard)} > 0", hand=1),
-            rf"n < {_root_tex(lo, n_ans)} \ \text{{or}}\ n > {_root_tex(hi, n_ans)}",
+            rf"n < {lo_l} \ \text{{or}}\ n > {hi_l}",
             # the memo's two marks here: the selection (n > 0) by hand, the n graded
             MemoLine.of(
-                Ticked(rf"n > {_root_tex(hi, n_ans)}\ \ (n > 0)", hand=1),
+                Ticked(rf"n > {hi_l}\ \ (n > 0)", hand=1),
                 rf" \;\Rightarrow\; n = {n_ans}",
                 engine=1,
             ),
@@ -1022,18 +1073,20 @@ QUAD_X_PARTS = (
 # ── sequences & series: a geometric series from words, two clocks (compound) ────
 
 
-def _exact_or_dp2(q: sympy.Rational) -> tuple[str, str]:
+def _exact_or_dp2(q: sympy.Rational, conv: Conventions) -> tuple[str, str]:
     """A rational as a memo prints it, and the value to compare against: a short
     decimal when it ends within six places, else the fraction and its value to
     two places."""
     if (q * 10**6).is_integer:
-        return _dec(float(q)), _dec(float(q))
-    value = _dp2tex(_half_up(q))
+        return conv.dec(float(q)), conv.dec(float(q))
+    value = conv.dp2tex(_half_up(q))
     return rf"{sympy.latex(q)} \approx {value}", value
 
 
 @registers(slow_clock_series)
-def template_slow_clock_series(params: dict, detail: str = "full") -> ProblemCard:
+def template_slow_clock_series(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 geometric series from words: the
     time a slowing clock shows, then whether it ever shows a later time (see
     ``content/problems/slow_clock_series.py``)."""
@@ -1049,17 +1102,19 @@ def template_slow_clock_series(params: dict, detail: str = "full") -> ProblemCar
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(SLOW_CLOCK_PARTS, slow_clock_series, p, detail),
+        subparts=compose_parts(
+            bind_conv(SLOW_CLOCK_PARTS, conv), slow_clock_series, p, detail
+        ),
     )
 
 
-def _clock_time(p: dict) -> PartText:
+def _clock_time(p: dict, conv: Conventions) -> PartText:
     m = slow_clock_series_model(p)
     ask = m.ask("time")
     b, f = m.givens["b"], m.givens["f"]
     d, n, a, r = (ask.result(k) for k in ("duration", "n", "a", "r"))
-    a_l, r_l = _dec(float(a)), sympy.latex(r)
-    s_n = _dp2tex(_half_up(ask.result("s_n")))
+    a_l, r_l = conv.dec(float(a)), sympy.latex(r)
+    s_n = conv.dp2tex(_half_up(ask.result("s_n")))
     return PartText(
         f"Determine the time clock B shows when clock A shows {p['end']}. Give "
         "the time to the nearest minute.",
@@ -1080,7 +1135,7 @@ def _clock_time(p: dict) -> PartText:
                 engine=1,
             ),
             MemoLine(
-                rf"\text{{{p['start']} + {_num_text(s_n)} minutes}} \approx "
+                rf"\text{{{p['start']} + {_num_text(s_n, conv)} minutes}} \approx "
                 rf"\text{{{ask.result('time')}}}",
                 engine=1,
             ),
@@ -1088,17 +1143,18 @@ def _clock_time(p: dict) -> PartText:
     )
 
 
-def _num_text(tex: str) -> str:
-    """A ``_numtex`` number for use inside ``\\text{}``: the comma unbraced."""
-    return tex.replace("{,}", ",")
+def _num_text(tex: str, conv: Conventions) -> str:
+    """A ``conv.num_tex`` number for use inside ``\\text{}``: its math decimal
+    mark (NSC's braced comma) swapped for the prose one."""
+    return tex.replace(conv.decimal_tex, conv.decimal_text)
 
 
-def _clock_ever(p: dict) -> PartText:
+def _clock_ever(p: dict, conv: Conventions) -> PartText:
     m = slow_clock_series_model(p)
     ask = m.ask("ever")
-    a_l, r_l = _dec(float(ask.result("a"))), sympy.latex(ask.result("r"))
+    a_l, r_l = conv.dec(float(ask.result("a"))), sympy.latex(ask.result("r"))
     k, target = ask.result("target_minutes"), m.givens["target"]
-    inf_l, inf_v = _exact_or_dp2(ask.result("s_inf"))
+    inf_l, inf_v = _exact_or_dp2(ask.result("s_inf"), conv)
     if ask.result("ever") == "yes":
         verdict = [
             rf"{k} < {inf_v}",
@@ -1164,7 +1220,7 @@ def _arith_sigma_tex(p: dict) -> str:
 
 @registers(arith_series_term_sum_sigma)
 def template_arith_series_term_sum_sigma(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for one arithmetic series: which term takes a
     value, Sₙ in terms of n, then a Σ from part-way (see
@@ -1277,7 +1333,11 @@ register(quad_nth_unlabeled, partial(template_quad_nth_term_formula, labeled=Fal
 
 @registers(arithmetic_series)
 def template_arithmetic_series(
-    params: dict, detail: str = "full", display: str = "terms"
+    params: dict,
+    detail: str = "full",
+    display: str = "terms",
+    *,
+    conv: Conventions = NSC,
 ) -> ProblemCard:
     """Compound (shared-stem) card for one arithmetic series (see
     ``content/problems/arithmetic_series.py``). ``display="terms"`` prints its
@@ -1394,7 +1454,7 @@ ARITHMETIC_SERIES_PARTS = (
 
 @registers(quad_pattern_from_differences)
 def template_quad_pattern_from_differences(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for a quadratic pattern printed only through
     its first differences (``content/problems/quad_pattern_from_differences.py``)."""
@@ -1480,7 +1540,9 @@ QUAD_PATTERN_FROM_DIFFERENCES_PARTS = (
 
 
 @registers(quad_pattern_show)
-def template_quad_pattern_show(params: dict, detail: str = "full") -> ProblemCard:
+def template_quad_pattern_show(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for three show-thats on one quadratic pattern
     (``content/problems/quad_pattern_show.py``)."""
     m = quad_pattern_show_model(params)
@@ -1570,7 +1632,9 @@ QUAD_PATTERN_SHOW_PARTS = (
 
 
 @registers(shrinking_circles)
-def template_shrinking_circles(params: dict, detail: str = "full") -> ProblemCard:
+def template_shrinking_circles(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for circles that halve
     (``content/problems/shrinking_circles.py``)."""
     m = shrinking_circles_model(params)
@@ -1584,7 +1648,7 @@ def template_shrinking_circles(params: dict, detail: str = "full") -> ProblemCar
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            SHRINKING_CIRCLES_PARTS, shrinking_circles, values, detail
+            bind_conv(SHRINKING_CIRCLES_PARTS, conv), shrinking_circles, values, detail
         ),
     )
 
@@ -1598,7 +1662,7 @@ def _halved(whole, half) -> str:
     return frac if half != int(half) else f"{frac} = {half}"
 
 
-def _shrinking_circles_radius(v: dict) -> PartText:
+def _shrinking_circles_radius(v: dict, conv: Conventions) -> PartText:
     big_r, k = v["R"], v["k"]
     lx = sympy.latex
     return PartText(
@@ -1615,7 +1679,7 @@ def _shrinking_circles_radius(v: dict) -> PartText:
     )
 
 
-def _shrinking_circles_area_sum(v: dict) -> PartText:
+def _shrinking_circles_area_sum(v: dict, conv: Conventions) -> PartText:
     n_circles = v["N"]
     lx = sympy.latex
     third = sympy.pi * (sympy.Rational(v["r_2"]) / 2) ** 2
@@ -1640,14 +1704,14 @@ def _shrinking_circles_area_sum(v: dict) -> PartText:
             ),
             MemoLine(
                 rf"= {lx(v['S_N'])} \approx "
-                rf"{_dp2tex(_half_up(float(v['S_N'].evalf(30)), 2))}\text{{ cm}}^2",
+                rf"{conv.dp2tex(_half_up(float(v['S_N'].evalf(30)), 2))}\text{{ cm}}^2",
                 engine=1,
             ),
         ],
     )
 
 
-def _shrinking_circles_which_circle(v: dict) -> PartText:
+def _shrinking_circles_which_circle(v: dict, conv: Conventions) -> PartText:
     lx = sympy.latex
     power, n_c = v["power"], v["circle_n"]
     return PartText(
@@ -1677,7 +1741,9 @@ SHRINKING_CIRCLES_PARTS = (
 
 
 @registers(geo_sigma_upper_limit)
-def template_geo_sigma_upper_limit(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_sigma_upper_limit(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for a geometric series, its general term and a
     Σ of it solved for its upper limit
     (``content/problems/geo_sigma_upper_limit.py``)."""
@@ -1755,7 +1821,7 @@ GEO_SIGMA_UPPER_LIMIT_PARTS = (
 
 @registers(linked_series_first_term)
 def template_linked_series_first_term(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Card for an arithmetic and a geometric sequence with one unknown first term
     (``content/problems/linked_series_first_term.py``)."""
@@ -1842,7 +1908,9 @@ def _bracketed(v) -> str:
 
 
 @registers(geo_series_in_t)
-def template_geo_series_in_t(params: dict, detail: str = "full") -> ProblemCard:
+def template_geo_series_in_t(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for an infinite geometric series in t: show t,
     a term as a single power, the sum to infinity (see
     ``content/problems/geo_series_in_t.py``)."""
@@ -1932,7 +2000,9 @@ def _summand(alpha: int, beta: int, var: str = "p") -> str:
 
 
 @registers(arith_sigma_lower_limit)
-def template_arith_sigma_lower_limit(params: dict, detail: str = "full") -> ProblemCard:
+def template_arith_sigma_lower_limit(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for an arithmetic Σ with an unknown lower limit:
     a difference of two terms, then k (see
     ``content/problems/arith_sigma_lower_limit.py``)."""
@@ -2006,7 +2076,7 @@ ARITH_SIGMA_LOWER_LIMIT_PARTS = (
 
 @registers(quad_pattern_context_max)
 def template_quad_pattern_context_max(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for a quadratic pattern in context: the next
     value, Tₙ shown, the maximum, a value's second time (see

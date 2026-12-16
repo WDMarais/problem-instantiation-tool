@@ -13,6 +13,7 @@ from .exceptions import (
     AnswerFormError,
     AttemptValidationError,
     CanonicalResolutionError,
+    SetPartialRuleError,
 )
 from .schemas import (
     MistakeType,
@@ -102,6 +103,12 @@ _ANSWER_FORMS: dict[str, Callable[[sympy.Basic], bool]] = {
     "product": lambda e: isinstance(e, sympy.Mul),
     "sum": lambda e: isinstance(e, sympy.Add),
     "factorised": lambda e: not isinstance(e, sympy.Add),
+    # "simplify" an algebraic fraction: top and bottom share no factor with a letter
+    # in it. The fraction copied back keeps its common bracket; a number left
+    # uncancelled (4p/(2p + 8)) is not judged here, as the source's memos accept it.
+    "lowest_terms": lambda e: (
+        not sympy.gcd(*sympy.fraction(sympy.together(e))).free_symbols
+    ),
     # "to a single trigonometric ratio": a number times one trig function, 2 sin x
     # or −tan 2x. A quotient of ratios, even one equal to it, is not one.
     "single_ratio": lambda e: isinstance(
@@ -148,6 +155,9 @@ _DECIMAL_REL_TOL = 1e-3
 # exactly: 0.18 for 7/40 is off by exactly 0.005, but 0.18 - 0.175 in floats is
 # 0.0050000000000000044.
 _FLOAT_SLACK = 1e-9
+
+# set_equality partial-credit rules (a step's "set_partial")
+SET_PARTIAL_RULES = frozenset({"per_element", "mark_off_per_error"})
 
 
 def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -468,6 +478,15 @@ class _StepSpec:
         self.tolerance: float = spec_dict.get("tolerance", 0.0)
         self.rel_tol: float = spec_dict.get("rel_tol", 0.0)
         self.partial_credit: bool = spec_dict.get("partial_credit", True)
+        # set_equality's partial rule. The default ("per_element") gives a mark per
+        # right element; "mark_off_per_error" starts from full marks and takes one
+        # off per value wrong or missing (Cambridge: "B1 for 2 correct" of 3).
+        self.set_partial: str = spec_dict.get("set_partial", "per_element")
+        if self.set_partial not in SET_PARTIAL_RULES:
+            raise SetPartialRuleError(
+                self.set_partial,
+                f"set_partial must be one of {sorted(SET_PARTIAL_RULES)}",
+            )
         # symbolic_equality accepts a decimal equivalent of a numeric answer by
         # default (generous, matching DBE marking). A problem that requires exact
         # / surd form ("leave your answer in simplest surd form") sets this True.
@@ -475,6 +494,12 @@ class _StepSpec:
         # A "simplify to a product / a sum" step also constrains the answer's shape;
         # symbolic equality alone cannot tell a simplification from its own input.
         self.answer_form: str | None = spec_dict.get("answer_form")
+        # A correct answer that implies the method marks before it (Cambridge: "a
+        # correct answer earns full marks"; the M ticks are implied). Opt-in on the
+        # answer step: when it earns all its marks, every earlier step of the same
+        # part earns all of its own. Wrong, the earlier steps keep their own marks.
+        self.part: str | None = spec_dict.get("part")
+        self.implies_earlier: bool = spec_dict.get("implies_earlier", False)
         if self.answer_form is not None and not _answer_form_ok(
             self.canonical, self.answer_form
         ):
@@ -675,6 +700,14 @@ def _rate_submitted_step(
         canonical_set = frozenset(_set_element_key(v) for v in spec.canonical)
         if student_set == canonical_set:
             return MistakeType.correct, spec.marks_possible
+        if spec.partial_credit and spec.set_partial == "mark_off_per_error":
+            # a value wrong in place of a right one is one error, not two: the
+            # errors are the larger of the values missing and the values not in
+            # the answer. {-14, -5, 7} for {-14, -5, 1} is 1 of 2
+            errors = max(
+                len(canonical_set - student_set), len(student_set - canonical_set)
+            )
+            return MistakeType.computation_error, max(0, spec.marks_possible - errors)
         if spec.partial_credit and spec.marks_possible > 1:
             # a mark per right element, less one per element listed beyond the
             # answer's count, never below 0: {0; 3; 5} for {0; 3} is 1 of 2, not
@@ -820,6 +853,7 @@ class VerifierChain:
                     )
                 )
 
+        step_ratings = self._credit_implied(step_ratings)
         total_awarded = sum(r.marks_awarded for r in step_ratings)
         total_possible = sum(r.marks_possible for r in step_ratings)
         return SolutionRating(
@@ -828,6 +862,28 @@ class VerifierChain:
             marks_possible=total_possible,
             is_correct=total_awarded == total_possible,
         )
+
+    def _credit_implied(self, ratings: list[StepRating]) -> list[StepRating]:
+        """``ratings`` with the steps a fully correct ``implies_earlier`` step
+        implies (the earlier steps of its part) raised to their full marks."""
+        implied: set[int] = set()
+        for r in ratings:
+            spec = self._step_specs[r.index]
+            if spec.implies_earlier and r.marks_awarded == r.marks_possible:
+                implied |= {
+                    i for i in range(r.index) if self._step_specs[i].part == spec.part
+                }
+        return [
+            r.model_copy(
+                update={
+                    "marks_awarded": r.marks_possible,
+                    "mistake_type": MistakeType.correct,
+                }
+            )
+            if r.index in implied and r.marks_awarded < r.marks_possible
+            else r
+            for r in ratings
+        ]
 
 
 def build_verifier_chain(

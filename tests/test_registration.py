@@ -20,9 +20,14 @@ def _problem(pid):
     return types.SimpleNamespace(id=pid)
 
 
+def _template(params, detail="full", *, conv=None):
+    """A stand-in: registration only reads its signature (it must take ``conv``)."""
+    return params
+
+
 def test_the_decorator_registers_and_returns_the_template(fresh):
     @registers(_problem("p"))
-    def template_p(params, detail="full"):
+    def template_p(params, detail="full", *, conv=None):
         return params
 
     entries = {}
@@ -32,13 +37,13 @@ def test_the_decorator_registers_and_returns_the_template(fresh):
 
 
 def test_a_problem_registered_twice_is_refused(fresh):
-    register(_problem("p"), print)
+    register(_problem("p"), _template)
     with pytest.raises(DuplicateRegistrationError, match="p is registered twice"):
-        register(_problem("p"), print)
+        register(_problem("p"), _template)
 
 
 def test_a_listed_problem_cannot_also_be_registered(fresh):
-    register(_problem("p"), print)
+    register(_problem("p"), _template)
     with pytest.raises(DuplicateRegistrationError, match="listed and registered: p"):
         registration.merge_into({"p": object()})
 
