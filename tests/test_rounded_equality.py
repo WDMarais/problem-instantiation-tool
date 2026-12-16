@@ -92,6 +92,13 @@ def test_the_rounded_text():
     assert rounded_text(BD**2, ("sf", 3)) == "500"
 
 
+def test_the_rounded_text_stays_positional_past_the_units():
+    # a kept figure in the tens or beyond: Decimal alone would print 1.50E+3
+    assert rounded_text(sympy.Rational(149986, 100), ("sf", 3)) == "1500"
+    assert rounded_text(sympy.Integer(123456), ("sf", 3)) == "123000"
+    assert rounded_text(sympy.Rational(-4567, 1), ("sf", 2)) == "-4600"
+
+
 @pytest.mark.parametrize(
     "spec",
     [
