@@ -1025,16 +1025,27 @@ class NotADecimalError(ValueError):
     """A tree's probability that does not end within four decimal places."""
 
 
+_TREE_BRANCHES = ("p", "p_not", "q1", "q1_not", "q2", "q2_not")
+
+
 def _tree_figure(p: dict, conv: Conventions) -> str:
     """The tree on its side: the first fork, then a fork after each branch, each
     branch with its probability and each end with its outcome."""
-    a, a_not, b, b_not = CONDITIONAL_TREE_CONTEXTS[p["context"]]["labels"]
+    labels = CONDITIONAL_TREE_CONTEXTS[p["context"]]["labels"]
+    return _tree_svg(labels, {k: _plain(p[k], conv) for k in _TREE_BRANCHES})
+
+
+def _tree_svg(labels: tuple[str, str, str, str], probs: dict[str, str]) -> str:
+    """A two-stage tree on its side. ``labels`` name the first event, its
+    complement, the second event and its complement; ``probs`` gives each branch's
+    printed text by its key in ``_TREE_BRANCHES``."""
+    a, a_not, b, b_not = labels
     pts = [Point("O", 0, 0, dot=False, label="")]
     segs = []
-    first = (("F1", 60, a, p["p"]), ("F0", -60, a_not, p["p_not"]))
+    first = (("F1", 60, a, probs["p"]), ("F0", -60, a_not, probs["p_not"]))
     seconds = {
-        "F1": ((30, b, p["q1"]), (-30, b_not, p["q1_not"])),
-        "F0": ((30, b, p["q2"]), (-30, b_not, p["q2_not"])),
+        "F1": ((30, b, probs["q1"]), (-30, b_not, probs["q1_not"])),
+        "F0": ((30, b, probs["q2"]), (-30, b_not, probs["q2_not"])),
     }
     for name, y, label, prob in first:
         up = 1.0 if y > 0 else -1.0
@@ -1055,7 +1066,7 @@ def _tree_figure(p: dict, conv: Conventions) -> str:
                 60,
                 y / 2,
                 dot=False,
-                label=_plain(prob, conv),
+                label=prob,
                 label_dir=(-0.4, up),
             ),
         ]
@@ -1079,7 +1090,7 @@ def _tree_figure(p: dict, conv: Conventions) -> str:
                     185,
                     y + dy / 2,
                     dot=False,
-                    label=_plain(q, conv),
+                    label=q,
                     label_dir=(-0.3, 1.0 if dy > 0 else -1.0),
                 ),
             ]
