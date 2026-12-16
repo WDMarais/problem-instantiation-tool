@@ -19,6 +19,9 @@ from content.problems.factorise_skills import (
     factorise_sign_case,
 )
 from content.problems.factorised_roots import factorised_roots
+from content.problems.fraction_equation_cross_multiply import (
+    fraction_equation_cross_multiply,
+)
 from content.problems.integers_in_double_inequality import integers_in_double_inequality
 from content.problems.linear_equation import problem as linear_add_pos_problem
 from content.problems.linear_equations import (
@@ -1122,6 +1125,33 @@ def template_algebraic_fraction_simplify(
         instruction="Simplify.",
         display_math=rf"\dfrac{{{top}}}{{{bottom}}}",
         worked_steps=full if detail == "full" else full[2:],
+    )
+
+
+@registers(fraction_equation_cross_multiply)
+def template_fraction_equation_cross_multiply(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """a y/(b y + c) = p/q: multiply by both denominators, expand, collect, divide
+    (Cambridge 0580 2025 Specimen P4 18)."""
+    v, a, b, c, p, q = (params[k] for k in ("letter", "a", "b", "c", "p", "q"))
+    bracket = f"{b}{v} {_add_const(c)}"
+    right = bracket if p == 1 else f"{p}({bracket})"
+    k = q * a - p * b
+    ans = params["answer"]
+    sign = "-" if ans < 0 else ""
+    full = [
+        rf"{q} \times {a}{v} = {right}"
+        r" \quad \text{(multiply both sides by both denominators)}",
+        rf"{q * a}{v} = {p * b}{v} {_add_const(p * c)}",
+        rf"{_lead(k)}{v} = {p * c}",
+    ]
+    if k != 1:
+        full.append(rf"{v} = {sign}{_nr_frac(abs(ans))}")
+    return ProblemCard(
+        instruction="Solve.",
+        display_math=rf"\dfrac{{{a}{v}}}{{{bracket}}} = \dfrac{{{p}}}{{{q}}}",
+        worked_steps=full if detail == "full" else full[-2:],
     )
 
 

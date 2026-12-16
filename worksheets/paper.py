@@ -5059,19 +5059,13 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 18 — fraction_equation_cross_multiply, built for it (2026-12-16): the value
+        # graded for all 3, as a correct Cambridge answer implies the B2 line.
         PaperSlot(
             "18",
             3,
             "equation with an algebraic fraction",
-            static=StaticContent(
-                instruction="Solve.",
-                display_math=r"\dfrac{2y}{3y + 1} = \dfrac{2}{5}",
-                memo_steps=(
-                    r"5 \times 2y = 2(3y + 1)\quad\text{(M1)}",
-                    r"10y = 6y + 2 \quad\text{(B2)}",
-                    r"y = \tfrac{1}{2}",
-                ),
-            ),
+            problem_id="fraction_equation_cross_multiply",
         ),
         PaperSlot(
             "19",
