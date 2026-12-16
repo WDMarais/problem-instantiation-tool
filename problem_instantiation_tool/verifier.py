@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Callable
-from decimal import Decimal
+from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
 from fractions import Fraction
 from typing import Any
 
@@ -13,6 +13,7 @@ from .exceptions import (
     AnswerFormError,
     AttemptValidationError,
     CanonicalResolutionError,
+    RoundingRuleError,
     SetPartialRuleError,
 )
 from .schemas import (
@@ -199,6 +200,116 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
     return diff <= abs_tol or diff <= rel_tol * abs(c)
 
 
+# ── a rounded answer (Cambridge's accuracy rule) ─────────────────────────────
+#
+# Cambridge 0580's front page: a non-exact answer to 3 significant figures, an
+# angle in degrees to 1 decimal place, unless the question says otherwise. Its
+# mark schemes then accept "the rounded value or a range of more accurate values":
+# 49.4 or 49.39 to 49.40 for 49.398…°, 22.4 or 22.36 to 22.37 for 22.368…. The
+# range is the true value taken one figure further, down and up, so an answer
+# rounded too early (49.35, which rounds to 49.4 but came from a rounded working
+# value) is out, as it is on the paper. A ``rounded_equality`` step names the
+# accuracy (``sf`` or ``dp``) and holds the exact value as its canonical; a value
+# typed exactly (a fraction, a surd) is the true value and passes too.
+
+_ROUNDING_DIGITS = 40  # the true value's precision: far past any figure graded
+
+
+def _true_decimal(canonical: Any) -> Decimal:
+    """``canonical`` as a 40-digit Decimal, raising ``RoundingRuleError`` if it is
+    not a finite real number."""
+    try:
+        v = sympy.N(_to_sympy(canonical), _ROUNDING_DIGITS)
+    except Exception as e:
+        raise RoundingRuleError(canonical, "the canonical does not evaluate") from e
+    if not (v.is_real and v.is_finite):
+        raise RoundingRuleError(canonical, "the canonical is not a finite real number")
+    return Decimal(str(v))
+
+
+def accuracy_of(spec_dict: dict) -> tuple[str, int] | None:
+    """The step's accuracy, ``("sf", n)`` or ``("dp", n)``; None for a step that
+    names none, which only a step kind other than ``rounded_equality`` may do."""
+    given = [k for k in ("sf", "dp") if k in spec_dict]
+    kind = spec_dict.get("kind", "symbolic_equality")
+    if kind != "rounded_equality":
+        if given:
+            raise RoundingRuleError(
+                given, f"only a rounded_equality step takes sf or dp, not {kind}"
+            )
+        return None
+    if len(given) != 1:
+        raise RoundingRuleError(given, "a rounded_equality step names one of sf, dp")
+    key = given[0]
+    n = spec_dict[key]
+    least = 1 if key == "sf" else 0
+    if not isinstance(n, int) or isinstance(n, bool) or n < least:
+        raise RoundingRuleError((key, n), f"{key} is a whole number from {least}")
+    return key, n
+
+
+def _place(v: Decimal, accuracy: tuple[str, int]) -> int:
+    """The power of ten of the last figure kept: -1 for 1 dp; for 3 sf of
+    22.36…, -1 too (the tenths)."""
+    key, n = accuracy
+    return -n if key == "dp" else v.adjusted() - n + 1
+
+
+def _quantize(v: Decimal, place: int, rounding: str) -> Decimal:
+    with localcontext() as ctx:
+        ctx.prec = 2 * _ROUNDING_DIGITS
+        return v.quantize(Decimal(1).scaleb(place), rounding=rounding)
+
+
+def rounded_text(canonical: Any, accuracy: tuple[str, int]) -> str:
+    """The answer as the paper wants it written: ``canonical`` rounded half up to
+    ``accuracy`` (``("sf", 3)`` or ``("dp", 1)``), e.g. "49.4" or "500"."""
+    v = _true_decimal(canonical)
+    return str(_quantize(v, _place(v, accuracy), ROUND_HALF_UP))
+
+
+def _exact_number(value: Any) -> sympy.Basic | None:
+    """A student's value as an exact SymPy number: a typed decimal is already a
+    Rational; a float is read through its printed digits, as typed text is. None
+    for anything that is not a number (a symbol, an equation, a point)."""
+    if isinstance(value, float):
+        return sympy.Rational(repr(value))
+    try:
+        s = _to_sympy(value)
+    except Exception:
+        return None
+    if isinstance(s, sympy.Float):
+        return sympy.Rational(str(s))
+    return s if isinstance(s, sympy.Expr) and s.is_number else None
+
+
+def _rate_rounded(student: Any, spec: "_StepSpec") -> MistakeType:
+    """``correct`` for the rounded value, a value in the range one figure further,
+    or the exact value; ``semantic_error`` for a value within a unit of the last
+    figure kept (the right number, at the wrong accuracy or rounded too early);
+    ``computation_error`` otherwise."""
+    s = _exact_number(student)
+    if s is None:
+        return MistakeType.computation_error
+    v, place = spec.true_value, spec.place
+    if s.is_Rational:
+        x = Fraction(int(s.p), int(s.q))
+        lo = Fraction(_quantize(v, place - 1, ROUND_FLOOR))
+        hi = Fraction(_quantize(v, place - 1, ROUND_CEILING))
+        if x == Fraction(_quantize(v, place, ROUND_HALF_UP)) or lo <= x <= hi:
+            return MistakeType.correct
+        near = abs(x - Fraction(v)) <= Fraction(Decimal(1).scaleb(place))
+        return MistakeType.semantic_error if near else MistakeType.computation_error
+    # an exact form (a surd, an inverse tan): the true value itself, or nothing
+    try:
+        gap = abs(sympy.N(s - _to_sympy(spec.canonical), _ROUNDING_DIGITS))
+    except Exception:
+        return MistakeType.computation_error
+    if gap.is_number and gap < sympy.Float(10) ** (-_ROUNDING_DIGITS // 2):
+        return MistakeType.correct
+    return MistakeType.computation_error
+
+
 def _eval_symbolic(
     expr: sympy.Basic,
     ca_values: dict[int, Any],
@@ -352,7 +463,7 @@ def _compute_canonicals(specs: list[dict], params: dict) -> list[Any]:
             canonical = _value_and_reason_canonical(spec, params)
         elif not params:
             canonical = 0
-        else:  # symbolic_equality, numeric_equality, and unknown kinds
+        else:  # symbolic, numeric and rounded equality, and unknown kinds
             canonical = _answer_param(params, kind, "answer")
 
         canonicals.append(canonical)
@@ -500,6 +611,11 @@ class _StepSpec:
         # part earns all of its own. Wrong, the earlier steps keep their own marks.
         self.part: str | None = spec_dict.get("part")
         self.implies_earlier: bool = spec_dict.get("implies_earlier", False)
+        # rounded_equality: the accuracy asked for and the true value it rounds
+        self.accuracy = accuracy_of(spec_dict)
+        if self.accuracy is not None:
+            self.true_value = _true_decimal(canonical)
+            self.place = _place(self.true_value, self.accuracy)
         if self.answer_form is not None and not _answer_form_ok(
             self.canonical, self.answer_form
         ):
@@ -761,6 +877,11 @@ def _rate_submitted_step(
         if value_ok:
             return MistakeType.semantic_error, 0
         return MistakeType.computation_error, 0
+
+    if kind == "rounded_equality":
+        mistake = _rate_rounded(student_value, spec)
+        marks = spec.marks_possible if mistake is MistakeType.correct else 0
+        return mistake, marks
 
     if kind == "numeric_equality":
         try:
