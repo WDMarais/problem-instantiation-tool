@@ -41,6 +41,7 @@ from content.problems.parabola_from_turning_point import parabola_from_turning_p
 from content.problems.parabola_hyperbola import parabola_hyperbola
 from content.problems.parabola_properties import model as parabola_model
 from content.problems.parabola_properties import parabola_properties
+from content.problems.speed_time_decelerate import speed_time_decelerate
 from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
     CartesianScene,
@@ -2706,4 +2707,83 @@ PARABOLA_AT_HYPERBOLA_CENTRE_PARTS = (
     PartSpec("show", _pc_show, default_marks=3),
     PartSpec("mt", _pc_mt, default_marks=6),
     PartSpec("tangent", _pc_tangent, default_marks=3),
+)
+
+
+@registers(speed_time_decelerate)
+def template_speed_time_decelerate(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 9: a
+    speed-time graph, constant speed then slowing to rest; (a) the deceleration,
+    (b) the distance (see ``content/problems/speed_time_decelerate.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=f"The graph shows the speed of a {p['vehicle']} over "
+        f"{p['t2']} seconds of its journey.",
+        display_math="",
+        worked_steps=[],
+        graph_svg=speed_time_svg(p["v"], p["t1"], p["t2"]),
+        subparts=compose_parts(
+            bind_conv(SPEED_TIME_DECELERATE_PARTS, conv),
+            speed_time_decelerate,
+            params,
+            detail,
+        ),
+    )
+
+
+def speed_time_svg(v: int, t1: int, t2: int) -> str:
+    """Constant speed v from 0 to t1, then a straight line down to rest at t2.
+    Only the three values the questions need are numbered on the axes."""
+    corner = ScenePoint(t1, v, droplines=True)
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=t2 * 1.3,  # room for the axis name past the stop
+            y_min=0,
+            y_max=v * 1.25,
+            items=(Polyline(((0, v), (t1, v), (t2, 0))), corner),
+            x_ticks=(0, t1, t2),
+            y_ticks=(0, v),
+            x_label="time (s)",
+            y_label="speed (m/s)",
+        ),
+        width=380,
+        height=240,
+    )
+
+
+def _speed_time_decelerate_decel(p: dict, *, conv: Conventions) -> PartText:
+    steps = [
+        rf"\text{{deceleration}} = \frac{{{p['v']}}}{{{p['t2']} - {p['t1']}}}"
+        rf" = {sympy.latex(p['decel'])}\ \text{{m/s}}^2"
+    ]
+    if not p["decel"].is_Integer:
+        sf3 = f"{float(p['decel']):.3g}"
+        steps.append(rf"\text{{or }} {conv.num_tex(sf3)} \text{{ to 3 sf}}")
+    return PartText(
+        f"Find the deceleration of the {p['vehicle']} between {p['t1']} and "
+        f"{p['t2']} seconds, in m/s².",
+        steps,
+    )
+
+
+def _speed_time_decelerate_distance(p: dict, *, conv: Conventions) -> PartText:
+    v, t1, slow = p["v"], p["t1"], p["t2"] - p["t1"]
+    return PartText(
+        f"Calculate the total distance travelled in the {p['t2']} seconds, in metres.",
+        [
+            r"\text{distance} = \text{area under the graph}",
+            rf"{t1} \times {v} = {p['cruise']} \quad \text{{(rectangle)}}",
+            rf"\tfrac{{1}}{{2}} \times {slow} \times {v} = {p['slowing']}"
+            r" \quad \text{(triangle)}",
+            rf"{p['cruise']} + {p['slowing']} = {p['distance']}\ \text{{m}}",
+        ],
+    )
+
+
+SPEED_TIME_DECELERATE_PARTS = (
+    PartSpec("decel", _speed_time_decelerate_decel, default_marks=1),
+    PartSpec("distance", _speed_time_decelerate_distance, default_marks=2),
 )

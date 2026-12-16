@@ -4722,32 +4722,16 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
-        # STAND-IN: the source gives the journey as a graph; ours describes it.
+        # 9 — speed_time_decelerate, built for it (2026-12-16): the graph drawn,
+        # the deceleration exact or 3 sf, and a correct distance earns its M1.
         PaperSlot(
-            "9(a)",
-            1,
-            "speed-time: deceleration",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "A cyclist travels at a constant 12 m/s for 15 seconds, then "
-                    "slows down at a constant rate and stops 20 seconds after the "
-                    "start. Find the deceleration in the last 5 seconds, in m/s²."
-                ),
-                memo_steps=(r"\dfrac{12}{20 - 15} = \dfrac{12}{5}\ \text{m/s}^2",),
-            ),
-        ),
-        PaperSlot(
-            "9(b)",
-            2,
-            "speed-time: distance as area",
-            stand_in="given",
-            static=StaticContent(
-                instruction="Calculate the total distance travelled in the 20 seconds.",
-                memo_steps=(
-                    r"\text{area} = 15 \times 12 + \tfrac{1}{2} \times 5 \times 12",
-                    r"= 180 + 30 = 210\ \text{m}",
-                ),
+            "9",
+            3,
+            "speed-time graph: deceleration, distance as area",
+            problem_id="speed_time_decelerate",
+            parts=(
+                PartPick("decel", 1, "(a)"),
+                PartPick("distance", 2, "(b)"),
             ),
         ),
         # 10 — factorise_by_grouping, built for it (2026-12-16): M1 for the shared
