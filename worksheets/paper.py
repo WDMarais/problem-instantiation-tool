@@ -4962,75 +4962,20 @@ _C0580_P4 = PaperSpec(
                 PartPick("distance", 3, "(c)"),
             ),
         ),
+        # 14 — interest_simple_compound, built for it (2026-12-16): whole-dollar
+        # amounts and half-percent rates (the user's call); money to the cent and
+        # the percentages to 3 sf, graded by the mark scheme's ranges
+        # (rounded_equality); a correct answer earns its part's earlier marks.
         PaperSlot(
-            "14(a)(i)",
-            5,
-            "simple and compound interest: final values",
-            static=StaticContent(
-                instruction=(
-                    "Lerato invests &#36;3000 at 3% per year simple interest and "
-                    "another &#36;3000 at 2.5% per year compound interest. Find the "
-                    "value of each investment at the end of 6 years."
-                ),
-                memo_steps=(
-                    r"\text{simple: } 3000 \times 3 \times 6 \div 100 = 540"
-                    r"\quad\text{(M1; B2 for 540)}",
-                    r"3000 + 540 = \text{\textdollar}3540 \quad\text{(B3)}",
-                    r"\text{compound: } 3000 \times 1.025^{6}\quad\text{(M1)}",
-                    r"= \text{\textdollar}3479.08 \quad\text{(B2)}",
-                ),
-            ),
-        ),
-        # STAND-IN: the source asks the overall percentage increase, to 3 sf; ours
-        # asks the total interest, which is exact to the cent.
-        PaperSlot(
-            "14(a)(ii)",
-            2,
-            "total interest earned",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "Find the total interest earned by the &#36;6000 over the 6 years."
-                ),
-                memo_steps=(
-                    r"(3540 - 3000) + (3479.08 - 3000)\quad\text{(M1, their (i))}",
-                    r"= \text{\textdollar}1019.08",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "14(a)(iii)",
-            3,
-            "compound interest: whole years to pass a target",
-            static=StaticContent(
-                instruction=(
-                    "Find the number of complete years it takes for the compound "
-                    "interest investment of &#36;3000 to become greater than &#36;3500."
-                ),
-                memo_steps=(
-                    r"3000 \times 1.025^{6} = 3479.08 < 3500",
-                    r"3000 \times 1.025^{7} = 3566.06 > 3500"
-                    r"\quad\text{(M2 for trials either side of 7)}",
-                    r"7 \text{ years}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "14(b)",
-            3,
-            "compound interest: find the rate",
-            static=StaticContent(
-                instruction=(
-                    "Sipho invests &#36;4000 at $r$% per year compound interest. At "
-                    "the end of 10 years the investment is worth &#36;5375.67. Find "
-                    "the value of $r$."
-                ),
-                memo_steps=(
-                    r"4000\left(1 + \tfrac{r}{100}\right)^{10} = 5375.67",
-                    r"1 + \tfrac{r}{100} = \sqrt[10]{\dfrac{5375.67}{4000}}"
-                    r" \quad\text{(M2)}",
-                    r"r = 3",
-                ),
+            "14",
+            13,
+            "simple and compound interest: values, the increase, years, a rate",
+            problem_id="interest_simple_compound",
+            parts=(
+                PartPick("values", 5, "(a)(i)"),
+                PartPick("increase", 2, "(a)(ii)"),
+                PartPick("years", 3, "(a)(iii)"),
+                PartPick("rate", 3, "(b)"),
             ),
         ),
         # 15 — root_formula_substitute_rearrange, built for it (2026-12-16): (a) the

@@ -125,3 +125,23 @@ def _calc_value(
     if sympy.N(x - sympy.Rational(rounded), 30) == 0:
         return f"{longer}{unit}"  # exact at the paper's accuracy: 3.6, not 3.60
     return f"{longer}{unit} = {conv.num_tex(rounded)}{unit}"
+
+
+class NonTerminatingDecimalError(ValueError):
+    """A value asked for as an exact decimal has no terminating decimal form."""
+
+
+def _dec_exact(q, conv: Conventions) -> str:
+    """A terminating rational as its exact decimal in math, trailing zeros trimmed
+    (``1.025``, ``2``; ``2{,}5`` for NSC). Raises if it does not terminate."""
+    q = sympy.Rational(q)
+    den = int(q.q)
+    for p in (2, 5):
+        while den % p == 0:
+            den //= p
+    if den != 1:
+        raise NonTerminatingDecimalError(f"{q} has no exact decimal form")
+    text = format(Decimal(int(q.p)) / Decimal(int(q.q)), "f")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return conv.num_tex(text)

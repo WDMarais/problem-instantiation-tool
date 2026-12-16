@@ -271183,6 +271183,5018 @@
     ]
    }
   },
+  "interest_simple_compound": {
+   "0": {
+    "canonicals": [
+     "816",
+     "4216",
+     "18045842560217/5000000000",
+     "301520150601/20000000000",
+     "69",
+     "-100 + 10*1997**(1/17)*30**(15/17)/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0800 is invested in two equal halves. One R3\u00a0400 earns simple interest at 4% per year and the other R3\u00a0400 earns compound interest at 1% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{3400 \\times 4 \\times 6}{100} = \\text{R}\\,816",
+        "\\text{simple interest investment} = 3400 + 816 = \\text{R}\\,4\\,216",
+        "\\text{compound interest investment} = 3400 \\times 1{,}01^{6} = \\text{R}\\,3609{,}1685\\ldots = \\text{R}\\,3\\,609{,}17"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0800 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 816 + 209{,}1685\\ldots = 1025{,}1685\\ldots",
+        "\\text{percentage increase} = \\frac{1025{,}1685\\ldots}{6800} \\times 100 = 15{,}076\\ldots\\% = 15{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0700.",
+       "marks": 3,
+       "memo_steps": [
+        "3400 \\times 1{,}01^{68} = 6688{,}5555\\ldots \\le 6700",
+        "3400 \\times 1{,}01^{69} = 6755{,}4410\\ldots > 6700",
+        "69 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0200 earns compound interest at $r$% per year. After 17 years it is worth R15\u00a0976. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "7200\\left(1 + \\frac{r}{100}\\right)^{17} = 15976",
+        "1 + \\frac{r}{100} = \\sqrt[17]{\\frac{15976}{7200}} = 1{,}047999\\ldots",
+        "r = 4{,}7999\\ldots = 4{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0800 is invested in two equal halves. One R3\u00a0400 earns simple interest at 4% per year and the other R3\u00a0400 earns compound interest at 1% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 3400 \\times 1{,}01^{6} = \\text{R}\\,3609{,}1685\\ldots = \\text{R}\\,3\\,609{,}17"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0800 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1025{,}1685\\ldots}{6800} \\times 100 = 15{,}076\\ldots\\% = 15{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0700.",
+       "marks": 3,
+       "memo_steps": [
+        "69 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0200 earns compound interest at $r$% per year. After 17 years it is worth R15\u00a0976. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 4{,}7999\\ldots = 4{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 15976,
+     "b_principal": 7200,
+     "b_years": 17,
+     "c": "1",
+     "compound_value": "18045842560217/5000000000",
+     "half": 3400,
+     "increase": "301520150601/20000000000",
+     "interest": "816",
+     "n": 6,
+     "rate": "-100 + 10*1997**(1/17)*30**(15/17)/3",
+     "s": "4",
+     "simple_value": "4216",
+     "target": 6700,
+     "years": 69
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "594",
+     "2394",
+     "629823320030961/320000000000",
+     "27100368892329/1280000000000",
+     "14",
+     "-100 + 10*9150226811261797929500775972650039716900000000000000000**(1/19)/73"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0600 is invested in two equal halves. One R1\u00a0800 earns simple interest at 5,5% per year and the other R1\u00a0800 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{1800 \\times 5{,}5 \\times 6}{100} = \\text{R}\\,594",
+        "\\text{simple interest investment} = 1800 + 594 = \\text{R}\\,2\\,394",
+        "\\text{compound interest investment} = 1800 \\times 1{,}015^{6} = \\text{R}\\,1968{,}1979\\ldots = \\text{R}\\,1\\,968{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0600 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 594 + 168{,}1979\\ldots = 762{,}1979\\ldots",
+        "\\text{percentage increase} = \\frac{762{,}1979\\ldots}{3600} \\times 100 = 21{,}172\\ldots\\% = 21{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "1800 \\times 1{,}015^{13} = 2184{,}3944\\ldots \\le 2200",
+        "1800 \\times 1{,}015^{14} = 2217{,}1603\\ldots > 2200",
+        "14 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0300 earns compound interest at $r$% per year. After 19 years it is worth R26\u00a0401. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "7300\\left(1 + \\frac{r}{100}\\right)^{19} = 26401",
+        "1 + \\frac{r}{100} = \\sqrt[19]{\\frac{26401}{7300}} = 1{,}070001\\ldots",
+        "r = 7{,}0001\\ldots = 7{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0600 is invested in two equal halves. One R1\u00a0800 earns simple interest at 5,5% per year and the other R1\u00a0800 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 1800 \\times 1{,}015^{6} = \\text{R}\\,1968{,}1979\\ldots = \\text{R}\\,1\\,968{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0600 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{762{,}1979\\ldots}{3600} \\times 100 = 21{,}172\\ldots\\% = 21{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "14 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0300 earns compound interest at $r$% per year. After 19 years it is worth R26\u00a0401. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 7{,}0001\\ldots = 7{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 26401,
+     "b_principal": 7300,
+     "b_years": 19,
+     "c": "3/2",
+     "compound_value": "629823320030961/320000000000",
+     "half": 1800,
+     "increase": "27100368892329/1280000000000",
+     "interest": "594",
+     "n": 6,
+     "rate": "-100 + 10*9150226811261797929500775972650039716900000000000000000**(1/19)/73",
+     "s": "11/2",
+     "simple_value": "2394",
+     "target": 2200,
+     "years": 14
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "414",
+     "5014",
+     "999028676931584/152587890625",
+     "7832516669029/305175781250",
+     "16",
+     "-100 + 20*29027625578853515625**(1/11)/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0200 is invested in two equal halves. One R4\u00a0600 earns simple interest at 1% per year and the other R4\u00a0600 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 9 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{4600 \\times 1 \\times 9}{100} = \\text{R}\\,414",
+        "\\text{simple interest investment} = 4600 + 414 = \\text{R}\\,5\\,014",
+        "\\text{compound interest investment} = 4600 \\times 1{,}04^{9} = \\text{R}\\,6547{,}2343\\ldots = \\text{R}\\,6\\,547{,}23"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0200 after 9 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 414 + 1947{,}2343\\ldots = 2361{,}2343\\ldots",
+        "\\text{percentage increase} = \\frac{2361{,}2343\\ldots}{9200} \\times 100 = 25{,}666\\ldots\\% = 25{,}7\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R8\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "4600 \\times 1{,}04^{15} = 8284{,}3401\\ldots \\le 8300",
+        "4600 \\times 1{,}04^{16} = 8615{,}7137\\ldots > 8300",
+        "16 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0100 earns compound interest at $r$% per year. After 11 years it is worth R2\u00a0292. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "1100\\left(1 + \\frac{r}{100}\\right)^{11} = 2292",
+        "1 + \\frac{r}{100} = \\sqrt[11]{\\frac{2292}{1100}} = 1{,}069015\\ldots",
+        "r = 6{,}9015\\ldots = 6{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0200 is invested in two equal halves. One R4\u00a0600 earns simple interest at 1% per year and the other R4\u00a0600 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 9 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 4600 \\times 1{,}04^{9} = \\text{R}\\,6547{,}2343\\ldots = \\text{R}\\,6\\,547{,}23"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0200 after 9 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2361{,}2343\\ldots}{9200} \\times 100 = 25{,}666\\ldots\\% = 25{,}7\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R8\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "16 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0100 earns compound interest at $r$% per year. After 11 years it is worth R2\u00a0292. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 6{,}9015\\ldots = 6{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 2292,
+     "b_principal": 1100,
+     "b_years": 11,
+     "c": "4",
+     "compound_value": "999028676931584/152587890625",
+     "half": 4600,
+     "increase": "7832516669029/305175781250",
+     "interest": "414",
+     "n": 9,
+     "rate": "-100 + 20*29027625578853515625**(1/11)/11",
+     "s": "1",
+     "simple_value": "5014",
+     "target": 8300,
+     "years": 16
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "1710",
+     "5510",
+     "14456733525949878687491/2560000000000000000",
+     "479280711892098878289/10240000000000000000",
+     "15",
+     "-100 + 20*3037**(1/11)*887410625**(2/11)/17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R7\u00a0600 is invested in two equal halves. One R3\u00a0800 earns simple interest at 5% per year and the other R3\u00a0800 earns compound interest at 4,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 9 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{3800 \\times 5 \\times 9}{100} = \\text{R}\\,1\\,710",
+        "\\text{simple interest investment} = 3800 + 1710 = \\text{R}\\,5\\,510",
+        "\\text{compound interest investment} = 3800 \\times 1{,}045^{9} = \\text{R}\\,5647{,}1615\\ldots = \\text{R}\\,5\\,647{,}16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R7\u00a0600 after 9 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 1710 + 1847{,}1615\\ldots = 3557{,}1615\\ldots",
+        "\\text{percentage increase} = \\frac{3557{,}1615\\ldots}{7600} \\times 100 = 46{,}805\\ldots\\% = 46{,}8\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R7\u00a0100.",
+       "marks": 3,
+       "memo_steps": [
+        "3800 \\times 1{,}045^{14} = 7037{,}3907\\ldots \\le 7100",
+        "3800 \\times 1{,}045^{15} = 7354{,}0733\\ldots > 7100",
+        "15 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R8\u00a0500 earns compound interest at $r$% per year. After 11 years it is worth R12\u00a0148. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "8500\\left(1 + \\frac{r}{100}\\right)^{11} = 12148",
+        "1 + \\frac{r}{100} = \\sqrt[11]{\\frac{12148}{8500}} = 1{,}032996\\ldots",
+        "r = 3{,}2996\\ldots = 3{,}30"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R7\u00a0600 is invested in two equal halves. One R3\u00a0800 earns simple interest at 5% per year and the other R3\u00a0800 earns compound interest at 4,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 9 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 3800 \\times 1{,}045^{9} = \\text{R}\\,5647{,}1615\\ldots = \\text{R}\\,5\\,647{,}16"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R7\u00a0600 after 9 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{3557{,}1615\\ldots}{7600} \\times 100 = 46{,}805\\ldots\\% = 46{,}8\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R7\u00a0100.",
+       "marks": 3,
+       "memo_steps": [
+        "15 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R8\u00a0500 earns compound interest at $r$% per year. After 11 years it is worth R12\u00a0148. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 3{,}2996\\ldots = 3{,}30"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 12148,
+     "b_principal": 8500,
+     "b_years": 11,
+     "c": "9/2",
+     "compound_value": "14456733525949878687491/2560000000000000000",
+     "half": 3800,
+     "increase": "479280711892098878289/10240000000000000000",
+     "interest": "1710",
+     "n": 9,
+     "rate": "-100 + 20*3037**(1/11)*887410625**(2/11)/17",
+     "s": "5",
+     "simple_value": "5510",
+     "target": 7100,
+     "years": 15
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "1200",
+     "5200",
+     "174887470365513049/24414062500000",
+     "106528095365513049/1953125000000000",
+     "8",
+     "-100 + 10*28015360470173643000000000000000**(1/17)/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R8\u00a0000 is invested in two equal halves. One R4\u00a0000 earns simple interest at 3% per year and the other R4\u00a0000 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 10 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{4000 \\times 3 \\times 10}{100} = \\text{R}\\,1\\,200",
+        "\\text{simple interest investment} = 4000 + 1200 = \\text{R}\\,5\\,200",
+        "\\text{compound interest investment} = 4000 \\times 1{,}06^{10} = \\text{R}\\,7163{,}3908\\ldots = \\text{R}\\,7\\,163{,}39"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R8\u00a0000 after 10 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 1200 + 3163{,}3908\\ldots = 4363{,}3908\\ldots",
+        "\\text{percentage increase} = \\frac{4363{,}3908\\ldots}{8000} \\times 100 = 54{,}542\\ldots\\% = 54{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "4000 \\times 1{,}06^{7} = 6014{,}5210\\ldots \\le 6300",
+        "4000 \\times 1{,}06^{8} = 6375{,}3923\\ldots > 6300",
+        "8 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R2\u00a0800 earns compound interest at $r$% per year. After 17 years it is worth R3\u00a0372. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "2800\\left(1 + \\frac{r}{100}\\right)^{17} = 3372",
+        "1 + \\frac{r}{100} = \\sqrt[17]{\\frac{3372}{2800}} = 1{,}010995\\ldots",
+        "r = 1{,}0995\\ldots = 1{,}10"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R8\u00a0000 is invested in two equal halves. One R4\u00a0000 earns simple interest at 3% per year and the other R4\u00a0000 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 10 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 4000 \\times 1{,}06^{10} = \\text{R}\\,7163{,}3908\\ldots = \\text{R}\\,7\\,163{,}39"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R8\u00a0000 after 10 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{4363{,}3908\\ldots}{8000} \\times 100 = 54{,}542\\ldots\\% = 54{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "8 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R2\u00a0800 earns compound interest at $r$% per year. After 17 years it is worth R3\u00a0372. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 1{,}0995\\ldots = 1{,}10"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 3372,
+     "b_principal": 2800,
+     "b_years": 17,
+     "c": "6",
+     "compound_value": "174887470365513049/24414062500000",
+     "half": 4000,
+     "increase": "106528095365513049/1953125000000000",
+     "interest": "1200",
+     "n": 10,
+     "rate": "-100 + 10*28015360470173643000000000000000**(1/17)/7",
+     "s": "3",
+     "simple_value": "5200",
+     "target": 6300,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "936",
+     "3536",
+     "6386365755337440010333/1220703125000000000",
+     "335008904256726154641/4882812500000000000",
+     "12",
+     "-100 + 10*10**(5/6)*33**(11/12)*4597**(1/12)/33"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0200 is invested in two equal halves. One R2\u00a0600 earns simple interest at 3% per year and the other R2\u00a0600 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2600 \\times 3 \\times 12}{100} = \\text{R}\\,936",
+        "\\text{simple interest investment} = 2600 + 936 = \\text{R}\\,3\\,536",
+        "\\text{compound interest investment} = 2600 \\times 1{,}06^{12} = \\text{R}\\,5231{,}7108\\ldots = \\text{R}\\,5\\,231{,}71"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0200 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 936 + 2631{,}7108\\ldots = 3567{,}7108\\ldots",
+        "\\text{percentage increase} = \\frac{3567{,}7108\\ldots}{5200} \\times 100 = 68{,}610\\ldots\\% = 68{,}6\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R5\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "2600 \\times 1{,}06^{11} = 4935{,}5763\\ldots \\le 5200",
+        "2600 \\times 1{,}06^{12} = 5231{,}7108\\ldots > 5200",
+        "12 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0300 earns compound interest at $r$% per year. After 12 years it is worth R4\u00a0597. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3300\\left(1 + \\frac{r}{100}\\right)^{12} = 4597",
+        "1 + \\frac{r}{100} = \\sqrt[12]{\\frac{4597}{3300}} = 1{,}028009\\ldots",
+        "r = 2{,}8009\\ldots = 2{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0200 is invested in two equal halves. One R2\u00a0600 earns simple interest at 3% per year and the other R2\u00a0600 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2600 \\times 1{,}06^{12} = \\text{R}\\,5231{,}7108\\ldots = \\text{R}\\,5\\,231{,}71"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0200 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{3567{,}7108\\ldots}{5200} \\times 100 = 68{,}610\\ldots\\% = 68{,}6\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R5\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "12 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0300 earns compound interest at $r$% per year. After 12 years it is worth R4\u00a0597. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 2{,}8009\\ldots = 2{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 4597,
+     "b_principal": 3300,
+     "b_years": 12,
+     "c": "6",
+     "compound_value": "6386365755337440010333/1220703125000000000",
+     "half": 2600,
+     "increase": "335008904256726154641/4882812500000000000",
+     "interest": "936",
+     "n": 12,
+     "rate": "-100 + 10*10**(5/6)*33**(11/12)*4597**(1/12)/33",
+     "s": "3",
+     "simple_value": "3536",
+     "target": 5200,
+     "years": 12
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "880",
+     "2480",
+     "174887470365513049/61035156250000",
+     "130942157865513049/1953125000000000",
+     "7",
+     "-100 + 10*627214911087691850000000000**(1/13)/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0200 is invested in two equal halves. One R1\u00a0600 earns simple interest at 5,5% per year and the other R1\u00a0600 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 10 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{1600 \\times 5{,}5 \\times 10}{100} = \\text{R}\\,880",
+        "\\text{simple interest investment} = 1600 + 880 = \\text{R}\\,2\\,480",
+        "\\text{compound interest investment} = 1600 \\times 1{,}06^{10} = \\text{R}\\,2865{,}3563\\ldots = \\text{R}\\,2\\,865{,}36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0200 after 10 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 880 + 1265{,}3563\\ldots = 2145{,}3563\\ldots",
+        "\\text{percentage increase} = \\frac{2145{,}3563\\ldots}{3200} \\times 100 = 67{,}042\\ldots\\% = 67{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "1600 \\times 1{,}06^{6} = 2269{,}6306\\ldots \\le 2400",
+        "1600 \\times 1{,}06^{7} = 2405{,}8084\\ldots > 2400",
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R4\u00a0400 earns compound interest at $r$% per year. After 13 years it is worth R7\u00a0994. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "4400\\left(1 + \\frac{r}{100}\\right)^{13} = 7994",
+        "1 + \\frac{r}{100} = \\sqrt[13]{\\frac{7994}{4400}} = 1{,}047001\\ldots",
+        "r = 4{,}7001\\ldots = 4{,}70"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0200 is invested in two equal halves. One R1\u00a0600 earns simple interest at 5,5% per year and the other R1\u00a0600 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 10 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 1600 \\times 1{,}06^{10} = \\text{R}\\,2865{,}3563\\ldots = \\text{R}\\,2\\,865{,}36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0200 after 10 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2145{,}3563\\ldots}{3200} \\times 100 = 67{,}042\\ldots\\% = 67{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R4\u00a0400 earns compound interest at $r$% per year. After 13 years it is worth R7\u00a0994. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 4{,}7001\\ldots = 4{,}70"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 7994,
+     "b_principal": 4400,
+     "b_years": 13,
+     "c": "6",
+     "compound_value": "174887470365513049/61035156250000",
+     "half": 1600,
+     "increase": "130942157865513049/1953125000000000",
+     "interest": "880",
+     "n": 10,
+     "rate": "-100 + 10*627214911087691850000000000**(1/13)/11",
+     "s": "11/2",
+     "simple_value": "2480",
+     "target": 2400,
+     "years": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "299",
+     "2599",
+     "3552864687999747603/819200000000000",
+     "83201977739119461/1638400000000000",
+     "2",
+     "-100 + 10*2**(5/6)*5**(3/4)*577**(1/12)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0600 is invested in two equal halves. One R2\u00a0300 earns simple interest at 1% per year and the other R2\u00a0300 earns compound interest at 5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 13 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2300 \\times 1 \\times 13}{100} = \\text{R}\\,299",
+        "\\text{simple interest investment} = 2300 + 299 = \\text{R}\\,2\\,599",
+        "\\text{compound interest investment} = 2300 \\times 1{,}05^{13} = \\text{R}\\,4336{,}9930\\ldots = \\text{R}\\,4\\,336{,}99"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0600 after 13 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 299 + 2036{,}9930\\ldots = 2335{,}9930\\ldots",
+        "\\text{percentage increase} = \\frac{2335{,}9930\\ldots}{4600} \\times 100 = 50{,}782\\ldots\\% = 50{,}8\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0500.",
+       "marks": 3,
+       "memo_steps": [
+        "2300 \\times 1{,}05^{1} = 2415 \\le 2500",
+        "2300 \\times 1{,}05^{2} = 2535{,}75 > 2500",
+        "2 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0000 earns compound interest at $r$% per year. After 12 years it is worth R3\u00a0462. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3000\\left(1 + \\frac{r}{100}\\right)^{12} = 3462",
+        "1 + \\frac{r}{100} = \\sqrt[12]{\\frac{3462}{3000}} = 1{,}012008\\ldots",
+        "r = 1{,}2008\\ldots = 1{,}20"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0600 is invested in two equal halves. One R2\u00a0300 earns simple interest at 1% per year and the other R2\u00a0300 earns compound interest at 5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 13 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2300 \\times 1{,}05^{13} = \\text{R}\\,4336{,}9930\\ldots = \\text{R}\\,4\\,336{,}99"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0600 after 13 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2335{,}9930\\ldots}{4600} \\times 100 = 50{,}782\\ldots\\% = 50{,}8\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0500.",
+       "marks": 3,
+       "memo_steps": [
+        "2 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0000 earns compound interest at $r$% per year. After 12 years it is worth R3\u00a0462. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 1{,}2008\\ldots = 1{,}20"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 3462,
+     "b_principal": 3000,
+     "b_years": 12,
+     "c": "5",
+     "compound_value": "3552864687999747603/819200000000000",
+     "half": 2300,
+     "increase": "83201977739119461/1638400000000000",
+     "interest": "299",
+     "n": 13,
+     "rate": "-100 + 10*2**(5/6)*5**(3/4)*577**(1/12)",
+     "s": "1",
+     "simple_value": "2599",
+     "target": 2500,
+     "years": 2
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "891",
+     "4191",
+     "2750373383677953/640000000000",
+     "36624647990241/1280000000000",
+     "14",
+     "-100 + 20*39155997367768196093194924053511047363281250**(1/19)/39"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0600 is invested in two equal halves. One R3\u00a0300 earns simple interest at 4,5% per year and the other R3\u00a0300 earns compound interest at 4,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{3300 \\times 4{,}5 \\times 6}{100} = \\text{R}\\,891",
+        "\\text{simple interest investment} = 3300 + 891 = \\text{R}\\,4\\,191",
+        "\\text{compound interest investment} = 3300 \\times 1{,}045^{6} = \\text{R}\\,4297{,}4584\\ldots = \\text{R}\\,4\\,297{,}46"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0600 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 891 + 997{,}4584\\ldots = 1888{,}4584\\ldots",
+        "\\text{percentage increase} = \\frac{1888{,}4584\\ldots}{6600} \\times 100 = 28{,}613\\ldots\\% = 28{,}6\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0000.",
+       "marks": 3,
+       "memo_steps": [
+        "3300 \\times 1{,}045^{13} = 5848{,}2471\\ldots \\le 6000",
+        "3300 \\times 1{,}045^{14} = 6111{,}4182\\ldots > 6000",
+        "14 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0900 earns compound interest at $r$% per year. After 19 years it is worth R4\u00a0712. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3900\\left(1 + \\frac{r}{100}\\right)^{19} = 4712",
+        "1 + \\frac{r}{100} = \\sqrt[19]{\\frac{4712}{3900}} = 1{,}010004\\ldots",
+        "r = 1{,}0004\\ldots = 1{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0600 is invested in two equal halves. One R3\u00a0300 earns simple interest at 4,5% per year and the other R3\u00a0300 earns compound interest at 4,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 3300 \\times 1{,}045^{6} = \\text{R}\\,4297{,}4584\\ldots = \\text{R}\\,4\\,297{,}46"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0600 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1888{,}4584\\ldots}{6600} \\times 100 = 28{,}613\\ldots\\% = 28{,}6\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0000.",
+       "marks": 3,
+       "memo_steps": [
+        "14 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0900 earns compound interest at $r$% per year. After 19 years it is worth R4\u00a0712. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 1{,}0004\\ldots = 1{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 4712,
+     "b_principal": 3900,
+     "b_years": 19,
+     "c": "9/2",
+     "compound_value": "2750373383677953/640000000000",
+     "half": 3300,
+     "increase": "36624647990241/1280000000000",
+     "interest": "891",
+     "n": 6,
+     "rate": "-100 + 20*39155997367768196093194924053511047363281250**(1/19)/39",
+     "s": "9/2",
+     "simple_value": "4191",
+     "target": 6000,
+     "years": 14
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "1204",
+     "5504",
+     "5288457621326941/1000000000000",
+     "50987386542487/2000000000000",
+     "13",
+     "-100 + 10*12500000000**(1/13)*33**(2/13)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R8\u00a0600 is invested in two equal halves. One R4\u00a0300 earns simple interest at 4% per year and the other R4\u00a0300 earns compound interest at 3% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 7 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{4300 \\times 4 \\times 7}{100} = \\text{R}\\,1\\,204",
+        "\\text{simple interest investment} = 4300 + 1204 = \\text{R}\\,5\\,504",
+        "\\text{compound interest investment} = 4300 \\times 1{,}03^{7} = \\text{R}\\,5288{,}4576\\ldots = \\text{R}\\,5\\,288{,}46"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R8\u00a0600 after 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 1204 + 988{,}4576\\ldots = 2192{,}4576\\ldots",
+        "\\text{percentage increase} = \\frac{2192{,}4576\\ldots}{8600} \\times 100 = 25{,}494\\ldots\\% = 25{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "4300 \\times 1{,}03^{12} = 6130{,}7718\\ldots \\le 6200",
+        "4300 \\times 1{,}03^{13} = 6314{,}6950\\ldots > 6200",
+        "13 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0200 earns compound interest at $r$% per year. After 13 years it is worth R4\u00a0356. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3200\\left(1 + \\frac{r}{100}\\right)^{13} = 4356",
+        "1 + \\frac{r}{100} = \\sqrt[13]{\\frac{4356}{3200}} = 1{,}024007\\ldots",
+        "r = 2{,}4007\\ldots = 2{,}40"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R8\u00a0600 is invested in two equal halves. One R4\u00a0300 earns simple interest at 4% per year and the other R4\u00a0300 earns compound interest at 3% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 7 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 4300 \\times 1{,}03^{7} = \\text{R}\\,5288{,}4576\\ldots = \\text{R}\\,5\\,288{,}46"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R8\u00a0600 after 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2192{,}4576\\ldots}{8600} \\times 100 = 25{,}494\\ldots\\% = 25{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "13 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0200 earns compound interest at $r$% per year. After 13 years it is worth R4\u00a0356. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 2{,}4007\\ldots = 2{,}40"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 4356,
+     "b_principal": 3200,
+     "b_years": 13,
+     "c": "3",
+     "compound_value": "5288457621326941/1000000000000",
+     "half": 4300,
+     "increase": "50987386542487/2000000000000",
+     "interest": "1204",
+     "n": 7,
+     "rate": "-100 + 10*12500000000**(1/13)*33**(2/13)",
+     "s": "4",
+     "simple_value": "5504",
+     "target": 6200,
+     "years": 13
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "567/2",
+     "4767/2",
+     "69295035427844793/19531250000000",
+     "1610310466802133/39062500000000",
+     "8",
+     "-100 + 10*214850000000**(1/11)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0200 is invested in two equal halves. One R2\u00a0100 earns simple interest at 1,5% per year and the other R2\u00a0100 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 9 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2100 \\times 1{,}5 \\times 9}{100} = \\text{R}\\,283{,}50",
+        "\\text{simple interest investment} = 2100 + 283{,}5 = \\text{R}\\,2\\,383{,}50",
+        "\\text{compound interest investment} = 2100 \\times 1{,}06^{9} = \\text{R}\\,3547{,}9058\\ldots = \\text{R}\\,3\\,547{,}91"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0200 after 9 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 283{,}5 + 1447{,}9058\\ldots = 1731{,}4058\\ldots",
+        "\\text{percentage increase} = \\frac{1731{,}4058\\ldots}{4200} \\times 100 = 41{,}224\\ldots\\% = 41{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "2100 \\times 1{,}06^{7} = 3157{,}6235\\ldots \\le 3200",
+        "2100 \\times 1{,}06^{8} = 3347{,}0810\\ldots > 3200",
+        "8 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R4\u00a0000 earns compound interest at $r$% per year. After 11 years it is worth R8\u00a0594. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "4000\\left(1 + \\frac{r}{100}\\right)^{11} = 8594",
+        "1 + \\frac{r}{100} = \\sqrt[11]{\\frac{8594}{4000}} = 1{,}071998\\ldots",
+        "r = 7{,}1998\\ldots = 7{,}20"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0200 is invested in two equal halves. One R2\u00a0100 earns simple interest at 1,5% per year and the other R2\u00a0100 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 9 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2100 \\times 1{,}06^{9} = \\text{R}\\,3547{,}9058\\ldots = \\text{R}\\,3\\,547{,}91"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0200 after 9 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1731{,}4058\\ldots}{4200} \\times 100 = 41{,}224\\ldots\\% = 41{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "8 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R4\u00a0000 earns compound interest at $r$% per year. After 11 years it is worth R8\u00a0594. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 7{,}1998\\ldots = 7{,}20"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 8594,
+     "b_principal": 4000,
+     "b_years": 11,
+     "c": "6",
+     "compound_value": "69295035427844793/19531250000000",
+     "half": 2100,
+     "increase": "1610310466802133/39062500000000",
+     "interest": "567/2",
+     "n": 9,
+     "rate": "-100 + 10*214850000000**(1/11)",
+     "s": "3/2",
+     "simple_value": "4767/2",
+     "target": 3200,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "600",
+     "1800",
+     "356518141447726107675147/256000000000000000000",
+     "67639380482575369225049/2048000000000000000000",
+     "20",
+     "-100 + 10*2**(3/4)*344377271151123046875**(1/16)/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R2\u00a0400 is invested in two equal halves. One R1\u00a0200 earns simple interest at 5% per year and the other R1\u00a0200 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 10 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{1200 \\times 5 \\times 10}{100} = \\text{R}\\,600",
+        "\\text{simple interest investment} = 1200 + 600 = \\text{R}\\,1\\,800",
+        "\\text{compound interest investment} = 1200 \\times 1{,}015^{10} = \\text{R}\\,1392{,}6490\\ldots = \\text{R}\\,1\\,392{,}65"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R2\u00a0400 after 10 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 600 + 192{,}6490\\ldots = 792{,}6490\\ldots",
+        "\\text{percentage increase} = \\frac{792{,}6490\\ldots}{2400} \\times 100 = 33{,}027\\ldots\\% = 33{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R1\u00a0600.",
+       "marks": 3,
+       "memo_steps": [
+        "1200 \\times 1{,}015^{19} = 1592{,}3409\\ldots \\le 1600",
+        "1200 \\times 1{,}015^{20} = 1616{,}2260\\ldots > 1600",
+        "20 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R6\u00a0000 earns compound interest at $r$% per year. After 16 years it is worth R19\u00a0661. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "6000\\left(1 + \\frac{r}{100}\\right)^{16} = 19661",
+        "1 + \\frac{r}{100} = \\sqrt[16]{\\frac{19661}{6000}} = 1{,}077000\\ldots",
+        "r = 7{,}7000\\ldots = 7{,}70"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R2\u00a0400 is invested in two equal halves. One R1\u00a0200 earns simple interest at 5% per year and the other R1\u00a0200 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 10 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 1200 \\times 1{,}015^{10} = \\text{R}\\,1392{,}6490\\ldots = \\text{R}\\,1\\,392{,}65"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R2\u00a0400 after 10 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{792{,}6490\\ldots}{2400} \\times 100 = 33{,}027\\ldots\\% = 33{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R1\u00a0600.",
+       "marks": 3,
+       "memo_steps": [
+        "20 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R6\u00a0000 earns compound interest at $r$% per year. After 16 years it is worth R19\u00a0661. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 7{,}7000\\ldots = 7{,}70"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 19661,
+     "b_principal": 6000,
+     "b_years": 16,
+     "c": "3/2",
+     "compound_value": "356518141447726107675147/256000000000000000000",
+     "half": 1200,
+     "increase": "67639380482575369225049/2048000000000000000000",
+     "interest": "600",
+     "n": 10,
+     "rate": "-100 + 10*2**(3/4)*344377271151123046875**(1/16)/3",
+     "s": "5",
+     "simple_value": "1800",
+     "target": 1600,
+     "years": 20
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "273/2",
+     "2873/2",
+     "184678193506856231/128000000000000",
+     "2750014885142787/256000000000000",
+     "14",
+     "-100 + 10*2**(6/7)*34699871461361427736376953125**(1/14)/19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R2\u00a0600 is invested in two equal halves. One R1\u00a0300 earns simple interest at 1,5% per year and the other R1\u00a0300 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 7 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{1300 \\times 1{,}5 \\times 7}{100} = \\text{R}\\,136{,}50",
+        "\\text{simple interest investment} = 1300 + 136{,}5 = \\text{R}\\,1\\,436{,}50",
+        "\\text{compound interest investment} = 1300 \\times 1{,}015^{7} = \\text{R}\\,1442{,}7984\\ldots = \\text{R}\\,1\\,442{,}80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R2\u00a0600 after 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 136{,}5 + 142{,}7984\\ldots = 279{,}2984\\ldots",
+        "\\text{percentage increase} = \\frac{279{,}2984\\ldots}{2600} \\times 100 = 10{,}742\\ldots\\% = 10{,}7\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R1\u00a0600.",
+       "marks": 3,
+       "memo_steps": [
+        "1300 \\times 1{,}015^{13} = 1577{,}6182\\ldots \\le 1600",
+        "1300 \\times 1{,}015^{14} = 1601{,}2824\\ldots > 1600",
+        "14 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R9\u00a0500 earns compound interest at $r$% per year. After 14 years it is worth R16\u00a0899. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "9500\\left(1 + \\frac{r}{100}\\right)^{14} = 16899",
+        "1 + \\frac{r}{100} = \\sqrt[14]{\\frac{16899}{9500}} = 1{,}041998\\ldots",
+        "r = 4{,}1998\\ldots = 4{,}20"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R2\u00a0600 is invested in two equal halves. One R1\u00a0300 earns simple interest at 1,5% per year and the other R1\u00a0300 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 7 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 1300 \\times 1{,}015^{7} = \\text{R}\\,1442{,}7984\\ldots = \\text{R}\\,1\\,442{,}80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R2\u00a0600 after 7 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{279{,}2984\\ldots}{2600} \\times 100 = 10{,}742\\ldots\\% = 10{,}7\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R1\u00a0600.",
+       "marks": 3,
+       "memo_steps": [
+        "14 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R9\u00a0500 earns compound interest at $r$% per year. After 14 years it is worth R16\u00a0899. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 4{,}1998\\ldots = 4{,}20"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 16899,
+     "b_principal": 9500,
+     "b_years": 14,
+     "c": "3/2",
+     "compound_value": "184678193506856231/128000000000000",
+     "half": 1300,
+     "increase": "2750014885142787/256000000000000",
+     "interest": "273/2",
+     "n": 7,
+     "rate": "-100 + 10*2**(6/7)*34699871461361427736376953125**(1/14)/19",
+     "s": "3/2",
+     "simple_value": "2873/2",
+     "target": 1600,
+     "years": 14
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "684",
+     "2584",
+     "9333919180877796938179/2441406250000000000",
+     "335008904256726154641/4882812500000000000",
+     "4",
+     "-100 + 10*10**(4/5)*51**(9/10)*5803**(1/10)/51"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0800 is invested in two equal halves. One R1\u00a0900 earns simple interest at 3% per year and the other R1\u00a0900 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{1900 \\times 3 \\times 12}{100} = \\text{R}\\,684",
+        "\\text{simple interest investment} = 1900 + 684 = \\text{R}\\,2\\,584",
+        "\\text{compound interest investment} = 1900 \\times 1{,}06^{12} = \\text{R}\\,3823{,}1733\\ldots = \\text{R}\\,3\\,823{,}17"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0800 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 684 + 1923{,}1733\\ldots = 2607{,}1733\\ldots",
+        "\\text{percentage increase} = \\frac{2607{,}1733\\ldots}{3800} \\times 100 = 68{,}610\\ldots\\% = 68{,}6\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "1900 \\times 1{,}06^{3} = 2262{,}9304 \\le 2300",
+        "1900 \\times 1{,}06^{4} = 2398{,}7062\\ldots > 2300",
+        "4 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R5\u00a0100 earns compound interest at $r$% per year. After 10 years it is worth R5\u00a0803. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "5100\\left(1 + \\frac{r}{100}\\right)^{10} = 5803",
+        "1 + \\frac{r}{100} = \\sqrt[10]{\\frac{5803}{5100}} = 1{,}012997\\ldots",
+        "r = 1{,}2997\\ldots = 1{,}30"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0800 is invested in two equal halves. One R1\u00a0900 earns simple interest at 3% per year and the other R1\u00a0900 earns compound interest at 6% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 1900 \\times 1{,}06^{12} = \\text{R}\\,3823{,}1733\\ldots = \\text{R}\\,3\\,823{,}17"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0800 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2607{,}1733\\ldots}{3800} \\times 100 = 68{,}610\\ldots\\% = 68{,}6\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "4 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R5\u00a0100 earns compound interest at $r$% per year. After 10 years it is worth R5\u00a0803. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 1{,}2997\\ldots = 1{,}30"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 5803,
+     "b_principal": 5100,
+     "b_years": 10,
+     "c": "6",
+     "compound_value": "9333919180877796938179/2441406250000000000",
+     "half": 1900,
+     "increase": "335008904256726154641/4882812500000000000",
+     "interest": "684",
+     "n": 12,
+     "rate": "-100 + 10*10**(4/5)*51**(9/10)*5803**(1/10)/51",
+     "s": "3",
+     "simple_value": "2584",
+     "target": 2300,
+     "years": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "960",
+     "2960",
+     "1526863306586914816/476837158203125",
+     "128869082756958102/2384185791015625",
+     "11",
+     "-100 + 20*23753105286275226888546875000**(1/11)/71"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0000 is invested in two equal halves. One R2\u00a0000 earns simple interest at 4% per year and the other R2\u00a0000 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2000 \\times 4 \\times 12}{100} = \\text{R}\\,960",
+        "\\text{simple interest investment} = 2000 + 960 = \\text{R}\\,2\\,960",
+        "\\text{compound interest investment} = 2000 \\times 1{,}04^{12} = \\text{R}\\,3202{,}0644\\ldots = \\text{R}\\,3\\,202{,}06"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0000 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 960 + 1202{,}0644\\ldots = 2162{,}0644\\ldots",
+        "\\text{percentage increase} = \\frac{2162{,}0644\\ldots}{4000} \\times 100 = 54{,}052\\ldots\\% = 54{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0000.",
+       "marks": 3,
+       "memo_steps": [
+        "2000 \\times 1{,}04^{10} = 2960{,}4886\\ldots \\le 3000",
+        "2000 \\times 1{,}04^{11} = 3078{,}9081\\ldots > 3000",
+        "11 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0100 earns compound interest at $r$% per year. After 11 years it is worth R14\u00a0944. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "7100\\left(1 + \\frac{r}{100}\\right)^{11} = 14944",
+        "1 + \\frac{r}{100} = \\sqrt[11]{\\frac{14944}{7100}} = 1{,}069997\\ldots",
+        "r = 6{,}9997\\ldots = 7{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0000 is invested in two equal halves. One R2\u00a0000 earns simple interest at 4% per year and the other R2\u00a0000 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2000 \\times 1{,}04^{12} = \\text{R}\\,3202{,}0644\\ldots = \\text{R}\\,3\\,202{,}06"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0000 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2162{,}0644\\ldots}{4000} \\times 100 = 54{,}052\\ldots\\% = 54{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0000.",
+       "marks": 3,
+       "memo_steps": [
+        "11 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0100 earns compound interest at $r$% per year. After 11 years it is worth R14\u00a0944. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 6{,}9997\\ldots = 7{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 14944,
+     "b_principal": 7100,
+     "b_years": 11,
+     "c": "4",
+     "compound_value": "1526863306586914816/476837158203125",
+     "half": 2000,
+     "increase": "128869082756958102/2384185791015625",
+     "interest": "960",
+     "n": 12,
+     "rate": "-100 + 20*23753105286275226888546875000**(1/11)/71",
+     "s": "4",
+     "simple_value": "2960",
+     "target": 3000,
+     "years": 11
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "495",
+     "2295",
+     "100410151199878489959909/50000000000000000000",
+     "3906683466653165551101/200000000000000000000",
+     "61",
+     "-100 + 10*2513**(1/8)*5**(3/4)*66**(7/8)/33"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0600 is invested in two equal halves. One R1\u00a0800 earns simple interest at 2,5% per year and the other R1\u00a0800 earns compound interest at 1% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{1800 \\times 2{,}5 \\times 11}{100} = \\text{R}\\,495",
+        "\\text{simple interest investment} = 1800 + 495 = \\text{R}\\,2\\,295",
+        "\\text{compound interest investment} = 1800 \\times 1{,}01^{11} = \\text{R}\\,2008{,}2030\\ldots = \\text{R}\\,2\\,008{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0600 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 495 + 208{,}2030\\ldots = 703{,}2030\\ldots",
+        "\\text{percentage increase} = \\frac{703{,}2030\\ldots}{3600} \\times 100 = 19{,}533\\ldots\\% = 19{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "1800 \\times 1{,}01^{60} = 3270{,}0541\\ldots \\le 3300",
+        "1800 \\times 1{,}01^{61} = 3302{,}7546\\ldots > 3300",
+        "61 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0300 earns compound interest at $r$% per year. After 8 years it is worth R5\u00a0026. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3300\\left(1 + \\frac{r}{100}\\right)^{8} = 5026",
+        "1 + \\frac{r}{100} = \\sqrt[8]{\\frac{5026}{3300}} = 1{,}053995\\ldots",
+        "r = 5{,}3995\\ldots = 5{,}40"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0600 is invested in two equal halves. One R1\u00a0800 earns simple interest at 2,5% per year and the other R1\u00a0800 earns compound interest at 1% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 1800 \\times 1{,}01^{11} = \\text{R}\\,2008{,}2030\\ldots = \\text{R}\\,2\\,008{,}20"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0600 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{703{,}2030\\ldots}{3600} \\times 100 = 19{,}533\\ldots\\% = 19{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "61 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0300 earns compound interest at $r$% per year. After 8 years it is worth R5\u00a0026. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 5{,}3995\\ldots = 5{,}40"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 5026,
+     "b_principal": 3300,
+     "b_years": 8,
+     "c": "1",
+     "compound_value": "100410151199878489959909/50000000000000000000",
+     "half": 1800,
+     "increase": "3906683466653165551101/200000000000000000000",
+     "interest": "495",
+     "n": 11,
+     "rate": "-100 + 10*2513**(1/8)*5**(3/4)*66**(7/8)/33",
+     "s": "5/2",
+     "simple_value": "2295",
+     "target": 3300,
+     "years": 61
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "462",
+     "3262",
+     "78096784266572158857707/25000000000000000000",
+     "2806683466653165551101/200000000000000000000",
+     "31",
+     "-100 + 10*11293**(1/17)*500**(5/17)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0600 is invested in two equal halves. One R2\u00a0800 earns simple interest at 1,5% per year and the other R2\u00a0800 earns compound interest at 1% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2800 \\times 1{,}5 \\times 11}{100} = \\text{R}\\,462",
+        "\\text{simple interest investment} = 2800 + 462 = \\text{R}\\,3\\,262",
+        "\\text{compound interest investment} = 2800 \\times 1{,}01^{11} = \\text{R}\\,3123{,}8714\\ldots = \\text{R}\\,3\\,123{,}87"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0600 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 462 + 323{,}8714\\ldots = 785{,}8714\\ldots",
+        "\\text{percentage increase} = \\frac{785{,}8714\\ldots}{5600} \\times 100 = 14{,}033\\ldots\\% = 14{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0800.",
+       "marks": 3,
+       "memo_steps": [
+        "2800 \\times 1{,}01^{30} = 3773{,}9770\\ldots \\le 3800",
+        "2800 \\times 1{,}01^{31} = 3811{,}7167\\ldots > 3800",
+        "31 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R6\u00a0400 earns compound interest at $r$% per year. After 17 years it is worth R22\u00a0586. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "6400\\left(1 + \\frac{r}{100}\\right)^{17} = 22586",
+        "1 + \\frac{r}{100} = \\sqrt[17]{\\frac{22586}{6400}} = 1{,}076999\\ldots",
+        "r = 7{,}6999\\ldots = 7{,}70"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0600 is invested in two equal halves. One R2\u00a0800 earns simple interest at 1,5% per year and the other R2\u00a0800 earns compound interest at 1% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2800 \\times 1{,}01^{11} = \\text{R}\\,3123{,}8714\\ldots = \\text{R}\\,3\\,123{,}87"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0600 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{785{,}8714\\ldots}{5600} \\times 100 = 14{,}033\\ldots\\% = 14{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0800.",
+       "marks": 3,
+       "memo_steps": [
+        "31 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R6\u00a0400 earns compound interest at $r$% per year. After 17 years it is worth R22\u00a0586. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 7{,}6999\\ldots = 7{,}70"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 22586,
+     "b_principal": 6400,
+     "b_years": 17,
+     "c": "1",
+     "compound_value": "78096784266572158857707/25000000000000000000",
+     "half": 2800,
+     "increase": "2806683466653165551101/200000000000000000000",
+     "interest": "462",
+     "n": 11,
+     "rate": "-100 + 10*11293**(1/17)*500**(5/17)",
+     "s": "3/2",
+     "simple_value": "3262",
+     "target": 3800,
+     "years": 31
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "935",
+     "4335",
+     "5865429267/1562500",
+     "118462751/6250000",
+     "15",
+     "-100 + 10*24814513156997250000000**(1/10)/17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0800 is invested in two equal halves. One R3\u00a0400 earns simple interest at 5,5% per year and the other R3\u00a0400 earns compound interest at 2% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 5 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{3400 \\times 5{,}5 \\times 5}{100} = \\text{R}\\,935",
+        "\\text{simple interest investment} = 3400 + 935 = \\text{R}\\,4\\,335",
+        "\\text{compound interest investment} = 3400 \\times 1{,}02^{5} = \\text{R}\\,3753{,}8747\\ldots = \\text{R}\\,3\\,753{,}87"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0800 after 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 935 + 353{,}8747\\ldots = 1288{,}8747\\ldots",
+        "\\text{percentage increase} = \\frac{1288{,}8747\\ldots}{6800} \\times 100 = 18{,}954\\ldots\\% = 19{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0500.",
+       "marks": 3,
+       "memo_steps": [
+        "3400 \\times 1{,}02^{14} = 4486{,}2278\\ldots \\le 4500",
+        "3400 \\times 1{,}02^{15} = 4575{,}9524\\ldots > 4500",
+        "15 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0400 earns compound interest at $r$% per year. After 10 years it is worth R4\u00a0185. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3400\\left(1 + \\frac{r}{100}\\right)^{10} = 4185",
+        "1 + \\frac{r}{100} = \\sqrt[10]{\\frac{4185}{3400}} = 1{,}020990\\ldots",
+        "r = 2{,}0990\\ldots = 2{,}10"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0800 is invested in two equal halves. One R3\u00a0400 earns simple interest at 5,5% per year and the other R3\u00a0400 earns compound interest at 2% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 5 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 3400 \\times 1{,}02^{5} = \\text{R}\\,3753{,}8747\\ldots = \\text{R}\\,3\\,753{,}87"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0800 after 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1288{,}8747\\ldots}{6800} \\times 100 = 18{,}954\\ldots\\% = 19{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0500.",
+       "marks": 3,
+       "memo_steps": [
+        "15 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0400 earns compound interest at $r$% per year. After 10 years it is worth R4\u00a0185. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 2{,}0990\\ldots = 2{,}10"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 4185,
+     "b_principal": 3400,
+     "b_years": 10,
+     "c": "2",
+     "compound_value": "5865429267/1562500",
+     "half": 3400,
+     "increase": "118462751/6250000",
+     "interest": "935",
+     "n": 5,
+     "rate": "-100 + 10*24814513156997250000000**(1/10)/17",
+     "s": "11/2",
+     "simple_value": "4335",
+     "target": 4500,
+     "years": 15
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "510",
+     "3910",
+     "26436671354856144485106217/5368709120000000000000",
+     "642417764591537910888601/21474836480000000000000",
+     "19",
+     "-100 + 20*3064**(1/20)*5**(9/10)*91**(19/20)/91"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0800 is invested in two equal halves. One R3\u00a0400 earns simple interest at 1% per year and the other R3\u00a0400 earns compound interest at 2,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 15 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{3400 \\times 1 \\times 15}{100} = \\text{R}\\,510",
+        "\\text{simple interest investment} = 3400 + 510 = \\text{R}\\,3\\,910",
+        "\\text{compound interest investment} = 3400 \\times 1{,}025^{15} = \\text{R}\\,4924{,}2138\\ldots = \\text{R}\\,4\\,924{,}21"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0800 after 15 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 510 + 1524{,}2138\\ldots = 2034{,}2138\\ldots",
+        "\\text{percentage increase} = \\frac{2034{,}2138\\ldots}{6800} \\times 100 = 29{,}915\\ldots\\% = 29{,}9\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R5\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "3400 \\times 1{,}025^{18} = 5302{,}8396\\ldots \\le 5400",
+        "3400 \\times 1{,}025^{19} = 5435{,}4106\\ldots > 5400",
+        "19 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R9\u00a0100 earns compound interest at $r$% per year. After 20 years it is worth R12\u00a0256. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "9100\\left(1 + \\frac{r}{100}\\right)^{20} = 12256",
+        "1 + \\frac{r}{100} = \\sqrt[20]{\\frac{12256}{9100}} = 1{,}014998\\ldots",
+        "r = 1{,}4998\\ldots = 1{,}50"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0800 is invested in two equal halves. One R3\u00a0400 earns simple interest at 1% per year and the other R3\u00a0400 earns compound interest at 2,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 15 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 3400 \\times 1{,}025^{15} = \\text{R}\\,4924{,}2138\\ldots = \\text{R}\\,4\\,924{,}21"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0800 after 15 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2034{,}2138\\ldots}{6800} \\times 100 = 29{,}915\\ldots\\% = 29{,}9\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R5\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "19 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R9\u00a0100 earns compound interest at $r$% per year. After 20 years it is worth R12\u00a0256. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 1{,}4998\\ldots = 1{,}50"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 12256,
+     "b_principal": 9100,
+     "b_years": 20,
+     "c": "5/2",
+     "compound_value": "26436671354856144485106217/5368709120000000000000",
+     "half": 3400,
+     "increase": "642417764591537910888601/21474836480000000000000",
+     "interest": "510",
+     "n": 15,
+     "rate": "-100 + 20*3064**(1/20)*5**(9/10)*91**(19/20)/91",
+     "s": "1",
+     "simple_value": "3910",
+     "target": 5400,
+     "years": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "1056",
+     "3256",
+     "87834177520331/32768000000",
+     "4577053229121/131072000000",
+     "27",
+     "-100 + 10*1843**(1/6)*2**(2/3)*395**(5/6)/79"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0400 is invested in two equal halves. One R2\u00a0200 earns simple interest at 6% per year and the other R2\u00a0200 earns compound interest at 2,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 8 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2200 \\times 6 \\times 8}{100} = \\text{R}\\,1\\,056",
+        "\\text{simple interest investment} = 2200 + 1056 = \\text{R}\\,3\\,256",
+        "\\text{compound interest investment} = 2200 \\times 1{,}025^{8} = \\text{R}\\,2680{,}4864\\ldots = \\text{R}\\,2\\,680{,}49"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0400 after 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 1056 + 480{,}4864\\ldots = 1536{,}4864\\ldots",
+        "\\text{percentage increase} = \\frac{1536{,}4864\\ldots}{4400} \\times 100 = 34{,}920\\ldots\\% = 34{,}9\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "2200 \\times 1{,}025^{26} = 4180{,}6439\\ldots \\le 4200",
+        "2200 \\times 1{,}025^{27} = 4285{,}1600\\ldots > 4200",
+        "27 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0900 earns compound interest at $r$% per year. After 6 years it is worth R9\u00a0215. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "7900\\left(1 + \\frac{r}{100}\\right)^{6} = 9215",
+        "1 + \\frac{r}{100} = \\sqrt[6]{\\frac{9215}{7900}} = 1{,}025994\\ldots",
+        "r = 2{,}5994\\ldots = 2{,}60"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0400 is invested in two equal halves. One R2\u00a0200 earns simple interest at 6% per year and the other R2\u00a0200 earns compound interest at 2,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 8 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2200 \\times 1{,}025^{8} = \\text{R}\\,2680{,}4864\\ldots = \\text{R}\\,2\\,680{,}49"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0400 after 8 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1536{,}4864\\ldots}{4400} \\times 100 = 34{,}920\\ldots\\% = 34{,}9\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "27 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0900 earns compound interest at $r$% per year. After 6 years it is worth R9\u00a0215. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 2{,}5994\\ldots = 2{,}60"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 9215,
+     "b_principal": 7900,
+     "b_years": 6,
+     "c": "5/2",
+     "compound_value": "87834177520331/32768000000",
+     "half": 2200,
+     "increase": "4577053229121/131072000000",
+     "interest": "1056",
+     "n": 8,
+     "rate": "-100 + 10*1843**(1/6)*2**(2/3)*395**(5/6)/79",
+     "s": "6",
+     "simple_value": "3256",
+     "target": 4200,
+     "years": 27
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "600",
+     "4600",
+     "11592740743/2500000",
+     "3092740743/200000000",
+     "4",
+     "-100 + 10*42843001950000000000**(1/13)/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R8\u00a0000 is invested in two equal halves. One R4\u00a0000 earns simple interest at 3% per year and the other R4\u00a0000 earns compound interest at 3% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 5 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{4000 \\times 3 \\times 5}{100} = \\text{R}\\,600",
+        "\\text{simple interest investment} = 4000 + 600 = \\text{R}\\,4\\,600",
+        "\\text{compound interest investment} = 4000 \\times 1{,}03^{5} = \\text{R}\\,4637{,}0963\\ldots = \\text{R}\\,4\\,637{,}10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R8\u00a0000 after 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 600 + 637{,}0963\\ldots = 1237{,}0963\\ldots",
+        "\\text{percentage increase} = \\frac{1237{,}0963\\ldots}{8000} \\times 100 = 15{,}464\\ldots\\% = 15{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0500.",
+       "marks": 3,
+       "memo_steps": [
+        "4000 \\times 1{,}03^{3} = 4370{,}908 \\le 4500",
+        "4000 \\times 1{,}03^{4} = 4502{,}0352\\ldots > 4500",
+        "4 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0800 earns compound interest at $r$% per year. After 13 years it is worth R4\u00a0837. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "1800\\left(1 + \\frac{r}{100}\\right)^{13} = 4837",
+        "1 + \\frac{r}{100} = \\sqrt[13]{\\frac{4837}{1800}} = 1{,}079005\\ldots",
+        "r = 7{,}9005\\ldots = 7{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R8\u00a0000 is invested in two equal halves. One R4\u00a0000 earns simple interest at 3% per year and the other R4\u00a0000 earns compound interest at 3% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 5 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 4000 \\times 1{,}03^{5} = \\text{R}\\,4637{,}0963\\ldots = \\text{R}\\,4\\,637{,}10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R8\u00a0000 after 5 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1237{,}0963\\ldots}{8000} \\times 100 = 15{,}464\\ldots\\% = 15{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0500.",
+       "marks": 3,
+       "memo_steps": [
+        "4 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0800 earns compound interest at $r$% per year. After 13 years it is worth R4\u00a0837. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 7{,}9005\\ldots = 7{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 4837,
+     "b_principal": 1800,
+     "b_years": 13,
+     "c": "3",
+     "compound_value": "11592740743/2500000",
+     "half": 4000,
+     "increase": "3092740743/200000000",
+     "interest": "600",
+     "n": 5,
+     "rate": "-100 + 10*42843001950000000000**(1/13)/3",
+     "s": "3",
+     "simple_value": "4600",
+     "target": 4500,
+     "years": 4
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "374",
+     "2074",
+     "5954717509217757/2048000000000",
+     "190533500542221/4096000000000",
+     "7",
+     "-100 + 20*1149044186992656250**(1/9)/19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0400 is invested in two equal halves. One R1\u00a0700 earns simple interest at 2% per year and the other R1\u00a0700 earns compound interest at 5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{1700 \\times 2 \\times 11}{100} = \\text{R}\\,374",
+        "\\text{simple interest investment} = 1700 + 374 = \\text{R}\\,2\\,074",
+        "\\text{compound interest investment} = 1700 \\times 1{,}05^{11} = \\text{R}\\,2907{,}5769\\ldots = \\text{R}\\,2\\,907{,}58"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0400 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 374 + 1207{,}5769\\ldots = 1581{,}5769\\ldots",
+        "\\text{percentage increase} = \\frac{1581{,}5769\\ldots}{3400} \\times 100 = 46{,}517\\ldots\\% = 46{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "1700 \\times 1{,}05^{6} = 2278{,}1626\\ldots \\le 2300",
+        "1700 \\times 1{,}05^{7} = 2392{,}0707\\ldots > 2300",
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0800 earns compound interest at $r$% per year. After 9 years it is worth R6\u00a0928. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3800\\left(1 + \\frac{r}{100}\\right)^{9} = 6928",
+        "1 + \\frac{r}{100} = \\sqrt[9]{\\frac{6928}{3800}} = 1{,}069007\\ldots",
+        "r = 6{,}9007\\ldots = 6{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R3\u00a0400 is invested in two equal halves. One R1\u00a0700 earns simple interest at 2% per year and the other R1\u00a0700 earns compound interest at 5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 1700 \\times 1{,}05^{11} = \\text{R}\\,2907{,}5769\\ldots = \\text{R}\\,2\\,907{,}58"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R3\u00a0400 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1581{,}5769\\ldots}{3400} \\times 100 = 46{,}517\\ldots\\% = 46{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R2\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0800 earns compound interest at $r$% per year. After 9 years it is worth R6\u00a0928. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 6{,}9007\\ldots = 6{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 6928,
+     "b_principal": 3800,
+     "b_years": 9,
+     "c": "5",
+     "compound_value": "5954717509217757/2048000000000",
+     "half": 1700,
+     "increase": "190533500542221/4096000000000",
+     "interest": "374",
+     "n": 11,
+     "rate": "-100 + 20*1149044186992656250**(1/9)/19",
+     "s": "2",
+     "simple_value": "2074",
+     "target": 2300,
+     "years": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "1485/2",
+     "10485/2",
+     "269101618282204224104470887/40960000000000000000000",
+     "12799379809133802678274543/409600000000000000000000",
+     "19",
+     "-100 + 20*441331994081250**(1/7)/23"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0000 is invested in two equal halves. One R4\u00a0500 earns simple interest at 1,5% per year and the other R4\u00a0500 earns compound interest at 3,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{4500 \\times 1{,}5 \\times 11}{100} = \\text{R}\\,742{,}50",
+        "\\text{simple interest investment} = 4500 + 742{,}5 = \\text{R}\\,5\\,242{,}50",
+        "\\text{compound interest investment} = 4500 \\times 1{,}035^{11} = \\text{R}\\,6569{,}8637\\ldots = \\text{R}\\,6\\,569{,}86"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0000 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 742{,}5 + 2069{,}8637\\ldots = 2812{,}3637\\ldots",
+        "\\text{percentage increase} = \\frac{2812{,}3637\\ldots}{9000} \\times 100 = 31{,}248\\ldots\\% = 31{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R8\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "4500 \\times 1{,}035^{18} = 8358{,}7014\\ldots \\le 8400",
+        "4500 \\times 1{,}035^{19} = 8651{,}2559\\ldots > 8400",
+        "19 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R4\u00a0600 earns compound interest at $r$% per year. After 7 years it is worth R7\u00a0632. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "4600\\left(1 + \\frac{r}{100}\\right)^{7} = 7632",
+        "1 + \\frac{r}{100} = \\sqrt[7]{\\frac{7632}{4600}} = 1{,}075008\\ldots",
+        "r = 7{,}5008\\ldots = 7{,}50"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0000 is invested in two equal halves. One R4\u00a0500 earns simple interest at 1,5% per year and the other R4\u00a0500 earns compound interest at 3,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 11 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 4500 \\times 1{,}035^{11} = \\text{R}\\,6569{,}8637\\ldots = \\text{R}\\,6\\,569{,}86"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0000 after 11 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2812{,}3637\\ldots}{9000} \\times 100 = 31{,}248\\ldots\\% = 31{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R8\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "19 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R4\u00a0600 earns compound interest at $r$% per year. After 7 years it is worth R7\u00a0632. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 7{,}5008\\ldots = 7{,}50"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 7632,
+     "b_principal": 4600,
+     "b_years": 7,
+     "c": "7/2",
+     "compound_value": "269101618282204224104470887/40960000000000000000000",
+     "half": 4500,
+     "increase": "12799379809133802678274543/409600000000000000000000",
+     "interest": "1485/2",
+     "n": 11,
+     "rate": "-100 + 20*441331994081250**(1/7)/23",
+     "s": "3/2",
+     "simple_value": "10485/2",
+     "target": 8400,
+     "years": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "550",
+     "3050",
+     "194481/64",
+     "69681/3200",
+     "9",
+     "-100 + 10*1243**(1/20)*870**(19/20)/87"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0000 is invested in two equal halves. One R2\u00a0500 earns simple interest at 5,5% per year and the other R2\u00a0500 earns compound interest at 5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 4 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2500 \\times 5{,}5 \\times 4}{100} = \\text{R}\\,550",
+        "\\text{simple interest investment} = 2500 + 550 = \\text{R}\\,3\\,050",
+        "\\text{compound interest investment} = 2500 \\times 1{,}05^{4} = \\text{R}\\,3038{,}7656\\ldots = \\text{R}\\,3\\,038{,}77"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0000 after 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 550 + 538{,}7656\\ldots = 1088{,}7656\\ldots",
+        "\\text{percentage increase} = \\frac{1088{,}7656\\ldots}{5000} \\times 100 = 21{,}775\\ldots\\% = 21{,}8\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0700.",
+       "marks": 3,
+       "memo_steps": [
+        "2500 \\times 1{,}05^{8} = 3693{,}6386\\ldots \\le 3700",
+        "2500 \\times 1{,}05^{9} = 3878{,}3205\\ldots > 3700",
+        "9 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R8\u00a0700 earns compound interest at $r$% per year. After 20 years it is worth R12\u00a0430. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "8700\\left(1 + \\frac{r}{100}\\right)^{20} = 12430",
+        "1 + \\frac{r}{100} = \\sqrt[20]{\\frac{12430}{8700}} = 1{,}018000\\ldots",
+        "r = 1{,}8000\\ldots = 1{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0000 is invested in two equal halves. One R2\u00a0500 earns simple interest at 5,5% per year and the other R2\u00a0500 earns compound interest at 5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 4 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2500 \\times 1{,}05^{4} = \\text{R}\\,3038{,}7656\\ldots = \\text{R}\\,3\\,038{,}77"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0000 after 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1088{,}7656\\ldots}{5000} \\times 100 = 21{,}775\\ldots\\% = 21{,}8\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0700.",
+       "marks": 3,
+       "memo_steps": [
+        "9 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R8\u00a0700 earns compound interest at $r$% per year. After 20 years it is worth R12\u00a0430. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 1{,}8000\\ldots = 1{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 12430,
+     "b_principal": 8700,
+     "b_years": 20,
+     "c": "5",
+     "compound_value": "194481/64",
+     "half": 2500,
+     "increase": "69681/3200",
+     "interest": "550",
+     "n": 4,
+     "rate": "-100 + 10*1243**(1/20)*870**(19/20)/87",
+     "s": "11/2",
+     "simple_value": "3050",
+     "target": 3700,
+     "years": 9
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "975",
+     "3475",
+     "994142162152209023250193980923/327680000000000000000000000",
+     "494430162152209023250193980923/16384000000000000000000000000",
+     "29",
+     "-100 + 20*355**(8/9)*428**(1/9)/71"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0000 is invested in two equal halves. One R2\u00a0500 earns simple interest at 3% per year and the other R2\u00a0500 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 13 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2500 \\times 3 \\times 13}{100} = \\text{R}\\,975",
+        "\\text{simple interest investment} = 2500 + 975 = \\text{R}\\,3\\,475",
+        "\\text{compound interest investment} = 2500 \\times 1{,}015^{13} = \\text{R}\\,3033{,}8811\\ldots = \\text{R}\\,3\\,033{,}88"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0000 after 13 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 975 + 533{,}8811\\ldots = 1508{,}8811\\ldots",
+        "\\text{percentage increase} = \\frac{1508{,}8811\\ldots}{5000} \\times 100 = 30{,}178\\ldots\\% = 30{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0800.",
+       "marks": 3,
+       "memo_steps": [
+        "2500 \\times 1{,}015^{28} = 3793{,}0555\\ldots \\le 3800",
+        "2500 \\times 1{,}015^{29} = 3849{,}9513\\ldots > 3800",
+        "29 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0100 earns compound interest at $r$% per year. After 9 years it is worth R8\u00a0560. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "7100\\left(1 + \\frac{r}{100}\\right)^{9} = 8560",
+        "1 + \\frac{r}{100} = \\sqrt[9]{\\frac{8560}{7100}} = 1{,}020996\\ldots",
+        "r = 2{,}0996\\ldots = 2{,}10"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R5\u00a0000 is invested in two equal halves. One R2\u00a0500 earns simple interest at 3% per year and the other R2\u00a0500 earns compound interest at 1,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 13 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2500 \\times 1{,}015^{13} = \\text{R}\\,3033{,}8811\\ldots = \\text{R}\\,3\\,033{,}88"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R5\u00a0000 after 13 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{1508{,}8811\\ldots}{5000} \\times 100 = 30{,}178\\ldots\\% = 30{,}2\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0800.",
+       "marks": 3,
+       "memo_steps": [
+        "29 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R7\u00a0100 earns compound interest at $r$% per year. After 9 years it is worth R8\u00a0560. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 2{,}0996\\ldots = 2{,}10"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 8560,
+     "b_principal": 7100,
+     "b_years": 9,
+     "c": "3/2",
+     "compound_value": "994142162152209023250193980923/327680000000000000000000000",
+     "half": 2500,
+     "increase": "494430162152209023250193980923/16384000000000000000000000000",
+     "interest": "975",
+     "n": 13,
+     "rate": "-100 + 20*355**(8/9)*428**(1/9)/71",
+     "s": "3",
+     "simple_value": "3475",
+     "target": 3800,
+     "years": 29
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "2058",
+     "6958",
+     "12995138617479488236081337112770001/1638400000000000000000000000000",
+     "170179710560805882369006879852449/3276800000000000000000000000000",
+     "19",
+     "-100 + 10*971195924583000**(1/5)/93"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0800 is invested in two equal halves. One R4\u00a0900 earns simple interest at 3% per year and the other R4\u00a0900 earns compound interest at 3,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 14 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{4900 \\times 3 \\times 14}{100} = \\text{R}\\,2\\,058",
+        "\\text{simple interest investment} = 4900 + 2058 = \\text{R}\\,6\\,958",
+        "\\text{compound interest investment} = 4900 \\times 1{,}035^{14} = \\text{R}\\,7931{,}6032\\ldots = \\text{R}\\,7\\,931{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0800 after 14 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 2058 + 3031{,}6032\\ldots = 5089{,}6032\\ldots",
+        "\\text{percentage increase} = \\frac{5089{,}6032\\ldots}{9800} \\times 100 = 51{,}935\\ldots\\% = 51{,}9\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R9\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "4900 \\times 1{,}035^{18} = 9101{,}6971\\ldots \\le 9400",
+        "4900 \\times 1{,}035^{19} = 9420{,}2565\\ldots > 9400",
+        "19 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R9\u00a0300 earns compound interest at $r$% per year. After 5 years it is worth R12\u00a0983. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "9300\\left(1 + \\frac{r}{100}\\right)^{5} = 12983",
+        "1 + \\frac{r}{100} = \\sqrt[5]{\\frac{12983}{9300}} = 1{,}069002\\ldots",
+        "r = 6{,}9002\\ldots = 6{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0800 is invested in two equal halves. One R4\u00a0900 earns simple interest at 3% per year and the other R4\u00a0900 earns compound interest at 3,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 14 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 4900 \\times 1{,}035^{14} = \\text{R}\\,7931{,}6032\\ldots = \\text{R}\\,7\\,931{,}60"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0800 after 14 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{5089{,}6032\\ldots}{9800} \\times 100 = 51{,}935\\ldots\\% = 51{,}9\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R9\u00a0400.",
+       "marks": 3,
+       "memo_steps": [
+        "19 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R9\u00a0300 earns compound interest at $r$% per year. After 5 years it is worth R12\u00a0983. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 6{,}9002\\ldots = 6{,}90"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 12983,
+     "b_principal": 9300,
+     "b_years": 5,
+     "c": "7/2",
+     "compound_value": "12995138617479488236081337112770001/1638400000000000000000000000000",
+     "half": 4900,
+     "increase": "170179710560805882369006879852449/3276800000000000000000000000000",
+     "interest": "2058",
+     "n": 14,
+     "rate": "-100 + 10*971195924583000**(1/5)/93",
+     "s": "3",
+     "simple_value": "6958",
+     "target": 9400,
+     "years": 19
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "966",
+     "5566",
+     "6978721087032785085508328944171703/819200000000000000000000000000",
+     "173989055957947177630796910616161/3276800000000000000000000000000",
+     "8",
+     "-100 + 10*1929203500**(1/5)/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0200 is invested in two equal halves. One R4\u00a0600 earns simple interest at 1,5% per year and the other R4\u00a0600 earns compound interest at 4,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 14 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{4600 \\times 1{,}5 \\times 14}{100} = \\text{R}\\,966",
+        "\\text{simple interest investment} = 4600 + 966 = \\text{R}\\,5\\,566",
+        "\\text{compound interest investment} = 4600 \\times 1{,}045^{14} = \\text{R}\\,8518{,}9466\\ldots = \\text{R}\\,8\\,518{,}95"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0200 after 14 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 966 + 3918{,}9466\\ldots = 4884{,}9466\\ldots",
+        "\\text{percentage increase} = \\frac{4884{,}9466\\ldots}{9200} \\times 100 = 53{,}097\\ldots\\% = 53{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "4600 \\times 1{,}045^{7} = 6259{,}9644\\ldots \\le 6300",
+        "4600 \\times 1{,}045^{8} = 6541{,}6628\\ldots > 6300",
+        "8 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0400 earns compound interest at $r$% per year. After 5 years it is worth R1\u00a0607. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "1400\\left(1 + \\frac{r}{100}\\right)^{5} = 1607",
+        "1 + \\frac{r}{100} = \\sqrt[5]{\\frac{1607}{1400}} = 1{,}027963\\ldots",
+        "r = 2{,}7963\\ldots = 2{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R9\u00a0200 is invested in two equal halves. One R4\u00a0600 earns simple interest at 1,5% per year and the other R4\u00a0600 earns compound interest at 4,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 14 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 4600 \\times 1{,}045^{14} = \\text{R}\\,8518{,}9466\\ldots = \\text{R}\\,8\\,518{,}95"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R9\u00a0200 after 14 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{4884{,}9466\\ldots}{9200} \\times 100 = 53{,}097\\ldots\\% = 53{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R6\u00a0300.",
+       "marks": 3,
+       "memo_steps": [
+        "8 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0400 earns compound interest at $r$% per year. After 5 years it is worth R1\u00a0607. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 2{,}7963\\ldots = 2{,}80"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 1607,
+     "b_principal": 1400,
+     "b_years": 5,
+     "c": "9/2",
+     "compound_value": "6978721087032785085508328944171703/819200000000000000000000000000",
+     "half": 4600,
+     "increase": "173989055957947177630796910616161/3276800000000000000000000000000",
+     "interest": "966",
+     "n": 14,
+     "rate": "-100 + 10*1929203500**(1/5)/7",
+     "s": "3/2",
+     "simple_value": "5566",
+     "target": 6300,
+     "years": 8
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "720",
+     "3720",
+     "2290294959880372224/476837158203125",
+     "100258853264770602/2384185791015625",
+     "2",
+     "-100 + 10*1469**(1/8)*38**(7/8)*5**(3/4)/19"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0000 is invested in two equal halves. One R3\u00a0000 earns simple interest at 2% per year and the other R3\u00a0000 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{3000 \\times 2 \\times 12}{100} = \\text{R}\\,720",
+        "\\text{simple interest investment} = 3000 + 720 = \\text{R}\\,3\\,720",
+        "\\text{compound interest investment} = 3000 \\times 1{,}04^{12} = \\text{R}\\,4803{,}0967\\ldots = \\text{R}\\,4\\,803{,}10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0000 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 720 + 1803{,}0967\\ldots = 2523{,}0967\\ldots",
+        "\\text{percentage increase} = \\frac{2523{,}0967\\ldots}{6000} \\times 100 = 42{,}052\\ldots\\% = 42{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "3000 \\times 1{,}04^{1} = 3120 \\le 3200",
+        "3000 \\times 1{,}04^{2} = 3244{,}8 > 3200",
+        "2 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0900 earns compound interest at $r$% per year. After 8 years it is worth R2\u00a0938. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "1900\\left(1 + \\frac{r}{100}\\right)^{8} = 2938",
+        "1 + \\frac{r}{100} = \\sqrt[8]{\\frac{2938}{1900}} = 1{,}055996\\ldots",
+        "r = 5{,}5996\\ldots = 5{,}60"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R6\u00a0000 is invested in two equal halves. One R3\u00a0000 earns simple interest at 2% per year and the other R3\u00a0000 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 12 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 3000 \\times 1{,}04^{12} = \\text{R}\\,4803{,}0967\\ldots = \\text{R}\\,4\\,803{,}10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R6\u00a0000 after 12 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2523{,}0967\\ldots}{6000} \\times 100 = 42{,}052\\ldots\\% = 42{,}1\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0200.",
+       "marks": 3,
+       "memo_steps": [
+        "2 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R1\u00a0900 earns compound interest at $r$% per year. After 8 years it is worth R2\u00a0938. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 5{,}5996\\ldots = 5{,}60"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 2938,
+     "b_principal": 1900,
+     "b_years": 8,
+     "c": "4",
+     "compound_value": "2290294959880372224/476837158203125",
+     "half": 3000,
+     "increase": "100258853264770602/2384185791015625",
+     "interest": "720",
+     "n": 12,
+     "rate": "-100 + 10*1469**(1/8)*38**(7/8)*5**(3/4)/19",
+     "s": "2",
+     "simple_value": "3720",
+     "target": 3200,
+     "years": 2
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "336",
+     "2736",
+     "43869696/15625",
+     "242077/15625",
+     "7",
+     "-100 + 10*sqrt(2)*5**(1/3)*5631**(1/6)"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0800 is invested in two equal halves. One R2\u00a0400 earns simple interest at 3,5% per year and the other R2\u00a0400 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 4 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{2400 \\times 3{,}5 \\times 4}{100} = \\text{R}\\,336",
+        "\\text{simple interest investment} = 2400 + 336 = \\text{R}\\,2\\,736",
+        "\\text{compound interest investment} = 2400 \\times 1{,}04^{4} = \\text{R}\\,2807{,}6605\\ldots = \\text{R}\\,2\\,807{,}66"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0800 after 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 336 + 407{,}6605\\ldots = 743{,}6605\\ldots",
+        "\\text{percentage increase} = \\frac{743{,}6605\\ldots}{4800} \\times 100 = 15{,}493\\ldots\\% = 15{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0100.",
+       "marks": 3,
+       "memo_steps": [
+        "2400 \\times 1{,}04^{6} = 3036{,}7656\\ldots \\le 3100",
+        "2400 \\times 1{,}04^{7} = 3158{,}2363\\ldots > 3100",
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R10\u00a0000 earns compound interest at $r$% per year. After 6 years it is worth R11\u00a0262. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "10000\\left(1 + \\frac{r}{100}\\right)^{6} = 11262",
+        "1 + \\frac{r}{100} = \\sqrt[6]{\\frac{11262}{10000}} = 1{,}020006\\ldots",
+        "r = 2{,}0006\\ldots = 2{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R4\u00a0800 is invested in two equal halves. One R2\u00a0400 earns simple interest at 3,5% per year and the other R2\u00a0400 earns compound interest at 4% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 4 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 2400 \\times 1{,}04^{4} = \\text{R}\\,2807{,}6605\\ldots = \\text{R}\\,2\\,807{,}66"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R4\u00a0800 after 4 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{743{,}6605\\ldots}{4800} \\times 100 = 15{,}493\\ldots\\% = 15{,}5\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R3\u00a0100.",
+       "marks": 3,
+       "memo_steps": [
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R10\u00a0000 earns compound interest at $r$% per year. After 6 years it is worth R11\u00a0262. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 2{,}0006\\ldots = 2{,}00"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 11262,
+     "b_principal": 10000,
+     "b_years": 6,
+     "c": "4",
+     "compound_value": "43869696/15625",
+     "half": 2400,
+     "increase": "242077/15625",
+     "interest": "336",
+     "n": 4,
+     "rate": "-100 + 10*sqrt(2)*5**(1/3)*5631**(1/6)",
+     "s": "7/2",
+     "simple_value": "2736",
+     "target": 3100,
+     "years": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "1287",
+     "5187",
+     "3068221294555911/640000000000",
+     "35792340886049/1280000000000",
+     "7",
+     "-100 + 20*651524500**(1/5)/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R7\u00a0800 is invested in two equal halves. One R3\u00a0900 earns simple interest at 5,5% per year and the other R3\u00a0900 earns compound interest at 3,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{simple interest} = \\frac{3900 \\times 5{,}5 \\times 6}{100} = \\text{R}\\,1\\,287",
+        "\\text{simple interest investment} = 3900 + 1287 = \\text{R}\\,5\\,187",
+        "\\text{compound interest investment} = 3900 \\times 1{,}035^{6} = \\text{R}\\,4794{,}0958\\ldots = \\text{R}\\,4\\,794{,}10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R7\u00a0800 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{total interest} = 1287 + 894{,}0958\\ldots = 2181{,}0958\\ldots",
+        "\\text{percentage increase} = \\frac{2181{,}0958\\ldots}{7800} \\times 100 = 27{,}963\\ldots\\% = 28{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0800.",
+       "marks": 3,
+       "memo_steps": [
+        "3900 \\times 1{,}035^{6} = 4794{,}0958\\ldots \\le 4800",
+        "3900 \\times 1{,}035^{7} = 4961{,}8891\\ldots > 4800",
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0300 earns compound interest at $r$% per year. After 5 years it is worth R4\u00a0272. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "3300\\left(1 + \\frac{r}{100}\\right)^{5} = 4272",
+        "1 + \\frac{r}{100} = \\sqrt[5]{\\frac{4272}{3300}} = 1{,}052988\\ldots",
+        "r = 5{,}2988\\ldots = 5{,}30"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "An amount of R7\u00a0800 is invested in two equal halves. One R3\u00a0900 earns simple interest at 5,5% per year and the other R3\u00a0900 earns compound interest at 3,5% per year.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 5,
+       "display_math": "",
+       "instruction": "Find the value of each investment after 6 years.",
+       "marks": 5,
+       "memo_steps": [
+        "\\text{compound interest investment} = 3900 \\times 1{,}035^{6} = \\text{R}\\,4794{,}0958\\ldots = \\text{R}\\,4\\,794{,}10"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the percentage increase in the whole R7\u00a0800 after 6 years.",
+       "marks": 2,
+       "memo_steps": [
+        "\\text{percentage increase} = \\frac{2181{,}0958\\ldots}{7800} \\times 100 = 27{,}963\\ldots\\% = 28{,}0\\%"
+       ],
+       "suffix": "2"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Find the least whole number of years after which the compound interest investment is worth more than R4\u00a0800.",
+       "marks": 3,
+       "memo_steps": [
+        "7 \\text{ years}"
+       ],
+       "suffix": "3"
+      },
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "A separate investment of R3\u00a0300 earns compound interest at $r$% per year. After 5 years it is worth R4\u00a0272. Find $r$.",
+       "marks": 3,
+       "memo_steps": [
+        "r = 5{,}2988\\ldots = 5{,}30"
+       ],
+       "suffix": "4"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "b_amount": 4272,
+     "b_principal": 3300,
+     "b_years": 5,
+     "c": "7/2",
+     "compound_value": "3068221294555911/640000000000",
+     "half": 3900,
+     "increase": "35792340886049/1280000000000",
+     "interest": "1287",
+     "n": 6,
+     "rate": "-100 + 20*651524500**(1/5)/11",
+     "s": "11/2",
+     "simple_value": "5187",
+     "target": 4800,
+     "years": 7
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "interest"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "simple_value"
+     },
+     {
+      "dp": 2,
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "compound_value"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 2,
+      "param_key": "increase",
+      "sf": 3
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 3,
+      "param_key": "years"
+     },
+     {
+      "kind": "rounded_equality",
+      "marks_possible": 3,
+      "param_key": "rate",
+      "sf": 3
+     }
+    ]
+   }
+  },
   "isosceles_cyclic_two_tangents": {
    "0": {
     "canonicals": [],
