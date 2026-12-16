@@ -281506,6 +281506,2896 @@
     ]
    }
   },
+  "lines_region_draw": {
+   "0": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 8 \\text{ ruled through } (0;8) \\text{ and } (8;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 4x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 8\\text{ away from the origin}",
+        "\\text{corners on the grid: } (\\frac{8}{5};\\frac{32}{5}),\\ (2;8),\\ (0;8)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "96dd914a8d63bdbb",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "96dd914a8d63bdbb",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 8,
+     "corners": [
+      [
+       "8/5",
+       "32/5"
+      ],
+      [
+       "2",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "1": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 6 \\text{ ruled through } (0;6) \\text{ and } (6;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "5af8759bfc21b2a7",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\le 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 2x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 6\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (2;4),\\ (0;6)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6920f8dcc2949065",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "5af8759bfc21b2a7",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\le 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6920f8dcc2949065",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 6,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "4"
+      ],
+      [
+       "0",
+       "6"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "10": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = x \\text{ ruled through } (0;0) \\text{ and } (8;8)",
+        "x + y = 5 \\text{ ruled through } (0;5) \\text{ and } (5;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "d2190c36a9ef927f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le x$ and $x + y \\ge 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 5\\text{ away from the origin}",
+        "\\text{corners on the grid: } (5;0),\\ (8;0),\\ (8;8),\\ (\\frac{5}{2};\\frac{5}{2})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "1c4b254037100507",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "d2190c36a9ef927f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le x$ and $x + y \\ge 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "1c4b254037100507",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": true,
+     "c": 5,
+     "corners": [
+      [
+       "5",
+       "0"
+      ],
+      [
+       "8",
+       "0"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "5/2",
+       "5/2"
+      ]
+     ],
+     "m": 1,
+     "through": [
+      8,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "11": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 8 \\text{ ruled through } (0;8) \\text{ and } (8;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\le 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 4x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 8\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (\\frac{8}{5};\\frac{32}{5}),\\ (0;8)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "00c102d4e0e25558",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\le 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "00c102d4e0e25558",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 8,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "8/5",
+       "32/5"
+      ],
+      [
+       "0",
+       "8"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "12": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 4 \\text{ ruled through } (0;4) \\text{ and } (4;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "c4fbffdbb88bf963",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 4x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 4\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (\\frac{4}{5};\\frac{16}{5}),\\ (0;4)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "ee5715c35dd2407b",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "c4fbffdbb88bf963",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "ee5715c35dd2407b",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 4,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "4/5",
+       "16/5"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "13": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 3x \\text{ ruled through } (0;0) \\text{ and } (2;6)",
+        "x + y = 4 \\text{ ruled through } (0;4) \\text{ and } (4;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "1ff181f0aef29df1",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 3x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 3x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 4\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (1;3),\\ (0;4)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "268817a8888eac59",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "1ff181f0aef29df1",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 3x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "268817a8888eac59",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 4,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "1",
+       "3"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     "m": 3,
+     "through": [
+      2,
+      6
+     ]
+    },
+    "verifier_steps": []
+   },
+   "14": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = x \\text{ ruled through } (0;0) \\text{ and } (8;8)",
+        "x + y = 6 \\text{ ruled through } (0;6) \\text{ and } (6;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "7a4d98677d900eec",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\le 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 6\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (3;3),\\ (0;6)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6115e9d789426ebb",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "7a4d98677d900eec",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\le 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6115e9d789426ebb",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 6,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "0",
+       "6"
+      ]
+     ],
+     "m": 1,
+     "through": [
+      8,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "15": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 2 \\text{ ruled through } (0;2) \\text{ and } (2;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;2) \\text{ or } (2;0)"
+       ],
+       "memo_svg": "fd4e71e0b39d220e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 2$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 2x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 2\\text{ away from the origin}",
+        "\\text{corners on the grid: } (\\frac{2}{3};\\frac{4}{3}),\\ (4;8),\\ (0;8),\\ (0;2)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "9aae3944cf9f6db4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;2) \\text{ or } (2;0)"
+       ],
+       "memo_svg": "fd4e71e0b39d220e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 2$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "9aae3944cf9f6db4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 2,
+     "corners": [
+      [
+       "2/3",
+       "4/3"
+      ],
+      [
+       "4",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ],
+      [
+       "0",
+       "2"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "16": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 3x \\text{ ruled through } (0;0) \\text{ and } (2;6)",
+        "x + y = 5 \\text{ ruled through } (0;5) \\text{ and } (5;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "182296b0f7b37580",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\ge 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 3x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 5\\text{ away from the origin}",
+        "\\text{corners on the grid: } (5;0),\\ (8;0),\\ (8;8),\\ (\\frac{8}{3};8),\\ (\\frac{5}{4};\\frac{15}{4})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "1f50a41ef28fb06d",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "182296b0f7b37580",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\ge 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "1f50a41ef28fb06d",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": true,
+     "c": 5,
+     "corners": [
+      [
+       "5",
+       "0"
+      ],
+      [
+       "8",
+       "0"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "8/3",
+       "8"
+      ],
+      [
+       "5/4",
+       "15/4"
+      ]
+     ],
+     "m": 3,
+     "through": [
+      2,
+      6
+     ]
+    },
+    "verifier_steps": []
+   },
+   "17": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 8 \\text{ ruled through } (0;8) \\text{ and } (8;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 4x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 4x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 8\\text{ away from the origin}",
+        "\\text{corners on the grid: } (8;0),\\ (8;8),\\ (2;8),\\ (\\frac{8}{5};\\frac{32}{5})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6d14a05bbd57f688",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 4x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6d14a05bbd57f688",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": true,
+     "c": 8,
+     "corners": [
+      [
+       "8",
+       "0"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "2",
+       "8"
+      ],
+      [
+       "8/5",
+       "32/5"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "18": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 2 \\text{ ruled through } (0;2) \\text{ and } (2;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;2) \\text{ or } (2;0)"
+       ],
+       "memo_svg": "fd4e71e0b39d220e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 2$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 2x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 2\\text{ away from the origin}",
+        "\\text{corners on the grid: } (\\frac{2}{3};\\frac{4}{3}),\\ (4;8),\\ (0;8),\\ (0;2)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "9aae3944cf9f6db4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;2) \\text{ or } (2;0)"
+       ],
+       "memo_svg": "fd4e71e0b39d220e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 2$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "9aae3944cf9f6db4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 2,
+     "corners": [
+      [
+       "2/3",
+       "4/3"
+      ],
+      [
+       "4",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ],
+      [
+       "0",
+       "2"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "19": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = x \\text{ ruled through } (0;0) \\text{ and } (8;8)",
+        "x + y = 8 \\text{ ruled through } (0;8) \\text{ and } (8;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "b91671fc3b7868d8",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 8\\text{ away from the origin}",
+        "\\text{corners on the grid: } (4;4),\\ (8;8),\\ (0;8)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "b5fa548dc4451ee5",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "b91671fc3b7868d8",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "b5fa548dc4451ee5",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 8,
+     "corners": [
+      [
+       "4",
+       "4"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ]
+     ],
+     "m": 1,
+     "through": [
+      8,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "2": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = x \\text{ ruled through } (0;0) \\text{ and } (8;8)",
+        "x + y = 2 \\text{ ruled through } (0;2) \\text{ and } (2;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;2) \\text{ or } (2;0)"
+       ],
+       "memo_svg": "57ed30d511905725",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le x$ and $x + y \\le 2$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 2\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (2;0),\\ (1;1)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "e2ecc1154e7386d4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 2$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;2) \\text{ or } (2;0)"
+       ],
+       "memo_svg": "57ed30d511905725",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le x$ and $x + y \\le 2$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "e2ecc1154e7386d4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": false,
+     "c": 2,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "0"
+      ],
+      [
+       "1",
+       "1"
+      ]
+     ],
+     "m": 1,
+     "through": [
+      8,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "20": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 4 \\text{ ruled through } (0;4) \\text{ and } (4;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "426383de4c590f0e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 2x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 4\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (\\frac{4}{3};\\frac{8}{3}),\\ (0;4)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "0eb75c50fd29506e",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "426383de4c590f0e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "0eb75c50fd29506e",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 4,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "4/3",
+       "8/3"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "21": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 5 \\text{ ruled through } (0;5) \\text{ and } (5;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "9aeaa20926914246",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\le 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 2x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 5\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (\\frac{5}{3};\\frac{10}{3}),\\ (0;5)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "60c60f86a2d2a51c",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "9aeaa20926914246",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\le 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "60c60f86a2d2a51c",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 5,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "5/3",
+       "10/3"
+      ],
+      [
+       "0",
+       "5"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "22": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 3$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 3 \\text{ ruled through } (0;3) \\text{ and } (3;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;3) \\text{ or } (3;0)"
+       ],
+       "memo_svg": "7cc71e07c9a4b8d0",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 2x$ and $x + y \\le 3$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 2x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 3\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (3;0),\\ (1;2)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "e198a2f17f899528",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 3$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;3) \\text{ or } (3;0)"
+       ],
+       "memo_svg": "7cc71e07c9a4b8d0",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 2x$ and $x + y \\le 3$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "e198a2f17f899528",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": false,
+     "c": 3,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "0"
+      ],
+      [
+       "1",
+       "2"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "23": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 3x \\text{ ruled through } (0;0) \\text{ and } (2;6)",
+        "x + y = 8 \\text{ ruled through } (0;8) \\text{ and } (8;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "d18db2e30083fc04",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\le 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 3x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 8\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (8;0),\\ (2;6)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "2ac5b99d6057af22",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "d18db2e30083fc04",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\le 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "2ac5b99d6057af22",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": false,
+     "c": 8,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "8",
+       "0"
+      ],
+      [
+       "2",
+       "6"
+      ]
+     ],
+     "m": 3,
+     "through": [
+      2,
+      6
+     ]
+    },
+    "verifier_steps": []
+   },
+   "24": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 8 \\text{ ruled through } (0;8) \\text{ and } (8;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 4x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 8\\text{ away from the origin}",
+        "\\text{corners on the grid: } (\\frac{8}{5};\\frac{32}{5}),\\ (2;8),\\ (0;8)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "96dd914a8d63bdbb",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\ge 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "96dd914a8d63bdbb",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 8,
+     "corners": [
+      [
+       "8/5",
+       "32/5"
+      ],
+      [
+       "2",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "25": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 8 \\text{ ruled through } (0;8) \\text{ and } (8;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\le 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 4x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 8\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (\\frac{8}{5};\\frac{32}{5}),\\ (0;8)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "00c102d4e0e25558",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 8$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;8) \\text{ or } (8;0)"
+       ],
+       "memo_svg": "10d5448ed8190ae3",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 4x$ and $x + y \\le 8$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "00c102d4e0e25558",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 8,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "8/5",
+       "32/5"
+      ],
+      [
+       "0",
+       "8"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "26": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 7 \\text{ ruled through } (0;7) \\text{ and } (7;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "f72c6ba0d8352e3a",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 2x$ and $x + y \\le 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 2x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 7\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (7;0),\\ (\\frac{7}{3};\\frac{14}{3})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6d4d06b36db437c4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "f72c6ba0d8352e3a",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 2x$ and $x + y \\le 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "6d4d06b36db437c4",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": false,
+     "c": 7,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "7",
+       "0"
+      ],
+      [
+       "7/3",
+       "14/3"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "27": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 7 \\text{ ruled through } (0;7) \\text{ and } (7;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "12ca7a7ce17c57ff",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 4x$ and $x + y \\ge 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 4x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 7\\text{ away from the origin}",
+        "\\text{corners on the grid: } (7;0),\\ (8;0),\\ (8;8),\\ (2;8),\\ (\\frac{7}{5};\\frac{28}{5})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "46a3853f3f16e5ca",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "12ca7a7ce17c57ff",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 4x$ and $x + y \\ge 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "46a3853f3f16e5ca",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": true,
+     "c": 7,
+     "corners": [
+      [
+       "7",
+       "0"
+      ],
+      [
+       "8",
+       "0"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "2",
+       "8"
+      ],
+      [
+       "7/5",
+       "28/5"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "28": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = x \\text{ ruled through } (0;0) \\text{ and } (8;8)",
+        "x + y = 7 \\text{ ruled through } (0;7) \\text{ and } (7;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "649fa06867c8bfa5",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le x$ and $x + y \\le 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 7\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (7;0),\\ (\\frac{7}{2};\\frac{7}{2})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "92e6cb31b0a3d519",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "649fa06867c8bfa5",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le x$ and $x + y \\le 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "92e6cb31b0a3d519",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": false,
+     "c": 7,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "7",
+       "0"
+      ],
+      [
+       "7/2",
+       "7/2"
+      ]
+     ],
+     "m": 1,
+     "through": [
+      8,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "29": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = x \\text{ ruled through } (0;0) \\text{ and } (8;8)",
+        "x + y = 4 \\text{ ruled through } (0;4) \\text{ and } (4;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "e2cffb6605ecaa2c",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 4\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (2;2),\\ (0;4)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "5a942019bfcf94ad",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "e2cffb6605ecaa2c",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\le 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "5a942019bfcf94ad",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": false,
+     "c": 4,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     "m": 1,
+     "through": [
+      8,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "3": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 6 \\text{ ruled through } (0;6) \\text{ and } (6;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "5af8759bfc21b2a7",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 2x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 6\\text{ away from the origin}",
+        "\\text{corners on the grid: } (2;4),\\ (4;8),\\ (0;8),\\ (0;6)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "a8332a26f6bc6383",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "5af8759bfc21b2a7",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "a8332a26f6bc6383",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 6,
+     "corners": [
+      [
+       "2",
+       "4"
+      ],
+      [
+       "4",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ],
+      [
+       "0",
+       "6"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "4": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 4 \\text{ ruled through } (0;4) \\text{ and } (4;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "426383de4c590f0e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 2x$ and $x + y \\ge 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 2x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 4\\text{ away from the origin}",
+        "\\text{corners on the grid: } (4;0),\\ (8;0),\\ (8;8),\\ (4;8),\\ (\\frac{4}{3};\\frac{8}{3})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "27ca88c1f49c3ff7",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "426383de4c590f0e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 2x$ and $x + y \\ge 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "27ca88c1f49c3ff7",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": true,
+     "c": 4,
+     "corners": [
+      [
+       "4",
+       "0"
+      ],
+      [
+       "8",
+       "0"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "4",
+       "8"
+      ],
+      [
+       "4/3",
+       "8/3"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "5": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 3x \\text{ ruled through } (0;0) \\text{ and } (2;6)",
+        "x + y = 7 \\text{ ruled through } (0;7) \\text{ and } (7;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "13de7a4a2c94ec70",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\le 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 3x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 7\\text{ towards the origin}",
+        "\\text{corners on the grid: } (0;0),\\ (7;0),\\ (\\frac{7}{4};\\frac{21}{4})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "e5d143c7f1708874",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 7$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;7) \\text{ or } (7;0)"
+       ],
+       "memo_svg": "13de7a4a2c94ec70",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\le 7$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "e5d143c7f1708874",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": false,
+     "c": 7,
+     "corners": [
+      [
+       "0",
+       "0"
+      ],
+      [
+       "7",
+       "0"
+      ],
+      [
+       "7/4",
+       "21/4"
+      ]
+     ],
+     "m": 3,
+     "through": [
+      2,
+      6
+     ]
+    },
+    "verifier_steps": []
+   },
+   "6": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = x \\text{ ruled through } (0;0) \\text{ and } (8;8)",
+        "x + y = 5 \\text{ ruled through } (0;5) \\text{ and } (5;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "d2190c36a9ef927f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\ge 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 5\\text{ away from the origin}",
+        "\\text{corners on the grid: } (\\frac{5}{2};\\frac{5}{2}),\\ (8;8),\\ (0;8),\\ (0;5)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "ecf1208aefe2877b",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = x$ and $x + y = 5$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;5) \\text{ or } (5;0)"
+       ],
+       "memo_svg": "d2190c36a9ef927f",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge x$ and $x + y \\ge 5$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "ecf1208aefe2877b",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 5,
+     "corners": [
+      [
+       "5/2",
+       "5/2"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ],
+      [
+       "0",
+       "5"
+      ]
+     ],
+     "m": 1,
+     "through": [
+      8,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "7": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 3$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 3x \\text{ ruled through } (0;0) \\text{ and } (2;6)",
+        "x + y = 3 \\text{ ruled through } (0;3) \\text{ and } (3;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;3) \\text{ or } (3;0)"
+       ],
+       "memo_svg": "233bc861659b9a62",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\ge 3$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 3x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 3\\text{ away from the origin}",
+        "\\text{corners on the grid: } (3;0),\\ (8;0),\\ (8;8),\\ (\\frac{8}{3};8),\\ (\\frac{3}{4};\\frac{9}{4})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "c4bda1a4dc9270df",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 3x$ and $x + y = 3$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;3) \\text{ or } (3;0)"
+       ],
+       "memo_svg": "233bc861659b9a62",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 3x$ and $x + y \\ge 3$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "c4bda1a4dc9270df",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": true,
+     "c": 3,
+     "corners": [
+      [
+       "3",
+       "0"
+      ],
+      [
+       "8",
+       "0"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "8/3",
+       "8"
+      ],
+      [
+       "3/4",
+       "9/4"
+      ]
+     ],
+     "m": 3,
+     "through": [
+      2,
+      6
+     ]
+    },
+    "verifier_steps": []
+   },
+   "8": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 2x \\text{ ruled through } (0;0) \\text{ and } (4;8)",
+        "x + y = 4 \\text{ ruled through } (0;4) \\text{ and } (4;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "426383de4c590f0e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{above } y = 2x \\text{, right of the } y\\text{-axis} \\text{, and on the side of } x + y = 4\\text{ away from the origin}",
+        "\\text{corners on the grid: } (\\frac{4}{3};\\frac{8}{3}),\\ (4;8),\\ (0;8),\\ (0;4)",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "bf3d241a8c905340",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 2x$ and $x + y = 4$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;4) \\text{ or } (4;0)"
+       ],
+       "memo_svg": "426383de4c590f0e",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $x \\ge 0$, $y \\ge 2x$ and $x + y \\ge 4$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "bf3d241a8c905340",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": false,
+     "beyond": true,
+     "c": 4,
+     "corners": [
+      [
+       "4/3",
+       "8/3"
+      ],
+      [
+       "4",
+       "8"
+      ],
+      [
+       "0",
+       "8"
+      ],
+      [
+       "0",
+       "4"
+      ]
+     ],
+     "m": 2,
+     "through": [
+      4,
+      8
+     ]
+    },
+    "verifier_steps": []
+   },
+   "9": {
+    "canonicals": [],
+    "card": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "y = 4x \\text{ ruled through } (0;0) \\text{ and } (2;8)",
+        "x + y = 6 \\text{ ruled through } (0;6) \\text{ and } (6;0)",
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "0c17fe9e7b9859ca",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 4x$ and $x + y \\ge 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R: \\text{below } y = 4x \\text{, above the } x\\text{-axis} \\text{, and on the side of } x + y = 6\\text{ away from the origin}",
+        "\\text{corners on the grid: } (6;0),\\ (8;0),\\ (8;8),\\ (2;8),\\ (\\frac{6}{5};\\frac{24}{5})",
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "5696909b54a2e229",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": "ec2b3f0cca9c6085",
+     "instruction": "The grid shows $0 \\le x \\le 8$ and $0 \\le y \\le 8$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "On the grid, draw the lines $y = 4x$ and $x + y = 6$.",
+       "marks": 3,
+       "memo_steps": [
+        "\\text{one mark of the two instead for a ruled line of gradient } -1 \\text{ or through } (0;6) \\text{ or } (6;0)"
+       ],
+       "memo_svg": "0c17fe9e7b9859ca",
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 0,
+       "display_math": "",
+       "instruction": "Label the region $R$ on the grid, where $R$ satisfies $y \\ge 0$, $y \\le 4x$ and $x + y \\ge 6$.",
+       "marks": 1,
+       "memo_steps": [
+        "R \\text{ labelled in that region}"
+       ],
+       "memo_svg": "5696909b54a2e229",
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "below": true,
+     "beyond": true,
+     "c": 6,
+     "corners": [
+      [
+       "6",
+       "0"
+      ],
+      [
+       "8",
+       "0"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "2",
+       "8"
+      ],
+      [
+       "6/5",
+       "24/5"
+      ]
+     ],
+     "m": 4,
+     "through": [
+      2,
+      8
+     ]
+    },
+    "verifier_steps": []
+   }
+  },
   "loan_deferred_final_payment": {
    "0": {
     "canonicals": [

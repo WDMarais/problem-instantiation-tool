@@ -80,6 +80,11 @@ _REVIEWED: dict[str, Verdict] = {
         work="plot the cubic with both turning points and all three intercepts "
         "labelled; the memo lists what must appear, the drawing earns the marks",
     ),
+    "0580_2025_specimen_p4 8(a)": Verdict(
+        hollow=False,
+        work="rule y = mx and x + y = c across the printed grid; the memo names "
+        "two points on each and draws both lines to mark against",
+    ),
     "2025_mj_p2 2.1": Verdict(
         hollow=False,
         work="plot eight points on the grid — a drawing, and the only kind of item "
