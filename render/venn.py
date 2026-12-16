@@ -1,6 +1,7 @@
 """
 Three-set Venn diagrams: blank, for a card that asks the student to complete one, and
-filled, for its memo.
+filled, for its memo. Two-set ones (``venn2``) the same way, and part-filled too, for
+a card that prints some counts and asks for the rest.
 
 Three equal circles in a box, labelled. The blank one leaves the regions empty for
 the student's numbers; the filled one writes a count in each of the eight regions,
@@ -72,6 +73,57 @@ def _venn3(labels: tuple[str, str, str], counts: Mapping[str, int]) -> str:
         )
     for region, n in counts.items():
         x, y = REGION_SPOTS[region]
+        out.append(
+            f'<text x="{x}" y="{y}" font-size="16" text-anchor="middle"'
+            f' dominant-baseline="central">{int(n)}</text>'
+        )
+    out.append("</svg>")
+    return "".join(out)
+
+
+# two sets: A left, B right, overlapping in the middle
+_R2 = 78
+_CENTRES2 = ((122, 128), (198, 128))
+_LABEL_SPOTS2 = ((46, 44), (274, 44))
+REGION_SPOTS2 = {
+    "a_only": (84, 128),
+    "b_only": (236, 128),
+    "ab": (160, 128),
+    "none": (34, 222),
+}
+
+
+def venn2(
+    counts: Mapping[str, int] | None = None, labels: tuple[str, str] = ("A", "B")
+) -> str:
+    """Two overlapping circles in a universal box, with a count in each region
+    ``counts`` names (keyed by ``REGION_SPOTS2``' names): none for a blank diagram,
+    some for a part-filled one, all four for a filled one."""
+    counts = counts or {}
+    unknown = set(counts) - set(REGION_SPOTS2)
+    if unknown:
+        raise VennCountsError(
+            f"no region {sorted(unknown)}; the regions are {sorted(REGION_SPOTS2)}"
+        )
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}"'
+        f' viewBox="0 0 {WIDTH} {HEIGHT}" style="display:block;max-width:100%;'
+        f'height:auto" font-family="Georgia, serif">',
+        f'<rect x="4" y="4" width="{WIDTH - 8}" height="{HEIGHT - 8}" fill="none"'
+        f' stroke="{_STROKE}" stroke-width="1.6"/>',
+    ]
+    for cx, cy in _CENTRES2:
+        out.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{_R2}" fill="none" stroke="{_STROKE}"'
+            f' stroke-width="1.6"/>'
+        )
+    for (x, y), label in zip(_LABEL_SPOTS2, labels, strict=True):
+        out.append(
+            f'<text x="{x}" y="{y}" font-size="18" font-style="italic"'
+            f' text-anchor="middle">{escape(label)}</text>'
+        )
+    for region, n in counts.items():
+        x, y = REGION_SPOTS2[region]
         out.append(
             f'<text x="{x}" y="{y}" font-size="16" text-anchor="middle"'
             f' dominant-baseline="central">{int(n)}</text>'

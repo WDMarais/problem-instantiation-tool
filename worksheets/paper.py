@@ -4805,32 +4805,17 @@ _C0580_P4 = PaperSpec(
             "factorise four terms by grouping",
             problem_id="factorise_by_grouping",
         ),
-        # STAND-IN: the source prints a part-filled Venn diagram; ours gives the
-        # counts only.
+        # 11 — venn_two_set_counts, built for it (2026-12-16): the diagram printed
+        # with the outside count in, as the source's is; (a) M1 n(A ∪ B), A1 the
+        # overlap (a correct overlap implies the M1); (b) B1 one set only.
         PaperSlot(
-            "11(a)",
-            2,
-            "two-set Venn counts: the intersection",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "$n(\\mathscr{E}) = 30$, $n\\left((A \\cup B)'\\right) = 4$, "
-                    "$n(A) = 15$ and $n(B) = 18$. Find $n(A \\cap B)$."
-                ),
-                memo_steps=(
-                    r"n(A \cup B) = 30 - 4 = 26",
-                    r"n(A \cap B) = 15 + 18 - 26 = 7",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "11(b)",
-            1,
-            "two-set Venn counts: one set only",
-            stand_in="given",
-            static=StaticContent(
-                instruction="Find $n(A' \\cap B)$.",
-                memo_steps=(r"18 - 7 = 11 \quad\text{(follow through their (a))}",),
+            "11",
+            3,
+            "two-set Venn counts: the overlap, then one set only",
+            problem_id="venn_two_set_counts",
+            parts=(
+                PartPick("intersection", 2, "(a)"),
+                PartPick("only", 1, "(b)"),
             ),
         ),
         PaperSlot(
