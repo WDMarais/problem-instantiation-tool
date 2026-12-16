@@ -4944,39 +4944,14 @@ _C0580_P4 = PaperSpec(
                 PartPick("subject", 2, "(b)"),
             ),
         ),
+        # 16: the length takes 3 sf or the exact surd; a correct length or line
+        # earns its part's method marks with it (Cambridge's full marks).
         PaperSlot(
-            "16(a)",
-            3,
-            "length of a line segment",
-            static=StaticContent(
-                instruction=(
-                    "$A$ is the point $(5, -1)$ and $B$ is the point $(-3, 5)$. "
-                    "Calculate the length of $AB$."
-                ),
-                memo_steps=(
-                    r"AB = \sqrt{(-3 - 5)^2 + (5 - (-1))^2}"
-                    r"\quad\text{(M2; M1 for the sum of squares)}",
-                    r"= \sqrt{64 + 36} = 10",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "16(b)",
-            4,
-            "perpendicular line through a point",
-            static=StaticContent(
-                instruction=(
-                    "Find the equation of the line perpendicular to $AB$ that "
-                    "passes through $(2, -4)$. Give your answer in the form "
-                    "$y = mx + c$."
-                ),
-                memo_steps=(
-                    r"m_{AB} = \dfrac{5 - (-1)}{-3 - 5} = -\tfrac{3}{4}",
-                    r"m_\perp = -1 \div \left(-\tfrac{3}{4}\right) = \tfrac{4}{3}",
-                    r"-4 = \tfrac{4}{3}(2) + c \;\Rightarrow\; c = -\tfrac{20}{3}",
-                    r"y = \tfrac{4}{3}x - \tfrac{20}{3}",
-                ),
-            ),
+            "16",
+            7,
+            "length of a segment, perpendicular line through a point",
+            problem_id="segment_length_perpendicular",
+            parts=(PartPick("length", 3, "(a)"), PartPick("line", 4, "(b)")),
         ),
         PaperSlot(
             "17",
