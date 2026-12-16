@@ -21,6 +21,7 @@ from content.problems.exponential_equation_lead import exponential_equation_lead
 from content.problems.exponential_equation_two_unknowns import (
     exponential_equation_two_unknowns,
 )
+from content.problems.monomial_quotient_indices import monomial_quotient_indices
 from worksheets.cards import (
     ProblemCard,
 )
@@ -294,3 +295,36 @@ def _tex_rational(v) -> str:
         return str(v.p)
     sign = "-" if v < 0 else ""
     return rf"{sign}\frac{{{abs(v.p)}}}{{{v.q}}}"
+
+
+@registers(monomial_quotient_indices)
+def template_monomial_quotient_indices(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Simplify (x^a y^b) ÷ (x^c y^d) by subtracting the indices letter by letter
+    (Cambridge 0580 2025 Specimen P4 3)."""
+    letters, top, below = params["letters"], params["top"], params["below"]
+
+    def power(letter: str, index) -> str:
+        return letter if index == 1 else f"{letter}^{{{index}}}"
+
+    def monomial(indices) -> str:
+        return "".join(power(c, i) for c, i in zip(letters, indices, strict=True))
+
+    def difference(a: int, c: int) -> str:
+        return f"{a}-({c})" if c < 0 else f"{a}-{c}"
+
+    rows = zip(letters, top, below, strict=True)
+    subtracted = r"\,".join(f"{c}^{{{difference(a, b)}}}" for c, a, b in rows)
+    answer = monomial((params["x_index"], params["y_index"]))
+    full = [
+        rf"{subtracted} \quad \text{{(divide: subtract the indices)}}",
+        rf"= {answer}",
+    ]
+    return ProblemCard(
+        instruction="Simplify.",
+        display_math=(
+            rf"\left({monomial(top)}\right) \div \left({monomial(below)}\right)"
+        ),
+        worked_steps=full if detail == "full" else full[-1:],
+    )

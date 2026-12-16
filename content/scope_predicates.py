@@ -144,6 +144,7 @@ from content.problems.loan_deferred_final_payment import loan_deferred_final_pay
 from content.problems.loan_extra_payment import loan_extra_payment
 from content.problems.log_inverse_shifted_range import log_inverse_shifted_range
 from content.problems.monic_factorise import problem as monic_factorise
+from content.problems.monomial_quotient_indices import monomial_quotient_indices
 from content.problems.monthly_growth_rate import monthly_growth_rate
 from content.problems.motion_calculus import motion_calculus
 from content.problems.nested_radical_equation import nested_radical_equation
@@ -6349,4 +6350,33 @@ def integers_in_double_inequality_in_scope(instance: ProblemInstance) -> list[st
         reasons.append(f"least integer {first} outside [-6, 2]")
     if not 3 <= last - first + 1 <= 7:
         reasons.append(f"{last - first + 1} integers listed, not 3 to 7")
+    return reasons
+
+
+@in_scope_of(monomial_quotient_indices)
+def monomial_quotient_indices_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: (x^a y^b) ÷ (x^c y^d) in two different letters. The tutee
+    simplifies it. In scope when the indices are integers, a and b are 2 to 9, one of
+    c and d is -1 to -5 and the other is 1 to one less than the index above it (the
+    source's configuration) — checked independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    first, second = p["letters"]
+    if first == second:
+        reasons.append(f"both letters are {first!r}")
+    indices = [*p["top"], *p["below"]]
+    if not all(isinstance(i, int) for i in indices):
+        reasons.append(f"indices {indices!r} are not all integers")
+        return reasons
+    for i in p["top"]:
+        if not 2 <= i <= 9:
+            reasons.append(f"index {i} on top outside [2, 9]")
+    negatives = [i for i in p["below"] if i < 0]
+    if len(negatives) != 1:
+        reasons.append(f"{len(negatives)} negative indices below, not 1")
+    elif not -5 <= negatives[0] <= -1:
+        reasons.append(f"negative index {negatives[0]} outside [-5, -1]")
+    for a, c in zip(p["top"], p["below"], strict=True):
+        if c >= 0 and not 1 <= c < a:
+            reasons.append(f"index {c} below is not 1 to one less than {a} above")
     return reasons

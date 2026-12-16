@@ -4574,18 +4574,13 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 3 — monomial_quotient_indices, built for it (2026-12-15): a mark for each
+        # letter's index, the source's B1 for either one right.
         PaperSlot(
             "3",
             2,
             "laws of indices: a quotient of monomials",
-            static=StaticContent(
-                instruction="Simplify.",
-                display_math=r"\left(a^{6}b^{5}\right) \div \left(a^{-2}b^{2}\right)",
-                memo_steps=(
-                    r"a^{6-(-2)}\,b^{5-2}",
-                    r"= a^{8}b^{3}",
-                ),
-            ),
+            problem_id="monomial_quotient_indices",
         ),
         PaperSlot(
             "4",
