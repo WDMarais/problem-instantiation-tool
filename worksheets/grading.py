@@ -49,7 +49,7 @@ from problem_instantiation_tool.schemas import (
 
 # the verifier's own reason matcher, so "which theorem did this name" agrees with
 # "was it the right one" by construction
-from problem_instantiation_tool.verifier import reasons_named
+from problem_instantiation_tool.verifier import accuracy_of, reasons_named, rounded_text
 from worksheets.generate import PROBLEMS
 from worksheets.variants import _draw, _engine, _entry
 
@@ -357,6 +357,11 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
             if isinstance(expected, dict):
                 step["expected_value"] = str(expected["value"])
                 step["expected_reason_id"] = expected["reason"]
+            elif slot["kind"] == "rounded_equality":
+                # the rounded answer, as the paper wants it written
+                step["expected_value"] = rounded_text(
+                    expected, accuracy_of(specs[r.index])
+                )
             else:
                 step["expected_value"] = str(expected)
         steps.append(step)

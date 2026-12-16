@@ -112,3 +112,17 @@ class SetPartialRuleError(ProblemEngineError):
         super().__init__(rule, reason)
         self.rule = rule
         self.reason = reason
+
+
+class RoundingRuleError(ProblemEngineError):
+    """A ``rounded_equality`` step names no accuracy, both kinds, or one that is
+    not a count (``sf`` from 1, ``dp`` from 0); or another step kind names one, or
+    the step's own canonical answer is not a finite real number.
+
+    An authoring bug in the content, raised when the step is built rather than
+    grading every answer against an accuracy nobody meant."""
+
+    def __init__(self, rule: object, reason: str = "") -> None:
+        super().__init__(rule, reason)
+        self.rule = rule
+        self.reason = reason
