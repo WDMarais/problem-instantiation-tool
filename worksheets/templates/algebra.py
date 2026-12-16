@@ -45,6 +45,9 @@ from content.problems.quadratic_inequality import (
 )
 from content.problems.quadratic_roots import problem as quadratic_factor_problem
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
+from content.problems.root_formula_substitute_rearrange import (
+    root_formula_substitute_rearrange,
+)
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
 from content.problems.telescoping_product import telescoping_product
@@ -61,6 +64,7 @@ from worksheets.cards import (
 )
 from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
+from worksheets.templates._compound import PartSpec, PartText, bind_conv, compose_parts
 
 
 def _poly_latex(b: int, c: int, a: int = 1) -> str:
@@ -1153,5 +1157,67 @@ def template_fraction_equation_cross_multiply(
         display_math=rf"\dfrac{{{a}{v}}}{{{bracket}}} = \dfrac{{{p}}}{{{q}}}",
         worked_steps=full if detail == "full" else full[-2:],
     )
+
+
+@registers(root_formula_substitute_rearrange)
+def template_root_formula_substitute_rearrange(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """y = √(k u² x): (a) substitute and take the root; (b) square, divide, x the
+    subject (Cambridge 0580 2025 Specimen P4 15)."""
+    y, u, x = params["y"], params["u"], params["x"]
+    return ProblemCard(
+        instruction=f"This formula connects ${y}$, ${u}$ and ${x}$.",
+        display_math=rf"{params['y']} = \sqrt{{{_rf_radicand(params)}}}",
+        worked_steps=[],
+        subparts=compose_parts(
+            bind_conv(ROOT_FORMULA_SUBSTITUTE_REARRANGE_PARTS, conv),
+            root_formula_substitute_rearrange,
+            params,
+            detail,
+        ),
+    )
+
+
+def _rf_radicand(p: dict) -> str:
+    """k u² x as printed: the 1 left off."""
+    k = "" if p["k"] == 1 else str(p["k"])
+    return f"{k}{p['u']}^{{2}}{p['x']}"
+
+
+def _root_formula_substitute_rearrange_value(p: dict, *, conv: Conventions) -> PartText:
+    y, u, x, k, uv, xv = (p[n] for n in ("y", "u", "x", "k", "u_val", "x_val"))
+    times = r" \times "
+    head = "" if k == 1 else f"{k}{times}"
+    return PartText(
+        instruction=f"Find the value of ${y}$ when ${u} = {uv}$ and ${x} = {xv}$.",
+        memo_steps=[
+            rf"{y} = \sqrt{{{head}{uv}^{{2}}{times}{xv}}}"
+            rf" = \sqrt{{{head}{uv * uv}{times}{xv}}} = \sqrt{{{k * uv * uv * xv}}}",
+            rf"{y} = {p['answer_value']}",
+        ],
+    )
+
+
+def _root_formula_substitute_rearrange_subject(
+    p: dict, *, conv: Conventions
+) -> PartText:
+    y, u, x, k = (p[n] for n in ("y", "u", "x", "k"))
+    under = f"{u}^{{2}}" if k == 1 else f"{k}{u}^{{2}}"
+    return PartText(
+        instruction=(
+            f"Rearrange the formula to write ${x}$ in terms of ${u}$ and ${y}$."
+        ),
+        memo_steps=[
+            rf"{y}^{{2}} = {_rf_radicand(p)} \quad \text{{(square both sides)}}",
+            rf"{x} = \dfrac{{{y}^{{2}}}}{{{under}}}",
+        ],
+    )
+
+
+ROOT_FORMULA_SUBSTITUTE_REARRANGE_PARTS = (
+    PartSpec("value", _root_formula_substitute_rearrange_value, default_marks=2),
+    PartSpec("subject", _root_formula_substitute_rearrange_subject, default_marks=2),
+)
 
 

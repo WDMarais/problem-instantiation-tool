@@ -466380,6 +466380,2648 @@
     ]
    }
   },
+  "root_formula_substitute_rearrange": {
+   "0": {
+    "canonicals": [
+     "108",
+     "y**2/r**2"
+    ],
+    "card": {
+     "display_math": "y = \\sqrt{r^{2}x}",
+     "graph_svg": null,
+     "instruction": "This formula connects $y$, $r$ and $x$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $y$ when $r = 6$ and $x = 324$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = \\sqrt{6^{2} \\times 324} = \\sqrt{36 \\times 324} = \\sqrt{11664}",
+        "y = 108"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $x$ in terms of $r$ and $y$.",
+       "marks": 2,
+       "memo_steps": [
+        "y^{2} = r^{2}x \\quad \\text{(square both sides)}",
+        "x = \\dfrac{y^{2}}{r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "y = \\sqrt{r^{2}x}",
+     "graph_svg": null,
+     "instruction": "This formula connects $y$, $r$ and $x$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $y$ when $r = 6$ and $x = 324$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 108"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $x$ in terms of $r$ and $y$.",
+       "marks": 2,
+       "memo_steps": [
+        "x = \\dfrac{y^{2}}{r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "y**2/r**2",
+     "answer_value": 108,
+     "k": 1,
+     "u": "r",
+     "u_val": 6,
+     "x": "x",
+     "x_val": 324,
+     "y": "y"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "72",
+     "h**2/(3*u**2)"
+    ],
+    "card": {
+     "display_math": "h = \\sqrt{3u^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $u$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $u = 3$ and $b = 192$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = \\sqrt{3 \\times 3^{2} \\times 192} = \\sqrt{3 \\times 9 \\times 192} = \\sqrt{5184}",
+        "h = 72"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $u$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "h^{2} = 3u^{2}b \\quad \\text{(square both sides)}",
+        "b = \\dfrac{h^{2}}{3u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "h = \\sqrt{3u^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $u$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $u = 3$ and $b = 192$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = 72"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $u$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = \\dfrac{h^{2}}{3u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "h**2/(3*u**2)",
+     "answer_value": 72,
+     "k": 3,
+     "u": "u",
+     "u_val": 3,
+     "x": "b",
+     "x_val": 192,
+     "y": "h"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "44",
+     "u**2/(4*a**2)"
+    ],
+    "card": {
+     "display_math": "u = \\sqrt{4a^{2}r}",
+     "graph_svg": null,
+     "instruction": "This formula connects $u$, $a$ and $r$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $u$ when $a = 11$ and $r = 4$.",
+       "marks": 2,
+       "memo_steps": [
+        "u = \\sqrt{4 \\times 11^{2} \\times 4} = \\sqrt{4 \\times 121 \\times 4} = \\sqrt{1936}",
+        "u = 44"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $r$ in terms of $a$ and $u$.",
+       "marks": 2,
+       "memo_steps": [
+        "u^{2} = 4a^{2}r \\quad \\text{(square both sides)}",
+        "r = \\dfrac{u^{2}}{4a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "u = \\sqrt{4a^{2}r}",
+     "graph_svg": null,
+     "instruction": "This formula connects $u$, $a$ and $r$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $u$ when $a = 11$ and $r = 4$.",
+       "marks": 2,
+       "memo_steps": [
+        "u = 44"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $r$ in terms of $a$ and $u$.",
+       "marks": 2,
+       "memo_steps": [
+        "r = \\dfrac{u^{2}}{4a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "u**2/(4*a**2)",
+     "answer_value": 44,
+     "k": 4,
+     "u": "a",
+     "u_val": 11,
+     "x": "r",
+     "x_val": 4,
+     "y": "u"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "400",
+     "s**2/(4*t**2)"
+    ],
+    "card": {
+     "display_math": "s = \\sqrt{4t^{2}y}",
+     "graph_svg": null,
+     "instruction": "This formula connects $s$, $t$ and $y$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $s$ when $t = 10$ and $y = 400$.",
+       "marks": 2,
+       "memo_steps": [
+        "s = \\sqrt{4 \\times 10^{2} \\times 400} = \\sqrt{4 \\times 100 \\times 400} = \\sqrt{160000}",
+        "s = 400"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $y$ in terms of $t$ and $s$.",
+       "marks": 2,
+       "memo_steps": [
+        "s^{2} = 4t^{2}y \\quad \\text{(square both sides)}",
+        "y = \\dfrac{s^{2}}{4t^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "s = \\sqrt{4t^{2}y}",
+     "graph_svg": null,
+     "instruction": "This formula connects $s$, $t$ and $y$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $s$ when $t = 10$ and $y = 400$.",
+       "marks": 2,
+       "memo_steps": [
+        "s = 400"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $y$ in terms of $t$ and $s$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = \\dfrac{s^{2}}{4t^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "s**2/(4*t**2)",
+     "answer_value": 400,
+     "k": 4,
+     "u": "t",
+     "u_val": 10,
+     "x": "y",
+     "x_val": 400,
+     "y": "s"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "360",
+     "s**2/(5*n**2)"
+    ],
+    "card": {
+     "display_math": "s = \\sqrt{5n^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $s$, $n$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $s$ when $n = 12$ and $v = 180$.",
+       "marks": 2,
+       "memo_steps": [
+        "s = \\sqrt{5 \\times 12^{2} \\times 180} = \\sqrt{5 \\times 144 \\times 180} = \\sqrt{129600}",
+        "s = 360"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $n$ and $s$.",
+       "marks": 2,
+       "memo_steps": [
+        "s^{2} = 5n^{2}v \\quad \\text{(square both sides)}",
+        "v = \\dfrac{s^{2}}{5n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "s = \\sqrt{5n^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $s$, $n$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $s$ when $n = 12$ and $v = 180$.",
+       "marks": 2,
+       "memo_steps": [
+        "s = 360"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $n$ and $s$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = \\dfrac{s^{2}}{5n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "s**2/(5*n**2)",
+     "answer_value": 360,
+     "k": 5,
+     "u": "n",
+     "u_val": 12,
+     "x": "v",
+     "x_val": 180,
+     "y": "s"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "96",
+     "n**2/(2*y**2)"
+    ],
+    "card": {
+     "display_math": "n = \\sqrt{2y^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $n$, $y$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $n$ when $y = 12$ and $v = 32$.",
+       "marks": 2,
+       "memo_steps": [
+        "n = \\sqrt{2 \\times 12^{2} \\times 32} = \\sqrt{2 \\times 144 \\times 32} = \\sqrt{9216}",
+        "n = 96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $y$ and $n$.",
+       "marks": 2,
+       "memo_steps": [
+        "n^{2} = 2y^{2}v \\quad \\text{(square both sides)}",
+        "v = \\dfrac{n^{2}}{2y^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "n = \\sqrt{2y^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $n$, $y$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $n$ when $y = 12$ and $v = 32$.",
+       "marks": 2,
+       "memo_steps": [
+        "n = 96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $y$ and $n$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = \\dfrac{n^{2}}{2y^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "n**2/(2*y**2)",
+     "answer_value": 96,
+     "k": 2,
+     "u": "y",
+     "u_val": 12,
+     "x": "v",
+     "x_val": 32,
+     "y": "n"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "125",
+     "b**2/(5*u**2)"
+    ],
+    "card": {
+     "display_math": "b = \\sqrt{5u^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $b$, $u$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $b$ when $u = 5$ and $w = 125$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = \\sqrt{5 \\times 5^{2} \\times 125} = \\sqrt{5 \\times 25 \\times 125} = \\sqrt{15625}",
+        "b = 125"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $u$ and $b$.",
+       "marks": 2,
+       "memo_steps": [
+        "b^{2} = 5u^{2}w \\quad \\text{(square both sides)}",
+        "w = \\dfrac{b^{2}}{5u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "b = \\sqrt{5u^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $b$, $u$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $b$ when $u = 5$ and $w = 125$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = 125"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $u$ and $b$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = \\dfrac{b^{2}}{5u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "b**2/(5*u**2)",
+     "answer_value": 125,
+     "k": 5,
+     "u": "u",
+     "u_val": 5,
+     "x": "w",
+     "x_val": 125,
+     "y": "b"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "36",
+     "m**2/a**2"
+    ],
+    "card": {
+     "display_math": "m = \\sqrt{a^{2}t}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $a$ and $t$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $a = 4$ and $t = 81$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = \\sqrt{4^{2} \\times 81} = \\sqrt{16 \\times 81} = \\sqrt{1296}",
+        "m = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $t$ in terms of $a$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "m^{2} = a^{2}t \\quad \\text{(square both sides)}",
+        "t = \\dfrac{m^{2}}{a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "m = \\sqrt{a^{2}t}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $a$ and $t$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $a = 4$ and $t = 81$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $t$ in terms of $a$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "t = \\dfrac{m^{2}}{a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "m**2/a**2",
+     "answer_value": 36,
+     "k": 1,
+     "u": "a",
+     "u_val": 4,
+     "x": "t",
+     "x_val": 81,
+     "y": "m"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "96",
+     "p**2/(3*s**2)"
+    ],
+    "card": {
+     "display_math": "p = \\sqrt{3s^{2}x}",
+     "graph_svg": null,
+     "instruction": "This formula connects $p$, $s$ and $x$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $p$ when $s = 8$ and $x = 48$.",
+       "marks": 2,
+       "memo_steps": [
+        "p = \\sqrt{3 \\times 8^{2} \\times 48} = \\sqrt{3 \\times 64 \\times 48} = \\sqrt{9216}",
+        "p = 96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $x$ in terms of $s$ and $p$.",
+       "marks": 2,
+       "memo_steps": [
+        "p^{2} = 3s^{2}x \\quad \\text{(square both sides)}",
+        "x = \\dfrac{p^{2}}{3s^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "p = \\sqrt{3s^{2}x}",
+     "graph_svg": null,
+     "instruction": "This formula connects $p$, $s$ and $x$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $p$ when $s = 8$ and $x = 48$.",
+       "marks": 2,
+       "memo_steps": [
+        "p = 96"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $x$ in terms of $s$ and $p$.",
+       "marks": 2,
+       "memo_steps": [
+        "x = \\dfrac{p^{2}}{3s^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "p**2/(3*s**2)",
+     "answer_value": 96,
+     "k": 3,
+     "u": "s",
+     "u_val": 8,
+     "x": "x",
+     "x_val": 48,
+     "y": "p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "54",
+     "t**2/(3*r**2)"
+    ],
+    "card": {
+     "display_math": "t = \\sqrt{3r^{2}n}",
+     "graph_svg": null,
+     "instruction": "This formula connects $t$, $r$ and $n$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $t$ when $r = 6$ and $n = 27$.",
+       "marks": 2,
+       "memo_steps": [
+        "t = \\sqrt{3 \\times 6^{2} \\times 27} = \\sqrt{3 \\times 36 \\times 27} = \\sqrt{2916}",
+        "t = 54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $n$ in terms of $r$ and $t$.",
+       "marks": 2,
+       "memo_steps": [
+        "t^{2} = 3r^{2}n \\quad \\text{(square both sides)}",
+        "n = \\dfrac{t^{2}}{3r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "t = \\sqrt{3r^{2}n}",
+     "graph_svg": null,
+     "instruction": "This formula connects $t$, $r$ and $n$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $t$ when $r = 6$ and $n = 27$.",
+       "marks": 2,
+       "memo_steps": [
+        "t = 54"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $n$ in terms of $r$ and $t$.",
+       "marks": 2,
+       "memo_steps": [
+        "n = \\dfrac{t^{2}}{3r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "t**2/(3*r**2)",
+     "answer_value": 54,
+     "k": 3,
+     "u": "r",
+     "u_val": 6,
+     "x": "n",
+     "x_val": 27,
+     "y": "t"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "126",
+     "h**2/(4*b**2)"
+    ],
+    "card": {
+     "display_math": "h = \\sqrt{4b^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $b$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $b = 7$ and $v = 81$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = \\sqrt{4 \\times 7^{2} \\times 81} = \\sqrt{4 \\times 49 \\times 81} = \\sqrt{15876}",
+        "h = 126"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $b$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "h^{2} = 4b^{2}v \\quad \\text{(square both sides)}",
+        "v = \\dfrac{h^{2}}{4b^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "h = \\sqrt{4b^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $b$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $b = 7$ and $v = 81$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = 126"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $b$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = \\dfrac{h^{2}}{4b^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "h**2/(4*b**2)",
+     "answer_value": 126,
+     "k": 4,
+     "u": "b",
+     "u_val": 7,
+     "x": "v",
+     "x_val": 81,
+     "y": "h"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "80",
+     "v**2/a**2"
+    ],
+    "card": {
+     "display_math": "v = \\sqrt{a^{2}t}",
+     "graph_svg": null,
+     "instruction": "This formula connects $v$, $a$ and $t$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $v$ when $a = 10$ and $t = 64$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = \\sqrt{10^{2} \\times 64} = \\sqrt{100 \\times 64} = \\sqrt{6400}",
+        "v = 80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $t$ in terms of $a$ and $v$.",
+       "marks": 2,
+       "memo_steps": [
+        "v^{2} = a^{2}t \\quad \\text{(square both sides)}",
+        "t = \\dfrac{v^{2}}{a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "v = \\sqrt{a^{2}t}",
+     "graph_svg": null,
+     "instruction": "This formula connects $v$, $a$ and $t$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $v$ when $a = 10$ and $t = 64$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = 80"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $t$ in terms of $a$ and $v$.",
+       "marks": 2,
+       "memo_steps": [
+        "t = \\dfrac{v^{2}}{a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "v**2/a**2",
+     "answer_value": 80,
+     "k": 1,
+     "u": "a",
+     "u_val": 10,
+     "x": "t",
+     "x_val": 64,
+     "y": "v"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "49",
+     "y**2/a**2"
+    ],
+    "card": {
+     "display_math": "y = \\sqrt{a^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $y$, $a$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $y$ when $a = 7$ and $b = 49$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = \\sqrt{7^{2} \\times 49} = \\sqrt{49 \\times 49} = \\sqrt{2401}",
+        "y = 49"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $a$ and $y$.",
+       "marks": 2,
+       "memo_steps": [
+        "y^{2} = a^{2}b \\quad \\text{(square both sides)}",
+        "b = \\dfrac{y^{2}}{a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "y = \\sqrt{a^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $y$, $a$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $y$ when $a = 7$ and $b = 49$.",
+       "marks": 2,
+       "memo_steps": [
+        "y = 49"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $a$ and $y$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = \\dfrac{y^{2}}{a^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "y**2/a**2",
+     "answer_value": 49,
+     "k": 1,
+     "u": "a",
+     "u_val": 7,
+     "x": "b",
+     "x_val": 49,
+     "y": "y"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "396",
+     "w**2/(3*v**2)"
+    ],
+    "card": {
+     "display_math": "w = \\sqrt{3v^{2}h}",
+     "graph_svg": null,
+     "instruction": "This formula connects $w$, $v$ and $h$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $w$ when $v = 12$ and $h = 363$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = \\sqrt{3 \\times 12^{2} \\times 363} = \\sqrt{3 \\times 144 \\times 363} = \\sqrt{156816}",
+        "w = 396"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $h$ in terms of $v$ and $w$.",
+       "marks": 2,
+       "memo_steps": [
+        "w^{2} = 3v^{2}h \\quad \\text{(square both sides)}",
+        "h = \\dfrac{w^{2}}{3v^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "w = \\sqrt{3v^{2}h}",
+     "graph_svg": null,
+     "instruction": "This formula connects $w$, $v$ and $h$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $w$ when $v = 12$ and $h = 363$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = 396"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $h$ in terms of $v$ and $w$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = \\dfrac{w^{2}}{3v^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "w**2/(3*v**2)",
+     "answer_value": 396,
+     "k": 3,
+     "u": "v",
+     "u_val": 12,
+     "x": "h",
+     "x_val": 363,
+     "y": "w"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "264",
+     "h**2/(4*r**2)"
+    ],
+    "card": {
+     "display_math": "h = \\sqrt{4r^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $r$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $r = 12$ and $w = 121$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = \\sqrt{4 \\times 12^{2} \\times 121} = \\sqrt{4 \\times 144 \\times 121} = \\sqrt{69696}",
+        "h = 264"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $r$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "h^{2} = 4r^{2}w \\quad \\text{(square both sides)}",
+        "w = \\dfrac{h^{2}}{4r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "h = \\sqrt{4r^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $r$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $r = 12$ and $w = 121$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = 264"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $r$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = \\dfrac{h^{2}}{4r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "h**2/(4*r**2)",
+     "answer_value": 264,
+     "k": 4,
+     "u": "r",
+     "u_val": 12,
+     "x": "w",
+     "x_val": 121,
+     "y": "h"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "135",
+     "h**2/(5*m**2)"
+    ],
+    "card": {
+     "display_math": "h = \\sqrt{5m^{2}a}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $m$ and $a$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $m = 9$ and $a = 45$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = \\sqrt{5 \\times 9^{2} \\times 45} = \\sqrt{5 \\times 81 \\times 45} = \\sqrt{18225}",
+        "h = 135"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $a$ in terms of $m$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "h^{2} = 5m^{2}a \\quad \\text{(square both sides)}",
+        "a = \\dfrac{h^{2}}{5m^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "h = \\sqrt{5m^{2}a}",
+     "graph_svg": null,
+     "instruction": "This formula connects $h$, $m$ and $a$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $h$ when $m = 9$ and $a = 45$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = 135"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $a$ in terms of $m$ and $h$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\dfrac{h^{2}}{5m^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "h**2/(5*m**2)",
+     "answer_value": 135,
+     "k": 5,
+     "u": "m",
+     "u_val": 9,
+     "x": "a",
+     "x_val": 45,
+     "y": "h"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "121",
+     "x**2/n**2"
+    ],
+    "card": {
+     "display_math": "x = \\sqrt{n^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $x$, $n$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $x$ when $n = 11$ and $b = 121$.",
+       "marks": 2,
+       "memo_steps": [
+        "x = \\sqrt{11^{2} \\times 121} = \\sqrt{121 \\times 121} = \\sqrt{14641}",
+        "x = 121"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $n$ and $x$.",
+       "marks": 2,
+       "memo_steps": [
+        "x^{2} = n^{2}b \\quad \\text{(square both sides)}",
+        "b = \\dfrac{x^{2}}{n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "x = \\sqrt{n^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $x$, $n$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $x$ when $n = 11$ and $b = 121$.",
+       "marks": 2,
+       "memo_steps": [
+        "x = 121"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $n$ and $x$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = \\dfrac{x^{2}}{n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "x**2/n**2",
+     "answer_value": 121,
+     "k": 1,
+     "u": "n",
+     "u_val": 11,
+     "x": "b",
+     "x_val": 121,
+     "y": "x"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "30",
+     "w**2/(2*r**2)"
+    ],
+    "card": {
+     "display_math": "w = \\sqrt{2r^{2}u}",
+     "graph_svg": null,
+     "instruction": "This formula connects $w$, $r$ and $u$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $w$ when $r = 5$ and $u = 18$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = \\sqrt{2 \\times 5^{2} \\times 18} = \\sqrt{2 \\times 25 \\times 18} = \\sqrt{900}",
+        "w = 30"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $u$ in terms of $r$ and $w$.",
+       "marks": 2,
+       "memo_steps": [
+        "w^{2} = 2r^{2}u \\quad \\text{(square both sides)}",
+        "u = \\dfrac{w^{2}}{2r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "w = \\sqrt{2r^{2}u}",
+     "graph_svg": null,
+     "instruction": "This formula connects $w$, $r$ and $u$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $w$ when $r = 5$ and $u = 18$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = 30"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $u$ in terms of $r$ and $w$.",
+       "marks": 2,
+       "memo_steps": [
+        "u = \\dfrac{w^{2}}{2r^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "w**2/(2*r**2)",
+     "answer_value": 30,
+     "k": 2,
+     "u": "r",
+     "u_val": 5,
+     "x": "u",
+     "x_val": 18,
+     "y": "w"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "132",
+     "r**2/(2*x**2)"
+    ],
+    "card": {
+     "display_math": "r = \\sqrt{2x^{2}a}",
+     "graph_svg": null,
+     "instruction": "This formula connects $r$, $x$ and $a$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $r$ when $x = 6$ and $a = 242$.",
+       "marks": 2,
+       "memo_steps": [
+        "r = \\sqrt{2 \\times 6^{2} \\times 242} = \\sqrt{2 \\times 36 \\times 242} = \\sqrt{17424}",
+        "r = 132"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $a$ in terms of $x$ and $r$.",
+       "marks": 2,
+       "memo_steps": [
+        "r^{2} = 2x^{2}a \\quad \\text{(square both sides)}",
+        "a = \\dfrac{r^{2}}{2x^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "r = \\sqrt{2x^{2}a}",
+     "graph_svg": null,
+     "instruction": "This formula connects $r$, $x$ and $a$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $r$ when $x = 6$ and $a = 242$.",
+       "marks": 2,
+       "memo_steps": [
+        "r = 132"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $a$ in terms of $x$ and $r$.",
+       "marks": 2,
+       "memo_steps": [
+        "a = \\dfrac{r^{2}}{2x^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "r**2/(2*x**2)",
+     "answer_value": 132,
+     "k": 2,
+     "u": "x",
+     "u_val": 6,
+     "x": "a",
+     "x_val": 242,
+     "y": "r"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "160",
+     "w**2/(2*m**2)"
+    ],
+    "card": {
+     "display_math": "w = \\sqrt{2m^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $w$, $m$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $w$ when $m = 8$ and $v = 200$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = \\sqrt{2 \\times 8^{2} \\times 200} = \\sqrt{2 \\times 64 \\times 200} = \\sqrt{25600}",
+        "w = 160"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $m$ and $w$.",
+       "marks": 2,
+       "memo_steps": [
+        "w^{2} = 2m^{2}v \\quad \\text{(square both sides)}",
+        "v = \\dfrac{w^{2}}{2m^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "w = \\sqrt{2m^{2}v}",
+     "graph_svg": null,
+     "instruction": "This formula connects $w$, $m$ and $v$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $w$ when $m = 8$ and $v = 200$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = 160"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $v$ in terms of $m$ and $w$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = \\dfrac{w^{2}}{2m^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "w**2/(2*m**2)",
+     "answer_value": 160,
+     "k": 2,
+     "u": "m",
+     "u_val": 8,
+     "x": "v",
+     "x_val": 200,
+     "y": "w"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "72",
+     "v**2/(3*s**2)"
+    ],
+    "card": {
+     "display_math": "v = \\sqrt{3s^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $v$, $s$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $v$ when $s = 6$ and $w = 48$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = \\sqrt{3 \\times 6^{2} \\times 48} = \\sqrt{3 \\times 36 \\times 48} = \\sqrt{5184}",
+        "v = 72"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $s$ and $v$.",
+       "marks": 2,
+       "memo_steps": [
+        "v^{2} = 3s^{2}w \\quad \\text{(square both sides)}",
+        "w = \\dfrac{v^{2}}{3s^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "v = \\sqrt{3s^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $v$, $s$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $v$ when $s = 6$ and $w = 48$.",
+       "marks": 2,
+       "memo_steps": [
+        "v = 72"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $s$ and $v$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = \\dfrac{v^{2}}{3s^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "v**2/(3*s**2)",
+     "answer_value": 72,
+     "k": 3,
+     "u": "s",
+     "u_val": 6,
+     "x": "w",
+     "x_val": 48,
+     "y": "v"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "165",
+     "b**2/(5*w**2)"
+    ],
+    "card": {
+     "display_math": "b = \\sqrt{5w^{2}h}",
+     "graph_svg": null,
+     "instruction": "This formula connects $b$, $w$ and $h$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $b$ when $w = 11$ and $h = 45$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = \\sqrt{5 \\times 11^{2} \\times 45} = \\sqrt{5 \\times 121 \\times 45} = \\sqrt{27225}",
+        "b = 165"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $h$ in terms of $w$ and $b$.",
+       "marks": 2,
+       "memo_steps": [
+        "b^{2} = 5w^{2}h \\quad \\text{(square both sides)}",
+        "h = \\dfrac{b^{2}}{5w^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "b = \\sqrt{5w^{2}h}",
+     "graph_svg": null,
+     "instruction": "This formula connects $b$, $w$ and $h$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $b$ when $w = 11$ and $h = 45$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = 165"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $h$ in terms of $w$ and $b$.",
+       "marks": 2,
+       "memo_steps": [
+        "h = \\dfrac{b^{2}}{5w^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "b**2/(5*w**2)",
+     "answer_value": 165,
+     "k": 5,
+     "u": "w",
+     "u_val": 11,
+     "x": "h",
+     "x_val": 45,
+     "y": "b"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "275",
+     "t**2/(5*b**2)"
+    ],
+    "card": {
+     "display_math": "t = \\sqrt{5b^{2}p}",
+     "graph_svg": null,
+     "instruction": "This formula connects $t$, $b$ and $p$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $t$ when $b = 11$ and $p = 125$.",
+       "marks": 2,
+       "memo_steps": [
+        "t = \\sqrt{5 \\times 11^{2} \\times 125} = \\sqrt{5 \\times 121 \\times 125} = \\sqrt{75625}",
+        "t = 275"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $p$ in terms of $b$ and $t$.",
+       "marks": 2,
+       "memo_steps": [
+        "t^{2} = 5b^{2}p \\quad \\text{(square both sides)}",
+        "p = \\dfrac{t^{2}}{5b^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "t = \\sqrt{5b^{2}p}",
+     "graph_svg": null,
+     "instruction": "This formula connects $t$, $b$ and $p$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $t$ when $b = 11$ and $p = 125$.",
+       "marks": 2,
+       "memo_steps": [
+        "t = 275"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $p$ in terms of $b$ and $t$.",
+       "marks": 2,
+       "memo_steps": [
+        "p = \\dfrac{t^{2}}{5b^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "t**2/(5*b**2)",
+     "answer_value": 275,
+     "k": 5,
+     "u": "b",
+     "u_val": 11,
+     "x": "p",
+     "x_val": 125,
+     "y": "t"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "140",
+     "m**2/(2*u**2)"
+    ],
+    "card": {
+     "display_math": "m = \\sqrt{2u^{2}t}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $u$ and $t$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $u = 7$ and $t = 200$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = \\sqrt{2 \\times 7^{2} \\times 200} = \\sqrt{2 \\times 49 \\times 200} = \\sqrt{19600}",
+        "m = 140"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $t$ in terms of $u$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "m^{2} = 2u^{2}t \\quad \\text{(square both sides)}",
+        "t = \\dfrac{m^{2}}{2u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "m = \\sqrt{2u^{2}t}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $u$ and $t$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $u = 7$ and $t = 200$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = 140"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $t$ in terms of $u$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "t = \\dfrac{m^{2}}{2u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "m**2/(2*u**2)",
+     "answer_value": 140,
+     "k": 2,
+     "u": "u",
+     "u_val": 7,
+     "x": "t",
+     "x_val": 200,
+     "y": "m"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "108",
+     "m**2/(4*n**2)"
+    ],
+    "card": {
+     "display_math": "m = \\sqrt{4n^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $n$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $n = 9$ and $b = 36$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = \\sqrt{4 \\times 9^{2} \\times 36} = \\sqrt{4 \\times 81 \\times 36} = \\sqrt{11664}",
+        "m = 108"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $n$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "m^{2} = 4n^{2}b \\quad \\text{(square both sides)}",
+        "b = \\dfrac{m^{2}}{4n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "m = \\sqrt{4n^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $n$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $n = 9$ and $b = 36$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = 108"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $n$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = \\dfrac{m^{2}}{4n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "m**2/(4*n**2)",
+     "answer_value": 108,
+     "k": 4,
+     "u": "n",
+     "u_val": 9,
+     "x": "b",
+     "x_val": 36,
+     "y": "m"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "324",
+     "u**2/(3*n**2)"
+    ],
+    "card": {
+     "display_math": "u = \\sqrt{3n^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $u$, $n$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $u$ when $n = 12$ and $w = 243$.",
+       "marks": 2,
+       "memo_steps": [
+        "u = \\sqrt{3 \\times 12^{2} \\times 243} = \\sqrt{3 \\times 144 \\times 243} = \\sqrt{104976}",
+        "u = 324"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $n$ and $u$.",
+       "marks": 2,
+       "memo_steps": [
+        "u^{2} = 3n^{2}w \\quad \\text{(square both sides)}",
+        "w = \\dfrac{u^{2}}{3n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "u = \\sqrt{3n^{2}w}",
+     "graph_svg": null,
+     "instruction": "This formula connects $u$, $n$ and $w$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $u$ when $n = 12$ and $w = 243$.",
+       "marks": 2,
+       "memo_steps": [
+        "u = 324"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $w$ in terms of $n$ and $u$.",
+       "marks": 2,
+       "memo_steps": [
+        "w = \\dfrac{u^{2}}{3n^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "u**2/(3*n**2)",
+     "answer_value": 324,
+     "k": 3,
+     "u": "n",
+     "u_val": 12,
+     "x": "w",
+     "x_val": 243,
+     "y": "u"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "36",
+     "x**2/(4*u**2)"
+    ],
+    "card": {
+     "display_math": "x = \\sqrt{4u^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $x$, $u$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $x$ when $u = 6$ and $b = 9$.",
+       "marks": 2,
+       "memo_steps": [
+        "x = \\sqrt{4 \\times 6^{2} \\times 9} = \\sqrt{4 \\times 36 \\times 9} = \\sqrt{1296}",
+        "x = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $u$ and $x$.",
+       "marks": 2,
+       "memo_steps": [
+        "x^{2} = 4u^{2}b \\quad \\text{(square both sides)}",
+        "b = \\dfrac{x^{2}}{4u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "x = \\sqrt{4u^{2}b}",
+     "graph_svg": null,
+     "instruction": "This formula connects $x$, $u$ and $b$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $x$ when $u = 6$ and $b = 9$.",
+       "marks": 2,
+       "memo_steps": [
+        "x = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $b$ in terms of $u$ and $x$.",
+       "marks": 2,
+       "memo_steps": [
+        "b = \\dfrac{x^{2}}{4u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "x**2/(4*u**2)",
+     "answer_value": 36,
+     "k": 4,
+     "u": "u",
+     "u_val": 6,
+     "x": "b",
+     "x_val": 9,
+     "y": "x"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "57",
+     "p**2/h**2"
+    ],
+    "card": {
+     "display_math": "p = \\sqrt{h^{2}r}",
+     "graph_svg": null,
+     "instruction": "This formula connects $p$, $h$ and $r$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $p$ when $h = 3$ and $r = 361$.",
+       "marks": 2,
+       "memo_steps": [
+        "p = \\sqrt{3^{2} \\times 361} = \\sqrt{9 \\times 361} = \\sqrt{3249}",
+        "p = 57"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $r$ in terms of $h$ and $p$.",
+       "marks": 2,
+       "memo_steps": [
+        "p^{2} = h^{2}r \\quad \\text{(square both sides)}",
+        "r = \\dfrac{p^{2}}{h^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "p = \\sqrt{h^{2}r}",
+     "graph_svg": null,
+     "instruction": "This formula connects $p$, $h$ and $r$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $p$ when $h = 3$ and $r = 361$.",
+       "marks": 2,
+       "memo_steps": [
+        "p = 57"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $r$ in terms of $h$ and $p$.",
+       "marks": 2,
+       "memo_steps": [
+        "r = \\dfrac{p^{2}}{h^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "p**2/h**2",
+     "answer_value": 57,
+     "k": 1,
+     "u": "h",
+     "u_val": 3,
+     "x": "r",
+     "x_val": 361,
+     "y": "p"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "120",
+     "m**2/(2*p**2)"
+    ],
+    "card": {
+     "display_math": "m = \\sqrt{2p^{2}r}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $p$ and $r$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $p = 5$ and $r = 288$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = \\sqrt{2 \\times 5^{2} \\times 288} = \\sqrt{2 \\times 25 \\times 288} = \\sqrt{14400}",
+        "m = 120"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $r$ in terms of $p$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "m^{2} = 2p^{2}r \\quad \\text{(square both sides)}",
+        "r = \\dfrac{m^{2}}{2p^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "m = \\sqrt{2p^{2}r}",
+     "graph_svg": null,
+     "instruction": "This formula connects $m$, $p$ and $r$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $m$ when $p = 5$ and $r = 288$.",
+       "marks": 2,
+       "memo_steps": [
+        "m = 120"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $r$ in terms of $p$ and $m$.",
+       "marks": 2,
+       "memo_steps": [
+        "r = \\dfrac{m^{2}}{2p^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "m**2/(2*p**2)",
+     "answer_value": 120,
+     "k": 2,
+     "u": "p",
+     "u_val": 5,
+     "x": "r",
+     "x_val": 288,
+     "y": "m"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "36",
+     "s**2/(3*u**2)"
+    ],
+    "card": {
+     "display_math": "s = \\sqrt{3u^{2}p}",
+     "graph_svg": null,
+     "instruction": "This formula connects $s$, $u$ and $p$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $s$ when $u = 4$ and $p = 27$.",
+       "marks": 2,
+       "memo_steps": [
+        "s = \\sqrt{3 \\times 4^{2} \\times 27} = \\sqrt{3 \\times 16 \\times 27} = \\sqrt{1296}",
+        "s = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $p$ in terms of $u$ and $s$.",
+       "marks": 2,
+       "memo_steps": [
+        "s^{2} = 3u^{2}p \\quad \\text{(square both sides)}",
+        "p = \\dfrac{s^{2}}{3u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "s = \\sqrt{3u^{2}p}",
+     "graph_svg": null,
+     "instruction": "This formula connects $s$, $u$ and $p$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Find the value of $s$ when $u = 4$ and $p = 27$.",
+       "marks": 2,
+       "memo_steps": [
+        "s = 36"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 2,
+       "display_math": "",
+       "instruction": "Rearrange the formula to write $p$ in terms of $u$ and $s$.",
+       "marks": 2,
+       "memo_steps": [
+        "p = \\dfrac{s^{2}}{3u^{2}}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "answer_subject": "s**2/(3*u**2)",
+     "answer_value": 36,
+     "k": 3,
+     "u": "u",
+     "u_val": 4,
+     "x": "p",
+     "x_val": 27,
+     "y": "s"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_value"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "answer_subject"
+     }
+    ]
+   }
+  },
   "semicircle_perp_chord": {
    "0": {
     "canonicals": [
