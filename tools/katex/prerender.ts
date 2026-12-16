@@ -1,7 +1,7 @@
 // Static KaTeX rendering for the self-contained sheet pipeline.
 //
 // KaTeX is pinned in deno.json (npm:katex@0.16.11); this script is the only
-// thing that touches it. Two modes:
+// thing that touches it. Its modes:
 //
 //   deno run -A --config tools/katex/deno.json tools/katex/prerender.ts style
 //       → prints the KaTeX stylesheet with every font inlined as a base64
@@ -10,6 +10,11 @@
 //   deno run ... prerender.ts render   (JSON [{tex, display}] on stdin)
 //       → prints the rendered-HTML array (order preserved). A tex that fails
 //         comes back as a "KaTeX FAIL:" marker so the Python caller can raise.
+//
+//   deno run ... prerender.ts serve
+//       → the render mode, kept running: each line on stdin is a JSON job
+//         array, answered by one line on stdout (JSON escapes newlines, so a
+//         line is a whole reply). Saves starting Deno for every page.
 //
 //   deno run ... prerender.ts dist
 //       → prints the package's dist directory, where the stylesheet and fonts
@@ -65,6 +70,12 @@ function renderJobs(jobs: { tex: string; display: boolean }[]): string[] {
   });
 }
 
+// Deno.stdout.write may take only part of a large reply into a full pipe
+async function writeAll(bytes: Uint8Array): Promise<void> {
+  let n = 0;
+  while (n < bytes.length) n += await Deno.stdout.write(bytes.subarray(n));
+}
+
 const mode = Deno.args[0];
 const enc = new TextEncoder();
 if (mode === "style") {
@@ -72,9 +83,21 @@ if (mode === "style") {
 } else if (mode === "render") {
   const input = await new Response(Deno.stdin.readable).text();
   await Deno.stdout.write(enc.encode(JSON.stringify(renderJobs(JSON.parse(input)))));
+} else if (mode === "serve") {
+  let buf = "";
+  for await (const chunk of Deno.stdin.readable.pipeThrough(new TextDecoderStream())) {
+    buf += chunk;
+    let nl: number;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl);
+      buf = buf.slice(nl + 1);
+      const reply = JSON.stringify(renderJobs(JSON.parse(line))) + "\n";
+      await writeAll(enc.encode(reply));
+    }
+  }
 } else if (mode === "dist") {
   await Deno.stdout.write(enc.encode(distDir));
 } else {
-  console.error("usage: prerender.ts style|render|dist");
+  console.error("usage: prerender.ts style|render|serve|dist");
   Deno.exit(2);
 }
