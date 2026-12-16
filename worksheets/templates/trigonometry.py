@@ -53,6 +53,7 @@ from content.problems.tan_given_in_k import DENOMINATORS as TGK_DENOMINATORS
 from content.problems.tan_given_in_k import tan_given_in_k
 from content.problems.terminal_arm_compound import model as tac_model
 from content.problems.terminal_arm_compound import terminal_arm_compound
+from content.problems.triangle_area_sine import triangle_area_sine
 from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
 from content.problems.trig_3d_tower import problem as trig_3d_tower
 from content.problems.trig_given_ratio import trig_given_ratio
@@ -4388,3 +4389,73 @@ QUADRILATERAL_TWO_TRIANGLES_PARTS = (
     PartSpec("diagonal", _quadrilateral_two_triangles_diagonal, default_marks=4),
     PartSpec("distance", _quadrilateral_two_triangles_distance, default_marks=3),
 )
+
+
+@registers(triangle_area_sine)
+def template_triangle_area_sine(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 17: two sides and the angle
+    x between them drawn, the area given; sin x by the area rule (see
+    ``content/problems/triangle_area_sine.py``)."""
+    a, b, area = params["a"], params["b"], params["area"]
+    sin_x = _calc_value(params["sin_x"], ("sf", 3), conv)
+    full = [
+        MemoLine(
+            rf"\tfrac{{1}}{{2}} \times {a} \times {b} \times \sin x = {area}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"\sin x = \frac{{2 \times {area}}}{{{a} \times {b}}}"
+            rf" = \frac{{{2 * area}}}{{{a * b}}} = {sin_x}",
+            engine=1,
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The diagram shows a triangle with sides of {a} cm and {b} cm and the "
+            f"angle $x^\\circ$ between them. The area of this triangle is "
+            f"{area} cm². Find $\\sin x$."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+        graph_svg=triangle_area_sine_svg(params),
+    )
+
+
+def triangle_area_sine_svg(p: dict) -> str:
+    """The triangle, not to scale: the vertex at x on the left, side a along the
+    bottom and side b up at a fixed 50°, each drawn in proportion to its length.
+    The third side carries no label."""
+    a, b = p["a"], p["b"]
+    up = math.radians(50)
+    bx, by = b * math.cos(up), b * math.sin(up)
+    return render_figure(
+        GeometryFigure(
+            points=[
+                Point("V", 0.0, 0.0, dot=False, label=""),
+                Point("P", float(a), 0.0, dot=False, label=""),
+                Point("Q", bx, by, dot=False, label=""),
+                Point(
+                    "sa",
+                    a / 2,
+                    0.0,
+                    dot=False,
+                    label=f"{a} cm",
+                    label_dir=(0.0, -1.0),
+                ),
+                Point(
+                    "sb",
+                    bx / 2,
+                    by / 2,
+                    dot=False,
+                    label=f"{b} cm",
+                    label_dir=(-1.0, 0.25),
+                ),
+            ],  # fmt: skip
+            segments=[Segment("V", "P"), Segment("P", "Q"), Segment("Q", "V")],
+            angles=[Angle(vertex="V", a="P", b="Q", label="x°", radius=30)],
+            width=300,
+            height=220,
+        )
+    )

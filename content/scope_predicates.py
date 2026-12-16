@@ -228,6 +228,7 @@ from content.problems.three_event_venn import three_event_venn
 from content.problems.touching_circles_similar import touching_circles_similar
 from content.problems.touching_circles_tangent import touching_circles_tangent
 from content.problems.tree_total_backwards import tree_total_backwards
+from content.problems.triangle_area_sine import triangle_area_sine
 from content.problems.trig import trig_special_angles
 from content.problems.trig_graph_properties import trig_graph_solve
 from content.problems.trig_half_angle_show import trig_half_angle_show
@@ -6742,4 +6743,28 @@ def bounds_greatest_speed_in_scope(instance: ProblemInstance) -> list[str]:
     pace = tenths / 10 / Fraction(minutes, 60)
     if not 3 <= pace <= 6:
         reasons.append(f"pace {float(pace):.2f} km/h outside 3 to 6")
+    return reasons
+
+
+@in_scope_of(triangle_area_sine)
+def triangle_area_sine_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: two sides a and b, the angle x between them and the area. The
+    tutee finds sin x. In scope when the sides are whole centimetres, 5 to 20,
+    and the area a whole number of cm² with 0 < sin x ≤ 1, i.e. 1 ≤ area ≤ ½ab
+    — checked independently of the generator."""
+    p = instance.params
+    reasons = []
+    a, b, area = p.get("a"), p.get("b"), p.get("area")
+    for name, v in (("a", a), ("b", b), ("area", area)):
+        if not isinstance(v, int) or isinstance(v, bool):
+            reasons.append(f"{name} = {v!r} is not a whole number")
+    if reasons:
+        return reasons
+    for name, v in (("a", a), ("b", b)):
+        if not 5 <= v <= 20:
+            reasons.append(f"side {name} = {v} outside 5 to 20 cm")
+    if area < 1:
+        reasons.append(f"area {area} is not positive")
+    if 2 * area > a * b:
+        reasons.append(f"area {area} exceeds half of {a} x {b}: sin x > 1")
     return reasons

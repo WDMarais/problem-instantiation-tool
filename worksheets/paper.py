@@ -5002,21 +5002,13 @@ _C0580_P4 = PaperSpec(
             problem_id="segment_length_perpendicular",
             parts=(PartPick("length", 3, "(a)"), PartPick("line", 4, "(b)")),
         ),
+        # 17 — triangle_area_sine, built for it (2026-12-16): sin x to 3 sf by
+        # rounded_equality, the figure not to scale; a correct sin x earns the M1.
         PaperSlot(
             "17",
             2,
             "area of a triangle: solve for sin",
-            static=StaticContent(
-                instruction=(
-                    "A triangle has sides of 12 cm and 15 cm with the angle $x$ "
-                    "between them. Its area is 40 cm². Calculate the value of "
-                    "$\\sin x$."
-                ),
-                memo_steps=(
-                    r"\tfrac{1}{2} \times 12 \times 15 \sin x = 40",
-                    r"\sin x = \dfrac{40}{90} = \dfrac{4}{9}",
-                ),
-            ),
+            problem_id="triangle_area_sine",
         ),
         # 18 — fraction_equation_cross_multiply, built for it (2026-12-16): the value
         # graded for all 3, as a correct Cambridge answer implies the B2 line.
