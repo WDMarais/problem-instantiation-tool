@@ -10,6 +10,7 @@ import math
 import sympy
 
 from content.problems.algebraic_fraction_simplify import algebraic_fraction_simplify
+from content.problems.bounds_greatest_speed import bounds_greatest_speed
 from content.problems.discriminant_nature import discriminant_nature
 from content.problems.factorise_by_grouping import factorise_by_grouping
 from content.problems.factorise_skills import (
@@ -66,9 +67,10 @@ from worksheets.cards import (
     ProblemCard,
     Ticked,
 )
-from worksheets.conventions import NSC, Conventions
+from worksheets.conventions import CAMBRIDGE, NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, bind_conv, compose_parts
+from worksheets.templates._format import _calc_value, _dec_exact
 
 
 def _poly_latex(b: int, c: int, a: int = 1) -> str:
@@ -1364,5 +1366,43 @@ def template_linear_function_range(
             f"The domain of $f$ is ${_set(params['domain'])}$. Find the range of $f$."
         ),
         display_math=f"f(x) = {rule}",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+@registers(bounds_greatest_speed)
+def template_bounds_greatest_speed(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 23: a walk's distance to the
+    nearest 100 m and time to the nearest minute; the greatest possible average
+    speed (see ``content/problems/bounds_greatest_speed.py``)."""
+    p = params
+    d, du = _dec_exact(p["distance"], conv), _dec_exact(p["distance_upper"], conv)
+    tl = _dec_exact(p["minutes_lower"], conv)
+    half_tenth = _dec_exact(sympy.Rational(1, 20), conv)
+    half_minute = _dec_exact(sympy.Rational(1, 2), conv)
+    speed = _calc_value(p["speed"], ("sf", 3), conv, r"\ \text{km/h}")
+    walk = conv.num_text(_dec_exact(p["distance"], CAMBRIDGE))
+    full = [
+        MemoLine(
+            rf"\text{{upper bound of the distance}} = {d} + {half_tenth}"
+            rf" = {du}\ \text{{km}}",
+            engine=1,
+        ),
+        rf"\text{{lower bound of the time}} = {p['minutes']} - {half_minute}"
+        rf" = {tl}\ \text{{min}}",
+        r"\text{greatest speed} = \frac{\text{greatest distance}}"
+        r"{\text{least time}}",
+        MemoLine(rf"= \frac{{{du}}}{{{tl} \div 60}} = {speed}", engine=2),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A walk is {walk} km long, correct to the nearest 100 m, "
+            f"and takes {p['minutes']} minutes, correct to the nearest minute. "
+            "Calculate the greatest possible average speed of the walk, in "
+            "kilometres per hour."
+        ),
+        display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )

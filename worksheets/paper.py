@@ -5116,23 +5116,14 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 23 — bounds_greatest_speed, built for it (2026-12-16): the distance to
+        # 1 dp (the user's call), the speed to 3 sf by rounded_equality; a correct
+        # speed earns the bound's B1.
         PaperSlot(
             "23",
             3,
             "upper and lower bounds: greatest speed",
-            static=StaticContent(
-                instruction=(
-                    "Ayesha runs 6.3 km, correct to the nearest 100 metres, in 64 "
-                    "minutes, correct to the nearest minute. Calculate the greatest "
-                    "possible average speed, in kilometres per hour."
-                ),
-                memo_steps=(
-                    r"\text{upper bound of the distance } 6.35\text{ km, lower bound "
-                    r"of the time } 63.5\text{ min} \quad\text{(B1)}",
-                    r"6.35 \div \tfrac{63.5}{60}\quad\text{(M1)}",
-                    r"= 6\ \text{km/h}",
-                ),
-            ),
+            problem_id="bounds_greatest_speed",
         ),
         # STAND-IN: the source's roots are irrational and wanted to 2 dp, priced 6;
         # nonlinear_simultaneous draws integer roots and engine-grades 4 of the 6.
