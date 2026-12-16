@@ -162,6 +162,11 @@ _REVIEWED: dict[str, Verdict] = {
         work="expand both compound angles and collect — an identity proof, where "
         "the RHS is given and only the argument can be marked",
     ),
+    "0580_2025_specimen_p4 22(b)": Verdict(
+        hollow=False,
+        work="write OQ = OM + MQ, then see the b terms cancel and conclude OQ is a "
+        "multiple of a; the conclusion is the answer line and earns the A1",
+    ),
     # ── setup and substitution lines: real work, compressed into one memo line ───
     "2024_nov_p1 12.1": Verdict(
         hollow=False,
