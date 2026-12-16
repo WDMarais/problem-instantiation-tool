@@ -22,6 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from worksheets.slot_number import BadSlotNumber, SlotNumber
+
 ROOT = Path(__file__).resolve().parents[2]
 PROBLEMS = ROOT / "content" / "problems"
 TEMPLATES = ROOT / "worksheets" / "templates"
@@ -128,7 +130,9 @@ def _template(a, parts) -> str:
         return f'''
 
 @registers({a.id})
-def template_{a.id}(params: dict, detail: str = "full") -> ProblemCard:
+def template_{a.id}(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """TODO: the card for {a.source} {a.question}."""
     {stub}
 '''
@@ -136,7 +140,7 @@ def template_{a.id}(params: dict, detail: str = "full") -> ProblemCard:
     renders = "".join(
         f"""
 
-def _{a.id}_{k}(p: dict) -> PartText:
+def _{a.id}_{k}(p: dict, *, conv: Conventions) -> PartText:
     raise NotImplementedError("scaffold: write {a.id} part {k}")
 """
         for k, _ in parts
@@ -147,13 +151,15 @@ def _{a.id}_{k}(p: dict) -> PartText:
     return f'''
 
 @registers({a.id})
-def template_{a.id}(params: dict, detail: str = "full") -> ProblemCard:
+def template_{a.id}(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for {a.source} {a.question}. TODO: the stem."""
     return ProblemCard(
         instruction="TODO",
         display_math="",
         worked_steps=[],
-        subparts=compose_parts({const}, {a.id}, params, detail),
+        subparts=compose_parts(bind_conv({const}, conv), {a.id}, params, detail),
     )
 {renders}
 
@@ -280,10 +286,11 @@ def scaffold(a) -> list[Path]:
         + [
             ("ProblemCard", "from worksheets.cards import ProblemCard"),
             ("registers", "from worksheets.registration import registers"),
+            ("NSC", "from worksheets.conventions import NSC, Conventions"),
         ]
         + [
             (n, f"from worksheets.templates._compound import {n}")
-            for n in ("PartSpec", "PartText", "compose_parts")
+            for n in ("PartSpec", "PartText", "bind_conv", "compose_parts")
             if parts
         ],
     )
@@ -316,6 +323,10 @@ def main() -> None:
     ap.add_argument("--type-id", help="defaults to the id")
     a = ap.parse_args()
     try:
+        question = SlotNumber.parse(a.question).question
+    except BadSlotNumber as e:
+        sys.exit(f"scaffold: --question: {e}")
+    try:
         written = scaffold(a)
     except ScaffoldError as e:
         sys.exit(f"scaffold: {e}")
@@ -330,8 +341,7 @@ def main() -> None:
         "worksheets/audit_hand_marks.py\n"
         "      and the mark count in tests/test_audit_hand_marks.py"
     )
-    q = a.question.split(".")[0]
-    paper = f" --paper {a.paper} --q {q}" if a.paper else ""
+    paper = f" --paper {a.paper} --q {question}" if a.paper else ""
     print(f"finish: uv run python tools/dev/finish.py{paper}")
 
 

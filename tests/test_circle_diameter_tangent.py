@@ -267,10 +267,10 @@ def test_template_builds_seven_parts_and_is_registered():
 
 
 def test_the_paper_slot_takes_the_whole_question():
-    from worksheets.paper import PAPERS, build_paper
+    from worksheets.paper import PAPERS, build_paper, question_of
 
     rendered = build_paper(PAPERS["2026_mj_p2"], seed=4)
-    rows = [rs for rs in rendered if rs.slot.number.split(".")[0] == "4"]
+    rows = [rs for rs in rendered if question_of(rs.slot.number) == "4"]
     assert [rs.slot.number for rs in rows] == [
         "4",
         "4.1",

@@ -54,6 +54,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 
 from corpus.funnel import Record, _table, load, tag_files
+from worksheets.slot_number import SlotNumber
 
 Key = tuple[str | None, str | None]  # (object, asks)
 
@@ -143,7 +144,7 @@ def learn(records: Sequence[Record], slots: Sequence[Filled]) -> Learned:
     out = Learned()
     for s in slots:
         out.built.add(s.paper)
-        renumbered = s.number.split(".")[0] in RENUMBERED.get(s.paper, ())
+        renumbered = SlotNumber.parse(s.number).question in RENUMBERED.get(s.paper, ())
         hits = (
             []
             if renumbered

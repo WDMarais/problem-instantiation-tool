@@ -85,6 +85,7 @@ from render.geometry import (
 )
 from render.geometry import Circle as EuclidCircle
 from worksheets.cards import MemoLine, ProblemCard, Ticked
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
@@ -130,7 +131,9 @@ def _parallelogram_sides() -> list[Segment]:
 
 
 @registers(parallelogram_cointerior)
-def template_parallelogram_cointerior(params: dict, **_) -> ProblemCard:
+def template_parallelogram_cointerior(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     given = params["given_deg"]
     ans = int(params["answer"])
     lab = params["labels"]
@@ -163,7 +166,9 @@ def template_parallelogram_cointerior(params: dict, **_) -> ProblemCard:
 
 
 @registers(parallelogram_opposite)
-def template_parallelogram_opposite(params: dict, **_) -> ProblemCard:
+def template_parallelogram_opposite(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     given = params["given_deg"]
     ans = int(params["answer"])
     lab = params["labels"]
@@ -196,7 +201,9 @@ def template_parallelogram_opposite(params: dict, **_) -> ProblemCard:
 
 
 @registers(parallelogram_alternate)
-def template_parallelogram_alternate(params: dict, **_) -> ProblemCard:
+def template_parallelogram_alternate(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     given = params["given_deg"]
     ans = int(params["answer"])
     lab = params["labels"]
@@ -250,7 +257,9 @@ def _triangle_sides() -> list[Segment]:
 
 
 @registers(triangle_angle_sum)
-def template_triangle_angle_sum(params: dict, **_) -> ProblemCard:
+def template_triangle_angle_sum(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     alpha, beta = params["alpha_deg"], params["beta_deg"]
     ans = int(params["answer"])
     pts = _triangle_pts(alpha, beta, params["base"])
@@ -282,7 +291,9 @@ def template_triangle_angle_sum(params: dict, **_) -> ProblemCard:
 
 
 @registers(triangle_isosceles)
-def template_triangle_isosceles(params: dict, **_) -> ProblemCard:
+def template_triangle_isosceles(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     base_angle = params["base_angle_deg"]
     ans = int(params["answer"])
     pts = _triangle_pts(params["apex_deg"], base_angle, params["base"])
@@ -321,7 +332,9 @@ def template_triangle_isosceles(params: dict, **_) -> ProblemCard:
 
 
 @registers(triangle_exterior)
-def template_triangle_exterior(params: dict, **_) -> ProblemCard:
+def template_triangle_exterior(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     alpha, gamma = params["alpha_deg"], params["gamma_deg"]
     ans = int(params["answer"])
     base = params["base"]
@@ -412,7 +425,7 @@ def _circle_angle_chase_scene(params: dict) -> str:
 
 @registers(circle_geometry_angle_chase)
 def template_circle_geometry_angle_chase(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     v = _same_segment_values(params)
     a, b, cc, dd, o = v.a, v.b, v.cc, v.dd, v.o
@@ -562,7 +575,7 @@ def _tangent_chord_scene(params: dict) -> str:
 
 @registers(tangent_chord_angle_chase)
 def template_tangent_chord_angle_chase(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     v = _tangent_chord_values(params)
     a, b, cc, m, o = v.a, v.b, v.cc, v.m, v.o
@@ -726,7 +739,7 @@ def _cyclic_quad_scene(params: dict) -> str:
 
 @registers(cyclic_quad_opposite_angles)
 def template_cyclic_quad_opposite_angles(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     v = _cyclic_quad_values(params)
     aa, bb, cc, dd, ee = v.aa, v.bb, v.cc, v.dd, v.ee
@@ -933,7 +946,7 @@ def _equal_chords_values(params: dict) -> _EqualChordsValues:
 
 @registers(cyclic_quad_equal_chords)
 def template_cyclic_quad_equal_chords(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May/June P2 9.2: the five points, BA
     produced, the two givens; three parts off the one figure."""
@@ -1178,7 +1191,9 @@ def _hat(letter: str, number: str = "") -> str:
 
 
 @registers(semicircle_perp_chord)
-def template_semicircle_perp_chord(params: dict, detail: str = "full") -> ProblemCard:
+def template_semicircle_perp_chord(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May/June P2 10: the diameter, the chord
     perpendicular to it, one angle given as a letter; a theorem to complete, three
     angles in terms of the letter, and a cyclic-quad proof."""
@@ -1409,7 +1424,7 @@ def _touching_values(params: dict) -> _TouchingValues:
 
 @registers(touching_circles_similar)
 def template_touching_circles_similar(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2026 May/June P2 11: two circles touching at
     A, their common tangent, the tangent at C; a similarity, a length from it, and
@@ -1715,7 +1730,7 @@ def _tangent_circles_values(params: dict) -> _TangentCirclesValues:
 
 @registers(touching_circles_tangent)
 def template_touching_circles_tangent(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2024 November P2 11: two circles touching
     at A with a common tangent there, a tangent to the smaller circle cutting the
@@ -2007,7 +2022,9 @@ def _half_angle_relation(v: _HalfAngleValues) -> str:
 
 
 @registers(cyclic_quad_half_angle)
-def template_cyclic_quad_half_angle(params: dict, detail: str = "full") -> ProblemCard:
+def template_cyclic_quad_half_angle(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2024 November P2 9: the cyclic quad, BC
     produced, the diagonal AC and three givens; two parts off the one figure."""
     v = _half_angle_values(params)
@@ -2174,7 +2191,7 @@ def _diameter_chord_given_ratio(v: _DiameterChordValues) -> str:
 
 @registers(diameter_chord_proportion)
 def template_diameter_chord_proportion(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2024 November P2 10.2: the diameter, the
     perpendicular from the centre to a chord produced, the ratio on OT and ST;
@@ -2340,7 +2357,9 @@ def _centre_cyclic_quad_scene(params: dict) -> str:
 
 
 @registers(centre_cyclic_quad_in_x)
-def template_centre_cyclic_quad_in_x(params: dict, **_) -> ProblemCard:
+def template_centre_cyclic_quad_in_x(
+    params: dict, *, conv: Conventions = NSC, **_
+) -> ProblemCard:
     """The card for 2023 November P2 8.2: the angle at the centre and the angle at C
     in a letter; the angle at A by the centre, then opposite angles, then solve."""
     lab, v = params["labels"], params["var"]
@@ -2458,7 +2477,7 @@ def _chord_small_values(params: dict) -> _ChordSmallValues:
 
 @registers(chord_through_small_circle)
 def template_chord_through_small_circle(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2023 November P2 8.3: the right angle in the
     smaller circle's semicircle, then a length by the bisected chord and
@@ -2653,7 +2672,7 @@ def _pps_in_p(v: _ParallelogramProducedValues) -> str:
 
 @registers(parallelogram_produced_side)
 def template_parallelogram_produced_side(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2023 November P2 9: a parallelogram with a
     side produced and a line from its end cutting the opposite side; a length by
@@ -2863,7 +2882,7 @@ def _isosceles_tangents_values(params: dict) -> _IsoscelesTangentsValues:
 
 @registers(isosceles_cyclic_two_tangents)
 def template_isosceles_cyclic_two_tangents(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2023 November P2 10: an isosceles cyclic
     quad, the tangents at two of its vertices meeting on a diagonal produced; three
@@ -3079,7 +3098,9 @@ def _diameter_tangent_values(params: dict) -> _DiameterTangentValues:
 
 
 @registers(diameter_tangent_angles)
-def template_diameter_tangent_angles(params: dict, detail: str = "full") -> ProblemCard:
+def template_diameter_tangent_angles(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P2 9.2: the diameter, the
     tangent at its foot, a line from the tangent through the centre, and the
     angle at the top; the angle at the centre, then the angle on the tangent."""
@@ -3251,7 +3272,7 @@ def _perpendicular_chord_values(params: dict) -> _PerpendicularChordValues:
 
 @registers(cyclic_quad_perpendicular_chord)
 def template_cyclic_quad_perpendicular_chord(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P2 10: a cyclic quad cut at
     right angles by a chord from one vertex; an angle, then two riders."""
@@ -3443,7 +3464,7 @@ def _parallel_lines_values(params: dict) -> _ParallelLinesValues:
 
 @registers(parallel_lines_ratio_area)
 def template_parallel_lines_ratio_area(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P2 11.1: a triangle with one
     side produced and two parallel lines across it; two ratios by the
@@ -3640,7 +3661,7 @@ def _tangent_proportion_values(params: dict) -> _TangentProportionValues:
 
 @registers(cyclic_quad_tangent_proportion)
 def template_cyclic_quad_tangent_proportion(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P2 11.2: a cyclic quad, two
     of its sides produced to meet, a parallel and a tangent; five riders on

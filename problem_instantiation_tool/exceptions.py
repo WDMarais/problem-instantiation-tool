@@ -100,3 +100,15 @@ class AnswerFormError(ProblemEngineError):
         super().__init__(form, reason)
         self.form = form
         self.reason = reason
+
+
+class SetPartialRuleError(ProblemEngineError):
+    """A set_equality step names a ``set_partial`` rule the verifier does not know.
+
+    An authoring bug in the content, raised when the step is built rather than
+    falling back to the default rule and mis-grading at marking time."""
+
+    def __init__(self, rule: str, reason: str = "") -> None:
+        super().__init__(rule, reason)
+        self.rule = rule
+        self.reason = reason

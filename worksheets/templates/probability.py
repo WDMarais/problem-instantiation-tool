@@ -20,6 +20,11 @@ from content.problems.counting_arrangements import (
     counting_together,
 )
 from content.problems.digit_count_exactly_one import digit_count_exactly_one
+from content.problems.fraction_tree_complete import (
+    CONTEXTS as FRACTION_TREE_CONTEXTS,
+)
+from content.problems.fraction_tree_complete import fraction_tree_complete
+from content.problems.fraction_tree_complete import model as fraction_tree_model
 from content.problems.game_expected_payout import game_expected_payout
 from content.problems.independent_events import (
     independent_decide,
@@ -45,18 +50,19 @@ from content.problems.tree_total_backwards import tree_total_backwards
 from content.problems.two_way_independent_cell import CONTEXTS as TW_CONTEXTS
 from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
+from content.problems.venn_two_set_counts import venn_two_set_counts
 from render.geometry import GeometryFigure, Point, Segment, render_figure
-from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
+from render.venn import REGION_SPOTS, blank_venn3, filled_venn3, venn2
 from worksheets.cards import MemoLine, ProblemCard, Ticked
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._compound import PartSpec, PartText, compose_parts
-from worksheets.templates._format import (
-    _dp2tex,
-    _half_up,
-    _numtex,
-    _rand,
-    _zar,
+from worksheets.templates._compound import (
+    PartSpec,
+    PartText,
+    bind_conv,
+    compose_parts,
 )
+from worksheets.templates._format import _half_up
 
 # ── probability templates (ladder 5) ─────────────────────────────────────────
 #
@@ -67,7 +73,9 @@ from worksheets.templates._format import (
 
 
 @registers(counting_all)
-def template_counting_all(params: dict, detail: str = "full") -> ProblemCard:
+def template_counting_all(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     n = params["n"]
     ans = params["answer"]
     full = [
@@ -85,7 +93,9 @@ def template_counting_all(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(counting_together)
-def template_counting_together(params: dict, detail: str = "full") -> ProblemCard:
+def template_counting_together(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     n, k = params["n"], params["block_size"]
     des = params["designated"]
     ans = params["answer"]
@@ -108,7 +118,9 @@ def template_counting_together(params: dict, detail: str = "full") -> ProblemCar
 
 
 @registers(counting_not_together)
-def template_counting_not_together(params: dict, detail: str = "full") -> ProblemCard:
+def template_counting_not_together(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     n = params["n"]
     des = params["designated"]
     ans = params["answer"]
@@ -131,7 +143,7 @@ def template_counting_not_together(params: dict, detail: str = "full") -> Proble
 
 @registers(independent_intersection)
 def template_independent_intersection(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     pa, pb, ans = params["p_a"], params["p_b"], params["answer"]
     full = [
@@ -149,7 +161,9 @@ def template_independent_intersection(
 
 
 @registers(independent_union)
-def template_independent_union(params: dict, detail: str = "full") -> ProblemCard:
+def template_independent_union(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     pa, pb, ans = params["p_a"], params["p_b"], params["answer"]
     full = [
         r"P(A \cup B) = P(A) + P(B) - P(A)\cdot P(B)",
@@ -168,7 +182,9 @@ def template_independent_union(params: dict, detail: str = "full") -> ProblemCar
 
 
 @registers(independent_decide)
-def template_independent_decide(params: dict, detail: str = "full") -> ProblemCard:
+def template_independent_decide(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     pa, pb, pab = params["p_a"], params["p_b"], params["p_ab"]
     prod, verdict = params["product"], params["verdict"]
     concl = "independent" if verdict == "independent" else "not independent"
@@ -194,7 +210,9 @@ def template_independent_decide(params: dict, detail: str = "full") -> ProblemCa
 
 
 @registers(prob_venn_intersection)
-def template_prob_venn_intersection(params: dict, detail: str = "full") -> ProblemCard:
+def template_prob_venn_intersection(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     pa, pb, paub = params["p_a"], params["p_b"], params["p_aub"]
     ans = params["answer"]
     full = [
@@ -213,7 +231,9 @@ def template_prob_venn_intersection(params: dict, detail: str = "full") -> Probl
 
 
 @registers(prob_count_intersection)
-def template_prob_count_intersection(params: dict, detail: str = "full") -> ProblemCard:
+def template_prob_count_intersection(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     nt, na, nb, nn = (
         params["n_total"],
         params["n_a"],
@@ -242,7 +262,9 @@ def template_prob_count_intersection(params: dict, detail: str = "full") -> Prob
 
 
 @registers(tree_total_probability)
-def template_tree_total_probability(params: dict, detail: str = "full") -> ProblemCard:
+def template_tree_total_probability(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     p, q1, q2 = (
         params["p_branch1"],
         params["p_success_given1"],
@@ -273,7 +295,9 @@ _TIMES = {2: "twice", 3: "three times", 4: "four times"}
 
 
 @registers(tree_total_backwards)
-def template_tree_total_backwards(params: dict, detail: str = "full") -> ProblemCard:
+def template_tree_total_backwards(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """2025 November P1 11.2: the total probability over a two-branch tree is
     given; one conditional is t times the other. Let the smaller be x, sum the two
     branch products to the total, solve for x, then scale to a count (see
@@ -328,7 +352,9 @@ def template_tree_total_backwards(params: dict, detail: str = "full") -> Problem
 
 
 @registers(tree_draw_both)
-def template_tree_draw_both(params: dict, detail: str = "full") -> ProblemCard:
+def template_tree_draw_both(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     ca, cb, item = params["colour_a"], params["colour_b"], params["item"]
     ra, rb, n = params["count_a"], params["count_b"], params["n_total"]
     target = params["target_colour"]
@@ -351,7 +377,9 @@ def template_tree_draw_both(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(tree_draw_one_each)
-def template_tree_draw_one_each(params: dict, detail: str = "full") -> ProblemCard:
+def template_tree_draw_one_each(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     ca, cb, item = params["colour_a"], params["colour_b"], params["item"]
     ra, rb, n = params["count_a"], params["count_b"], params["n_total"]
     ans = params["answer"]
@@ -373,30 +401,34 @@ def template_tree_draw_one_each(params: dict, detail: str = "full") -> ProblemCa
 
 
 @registers(prob_mutually_exclusive)
-def template_prob_mutually_exclusive(params: dict, detail: str = "full") -> ProblemCard:
+def template_prob_mutually_exclusive(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     p_a, p_aub, ans = params["p_a"], params["p_aub"], params["answer"]
     full = [
         r"\text{mutually exclusive: } P(A \text{ or } B) = P(A) + P(B)",
-        rf"P(B) = P(A \text{{ or }} B) - P(A) = {_numtex(float(p_aub))} "
-        rf"- {_numtex(float(p_a))}",
-        MemoLine(rf"= {_numtex(float(ans))}", engine=2),
+        rf"P(B) = P(A \text{{ or }} B) - P(A) = {conv.num_tex(float(p_aub))} "
+        rf"- {conv.num_tex(float(p_a))}",
+        MemoLine(rf"= {conv.num_tex(float(ans))}", engine=2),
     ]
     return ProblemCard(
         instruction=(
             "$A$ and $B$ are mutually exclusive events. Given "
-            f"$P(A) = {_numtex(float(p_a))}$ and "
-            f"$P(A \\text{{ or }} B) = {_numtex(float(p_aub))}$, calculate $P(B)$."
+            f"$P(A) = {conv.num_tex(float(p_a))}$ and "
+            f"$P(A \\text{{ or }} B) = {conv.num_tex(float(p_aub))}$, calculate $P(B)$."
         ),
         display_math=(
-            rf"P(A) = {_numtex(float(p_a))},\quad "
-            rf"P(A \text{{ or }} B) = {_numtex(float(p_aub))}"
+            rf"P(A) = {conv.num_tex(float(p_a))},\quad "
+            rf"P(A \text{{ or }} B) = {conv.num_tex(float(p_aub))}"
         ),
         worked_steps=full if detail == "full" else full[-1:],
     )
 
 
 @registers(game_expected_payout)
-def template_game_expected_payout(params: dict, detail: str = "full") -> ProblemCard:
+def template_game_expected_payout(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     players, price, profit = params["players"], params["price"], params["profit"]
     p_win, pool = params["p_win"], params["payout_pool"]
     winners, revenue = params["expected_winners"], params["revenue"]
@@ -416,13 +448,14 @@ def template_game_expected_payout(params: dict, detail: str = "full") -> Problem
             engine=1,
         ),
         MemoLine(
-            rf"\text{{revenue}} = {players} \times {_zar(float(price), 0)} = "
-            rf"{_zar(float(revenue), 0)}",
+            rf"\text{{revenue}} = {players} \times {conv.money_tex(float(price), 0)} = "
+            rf"{conv.money_tex(float(revenue), 0)}",
             hand=1,
         ),
         MemoLine(
-            rf"\text{{payout pool}} = {keep_pct}\% \times {_zar(float(revenue), 0)} = "
-            rf"{_zar(float(pool))}",
+            rf"\text{{payout pool}} = {keep_pct}\% \times"
+            rf" {conv.money_tex(float(revenue), 0)} = "
+            rf"{conv.money_tex(float(pool))}",
             hand=1,
         ),
         MemoLine(
@@ -431,8 +464,9 @@ def template_game_expected_payout(params: dict, detail: str = "full") -> Problem
             hand=1,
         ),
         MemoLine(
-            rf"\text{{max payout}} = \dfrac{{{_zar(float(pool))}}}{{{winners}}} = "
-            rf"{_zar(float(max_payout))}",
+            rf"\text{{max payout}} ="
+            rf" \dfrac{{{conv.money_tex(float(pool))}}}{{{winners}}} = "
+            rf"{conv.money_tex(float(max_payout))}",
             engine=1,
         ),
     ]
@@ -441,14 +475,14 @@ def template_game_expected_payout(params: dict, detail: str = "full") -> Problem
             "A fun-park game: a player rolls a fair six-sided die and draws one card "
             "from a standard deck of 52 (with 16 picture cards). A player WINS on an "
             "odd number AND a picture card. Each of the "
-            f"{players} players pays {_rand(float(price), 0)} to play one game in the "
-            f"hour. If the owner wants a {int(profit * 100)}% profit on the hour's "
-            "takings, calculate the maximum amount payable to each winner."
+            f"{players} players pays {conv.money_text(float(price), 0)} to play one "
+            f"game in the hour. If the owner wants a {int(profit * 100)}% profit on "
+            "the hour's takings, calculate the maximum amount payable to each winner."
         ),
         # two stacked lines, not one: the single-line summary overran an A5 print column
         display_math=(
             r"\begin{gathered}\text{win: odd roll AND picture card}\\ "
-            rf"{players}\ \text{{players}} \times {_zar(float(price), 0)}"
+            rf"{players}\ \text{{players}} \times {conv.money_tex(float(price), 0)}"
             r"\end{gathered}"
         ),
         worked_steps=full if detail == "full" else full[-3:],
@@ -456,7 +490,9 @@ def template_game_expected_payout(params: dict, detail: str = "full") -> Problem
 
 
 @registers(digit_count_exactly_one)
-def template_digit_count_exactly_one(params: dict, detail: str = "full") -> ProblemCard:
+def template_digit_count_exactly_one(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the NSC Q11. One range of three-digit numbers
     carries both sub-parts: count those with exactly one digit ``t`` (11.1, casework),
     then the complement probability (11.2). No diagram. Engine-graded auto 1 + 1 = the
@@ -468,7 +504,9 @@ def template_digit_count_exactly_one(params: dict, detail: str = "full") -> Prob
         ),
         display_math=rf"\{{{v.start},\ {v.start + 1},\ \dots,\ {v.end}\}}",
         worked_steps=[],
-        subparts=compose_parts(DIGIT_COUNT_PARTS, digit_count_exactly_one, v, detail),
+        subparts=compose_parts(
+            bind_conv(DIGIT_COUNT_PARTS, conv), digit_count_exactly_one, v, detail
+        ),
     )
 
 
@@ -503,7 +541,7 @@ def _digit_count_values(params: dict) -> _DigitCountValues:
     )
 
 
-def _digit_count_count(v: _DigitCountValues) -> PartText:
+def _digit_count_count(v: _DigitCountValues, *, conv: Conventions) -> PartText:
     k, t, others = v.k, v.t, v.others
     k00 = 100 * k
     # a hand mark per case; where H can't be t, the third sits on saying so
@@ -555,7 +593,7 @@ def _digit_count_count(v: _DigitCountValues) -> PartText:
     )
 
 
-def _digit_count_complement(v: _DigitCountValues) -> PartText:
+def _digit_count_complement(v: _DigitCountValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Calculate the probability that a number chosen from this range does "
         "NOT satisfy the condition in 11.1.",
@@ -572,7 +610,7 @@ def _digit_count_complement(v: _DigitCountValues) -> PartText:
                     hand=1,
                 ),
                 rf" = {sympy.latex(v.prob)} \approx "
-                rf"{_numtex(round(float(v.prob), 2))}",
+                rf"{conv.num_tex(round(float(v.prob), 2))}",
                 engine=1,
             ),
         ],
@@ -593,7 +631,9 @@ DIGIT_COUNT_PARTS = (
 
 
 @registers(outfit_counting)
-def template_outfit_counting(params: dict, detail: str = "full") -> ProblemCard:
+def template_outfit_counting(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 outfit question: one wardrobe table and
     three parts off it — every outfit, outfits that keep two colours apart, and the
     chance of an outfit in two colours only (see
@@ -606,7 +646,9 @@ def template_outfit_counting(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math=_wardrobe_tex(v.wardrobe),
         worked_steps=[],
-        subparts=compose_parts(OUTFIT_PARTS, outfit_counting, v, detail),
+        subparts=compose_parts(
+            bind_conv(OUTFIT_PARTS, conv), outfit_counting, v, detail
+        ),
     )
 
 
@@ -673,15 +715,15 @@ def _dfrac(q: sympy.Rational) -> str:
     return sympy.latex(q).replace(r"\frac", r"\dfrac")
 
 
-def _exact_or_approx(q: sympy.Rational) -> str:
+def _exact_or_approx(q: sympy.Rational, conv: Conventions) -> str:
     """'= 0{,}0375' when the fraction ends as a decimal within four places, else
     '\\approx 0{,}1282'."""
     if sympy.Rational(round(q * 10**4), 10**4) == q:
-        return "= " + _numtex(f"{float(q):.4f}".rstrip("0").rstrip("."))
-    return r"\approx " + _numtex(f"{_half_up(q, 4):.4f}")
+        return "= " + conv.num_tex(f"{float(q):.4f}".rstrip("0").rstrip("."))
+    return r"\approx " + conv.num_tex(f"{_half_up(q, 4):.4f}")
 
 
-def _oc_total(v: _OutfitValues) -> PartText:
+def _oc_total(v: _OutfitValues, *, conv: Conventions) -> PartText:
     t, r, s = (v.sizes[cat] for cat in CATEGORIES)
     return PartText(
         "How many different outfits can be made from this wardrobe?",
@@ -692,7 +734,7 @@ def _oc_total(v: _OutfitValues) -> PartText:
     )
 
 
-def _oc_restricted(v: _OutfitValues) -> PartText:
+def _oc_restricted(v: _OutfitValues, *, conv: Conventions) -> PartText:
     p0, p1 = v.pair
     r = v.sizes["trousers"]
     return PartText(
@@ -709,7 +751,7 @@ def _oc_restricted(v: _OutfitValues) -> PartText:
     )
 
 
-def _oc_only_prob(v: _OutfitValues) -> PartText:
+def _oc_only_prob(v: _OutfitValues, *, conv: Conventions) -> PartText:
     s1, s2 = v.s
     t, r, s = (v.only[cat] for cat in CATEGORIES)
     return PartText(
@@ -723,7 +765,7 @@ def _oc_only_prob(v: _OutfitValues) -> PartText:
             ),
             MemoLine(
                 rf"P = \dfrac{{{t} \times {r} \times {s}}}{{{v.total}}} = "
-                rf"{_dfrac(v.only_prob)} {_exact_or_approx(v.only_prob)}",
+                rf"{_dfrac(v.only_prob)} {_exact_or_approx(v.only_prob, conv)}",
                 engine=1,
             ),
         ],
@@ -741,7 +783,9 @@ OUTFIT_PARTS = (
 
 
 @registers(three_event_venn)
-def template_three_event_venn(params: dict, detail: str = "full") -> ProblemCard:
+def template_three_event_venn(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 three-event Venn question: one survey's
     clues, n(A) by independence, then the whole diagram (see
     ``content/problems/three_event_venn.py``). The blank diagram is drawn in the
@@ -846,7 +890,9 @@ VENN3_PARTS = (
 
 
 @registers(line_gap_arrangement)
-def template_line_gap_arrangement(params: dict, detail: str = "full") -> ProblemCard:
+def template_line_gap_arrangement(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P1 line-gap question: n people arranged
     at random in a line, then the chance of exactly k between a named pair (see
     ``content/problems/line_gap_arrangement.py``)."""
@@ -947,7 +993,7 @@ _COUNT_WORDS = (
 
 @registers(line_order_gap_arrangement)
 def template_line_order_gap_arrangement(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for 2025 November P1 11.3: n competitors finish
     with no ties; a named pair adjacent in a set order, then m or more between
@@ -1055,7 +1101,9 @@ LINE_ORDER_GAP_ARRANGEMENT_PARTS = (
 
 
 @registers(conditional_tree)
-def template_conditional_tree(params: dict, detail: str = "full") -> ProblemCard:
+def template_conditional_tree(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P1 10.2: three percentages for a
     two-stage experiment, the tree, then one outcome's chance (see
     ``content/problems/conditional_tree.py``)."""
@@ -1070,7 +1118,7 @@ def template_conditional_tree(params: dict, detail: str = "full") -> ProblemCard
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            CONDITIONAL_TREE_PARTS,
+            bind_conv(CONDITIONAL_TREE_PARTS, conv),
             conditional_tree,
             {**p, **tree_model(p).results()},
             detail,
@@ -1078,32 +1126,44 @@ def template_conditional_tree(params: dict, detail: str = "full") -> ProblemCard
     )
 
 
-def _dec(r) -> str:
-    """An exact probability of hundredths (or their products) as a decimal for
-    LaTeX: ``63/100`` → ``0{,}63``, ``1263/2000`` → ``0{,}6315``."""
+def _tree_dec(r, mark: str) -> str:
+    """An exact probability of hundredths (or their products) as a decimal with
+    decimal mark ``mark``: ``63/100`` → ``0{,}63``, ``1263/2000`` → ``0{,}6315``
+    (NSC, in LaTeX)."""
     r = sympy.Rational(r)
     scaled = r * 10**4
     if scaled.q != 1:
         raise NotADecimalError(f"{r} is not a whole number of ten-thousandths")
     whole, frac = divmod(int(scaled), 10**4)
     digits = f"{frac:04d}".rstrip("0")
-    return f"{whole}{{,}}{digits}" if digits else str(whole)
+    return f"{whole}{mark}{digits}" if digits else str(whole)
 
 
 class NotADecimalError(ValueError):
     """A tree's probability that does not end within four decimal places."""
 
 
-def _tree_figure(p: dict) -> str:
+_TREE_BRANCHES = ("p", "p_not", "q1", "q1_not", "q2", "q2_not")
+
+
+def _tree_figure(p: dict, conv: Conventions) -> str:
     """The tree on its side: the first fork, then a fork after each branch, each
     branch with its probability and each end with its outcome."""
-    a, a_not, b, b_not = CONDITIONAL_TREE_CONTEXTS[p["context"]]["labels"]
+    labels = CONDITIONAL_TREE_CONTEXTS[p["context"]]["labels"]
+    return _tree_svg(labels, {k: _plain(p[k], conv) for k in _TREE_BRANCHES})
+
+
+def _tree_svg(labels: tuple[str, str, str, str], probs: dict[str, str]) -> str:
+    """A two-stage tree on its side. ``labels`` name the first event, its
+    complement, the second event and its complement; ``probs`` gives each branch's
+    printed text by its key in ``_TREE_BRANCHES``."""
+    a, a_not, b, b_not = labels
     pts = [Point("O", 0, 0, dot=False, label="")]
     segs = []
-    first = (("F1", 60, a, p["p"]), ("F0", -60, a_not, p["p_not"]))
+    first = (("F1", 60, a, probs["p"]), ("F0", -60, a_not, probs["p_not"]))
     seconds = {
-        "F1": ((30, b, p["q1"]), (-30, b_not, p["q1_not"])),
-        "F0": ((30, b, p["q2"]), (-30, b_not, p["q2_not"])),
+        "F1": ((30, b, probs["q1"]), (-30, b_not, probs["q1_not"])),
+        "F0": ((30, b, probs["q2"]), (-30, b_not, probs["q2_not"])),
     }
     for name, y, label, prob in first:
         up = 1.0 if y > 0 else -1.0
@@ -1124,7 +1184,7 @@ def _tree_figure(p: dict) -> str:
                 60,
                 y / 2,
                 dot=False,
-                label=_plain(prob),
+                label=prob,
                 label_dir=(-0.4, up),
             ),
         ]
@@ -1148,7 +1208,7 @@ def _tree_figure(p: dict) -> str:
                     185,
                     y + dy / 2,
                     dot=False,
-                    label=_plain(q),
+                    label=q,
                     label_dir=(-0.3, 1.0 if dy > 0 else -1.0),
                 ),
             ]
@@ -1167,43 +1227,54 @@ def _half_width(label: str) -> float:
     return 3.6 * len(label)
 
 
-def _plain(r) -> str:
-    """``_dec`` for an SVG label: a plain decimal comma."""
-    return _dec(r).replace("{,}", ",")
+def _plain(r, conv: Conventions) -> str:
+    """``_tree_dec`` for an SVG label: the prose decimal mark."""
+    return _tree_dec(r, conv.decimal_text)
 
 
-def _conditional_tree_tree(p: dict) -> PartText:
+def _tree_decs(p: dict, conv: Conventions) -> dict[str, str]:
+    """Every tree probability the memo prints, as a LaTeX decimal in ``p``'s
+    conventions."""
+    mark = conv.decimal_tex
+    keys = ("p", "p_not", "q1", "q1_not", "q2", "q2_not")
+    keys += ("via_first", "via_other", "answer")
+    return {k: _tree_dec(p[k], mark) for k in keys}
+
+
+def _conditional_tree_tree(p: dict, *, conv: Conventions) -> PartText:
+    d = _tree_decs(p, conv)
     a, a_not, b, b_not = CONDITIONAL_TREE_CONTEXTS[p["context"]]["labels"]
     return PartText(
         "Draw a tree diagram to show this information, with the probability on "
         "every branch.",
         [
             MemoLine(
-                rf"\text{{first fork: {a} }} {_dec(p['p'])},\ \text{{{a_not} }} "
-                rf"1 - {_dec(p['p'])} = {_dec(p['p_not'])}",
+                rf"\text{{first fork: {a} }} {d['p']},\ \text{{{a_not} }} "
+                rf"1 - {d['p']} = {d['p_not']}",
                 engine=1,
             ),
             MemoLine(
-                rf"\text{{after {a}: {b} }} {_dec(p['q1'])},\ \text{{{b_not} }} "
-                rf"1 - {_dec(p['q1'])} = {_dec(p['q1_not'])}",
+                rf"\text{{after {a}: {b} }} {d['q1']},\ \text{{{b_not} }} "
+                rf"1 - {d['q1']} = {d['q1_not']}",
                 engine=1,
             ),
             MemoLine(
-                rf"\text{{after {a_not}: {b} }} {_dec(p['q2'])},\ \text{{{b_not} }} "
-                rf"1 - {_dec(p['q2'])} = {_dec(p['q2_not'])}",
+                rf"\text{{after {a_not}: {b} }} {d['q2']},\ \text{{{b_not} }} "
+                rf"1 - {d['q2']} = {d['q2_not']}",
                 engine=1,
             ),
         ],
-        memo_svg=_tree_figure(p),
+        memo_svg=_tree_figure(p, conv),
     )
 
 
-def _conditional_tree_total(p: dict) -> PartText:
+def _conditional_tree_total(p: dict, *, conv: Conventions) -> PartText:
+    d = _tree_decs(p, conv)
     c = CONDITIONAL_TREE_CONTEXTS[p["context"]]
     a, a_not, b, b_not = c["labels"]
     yes = p["ask"] == "yes"
     out = b if yes else b_not
-    q1, q2 = (p["q1"], p["q2"]) if yes else (p["q1_not"], p["q2_not"])
+    d1, d2 = (d["q1"], d["q2"]) if yes else (d["q1_not"], d["q2_not"])
     return PartText(
         f"Calculate the probability that {c['second'] if yes else c['second_not']}.",
         [
@@ -1212,13 +1283,12 @@ def _conditional_tree_total(p: dict) -> PartText:
             # a path product each, by hand
             MemoLine.of(
                 "= ",
-                Ticked(rf"{_dec(p['p'])} \times {_dec(q1)}", hand=1),
+                Ticked(rf"{d['p']} \times {d1}", hand=1),
                 " + ",
-                Ticked(rf"{_dec(p['p_not'])} \times {_dec(q2)}", hand=1),
+                Ticked(rf"{d['p_not']} \times {d2}", hand=1),
             ),
             MemoLine(
-                rf"= {_dec(p['via_first'])} + {_dec(p['via_other'])} "
-                rf"= {_dec(p['answer'])}",
+                rf"= {d['via_first']} + {d['via_other']} = {d['answer']}",
                 engine=1,
             ),
         ],
@@ -1253,7 +1323,7 @@ def _vt_members(k: int, what: str) -> str:
 
 @registers(venn_totals_independence)
 def template_venn_totals_independence(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for a three-set Venn built from each set's total
     (see ``content/problems/venn_totals_independence.py``): the diagram, the chance
@@ -1409,7 +1479,9 @@ def _cc_rule(p: dict) -> str:
 
 
 @registers(code_slot_counting)
-def template_code_slot_counting(params: dict, detail: str = "full") -> ProblemCard:
+def template_code_slot_counting(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for codes counted slot by slot (see
     ``content/problems/code_slot_counting.py``): free, restricted, then one rule
     dropped and the percentage rise."""
@@ -1421,11 +1493,13 @@ def template_code_slot_counting(params: dict, detail: str = "full") -> ProblemCa
         ),
         display_math="",
         worked_steps=[],
-        subparts=compose_parts(CODE_SLOT_PARTS, code_slot_counting, params, detail),
+        subparts=compose_parts(
+            bind_conv(CODE_SLOT_PARTS, conv), code_slot_counting, params, detail
+        ),
     )
 
 
-def _cc_free(p: dict) -> PartText:
+def _cc_free(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "How many codes are possible if letters and digits may be repeated?",
         [
@@ -1447,7 +1521,7 @@ def _cc_rules(p: dict) -> list[str]:
     ]
 
 
-def _cc_restricted(p: dict) -> PartText:
+def _cc_restricted(p: dict, *, conv: Conventions) -> PartText:
     rules = "".join(f"<li>{r}</li>" for r in _cc_rules(p))
     n_b, n_s = len(p["barred"]), len(p["starts"])
     return PartText(
@@ -1499,8 +1573,8 @@ def _cc_changed(p: dict) -> list[str]:
     ]
 
 
-def _cc_relaxed(p: dict) -> PartText:
-    pct = _dp2tex(_half_up(p["pct"]))
+def _cc_relaxed(p: dict, *, conv: Conventions) -> PartText:
+    pct = conv.dp2tex(_half_up(p["pct"]))
     return PartText(
         f"The company {_cc_dropped(p)}; the other rules of the previous question "
         "still hold. Calculate the percentage increase in the number of codes, "
@@ -1547,7 +1621,7 @@ def _tw_table(p: dict) -> str:
 
 @registers(two_way_independent_cell)
 def template_two_way_independent_cell(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for a two-way table with independent events:
     a missing total shown, then a probability (see
@@ -1558,12 +1632,15 @@ def template_two_way_independent_cell(
         display_math=_tw_table(p),
         worked_steps=[],
         subparts=compose_parts(
-            TWO_WAY_INDEPENDENT_CELL_PARTS, two_way_independent_cell, p, detail
+            bind_conv(TWO_WAY_INDEPENDENT_CELL_PARTS, conv),
+            two_way_independent_cell,
+            p,
+            detail,
         ),
     )
 
 
-def _tw_show(p: dict) -> PartText:
+def _tw_show(p: dict, *, conv: Conventions) -> PartText:
     ctx = TW_CONTEXTS[p["context"]]
     row, col = ctx["rows"][1], ctx["cols"][0]
     n, f, m1 = p["total"], p["row2"], p["m1"]
@@ -1585,14 +1662,14 @@ def _tw_show(p: dict) -> PartText:
     )
 
 
-def _tw_joint(p: dict) -> PartText:
+def _tw_joint(p: dict, *, conv: Conventions) -> PartText:
     ctx = TW_CONTEXTS[p["context"]]
     n, b = p["total"], p["b"]
     answer = _tw_frac(p["p_answer"])
     if p["p_answer"].q != n:  # it simplifies: show the count over N first
         answer = rf"\dfrac{{{b}}}{{{n}}} = {answer}"
     exact = (p["p_answer"] * 100).q == 1
-    approx = ("= " if exact else r"\approx ") + _numtex(
+    approx = ("= " if exact else r"\approx ") + conv.num_tex(
         f"{_half_up(p['p_answer']):.2f}"
     )
     return PartText(
@@ -1610,4 +1687,162 @@ def _tw_joint(p: dict) -> PartText:
 TWO_WAY_INDEPENDENT_CELL_PARTS = (
     PartSpec("show", _tw_show, default_marks=3),
     PartSpec("joint", _tw_joint, default_marks=3),
+)
+
+
+@registers(venn_two_set_counts)
+def template_venn_two_set_counts(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Two sets from their totals (Cambridge 0580 2025 Specimen P4 11): the stem
+    prints n(ℰ), the count outside both, n(A) and n(B), and the diagram with the
+    outside count in; (a) the overlap, (b) one set only."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            rf"$n(\mathscr{{E}}) = {p['n_total']}$, "
+            rf"$n\left((A \cup B)'\right) = {p['none']}$, "
+            rf"$n(A) = {p['n_a']}$ and $n(B) = {p['n_b']}$. "
+            "The Venn diagram shows the count outside both sets."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=venn2({"none": p["none"]}),
+        subparts=compose_parts(
+            bind_conv(VENN_TWO_SET_COUNTS_PARTS, conv),
+            venn_two_set_counts,
+            params,
+            detail,
+        ),
+    )
+
+
+def _venn_two_set_counts_intersection(p: dict, *, conv: Conventions) -> PartText:
+    filled = {
+        "a_only": p["a_only"],
+        "b_only": p["b_only"],
+        "ab": p["both"],
+        "none": p["none"],
+    }
+    return PartText(
+        r"Find $n(A \cap B)$.",
+        [
+            rf"n(A \cup B) = {p['n_total']} - {p['none']} = {p['union']}",
+            rf"n(A \cap B) = {p['n_a']} + {p['n_b']} - {p['union']} = {p['both']}"
+            r" \quad \text{(the overlap is counted in both totals)}",
+        ],
+        memo_svg=venn2(filled),
+    )
+
+
+def _venn_two_set_counts_only(p: dict, *, conv: Conventions) -> PartText:
+    if p["only"] == "b":
+        asked, total = r"A' \cap B", p["n_b"]
+    else:
+        asked, total = r"A \cap B'", p["n_a"]
+    return PartText(
+        f"Find $n({asked})$.",
+        [rf"n({asked}) = {total} - {p['both']} = {p['answer_only']}"],
+    )
+
+
+VENN_TWO_SET_COUNTS_PARTS = (
+    PartSpec("intersection", _venn_two_set_counts_intersection, default_marks=2),
+    PartSpec("only", _venn_two_set_counts_only, default_marks=1),
+)
+
+
+@registers(fraction_tree_complete)
+def template_fraction_tree_complete(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 specimen P4 7: three
+    fractions for a two-stage day, and the tree with the first event's branch and
+    the second's after it filled in (see
+    ``content/problems/fraction_tree_complete.py``)."""
+    p = params
+    c = FRACTION_TREE_CONTEXTS[p["context"]]
+    return ProblemCard(
+        instruction=(
+            f"On any day, the probability that {c['first']} is ${_ft(p['p'])}$. "
+            f"{c['if_yes']}, the probability that {c['second']} is "
+            f"${_ft(p['q1'])}$. {c['if_no']}, the probability that {c['second']} "
+            f"is ${_ft(p['q2'])}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=_fraction_tree(p, given_only=True),
+        subparts=compose_parts(
+            bind_conv(FRACTION_TREE_COMPLETE_PARTS, conv),
+            fraction_tree_complete,
+            {**p, **fraction_tree_model(p).results()},
+            detail,
+        ),
+    )
+
+
+def _ft(r) -> str:
+    """A probability as a small LaTeX fraction (no $ delimiters)."""
+    r = sympy.Rational(r)
+    return str(r.p) if r.q == 1 else rf"\tfrac{{{r.p}}}{{{r.q}}}"
+
+
+_TREE_BLANK = "______"
+
+
+def _fraction_tree(p: dict, *, given_only: bool = False) -> str:
+    """The tree with every branch's fraction, or (``given_only``) only the first
+    event's branch and the second's after it, the other four left blank to fill."""
+    shown = ("p", "q1") if given_only else _TREE_BRANCHES
+    probs = {
+        k: (f"{p[k].p}/{p[k].q}" if k in shown else _TREE_BLANK) for k in _TREE_BRANCHES
+    }
+    return _tree_svg(FRACTION_TREE_CONTEXTS[p["context"]]["labels"], probs)
+
+
+def _fraction_tree_complete_expected(p: dict, *, conv: Conventions) -> PartText:
+    c = FRACTION_TREE_CONTEXTS[p["context"]]
+    return PartText(
+        f"In a period of {p['n']} days, on how many days would you expect "
+        f"{c['expect']}?",
+        [rf"{p['n']} \times {_ft(p['p'])} = {p['expected']}"],
+    )
+
+
+def _fraction_tree_complete_tree(p: dict, *, conv: Conventions) -> PartText:
+    a, a_not, b, b_not = FRACTION_TREE_CONTEXTS[p["context"]]["labels"]
+    f = {k: _ft(p[k]) for k in _TREE_BRANCHES}
+    return PartText(
+        "Complete the tree diagram.",
+        [
+            rf"\text{{{a_not}: }} 1 - {f['p']} = {f['p_not']}",
+            rf"\text{{after {a}, {b_not}: }} 1 - {f['q1']} = {f['q1_not']}",
+            rf"\text{{after {a_not}, {b}: }} {f['q2']}"
+            r"\quad\text{(given)}",
+            rf"\text{{after {a_not}, {b_not}: }} 1 - {f['q2']} = {f['q2_not']}",
+            r"\text{M1 for two or three of the four right}",
+        ],
+        memo_svg=_fraction_tree(p),
+    )
+
+
+def _fraction_tree_complete_total(p: dict, *, conv: Conventions) -> PartText:
+    c = FRACTION_TREE_CONTEXTS[p["context"]]
+    a, a_not, b, _ = c["labels"]
+    f = {k: _ft(p[k]) for k in (*_TREE_BRANCHES, "via_first", "via_other", "answer")}
+    return PartText(
+        f"Find the probability that, on any day, {c['second']}.",
+        [
+            rf"P(\text{{{b}}}) = P(\text{{{a}, {b}}}) + P(\text{{{a_not}, {b}}})",
+            rf"= {f['p']} \times {f['q1']} + {f['p_not']} \times {f['q2']}"
+            r"\quad\text{(M1 for one product)}",
+            rf"= {f['via_first']} + {f['via_other']} = {f['answer']}",
+        ],
+    )
+
+
+FRACTION_TREE_COMPLETE_PARTS = (
+    PartSpec("expected", _fraction_tree_complete_expected, default_marks=1),
+    PartSpec("tree", _fraction_tree_complete_tree, default_marks=2),
+    PartSpec("total", _fraction_tree_complete_total, default_marks=3),
 )

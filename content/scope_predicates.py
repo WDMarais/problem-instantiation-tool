@@ -22,6 +22,7 @@ from fractions import Fraction
 
 import sympy
 
+from content.problems.algebraic_fraction_simplify import algebraic_fraction_simplify
 from content.problems.ap_trig_general_solution import ap_trig_general_solution
 
 # Generators under trust gate. Imported here so the sweep test has a registry to drive.
@@ -98,8 +99,13 @@ from content.problems.exponential_equation_two_unknowns import (
 )
 from content.problems.exponential_inverse import exponential_inverse
 from content.problems.exponential_point_image import exponential_point_image
+from content.problems.factorise_by_grouping import factorise_by_grouping
 from content.problems.factorised_roots import factorised_roots
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.fraction_equation_cross_multiply import (
+    fraction_equation_cross_multiply,
+)
+from content.problems.fraction_tree_complete import fraction_tree_complete
 from content.problems.geo_series_in_t import geo_series_in_t
 from content.problems.geo_sigma_upper_limit import geo_sigma_upper_limit
 from content.problems.geometric_sequence import (
@@ -120,6 +126,7 @@ from content.problems.hyperbola_and_line import hyperbola_and_line
 from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_meetings
 from content.problems.hyperbola_properties import hyperbola_properties
+from content.problems.integers_in_double_inequality import integers_in_double_inequality
 from content.problems.isosceles_cyclic_two_tangents import (
     NUMBERED as ISOSCELES_TANGENTS_NUMBERED,
 )
@@ -138,11 +145,13 @@ from content.problems.linear_equations import (
     linear_rational,
     simultaneous_2x2,
 )
+from content.problems.linear_function_range import linear_function_range
 from content.problems.linked_series_first_term import linked_series_first_term
 from content.problems.loan_deferred_final_payment import loan_deferred_final_payment
 from content.problems.loan_extra_payment import loan_extra_payment
 from content.problems.log_inverse_shifted_range import log_inverse_shifted_range
 from content.problems.monic_factorise import problem as monic_factorise
+from content.problems.monomial_quotient_indices import monomial_quotient_indices
 from content.problems.monthly_growth_rate import monthly_growth_rate
 from content.problems.motion_calculus import motion_calculus
 from content.problems.nested_radical_equation import nested_radical_equation
@@ -194,6 +203,10 @@ from content.problems.regression_spread import regression_spread
 from content.problems.regression_target import regression_target
 from content.problems.rform_skills import rform_solve
 from content.problems.right_triangle_circumcentre import right_triangle_circumcentre
+from content.problems.root_formula_substitute_rearrange import (
+    root_formula_substitute_rearrange,
+)
+from content.problems.segment_length_perpendicular import segment_length_perpendicular
 from content.problems.semicircle_perp_chord import semicircle_perp_chord
 from content.problems.series import find_n_from_sum as arith_series_find_n
 from content.problems.shrinking_circles import shrinking_circles
@@ -201,6 +214,7 @@ from content.problems.sine_rule_proof import sine_rule_proof
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
 from content.problems.slow_clock_series import slow_clock_series
 from content.problems.speed_distance import speed_distance
+from content.problems.speed_time_decelerate import speed_time_decelerate
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
 from content.problems.tan_given_in_k import DENOMINATORS as _TGK_DENOMINATORS
@@ -215,6 +229,7 @@ from content.problems.trig_graph_properties import trig_graph_solve
 from content.problems.trig_half_angle_show import trig_half_angle_show
 from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
+from content.problems.venn_two_set_counts import venn_two_set_counts
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -6325,4 +6340,280 @@ def cyclic_quad_perpendicular_chord_in_scope(instance: ProblemInstance) -> list[
         length = math.dist(pt[seg[0]], pt[seg[1]])
         if length < least - 1e-9:
             reasons.append(f"{seg} is {length:.3f} radii, under {least} for the labels")
+    return reasons
+
+
+@in_scope_of(integers_in_double_inequality)
+def integers_in_double_inequality_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: lo < n <= hi or lo <= n < hi, integer bounds. The tutee lists the
+    integers between them. In scope when one end is strict and the other inclusive
+    (the source's configuration), the least integer is in [-6, 2] and there are 3 to
+    7 of them — checked independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    lo, hi = p["lo"], p["hi"]
+    if not (isinstance(lo, int) and isinstance(hi, int)):
+        reasons.append(f"bounds {lo!r}, {hi!r} are not integers")
+        return reasons
+    if p["lo_strict"] == p["hi_strict"]:
+        reasons.append("both ends have the same sign; the source mixes < and ≤")
+    first = lo + 1 if p["lo_strict"] else lo
+    last = hi - 1 if p["hi_strict"] else hi
+    if not -6 <= first <= 2:
+        reasons.append(f"least integer {first} outside [-6, 2]")
+    if not 3 <= last - first + 1 <= 7:
+        reasons.append(f"{last - first + 1} integers listed, not 3 to 7")
+    return reasons
+
+
+@in_scope_of(monomial_quotient_indices)
+def monomial_quotient_indices_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: (x^a y^b) ÷ (x^c y^d) in two different letters. The tutee
+    simplifies it. In scope when the indices are integers, a and b are 2 to 9, one of
+    c and d is -1 to -5 and the other is 1 to one less than the index above it (the
+    source's configuration) — checked independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    first, second = p["letters"]
+    if first == second:
+        reasons.append(f"both letters are {first!r}")
+    indices = [*p["top"], *p["below"]]
+    if not all(isinstance(i, int) for i in indices):
+        reasons.append(f"indices {indices!r} are not all integers")
+        return reasons
+    for i in p["top"]:
+        if not 2 <= i <= 9:
+            reasons.append(f"index {i} on top outside [2, 9]")
+    negatives = [i for i in p["below"] if i < 0]
+    if len(negatives) != 1:
+        reasons.append(f"{len(negatives)} negative indices below, not 1")
+    elif not -5 <= negatives[0] <= -1:
+        reasons.append(f"negative index {negatives[0]} outside [-5, -1]")
+    for a, c in zip(p["top"], p["below"], strict=True):
+        if c >= 0 and not 1 <= c < a:
+            reasons.append(f"index {c} below is not 1 to one less than {a} above")
+    return reasons
+
+
+@in_scope_of(factorise_by_grouping)
+def factorise_by_grouping_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: px + pq + sxy + sqy. The tutee factorises it completely. In scope
+    when p is 2 to 6, s and q are nonzero and at most 6 in size, and p and s share
+    no factor (else the whole expression has one, and (x + q)(p + sy) is not
+    complete) — checked independently of the generator."""
+    p, q, s = (instance.params[k] for k in ("p", "q", "s"))
+    reasons: list[str] = []
+    if not all(isinstance(v, int) for v in (p, q, s)):
+        reasons.append(f"p, q, s = {p!r}, {q!r}, {s!r} are not all integers")
+        return reasons
+    if not 2 <= p <= 6:
+        reasons.append(f"p = {p} outside [2, 6]")
+    for name, v in (("q", q), ("s", s)):
+        if not 1 <= abs(v) <= 6:
+            reasons.append(f"{name} = {v} not ±1 to ±6")
+    common = [d for d in range(2, 7) if p % d == 0 and s % d == 0]
+    if common:
+        reasons.append(f"p = {p} and s = {s} share the factor {common[0]}")
+    return reasons
+
+
+@in_scope_of(algebraic_fraction_simplify)
+def algebraic_fraction_simplify_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: (ap² + acp)/(bp² − br²). The tutee factorises top and bottom and
+    cancels. In scope when a is 2 to 9 and b is 2 to 6 (a number to take out on
+    each side, as in the source), r is 1 to 9 and c is r or −r, so one bracket
+    cancels — checked independently of the generator."""
+    a, b, r, c = (instance.params[k] for k in ("a", "b", "r", "c"))
+    reasons: list[str] = []
+    if not all(isinstance(v, int) for v in (a, b, r, c)):
+        reasons.append(f"a, b, r, c = {a!r}, {b!r}, {r!r}, {c!r} are not all integers")
+        return reasons
+    if not 2 <= a <= 9:
+        reasons.append(f"a = {a} outside [2, 9]")
+    if not 2 <= b <= 6:
+        reasons.append(f"b = {b} outside [2, 6]")
+    if not 1 <= r <= 9:
+        reasons.append(f"r = {r} outside [1, 9]")
+    if abs(c) != r:
+        reasons.append(f"c = {c} is not ±r, so no bracket cancels")
+    return reasons
+
+
+@in_scope_of(fraction_equation_cross_multiply)
+def fraction_equation_cross_multiply_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a y/(b y + c) = p/q. The tutee clears both denominators and solves
+    the linear equation left. In scope when a and b are 2 to 9, c is a nonzero
+    integer from −9 to 9, p/q is a proper fraction in lowest terms with q from 2 to
+    9, and the letter does not cancel (qa ≠ pb), so there is one solution —
+    checked independently of the generator."""
+    a, b, c, p, q = (instance.params[k] for k in ("a", "b", "c", "p", "q"))
+    reasons: list[str] = []
+    if not all(isinstance(v, int) for v in (a, b, c, p, q)):
+        reasons.append(
+            f"a, b, c, p, q = {a!r}, {b!r}, {c!r}, {p!r}, {q!r} not integers"
+        )
+        return reasons
+    if not 2 <= a <= 9:
+        reasons.append(f"a = {a} outside [2, 9]")
+    if not 2 <= b <= 9:
+        reasons.append(f"b = {b} outside [2, 9]")
+    if c == 0 or abs(c) > 9:
+        reasons.append(f"c = {c} is not a nonzero integer in [-9, 9]")
+    if not (2 <= q <= 9 and 1 <= p < q):
+        reasons.append(f"p/q = {p}/{q} is not proper with q in [2, 9]")
+    elif math.gcd(p, q) != 1:
+        reasons.append(f"p/q = {p}/{q} is not in lowest terms")
+    if q * a == p * b:
+        reasons.append(f"q·a = p·b = {q * a}: the letter cancels, no solution")
+    return reasons
+
+
+@in_scope_of(root_formula_substitute_rearrange)
+def root_formula_substitute_rearrange_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: y = √(k u² x), with values for u and x. The tutee substitutes for
+    y, then makes x the subject. In scope when the three letters are distinct, k is
+    1 to 5, u's value is 2 to 12, and x's value is 2 to 400 with k·x a perfect
+    square, so y comes out whole — checked independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    if len({p["y"], p["u"], p["x"]}) != 3:
+        reasons.append(f"letters {p['y']}, {p['u']}, {p['x']} are not distinct")
+    k, uv, xv = p["k"], p["u_val"], p["x_val"]
+    if not all(isinstance(v, int) for v in (k, uv, xv)):
+        reasons.append(f"k, u, x = {k!r}, {uv!r}, {xv!r} are not all integers")
+        return reasons
+    if not 1 <= k <= 5:
+        reasons.append(f"k = {k} outside [1, 5]")
+    if not 2 <= uv <= 12:
+        reasons.append(f"u = {uv} outside [2, 12]")
+    if not 2 <= xv <= 400:
+        reasons.append(f"x = {xv} outside [2, 400]")
+    elif k > 0 and sympy.sqrt(k * xv).is_Integer is not True:
+        reasons.append(f"k·x = {k * xv} is not a perfect square: y is a surd")
+    return reasons
+
+
+@in_scope_of(venn_two_set_counts)
+def venn_two_set_counts_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: n(ℰ), the count outside A and B, n(A) and n(B). The tutee finds
+    the overlap, then one set only. In scope when the printed counts are whole and
+    fit one diagram: the overlap they imply, n(A) + n(B) − (n(ℰ) − outside), is
+    neither negative nor more than either total, and the regions are in the draw's
+    ranges (each only region 0 to 12, the overlap 0 to 10, the outside 0 to 9) —
+    checked independently of the generator."""
+    p = instance.params
+    n, out, na, nb = p["n_total"], p["none"], p["n_a"], p["n_b"]
+    reasons: list[str] = []
+    if not all(isinstance(v, int) for v in (n, out, na, nb)):
+        reasons.append(f"counts {n!r}, {out!r}, {na!r}, {nb!r} are not all integers")
+        return reasons
+    both = na + nb - (n - out)
+    if not 0 <= both <= min(na, nb):
+        reasons.append(f"the overlap {both} does not fit n(A) = {na}, n(B) = {nb}")
+        return reasons
+    for name, v, top in (
+        ("A only", na - both, 12),
+        ("B only", nb - both, 12),
+        ("the overlap", both, 10),
+        ("outside", out, 9),
+    ):
+        if not 0 <= v <= top:
+            reasons.append(f"{name} = {v} outside [0, {top}]")
+    if p["only"] not in ("a", "b"):
+        reasons.append(f"only = {p['only']!r} names neither set")
+    return reasons
+
+
+@in_scope_of(fraction_tree_complete)
+def fraction_tree_complete_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a period of n days and three fractions — a first event, and a
+    second event after it happens and after it does not. The tutee finds the
+    expected count, completes the tree and adds the two paths to the second event.
+    In scope when each fraction is strictly between 0 and 1 with a denominator of
+    at most 10 (each branch can happen), and n is a whole 10 to 120 days with
+    n times the first chance whole (a count of days) — checked independently of
+    the generator."""
+    g = instance.params
+    reasons = []
+    for key in ("p", "q1", "q2"):
+        v = sympy.nsimplify(g.get(key))
+        if not (v.is_Rational and 0 < v < 1 and v.q <= 10):
+            reasons.append(f"{key} = {v!r} is not a fraction in (0, 1) over 2..10")
+    n = g.get("n")
+    if not (isinstance(n, int) and 10 <= n <= 120):
+        reasons.append(f"n = {n!r} is not a whole 10..120 days")
+    elif not reasons and (n * sympy.nsimplify(g["p"])).q != 1:
+        reasons.append(f"{n} × p = {n * g['p']} is not a whole count of days")
+    return reasons
+
+
+@in_scope_of(segment_length_perpendicular)
+def segment_length_perpendicular_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: points A, B and P. The tutee finds AB's length and the line
+    perpendicular to AB through P. In scope when every coordinate is an integer
+    from −10 to 10 and AB is neither vertical nor horizontal (so AB and its
+    perpendicular both have a gradient) — checked independently of the
+    generator."""
+    g = instance.params
+    reasons = []
+    for key in ("A", "B", "P"):
+        pt = g.get(key)
+        ok = isinstance(pt, (tuple, list)) and len(pt) == 2
+        if not (ok and all(isinstance(v, int) and -10 <= v <= 10 for v in pt)):
+            reasons.append(f"{key} = {pt!r} is not an integer point in −10..10")
+    if not reasons:
+        (ax, ay), (bx, by) = g["A"], g["B"]
+        if ax == bx:
+            reasons.append("AB is vertical: it has no gradient")
+        if ay == by:
+            reasons.append("AB is horizontal: its perpendicular has no gradient")
+    return reasons
+
+
+@in_scope_of(linear_function_range)
+def linear_function_range_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: f(x) = ax + b and a domain of three values. The tutee lists the
+    range. In scope when a is a nonzero integer in [-9, 9] (a constant f is not the
+    source's linear function), b an integer in [-10, 10] and the domain three
+    distinct integers in [-5, 5] — checked independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    a, b, domain = p["a"], p["b"], p["domain"]
+    if not (isinstance(a, int) and isinstance(b, int)):
+        reasons.append(f"a = {a!r}, b = {b!r} are not integers")
+        return reasons
+    if a == 0:
+        reasons.append("a is 0, so f is constant")
+    elif not -9 <= a <= 9:
+        reasons.append(f"a = {a} outside [-9, 9]")
+    if not -10 <= b <= 10:
+        reasons.append(f"b = {b} outside [-10, 10]")
+    if len(domain) != 3 or len(set(domain)) != 3:
+        reasons.append(f"domain {domain!r} is not three distinct values")
+    if not all(isinstance(x, int) and -5 <= x <= 5 for x in domain):
+        reasons.append(f"domain {domain!r} has a value outside the integers -5..5")
+    return reasons
+
+
+@in_scope_of(speed_time_decelerate)
+def speed_time_decelerate_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a speed-time graph, v m/s from 0 to t1 s, then a straight line
+    to rest at t2 s. The tutee finds the deceleration and the distance. In scope
+    when v is an integer 4 to 20, t1 5 to 20, t2 - t1 2 to 8, and v(t2 - t1) is
+    even so the distance is whole (the source's kind of number) — checked
+    independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    v, t1, t2 = p["v"], p["t1"], p["t2"]
+    if not all(isinstance(n, int) for n in (v, t1, t2)):
+        reasons.append(f"v, t1, t2 = {v!r}, {t1!r}, {t2!r} are not integers")
+        return reasons
+    if not 4 <= v <= 20:
+        reasons.append(f"speed {v} outside 4 to 20")
+    if not 5 <= t1 <= 20:
+        reasons.append(f"constant speed for {t1} s, not 5 to 20")
+    if not 2 <= t2 - t1 <= 8:
+        reasons.append(f"slowing for {t2 - t1} s, not 2 to 8")
+    elif v * (t2 - t1) % 2:
+        reasons.append("the triangle's area is a half: the distance is not whole")
     return reasons

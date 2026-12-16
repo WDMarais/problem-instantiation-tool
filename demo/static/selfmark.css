@@ -47,6 +47,26 @@
   font-size: 9pt;
 }
 
+/* a long paper's chips, folded under one line */
+.sm-fold { margin-bottom: 2mm; }
+.sm-fold > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  cursor: pointer;
+  padding: 2px 0;
+}
+.sm-fold > summary::before { content: "▸"; color: var(--ui-faint, #64748b); }
+.sm-fold[open] > summary::before { content: "▾"; }
+.sm-fold > summary::-webkit-details-marker { display: none; }
+.sm-fold > summary { list-style: none; }
+.sm-fold-name { font-weight: 600; }
+.sm-fold[open] > summary { margin-bottom: 2mm; }
+@media (pointer: coarse) {
+  .sm-fold > summary { min-height: 44px; align-items: center; }
+}
+
 /* the way back in: the parts below full marks, again with new numbers */
 .sm-redo {
   display: inline-block;

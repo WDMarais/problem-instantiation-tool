@@ -41,8 +41,14 @@ def either(one, other) -> sympy.Rational:
     return _exact(one) + _exact(other)
 
 
+def expected(n, p) -> sympy.Rational:
+    """Over n independent trials, an event of chance p is expected n·p times."""
+    return _exact(n) * _exact(p)
+
+
 OPS: dict[str, Op] = {
     "complement": lambda p: (complement(p),),
     "path": lambda first, second: (path(first, second),),
     "either": lambda one, other: (either(one, other),),
+    "expected": lambda n, p: (expected(n, p),),
 }

@@ -78,6 +78,16 @@ class Verdict:
 
 
 _REVIEWED: dict[str, Verdict] = {
+    "factorise_by_grouping": Verdict(
+        hollow=False,
+        reason=(
+            "false positive: the flagged step is the M1, the bracket the two pairs "
+            "share (x - 4), not the factorised whole. The four terms copied back "
+            "are not equal to that bracket, and the A1 is gated 'factorised', so "
+            "submitting the question to both steps scores 0/2."
+        ),
+        lever="none needed",
+    ),
     "derivative_surd_product": Verdict(
         hollow=False,
         reason=(

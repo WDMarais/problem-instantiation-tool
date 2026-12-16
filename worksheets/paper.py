@@ -43,6 +43,7 @@ from problem_instantiation_tool.engine import Engine, select_part_steps
 from problem_instantiation_tool.registry import InMemoryRegistry
 from render.euclid_theorems import svg_for as _theorem_svg
 from worksheets.cards import MemoLine, line_ticks
+from worksheets.conventions import for_curriculum
 from worksheets.generate import (
     PROBLEMS,
     REGISTRY,
@@ -55,6 +56,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
+from worksheets.slot_number import SlotNumber
 from worksheets.ticks import is_ticked, retick
 
 _DISCLAIMER = (
@@ -161,7 +163,7 @@ STAND_IN_KINDS = (
 def question_of(number: str) -> str:
     """The question a slot number belongs to: ``"1"`` of ``"1.1.1"``, and, in a
     Cambridge-style number, ``"5"`` of ``"5(a)"`` or ``"14(a)(i)"``."""
-    return re.split(r"[.(]", number, maxsplit=1)[0]
+    return SlotNumber.parse(number).question
 
 
 def _check_stand_in(number: str, kind: str | None) -> None:
@@ -196,7 +198,9 @@ class PaperSlot:
     never silently reconciled).
     """
 
-    number: str  # NSC dotted number, e.g. "1.1.1", "1.2", "1.3"
+    # the printed number: "1.1.1" (NSC), "6.2.2(a)", "14(a)(i)" (Cambridge); read
+    # its parts through SlotNumber (worksheets/slot_number.py), not by splitting
+    number: str
     marks: int  # the paper's part-mark — authoritative for what the page prints
     topic: str  # short human label (facts only, not the exam's wording)
     problem_id: str | None = (
@@ -219,6 +223,7 @@ class PaperSlot:
     hand_ticks: tuple[tuple[str, int], ...] = ()
 
     def __post_init__(self) -> None:
+        SlotNumber.parse(self.number)  # BadSlotNumber for a malformed one
         if (self.problem_id is None) == (self.static is None):
             raise ValueError(
                 f"slot {self.number}: set exactly one of problem_id / static"
@@ -332,11 +337,11 @@ def _picks(slot) -> list[PartPick]:
 def part_number(parent: str, suffix: str) -> str:
     """A sub-part's printed number: ``"4"`` + ``"1"`` → ``"4.1"``, and a lettered
     suffix joins as written, ``"6.2.2"`` + ``"(a)"`` → ``"6.2.2(a)"``."""
-    return f"{parent}{suffix}" if suffix.startswith("(") else f"{parent}.{suffix}"
+    return str(SlotNumber.parse(parent).child(suffix))
 
 
 def _is_part_of(number: str, parent: str) -> bool:
-    return number.startswith(parent + ".") or number.startswith(parent + "(")
+    return SlotNumber.parse(number).is_part_of(SlotNumber.parse(parent))
 
 
 def _pick_subparts(slot, subparts) -> list:
@@ -493,7 +498,10 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
     for slot in spec.slots:
         if slot.problem_id is not None:
             entry = PROBLEMS[slot.problem_id]
-            opts = {"display": slot.display} if slot.display is not None else None
+            # the paper's syllabus decides how the card prints its numbers
+            opts: dict = {"conv": for_curriculum(spec.curriculum)}
+            if slot.display is not None:
+                opts["display"] = slot.display
             card = _generate_cards(engine, entry, rng, 1, 1, template_kwargs=opts)[0]
             gen_marks = _problem_marks(entry.problem)
             if card.subparts:  # compound (shared stem) → expand into stem + sub-slots
@@ -621,6 +629,21 @@ body { font-family: Georgia, 'Times New Roman', serif; color: var(--ink);
 .qnav select { display: none; font: 11pt 'Segoe UI', system-ui, sans-serif;
                padding: 4px 8px; border: 1px solid var(--rule); border-radius: 4px;
                background: var(--sheet); color: var(--ink); }
+/* a long paper (more questions than fit one row of tabs): previous, the dropdown
+   and next, then Memo, at every width */
+.qnav.long.has-select a[data-target^="q"] { display: none; }
+.qnav.long { align-items: center; }
+.qnav.long.has-select select { display: block; order: -2; }
+/* beside the tab-sized buttons, the dropdown is tab-sized too (a phone keeps its
+   larger one) */
+@media screen and (min-width: 561px) {
+    .qnav.long select { font-size: 9.5pt; padding: 3px 6px; }
+}
+.qnav-step { order: -3; font: 9.5pt 'Segoe UI', system-ui, sans-serif;
+             padding: 3px 10px; border: 1px solid var(--rule); border-radius: 4px;
+             background: var(--sheet); color: var(--tab-ink); cursor: pointer; }
+.qnav-step.next { order: -1; }
+.qnav-step:disabled { opacity: .4; cursor: default; }
 body.tabbed .qsection { display: none; }
 body.tabbed .qsection.active { display: block; }
 /* a memo line's number, back to its question (the tabs script makes it a link) */
@@ -717,6 +740,8 @@ body.tabbed .qsection.active { display: block; }
     .memo-row:has(.memo-badge) { padding-right: 20mm; }
     .qnav.has-select a { display: none; }
     .qnav.has-select select { display: block; }
+    /* the bar stays one row: on a phone the dropdown alone switches questions */
+    .qnav-step { display: none; }
     /* left, clear of the site's corner button */
     .q-memo-toggle { margin-left: 0; }
 }
@@ -725,6 +750,7 @@ body.tabbed .qsection.active { display: block; }
    invisible margin. */
 @media screen and (pointer: coarse) {
     .qnav select { min-height: 44px; }
+    .qnav-step { min-height: 44px; min-width: 44px; }
     .qnav a { position: relative; display: inline-flex; align-items: center;
               min-height: 36px; }
     .qnav a::after { content: ""; position: absolute; inset: -5px -2px; }
@@ -846,6 +872,24 @@ _TABS_JS = """
   pick.addEventListener('change', function () { show(pick.value); });
   nav.appendChild(pick);
   nav.classList.add('has-select');
+  // a long paper steps through its questions either side of the dropdown
+  var steps = null;
+  if (nav.classList.contains('long')) {
+    steps = [['prev', '\u2039', 'Previous question', -1],
+             ['next', '\u203a', 'Next question', 1]].map(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qnav-step ' + d[0];
+      b.textContent = d[1];
+      b.setAttribute('aria-label', d[2]);
+      b.addEventListener('click', function () {
+        var i = secs.map(function (s) { return s.id; }).indexOf(current) + d[3];
+        if (i >= 0 && i < secs.length) show(secs[i].id);
+      });
+      nav.appendChild(b);
+      return b;
+    });
+  }
   var current = null;
   // Each question's own memo lines, shown under it on its tab when asked for. The
   // lines are moved there, not copied, so the question and the Memo tab share one
@@ -867,10 +911,7 @@ _TABS_JS = """
     var head = sec.id.slice(1);
     var rows = Array.prototype.filter.call(
       memoBox.querySelectorAll('.memo-row'),
-      function (r) {
-        var num = r.querySelector('.memo-num').textContent.trim();
-        return num.split('.')[0] === head;
-      }
+      function (r) { return r.dataset.q === head; }
     );
     if (!rows.length) return;
     // the question's total goes with its lines
@@ -917,7 +958,7 @@ _TABS_JS = """
   function memoRowOf(head) {
     var rows = document.querySelectorAll('#memo .memo-row[id]');
     for (var i = 0; i < rows.length; i++) {
-      if (rows[i].id.slice(1).split('.')[0] === head) return rows[i];
+      if (rows[i].dataset.q === head) return rows[i];
     }
     return null;
   }
@@ -934,6 +975,11 @@ _TABS_JS = """
     }
     current = id;
     pick.value = id;
+    if (steps) {
+      var pos = secs.map(function (s) { return s.id; }).indexOf(id);
+      steps[0].disabled = pos <= 0;
+      steps[1].disabled = pos >= secs.length - 1;
+    }
     secs.forEach(function (s) { s.classList.toggle('active', s.id === id); });
     links.forEach(function (a) {
       var on = a.getAttribute('data-target') === id;
@@ -958,7 +1004,7 @@ _TABS_JS = """
     document.querySelectorAll('#memo .memo-num'),
     function (num) {
       var part = num.textContent.trim();
-      var sec = document.getElementById('q' + part.split('.')[0]);
+      var sec = document.getElementById('q' + num.closest('.memo-row').dataset.q);
       if (!sec) return;
       var slot = Array.prototype.filter.call(
         sec.querySelectorAll('.slot-num'),
@@ -1008,7 +1054,10 @@ _TABS_JS = """
 
 
 def _slot_html(rs: RenderedSlot) -> str:
-    depth = rs.slot.number.count(".") + 1
+    # one more than the levels below the question, capped at 3, the deepest the CSS
+    # indents: NSC's 1.1.1 and its lettered 6.2.2(a) are 3, Cambridge's 14(a)(i) is
+    # 3 under its 14(a)'s 2
+    depth = min(len(SlotNumber.parse(rs.slot.number).levels) + 1, 3)
     eq = (
         f'<div class="slot-eq">$${_tex_html(rs.display_math)}$$</div>'
         if rs.display_math
@@ -1069,8 +1118,12 @@ def _memo_row_html(
     badges = "" if rs.generated else '<span class="memo-badge static">static</span>'
     # m4.3: where the Memo tab opens from question 4, and a link into the memo
     row_id = f' id="m{rs.slot.number}"' if anchor else ""
+    # the question the line belongs to, for the page's scripts: "5" of "5(a)", so
+    # nothing on the page splits a number by hand
+    question = question_of(rs.slot.number)
     return (
-        f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}>'
+        f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}'
+        f' data-q="{question}">'
         f'<span class="memo-num">{rs.slot.number}</span>'
         f'<div class="memo-steps">{steps}</div>'
         f'<span class="memo-meta">'
@@ -1278,6 +1331,11 @@ def _html_document(
     )
 
 
+# the most questions a paper shows as a row of tabs; NSC papers have 8 to 12, the
+# 0580 Paper 4 has 24
+QNAV_TABS_MAX = 12
+
+
 def render_paper_html(
     spec: PaperSpec,
     rendered: list[RenderedSlot],
@@ -1299,7 +1357,9 @@ def render_paper_html(
     ]
     if memo:
         nav_links.append('<a href="#memo" data-target="memo">Memo</a>')
-    nav = f'<nav class="qnav">{"".join(nav_links)}</nav>'
+    # past a row's worth of questions the tabs give way to a compact switcher
+    compact = " long" if len(sections) > QNAV_TABS_MAX else ""
+    nav = f'<nav class="qnav{compact}">{"".join(nav_links)}</nav>'
     memo_html = (
         _memo_section_html(
             rendered, seed=seed, page_breaks=spec.memo_page_breaks, anchors=True
@@ -4679,18 +4739,13 @@ _C0580_P4 = PaperSpec(
     disclaimer=_C0580_DISCLAIMER,
     curriculum="cambridge",
     slots=(
+        # 1 — integers_in_double_inequality, built for it (2026-12-14): one strict
+        # end and one inclusive, the list graded whole for both marks.
         PaperSlot(
             "1",
             2,
             "integers satisfying a double inequality",
-            static=StaticContent(
-                instruction="List the integers $n$ that satisfy the inequality.",
-                display_math=r"-3 < n \leqslant 2",
-                memo_steps=(
-                    r"-3 \text{ is excluded } (<),\ 2 \text{ is included } (\leqslant)",
-                    r"n = -2,\ -1,\ 0,\ 1,\ 2",
-                ),
-            ),
+            problem_id="integers_in_double_inequality",
         ),
         # STAND-IN: the source prints one side for the student to build on; ours has
         # the student draw it first.
@@ -4712,33 +4767,21 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 3 — monomial_quotient_indices, built for it (2026-12-15): a mark for each
+        # letter's index, the source's B1 for either one right.
         PaperSlot(
             "3",
             2,
             "laws of indices: a quotient of monomials",
-            static=StaticContent(
-                instruction="Simplify.",
-                display_math=r"\left(a^{6}b^{5}\right) \div \left(a^{-2}b^{2}\right)",
-                memo_steps=(
-                    r"a^{6-(-2)}\,b^{5-2}",
-                    r"= a^{8}b^{3}",
-                ),
-            ),
+            problem_id="monomial_quotient_indices",
         ),
+        # 4 — linear_function_range, built for it (2026-12-16): the range graded
+        # whole, a mark off per value wrong or missing (the source's B1 for two).
         PaperSlot(
             "4",
             2,
             "range of a linear function on a finite domain",
-            static=StaticContent(
-                instruction=(
-                    "$f(x) = 4x - 7$, and the domain of $f$ is $\\{-2,\\ 1,\\ 3\\}$. "
-                    "Find the range of $f$."
-                ),
-                memo_steps=(
-                    r"f(-2) = -15,\quad f(1) = -3,\quad f(3) = 5",
-                    r"\text{range} = \{-15,\ -3,\ 5\}",
-                ),
-            ),
+            problem_id="linear_function_range",
         ),
         # STAND-IN: the source states the scale in words only; ours also draws a
         # scale bar, so the item survives a printer's "fit to page".
@@ -4821,57 +4864,17 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 7: a correct total earns its M2 with it (Cambridge's full marks); the
+        # completed tree is hand-marked (M1 for two or three of the four branches).
         PaperSlot(
-            "7(a)",
-            1,
-            "expected frequency",
-            static=StaticContent(
-                instruction=(
-                    "On any day, the probability that it is windy is $\\frac{2}{5}$. "
-                    "When it is windy, the probability that Tomas goes sailing is "
-                    "$\\frac{1}{4}$; when it is not windy, it is $\\frac{2}{3}$. In a "
-                    "period of 30 days, on how many days would you expect it to be "
-                    "windy?"
-                ),
-                memo_steps=(r"30 \times \tfrac{2}{5} = 12",),
-            ),
-        ),
-        # STAND-IN: the source prints a part-filled tree to complete; ours has the
-        # student draw the whole tree.
-        PaperSlot(
-            "7(b)",
-            2,
-            "tree diagram",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "Draw a tree diagram for the weather and whether Tomas goes "
-                    "sailing, with the probability on every branch."
-                ),
-                memo_steps=(
-                    r"\text{windy } \tfrac{2}{5},\quad \text{not windy } \tfrac{3}{5}",
-                    r"\text{windy: sails } \tfrac{1}{4},"
-                    r"\ \text{does not } \tfrac{3}{4}",
-                    r"\text{not windy: sails } \tfrac{2}{3},"
-                    r"\ \text{does not } \tfrac{1}{3}",
-                    r"\text{M1 for 2 or 3 of the four new probabilities right}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "7(c)",
-            3,
-            "total probability from a tree",
-            static=StaticContent(
-                instruction=(
-                    "Find the probability that, on any day, Tomas goes sailing."
-                ),
-                memo_steps=(
-                    r"\tfrac{2}{5}\times\tfrac{1}{4} + \tfrac{3}{5}\times\tfrac{2}{3}"
-                    r"\quad\text{(M1 for one product)}",
-                    r"= \tfrac{1}{10} + \tfrac{2}{5}",
-                    r"= \tfrac{1}{2}",
-                ),
+            "7",
+            6,
+            "expected count, complete a tree, total probability",
+            problem_id="fraction_tree_complete",
+            parts=(
+                PartPick("expected", 1, "(a)"),
+                PartPick("tree", 2, "(b)"),
+                PartPick("total", 3, "(c)"),
             ),
         ),
         # STAND-IN: the source prints the grid; ours names it and the student draws
@@ -4912,73 +4915,37 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
-        # STAND-IN: the source gives the journey as a graph; ours describes it.
+        # 9 — speed_time_decelerate, built for it (2026-12-16): the graph drawn,
+        # the deceleration exact or 3 sf, and a correct distance earns its M1.
         PaperSlot(
-            "9(a)",
-            1,
-            "speed-time: deceleration",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "A cyclist travels at a constant 12 m/s for 15 seconds, then "
-                    "slows down at a constant rate and stops 20 seconds after the "
-                    "start. Find the deceleration in the last 5 seconds, in m/s²."
-                ),
-                memo_steps=(r"\dfrac{12}{20 - 15} = \dfrac{12}{5}\ \text{m/s}^2",),
+            "9",
+            3,
+            "speed-time graph: deceleration, distance as area",
+            problem_id="speed_time_decelerate",
+            parts=(
+                PartPick("decel", 1, "(a)"),
+                PartPick("distance", 2, "(b)"),
             ),
         ),
-        PaperSlot(
-            "9(b)",
-            2,
-            "speed-time: distance as area",
-            stand_in="given",
-            static=StaticContent(
-                instruction="Calculate the total distance travelled in the 20 seconds.",
-                memo_steps=(
-                    r"\text{area} = 15 \times 12 + \tfrac{1}{2} \times 5 \times 12",
-                    r"= 180 + 30 = 210\ \text{m}",
-                ),
-            ),
-        ),
+        # 10 — factorise_by_grouping, built for it (2026-12-16): M1 for the shared
+        # bracket, A1 for the product; a correct product implies the M1.
         PaperSlot(
             "10",
             2,
             "factorise four terms by grouping",
-            static=StaticContent(
-                instruction="Factorise completely.",
-                display_math=r"3x + 12 - 2xy - 8y",
-                memo_steps=(
-                    r"3(x + 4) - 2y(x + 4)",
-                    r"(x + 4)(3 - 2y)",
-                ),
-            ),
+            problem_id="factorise_by_grouping",
         ),
-        # STAND-IN: the source prints a part-filled Venn diagram; ours gives the
-        # counts only.
+        # 11 — venn_two_set_counts, built for it (2026-12-16): the diagram printed
+        # with the outside count in, as the source's is; (a) M1 n(A ∪ B), A1 the
+        # overlap (a correct overlap implies the M1); (b) B1 one set only.
         PaperSlot(
-            "11(a)",
-            2,
-            "two-set Venn counts: the intersection",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "$n(\\mathscr{E}) = 30$, $n\\left((A \\cup B)'\\right) = 4$, "
-                    "$n(A) = 15$ and $n(B) = 18$. Find $n(A \\cap B)$."
-                ),
-                memo_steps=(
-                    r"n(A \cup B) = 30 - 4 = 26",
-                    r"n(A \cap B) = 15 + 18 - 26 = 7",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "11(b)",
-            1,
-            "two-set Venn counts: one set only",
-            stand_in="given",
-            static=StaticContent(
-                instruction="Find $n(A' \\cap B)$.",
-                memo_steps=(r"18 - 7 = 11 \quad\text{(follow through their (a))}",),
+            "11",
+            3,
+            "two-set Venn counts: the overlap, then one set only",
+            problem_id="venn_two_set_counts",
+            parts=(
+                PartPick("intersection", 2, "(a)"),
+                PartPick("only", 1, "(b)"),
             ),
         ),
         PaperSlot(
@@ -5132,64 +5099,29 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 15 — root_formula_substitute_rearrange, built for it (2026-12-16): (a) the
+        # value graded for its B2; (b) the expression graded for both marks (a
+        # correct Cambridge answer implies the M1 squared line). Past the source: k
+        # in y = √(k u² x) is 1 to 5 (the source's is 1), so (b)'s answer is not
+        # the same on every card.
         PaperSlot(
-            "15(a)",
-            2,
-            "substitute into a formula",
-            static=StaticContent(
-                instruction="$v = \\sqrt{2as}$. Find $v$ when $a = 4$ and $s = 8$.",
-                memo_steps=(
-                    r"v = \sqrt{2 \times 4 \times 8} = \sqrt{64}"
-                    r"\quad\text{(B1 for 64)}",
-                    r"v = 8",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "15(b)",
-            2,
-            "change the subject of a formula",
-            static=StaticContent(
-                instruction="Rearrange the formula to make $s$ the subject.",
-                memo_steps=(
-                    r"v^2 = 2as",
-                    r"s = \dfrac{v^2}{2a}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "16(a)",
-            3,
-            "length of a line segment",
-            static=StaticContent(
-                instruction=(
-                    "$A$ is the point $(5, -1)$ and $B$ is the point $(-3, 5)$. "
-                    "Calculate the length of $AB$."
-                ),
-                memo_steps=(
-                    r"AB = \sqrt{(-3 - 5)^2 + (5 - (-1))^2}"
-                    r"\quad\text{(M2; M1 for the sum of squares)}",
-                    r"= \sqrt{64 + 36} = 10",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "16(b)",
+            "15",
             4,
-            "perpendicular line through a point",
-            static=StaticContent(
-                instruction=(
-                    "Find the equation of the line perpendicular to $AB$ that "
-                    "passes through $(2, -4)$. Give your answer in the form "
-                    "$y = mx + c$."
-                ),
-                memo_steps=(
-                    r"m_{AB} = \dfrac{5 - (-1)}{-3 - 5} = -\tfrac{3}{4}",
-                    r"m_\perp = -1 \div \left(-\tfrac{3}{4}\right) = \tfrac{4}{3}",
-                    r"-4 = \tfrac{4}{3}(2) + c \;\Rightarrow\; c = -\tfrac{20}{3}",
-                    r"y = \tfrac{4}{3}x - \tfrac{20}{3}",
-                ),
+            "substitute into a formula, then change its subject",
+            problem_id="root_formula_substitute_rearrange",
+            parts=(
+                PartPick("value", 2, "(a)"),
+                PartPick("subject", 2, "(b)"),
             ),
+        ),
+        # 16: the length takes 3 sf or the exact surd; a correct length or line
+        # earns its part's method marks with it (Cambridge's full marks).
+        PaperSlot(
+            "16",
+            7,
+            "length of a segment, perpendicular line through a point",
+            problem_id="segment_length_perpendicular",
+            parts=(PartPick("length", 3, "(a)"), PartPick("line", 4, "(b)")),
         ),
         PaperSlot(
             "17",
@@ -5207,19 +5139,13 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 18 — fraction_equation_cross_multiply, built for it (2026-12-16): the value
+        # graded for all 3, as a correct Cambridge answer implies the B2 line.
         PaperSlot(
             "18",
             3,
             "equation with an algebraic fraction",
-            static=StaticContent(
-                instruction="Solve.",
-                display_math=r"\dfrac{2y}{3y + 1} = \dfrac{2}{5}",
-                memo_steps=(
-                    r"5 \times 2y = 2(3y + 1)\quad\text{(M1)}",
-                    r"10y = 6y + 2 \quad\text{(B2)}",
-                    r"y = \tfrac{1}{2}",
-                ),
-            ),
+            problem_id="fraction_equation_cross_multiply",
         ),
         PaperSlot(
             "19",
@@ -5248,19 +5174,14 @@ _C0580_P4 = PaperSpec(
             problem_id="derivative_polynomial",
             stand_in="direction",
         ),
+        # 21 — algebraic_fraction_simplify, built for it (2026-12-16): B1 each
+        # factorisation, A1 the answer in lowest terms; a correct answer implies the
+        # two B1s.
         PaperSlot(
             "21",
             3,
             "simplify an algebraic fraction",
-            static=StaticContent(
-                instruction="Simplify.",
-                display_math=r"\dfrac{3a^2 - 12a}{a^2 - 16}",
-                memo_steps=(
-                    r"3a(a - 4) \quad\text{(B1)}",
-                    r"(a - 4)(a + 4) \quad\text{(B1)}",
-                    r"\dfrac{3a}{a + 4}",
-                ),
-            ),
+            problem_id="algebraic_fraction_simplify",
         ),
         PaperSlot(
             "22(a)(i)",

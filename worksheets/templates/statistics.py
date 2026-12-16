@@ -55,16 +55,15 @@ from content.steps import stats
 from render.box_whisker import BoxLabel, box_whisker
 from render.cartesian import CartesianScene, Point, Polyline, render_scene
 from worksheets.cards import MemoLine, ProblemCard, Ticked
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._compound import PartSpec, PartText, compose_parts
-from worksheets.templates._format import (
-    _dp2tex,
-    _half_up,
-    _num,
-    _numtex,
-    _rand,
-    _zar,
+from worksheets.templates._compound import (
+    PartSpec,
+    PartText,
+    bind_conv,
+    compose_parts,
 )
+from worksheets.templates._format import _half_up
 
 # ── statistics (ladder 6) ───────────────────────────────────────────────────────
 
@@ -82,16 +81,20 @@ def _dataset_latex(data: list, per_row: int = 10) -> str:
     return r"\begin{array}{l}" + body + r"\end{array}"
 
 
-def _grouped_table_latex(intervals: list[tuple[int, int]], freqs: list) -> str:
+def _grouped_table_latex(
+    intervals: list[tuple[int, int]], freqs: list, conv: Conventions
+) -> str:
     """A two-column interval/frequency array with SA-convention '\\le x <' labels."""
     rows = r" \\ ".join(
-        rf"{a} \le x < {b} & {f}" for (a, b), f in zip(intervals, freqs)
+        rf"{a} {conv.le} x < {b} & {f}" for (a, b), f in zip(intervals, freqs)
     )
     return r"\begin{array}{c|c}\text{interval} & f \\ \hline " + rows + r"\end{array}"
 
 
 @registers(grouped_mean_solve)
-def template_grouped_mean_solve(params: dict, detail: str = "full") -> ProblemCard:
+def template_grouped_mean_solve(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     xbar = params["mean_given"]
     res = mean_solve_model(params).results()
     k = res["unknown_frequency"]
@@ -119,7 +122,9 @@ def template_grouped_mean_solve(params: dict, detail: str = "full") -> ProblemCa
 
 
 @registers(mean_stddev)
-def template_mean_stddev(params: dict, detail: str = "full") -> ProblemCard:
+def template_mean_stddev(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     data, n = params["data"], params["n"]
     res = spread_model(params).results()
     mean_dec = round(float(res["mean"]), 2)
@@ -146,7 +151,7 @@ def template_mean_stddev(params: dict, detail: str = "full") -> ProblemCard:
 
 @registers(premium_increase_analysis)
 def template_premium_increase_analysis(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Compound (shared-stem) card for the P2 Q1 premium dataset. The stem lists the 15
     premiums; four sub-parts: the mean (1.1), the standard deviation (1.2), the count
@@ -160,7 +165,10 @@ def template_premium_increase_analysis(
         display_math=_dataset_latex(params["data"], per_row=5),  # 3 × 5: fits A5
         worked_steps=[],
         subparts=compose_parts(
-            PREMIUM_PARTS, premium_increase_analysis, _premium_values(params), detail
+            bind_conv(PREMIUM_PARTS, conv),
+            premium_increase_analysis,
+            _premium_values(params),
+            detail,
         ),
     )
 
@@ -212,7 +220,7 @@ def _premium_values(params: dict) -> _PremiumValues:
     )
 
 
-def _premium_mean(v: _PremiumValues) -> PartText:
+def _premium_mean(v: _PremiumValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Calculate the mean of the data.",
         [
@@ -222,34 +230,34 @@ def _premium_mean(v: _PremiumValues) -> PartText:
                     rf"\frac{{{sum(v.data)}}}{{{v.n}}}",
                     hand=1,
                 ),
-                rf" = {_numtex(v.mean_dec)}",
+                rf" = {conv.num_tex(v.mean_dec)}",
                 engine=1,
             ),
         ],
     )
 
 
-def _premium_stddev(v: _PremiumValues) -> PartText:
+def _premium_stddev(v: _PremiumValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Write down the standard deviation of the data.",
         [
             MemoLine(
                 r"\sigma = \sqrt{\frac{\sum (x - \bar{x})^2}{n}} \approx "
-                + _numtex(v.sigma),
+                + conv.num_tex(v.sigma),
                 engine=1,
             ),
         ],
     )
 
 
-def _premium_within_1sd(v: _PremiumValues) -> PartText:
+def _premium_within_1sd(v: _PremiumValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Calculate how many of the premiums are within ONE standard deviation "
         "of the mean.",
         [
             MemoLine(
                 rf"(\bar{{x}} - \sigma;\ \bar{{x}} + \sigma) "
-                rf"= ({_numtex(v.lo)};\ {_numtex(v.hi)})",
+                rf"= ({conv.num_tex(v.lo)};\ {conv.num_tex(v.hi)})",
                 hand=1,
             ),
             MemoLine(rf"\text{{premiums in this interval}} = {v.within}", engine=1),
@@ -257,17 +265,19 @@ def _premium_within_1sd(v: _PremiumValues) -> PartText:
     )
 
 
-def _premium_k(v: _PremiumValues) -> PartText:
+def _premium_k(v: _PremiumValues, *, conv: Conventions) -> PartText:
     return PartText(
         (
-            f"The company increased the premiums: those below R{v.thr} by {v.p}%, and "
-            f"those equal to or above R{v.thr} by $k$%. The new mean premium was "
-            f"R{_num(v.new_mean)}. Calculate the value of $k$."
+            "The company increased the premiums: those below "
+            f"{conv.currency_text}{v.thr} by {v.p}%, and those equal to or above "
+            f"{conv.currency_text}{v.thr} by $k$%. The new mean premium was "
+            f"{conv.currency_text}{conv.num_text(v.new_mean)}. "
+            "Calculate the value of $k$."
         ),
         [
             MemoLine(
                 rf"\text{{below R{v.thr} ({v.low_c} values): }} {v.low_s}\times "
-                rf"(1 + \tfrac{{{v.p}}}{{100}}) = {_numtex(v.low_inc)}",
+                rf"(1 + \tfrac{{{v.p}}}{{100}}) = {conv.num_tex(v.low_inc)}",
                 hand=1,
             ),
             MemoLine(
@@ -275,8 +285,8 @@ def _premium_k(v: _PremiumValues) -> PartText:
                 hand=1,
             ),
             MemoLine(
-                rf"\frac{{{_numtex(v.low_inc)} + {v.high_s}\left(1 + "
-                rf"\tfrac{{k}}{{100}}\right)}}{{{v.n}}} = {_numtex(v.new_mean)}",
+                rf"\frac{{{conv.num_tex(v.low_inc)} + {v.high_s}\left(1 + "
+                rf"\tfrac{{k}}{{100}}\right)}}{{{v.n}}} = {conv.num_tex(v.new_mean)}",
                 hand=1,
             ),
             MemoLine(rf"\Rightarrow\ k = {v.k}", engine=1),
@@ -293,7 +303,9 @@ PREMIUM_PARTS = (
 
 
 @registers(stats_one_var)
-def template_stats_one_var(params: dict, detail: str = "full") -> ProblemCard:
+def template_stats_one_var(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     n = params["n"]
     res = one_var_model(params).results()
     mode = sympy.latex(res["mode"])
@@ -322,14 +334,16 @@ def template_stats_one_var(params: dict, detail: str = "full") -> ProblemCard:
 
 
 @registers(stats_grouped)
-def template_stats_grouped(params: dict, detail: str = "full") -> ProblemCard:
+def template_stats_grouped(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     intervals, freqs, total = params["intervals"], params["freqs"], params["total"]
     p = params["percentile_p"]
     pct_pos = p / 100 * total
     res = grouped_model(params).results()
     modal_freq = res["modal_freq"]
-    least = res["least_freq_class"].replace("≤", r"\le ")
-    pct_class = res["percentile_class"].replace("≤", r"\le ")
+    least = res["least_freq_class"].replace("≤", conv.le + " ")
+    pct_class = res["percentile_class"].replace("≤", conv.le + " ")
     angle = res["pie_angle"]
     full = [
         rf"\text{{least frequency }} = {min(freqs)} "
@@ -347,13 +361,15 @@ def template_stats_grouped(params: dict, detail: str = "full") -> ProblemCard:
             rf"and the angle of the modal class in a pie chart. Then draw the "
             rf"histogram."
         ),
-        display_math=_grouped_table_latex(intervals, freqs),
+        display_math=_grouped_table_latex(intervals, freqs, conv),
         worked_steps=full if detail == "full" else full[:3],
     )
 
 
 @registers(regression_line)
-def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
+def template_regression_line(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P2 regression block. One bivariate
     dataset (x = number of items in an order, y = minutes a packer took) drives seven
     sub-parts: the scatter plot (hand-marked), the least-squares line ŷ = A + Bx, the
@@ -371,7 +387,9 @@ def template_regression_line(params: dict, detail: str = "full") -> ProblemCard:
         ),
         display_math=params["table_latex"],
         worked_steps=[],
-        subparts=compose_parts(REGRESSION_PARTS, regression_line, v, detail),
+        subparts=compose_parts(
+            bind_conv(REGRESSION_PARTS, conv), regression_line, v, detail
+        ),
     )
 
 
@@ -413,12 +431,12 @@ def _regression_values(params: dict) -> _RegressionValues:
     )
 
 
-def _signed_dp2(x: float) -> str:
+def _signed_dp2(x: float, conv: Conventions) -> str:
     """'+ 2{,}18' / '- 0{,}50': a signed decimal term, decimal comma as on a memo."""
-    return f"- {_dp2tex(abs(x))}" if x < 0 else f"+ {_dp2tex(x)}"
+    return f"- {conv.dp2tex(abs(x))}" if x < 0 else f"+ {conv.dp2tex(x)}"
 
 
-def _regression_scatter(v: _RegressionValues) -> PartText:
+def _regression_scatter(v: _RegressionValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Draw a scatter plot of the data on the grid provided.",
         [
@@ -431,7 +449,7 @@ def _regression_scatter(v: _RegressionValues) -> PartText:
     )
 
 
-def _regression_line_part(v: _RegressionValues) -> PartText:
+def _regression_line_part(v: _RegressionValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"Determine the equation of the least-squares regression line "
         r"$\hat{y} = A + Bx$.",
@@ -441,50 +459,55 @@ def _regression_line_part(v: _RegressionValues) -> PartText:
                 Ticked(
                     rf"B = \frac{{\sum(x-\bar{{x}})(y-\bar{{y}})}}"
                     rf"{{\sum(x-\bar{{x}})^2}} "
-                    rf"= {_dp2tex(v.b)}",
+                    rf"= {conv.dp2tex(v.b)}",
                     engine=1,
                 ),
                 Ticked(
-                    rf",\quad A = \bar{{y}} - B\bar{{x}} = {_dp2tex(v.a)}", engine=1
+                    rf",\quad A = \bar{{y}} - B\bar{{x}} = {conv.dp2tex(v.a)}", engine=1
                 ),
             ),
-            MemoLine(rf"\hat{{y}} = {_dp2tex(v.a)} {_signed_dp2(v.b)}x", hand=1),
+            MemoLine(
+                rf"\hat{{y}} = {conv.dp2tex(v.a)} {_signed_dp2(v.b, conv)}x", hand=1
+            ),
         ],
     )
 
 
-def _regression_r(v: _RegressionValues) -> PartText:
+def _regression_r(v: _RegressionValues, *, conv: Conventions) -> PartText:
     return PartText(
         "Write down the correlation coefficient of the data.",
-        [MemoLine(rf"r = {_numtex(f'{v.r:.4f}')}", engine=1)],
+        [MemoLine(rf"r = {conv.num_tex(f'{v.r:.4f}')}", engine=1)],
     )
 
 
-def _regression_predict(v: _RegressionValues) -> PartText:
+def _regression_predict(v: _RegressionValues, *, conv: Conventions) -> PartText:
     return PartText(
         rf"Use the regression line to predict $\hat{{y}}$ when $x = {v.x_pred}$.",
         [
             # the substitution (by hand) and the answer, on one line
             MemoLine.of(
                 Ticked(
-                    rf"\hat{{y}}({v.x_pred}) = {_dp2tex(v.a)} "
-                    rf"{_signed_dp2(v.b)}({v.x_pred})",
+                    rf"\hat{{y}}({v.x_pred}) = {conv.dp2tex(v.a)} "
+                    rf"{_signed_dp2(v.b, conv)}({v.x_pred})",
                     hand=1,
                 ),
-                rf" = {_dp2tex(v.pred)}",
+                rf" = {conv.dp2tex(v.pred)}",
                 engine=1,
             )
         ],
     )
 
 
-def _regression_intercept_reason(v: _RegressionValues) -> PartText:
+def _regression_intercept_reason(
+    v: _RegressionValues, *, conv: Conventions
+) -> PartText:
     return PartText(
         "Explain why the y-intercept of the regression line does NOT make sense "
         "in this context.",
         [
             MemoLine(
-                rf"\text{{at }} x=0:\ \hat{{y}} = {_dp2tex(v.a)}\ \text{{min for }} 0 "
+                rf"\text{{at }} x=0:\ \hat{{y}} = {conv.dp2tex(v.a)}\ \text{{min for"
+                rf" }} 0 "
                 rf"\text{{ items — not meaningful}}",
                 hand=1,
             )
@@ -505,7 +528,7 @@ def _mean_tex(q: sympy.Rational) -> str:
     return rf"\approx {round(float(q), 2)}"
 
 
-def _regression_mean_y(v: _RegressionValues) -> PartText:
+def _regression_mean_y(v: _RegressionValues, *, conv: Conventions) -> PartText:
     return PartText(
         r"Calculate the mean of the $y$-data.",
         [
@@ -521,7 +544,7 @@ def _regression_mean_y(v: _RegressionValues) -> PartText:
 _TIMES = {2: "twice", 3: "three times"}
 
 
-def _regression_sd_shift(v: _RegressionValues) -> PartText:
+def _regression_sd_shift(v: _RegressionValues, *, conv: Conventions) -> PartText:
     by = v.shift_by
     if v.shift_kind in ("add", "subtract"):
         sign, change = ("+", "longer") if v.shift_kind == "add" else ("-", "less")
@@ -573,7 +596,9 @@ REGRESSION_PARTS = (
 
 
 @registers(started_block_charge)
-def template_started_block_charge(params: dict, detail: str = "full") -> ProblemCard:
+def template_started_block_charge(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     free, block, rate = params["free"], params["block"], params["rate"]
     minutes, whole, extra = params["minutes"], params["whole"], params["extra"]
     started, charge = params["started"], params["charge"]
@@ -583,14 +608,18 @@ def template_started_block_charge(params: dict, detail: str = "full") -> Problem
         rf"{over} = {whole} \times {block} + {extra} \;\Rightarrow\; "
         rf"{started}\ \text{{blocks started}}",
         MemoLine.of(  # the blocks started, then the charge
-            Ticked(rf"\text{{charge}} = {started} \times {_zar(rate, 0)}", engine=1),
-            Ticked(rf" = {_zar(charge, 0)}", engine=1),
+            Ticked(
+                rf"\text{{charge}} = {started} \times {conv.money_tex(rate, 0)}",
+                engine=1,
+            ),
+            Ticked(rf" = {conv.money_tex(charge, 0)}", engine=1),
         ),
     ]
     return ProblemCard(
         instruction=(
             f"A parking garage charges nothing for the first {free} minutes, then "
-            f"{_rand(rate, 0)} for every {block} minutes or part thereof after that. "
+            f"{conv.money_text(rate, 0)} for every {block} minutes or part thereof "
+            "after that. "
             f"Calculate the charge for a car parked for {minutes} minutes."
         ),
         display_math="",
@@ -606,6 +635,8 @@ def _ogive_table_latex(
     freqs: list[int],
     cum=None,
     variable: str = r"\text{marks (as a \%)}",
+    *,
+    conv: Conventions,
 ) -> str:
     """The class/frequency table, with the cumulative column when ``cum`` is given."""
     head = variable + r" & \text{frequency}"
@@ -615,7 +646,7 @@ def _ogive_table_latex(
         cols += "|c"
     rows = []
     for i, (lab, f) in enumerate(zip(labels, freqs)):
-        row = lab.replace("≤", r"\le") + f" & {f}"
+        row = lab.replace("≤", conv.le) + f" & {f}"
         if cum is not None:
             row += f" & {cum[i]}"
         rows.append(row)
@@ -667,7 +698,9 @@ def _ogive_svg(points: list[tuple[int, int]], n: int, median: float) -> str:
 
 
 @registers(grouped_ogive)
-def template_grouped_ogive(params: dict, detail: str = "full") -> ProblemCard:
+def template_grouped_ogive(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P2 frequency-table question: the modal
     class, the cumulative frequency column (two marks, a half each), the ogive
     (drawn, hand-marked; the memo shows it) and the median read off it at n/2.
@@ -677,13 +710,15 @@ def template_grouped_ogive(params: dict, detail: str = "full") -> ProblemCard:
             "The marks, as a percentage, that the Grade 12 learners at a school "
             "obtained in an examination are summarised in the frequency table below."
         ),
-        display_math=_ogive_table_latex(params["labels"], params["freqs"]),
+        display_math=_ogive_table_latex(params["labels"], params["freqs"], conv=conv),
         worked_steps=[],
-        subparts=compose_parts(OGIVE_PARTS, grouped_ogive, params, detail),
+        subparts=compose_parts(
+            bind_conv(OGIVE_PARTS, conv), grouped_ogive, params, detail
+        ),
     )
 
 
-def _ogive_modal(p: dict) -> PartText:
+def _ogive_modal(p: dict, *, conv: Conventions) -> PartText:
     top = max(p["freqs"])
     modal = ogive_model(p).results()["modal_class"]
     return PartText(
@@ -691,14 +726,14 @@ def _ogive_modal(p: dict) -> PartText:
         [
             MemoLine(
                 rf"\text{{largest frequency}} = {top} \;\Rightarrow\; "
-                + modal.replace("≤", r"\le"),
+                + modal.replace("≤", conv.le),
                 engine=1,
             )
         ],
     )
 
 
-def _ogive_cumulative(p: dict) -> PartText:
+def _ogive_cumulative(p: dict, *, conv: Conventions) -> PartText:
     res = ogive_model(p).results()
     half = len(res["cum_first"])
     cum = res["cum"]
@@ -715,12 +750,12 @@ def _ogive_cumulative(p: dict) -> PartText:
                 + rf"\quad (n = {p['n']})",
                 engine=1,
             ),
-            _ogive_table_latex(p["labels"], p["freqs"], cum),
+            _ogive_table_latex(p["labels"], p["freqs"], cum, conv=conv),
         ],
     )
 
 
-def _ogive_draw(p: dict) -> PartText:
+def _ogive_draw(p: dict, *, conv: Conventions) -> PartText:
     res = ogive_model(p).results()
     pts = res["ogive_points"]
     shown = [f"({x};\\ {y})" for x, y in pts[1:]]
@@ -740,9 +775,9 @@ def _ogive_draw(p: dict) -> PartText:
     )
 
 
-def _ogive_median(p: dict) -> PartText:
+def _ogive_median(p: dict, *, conv: Conventions) -> PartText:
     n = p["n"]
-    half = _numtex(n / 2 if n % 2 else n // 2)
+    half = conv.num_tex(n / 2 if n % 2 else n // 2)
     # a reading off a graph, to the nearest %
     read = math.floor(ogive_model(p).results()["median"] + 0.5)
     return PartText(
@@ -806,7 +841,9 @@ _BW_ASK = {
 
 
 @registers(box_whisker_in_x)
-def template_box_whisker_in_x(params: dict, detail: str = "full") -> ProblemCard:
+def template_box_whisker_in_x(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     res = box_model(params).results()
     co, xv, iqr = params["coeffs"], res["x"], params["iqr"]
     vals, top, target = params["values"], params["maximum"], params["target"]
@@ -872,7 +909,9 @@ _SHOWN_WITH = {
 
 
 @registers(regression_outlier)
-def template_regression_outlier(params: dict, detail: str = "full") -> ProblemCard:
+def template_regression_outlier(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for the P2 Q1 regression block with an outlier
     question: the packing dataset as a table, with its scatter plot, an empty grid
     or nothing beside it (``show``); the line, a prediction, a count against one σ
@@ -891,7 +930,10 @@ def template_regression_outlier(params: dict, detail: str = "full") -> ProblemCa
         worked_steps=[],
         graph_svg=svg,
         subparts=compose_parts(
-            REGRESSION_OUTLIER_PARTS, regression_outlier, params, detail
+            bind_conv(REGRESSION_OUTLIER_PARTS, conv),
+            regression_outlier,
+            params,
+            detail,
         ),
     )
 
@@ -942,22 +984,22 @@ def _ro_line(p: dict) -> tuple[float, float]:
     return _half_up(res["intercept"]), _half_up(res["gradient"])
 
 
-def _regression_outlier_line(p: dict) -> PartText:
+def _regression_outlier_line(p: dict, *, conv: Conventions) -> PartText:
     a, b = _ro_line(p)
     return PartText(
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
             MemoLine.of(  # a tick each for A and B
-                Ticked(rf"A = {_dp2tex(a)}", engine=1),
-                Ticked(rf",\quad B = {_dp2tex(b)}", engine=1),
+                Ticked(rf"A = {conv.dp2tex(a)}", engine=1),
+                Ticked(rf",\quad B = {conv.dp2tex(b)}", engine=1),
             ),
-            MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x", hand=1),
+            MemoLine(rf"\hat{{y}} = {conv.dp2tex(a)} {_signed_dp2(b, conv)}x", hand=1),
         ],
     )
 
 
-def _regression_outlier_predict(p: dict) -> PartText:
+def _regression_outlier_predict(p: dict, *, conv: Conventions) -> PartText:
     a, b = _ro_line(p)
     x = p["x_pred"]
     pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
@@ -965,8 +1007,10 @@ def _regression_outlier_predict(p: dict) -> PartText:
         rf"Use the regression line to estimate how long the packer would take to "
         rf"prepare an order of {x} items.",
         [
-            MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x})", hand=1),
-            MemoLine(rf"\hat{{y}} = {_dp2tex(pred)}\text{{ minutes}}", engine=1),
+            MemoLine(
+                rf"\hat{{y}} = {conv.dp2tex(a)} {_signed_dp2(b, conv)}({x})", hand=1
+            ),
+            MemoLine(rf"\hat{{y}} = {conv.dp2tex(pred)}\text{{ minutes}}", engine=1),
         ],
     )
 
@@ -978,34 +1022,34 @@ _COUNT_ASKED = {
 }
 
 
-def _regression_outlier_spread(p: dict) -> PartText:
+def _regression_outlier_spread(p: dict, *, conv: Conventions) -> PartText:
     res = outlier_model(p).results()
     ys, n, sd = p["ys"], p["n"], res["sd_y"]
     mean = float(res["mean_y"])
     hi, lo = _half_up(mean + sd), _half_up(mean - sd)
     if p["direction"] == "above":
-        edge = rf"\bar{{y}} + \sigma = {_dp2tex(hi)}"
-        hits, test = [y for y in ys if y > mean + sd], rf"y > {_dp2tex(hi)}"
+        edge = rf"\bar{{y}} + \sigma = {conv.dp2tex(hi)}"
+        hits, test = [y for y in ys if y > mean + sd], rf"y > {conv.dp2tex(hi)}"
     elif p["direction"] == "below":
-        edge = rf"\bar{{y}} - \sigma = {_dp2tex(lo)}"
-        hits, test = [y for y in ys if y < mean - sd], rf"y < {_dp2tex(lo)}"
+        edge = rf"\bar{{y}} - \sigma = {conv.dp2tex(lo)}"
+        hits, test = [y for y in ys if y < mean - sd], rf"y < {conv.dp2tex(lo)}"
     else:
         edge = (
-            rf"\bar{{y}} - \sigma = {_dp2tex(lo)},\quad "
-            rf"\bar{{y}} + \sigma = {_dp2tex(hi)}"
+            rf"\bar{{y}} - \sigma = {conv.dp2tex(lo)},\quad "
+            rf"\bar{{y}} + \sigma = {conv.dp2tex(hi)}"
         )
         hits = [y for y in ys if mean - sd <= y <= mean + sd]
-        test = rf"{_dp2tex(lo)} \le y \le {_dp2tex(hi)}"
+        test = rf"{conv.dp2tex(lo)} {conv.le} y {conv.le} {conv.dp2tex(hi)}"
     listed = r";\ ".join(map(str, sorted(hits))) if hits else r"\text{none}"
     return PartText(
         f"Calculate how many orders {_COUNT_ASKED[p['direction']]}.",
         [
             MemoLine(
                 rf"\bar{{y}} = \frac{{{sum(ys)}}}{{{n}}} "
-                + _numtex(_mean_tex(res["mean_y"])),
+                + conv.num_tex(_mean_tex(res["mean_y"])),
                 engine=1,
             ),
-            MemoLine(rf"\sigma_y = {_dp2tex(sd)}", engine=1),
+            MemoLine(rf"\sigma_y = {conv.dp2tex(sd)}", engine=1),
             MemoLine(edge, hand=1),
             rf"{test}:\ {listed}",
             MemoLine(rf"\text{{number of orders}} = {int(res['count'])}", engine=1),
@@ -1013,7 +1057,7 @@ def _regression_outlier_spread(p: dict) -> PartText:
     )
 
 
-def _regression_outlier_outlier(p: dict) -> PartText:
+def _regression_outlier_outlier(p: dict, *, conv: Conventions) -> PartText:
     xs, ys = p["xs"], p["ys"]
     question = (
         "Is there an outlier in the data? If so, write it down and explain why it "
@@ -1060,7 +1104,9 @@ REGRESSION_OUTLIER_PARTS = (
 
 
 @registers(regression_target)
-def template_regression_target(params: dict, detail: str = "full") -> ProblemCard:
+def template_regression_target(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2024 Nov P2 1: a table of route lengths and
     parcels delivered, negatively associated, whose regression line the company
     uses as the minimum parcels for a route; the line, r, a target, ȳ, the effect
@@ -1077,7 +1123,7 @@ def template_regression_target(params: dict, detail: str = "full") -> ProblemCar
         display_math=params["table_latex"],
         worked_steps=[],
         subparts=compose_parts(
-            REGRESSION_TARGET_PARTS, regression_target, params, detail
+            bind_conv(REGRESSION_TARGET_PARTS, conv), regression_target, params, detail
         ),
     )
 
@@ -1092,30 +1138,30 @@ def _rt_line(p: dict) -> tuple[float, float]:
     return float(res["a_2dp"]), float(res["b_2dp"])
 
 
-def _regression_target_line(p: dict) -> PartText:
+def _regression_target_line(p: dict, *, conv: Conventions) -> PartText:
     a, b = _rt_line(p)
     return PartText(
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
             MemoLine.of(  # a tick each for A and B
-                Ticked(rf"A = {_dp2tex(a)}", engine=1),
-                Ticked(rf",\quad B = {_dp2tex(b)}", engine=1),
+                Ticked(rf"A = {conv.dp2tex(a)}", engine=1),
+                Ticked(rf",\quad B = {conv.dp2tex(b)}", engine=1),
             ),
-            MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x", hand=1),
+            MemoLine(rf"\hat{{y}} = {conv.dp2tex(a)} {_signed_dp2(b, conv)}x", hand=1),
         ],
     )
 
 
-def _regression_target_r(p: dict) -> PartText:
+def _regression_target_r(p: dict, *, conv: Conventions) -> PartText:
     r = _rt_res(p)["correlation"]
     return PartText(
         "Write down the correlation coefficient.",
-        [MemoLine(rf"r = {_numtex(f'{r:.4f}')}", engine=1)],
+        [MemoLine(rf"r = {conv.num_tex(f'{r:.4f}')}", engine=1)],
     )
 
 
-def _regression_target_predict(p: dict) -> PartText:
+def _regression_target_predict(p: dict, *, conv: Conventions) -> PartText:
     a, b = _rt_line(p)
     x = p["x_pred"]
     pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
@@ -1123,27 +1169,29 @@ def _regression_target_predict(p: dict) -> PartText:
         rf"Predict the minimum number of parcels the company expects from a driver "
         rf"on a route of {x} km.",
         [
-            MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x})", hand=1),
-            MemoLine(rf"\hat{{y}} = {_dp2tex(pred)}", engine=1),
+            MemoLine(
+                rf"\hat{{y}} = {conv.dp2tex(a)} {_signed_dp2(b, conv)}({x})", hand=1
+            ),
+            MemoLine(rf"\hat{{y}} = {conv.dp2tex(pred)}", engine=1),
         ],
     )
 
 
-def _regression_target_mean_y(p: dict) -> PartText:
+def _regression_target_mean_y(p: dict, *, conv: Conventions) -> PartText:
     res = _rt_res(p)
     return PartText(
         "Write down the mean number of parcels delivered.",
         [
             MemoLine(
                 rf"\bar{{y}} = \frac{{{sum(p['ys'])}}}{{{p['n']}}} "
-                + _numtex(_mean_tex(res["mean_y"])),
+                + conv.num_tex(_mean_tex(res["mean_y"])),
                 engine=1,
             )
         ],
     )
 
 
-def _regression_target_sd_shift(p: dict) -> PartText:
+def _regression_target_sd_shift(p: dict, *, conv: Conventions) -> PartText:
     kind, by = p["y_shift_kind"], p["y_shift_by"]
     effect = _rt_res(p)["sd_effect"]
     if kind in ("add", "subtract"):
@@ -1168,7 +1216,7 @@ def _regression_target_sd_shift(p: dict) -> PartText:
     )
 
 
-def _regression_target_shortfall(p: dict) -> PartText:
+def _regression_target_shortfall(p: dict, *, conv: Conventions) -> PartText:
     res = _rt_res(p)
     a, b = _rt_line(p)
     x, y = res["x_low"], res["y_low"]
@@ -1178,7 +1226,8 @@ def _regression_target_shortfall(p: dict) -> PartText:
         "would have to deliver to reach the company's minimum.",
         [
             MemoLine(rf"\text{{furthest below the line: }}({x};\ {y})", hand=1),
-            rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x}) = {_dp2tex(exact)}"
+            rf"\hat{{y}} = {conv.dp2tex(a)} {_signed_dp2(b, conv)}({x}) ="
+            rf" {conv.dp2tex(exact)}"
             rf"\;\Rightarrow\; \text{{minimum}} = {int(res['target'])}"
             r"\text{ parcels}",
             MemoLine(
@@ -1201,7 +1250,9 @@ REGRESSION_TARGET_PARTS = (
 
 
 @registers(ogive_reading)
-def template_ogive_reading(params: dict, detail: str = "full") -> ProblemCard:
+def template_ogive_reading(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2024 Nov P2 2.1–2.5: an ogive of waiting
     times is printed, and the median, Q₁, the IQR, a box plot (drawn, hand-marked)
     and the percentage at or over a threshold are read off it. Engine-graded
@@ -1214,7 +1265,9 @@ def template_ogive_reading(params: dict, detail: str = "full") -> ProblemCard:
         display_math="",
         worked_steps=[],
         graph_svg=_reading_ogive_svg(params),
-        subparts=compose_parts(OGIVE_READING_PARTS, ogive_reading, params, detail),
+        subparts=compose_parts(
+            bind_conv(OGIVE_READING_PARTS, conv), ogive_reading, params, detail
+        ),
     )
 
 
@@ -1227,10 +1280,10 @@ def _or_whole(v: float) -> int:
     return math.floor(v + 0.5)
 
 
-def _share_tex(n: int, num: int, den: int) -> str:
+def _share_tex(n: int, num: int, den: int, conv: Conventions) -> str:
     """'\\tfrac{3n}{4} = \\tfrac{3(66)}{4} = 49{,}5'."""
     v = num * n / den
-    shown = _numtex(int(v)) if v == int(v) else _numtex(v)
+    shown = conv.num_tex(int(v)) if v == int(v) else conv.num_tex(v)
     top, sub = ("n", str(n)) if num == 1 else (f"{num}n", f"{num}({n})")
     return rf"\tfrac{{{top}}}{{{den}}} = \tfrac{{{sub}}}{{{den}}} = {shown}"
 
@@ -1287,13 +1340,13 @@ def _reading_ogive_svg(p: dict, memo: bool = False) -> str:
     )
 
 
-def _ogive_reading_median(p: dict) -> PartText:
+def _ogive_reading_median(p: dict, *, conv: Conventions) -> PartText:
     m = _or_whole(_or_res(p)["median"])
     return PartText(
         "Estimate the median waiting time.",
         [
             MemoLine(
-                _share_tex(p["n"], 1, 2)
+                _share_tex(p["n"], 1, 2, conv)
                 + rf"\;\Rightarrow\; \text{{median}} \approx {m}\ \text{{min}}"
                 r"\ \text{(across to the curve, then down)}",
                 engine=1,
@@ -1303,13 +1356,13 @@ def _ogive_reading_median(p: dict) -> PartText:
     )
 
 
-def _ogive_reading_q1(p: dict) -> PartText:
+def _ogive_reading_q1(p: dict, *, conv: Conventions) -> PartText:
     q1 = _or_whole(_or_res(p)["q1"])
     return PartText(
         "Estimate the lower quartile of the waiting times.",
         [
             MemoLine(
-                _share_tex(p["n"], 1, 4)
+                _share_tex(p["n"], 1, 4, conv)
                 + rf"\;\Rightarrow\; Q_1 \approx {q1}\ \text{{min}}",
                 engine=1,
             )
@@ -1317,14 +1370,14 @@ def _ogive_reading_q1(p: dict) -> PartText:
     )
 
 
-def _ogive_reading_iqr(p: dict) -> PartText:
+def _ogive_reading_iqr(p: dict, *, conv: Conventions) -> PartText:
     res = _or_res(p)
     q1, q3 = _or_whole(res["q1"]), _or_whole(res["q3"])
     return PartText(
         "Estimate the interquartile range of the waiting times.",
         [
             MemoLine(
-                _share_tex(p["n"], 3, 4)
+                _share_tex(p["n"], 3, 4, conv)
                 + rf"\;\Rightarrow\; Q_3 \approx {q3}\ \text{{min}}",
                 engine=1,
             ),
@@ -1337,7 +1390,7 @@ def _ogive_reading_iqr(p: dict) -> PartText:
     )
 
 
-def _ogive_reading_box(p: dict) -> PartText:
+def _ogive_reading_box(p: dict, *, conv: Conventions) -> PartText:
     res = _or_res(p)
     five = (
         p["shortest"],
@@ -1364,7 +1417,7 @@ def _ogive_reading_box(p: dict) -> PartText:
     )
 
 
-def _ogive_reading_pct(p: dict) -> PartText:
+def _ogive_reading_pct(p: dict, *, conv: Conventions) -> PartText:
     res = _or_res(p)
     n, t, count = p["n"], p["threshold"], res["count"]
     pct = res["pct"]
@@ -1380,7 +1433,8 @@ def _ogive_reading_pct(p: dict) -> PartText:
                 engine=1,
             ),
             MemoLine(
-                rf"\tfrac{{{count}}}{{{n}}} \times 100 {rel} {_dp2tex(float(pct))}\%",
+                rf"\tfrac{{{count}}}{{{n}}} \times 100 {rel}"
+                rf" {conv.dp2tex(float(pct))}\%",
                 engine=1,
             ),
         ],
@@ -1397,7 +1451,9 @@ OGIVE_READING_PARTS = (
 
 
 @registers(grouped_absent)
-def template_grouped_absent(params: dict, detail: str = "full") -> ProblemCard:
+def template_grouped_absent(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 Q2: the cumulative column, n,
     a count below a boundary, and the absentees split across two classes found
     from the new mean. Engine-graded 2 + 1 + 1 + 1 = 5."""
@@ -1407,10 +1463,12 @@ def template_grouped_absent(params: dict, detail: str = "full") -> ProblemCard:
             "term. The results are summarised in the table below."
         ),
         display_math=_ogive_table_latex(
-            params["labels"], params["freqs"], variable=_BOOKS
+            params["labels"], params["freqs"], variable=_BOOKS, conv=conv
         ),
         worked_steps=[],
-        subparts=compose_parts(GROUPED_ABSENT_PARTS, grouped_absent, params, detail),
+        subparts=compose_parts(
+            bind_conv(GROUPED_ABSENT_PARTS, conv), grouped_absent, params, detail
+        ),
     )
 
 
@@ -1421,7 +1479,7 @@ def _ga_res(p: dict) -> dict:
     return absent_model(p).results()
 
 
-def _grouped_absent_cumulative(p: dict) -> PartText:
+def _grouped_absent_cumulative(p: dict, *, conv: Conventions) -> PartText:
     res = _ga_res(p)
     return PartText(
         "Complete a cumulative frequency column for the table.",
@@ -1435,12 +1493,14 @@ def _grouped_absent_cumulative(p: dict) -> PartText:
                 r"\text{then } " + ";\\ ".join(str(c) for c in res["cum_last"]),
                 engine=1,
             ),
-            _ogive_table_latex(p["labels"], p["freqs"], res["cum"], variable=_BOOKS),
+            _ogive_table_latex(
+                p["labels"], p["freqs"], res["cum"], variable=_BOOKS, conv=conv
+            ),
         ],
     )
 
 
-def _grouped_absent_n(p: dict) -> PartText:
+def _grouped_absent_n(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "How many learners were asked?",
         [
@@ -1451,9 +1511,9 @@ def _grouped_absent_n(p: dict) -> PartText:
     )
 
 
-def _grouped_absent_below(p: dict) -> PartText:
+def _grouped_absent_below(p: dict, *, conv: Conventions) -> PartText:
     at = p["below_at"]
-    label = p["labels"][p["uppers"].index(at)].replace("≤", r"\le")
+    label = p["labels"][p["uppers"].index(at)].replace("≤", conv.le)
     return PartText(
         f"How many learners read fewer than {at} books during the term?",
         [
@@ -1465,10 +1525,10 @@ def _grouped_absent_below(p: dict) -> PartText:
     )
 
 
-def _grouped_absent_k(p: dict) -> PartText:
+def _grouped_absent_k(p: dict, *, conv: Conventions) -> PartText:
     res = _ga_res(p)
     a, b = p["split"]
-    la, lb = (p["labels"][i].replace("≤", r"\le") for i in (a, b))
+    la, lb = (p["labels"][i].replace("≤", conv.le) for i in (a, b))
     ma, mb, mean, n = p["mid_a"], p["mid_b"], p["mean_given"], res["n"]
     s, c, k = res["sum_fx"], int(res["split_mid"]), res["k"]
     terms = " + ".join(f"{f}({m})" for f, m in zip(p["freqs"], p["midpoints"]))
@@ -1513,7 +1573,9 @@ GROUPED_ABSENT_PARTS = (
 
 
 @registers(regression_spread)
-def template_regression_spread(params: dict, detail: str = "full") -> ProblemCard:
+def template_regression_spread(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2023 Nov P2 1: a café's daily maximum
     temperature against the cold (or hot) drinks it sold, then the tips its staff
     received on the same days; the line, a prediction, r and what it says, the mean
@@ -1528,7 +1590,7 @@ def template_regression_spread(params: dict, detail: str = "full") -> ProblemCar
         display_math=params["table_latex"],
         worked_steps=[],
         subparts=compose_parts(
-            REGRESSION_SPREAD_PARTS, regression_spread, params, detail
+            bind_conv(REGRESSION_SPREAD_PARTS, conv), regression_spread, params, detail
         ),
     )
 
@@ -1543,22 +1605,22 @@ def _rs_line(p: dict) -> tuple[float, float]:
     return _half_up(res["intercept"]), _half_up(res["gradient"])
 
 
-def _regression_spread_line(p: dict) -> PartText:
+def _regression_spread_line(p: dict, *, conv: Conventions) -> PartText:
     a, b = _rs_line(p)
     return PartText(
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
             MemoLine.of(  # a tick each for A and B
-                Ticked(rf"A = {_dp2tex(a)}", engine=1),
-                Ticked(rf",\quad B = {_dp2tex(b)}", engine=1),
+                Ticked(rf"A = {conv.dp2tex(a)}", engine=1),
+                Ticked(rf",\quad B = {conv.dp2tex(b)}", engine=1),
             ),
-            MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}x", hand=1),
+            MemoLine(rf"\hat{{y}} = {conv.dp2tex(a)} {_signed_dp2(b, conv)}x", hand=1),
         ],
     )
 
 
-def _regression_spread_predict(p: dict) -> PartText:
+def _regression_spread_predict(p: dict, *, conv: Conventions) -> PartText:
     a, b = _rs_line(p)
     x = p["x_pred"]
     pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
@@ -1566,28 +1628,32 @@ def _regression_spread_predict(p: dict) -> PartText:
         rf"Predict the number of {p['drink']} drinks the café would sell on a day "
         rf"with a maximum temperature of {x} °C.",
         [
-            MemoLine(rf"\hat{{y}} = {_dp2tex(a)} {_signed_dp2(b)}({x})", hand=1),
-            MemoLine(rf"\hat{{y}} = {_dp2tex(pred)}", engine=1),
+            MemoLine(
+                rf"\hat{{y}} = {conv.dp2tex(a)} {_signed_dp2(b, conv)}({x})", hand=1
+            ),
+            MemoLine(rf"\hat{{y}} = {conv.dp2tex(pred)}", engine=1),
         ],
     )
 
 
-def _regression_spread_r(p: dict) -> PartText:
+def _regression_spread_r(p: dict, *, conv: Conventions) -> PartText:
     r = _rs_res(p)["correlation"]
     return PartText(
         "Write down the correlation coefficient.",
-        [MemoLine(rf"r = {_numtex(f'{r:.4f}')}", engine=1)],
+        [MemoLine(rf"r = {conv.num_tex(f'{r:.4f}')}", engine=1)],
     )
 
 
-def _regression_spread_interpret(p: dict) -> PartText:
+def _regression_spread_interpret(p: dict, *, conv: Conventions) -> PartText:
     r = _rs_res(p)["correlation"]
     strength, direction = _rs_res(p)["interpretation"].rsplit(" ", 1)
     edges = [e for e, _ in stats.R_BANDS if abs(r) >= e]
     if edges:
-        size = rf"|r| = {_numtex(f'{abs(r):.4f}')} \ge {_numtex(edges[0])}"
+        size = (
+            rf"|r| = {conv.num_tex(f'{abs(r):.4f}')} {conv.ge} {conv.num_tex(edges[0])}"
+        )
     else:
-        size = rf"|r| = {_numtex(f'{abs(r):.4f}')} < 0{{,}}3"
+        size = rf"|r| = {conv.num_tex(f'{abs(r):.4f}')} < {conv.num_tex(0.3)}"
     sign = "r > 0" if r > 0 else "r < 0"
     return PartText(
         "Describe the strength and direction of the relationship between the "
@@ -1601,15 +1667,15 @@ def _regression_spread_interpret(p: dict) -> PartText:
     )
 
 
-def _tips_list(tips: list[int]) -> str:
-    return "; ".join(f"R{t}" for t in tips)
+def _tips_list(tips: list[int], conv: Conventions) -> str:
+    return "; ".join(f"{conv.currency_text}{t}" for t in tips)
 
 
-def _regression_spread_mean(p: dict) -> PartText:
+def _regression_spread_mean(p: dict, *, conv: Conventions) -> PartText:
     res = _rs_res(p)
     return PartText(
         "On the same days the café's staff received these tips: "
-        f"{_tips_list(p['tips'])}. Calculate the mean tip.",
+        f"{_tips_list(p['tips'], conv)}. Calculate the mean tip.",
         [
             MemoLine(
                 rf"\sum x = {' + '.join(map(str, p['tips']))} = {sum(p['tips'])}",
@@ -1617,25 +1683,25 @@ def _regression_spread_mean(p: dict) -> PartText:
             ),
             MemoLine(
                 rf"\bar{{x}} = \dfrac{{\sum x}}{{n}} = \dfrac{{{sum(p['tips'])}}}"
-                rf"{{{p['n']}}} " + _numtex(_mean_tex(res["mean_tip"])),
+                rf"{{{p['n']}}} " + conv.num_tex(_mean_tex(res["mean_tip"])),
                 engine=1,
             ),
         ],
     )
 
 
-def _regression_spread_sd(p: dict) -> PartText:
+def _regression_spread_sd(p: dict, *, conv: Conventions) -> PartText:
     sd = _rs_res(p)["sd_tip"]
     return PartText(
         "Calculate the standard deviation of the tips.",
         [
             r"\text{enter the tips in STAT mode and read off }\sigma",
-            MemoLine(rf"\sigma = {_dp2tex(_half_up(sd))}", engine=1),
+            MemoLine(rf"\sigma = {conv.dp2tex(_half_up(sd))}", engine=1),
         ],
     )
 
 
-def _regression_spread_below(p: dict) -> PartText:
+def _regression_spread_below(p: dict, *, conv: Conventions) -> PartText:
     res = _rs_res(p)
     tips, sd = p["tips"], res["sd_tip"]
     mean = float(res["mean_tip"])
@@ -1648,10 +1714,11 @@ def _regression_spread_below(p: dict) -> PartText:
         "the mean?",
         [
             MemoLine(
-                rf"\bar{{x}} - \sigma = {_dp2tex(m2)} - {_dp2tex(s2)} = {_dp2tex(lo)}",
+                rf"\bar{{x}} - \sigma = {conv.dp2tex(m2)} - {conv.dp2tex(s2)} ="
+                rf" {conv.dp2tex(lo)}",
                 hand=1,
             ),
-            rf"\text{{tips below }}{_dp2tex(lo)}:\ {listed}",
+            rf"\text{{tips below }}{conv.dp2tex(lo)}:\ {listed}",
             MemoLine(rf"\text{{number of days}} = {int(res['count_below'])}", engine=1),
         ],
     )
@@ -1669,7 +1736,9 @@ REGRESSION_SPREAD_PARTS = (
 
 
 @registers(regression_depreciation)
-def template_regression_depreciation(params: dict, detail: str = "full") -> ProblemCard:
+def template_regression_depreciation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 1: n second-hand vehicles of one
     model, each one's age against its asking price; the line, a prediction, r and
     whether that prediction is valid, and the average yearly decrease in price.
@@ -1680,24 +1749,27 @@ def template_regression_depreciation(params: dict, detail: str = "full") -> Prob
             r"same model. The table gives the age $x$ of each one (in years) and "
             r"its asking price $y$ (in rand)."
         ),
-        display_math=_age_price_table(params["xs"], params["ys"]),
+        display_math=_age_price_table(params["xs"], params["ys"], conv),
         worked_steps=[],
         subparts=compose_parts(
-            REGRESSION_DEPRECIATION_PARTS, regression_depreciation, params, detail
+            bind_conv(REGRESSION_DEPRECIATION_PARTS, conv),
+            regression_depreciation,
+            params,
+            detail,
         ),
     )
 
 
-def _thousands(y: int) -> str:
-    return f"{y:,}".replace(",", r"\,")
+def _thousands(y: int, conv: Conventions) -> str:
+    return f"{y:,}".replace(",", conv.group_tex)
 
 
-def _age_price_table(xs: list[int], ys: list[int]) -> str:
+def _age_price_table(xs: list[int], ys: list[int], conv: Conventions) -> str:
     """Age against price as two column pairs side by side in one array (12 → 6 +
     6, 11 → 6 + 5), so the rows stay few, line up, and a six-figure price fits a
     cell."""
     half = -(-len(xs) // 2)
-    cells = [f"{x} & {_thousands(y)}" for x, y in zip(xs, ys)]
+    cells = [f"{x} & {_thousands(y, conv)}" for x, y in zip(xs, ys)]
     left, right = cells[:half], cells[half:] + ["&"] * (2 * half - len(cells))
     head = r"\text{age } x & \text{price } y\text{ (R)}"
     body = r" \\ ".join(f"{a} & & {b}" for a, b in zip(left, right))
@@ -1722,27 +1794,27 @@ def _rd_line(p: dict) -> tuple[float, float]:
     return _half_up(res["intercept"]), _half_up(res["gradient"])
 
 
-def _money(x: float) -> str:
+def _money(x: float, conv: Conventions) -> str:
     r"""A 2-dp amount in rand as the memo writes it inside a sum: 331\,397{,}20."""
-    return f"{x:,.2f}".replace(",", r"\,").replace(".", "{,}")
+    return f"{x:,.2f}".replace(",", conv.group_tex).replace(".", conv.decimal_tex)
 
 
-def _regression_depreciation_line(p: dict) -> PartText:
+def _regression_depreciation_line(p: dict, *, conv: Conventions) -> PartText:
     a, b = _rd_line(p)
     return PartText(
         r"Determine the equation of the least-squares regression line.",
         [
             r"\text{enter the }(x;\ y)\text{ pairs in STAT mode and read off }A,B",
             MemoLine.of(  # a tick each for A and B
-                Ticked(rf"A = {_money(a)}", engine=1),
-                Ticked(rf",\quad B = -{_money(-b)}", engine=1),
+                Ticked(rf"A = {_money(a, conv)}", engine=1),
+                Ticked(rf",\quad B = -{_money(-b, conv)}", engine=1),
             ),
-            MemoLine(rf"\hat{{y}} = {_money(a)} - {_money(-b)}x", hand=1),
+            MemoLine(rf"\hat{{y}} = {_money(a, conv)} - {_money(-b, conv)}x", hand=1),
         ],
     )
 
 
-def _regression_depreciation_predict(p: dict) -> PartText:
+def _regression_depreciation_predict(p: dict, *, conv: Conventions) -> PartText:
     a, b = _rd_line(p)
     x = p["x_pred"]
     pred = _half_up(sympy.Rational(str(a)) + sympy.Rational(str(b)) * x)
@@ -1750,19 +1822,22 @@ def _regression_depreciation_predict(p: dict) -> PartText:
         rf"Predict the asking price of one of these {p['vehicle']} that is {x} years "
         "old.",
         [
-            MemoLine(rf"\hat{{y}} = {_money(a)} - {_money(-b)}({x})", hand=1),
-            MemoLine(rf"\hat{{y}} = \text{{R}}\,{_money(pred)}", engine=1),
+            MemoLine(
+                rf"\hat{{y}} = {_money(a, conv)} - {_money(-b, conv)}({x})", hand=1
+            ),
+            MemoLine(rf"\hat{{y}} = {conv.currency_tex}{_money(pred, conv)}", engine=1),
         ],
     )
 
 
-def _regression_depreciation_valid(p: dict) -> PartText:
+def _regression_depreciation_valid(p: dict, *, conv: Conventions) -> PartText:
     res = _rd_res(p)
     r, verdict = res["correlation"], res["validity"]
-    size = _numtex(f"{abs(r):.4f}")
+    size = conv.num_tex(f"{abs(r):.4f}")
     if verdict == "valid":
         why = [
-            rf"|r| = {size} \ge 0{{,}}7:\ \text{{a strong correlation}}",
+            rf"|r| = {size} {conv.ge} {conv.num_tex(0.7)}:\ "
+            r"\text{a strong correlation}",
             MemoLine(
                 r"\text{the points lie close to the line, so the prediction is valid}",
                 engine=1,
@@ -1770,7 +1845,7 @@ def _regression_depreciation_valid(p: dict) -> PartText:
         ]
     else:
         why = [
-            rf"|r| = {size} < 0{{,}}5:\ \text{{a weak correlation}}",
+            rf"|r| = {size} < {conv.num_tex(0.5)}:\ \text{{a weak correlation}}",
             MemoLine(
                 r"\text{the points are scattered far from the line, so the prediction "
                 r"is not valid}",
@@ -1780,20 +1855,21 @@ def _regression_depreciation_valid(p: dict) -> PartText:
     return PartText(
         "Write down the correlation coefficient, and use it to decide whether the "
         "prediction above is valid. (Answer valid or not valid.)",
-        [MemoLine(rf"r = {_numtex(f'{r:.4f}')}", engine=1), *why],
+        [MemoLine(rf"r = {conv.num_tex(f'{r:.4f}')}", engine=1), *why],
     )
 
 
-def _regression_depreciation_decrease(p: dict) -> PartText:
+def _regression_depreciation_decrease(p: dict, *, conv: Conventions) -> PartText:
     _, b = _rd_line(p)
     return PartText(
         "Use the regression line to write down the average yearly decrease in the "
         f"asking price of these {p['vehicle']}.",
         [
-            rf"B = -{_money(-b)}:\ \text{{each year of age lowers }}\hat{{y}}"
-            rf"\text{{ by }}{_money(-b)}",
+            rf"B = -{_money(-b, conv)}:\ \text{{each year of age lowers }}\hat{{y}}"
+            rf"\text{{ by }}{_money(-b, conv)}",
             MemoLine(
-                rf"\text{{average yearly decrease}} = \text{{R}}\,{_money(-b)}",
+                rf"\text{{average yearly decrease}} ="
+                rf" {conv.currency_tex}{_money(-b, conv)}",
                 engine=1,
             ),
         ],
@@ -1809,7 +1885,9 @@ REGRESSION_DEPRECIATION_PARTS = (
 
 
 @registers(cumulative_skew_missing)
-def template_cumulative_skew_missing(params: dict, detail: str = "full") -> ProblemCard:
+def template_cumulative_skew_missing(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     """Compound (shared-stem) card for 2025 Nov P2 2: a cumulative frequency table
     of times, then n quiz scores with one withheld; the total, a count between two
     boundaries, the histogram (hand-marked; the memo draws it), the skew, and the
@@ -1820,20 +1898,23 @@ def template_cumulative_skew_missing(params: dict, detail: str = "full") -> Prob
             f"a group of {params['context'].split(' ', 1)[0]} "
             f"{params['context'].split(' ', 1)[1]}."
         ),
-        display_math=_cum_table_latex(params),
+        display_math=_cum_table_latex(params, conv),
         worked_steps=[],
         subparts=compose_parts(
-            CUMULATIVE_SKEW_MISSING_PARTS, cumulative_skew_missing, params, detail
+            bind_conv(CUMULATIVE_SKEW_MISSING_PARTS, conv),
+            cumulative_skew_missing,
+            params,
+            detail,
         ),
     )
 
 
-def _cum_label(lo: int, hi: int) -> str:
-    return rf"{lo} < t \le {hi}"
+def _cum_label(lo: int, hi: int, conv: Conventions) -> str:
+    return rf"{lo} < t {conv.le} {hi}"
 
 
-def _cum_table_latex(p: dict) -> str:
-    rows = [rf"{_cum_label(0, hi)} & {c}" for hi, c in zip(p["uppers"], p["cum"])]
+def _cum_table_latex(p: dict, conv: Conventions) -> str:
+    rows = [rf"{_cum_label(0, hi, conv)} & {c}" for hi, c in zip(p["uppers"], p["cum"])]
     return (
         r"\begin{array}{c|c}\text{time } t\text{ (minutes)} & "
         r"\text{cumulative frequency} \\ \hline " + r" \\ ".join(rows) + r"\end{array}"
@@ -1844,7 +1925,7 @@ def _csm_res(p: dict) -> dict:
     return cumulative_skew_missing_model(p).results()
 
 
-def _csm_total(p: dict) -> PartText:
+def _csm_total(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "How many people are represented in the table?",
         [
@@ -1853,7 +1934,7 @@ def _csm_total(p: dict) -> PartText:
     )
 
 
-def _csm_between(p: dict) -> PartText:
+def _csm_between(p: dict, *, conv: Conventions) -> PartText:
     lo, hi = p["between_lo"], p["between_hi"]
     cum = dict(zip(p["uppers"], p["cum"]))
     return PartText(
@@ -1891,7 +1972,7 @@ def _histogram_svg(bounds: list[int], freqs: list[int]) -> str:
     )
 
 
-def _csm_histogram(p: dict) -> PartText:
+def _csm_histogram(p: dict, *, conv: Conventions) -> PartText:
     freqs = _csm_res(p)["freqs"]
     b = p["bounds"]
     diffs = [
@@ -1906,7 +1987,7 @@ def _csm_histogram(p: dict) -> PartText:
             MemoLine(r";\ ".join(diffs[:cut]), hand=1),  # two frequencies right
             MemoLine(r";\ ".join(diffs[cut:]), hand=1),  # all of them
             r"\text{bars on }"
-            + r",\ ".join(_cum_label(lo, hi) for lo, hi in zip(b[:3], b[1:4]))
+            + r",\ ".join(_cum_label(lo, hi, conv) for lo, hi in zip(b[:3], b[1:4]))
             + r",\ \ldots",
             MemoLine(
                 r"\text{heights }" + r";\ ".join(map(str, freqs)) + r"\text{, no gaps}",
@@ -1917,7 +1998,7 @@ def _csm_histogram(p: dict) -> PartText:
     )
 
 
-def _csm_skew(p: dict) -> PartText:
+def _csm_skew(p: dict, *, conv: Conventions) -> PartText:
     b, f = p["bounds"], _csm_res(p)["freqs"]
     skew = _csm_res(p)["skew"]
     mean = stats.grouped_mean(b, f)
@@ -1929,7 +2010,7 @@ def _csm_skew(p: dict) -> PartText:
             # the middle class's midpoint: whole, or a half when w is odd
             r"\text{mean} = \text{median} = "
             + (str(int(mean)) if mean == int(mean) else f"{float(mean):.1f}").replace(
-                ".", "{,}"
+                ".", conv.decimal_tex
             ),
         ]
     else:
@@ -1937,8 +2018,8 @@ def _csm_skew(p: dict) -> PartText:
         rel = ">" if side == "right" else "<"
         steps = [
             rf"\text{{the bars tail off to the {side}}}",
-            rf"\text{{mean}} \approx {_dp2tex(_half_up(mean))} {rel} "
-            rf"\text{{median}} \approx {_dp2tex(_half_up(median))}",
+            rf"\text{{mean}} \approx {conv.dp2tex(_half_up(mean))} {rel} "
+            rf"\text{{median}} \approx {conv.dp2tex(_half_up(median))}",
         ]
     return PartText(
         "Comment on the skewness of the data. (Answer positively skewed, "
@@ -1947,7 +2028,7 @@ def _csm_skew(p: dict) -> PartText:
     )
 
 
-def _csm_outside(p: dict) -> PartText:
+def _csm_outside(p: dict, *, conv: Conventions) -> PartText:
     res = _csm_res(p)
     n, m = p["n_scores"], p["mean_given"]
     shown, x = p["shown"], int(res["missing"])
@@ -1965,10 +2046,10 @@ def _csm_outside(p: dict) -> PartText:
                 rf"\dfrac{{{' + '.join(map(str, shown))} + x}}{{{n}}} = {m}", hand=1
             ),
             MemoLine(rf"x + {sum(shown)} = {n * m}\;\Rightarrow\; x = {x}", engine=1),
-            MemoLine(rf"\sigma = {_dp2tex(sd)}", engine=1),
+            MemoLine(rf"\sigma = {conv.dp2tex(sd)}", engine=1),
             MemoLine(
-                rf"(\bar{{x}} - \sigma;\ \bar{{x}} + \sigma) = ({_dp2tex(lo)};\ "
-                rf"{_dp2tex(hi)})",
+                rf"(\bar{{x}} - \sigma;\ \bar{{x}} + \sigma) = ({conv.dp2tex(lo)};\ "
+                rf"{conv.dp2tex(hi)})",
                 hand=1,
             ),
             rf"\text{{outside: }}{listed}",

@@ -21,11 +21,13 @@ from content.problems.exponential_equation_lead import exponential_equation_lead
 from content.problems.exponential_equation_two_unknowns import (
     exponential_equation_two_unknowns,
 )
+from content.problems.monomial_quotient_indices import monomial_quotient_indices
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
     Ticked,
 )
+from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._format import (
     _signed,
@@ -46,7 +48,7 @@ def _pn_exp(p: int, off: int) -> str:
 
 @registers(exponent_variable_simplify)
 def template_exponent_variable_simplify(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     b, p, k, m = params["base"], params["p"], params["k"], params["m"]
     a, c, d = params["a"], params["c"], params["d"]
@@ -71,7 +73,7 @@ def template_exponent_variable_simplify(
 
 @registers(exponent_algebraic_simplify)
 def template_exponent_algebraic_simplify(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     ck, k, a, b_c, c_c, t = (
         params["Ck"],
@@ -101,7 +103,9 @@ def template_exponent_algebraic_simplify(
 
 @registers(exponential_equation)
 @registers(exponential_equation_split)
-def template_exponential_equation(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_equation(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     k = params["base"]
     b, c = params["b_coef"], params["c_coef"]
     cands = sorted(params["candidate_u"])
@@ -133,7 +137,9 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
     if rejected:
         rej = r",\ ".join(str(u) for u in rejected)
         steps.append(
-            MemoLine(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)", engine=1)
+            MemoLine(
+                rf"{rej} {conv.le} 0 \Rightarrow \text{{reject }}({k}^x > 0)", engine=1
+            )
         )
     for i, u in enumerate(valid):
         m, v = 0, 1
@@ -157,7 +163,9 @@ def template_exponential_equation(params: dict, detail: str = "full") -> Problem
 
 
 @registers(exponential_common_base)
-def template_exponential_common_base(params: dict, detail: str = "full") -> ProblemCard:
+def template_exponential_common_base(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
     a = params["base"]
     k, n = params["k"], params["n"]
     coeff, power, total = params["coeff"], params["power"], params["total"]
@@ -185,7 +193,7 @@ def template_exponential_common_base(params: dict, detail: str = "full") -> Prob
 
 @registers(exponent_simplify_constant)
 def template_exponent_simplify_constant(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     a, m, k = params["a"], params["m"], params["k"]
     ans = params["answer"]
@@ -215,7 +223,7 @@ def template_exponent_simplify_constant(
 
 @registers(exponential_equation_two_unknowns)
 def template_exponential_equation_two_unknowns(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """2023 Nov P1 1.3: p^(m+a) ± p^(m+b) = q^(n+c) ± q^(n+d) for integers m and n;
     find m + n. The memo factors each side, writes each bracket as a power of the
@@ -279,7 +287,7 @@ def _tu_side(p: dict, v: str) -> dict:
 
 @registers(exponential_equation_lead)
 def template_exponential_equation_lead(
-    params: dict, detail: str = "full"
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """TODO: the card for 2025 November P1 1.1.4."""
     """Substitute, factorise the non-monic trinomial, reject u ≤ 0, then each kept
@@ -308,7 +316,9 @@ def template_exponential_equation_lead(
     if rejected:
         rej = r",\ ".join(_tex_rational(u) for u in rejected)
         steps.append(
-            MemoLine(rf"{rej} \le 0 \Rightarrow \text{{reject }}({k}^x > 0)", engine=1)
+            MemoLine(
+                rf"{rej} {conv.le} 0 \Rightarrow \text{{reject }}({k}^x > 0)", engine=1
+            )
         )
     valid = sorted(params["valid_u"])
     for i, u in enumerate(valid):
@@ -346,3 +356,36 @@ def _tex_rational(v) -> str:
         return str(v.p)
     sign = "-" if v < 0 else ""
     return rf"{sign}\frac{{{abs(v.p)}}}{{{v.q}}}"
+
+
+@registers(monomial_quotient_indices)
+def template_monomial_quotient_indices(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Simplify (x^a y^b) ÷ (x^c y^d) by subtracting the indices letter by letter
+    (Cambridge 0580 2025 Specimen P4 3)."""
+    letters, top, below = params["letters"], params["top"], params["below"]
+
+    def power(letter: str, index) -> str:
+        return letter if index == 1 else f"{letter}^{{{index}}}"
+
+    def monomial(indices) -> str:
+        return "".join(power(c, i) for c, i in zip(letters, indices, strict=True))
+
+    def difference(a: int, c: int) -> str:
+        return f"{a}-({c})" if c < 0 else f"{a}-{c}"
+
+    rows = zip(letters, top, below, strict=True)
+    subtracted = r"\,".join(f"{c}^{{{difference(a, b)}}}" for c, a, b in rows)
+    answer = monomial((params["x_index"], params["y_index"]))
+    full = [
+        rf"{subtracted} \quad \text{{(divide: subtract the indices)}}",
+        rf"= {answer}",
+    ]
+    return ProblemCard(
+        instruction="Simplify.",
+        display_math=(
+            rf"\left({monomial(top)}\right) \div \left({monomial(below)}\right)"
+        ),
+        worked_steps=full if detail == "full" else full[-1:],
+    )
