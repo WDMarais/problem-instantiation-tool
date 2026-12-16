@@ -29,6 +29,11 @@ box has 7.8 GB and each worker holds a whole app.
     uv run python -m worksheets.sweep_seeds paper sheet [--first 1 --last 9999]
     uv run python -m worksheets.sweep_seeds sheet --only linear_collect --last 200
     uv run python -m worksheets.sweep_seeds draft --only 2024_nov_p1
+    uv run python -m worksheets.sweep_seeds paper sheet --pins   # + the pin check
+
+With ``--pins`` the same pass is also ``pin_outputs check``: each served page is
+built once, rendered and hashed, and what it found is saved for ``pin_outputs
+accept``. A deploy then needs one run, not the two (~3 h and ~2 h) back to back.
 
 The exit status is 1 if any page failed, so a deploy script can stop on it.
 """
@@ -67,40 +72,45 @@ class Result:
     page: Page
     secs: float
     err: str  # "" when the page is clean
+    pins: dict[str, str] | None = None  # {question: hash} (pin_outputs), when clean
 
 
 # ── probing one page ──────────────────────────────────────────────────────────
 
 
-def _get_paper(name: str, seed: int) -> str:
-    # The route's own function, called on this thread — not through a TestClient,
+def _get_paper(name: str, seed: int) -> tuple[str, dict[str, str]]:
+    # The route's own steps, called on this thread — not through a TestClient,
     # which runs the route on a thread of its own: the alarm then interrupts only
-    # the wait, the stuck page spins on, and the process can't exit past it.
-    from demo.app import paper
+    # the wait, the stuck page spins on, and the process can't exit past it. The
+    # paper is built once, for the page and for its pins (pin_outputs).
+    from demo.app import _build_paper, _paper_spec, paper_page
+    from worksheets.pin_outputs import hash_paper
 
-    r = paper(name, seed=seed)
+    spec = _paper_spec(name)
+    rendered = _build_paper(name, spec, seed)
+    r = paper_page(name, spec, seed, rendered)
     if r.status_code != 200:
-        return f"HTTP {r.status_code}"
+        return f"HTTP {r.status_code}", {}
     if b"katex" not in r.body:
-        return "no KaTeX in the page"
-    return ""
+        return "no KaTeX in the page", {}
+    return "", hash_paper(rendered)
 
 
-def _build_sheet(name: str, seed: int) -> str:
+def _build_sheet(name: str, seed: int) -> tuple[str, dict[str, str]]:
     from demo.app import _make_sheet
+    from worksheets.pin_outputs import hash_sheet
 
-    _make_sheet(name)(seed=seed)
-    return ""
+    return "", hash_sheet(_make_sheet(name)(seed=seed))
 
 
-def _build_draft(name: str, seed: int) -> str:
+def _build_draft(name: str, seed: int) -> tuple[str, dict[str, str]]:
     from worksheets.paper import DRAFT_PAPERS, build_paper
 
     build_paper(DRAFT_PAPERS[name], seed=seed)
-    return ""
+    return "", {}  # not served, so not pinned
 
 
-PROBES: dict[str, Callable[[str, int], str]] = {
+PROBES: dict[str, Callable[[str, int], tuple[str, dict[str, str]]]] = {
     "paper": _get_paper,
     "sheet": _build_sheet,
     "draft": _build_draft,
@@ -131,8 +141,9 @@ def probe(page: Page, timeout: float | None = None) -> Result:
     previous = signal.signal(signal.SIGALRM, _alarm)
     t = time.perf_counter()
     signal.setitimer(signal.ITIMER_REAL, timeout)
+    pins = None
     try:
-        err = PROBES[page.kind](page.name, page.seed)
+        err, pins = PROBES[page.kind](page.name, page.seed)
     except Exception as e:  # noqa: BLE001 — record every failure, keep sweeping
         # the engine wraps a generator's errors (InstantiationError), so the alarm's
         # Hang can arrive as the cause of something else
@@ -144,7 +155,9 @@ def probe(page: Page, timeout: float | None = None) -> Result:
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous)
-    return Result(page, round(time.perf_counter() - t, 3), err)
+    return Result(
+        page, round(time.perf_counter() - t, 3), err, pins if not err else None
+    )
 
 
 # ── which pages ───────────────────────────────────────────────────────────────
@@ -241,6 +254,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="*", default=(), help="these documents only")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", type=Path, help="also write every page as JSONL")
+    parser.add_argument(
+        "--pins",
+        action="store_true",
+        help="also check served pages against tests/pins/ in the same pass "
+        "(what pin_outputs check does, saved for pin_outputs accept)",
+    )
     args = parser.parse_args(argv)
     if GUARD.timeout is not None:
         # the guard's process would hold the stuck frame, out of the alarm's reach
@@ -252,6 +271,11 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as e:
         parser.error(str(e))
 
+    if args.pins:
+        from worksheets import pin_outputs
+
+        tree = pin_outputs.tree_state()  # before: a file edited mid-run isn't trusted
+    found: dict = {}  # {pin_outputs.Doc: {seed: {question: hash}}}
     out = args.out.open("w") if args.out else None
     tallies: dict[tuple[str, str], Tally] = {}
     t = time.perf_counter()
@@ -259,6 +283,9 @@ def main(argv: list[str] | None = None) -> int:
     for i, r in enumerate(sweep(todo, args.workers), 1):
         progress.done(r.page.kind)
         tallies.setdefault((r.page.kind, r.page.name), Tally()).add(r)
+        if args.pins and r.pins is not None and r.page.kind in pin_outputs.KINDS:
+            doc = pin_outputs.Doc(r.page.kind, r.page.name)
+            found.setdefault(doc, {})[r.page.seed] = r.pins
         if out:
             out.write(json.dumps({**asdict(r.page), "s": r.secs, "err": r.err}) + "\n")
         if r.err:
@@ -268,7 +295,22 @@ def main(argv: list[str] | None = None) -> int:
     if out:
         out.close()
     print(summary(tallies, time.perf_counter() - t))
-    return 1 if any(t.failed for t in tallies.values()) else 0
+    failed = any(t.failed for t in tallies.values())
+    if not args.pins:
+        return 1 if failed else 0
+    if failed:  # a failed page has no hashes: its document's pins can't be checked
+        print("\npins: not checked, since pages failed")
+        return 1
+    seeds = range(args.first, args.last + 1)
+    pins = pin_outputs.gather(found)
+    pin_outputs.save_check(pins, seeds, tree)
+    lines, moved = pin_outputs.review(pins, pins, len(seeds))
+    print(
+        f"\npins: {len(pins)} documents × {len(seeds)} seeds: "
+        + ("MOVED (pin_outputs accept takes these)" if moved else "nothing moved")
+    )
+    print("\n".join(f"  {line}" for line in lines))
+    return 1 if moved else 0
 
 
 if __name__ == "__main__":  # pragma: no cover — the module's own CLI
