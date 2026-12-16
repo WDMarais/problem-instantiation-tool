@@ -5100,19 +5100,14 @@ _C0580_P4 = PaperSpec(
             problem_id="derivative_polynomial",
             stand_in="direction",
         ),
+        # 21 — algebraic_fraction_simplify, built for it (2026-12-16): B1 each
+        # factorisation, A1 the answer in lowest terms; a correct answer implies the
+        # two B1s.
         PaperSlot(
             "21",
             3,
             "simplify an algebraic fraction",
-            static=StaticContent(
-                instruction="Simplify.",
-                display_math=r"\dfrac{3a^2 - 12a}{a^2 - 16}",
-                memo_steps=(
-                    r"3a(a - 4) \quad\text{(B1)}",
-                    r"(a - 4)(a + 4) \quad\text{(B1)}",
-                    r"\dfrac{3a}{a + 4}",
-                ),
-            ),
+            problem_id="algebraic_fraction_simplify",
         ),
         PaperSlot(
             "22(a)(i)",
