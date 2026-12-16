@@ -33,12 +33,15 @@ def _text(
     size: float,
     fill: str,
     italic: bool = False,
+    bold: bool = False,
 ) -> str:
     """A label with a white glyph halo (``paint-order="stroke"``): the fill text is
     drawn over a fat white outline of itself, so it stays legible on top of any chord
     or arc it lands on. Every label in the figure goes through here — one home for the
     "readable at ~300px over a busy diagram" convention."""
     style = ' font-style="italic"' if italic else ""
+    if bold:
+        style += ' font-weight="bold"'
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="middle"'
         f' fill="{fill}"{style} paint-order="stroke" stroke="{_HALO}"'
@@ -56,6 +59,7 @@ class Point:
     label_dir: tuple[float, float] | None = None  # layout-space (x→right, y→up),
     # figure-relative push direction for the label (rotates/reflects with the pose);
     # None = radially outward from the centroid
+    bold: bool = False  # an upright bold label, as a vector's name is printed
 
 
 @dataclass(frozen=True)
@@ -242,7 +246,17 @@ def render_figure(fig: GeometryFigure) -> str:
             d = math.hypot(dx, dy) or 1.0
             lx = px + dx / d * 14
             ly = py + dy / d * 14
-            out.append(_text(lx, ly + 4, text, size=14, fill=_LABEL, italic=True))
+            out.append(
+                _text(
+                    lx,
+                    ly + 4,
+                    text,
+                    size=14,
+                    fill=_LABEL,
+                    italic=not p.bold,
+                    bold=p.bold,
+                )
+            )
 
     out.append("</svg>")
     return "\n".join(out)
