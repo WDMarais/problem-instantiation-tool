@@ -181,6 +181,10 @@ class ProblemCard:
     subparts: list[SubPart] | None = None  # set → this is a compound (shared-stem)
     # the compound's paper-only parts, kept off ``subparts`` (see SubPart)
     paper_parts: list[SubPart] = field(default_factory=list)
+    # a figure the memo shows under its lines, as SubPart.memo_svg does for a part:
+    # for a single question answered on a diagram (a construction), the finished
+    # diagram is the answer
+    memo_svg: str | None = None
 
     def __post_init__(self) -> None:
         if self.subparts and any(sp.paper_only for sp in self.subparts):
