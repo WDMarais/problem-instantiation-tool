@@ -3,7 +3,8 @@ Formatting helpers used by more than one topic module: ``_signed``, ``_par`` and
 ``_par_tex`` for
 LaTeX terms, ``_half_up`` for rounding, and the ``_zar`` / ``_rand`` / ``_dec`` /
 ``_num`` / ``_numtex`` / ``_dp2tex`` number formatters, and ``_ineq`` for a
-solution set in x.
+solution set in x; ``_calc_long`` / ``_calc_value`` for a calculator
+value as a memo writes it, unrounded then rounded to the paper's accuracy.
 """
 
 from __future__ import annotations
@@ -11,6 +12,9 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 
 import sympy
+
+from problem_instantiation_tool.verifier import rounded_text
+from worksheets.conventions import Conventions
 
 
 def _signed(n) -> str:
@@ -97,3 +101,27 @@ def _ineq(s: sympy.Set, var: str = "x") -> str:
         gt = r">" if s.left_open else r"\ge"
         return rf"{var} {gt} {lo}"
     return rf"{lo} {lop} {var} {hip} {hi}"
+
+
+def _calc_long(x: sympy.Expr, accuracy: tuple[str, int], conv: Conventions) -> str:
+    """The working value carried into the next line, unrounded, two figures past
+    the answer's with an ellipsis (``49.398\ldots``); just the value where it is
+    exact at that length (45, 7.5)."""
+    key, n = accuracy
+    longer = rounded_text(x, (key, n + 2))
+    if sympy.N(x - sympy.Rational(longer), 30) == 0:
+        return conv.num_tex(longer.rstrip("0").rstrip(".") if "." in longer else longer)
+    return rf"{conv.num_tex(longer)}\ldots"
+
+
+def _calc_value(
+    x: sympy.Expr, accuracy: tuple[str, int], conv: Conventions, unit: str = ""
+) -> str:
+    """A calculator value as the memo writes it, unrounded and then rounded as the
+    paper wants it (``49.398\ldots^\circ = 49.4^\circ``); once, as the exact value
+    trimmed, where it is exact at that accuracy (``3.6``)."""
+    longer = _calc_long(x, accuracy, conv)
+    rounded = rounded_text(x, accuracy)
+    if sympy.N(x - sympy.Rational(rounded), 30) == 0:
+        return f"{longer}{unit}"  # exact at the paper's accuracy: 3.6, not 3.60
+    return f"{longer}{unit} = {conv.num_tex(rounded)}{unit}"

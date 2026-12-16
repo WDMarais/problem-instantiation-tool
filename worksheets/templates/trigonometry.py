@@ -27,6 +27,7 @@ from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.mast_area_angle import mast_area_angle
 from content.problems.puppet_stage import puppet_stage
+from content.problems.quadrilateral_two_triangles import quadrilateral_two_triangles
 from content.problems.quotient_identity import quotient_identity
 from content.problems.ratio_double_reduction import model as rdr_model
 from content.problems.ratio_double_reduction import ratio_double_reduction
@@ -100,6 +101,7 @@ from worksheets.templates._compound import (
     bind_conv,
     compose_parts,
 )
+from worksheets.templates._format import _calc_long, _calc_value
 
 _CUP = r"\ \cup\ "  # between the intervals of a union
 
@@ -4244,4 +4246,145 @@ PUPPET_STAGE_PARTS = (
     PartSpec("diagonal", _puppet_stage_diagonal, default_marks=2),
     PartSpec("base", _puppet_stage_base, default_marks=2),
     PartSpec("apex", _puppet_stage_apex, default_marks=4),
+)
+
+
+@registers(quadrilateral_two_triangles)
+def template_quadrilateral_two_triangles(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 13: the
+    quadrilateral ABCD of two triangles on AC, right-angled at B; (a) angle BAC,
+    (b) BD, (c) the distance from D to AC (see
+    ``content/problems/quadrilateral_two_triangles.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ "
+            f"and $ACD$. Angle $ABC = 90^\\circ$, $AB = {p['ab']}$ cm, "
+            f"$BC = {p['bc']}$ cm, $AD = {p['ad']}$ cm and angle "
+            f"$DAC = {p['dac']}^\\circ$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=quadrilateral_two_triangles_svg(p),
+        subparts=compose_parts(
+            bind_conv(QUADRILATERAL_TWO_TRIANGLES_PARTS, conv),
+            quadrilateral_two_triangles,
+            params,
+            detail,
+        ),
+    )
+
+
+def quadrilateral_two_triangles_svg(p: dict) -> str:
+    """ABCD drawn to scale: A at the origin, AB along the x-axis, BC up from B,
+    and D on the far side of AC from B. BD, the length asked for, is not drawn."""
+    ab, bc, ad = p["ab"], p["bc"], p["ad"]
+    to_d = math.atan2(bc, ab) + math.radians(p["dac"])
+    dx, dy = ad * math.cos(to_d), ad * math.sin(to_d)
+
+    def side(name: str, x0: float, y0: float, x1: float, y1: float, text: str):
+        # a bare label at the side's midpoint, pushed out on its right-hand normal
+        # (each side runs anticlockwise round the figure, so right is outside)
+        return Point(
+            name, (x0 + x1) / 2, (y0 + y1) / 2, dot=False,
+            label=text, label_dir=(y1 - y0, x0 - x1),
+        )  # fmt: skip
+
+    fig = GeometryFigure(
+        points=[
+            Point("A", 0.0, 0.0, label_dir=(-1.0, -0.4)),
+            Point("B", float(ab), 0.0, label_dir=(1.0, -0.4)),
+            Point("C", float(ab), float(bc)),
+            Point("D", dx, dy),
+            side("sAB", 0.0, 0.0, ab, 0.0, f"{ab} cm"),
+            side("sBC", ab, 0.0, ab, bc, f"{bc} cm"),
+            side("sAD", dx, dy, 0.0, 0.0, f"{ad} cm"),
+        ],
+        segments=[
+            Segment("A", "B"),
+            Segment("B", "C"),
+            Segment("C", "D"),
+            Segment("D", "A"),
+            Segment("A", "C"),
+        ],
+        angles=[
+            Angle(vertex="B", a="A", b="C", right=True),
+            Angle(vertex="A", a="C", b="D", label=f"{p['dac']}°", radius=34),
+        ],
+        width=320,
+        height=260,
+    )
+    return render_figure(fig)
+
+
+_QTT_DP1 = ("dp", 1)
+_QTT_DEG = r"^\circ"
+_QTT_CM = r"\ \text{cm}"
+_QTT_SF3 = ("sf", 3)
+
+
+def _quadrilateral_two_triangles_angle(p: dict, *, conv: Conventions) -> PartText:
+    return PartText(
+        "Calculate angle $BAC$.",
+        [
+            MemoLine(
+                rf"\tan(\text{{angle }} BAC) = \frac{{BC}}{{AB}}"
+                rf" = \frac{{{p['bc']}}}{{{p['ab']}}}",
+                engine=1,
+            ),
+            MemoLine(
+                r"\text{angle } BAC = "
+                + _calc_value(p["bac"], _QTT_DP1, conv, _QTT_DEG),
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _quadrilateral_two_triangles_diagonal(p: dict, *, conv: Conventions) -> PartText:
+    ab, ad = p["ab"], p["ad"]
+    bad = _calc_long(p["bad"], _QTT_DP1, conv)
+    return PartText(
+        "Calculate $BD$.",
+        [
+            MemoLine(
+                rf"\text{{angle }} BAD = {p['dac']}^\circ + "
+                rf"{_calc_long(p['bac'], _QTT_DP1, conv)}^\circ"
+                rf" = {_calc_value(p['bad'], _QTT_DP1, conv, _QTT_DEG)}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"BD^2 = {ab}^2 + {ad}^2 - 2 \times {ab} \times {ad}"
+                rf" \cos {bad}^\circ = {_calc_long(p['bd2'], _QTT_SF3, conv)}",
+                engine=2,
+            ),
+            MemoLine(
+                rf"BD = {_calc_value(p['bd'], _QTT_SF3, conv, _QTT_CM)}", engine=1
+            ),
+        ],
+    )
+
+
+def _quadrilateral_two_triangles_distance(p: dict, *, conv: Conventions) -> PartText:
+    return PartText(
+        "Calculate the shortest distance from $D$ to $AC$.",
+        [
+            r"\text{the shortest distance is along the perpendicular from } D"
+            r"\text{ to } AC",
+            rf"\sin {p['dac']}^\circ = \frac{{\text{{distance}}}}{{{p['ad']}}}",
+            MemoLine(
+                rf"\text{{distance}} = {p['ad']} \sin {p['dac']}^\circ"
+                rf" = {_calc_value(p['distance'], _QTT_SF3, conv, _QTT_CM)}",
+                engine=3,
+            ),
+        ],
+    )
+
+
+QUADRILATERAL_TWO_TRIANGLES_PARTS = (
+    PartSpec("angle", _quadrilateral_two_triangles_angle, default_marks=2),
+    PartSpec("diagonal", _quadrilateral_two_triangles_diagonal, default_marks=4),
+    PartSpec("distance", _quadrilateral_two_triangles_distance, default_marks=3),
 )

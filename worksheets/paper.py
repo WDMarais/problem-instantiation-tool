@@ -4948,58 +4948,18 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
-        # STAND-IN (13(a)–(c)): the source's answers are to 3 sf and 1 dp; ours are
-        # built on 60° angles so every answer is exact.
+        # 13 — quadrilateral_two_triangles, built for it (2026-12-16): the figure
+        # drawn to scale, answers to 3 sf and 1 dp graded by the mark scheme's
+        # ranges (rounded_equality), a correct answer earning its part's marks.
         PaperSlot(
-            "13(a)",
-            2,
-            "right-angled triangle: an angle from tan",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "Quadrilateral $ABCD$ is made of triangles $ABC$ and $ACD$. "
-                    "Triangle $ABC$ has a right angle at $B$, with $AB = 6$ cm and "
-                    "$BC = 6\\sqrt{3}$ cm. In triangle $ACD$, $AD = 8$ cm and "
-                    "$D\\hat{A}C = 60^\\circ$. $B$ and $D$ are on opposite sides of "
-                    "$AC$. Calculate angle $BAC$."
-                ),
-                memo_steps=(
-                    r"\tan B\hat{A}C = \dfrac{6\sqrt{3}}{6} = \sqrt{3}",
-                    r"B\hat{A}C = 60^\circ",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "13(b)",
-            4,
-            "cosine rule across the quadrilateral",
-            stand_in="given",
-            static=StaticContent(
-                instruction="Calculate $BD$, as an exact value.",
-                memo_steps=(
-                    r"B\hat{A}D = 60^\circ + 60^\circ = 120^\circ"
-                    r"\quad\text{(B1, follow through their (a))}",
-                    r"BD^2 = 6^2 + 8^2 - 2(6)(8)\cos 120^\circ \quad\text{(M2)}",
-                    r"= 36 + 64 + 48 = 148",
-                    r"BD = \sqrt{148} = 2\sqrt{37}\ \text{cm}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "13(c)",
-            3,
-            "shortest distance to a line",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "Calculate the shortest distance from $D$ to $AC$, as an exact "
-                    "value."
-                ),
-                memo_steps=(
-                    r"\text{the shortest distance is perpendicular to } AC",
-                    r"\sin 60^\circ = \dfrac{d}{8}",
-                    r"d = 8 \times \tfrac{\sqrt{3}}{2} = 4\sqrt{3}\ \text{cm}",
-                ),
+            "13",
+            9,
+            "tan for an angle, the cosine rule across a quadrilateral, a distance",
+            problem_id="quadrilateral_two_triangles",
+            parts=(
+                PartPick("angle", 2, "(a)"),
+                PartPick("diagonal", 4, "(b)"),
+                PartPick("distance", 3, "(c)"),
             ),
         ),
         PaperSlot(

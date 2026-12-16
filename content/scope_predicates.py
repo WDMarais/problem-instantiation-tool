@@ -195,6 +195,7 @@ from content.problems.quadratic_inequality import (
 )
 from content.problems.quadratic_roots import problem as quadratic_factor
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
+from content.problems.quadrilateral_two_triangles import quadrilateral_two_triangles
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
 from content.problems.reduce_sqrt_real import reduce_sqrt_real
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
@@ -6650,4 +6651,30 @@ def lines_region_draw_in_scope(instance: ProblemInstance) -> list[str]:
     mesh = [sympy.Rational(i, 4) for i in range(1, 32)]
     if not any(inside(x, y) for x in mesh for y in mesh):
         reasons.append("no point of the grid satisfies all three inequalities")
+    return reasons
+
+
+@in_scope_of(quadrilateral_two_triangles)
+def quadrilateral_two_triangles_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the quadrilateral ABCD of two triangles on AC, with AB, BC
+    (right-angled at B), AD and angle DAC. The tutee finds angle BAC, BD and the
+    distance from D to AC. In scope when the three sides are whole centimetres 5
+    to 20 and the angle a whole number of degrees 20 to 80, and angle BAD (BAC +
+    DAC) is under 180°, so BD crosses a quadrilateral rather than a reflex corner
+    at A — checked in floats, independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    sides = {k: p[k] for k in ("ab", "bc", "ad")}
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in sides.values()):
+        return [f"sides {sides} are not whole centimetres"]
+    if not isinstance(p["dac"], int):
+        return [f"angle DAC = {p['dac']!r} is not a whole number of degrees"]
+    for k, v in sides.items():
+        if not 5 <= v <= 20:
+            reasons.append(f"{k.upper()} = {v} cm outside 5 to 20")
+    if not 20 <= p["dac"] <= 80:
+        reasons.append(f"angle DAC = {p['dac']}° outside 20° to 80°")
+    bad = math.degrees(math.atan(p["bc"] / p["ab"])) + p["dac"]
+    if bad >= 180:
+        reasons.append(f"angle BAD = {bad:.1f}°: A is a reflex corner")
     return reasons
