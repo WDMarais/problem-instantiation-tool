@@ -45,8 +45,9 @@ from content.problems.tree_total_backwards import tree_total_backwards
 from content.problems.two_way_independent_cell import CONTEXTS as TW_CONTEXTS
 from content.problems.two_way_independent_cell import two_way_independent_cell
 from content.problems.venn_totals_independence import venn_totals_independence
+from content.problems.venn_two_set_counts import venn_two_set_counts
 from render.geometry import GeometryFigure, Point, Segment, render_figure
-from render.venn import REGION_SPOTS, blank_venn3, filled_venn3
+from render.venn import REGION_SPOTS, blank_venn3, filled_venn3, venn2
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
@@ -1489,3 +1490,67 @@ TWO_WAY_INDEPENDENT_CELL_PARTS = (
     PartSpec("show", _tw_show, default_marks=3),
     PartSpec("joint", _tw_joint, default_marks=3),
 )
+
+
+@registers(venn_two_set_counts)
+def template_venn_two_set_counts(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Two sets from their totals (Cambridge 0580 2025 Specimen P4 11): the stem
+    prints n(ℰ), the count outside both, n(A) and n(B), and the diagram with the
+    outside count in; (a) the overlap, (b) one set only."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            rf"$n(\mathscr{{E}}) = {p['n_total']}$, "
+            rf"$n\left((A \cup B)'\right) = {p['none']}$, "
+            rf"$n(A) = {p['n_a']}$ and $n(B) = {p['n_b']}$. "
+            "The Venn diagram shows the count outside both sets."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=venn2({"none": p["none"]}),
+        subparts=compose_parts(
+            bind_conv(VENN_TWO_SET_COUNTS_PARTS, conv),
+            venn_two_set_counts,
+            params,
+            detail,
+        ),
+    )
+
+
+def _venn_two_set_counts_intersection(p: dict, *, conv: Conventions) -> PartText:
+    filled = {
+        "a_only": p["a_only"],
+        "b_only": p["b_only"],
+        "ab": p["both"],
+        "none": p["none"],
+    }
+    return PartText(
+        r"Find $n(A \cap B)$.",
+        [
+            rf"n(A \cup B) = {p['n_total']} - {p['none']} = {p['union']}",
+            rf"n(A \cap B) = {p['n_a']} + {p['n_b']} - {p['union']} = {p['both']}"
+            r" \quad \text{(the overlap is counted in both totals)}",
+        ],
+        memo_svg=venn2(filled),
+    )
+
+
+def _venn_two_set_counts_only(p: dict, *, conv: Conventions) -> PartText:
+    if p["only"] == "b":
+        asked, total = r"A' \cap B", p["n_b"]
+    else:
+        asked, total = r"A \cap B'", p["n_a"]
+    return PartText(
+        f"Find $n({asked})$.",
+        [rf"n({asked}) = {total} - {p['both']} = {p['answer_only']}"],
+    )
+
+
+VENN_TWO_SET_COUNTS_PARTS = (
+    PartSpec("intersection", _venn_two_set_counts_intersection, default_marks=2),
+    PartSpec("only", _venn_two_set_counts_only, default_marks=1),
+)
+
+
