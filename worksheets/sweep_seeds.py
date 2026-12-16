@@ -13,8 +13,8 @@ Three kinds of page, each probed the cheapest way that still means something:
 - **paper** — every paper the site serves (``PAPERS``), through the
   ``/paper/<id>?seed=N`` route's own function with its KaTeX pre-render (the HTTP
   layer around it doesn't vary by seed). A page fails on an exception, on anything
-  but a 200, or on a 200 with no KaTeX in it. About 0.5 s a page: ~1 h for the two
-  2025 papers on 4 workers.
+  but a 200, or on a 200 with no KaTeX in it. About 0.5 s of work a page;
+  600 pages took 41 s on 8 workers (2026-12-16).
 - **sheet** — every acquisition sheet (``SHEETS``), generation only. The sheet's
   HTML is the a4 renderer over that data, which the paper sweep already exercises;
   what varies by seed is the draw. About 10 s for all of them.
@@ -252,7 +252,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--first", type=int, default=1)
     parser.add_argument("--last", type=int, default=MAX_SEED)
     parser.add_argument("--only", nargs="*", default=(), help="these documents only")
-    parser.add_argument("--workers", type=int, default=4)
+    # 8: the fastest on this 12-core machine (4: 53 s, 8: 41 s, 12: 50 s for 600
+    # paper pages, 2026-12-16)
+    parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--out", type=Path, help="also write every page as JSONL")
     parser.add_argument(
         "--pins",

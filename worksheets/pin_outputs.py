@@ -395,7 +395,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--first", type=int, default=1)
     parser.add_argument("--last", type=int, default=MAX_SEED)
     parser.add_argument("--only", nargs="*", default=(), help="these documents only")
-    parser.add_argument("--workers", type=int, default=4)
+    # 8: the fastest on this 12-core machine (4: 53 s, 8: 41 s, 12: 50 s for 600
+    # paper pages, 2026-12-16)
+    parser.add_argument("--workers", type=int, default=8)
     parser.add_argument(
         "--accept", action="store_true", help="rewrite the pins with what was found"
     )
