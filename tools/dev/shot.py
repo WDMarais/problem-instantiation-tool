@@ -106,7 +106,7 @@ def label(page, url: str, lab: str, out: str, tab: str, height: int) -> None:
 _ROWS = """(q) => {
   const rows = [...document.querySelectorAll('#memo .memo-row')].filter(r => {
     const n = r.querySelector('.memo-num')?.textContent.trim() || '';
-    return n === q || n.startsWith(q + '.');
+    return n === q || n.startsWith(q + '.') || n.startsWith(q + '(');
   });
   if (!rows.length) return null;
   const top = rows[0].getBoundingClientRect().top + window.scrollY;
@@ -122,7 +122,7 @@ def memo(page, url: str, qnum: str, out: str) -> None:
     _open_tab(page, "memo")
     span = page.evaluate(_ROWS, qnum)
     if span is None:
-        raise LabelNotFoundError(f"no memo row is numbered {qnum} or {qnum}.*")
+        raise LabelNotFoundError(f"no memo row is {qnum}, {qnum}.* or {qnum}(*)")
     top, height = span
     clip = {"x": 0, "y": max(0, top - 10), "width": 1200, "height": height + 20}
     page.screenshot(path=out, full_page=True, clip=clip)
