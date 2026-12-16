@@ -4582,20 +4582,13 @@ _C0580_P4 = PaperSpec(
             "laws of indices: a quotient of monomials",
             problem_id="monomial_quotient_indices",
         ),
+        # 4 — linear_function_range, built for it (2026-12-16): the range graded
+        # whole, a mark off per value wrong or missing (the source's B1 for two).
         PaperSlot(
             "4",
             2,
             "range of a linear function on a finite domain",
-            static=StaticContent(
-                instruction=(
-                    "$f(x) = 4x - 7$, and the domain of $f$ is $\\{-2,\\ 1,\\ 3\\}$. "
-                    "Find the range of $f$."
-                ),
-                memo_steps=(
-                    r"f(-2) = -15,\quad f(1) = -3,\quad f(3) = 5",
-                    r"\text{range} = \{-15,\ -3,\ 5\}",
-                ),
-            ),
+            problem_id="linear_function_range",
         ),
         # STAND-IN: the source states the scale in words only; ours also draws a
         # scale bar, so the item survives a printer's "fit to page".

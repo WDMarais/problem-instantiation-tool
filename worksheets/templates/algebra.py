@@ -31,6 +31,7 @@ from content.problems.linear_equations import (
     linear_rational,
     simultaneous_2x2,
 )
+from content.problems.linear_function_range import linear_function_range
 from content.problems.monic_factorise import problem as monic_factorise_problem
 from content.problems.nested_radical_equation import nested_radical_equation
 from content.problems.nonlinear_simultaneous import (
@@ -1221,3 +1222,30 @@ ROOT_FORMULA_SUBSTITUTE_REARRANGE_PARTS = (
 )
 
 
+@registers(linear_function_range)
+def template_linear_function_range(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The range of f(x) = ax + b on a three-value domain: each value's image, then
+    the set of them (Cambridge 0580 2025 Specimen P4 4)."""
+    a, b = params["a"], params["b"]
+    rule = f"{_term(a, 'x')} {_add_const(b)}".strip()
+
+    def _set(values) -> str:
+        return r"\{" + r",\ ".join(str(v) for v in values) + r"\}"
+
+    times = {1: "", -1: "-"}.get(a, str(a))  # 3(-2), -(-2), (-2)
+    full = [
+        f"f({x}) = "
+        + " ".join(filter(None, (f"{times}{_paren(x)}", _add_const(b))))
+        + f" = {y}"
+        for x, y in zip(params["domain"], params["images"], strict=True)
+    ]
+    full.append(r"\text{range} = " + _set(sorted(params["images"])))
+    return ProblemCard(
+        instruction=(
+            f"The domain of $f$ is ${_set(params['domain'])}$. Find the range of $f$."
+        ),
+        display_math=f"f(x) = {rule}",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
