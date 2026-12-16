@@ -4830,39 +4830,15 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 6 — cuboid_spheres_left, built for it (2026-12-16): the radius to 2 dp as
+        # the source's; the volume left to 3 sf by rounded_equality (or exact, in
+        # pi); a correct answer earns its part's M1.
         PaperSlot(
-            "6(a)",
-            2,
-            "cuboid: height from volume",
-            static=StaticContent(
-                instruction=(
-                    "A solid metal cuboid has a volume of 720 cm³ and a base of 8 cm "
-                    "by 9 cm. Calculate the height of the cuboid."
-                ),
-                memo_steps=(
-                    r"8 \times 9 \times h = 720",
-                    r"h = 10\text{ cm}",
-                ),
-            ),
-        ),
-        # STAND-IN: the source wants the answer to 3 significant figures; ours asks
-        # for it in terms of π until pit has a 3-sf answer kind.
-        PaperSlot(
-            "6(b)",
-            2,
-            "spheres cast from the cuboid: volume left over",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "The cuboid is melted down and made into 400 spheres, each of "
-                    "radius 0.6 cm. Find the volume of metal not used, in cm³. Give "
-                    "your answer in terms of $\\pi$."
-                ),
-                memo_steps=(
-                    r"400 \times \tfrac{4}{3}\pi (0.6)^3 = 115.2\pi",
-                    r"720 - 115.2\pi\ \text{cm}^3",
-                ),
-            ),
+            "6",
+            4,
+            "cuboid: height from volume; metal left after casting spheres",
+            problem_id="cuboid_spheres_left",
+            parts=(PartPick("height", 2, "(a)"), PartPick("left", 2, "(b)")),
         ),
         # 7: a correct total earns its M2 with it (Cambridge's full marks); the
         # completed tree is hand-marked (M1 for two or three of the four branches).

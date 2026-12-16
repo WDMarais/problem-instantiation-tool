@@ -16,6 +16,7 @@ from content.problems.ap_trig_general_solution import ap_trig_general_solution
 from content.problems.building_worker import building_worker
 from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.cubes_identity_proof import cubes_identity_proof
+from content.problems.cuboid_spheres_left import cuboid_spheres_left
 from content.problems.double_angle_extreme import double_angle_extreme
 from content.problems.double_angle_extreme import model as dae_model
 from content.problems.double_angle_in_p import double_angle_in_p
@@ -95,7 +96,7 @@ from render.graph import render_trig_graph
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
 from worksheets.cards import MemoLine, ProblemCard, Ticked
-from worksheets.conventions import NSC, Conventions
+from worksheets.conventions import CAMBRIDGE, NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._compound import (
     PartSpec,
@@ -103,7 +104,7 @@ from worksheets.templates._compound import (
     bind_conv,
     compose_parts,
 )
-from worksheets.templates._format import _calc_long, _calc_value
+from worksheets.templates._format import _calc_long, _calc_value, _dec_exact
 
 _CUP = r"\ \cup\ "  # between the intervals of a union
 
@@ -4499,3 +4500,70 @@ def template_prism_equilateral_surface(
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )
+
+
+@registers(cuboid_spheres_left)
+def template_cuboid_spheres_left(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 6: a solid
+    metal cuboid of known volume; (a) its height, (b) the metal left after casting
+    spheres (see ``content/problems/cuboid_spheres_left.py``)."""
+    return ProblemCard(
+        instruction=(
+            f"A cuboid of solid metal has a volume of {params['volume']} cm³."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            bind_conv(CUBOID_SPHERES_LEFT_PARTS, conv),
+            cuboid_spheres_left,
+            params,
+            detail,
+        ),
+    )
+
+
+def _cuboid_spheres_left_height(p: dict, *, conv: Conventions) -> PartText:
+    ln, w, v = p["length"], p["width"], p["volume"]
+    return PartText(
+        f"The base of the cuboid measures {ln} cm by {w} cm. "
+        "Calculate the height of the cuboid.",
+        [
+            MemoLine(rf"{ln} \times {w} \times h = {v}", engine=1),
+            MemoLine(
+                rf"h = \frac{{{v}}}{{{ln} \times {w}}} = {p['height']}\ \text{{cm}}",
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _cuboid_spheres_left_left(p: dict, *, conv: Conventions) -> PartText:
+    sf3, cm3 = ("sf", 3), r"\ \text{cm}^3"
+    r = _dec_exact(p["radius"], conv)
+    spheres = _calc_long(p["spheres_volume"], sf3, conv)
+    radius = conv.num_text(_dec_exact(p["radius"], CAMBRIDGE))
+    return PartText(
+        f"The cuboid is melted down and cast into {p['count']} spheres, each of "
+        f"radius {radius} cm, with some metal left over. Find the volume of the "
+        "metal left over.",
+        [
+            MemoLine(
+                rf"\text{{volume of the spheres}} = {p['count']} \times"
+                rf" \tfrac{{4}}{{3}} \pi \times {r}^3 = {spheres}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{left over}} = {p['volume']} - {spheres}"
+                rf" = {_calc_value(p['left'], sf3, conv, cm3)}",
+                engine=1,
+            ),
+        ],
+    )
+
+
+CUBOID_SPHERES_LEFT_PARTS = (
+    PartSpec("height", _cuboid_spheres_left_height, default_marks=2),
+    PartSpec("left", _cuboid_spheres_left_left, default_marks=2),
+)
