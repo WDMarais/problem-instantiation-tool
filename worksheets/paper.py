@@ -4702,25 +4702,18 @@ _C0580_P4 = PaperSpec(
             "integers satisfying a double inequality",
             problem_id="integers_in_double_inequality",
         ),
-        # STAND-IN: the source prints one side for the student to build on; ours has
-        # the student draw it first.
+        # 2 — triangle_construct_sss, built for it (2026-12-16): PQ printed upright to
+        # true size, as the source's; hand-marked (B2 with arcs, B1 without), the
+        # memo drawing the construction to mark against.
+        # STAND-IN: the source gives PQ only as drawn; ours also states its length,
+        # so a page a printer shrinks can still be redrawn to size.
         PaperSlot(
             "2",
             2,
             "construct a triangle from three sides",
+            problem_id="triangle_construct_sss",
+            auto_marks=0,
             stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "Draw a line $AB$ of length 8 cm. Then, using a ruler and "
-                    "compasses only, construct triangle $ABC$ with $BC = 6$ cm and "
-                    "$AC = 9$ cm. Leave your construction arcs."
-                ),
-                memo_steps=(
-                    r"\text{arc of radius } 6\text{ cm centred on } B",
-                    r"\text{arc of radius } 9\text{ cm centred on } A",
-                    r"C \text{ where the arcs cross; join } AC \text{ and } BC",
-                ),
-            ),
         ),
         # 3 — monomial_quotient_indices, built for it (2026-12-15): a mark for each
         # letter's index, the source's B1 for either one right.
