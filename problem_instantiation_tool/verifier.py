@@ -263,9 +263,10 @@ def _quantize(v: Decimal, place: int, rounding: str) -> Decimal:
 
 def rounded_text(canonical: Any, accuracy: tuple[str, int]) -> str:
     """The answer as the paper wants it written: ``canonical`` rounded half up to
-    ``accuracy`` (``("sf", 3)`` or ``("dp", 1)``), e.g. "49.4" or "500"."""
+    ``accuracy`` (``("sf", 3)`` or ``("dp", 1)``), e.g. "49.4" or "500"; in
+    positional notation, so 1499.9 to 3 sf is "1500", not Decimal's "1.50E+3"."""
     v = _true_decimal(canonical)
-    return str(_quantize(v, _place(v, accuracy), ROUND_HALF_UP))
+    return format(_quantize(v, _place(v, accuracy), ROUND_HALF_UP), "f")
 
 
 def _exact_number(value: Any) -> sympy.Basic | None:
