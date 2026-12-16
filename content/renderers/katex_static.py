@@ -16,7 +16,8 @@ Entry points:
 - :func:`stylesheet` / :func:`font` — the same stylesheet and fonts as files, for
   a site that links them once rather than sending them with every page.
 - :func:`prerender_body` — replace each math span in a body HTML string with
-  static KaTeX markup, rendered in one Deno call.
+  static KaTeX markup, rendered in one call to a Deno this process keeps running
+  (``prerender.ts serve``): starting Deno took ~0.1 s of every page.
 
 A tex string that fails to parse raises :class:`KatexRenderError` — the build
 is loud rather than silently shipping a broken glyph (project house rule).
@@ -25,9 +26,14 @@ is loud rather than silently shipping a broken glyph (project house rule).
 from __future__ import annotations
 
 import json
+import os
 import re
+import selectors
 import shutil
 import subprocess
+import tempfile
+import threading
+import time
 from functools import lru_cache
 from html import unescape as _unescape
 from pathlib import Path
@@ -88,6 +94,111 @@ def _deno(mode: str, stdin: str | None = None) -> str:
             f"deno's KaTeX {mode!r} call ran past {DENO_TIMEOUT_S}s and was stopped"
         ) from stuck
     return proc.stdout
+
+
+class KatexServerError(RuntimeError):
+    """The kept-running Deno exited or broke its one-line-per-reply protocol."""
+
+
+class _Server:
+    """One ``prerender.ts serve`` per process, started on first use.
+
+    A reply is one line. Any call that doesn't end with a whole reply (a timeout, an
+    exit, or an exception raised into the wait, such as the seed sweep's alarm) kills
+    the process, so the next call starts a fresh one rather than read a stale reply.
+    A fork gets its own (the pid is checked); threads take turns (a lock). It is
+    restarted every ``RECYCLE`` calls so nothing it holds grows for good.
+    """
+
+    RECYCLE = 5000
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._proc: subprocess.Popen[bytes] | None = None
+        self._pid = 0
+        self._calls = 0
+        self._err = None
+
+    def command(self) -> list[str]:
+        return [
+            _deno_bin(),
+            "run",
+            "-A",
+            "--config",
+            str(_CONFIG),
+            str(_SCRIPT),
+            "serve",
+        ]
+
+    def _start(self) -> subprocess.Popen[bytes]:
+        self._err = tempfile.TemporaryFile()  # a pipe could fill and stall Deno
+        proc = subprocess.Popen(
+            self.command(),
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=self._err,
+        )
+        self._proc, self._pid, self._calls = proc, os.getpid(), 0
+        return proc
+
+    def _stop(self) -> None:
+        proc, self._proc = self._proc, None
+        if proc is not None and self._pid == os.getpid():
+            proc.kill()
+            proc.wait()
+            for pipe in (proc.stdin, proc.stdout):
+                pipe.close()
+
+    def _stderr(self) -> str:
+        if self._err is None:
+            return ""
+        self._err.seek(0)
+        return self._err.read().decode(errors="replace").strip()[-2000:]
+
+    def render(self, jobs: list[dict]) -> list[str]:
+        with self._lock:
+            if self._pid != os.getpid():
+                self._proc = None  # the parent's: not ours to kill or read
+            if self._proc is None or self._calls >= self.RECYCLE:
+                self._stop()
+                self._start()
+            proc = self._proc
+            done = False
+            try:
+                proc.stdin.write(json.dumps(jobs).encode() + b"\n")
+                proc.stdin.flush()
+                line = self._read_line(proc)
+                self._calls += 1
+                done = True
+            finally:
+                if not done:
+                    self._stop()
+        return json.loads(line)
+
+    def _read_line(self, proc: subprocess.Popen[bytes]) -> bytes:
+        fd = proc.stdout.fileno()
+        deadline = time.monotonic() + DENO_TIMEOUT_S
+        chunks: list[bytes] = []
+        with selectors.DefaultSelector() as sel:
+            sel.register(fd, selectors.EVENT_READ)
+            while True:
+                left = deadline - time.monotonic()
+                if left <= 0 or not sel.select(left):
+                    raise KatexTimeout(
+                        f"deno's KaTeX render ran past {DENO_TIMEOUT_S}s and was "
+                        "stopped"
+                    )
+                chunk = os.read(fd, 1 << 16)
+                if not chunk:
+                    raise KatexServerError(
+                        f"deno's KaTeX server exited: {self._stderr() or 'no stderr'}"
+                    )
+                chunks.append(chunk)
+                if chunk.endswith(b"\n"):
+                    return b"".join(chunks)
+
+
+_SERVER = _Server()
 
 
 @lru_cache(maxsize=1)
@@ -157,7 +268,7 @@ def prerender_body(html: str) -> str:
     if not jobs:
         return html
 
-    rendered = json.loads(_deno("render", stdin=json.dumps(jobs)))
+    rendered = _SERVER.render(jobs)
     for job, out in zip(jobs, rendered):
         if out.startswith("KaTeX FAIL:"):
             raise KatexRenderError(f"{out}  (tex: {job['tex']!r})")
