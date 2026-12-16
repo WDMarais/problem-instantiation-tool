@@ -182,6 +182,7 @@ from content.problems.parallelogram_foot_area import parallelogram_foot_area
 from content.problems.parallelogram_produced_side import parallelogram_produced_side
 from content.problems.perpendicular_foot import perpendicular_foot
 from content.problems.poster_margins import poster_margins
+from content.problems.prism_equilateral_surface import prism_equilateral_surface
 from content.problems.probability_venn import (
     prob_count_intersection,
     prob_venn_intersection,
@@ -6767,4 +6768,21 @@ def triangle_area_sine_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"area {area} is not positive")
     if 2 * area > a * b:
         reasons.append(f"area {area} exceeds half of {a} x {b}: sin x > 1")
+    return reasons
+
+
+@in_scope_of(prism_equilateral_surface)
+def prism_equilateral_surface_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a prism's length and the side of its equilateral cross-section.
+    The tutee finds the total surface area. In scope when the side is a whole
+    number of centimetres from 2 to 15 and the length from 5 to 40 — checked
+    independently of the generator."""
+    p = instance.params
+    reasons = []
+    for name, lo, hi in (("side", 2, 15), ("length", 5, 40)):
+        v = p.get(name)
+        if not isinstance(v, int) or isinstance(v, bool):
+            reasons.append(f"{name} = {v!r} is not a whole number")
+        elif not lo <= v <= hi:
+            reasons.append(f"{name} = {v} outside {lo} to {hi} cm")
     return reasons

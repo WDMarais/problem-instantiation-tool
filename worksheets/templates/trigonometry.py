@@ -26,6 +26,7 @@ from content.problems.double_angle_tan_graph import double_angle_tan_graph, tan_
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
 from content.problems.mast_area_angle import mast_area_angle
+from content.problems.prism_equilateral_surface import prism_equilateral_surface
 from content.problems.puppet_stage import puppet_stage
 from content.problems.quadrilateral_two_triangles import quadrilateral_two_triangles
 from content.problems.quotient_identity import quotient_identity
@@ -4458,4 +4459,43 @@ def triangle_area_sine_svg(p: dict) -> str:
             width=300,
             height=220,
         )
+    )
+
+
+@registers(prism_equilateral_surface)
+def template_prism_equilateral_surface(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 19: a prism with an
+    equilateral cross-section; its total surface area (see
+    ``content/problems/prism_equilateral_surface.py``)."""
+    s, length = params["side"], params["length"]
+    sf3 = ("sf", 3)
+    cm2 = r"\ \text{cm}^2"
+    ends = _calc_long(params["ends"], sf3, conv)
+    full = [
+        MemoLine(
+            rf"\text{{three rectangles}} = 3 \times {s} \times {length}"
+            rf" = {params['rectangles']}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"\text{{two ends}} = 2 \times \tfrac{{1}}{{2}} \times {s} \times {s}"
+            rf" \times \sin 60^\circ = {ends}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"\text{{total}} = {params['rectangles']} + {ends}"
+            rf" = {_calc_value(params['area'], sf3, conv, cm2)}",
+            engine=2,
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A prism is {length} cm long. Its cross-section is an equilateral "
+            f"triangle with sides of {s} cm. Calculate the total surface area of "
+            "the prism."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
     )
