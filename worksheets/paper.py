@@ -4797,18 +4797,13 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 10 — factorise_by_grouping, built for it (2026-12-16): M1 for the shared
+        # bracket, A1 for the product; a correct product implies the M1.
         PaperSlot(
             "10",
             2,
             "factorise four terms by grouping",
-            static=StaticContent(
-                instruction="Factorise completely.",
-                display_math=r"3x + 12 - 2xy - 8y",
-                memo_steps=(
-                    r"3(x + 4) - 2y(x + 4)",
-                    r"(x + 4)(3 - 2y)",
-                ),
-            ),
+            problem_id="factorise_by_grouping",
         ),
         # STAND-IN: the source prints a part-filled Venn diagram; ours gives the
         # counts only.

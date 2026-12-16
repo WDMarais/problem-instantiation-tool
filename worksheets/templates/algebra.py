@@ -8,6 +8,7 @@ from __future__ import annotations
 import sympy
 
 from content.problems.discriminant_nature import discriminant_nature
+from content.problems.factorise_by_grouping import factorise_by_grouping
 from content.problems.factorise_skills import (
     factor_pairs_for_display,
     factorise_constraints,
@@ -1061,3 +1062,26 @@ def template_integers_in_double_inequality(
         display_math=rf"{lo} {lo_sign} n {hi_sign} {hi}",
         worked_steps=full if detail == "full" else full[-1:],
     )
+
+
+@registers(factorise_by_grouping)
+def template_factorise_by_grouping(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Factorise px + pq + sxy + sqy: each pair's common factor out, then the
+    bracket they share (Cambridge 0580 2025 Specimen P4 10)."""
+    p, q, s = params["p"], params["q"], params["s"]
+    terms = f"{p}x {_add_const(p * q)} {_add_term(s, 'xy')} {_add_term(s * q, 'y')}"
+    bracket = f"(x {_add_const(q)})"
+    full = [
+        rf"{p}{bracket} {_add_term(s, 'y' + bracket)}"
+        r" \quad \text{(each pair's common factor out)}",
+        rf"= {bracket}({p} {_add_term(s, 'y')})",
+    ]
+    return ProblemCard(
+        instruction="Factorise completely.",
+        display_math=terms,
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
