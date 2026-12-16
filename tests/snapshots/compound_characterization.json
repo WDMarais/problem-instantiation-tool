@@ -472564,6 +472564,3817 @@
     ]
    }
   },
+  "segment_length_perpendicular": {
+   "0": {
+    "canonicals": [
+     "146",
+     "sqrt(146)",
+     "5/11",
+     "-11/5",
+     "91/5",
+     "91/5 - 11*x/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(2, 3)$ and $B$ is the point $(-9, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(2 - (-9))^2 + (3 - (-2))^2} = \\sqrt{146}",
+        "= 12.1 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(6, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{3 - (-2)}{2 - (-9)} = \\frac{5}{11}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{11}{5}",
+        "5 = (- \\frac{11}{5})(6) + c \\Rightarrow c = \\frac{91}{5}",
+        "y = - \\frac{11}{5}x + \\frac{91}{5}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(2, 3)$ and $B$ is the point $(-9, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 12.1 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(6, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{11}{5}x + \\frac{91}{5}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      2,
+      3
+     ],
+     "B": [
+      -9,
+      -2
+     ],
+     "P": [
+      6,
+      5
+     ],
+     "c": "91/5",
+     "d2": 146,
+     "length": "sqrt(146)",
+     "line": "91/5 - 11*x/5",
+     "m_ab": "5/11",
+     "m_perp": "-11/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "1": {
+    "canonicals": [
+     "104",
+     "2*sqrt(26)",
+     "5",
+     "-1/5",
+     "18/5",
+     "18/5 - x/5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-6, 8)$ and $B$ is the point $(-8, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-6 - (-8))^2 + (8 - (-2))^2} = \\sqrt{104} = 2 \\sqrt{26}",
+        "= 10.2 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-7, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{8 - (-2)}{-6 - (-8)} = 5",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{1}{5}",
+        "5 = (- \\frac{1}{5})(-7) + c \\Rightarrow c = \\frac{18}{5}",
+        "y = - \\frac{1}{5}x + \\frac{18}{5}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-6, 8)$ and $B$ is the point $(-8, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 10.2 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-7, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{1}{5}x + \\frac{18}{5}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -6,
+      8
+     ],
+     "B": [
+      -8,
+      -2
+     ],
+     "P": [
+      -7,
+      5
+     ],
+     "c": "18/5",
+     "d2": 104,
+     "length": "2*sqrt(26)",
+     "line": "18/5 - x/5",
+     "m_ab": "5",
+     "m_perp": "-1/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "10": {
+    "canonicals": [
+     "221",
+     "sqrt(221)",
+     "-14/5",
+     "5/14",
+     "-90/7",
+     "5*x/14 - 90/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(8, -9)$ and $B$ is the point $(3, 5)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(8 - 3)^2 + (-9 - 5)^2} = \\sqrt{221}",
+        "= 14.9 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(8, -10)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-9 - 5}{8 - 3} = - \\frac{14}{5}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{5}{14}",
+        "-10 = (\\frac{5}{14})(8) + c \\Rightarrow c = - \\frac{90}{7}",
+        "y = \\frac{5}{14}x - \\frac{90}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(8, -9)$ and $B$ is the point $(3, 5)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 14.9 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(8, -10)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{5}{14}x - \\frac{90}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      8,
+      -9
+     ],
+     "B": [
+      3,
+      5
+     ],
+     "P": [
+      8,
+      -10
+     ],
+     "c": "-90/7",
+     "d2": 221,
+     "length": "sqrt(221)",
+     "line": "5*x/14 - 90/7",
+     "m_ab": "-14/5",
+     "m_perp": "5/14"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "11": {
+    "canonicals": [
+     "269",
+     "sqrt(269)",
+     "13/10",
+     "-10/13",
+     "125/13",
+     "125/13 - 10*x/13"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(6, 8)$ and $B$ is the point $(-4, -5)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(6 - (-4))^2 + (8 - (-5))^2} = \\sqrt{269}",
+        "= 16.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(6, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{8 - (-5)}{6 - (-4)} = \\frac{13}{10}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{10}{13}",
+        "5 = (- \\frac{10}{13})(6) + c \\Rightarrow c = \\frac{125}{13}",
+        "y = - \\frac{10}{13}x + \\frac{125}{13}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(6, 8)$ and $B$ is the point $(-4, -5)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 16.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(6, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{10}{13}x + \\frac{125}{13}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      6,
+      8
+     ],
+     "B": [
+      -4,
+      -5
+     ],
+     "P": [
+      6,
+      5
+     ],
+     "c": "125/13",
+     "d2": 269,
+     "length": "sqrt(269)",
+     "line": "125/13 - 10*x/13",
+     "m_ab": "13/10",
+     "m_perp": "-10/13"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "12": {
+    "canonicals": [
+     "10",
+     "sqrt(10)",
+     "3",
+     "-1/3",
+     "0",
+     "-x/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(5, -2)$ and $B$ is the point $(6, 1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(5 - 6)^2 + (-2 - 1)^2} = \\sqrt{10}",
+        "= 3.16 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-6, 2)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-2 - 1}{5 - 6} = 3",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{1}{3}",
+        "2 = (- \\frac{1}{3})(-6) + c \\Rightarrow c = 0",
+        "y = - \\frac{1}{3}x"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(5, -2)$ and $B$ is the point $(6, 1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 3.16 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-6, 2)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{1}{3}x"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      5,
+      -2
+     ],
+     "B": [
+      6,
+      1
+     ],
+     "P": [
+      -6,
+      2
+     ],
+     "c": "0",
+     "d2": 10,
+     "length": "sqrt(10)",
+     "line": "-x/3",
+     "m_ab": "3",
+     "m_perp": "-1/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "13": {
+    "canonicals": [
+     "130",
+     "sqrt(130)",
+     "-11/3",
+     "3/11",
+     "-57/11",
+     "3*x/11 - 57/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-2, -1)$ and $B$ is the point $(-5, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-2 - (-5))^2 + (-1 - 10)^2} = \\sqrt{130}",
+        "= 11.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-3, -6)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-1 - 10}{-2 - (-5)} = - \\frac{11}{3}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{3}{11}",
+        "-6 = (\\frac{3}{11})(-3) + c \\Rightarrow c = - \\frac{57}{11}",
+        "y = \\frac{3}{11}x - \\frac{57}{11}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-2, -1)$ and $B$ is the point $(-5, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 11.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-3, -6)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{3}{11}x - \\frac{57}{11}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -2,
+      -1
+     ],
+     "B": [
+      -5,
+      10
+     ],
+     "P": [
+      -3,
+      -6
+     ],
+     "c": "-57/11",
+     "d2": 130,
+     "length": "sqrt(130)",
+     "line": "3*x/11 - 57/11",
+     "m_ab": "-11/3",
+     "m_perp": "3/11"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "14": {
+    "canonicals": [
+     "298",
+     "sqrt(298)",
+     "-3/17",
+     "17/3",
+     "15",
+     "17*x/3 + 15"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-7, 9)$ and $B$ is the point $(10, 6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-7 - 10)^2 + (9 - 6)^2} = \\sqrt{298}",
+        "= 17.3 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-3, -2)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{9 - 6}{-7 - 10} = - \\frac{3}{17}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{17}{3}",
+        "-2 = (\\frac{17}{3})(-3) + c \\Rightarrow c = 15",
+        "y = \\frac{17}{3}x + 15"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-7, 9)$ and $B$ is the point $(10, 6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 17.3 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-3, -2)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{17}{3}x + 15"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -7,
+      9
+     ],
+     "B": [
+      10,
+      6
+     ],
+     "P": [
+      -3,
+      -2
+     ],
+     "c": "15",
+     "d2": 298,
+     "length": "sqrt(298)",
+     "line": "17*x/3 + 15",
+     "m_ab": "-3/17",
+     "m_perp": "17/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "15": {
+    "canonicals": [
+     "101",
+     "sqrt(101)",
+     "1/10",
+     "-10",
+     "-53",
+     "-10*x - 53"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-4, -10)$ and $B$ is the point $(6, -9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-4 - 6)^2 + (-10 - (-9))^2} = \\sqrt{101}",
+        "= 10.0 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-10 - (-9)}{-4 - 6} = \\frac{1}{10}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = -10",
+        "-3 = (-10)(-5) + c \\Rightarrow c = -53",
+        "y = -10x - 53"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-4, -10)$ and $B$ is the point $(6, -9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 10.0 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = -10x - 53"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -4,
+      -10
+     ],
+     "B": [
+      6,
+      -9
+     ],
+     "P": [
+      -5,
+      -3
+     ],
+     "c": "-53",
+     "d2": 101,
+     "length": "sqrt(101)",
+     "line": "-10*x - 53",
+     "m_ab": "1/10",
+     "m_perp": "-10"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "16": {
+    "canonicals": [
+     "52",
+     "2*sqrt(13)",
+     "-3/2",
+     "2/3",
+     "-5",
+     "2*x/3 - 5"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(1, 5)$ and $B$ is the point $(5, -1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(1 - 5)^2 + (5 - (-1))^2} = \\sqrt{52} = 2 \\sqrt{13}",
+        "= 7.21 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(3, -3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{5 - (-1)}{1 - 5} = - \\frac{3}{2}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{2}{3}",
+        "-3 = (\\frac{2}{3})(3) + c \\Rightarrow c = -5",
+        "y = \\frac{2}{3}x - 5"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(1, 5)$ and $B$ is the point $(5, -1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 7.21 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(3, -3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{2}{3}x - 5"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      1,
+      5
+     ],
+     "B": [
+      5,
+      -1
+     ],
+     "P": [
+      3,
+      -3
+     ],
+     "c": "-5",
+     "d2": 52,
+     "length": "2*sqrt(13)",
+     "line": "2*x/3 - 5",
+     "m_ab": "-3/2",
+     "m_perp": "2/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "17": {
+    "canonicals": [
+     "53",
+     "sqrt(53)",
+     "2/7",
+     "-7/2",
+     "-17/2",
+     "-7*x/2 - 17/2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(6, 3)$ and $B$ is the point $(-1, 1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(6 - (-1))^2 + (3 - 1)^2} = \\sqrt{53}",
+        "= 7.28 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, -5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{3 - 1}{6 - (-1)} = \\frac{2}{7}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{7}{2}",
+        "-5 = (- \\frac{7}{2})(-1) + c \\Rightarrow c = - \\frac{17}{2}",
+        "y = - \\frac{7}{2}x - \\frac{17}{2}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(6, 3)$ and $B$ is the point $(-1, 1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 7.28 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, -5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{7}{2}x - \\frac{17}{2}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      6,
+      3
+     ],
+     "B": [
+      -1,
+      1
+     ],
+     "P": [
+      -1,
+      -5
+     ],
+     "c": "-17/2",
+     "d2": 53,
+     "length": "sqrt(53)",
+     "line": "-7*x/2 - 17/2",
+     "m_ab": "2/7",
+     "m_perp": "-7/2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "18": {
+    "canonicals": [
+     "130",
+     "sqrt(130)",
+     "7/9",
+     "-9/7",
+     "-55/7",
+     "-9*x/7 - 55/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-5, -7)$ and $B$ is the point $(4, 0)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-5 - 4)^2 + (-7 - 0)^2} = \\sqrt{130}",
+        "= 11.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-3, -4)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-7 - 0}{-5 - 4} = \\frac{7}{9}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{9}{7}",
+        "-4 = (- \\frac{9}{7})(-3) + c \\Rightarrow c = - \\frac{55}{7}",
+        "y = - \\frac{9}{7}x - \\frac{55}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-5, -7)$ and $B$ is the point $(4, 0)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 11.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-3, -4)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{9}{7}x - \\frac{55}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -5,
+      -7
+     ],
+     "B": [
+      4,
+      0
+     ],
+     "P": [
+      -3,
+      -4
+     ],
+     "c": "-55/7",
+     "d2": 130,
+     "length": "sqrt(130)",
+     "line": "-9*x/7 - 55/7",
+     "m_ab": "7/9",
+     "m_perp": "-9/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "19": {
+    "canonicals": [
+     "41",
+     "sqrt(41)",
+     "4/5",
+     "-5/4",
+     "27/4",
+     "27/4 - 5*x/4"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-4, 2)$ and $B$ is the point $(1, 6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-4 - 1)^2 + (2 - 6)^2} = \\sqrt{41}",
+        "= 6.40 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, 8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{2 - 6}{-4 - 1} = \\frac{4}{5}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{5}{4}",
+        "8 = (- \\frac{5}{4})(-1) + c \\Rightarrow c = \\frac{27}{4}",
+        "y = - \\frac{5}{4}x + \\frac{27}{4}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-4, 2)$ and $B$ is the point $(1, 6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 6.40 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, 8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{5}{4}x + \\frac{27}{4}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -4,
+      2
+     ],
+     "B": [
+      1,
+      6
+     ],
+     "P": [
+      -1,
+      8
+     ],
+     "c": "27/4",
+     "d2": 41,
+     "length": "sqrt(41)",
+     "line": "27/4 - 5*x/4",
+     "m_ab": "4/5",
+     "m_perp": "-5/4"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "2": {
+    "canonicals": [
+     "82",
+     "sqrt(82)",
+     "9",
+     "-1/9",
+     "-14/9",
+     "-x/9 - 14/9"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-9, -8)$ and $B$ is the point $(-8, 1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-9 - (-8))^2 + (-8 - 1)^2} = \\sqrt{82}",
+        "= 9.06 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -1)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-8 - 1}{-9 - (-8)} = 9",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{1}{9}",
+        "-1 = (- \\frac{1}{9})(-5) + c \\Rightarrow c = - \\frac{14}{9}",
+        "y = - \\frac{1}{9}x - \\frac{14}{9}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-9, -8)$ and $B$ is the point $(-8, 1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 9.06 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -1)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{1}{9}x - \\frac{14}{9}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -9,
+      -8
+     ],
+     "B": [
+      -8,
+      1
+     ],
+     "P": [
+      -5,
+      -1
+     ],
+     "c": "-14/9",
+     "d2": 82,
+     "length": "sqrt(82)",
+     "line": "-x/9 - 14/9",
+     "m_ab": "9",
+     "m_perp": "-1/9"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "20": {
+    "canonicals": [
+     "281",
+     "sqrt(281)",
+     "-5/16",
+     "16/5",
+     "8",
+     "16*x/5 + 8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-6, -2)$ and $B$ is the point $(10, -7)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-6 - 10)^2 + (-2 - (-7))^2} = \\sqrt{281}",
+        "= 16.8 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(0, 8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-2 - (-7)}{-6 - 10} = - \\frac{5}{16}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{16}{5}",
+        "8 = (\\frac{16}{5})(0) + c \\Rightarrow c = 8",
+        "y = \\frac{16}{5}x + 8"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-6, -2)$ and $B$ is the point $(10, -7)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 16.8 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(0, 8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{16}{5}x + 8"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -6,
+      -2
+     ],
+     "B": [
+      10,
+      -7
+     ],
+     "P": [
+      0,
+      8
+     ],
+     "c": "8",
+     "d2": 281,
+     "length": "sqrt(281)",
+     "line": "16*x/5 + 8",
+     "m_ab": "-5/16",
+     "m_perp": "16/5"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "21": {
+    "canonicals": [
+     "113",
+     "sqrt(113)",
+     "7/8",
+     "-8/7",
+     "27/7",
+     "27/7 - 8*x/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-5, 3)$ and $B$ is the point $(3, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-5 - 3)^2 + (3 - 10)^2} = \\sqrt{113}",
+        "= 10.6 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{3 - 10}{-5 - 3} = \\frac{7}{8}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{8}{7}",
+        "5 = (- \\frac{8}{7})(-1) + c \\Rightarrow c = \\frac{27}{7}",
+        "y = - \\frac{8}{7}x + \\frac{27}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-5, 3)$ and $B$ is the point $(3, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 10.6 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{8}{7}x + \\frac{27}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -5,
+      3
+     ],
+     "B": [
+      3,
+      10
+     ],
+     "P": [
+      -1,
+      5
+     ],
+     "c": "27/7",
+     "d2": 113,
+     "length": "sqrt(113)",
+     "line": "27/7 - 8*x/7",
+     "m_ab": "7/8",
+     "m_perp": "-8/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "22": {
+    "canonicals": [
+     "160",
+     "4*sqrt(10)",
+     "-3",
+     "1/3",
+     "-19/3",
+     "x/3 - 19/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-6, -3)$ and $B$ is the point $(-10, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-6 - (-10))^2 + (-3 - 9)^2} = \\sqrt{160} = 4 \\sqrt{10}",
+        "= 12.6 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(4, -5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-3 - 9}{-6 - (-10)} = -3",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{1}{3}",
+        "-5 = (\\frac{1}{3})(4) + c \\Rightarrow c = - \\frac{19}{3}",
+        "y = \\frac{1}{3}x - \\frac{19}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-6, -3)$ and $B$ is the point $(-10, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 12.6 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(4, -5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{1}{3}x - \\frac{19}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -6,
+      -3
+     ],
+     "B": [
+      -10,
+      9
+     ],
+     "P": [
+      4,
+      -5
+     ],
+     "c": "-19/3",
+     "d2": 160,
+     "length": "4*sqrt(10)",
+     "line": "x/3 - 19/3",
+     "m_ab": "-3",
+     "m_perp": "1/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "23": {
+    "canonicals": [
+     "337",
+     "sqrt(337)",
+     "-16/9",
+     "9/16",
+     "57/16",
+     "9*x/16 + 57/16"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-1, -8)$ and $B$ is the point $(-10, 8)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-1 - (-10))^2 + (-8 - 8)^2} = \\sqrt{337}",
+        "= 18.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, 3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-8 - 8}{-1 - (-10)} = - \\frac{16}{9}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{9}{16}",
+        "3 = (\\frac{9}{16})(-1) + c \\Rightarrow c = \\frac{57}{16}",
+        "y = \\frac{9}{16}x + \\frac{57}{16}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-1, -8)$ and $B$ is the point $(-10, 8)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 18.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-1, 3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{9}{16}x + \\frac{57}{16}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -1,
+      -8
+     ],
+     "B": [
+      -10,
+      8
+     ],
+     "P": [
+      -1,
+      3
+     ],
+     "c": "57/16",
+     "d2": 337,
+     "length": "sqrt(337)",
+     "line": "9*x/16 + 57/16",
+     "m_ab": "-16/9",
+     "m_perp": "9/16"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "24": {
+    "canonicals": [
+     "193",
+     "sqrt(193)",
+     "12/7",
+     "-7/12",
+     "-83/12",
+     "-7*x/12 - 83/12"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(2, 8)$ and $B$ is the point $(-5, -4)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(2 - (-5))^2 + (8 - (-4))^2} = \\sqrt{193}",
+        "= 13.9 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -4)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{8 - (-4)}{2 - (-5)} = \\frac{12}{7}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{7}{12}",
+        "-4 = (- \\frac{7}{12})(-5) + c \\Rightarrow c = - \\frac{83}{12}",
+        "y = - \\frac{7}{12}x - \\frac{83}{12}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(2, 8)$ and $B$ is the point $(-5, -4)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 13.9 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -4)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{7}{12}x - \\frac{83}{12}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      2,
+      8
+     ],
+     "B": [
+      -5,
+      -4
+     ],
+     "P": [
+      -5,
+      -4
+     ],
+     "c": "-83/12",
+     "d2": 193,
+     "length": "sqrt(193)",
+     "line": "-7*x/12 - 83/12",
+     "m_ab": "12/7",
+     "m_perp": "-7/12"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "25": {
+    "canonicals": [
+     "117",
+     "3*sqrt(13)",
+     "-3/2",
+     "2/3",
+     "-5/3",
+     "2*x/3 - 5/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(2, -10)$ and $B$ is the point $(-4, -1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(2 - (-4))^2 + (-10 - (-1))^2} = \\sqrt{117} = 3 \\sqrt{13}",
+        "= 10.8 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(10, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-10 - (-1)}{2 - (-4)} = - \\frac{3}{2}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{2}{3}",
+        "5 = (\\frac{2}{3})(10) + c \\Rightarrow c = - \\frac{5}{3}",
+        "y = \\frac{2}{3}x - \\frac{5}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(2, -10)$ and $B$ is the point $(-4, -1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 10.8 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(10, 5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{2}{3}x - \\frac{5}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      2,
+      -10
+     ],
+     "B": [
+      -4,
+      -1
+     ],
+     "P": [
+      10,
+      5
+     ],
+     "c": "-5/3",
+     "d2": 117,
+     "length": "3*sqrt(13)",
+     "line": "2*x/3 - 5/3",
+     "m_ab": "-3/2",
+     "m_perp": "2/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "26": {
+    "canonicals": [
+     "218",
+     "sqrt(218)",
+     "13/7",
+     "-7/13",
+     "-68/13",
+     "-7*x/13 - 68/13"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-4, -4)$ and $B$ is the point $(3, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-4 - 3)^2 + (-4 - 9)^2} = \\sqrt{218}",
+        "= 14.8 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(7, -9)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-4 - 9}{-4 - 3} = \\frac{13}{7}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{7}{13}",
+        "-9 = (- \\frac{7}{13})(7) + c \\Rightarrow c = - \\frac{68}{13}",
+        "y = - \\frac{7}{13}x - \\frac{68}{13}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-4, -4)$ and $B$ is the point $(3, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 14.8 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(7, -9)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{7}{13}x - \\frac{68}{13}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -4,
+      -4
+     ],
+     "B": [
+      3,
+      9
+     ],
+     "P": [
+      7,
+      -9
+     ],
+     "c": "-68/13",
+     "d2": 218,
+     "length": "sqrt(218)",
+     "line": "-7*x/13 - 68/13",
+     "m_ab": "13/7",
+     "m_perp": "-7/13"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "27": {
+    "canonicals": [
+     "180",
+     "6*sqrt(5)",
+     "1/2",
+     "-2",
+     "-16",
+     "-2*x - 16"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(10, 5)$ and $B$ is the point $(-2, -1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(10 - (-2))^2 + (5 - (-1))^2} = \\sqrt{180} = 6 \\sqrt{5}",
+        "= 13.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-4, -8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{5 - (-1)}{10 - (-2)} = \\frac{1}{2}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = -2",
+        "-8 = (-2)(-4) + c \\Rightarrow c = -16",
+        "y = -2x - 16"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(10, 5)$ and $B$ is the point $(-2, -1)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 13.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-4, -8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = -2x - 16"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      10,
+      5
+     ],
+     "B": [
+      -2,
+      -1
+     ],
+     "P": [
+      -4,
+      -8
+     ],
+     "c": "-16",
+     "d2": 180,
+     "length": "6*sqrt(5)",
+     "line": "-2*x - 16",
+     "m_ab": "1/2",
+     "m_perp": "-2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "28": {
+    "canonicals": [
+     "421",
+     "sqrt(421)",
+     "15/14",
+     "-14/15",
+     "-23/3",
+     "-14*x/15 - 23/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-7, -6)$ and $B$ is the point $(7, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-7 - 7)^2 + (-6 - 9)^2} = \\sqrt{421}",
+        "= 20.5 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-6 - 9}{-7 - 7} = \\frac{15}{14}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{14}{15}",
+        "-3 = (- \\frac{14}{15})(-5) + c \\Rightarrow c = - \\frac{23}{3}",
+        "y = - \\frac{14}{15}x - \\frac{23}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-7, -6)$ and $B$ is the point $(7, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 20.5 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-5, -3)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{14}{15}x - \\frac{23}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -7,
+      -6
+     ],
+     "B": [
+      7,
+      9
+     ],
+     "P": [
+      -5,
+      -3
+     ],
+     "c": "-23/3",
+     "d2": 421,
+     "length": "sqrt(421)",
+     "line": "-14*x/15 - 23/3",
+     "m_ab": "15/14",
+     "m_perp": "-14/15"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "29": {
+    "canonicals": [
+     "325",
+     "5*sqrt(13)",
+     "-17/6",
+     "6/17",
+     "-71/17",
+     "6*x/17 - 71/17"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(7, -8)$ and $B$ is the point $(1, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(7 - 1)^2 + (-8 - 9)^2} = \\sqrt{325} = 5 \\sqrt{13}",
+        "= 18.0 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(9, -1)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-8 - 9}{7 - 1} = - \\frac{17}{6}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{6}{17}",
+        "-1 = (\\frac{6}{17})(9) + c \\Rightarrow c = - \\frac{71}{17}",
+        "y = \\frac{6}{17}x - \\frac{71}{17}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(7, -8)$ and $B$ is the point $(1, 9)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 18.0 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(9, -1)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{6}{17}x - \\frac{71}{17}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      7,
+      -8
+     ],
+     "B": [
+      1,
+      9
+     ],
+     "P": [
+      9,
+      -1
+     ],
+     "c": "-71/17",
+     "d2": 325,
+     "length": "5*sqrt(13)",
+     "line": "6*x/17 - 71/17",
+     "m_ab": "-17/6",
+     "m_perp": "6/17"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "3": {
+    "canonicals": [
+     "296",
+     "2*sqrt(74)",
+     "-7/5",
+     "5/7",
+     "58/7",
+     "5*x/7 + 58/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-3, 8)$ and $B$ is the point $(7, -6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-3 - 7)^2 + (8 - (-6))^2} = \\sqrt{296} = 2 \\sqrt{74}",
+        "= 17.2 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(1, 9)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{8 - (-6)}{-3 - 7} = - \\frac{7}{5}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{5}{7}",
+        "9 = (\\frac{5}{7})(1) + c \\Rightarrow c = \\frac{58}{7}",
+        "y = \\frac{5}{7}x + \\frac{58}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-3, 8)$ and $B$ is the point $(7, -6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 17.2 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(1, 9)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{5}{7}x + \\frac{58}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -3,
+      8
+     ],
+     "B": [
+      7,
+      -6
+     ],
+     "P": [
+      1,
+      9
+     ],
+     "c": "58/7",
+     "d2": 296,
+     "length": "2*sqrt(74)",
+     "line": "5*x/7 + 58/7",
+     "m_ab": "-7/5",
+     "m_perp": "5/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "4": {
+    "canonicals": [
+     "25",
+     "5",
+     "-3/4",
+     "4/3",
+     "-38/3",
+     "4*x/3 - 38/3"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-3, -1)$ and $B$ is the point $(-7, 2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-3 - (-7))^2 + (-1 - 2)^2} = \\sqrt{25} = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(5, -6)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-1 - 2}{-3 - (-7)} = - \\frac{3}{4}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{4}{3}",
+        "-6 = (\\frac{4}{3})(5) + c \\Rightarrow c = - \\frac{38}{3}",
+        "y = \\frac{4}{3}x - \\frac{38}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-3, -1)$ and $B$ is the point $(-7, 2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-3 - (-7))^2 + (-1 - 2)^2} = \\sqrt{25} = 5"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(5, -6)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{4}{3}x - \\frac{38}{3}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -3,
+      -1
+     ],
+     "B": [
+      -7,
+      2
+     ],
+     "P": [
+      5,
+      -6
+     ],
+     "c": "-38/3",
+     "d2": 25,
+     "length": "5",
+     "line": "4*x/3 - 38/3",
+     "m_ab": "-3/4",
+     "m_perp": "4/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "5": {
+    "canonicals": [
+     "208",
+     "4*sqrt(13)",
+     "-3/2",
+     "2/3",
+     "-14",
+     "2*x/3 - 14"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(9, -2)$ and $B$ is the point $(1, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(9 - 1)^2 + (-2 - 10)^2} = \\sqrt{208} = 4 \\sqrt{13}",
+        "= 14.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(6, -10)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-2 - 10}{9 - 1} = - \\frac{3}{2}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{2}{3}",
+        "-10 = (\\frac{2}{3})(6) + c \\Rightarrow c = -14",
+        "y = \\frac{2}{3}x - 14"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(9, -2)$ and $B$ is the point $(1, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 14.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(6, -10)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{2}{3}x - 14"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      9,
+      -2
+     ],
+     "B": [
+      1,
+      10
+     ],
+     "P": [
+      6,
+      -10
+     ],
+     "c": "-14",
+     "d2": 208,
+     "length": "4*sqrt(13)",
+     "line": "2*x/3 - 14",
+     "m_ab": "-3/2",
+     "m_perp": "2/3"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "6": {
+    "canonicals": [
+     "45",
+     "3*sqrt(5)",
+     "-2",
+     "1/2",
+     "-11/2",
+     "x/2 - 11/2"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(8, -8)$ and $B$ is the point $(5, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(8 - 5)^2 + (-8 - (-2))^2} = \\sqrt{45} = 3 \\sqrt{5}",
+        "= 6.71 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-9, -10)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-8 - (-2)}{8 - 5} = -2",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{1}{2}",
+        "-10 = (\\frac{1}{2})(-9) + c \\Rightarrow c = - \\frac{11}{2}",
+        "y = \\frac{1}{2}x - \\frac{11}{2}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(8, -8)$ and $B$ is the point $(5, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 6.71 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-9, -10)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{1}{2}x - \\frac{11}{2}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      8,
+      -8
+     ],
+     "B": [
+      5,
+      -2
+     ],
+     "P": [
+      -9,
+      -10
+     ],
+     "c": "-11/2",
+     "d2": 45,
+     "length": "3*sqrt(5)",
+     "line": "x/2 - 11/2",
+     "m_ab": "-2",
+     "m_perp": "1/2"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "7": {
+    "canonicals": [
+     "260",
+     "2*sqrt(65)",
+     "8",
+     "-1/8",
+     "-73/8",
+     "-x/8 - 73/8"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(0, -6)$ and $B$ is the point $(2, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(0 - 2)^2 + (-6 - 10)^2} = \\sqrt{260} = 2 \\sqrt{65}",
+        "= 16.1 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-9, -8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{-6 - 10}{0 - 2} = 8",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{1}{8}",
+        "-8 = (- \\frac{1}{8})(-9) + c \\Rightarrow c = - \\frac{73}{8}",
+        "y = - \\frac{1}{8}x - \\frac{73}{8}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(0, -6)$ and $B$ is the point $(2, 10)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 16.1 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-9, -8)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{1}{8}x - \\frac{73}{8}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      0,
+      -6
+     ],
+     "B": [
+      2,
+      10
+     ],
+     "P": [
+      -9,
+      -8
+     ],
+     "c": "-73/8",
+     "d2": 260,
+     "length": "2*sqrt(65)",
+     "line": "-x/8 - 73/8",
+     "m_ab": "8",
+     "m_perp": "-1/8"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "8": {
+    "canonicals": [
+     "74",
+     "sqrt(74)",
+     "-7/5",
+     "5/7",
+     "-43/7",
+     "5*x/7 - 43/7"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-3, 1)$ and $B$ is the point $(2, -6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(-3 - 2)^2 + (1 - (-6))^2} = \\sqrt{74}",
+        "= 8.60 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-4, -9)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{1 - (-6)}{-3 - 2} = - \\frac{7}{5}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = \\frac{5}{7}",
+        "-9 = (\\frac{5}{7})(-4) + c \\Rightarrow c = - \\frac{43}{7}",
+        "y = \\frac{5}{7}x - \\frac{43}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(-3, 1)$ and $B$ is the point $(2, -6)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 8.60 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-4, -9)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = \\frac{5}{7}x - \\frac{43}{7}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      -3,
+      1
+     ],
+     "B": [
+      2,
+      -6
+     ],
+     "P": [
+      -4,
+      -9
+     ],
+     "c": "-43/7",
+     "d2": 74,
+     "length": "sqrt(74)",
+     "line": "5*x/7 - 43/7",
+     "m_ab": "-7/5",
+     "m_perp": "5/7"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   },
+   "9": {
+    "canonicals": [
+     "130",
+     "sqrt(130)",
+     "11/3",
+     "-3/11",
+     "-73/11",
+     "-3*x/11 - 73/11"
+    ],
+    "card": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(4, 9)$ and $B$ is the point $(1, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "AB = \\sqrt{(4 - 1)^2 + (9 - (-2))^2} = \\sqrt{130}",
+        "= 11.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-6, -5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "m_{AB} = \\frac{9 - (-2)}{4 - 1} = \\frac{11}{3}",
+        "m_{\\perp} = -\\frac{1}{m_{AB}} = - \\frac{3}{11}",
+        "-5 = (- \\frac{3}{11})(-6) + c \\Rightarrow c = - \\frac{73}{11}",
+        "y = - \\frac{3}{11}x - \\frac{73}{11}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "card_short": {
+     "display_math": "",
+     "graph_svg": null,
+     "instruction": "$A$ is the point $(4, 9)$ and $B$ is the point $(1, -2)$.",
+     "marks": null,
+     "subparts": [
+      {
+       "auto_marks": 3,
+       "display_math": "",
+       "instruction": "Calculate the length of $AB$.",
+       "marks": 3,
+       "memo_steps": [
+        "= 11.4 \\quad \\text{(3 sf)}"
+       ],
+       "suffix": "1"
+      },
+      {
+       "auto_marks": 4,
+       "display_math": "",
+       "instruction": "Find the equation of the line that is perpendicular to $AB$ and passes through the point $(-6, -5)$. Give your answer in the form $y = mx + c$.",
+       "marks": 4,
+       "memo_steps": [
+        "y = - \\frac{3}{11}x - \\frac{73}{11}"
+       ],
+       "suffix": "2"
+      }
+     ],
+     "worked_steps": []
+    },
+    "params": {
+     "A": [
+      4,
+      9
+     ],
+     "B": [
+      1,
+      -2
+     ],
+     "P": [
+      -6,
+      -5
+     ],
+     "c": "-73/11",
+     "d2": 130,
+     "length": "sqrt(130)",
+     "line": "-3*x/11 - 73/11",
+     "m_ab": "11/3",
+     "m_perp": "-3/11"
+    },
+    "verifier_steps": [
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "d2"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 2,
+      "param_key": "length",
+      "rel_tol": 0.005
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_ab"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "m_perp"
+     },
+     {
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "c"
+     },
+     {
+      "implies_earlier": true,
+      "kind": "symbolic_equality",
+      "marks_possible": 1,
+      "param_key": "line"
+     }
+    ]
+   }
+  },
   "semicircle_perp_chord": {
    "0": {
     "canonicals": [

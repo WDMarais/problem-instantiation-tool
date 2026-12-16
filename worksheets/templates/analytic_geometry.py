@@ -6,6 +6,7 @@ circle-and-tangent compounds with their schematic diagrams.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import sympy
@@ -40,6 +41,7 @@ from content.problems.parallel_lines_circle import parallel_lines_circle
 from content.problems.parallelogram_foot_area import parallelogram_foot_area
 from content.problems.perpendicular_foot import perpendicular_foot
 from content.problems.right_triangle_circumcentre import right_triangle_circumcentre
+from content.problems.segment_length_perpendicular import segment_length_perpendicular
 from content.steps import lines
 from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
@@ -2371,4 +2373,69 @@ CIRCLE_TANGENTS_APEX_PARTS = (
     PartSpec("tangent", _cta_tangent, default_marks=4),
     PartSpec("apex", _cta_apex, default_marks=2),
     PartSpec("angle", _cta_angle, default_marks=4),
+)
+
+
+@registers(segment_length_perpendicular)
+def template_segment_length_perpendicular(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 specimen P4 16: two
+    points; (a) the length of AB, (b) the line perpendicular to AB through a third
+    point (see ``content/problems/segment_length_perpendicular.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"$A$ is the point ${_comma_pt(p['A'])}$ and "
+            f"$B$ is the point ${_comma_pt(p['B'])}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            bind_conv(SEGMENT_LENGTH_PERPENDICULAR_PARTS, conv),
+            segment_length_perpendicular,
+            params,
+            detail,
+        ),
+    )
+
+
+def _comma_pt(point) -> str:
+    """A point as Cambridge prints it: (7, 2)."""
+    x, y = point
+    return f"({x}, {y})"
+
+
+def _sf3(x) -> str:
+    """A positive number to 3 significant figures, trailing zeros kept: 13.4,
+    5.10."""
+    v = float(x)
+    dp = max(0, 2 - math.floor(math.log10(v)))
+    return f"{v:.{dp}f}"
+
+
+def _segment_length_perpendicular_length(p: dict, *, conv: Conventions) -> PartText:
+    steps = [length_memo("AB", p["A"], p["B"])]
+    if not p["length"].is_Integer:
+        steps.append(rf"= {_sf3(p['length'])} \quad \text{{(3 sf)}}")
+    return PartText("Calculate the length of $AB$.", steps)
+
+
+def _segment_length_perpendicular_line(p: dict, *, conv: Conventions) -> PartText:
+    return PartText(
+        "Find the equation of the line that is perpendicular to $AB$ and passes "
+        f"through the point ${_comma_pt(p['P'])}$. Give your answer in the form "
+        "$y = mx + c$.",
+        [
+            gradient_memo("AB", p["A"], p["B"]),
+            perpendicular_memo(r"\perp", "AB", p["m_ab"]),
+            intercept_memo(p["m_perp"], p["P"]),
+            line_memo(None, p["m_perp"], p["c"]),
+        ],
+    )
+
+
+SEGMENT_LENGTH_PERPENDICULAR_PARTS = (
+    PartSpec("length", _segment_length_perpendicular_length, default_marks=3),
+    PartSpec("line", _segment_length_perpendicular_line, default_marks=4),
 )
