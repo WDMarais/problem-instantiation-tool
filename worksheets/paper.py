@@ -561,6 +561,7 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                     graph_svg=card.graph_svg,
                     generated=True,
                     auto_marks=resolved_auto,
+                    memo_svg=card.memo_svg,
                     mark_warning=warn,
                     warnings=[warn] if warn else [],
                 )
